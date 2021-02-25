@@ -1,45 +1,53 @@
-$(function () {
+function submitToAPI(e) {
+	e.preventDefault();
+	var URL = "https://blymcp33bj.execute-api.eu-north-1.amazonaws.com/default";
 
-    // init the validator
-    // validator files are included in the download package
-    // otherwise download from http://1000hz.github.io/bootstrap-validator
+	var name = document.getElementById("form_name").value;
+	var email = document.getElementById("form_email").value;
+	var message = document.getElementById("form_message").value;
 
-    $('#contact-form').validator();
+	var nameRegularExpression = /[A-Za-z]{1}[A-Za-z]/;
+	if (!nameRegularExpression.test(name)) {
+		alert ("Name can not less than 2 char");
+		return;
+	}
+	if ($("#form-email").val()=="") {
+		alert ("Please enter your email id");
+		return;
+	}
 
+	var emailRegularExpression = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,6})?$/;
+	if (!emailRegularExpression.test(email)) {
+		alert ("Please enter valid email address");
+		return;
+	}
 
-    // when the form is submitted
-    $('#contact-form').on('submit', function (e) {
+   var data =
+   {
+	  name : name,
+	  email : email,
+	  message : message
+	};
 
-        // if the validator does not prevent form submit
-        if (!e.isDefaultPrevented()) {
-            var url = "contact.php";
-
-            // POST values in the background the the script URL
-            $.ajax({
-                type: "POST",
-                url: url,
-                data: $(this).serialize(),
-                success: function (data)
-                {
-                    // data = JSON object that contact.php returns
-
-                    // we recieve the type of the message: success x danger and apply it to the 
-                    var messageAlert = 'alert-' + data.type;
-                    var messageText = data.message;
-
-                    // let's compose Bootstrap alert box HTML
-                    var alertBox = '<div class="alert ' + messageAlert + ' alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>' + messageText + '</div>';
-                    
-                    // If we have messageAlert and messageText
-                    if (messageAlert && messageText) {
-                        // inject the alert to .messages div in our form
-                        $('#contact-form').find('.messages').html(alertBox);
-                        // empty the form
-                        $('#contact-form')[0].reset();
-                    }
-                }
-            });
-            return false;
-        }
-    })
-});
+	$.ajax(
+	{
+		type: "POST",
+		url : "https://blymcp33bj.execute-api.eu-north-1.amazonaws.com/default/mail-forward-numerical-solution",
+		dataType: "json",
+		crossDomain: "false",
+		contentType: "application/json; charset=utf-8",
+		data: JSON.stringify(data),
+		success: function ()
+		{
+			// clear form and show a success message
+			alert("Successfull");
+			document.getElementById("contact-form").reset();
+			location.reload();
+		},
+		error: function ()
+		{
+			// show an error message
+			alert("UnSuccessfull");
+		}
+	});
+}
