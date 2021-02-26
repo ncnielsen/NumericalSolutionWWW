@@ -40,14 +40,14 @@ function submitToAPI(e) {
 		success: function ()
 		{
 			// clear form and show a success message
-			alert("Successfull");
+			alert("Message successfully sent.");
 			document.getElementById("contact-form").reset();
 			location.reload();
 		},
 		error: function ()
 		{
 			// show an error message
-			alert("UnSuccessfull");
+			alert("Message could not be sent due to an error.");
 		}
 	});
 }
