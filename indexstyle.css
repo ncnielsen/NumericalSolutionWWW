@@ -358,6 +358,51 @@ footer h3 {
   text-transform: uppercase;
   margin: 1.5rem 0;
 }
+/* Public Key Modal Styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 2000;
+}
+.modal-overlay.active {
+  display: flex;
+}
+.modal-box {
+  width: 90%;
+  max-width: 720px;
+  background: #0f1720;
+  color: #f6f7f8;
+  border-radius: 6px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+.modal-box h4 { margin-top: 0; }
+.modal-intro { opacity: .9; margin-bottom: .5rem; }
+.public-key-pre {
+  background: #071018;
+  color: #f3f2ee;
+  padding: .8rem;
+  border-radius: 4px;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: monospace;
+  font-size: .9rem;
+}
+.modal-actions { margin-top: .6rem; display:flex; gap:.5rem; }
+.modal-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  float: right;
+  cursor: pointer;
+}
 /*--- Contact Form --*/
 .form-group {
   margin-bottom: 1.3rem;
