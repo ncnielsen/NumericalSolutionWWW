@@ -96,7 +96,6 @@
 	</div>
 
 <div class="row">
-
 	<div class="col-sm-12 col-md-12 col-lg-4">
 		<div class="os-animation" data-animation="fadeInLeft">
 			<div class="feature">
@@ -127,8 +126,8 @@
 				<span class="fa-layers fa-4x">
 					<img src="solutions/freepeople.png" style="width:120%" alt="">
 				</span>
-				<h3>Apolitically driven by passion and curiosity</h3>
-				<p>Curiosity is the most fundamental driver of scientific progress and a bedrock of our civilization. We are engineers at our core, and we are focused on solving problems as opposed to selling products and services or dealing in political messaging.</p>
+				<h3>Apolitical and driven by passion and curiosity</h3>
+				<p>Curiosity is the most fundamental driver of scientific progress and a bedrock of our civilization. We are engineers at our core, and we are focused on solving problems as opposed to selling products and services or dealing in political messaging. Science is a human endeavor, and it should be free and accessible to anyone. Anyone who wants to contribute to our common pursuit should be empowered to do so. </p>
 			</div>
 		</div>
 	</div>
@@ -164,7 +163,16 @@
 				<span class="fa-layers fa-4x">
 				<img src="brands/GNULinux.png" style="width:130%" alt="">
 				</span>
-				<p class="lead">Science is a human endeavor, and it should be free and accessible to anyone who wants to contribute in our common pursuit. GNU/Linux is by far the most dominant operating system on the planet. We build on software from GNU and the Free Software Foundation and use Linux from the Debian family of distributions. This enables us to have full control of all aspects of the operating system and without binding ourselves to any particular commercial or political interests. We care about transparency and privacy and believe in the spread of free software as a tool to help facilitate these principles.</p>
+				<p class="lead">GNU/Linux is by far the most dominant operating system on the planet. We build on software from GNU and the Free Software Foundation and use Linux from the Debian family of distributions. This enables us to have full control of all aspects of the operating system and without binding ourselves to any particular commercial or political interests. We care about transparency and privacy and believe in the spread of free software as a tool to help facilitate these principles.
+				<br/>
+				<br/>
+				The Linux Kernel is owned by the Linux Foundation and the Linux Kernel is licensed under the GNU General Public License version 2.
+				<br/>
+				<br/>
+				Many of the fundamental tools associated with GNU/Linux is maintained by the Free Software Foundation and are licensed under the GNU General Public License version 3.
+				<br/>
+				<br/>
+				The Debian GNU/Linux distribution is managed by the Debian project. Debian is licensed in a manner consistent with the Debian Free Software Guidelines.</p>
 			</div>
 		</div>
 	</div>
@@ -176,7 +184,10 @@
 				<span class="fa-layers fa-4x">
 					<img src="brands/rust.png" style="width:100%" alt="">
 				</span>
-				<p class="lead">In principle, we are language agnostic and view programming languages as mere tools. But for practical reasons, we must focus on a set of tools and technologies which fit our philosophy and which can be used to create solutions to solve the types of problems we are aiming to solve. The primary programming language for these efforts is Rust. This is because Rust is focused on high performance while providing advanced abstractions at minimal cost, as well as relative safety through a novel borrow-checker and enforcement of the RAII pattern across scares resources. It also provides excellent support for the functional style of programming which, in turn, lends itself well to scientific computations.
+				<p class="lead">We are programming language agnostic and view programming languages as mere tools. But for practical reasons, we must focus on a set of tools and technologies which fit our philosophy and which can be used to create solutions to solve the types of problems we are aiming to solve.
+				<br/>
+				<br/>
+					The primary programming language for these efforts is Rust. This is because Rust is focused on high performance while providing advanced abstractions at minimal cost, as well as relative safety through a novel borrow-checker and enforcement of the RAII pattern across scares resources. It also provides excellent support for the functional style of programming which, in turn, lends itself well to scientific computations.
 				<br/>
 				<br/>
 				The Rust project is owned by the Rust Foundation, a nonprofit organization established to support the Rust programming language and its ecosystem, and the Rust compiler and standard library is dual licensed through the MIT and Apache 2.0 licenses making Rust highly license compatible and in line with our philosophy.</p>
@@ -221,30 +232,20 @@
 			<h3>Fundamental tools for numerical solutions</h3>
 			<p>This project is an effort to implement advanced numerical methods for use in solving problems numerically. We emphasize accuracy to numerical precision, generally avoiding algorithmic approximations found in many basic numerical methods. Our numerical methods implement higher orders which many basic numerical methods do not. This is because the calculations we need to perform are rather sensitive to errors and because we need to calculate in many dimensions.
 				<br><br>
-				The first such tool is an implementation of Automatic Adjoint Differentiation (AAD). There are plenty of books on this subject. A particularly good book is "Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation, Second Edition" by authors Andreas Griewank and Andrea Walther (see https://epubs.siam.org/doi/book/10.1137/1.9780898717761). The example used in this book to illustrate the concepts is also used as a test case in this code.
+				The first such tool is an implementation of Automatic Adjoint Differentiation (AAD). AAD is a method for automatically evaluating derivatives for any given (smooth) mathematical expression. Other methods include finite differences such as forward, backward and centered difference which are all based on Taylor Series expansions. AAD is not based on Taylor Series expansion. Instead, the idea takes any given mathematical expression, f, and construct an abstract-syntax-tree (AST) structure by breaking down the expression into its basic operations, say +, -, /, *, ln(x), sqrt, e^(x) etc.
+				The idea is that for each of the basic operations, the derivative is known analytically, and this can be used to propagate derivative calculations (called adjoints) backwards through the AST, from output towards the input. This is made possible by chaining the basic operations together using the chain rule of calculus and the derivative rules i.e. the sum-rule, product-rule, quotient-rule etc. When the process completes df/dx1, df/dx2, ..., df/dxn has has been calculated for each input, 1 to n. In addition, the derivatives of all intermediary operations have been calculated with respect to f.
 				<br><br>
-				AAD is a method for automatically evaluating derivatives for any given (smooth) mathematical expression. Other methods include finite differences such as forward, backward and centered difference which are all based on Taylor Series expansions. AAD is not based on Taylor Series expansion. Instead, the idea takes any given mathematical expression, f, and construct an abstract-syntax-tree (AST) structure by breaking down the expression into its basic operations, say +, -, /, *, ln(x), sqrt, e^(x) etc.
+				While there are plenty of implementations of AAD in C++ and some in Rust, almost every implementation of AAD and every book on this subject assumes that functions are scalar-functions. That is they assume that the user is working on classical functions such as those prevalent in Finance (for example for calculating the price of an option). This is also the case for the reference book listed above. However, for most scientific purposes, relationships are not expressed naturally as scalar functions. Instead, many scientific relationships are expressed using Vectors or One-forms (sometimes called Dual Vectors). More generally, scientific relationships are expressed in Tensors, where Tensors of rank 0 are scalars, Tensors of Rank (1,0) are Vectors and Tensors of Rank (0,1) are One-forms. But many important scientific relationships are expressed in general Tensors of rank (m, n). Most notably Maxwells equations of electromagnetism in its covariant form is a (single) general Tensor equation. Another prominent example is Einsteins Field equations which, in its expanded form, consists of 16 partial differential equations that must all be true simultaneously. Therefore, it is quite unwieldy unless expressed as a general Tensor equation in which case it boils down to a single equation.
 				<br><br>
-				The idea is that for each of the basic operations, the derivative is known analytically, and this can be used to propagate derivative calculations (called adjoints) backwards through the AST, from output towards the input. This is made possible by chaining the basic operations together using the chain rule of calculus and the derivative rules i.e. the sum-rule, product-rule, quotient-rule etc.
-				<br><br>
-				When the process completes df/dx1, df/dx2, ..., df/dxn has has been calculated for each input, 1 to n. In addition, the derivatives of all intermediary operations have been calculated with respect to f.
-				<br><br>
-				While there are plenty of implementations of AAD in C++ and some in Rust, almost every implementation of AAD and every book on this subject assumes that functions are scalar-functions. That is they assume that the user is working on classical functions such as those prevalent in Finance (for example for calculating the price of an option). This is also the case for the reference book listed above.
-				<br><br>
-				However, for most scientific purposes, relationships are not expressed naturally as scalar functions. Instead, many scientific relationships are expressed using Vectors or One-forms (sometimes called Dual Vectors). More generally, scientific relationships are expressed in Tensors, where Tensors of rank 0 are scalars, Tensors of Rank (1,0) are Vectors and Tensors of Rank (0,1) are One-forms. But many important scientific relationships are expressed in general Tensors of rank (m, n). Most notably Maxwells equations of electromagnetism in its covariant form is a (single) general Tensor equation. Another prominent example is Einsteins Field equations which, in its expanded form, consists of 16 partial differential equations that must all be true simultaneously. Therefore, it is quite unwieldy unless expressed as a general Tensor equation in which case it boils down to a single equation.
-				<br><br>
-				The long-term ambition of this project, is to provide an implementation in Rust of Automatic Adjoint Differentiation that operates on general (m, n) Tensors.
-				<br><br>
-				There are plenty of books on Tensor Algebra (sometimes called multilinear algebra) and Tensor Calculus. These books provide the mathematical foundation for the implementation. The primary pieces to this puzzle is of-course the chain-rule for Tensor calculus and the derivatives (sometimes called Covariant derivatives) for each basic Tensor operation in Tensor Algebra.
-				<br><br>
-				There also exists a multitude of commercially available tools - especially for engineering-purposes, that probably run on a closed-source implementations of AAD for (m, n) Tensors. But there are very few open source libraries.
-			</p>
+				The long-term ambition of this project, is to provide an implementation in Rust of Automatic Adjoint Differentiation that operates on general (m, n) Tensors. There are plenty of books on Tensor Algebra (sometimes called multilinear algebra) and Tensor Calculus. These books provide the mathematical foundation for the implementation. The primary pieces to this puzzle is of-course the chain-rule for Tensor calculus and the derivatives (sometimes called Covariant derivatives) for each basic Tensor operation in Tensor Algebra. There also exists a multitude of commercially available tools - especially for engineering-purposes, that probably run on a closed-source implementations of AAD for (m, n) Tensors. But there are very few open source libraries.
 				<br><br>
 				The software for this project is MIT licensed and freely available on GitHub at the following location:
 				<a href="https://github.com/ncnielsen/automatic_adjoint_differentiation" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - software</a>
 				<br><br>
 				In addition to the code, there is a project on GitHub with a detailed roadmap of future development. The project is located here:
 				<a href="https://github.com/users/ncnielsen/projects/1/views/4" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - project</a>
+
+			</p>
 		</div>
 	</div>
 	</div>
