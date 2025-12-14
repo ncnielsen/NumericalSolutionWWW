@@ -133,53 +133,6 @@ $(document).ready(function() { //when document is ready
   });
 });
 
-/*========== PUBLIC KEY MODAL ==========*/
-$(document).ready(function() {
-  var $modal = $("#publicKeyModal");
-  var $pre = $("#publicKeyContent");
-
-  function openModal() { $modal.addClass('active').attr('aria-hidden','false'); }
-  function closeModal() { $modal.removeClass('active').attr('aria-hidden','true'); }
-
-  $(document).on('click', '#public-key-link', function(e){
-    e.preventDefault();
-    var url = $(this).data('key-url') || $(this).attr('href');
-    $pre.text('Loading...');
-    openModal();
-    // fetch the key text
-    $.get(url).done(function(data){
-      $pre.text(data);
-      $('#publicKeyDownload').attr('href', url);
-    }).fail(function(){
-      // Fallback message when AJAX fetch fails (often happens when viewing file:// pages)
-      $('#publicKeyDownload').attr('href', url);
-      var msg = 'Unable to load key via AJAX.';
-      if (window.location.protocol === 'file:') {
-        msg += ' (Page opened from filesystem; some browsers block local AJAX requests.)';
-      }
-      msg += ' You can download the key using the Download button.';
-      $pre.text(msg);
-    });
-  });
-
-  // close handlers
-  $modal.on('click', function(e){ if (e.target === this) closeModal(); });
-  $modal.find('.modal-close').on('click', closeModal);
-  $(document).on('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
-
-  // copy button
-  $(document).on('click', '#publicKeyCopy', function(){
-    var text = $pre.text();
-    if (!text) return;
-    navigator.clipboard && navigator.clipboard.writeText(text).then(function(){
-      $("#publicKeyCopy").text('Copied');
-      setTimeout(function(){ $("#publicKeyCopy").text('Copy'); }, 2000);
-    }, function(){
-      alert('Copy failed');
-    });
-  });
-});
-
 
 //Optional Refresh Page at top of document on load instead of at # hash
 /*
