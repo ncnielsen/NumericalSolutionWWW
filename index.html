@@ -82,105 +82,73 @@
 </div>
 <!--- End Home Section -->
 
-<!--- Start Solutions Section -->
-<div id="solutions" class="offset">
-
+<!--- Start Projects Section -->
+<div id="projects" class="offset">
 
 <!--- Start Jumbotron -->
 <div class="jumbotron">
 <div class="narrow">
 
 	<div class="os-animation" data-animation="fadeInUp">
-		<h3 class="heading">Principles</h3>
+		<h3 class="heading">Projects and roadmap</h3>
 		<div class="heading-underline"></div>
 	</div>
 
-<div class="row">
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInLeft">
-			<div class="feature">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/simulation.png" style="width:100%" alt="">
-				</span>
-				<h3>Relentless and uncompromising ambitions</h3>
-				<p>We aim to build state-of-the-art numerical methods to solve systems of equations and simulate dynamic aspects of those systems - accurately and in sufficient detail to achieve our ambitions. 
-					We are driven by the conviction that through rigorous scientific methodology, engineering excellence, and unwavering dedication, we can solve problems previously deemed intractable.
-					We embrace challenges that push the boundaries of what is known, and commit to the long-term vision required to achieve transformative breakthroughs.</p>
-			</div>
+<!--- Start Projects Columns -->
+<div class="row justify-content-md-center">
+
+	<div class="col-sm-12 col-md-12 col-lg-12">
+	<div class="os-animation" data-animation="fadeInUp">
+		<div class="pricing-column text-center">
+			<h3>Automatic Adjoint Differentiation on Tensor Algebra using Tensor Calculus</h3>
+			<p>This project is an effort to implement advanced numerical methods for use in solving problems numerically. We emphasize accuracy to numerical precision, generally avoiding algorithmic approximations found in many basic numerical methods. Our numerical methods implement higher orders which many basic numerical methods do not. This is because the calculations we need to perform are rather sensitive to errors and because we need to calculate in many dimensions.
+				<br><br>
+				The first such tool is an implementation of Automatic Adjoint Differentiation (AAD). AAD is a method for automatically evaluating derivatives for any given (smooth) mathematical expression. Other methods include finite differences such as forward, backward and centered difference which are all based on Taylor Series expansions. AAD is not based on Taylor Series expansion. Instead, the idea takes any given mathematical expression, f, and construct an abstract-syntax-tree (AST) structure by breaking down the expression into its basic operations, say +, -, /, *, ln(x), sqrt, e^(x) etc.
+				The idea is that for each of the basic operations, the derivative is known analytically, and this can be used to propagate derivative calculations (called adjoints) backwards through the AST, from output towards the input. This is made possible by chaining the basic operations together using the chain rule of calculus and the derivative rules i.e. the sum-rule, product-rule, quotient-rule etc. When the process completes df/dx1, df/dx2, ..., df/dxn has has been calculated for each input, 1 to n. In addition, the derivatives of all intermediary operations have been calculated with respect to f.
+				<br><br>
+				While there are plenty of implementations of AAD in C++ and some in Rust, almost every implementation of AAD and every book on this subject assumes that functions are scalar-functions. That is they assume that the user is working on classical functions such as those prevalent in Finance (for example for calculating the price of an option). This is also the case for the reference book listed above. However, for most scientific purposes, relationships are not expressed naturally as scalar functions. Instead, many scientific relationships are expressed using Vectors or One-forms (sometimes called Dual Vectors). More generally, scientific relationships are expressed in Tensors, where Tensors of rank 0 are scalars, Tensors of Rank (1,0) are Vectors and Tensors of Rank (0,1) are One-forms. But many important scientific relationships are expressed in general Tensors of rank (m, n). Most notably Maxwells equations of electromagnetism in its covariant form is a (single) general Tensor equation. Another prominent example is Einsteins Field equations which, in its expanded form, consists of 16 partial differential equations that must all be true simultaneously. Therefore, it is quite unwieldy unless expressed as a general Tensor equation in which case it boils down to a single equation.
+				<br><br>
+				The ambition of this project, is to provide an implementation in Rust of Automatic Adjoint Differentiation that operates on general (m, n) Tensors. There are plenty of books on Tensor Algebra (sometimes called multilinear algebra) and Tensor Calculus. These books provide the mathematical foundation for the implementation. The primary pieces to this puzzle is of-course the chain-rule for Tensor calculus and the derivatives (sometimes called Covariant derivatives) for each basic Tensor operation in Tensor Algebra. There also exists a multitude of commercially available tools - especially for engineering-purposes, that probably run on a closed-source implementations of AAD for (m, n) Tensors. But there are very few open source libraries.
+				<br><br>
+				The software for this project is MIT licensed and freely available on GitHub at the following location:
+				<a href="https://github.com/ncnielsen/automatic_adjoint_differentiation" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - software</a>
+				<br><br>
+				In addition to the code, there is a project on GitHub with a detailed roadmap of future development. The project is located here:
+				<a href="https://github.com/users/ncnielsen/projects/1/views/4" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - project</a>
+
+			</p>
 		</div>
 	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInUp">
-			<div class="feature">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/Science.png" style="width:100%" alt="">
-				</span>
-				<h3>Standing on the shoulders of giants</h3>
-				<p>We recognize the contributions of the scientific community throughout history and the hard work of the open source community. We make use of scientific contributions while we derive our solutions from first principles. We use software from license compatible sources, while recognizing that detailed and accurate simulations are paramount to our efforts, and engineering of our own software stack from the ground up, is necessary for the ambitions we aim to achieve.</p>
-			</div>
-		</div>
 	</div>
 
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInRight">
-			<div class="feature">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/freepeople.png" style="width:120%" alt="">
-				</span>
-				<h3>Apolitical and driven by passion and curiosity</h3>
-				<p>Curiosity is the most fundamental driver of scientific progress and a bedrock of our civilization. We are engineers at our core, and we are focused on solving problems as opposed to selling products and services or dealing in political messaging. Science is a human endeavor, and it should be free and accessible to anyone. Anyone who wants to contribute to our common pursuit should be empowered to do so. </p>
-			</div>
+	<div class="col-sm-12 col-md-12 col-lg-6">
+	<div class="os-animation" data-animation="fadeInLeft">
+		<div class="pricing-column text-center">
+			<h3>High Performance Computing</h3>
+			<p>Once the fundamental tools have been created, we will focus on the infrastructure required to run simulations and perform large scale scientific computations. The primary output of this project is a platform for distributed high performance computing and strategies for dividing and conquering large scale scientific computations.</p>
 		</div>
 	</div>
-</div> <!--- End Row -->
-
-<div class="row">
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInLeft">
-			<div class="feature">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/digitalsovereiignty.png" style="width:100%" alt="">
-				</span>
-				<h3>Digital sovereignty</h3>
-				<p>We rely solely on free and open source software and tools in order to always maintain control over our processes and reduce exposure to potential attempts at coercion and economic or political preassure. This will help guarantee that our decisions are always driven by our ambitions and goals and unaffected by outside infuence.</p>
-			</div>
-		</div>
 	</div>
 
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInUp">
-			<div class="feature">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/ethical.png" style="width:120%" alt="">
-				</span>
-				<h3>Ethical Responsibility</h3>
-				<p>Science and engineering are not value-neutral endeavors. We are deeply committed to ensuring that our work serves the needs of humanity and advances our collective flourishing. We recognize our responsibility to think critically about the broader impact of our innovations, to consider potential misuse, and to advocate for their principled application. Our commitment to ethical responsibility means we will always prioritize human welfare, dignity, and freedom over profit or political convenience.</p>
-			</div>
+	<div class="col-sm-12 col-md-12 col-lg-6">
+	<div class="os-animation" data-animation="fadeInRight">
+		<div class="pricing-column text-center">
+			<h3>Project Tornado</h3>
+			<p>The details of this project are not public as of now. Not because they are proprietary of secret, but because we do not yet have evidence to warrant publication. But we strongly believe that this project has the potential to fundamentally impact the course of our civilization. Rest assured that our findings will be published when we have sufficient data to justify a path to our ambitions.</p>
 		</div>
 	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInRight">
-			<div class="feature">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/privacy.png" style="width:100%" alt="">
-				</span>
-				<h3>Privacy and Data Rights</h3>
-				<p>We believe that privacy is a fundamental right and that individuals should maintain control over their own data. We are committed to transparency in our data practices and will never sell, share, or exploit personal information. Your data is yours to own, and we support your right to access, modify, and delete information you share with us at any time.</p>
-			</div>
-		</div>
 	</div>
-
-</div> <!--- End Row -->
+</div>
+<!--- End Projects Columns -->
 
 </div> <!--- End Narrow -->
 </div>
 <!--- End Jumbotron -->
 
-
 </div>
-<!--- End of Solution Section -->
+<!--- End of projects Section -->
+
+
 
 <!--- Start technology stack  -->
 <div id="techstack" class="offset">
@@ -244,72 +212,106 @@
 </div>
 <!--- End of technology stack Section -->
 
-<!--- Start Projects Section -->
-<div id="projects" class="offset">
+
+<!--- Start Principles Section -->
+<div id="solutions" class="offset">
+
 
 <!--- Start Jumbotron -->
 <div class="jumbotron">
 <div class="narrow">
 
 	<div class="os-animation" data-animation="fadeInUp">
-		<h3 class="heading">Projects and roadmap</h3>
+		<h3 class="heading">Principles</h3>
 		<div class="heading-underline"></div>
 	</div>
 
-<!--- Start Projects Columns -->
-<div class="row justify-content-md-center">
-
-	<div class="col-sm-12 col-md-12 col-lg-12">
-	<div class="os-animation" data-animation="fadeInUp">
-		<div class="pricing-column text-center">
-			<h3>Automatic Adjoint Differentiation on Tensor Algebra using Tensor Calculus</h3>
-			<p>This project is an effort to implement advanced numerical methods for use in solving problems numerically. We emphasize accuracy to numerical precision, generally avoiding algorithmic approximations found in many basic numerical methods. Our numerical methods implement higher orders which many basic numerical methods do not. This is because the calculations we need to perform are rather sensitive to errors and because we need to calculate in many dimensions.
-				<br><br>
-				The first such tool is an implementation of Automatic Adjoint Differentiation (AAD). AAD is a method for automatically evaluating derivatives for any given (smooth) mathematical expression. Other methods include finite differences such as forward, backward and centered difference which are all based on Taylor Series expansions. AAD is not based on Taylor Series expansion. Instead, the idea takes any given mathematical expression, f, and construct an abstract-syntax-tree (AST) structure by breaking down the expression into its basic operations, say +, -, /, *, ln(x), sqrt, e^(x) etc.
-				The idea is that for each of the basic operations, the derivative is known analytically, and this can be used to propagate derivative calculations (called adjoints) backwards through the AST, from output towards the input. This is made possible by chaining the basic operations together using the chain rule of calculus and the derivative rules i.e. the sum-rule, product-rule, quotient-rule etc. When the process completes df/dx1, df/dx2, ..., df/dxn has has been calculated for each input, 1 to n. In addition, the derivatives of all intermediary operations have been calculated with respect to f.
-				<br><br>
-				While there are plenty of implementations of AAD in C++ and some in Rust, almost every implementation of AAD and every book on this subject assumes that functions are scalar-functions. That is they assume that the user is working on classical functions such as those prevalent in Finance (for example for calculating the price of an option). This is also the case for the reference book listed above. However, for most scientific purposes, relationships are not expressed naturally as scalar functions. Instead, many scientific relationships are expressed using Vectors or One-forms (sometimes called Dual Vectors). More generally, scientific relationships are expressed in Tensors, where Tensors of rank 0 are scalars, Tensors of Rank (1,0) are Vectors and Tensors of Rank (0,1) are One-forms. But many important scientific relationships are expressed in general Tensors of rank (m, n). Most notably Maxwells equations of electromagnetism in its covariant form is a (single) general Tensor equation. Another prominent example is Einsteins Field equations which, in its expanded form, consists of 16 partial differential equations that must all be true simultaneously. Therefore, it is quite unwieldy unless expressed as a general Tensor equation in which case it boils down to a single equation.
-				<br><br>
-				The long-term ambition of this project, is to provide an implementation in Rust of Automatic Adjoint Differentiation that operates on general (m, n) Tensors. There are plenty of books on Tensor Algebra (sometimes called multilinear algebra) and Tensor Calculus. These books provide the mathematical foundation for the implementation. The primary pieces to this puzzle is of-course the chain-rule for Tensor calculus and the derivatives (sometimes called Covariant derivatives) for each basic Tensor operation in Tensor Algebra. There also exists a multitude of commercially available tools - especially for engineering-purposes, that probably run on a closed-source implementations of AAD for (m, n) Tensors. But there are very few open source libraries.
-				<br><br>
-				The software for this project is MIT licensed and freely available on GitHub at the following location:
-				<a href="https://github.com/ncnielsen/automatic_adjoint_differentiation" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - software</a>
-				<br><br>
-				In addition to the code, there is a project on GitHub with a detailed roadmap of future development. The project is located here:
-				<a href="https://github.com/users/ncnielsen/projects/1/views/4" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - project</a>
-
-			</p>
+<div class="row">
+	<div class="col-sm-12 col-md-12 col-lg-4">
+		<div class="os-animation" data-animation="fadeInLeft">
+			<div class="pricing-column text-center">
+				<span class="fa-layers fa-4x">
+					<img src="solutions/simulation.png" style="width:100%" alt="">
+				</span>
+				<h3>Relentless and uncompromising ambitions</h3>
+				<p>We aim to build state-of-the-art numerical methods to solve systems of equations and simulate dynamic aspects of those systems - accurately and in sufficient detail to achieve our ambitions. 
+					We are driven by the conviction that through rigorous scientific methodology, engineering excellence, and unwavering dedication, we can solve problems previously deemed intractable.
+					We embrace challenges that push the boundaries of what is known, and commit to the long-term vision required to achieve transformative breakthroughs.</p>
+			</div>
 		</div>
 	</div>
-	</div>
 
-	<div class="col-sm-12 col-md-12 col-lg-6">
-	<div class="os-animation" data-animation="fadeInLeft">
-		<div class="pricing-column text-center">
-			<h3>High Performance Computing</h3>
-			<p>Once the fundamental tools have been created, we will focus on the infrastructure required to run simulations and perform large scale scientific computations. The primary output of this project is a platform for distributed high performance computing and strategies for dividing and conquering large scale scientific computations.</p>
+	<div class="col-sm-12 col-md-12 col-lg-4">
+		<div class="os-animation" data-animation="fadeInUp">
+			<div class="pricing-column text-center">
+				<span class="fa-layers fa-4x">
+					<img src="solutions/Science.png" style="width:100%" alt="">
+				</span>
+				<h3>Standing on the shoulders of giants</h3>
+				<p>We recognize the contributions of the scientific community throughout history and the hard work of the open source community. We make use of scientific contributions while we derive our solutions from first principles. We use software from license compatible sources, while recognizing that detailed and accurate simulations are paramount to our efforts, and engineering of our own software stack from the ground up, is necessary for the ambitions we aim to achieve.</p>
+			</div>
 		</div>
 	</div>
-	</div>
 
-	<div class="col-sm-12 col-md-12 col-lg-6">
-	<div class="os-animation" data-animation="fadeInRight">
-		<div class="pricing-column text-center">
-			<h3>Project Tornado</h3>
-			<p>The details of this project are not public as of now. Not because they are proprietary of secret, but because we do not yet have evidence to warrant publication. But we strongly believe that this project has the potential to fundamentally impact the course of our civilization. Rest assured that our findings will be published when we have sufficient data to justify a path to our ambitions.</p>
+	<div class="col-sm-12 col-md-12 col-lg-4">
+		<div class="os-animation" data-animation="fadeInRight">
+			<div class="pricing-column text-center">
+				<span class="fa-layers fa-4x">
+					<img src="solutions/freepeople.png" style="width:120%" alt="">
+				</span>
+				<h3>Apolitical and driven by passion and curiosity</h3>
+				<p>Curiosity is the most fundamental driver of scientific progress and a bedrock of our civilization. We are engineers at our core, and we are focused on solving problems as opposed to selling products and services or dealing in political messaging. Science is a human endeavor, and it should be free and accessible to anyone. Anyone who wants to contribute to our common pursuit should be empowered to do so. </p>
+			</div>
 		</div>
 	</div>
+</div> <!--- End Row -->
+
+<div class="row">
+	<div class="col-sm-12 col-md-12 col-lg-4">
+		<div class="os-animation" data-animation="fadeInLeft">
+			<div class="pricing-column text-center">
+				<span class="fa-layers fa-4x">
+					<img src="solutions/digitalsovereiignty.png" style="width:100%" alt="">
+				</span>
+				<h3>Digital sovereignty</h3>
+				<p>We rely solely on free and open source software and tools in order to always maintain control over our processes and reduce exposure to potential attempts at coercion and economic or political preassure. This will help guarantee that our decisions are always driven by our ambitions and goals and unaffected by outside infuence.</p>
+			</div>
+		</div>
 	</div>
-</div>
-<!--- End Projects Columns -->
+
+	<div class="col-sm-12 col-md-12 col-lg-4">
+		<div class="os-animation" data-animation="fadeInUp">
+			<div class="pricing-column text-center">
+				<span class="fa-layers fa-4x">
+					<img src="solutions/ethical.png" style="width:120%" alt="">
+				</span>
+				<h3>Ethical Responsibility</h3>
+				<p>Science and engineering are not value-neutral endeavors. We are deeply committed to ensuring that our work serves the needs of humanity and advances our collective flourishing. We recognize our responsibility to think critically about the broader impact of our innovations, to consider potential misuse, and to advocate for their principled application. Our commitment to ethical responsibility means we will always prioritize human welfare, dignity, and freedom over profit or political convenience.</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-sm-12 col-md-12 col-lg-4">
+		<div class="os-animation" data-animation="fadeInRight">
+			<div class="pricing-column text-center">
+				<span class="fa-layers fa-4x">
+					<img src="solutions/privacy.png" style="width:100%" alt="">
+				</span>
+				<h3>Privacy and Data Rights</h3>
+				<p>We believe that privacy is a fundamental right and that individuals should maintain control over their own data. We are committed to transparency in our data practices and will never sell, share, or exploit personal information. Your data is yours to own, and we support your right to access, modify, and delete information you share with us at any time.</p>
+			</div>
+		</div>
+	</div>
+
+</div> <!--- End Row -->
 
 </div> <!--- End Narrow -->
 </div>
 <!--- End Jumbotron -->
 
-</div>
-<!--- End of Pricing Section -->
 
+</div>
+<!--- End of Principles Section -->
 
 
 <!--- Start Contact Section -->
