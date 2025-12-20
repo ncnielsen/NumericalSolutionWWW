@@ -41,10 +41,10 @@
 				<a class="nav-link" href="#mathematicalfoundation">Mathematical Foundation</a>
 			</li>
 			<li class="nav-item">
-				<a class="nav-link" href="#solutions">Principles</a>
+				<a class="nav-link" href="#principles">Principles</a>
 			</li>
 			<li class="nav-item">
-				<a class="nav-link" href="#techstack">Free and Open Source</a>
+				<a class="nav-link" href="#freeandopensource">Free and Open Source</a>
 			</li>
 			<li class="nav-item">
 				<a class="nav-link" href="#contact">Contact</a>
@@ -107,19 +107,26 @@
 	<div class="col-sm-12 col-md-12 col-lg-12">
 	<div class="os-animation" data-animation="fadeInUp">
 		<div class="project-column text-center">
-			<h3>Automatic Adjoint Differentiation on Tensor Algebra using Tensor Calculus</h3>
-			<p>
-					This project is an implementation of Automatic Adjoint Differentiation (AAD). AAD is a method for automatically evaluating derivatives for any given (smooth) mathematical expression. Other methods include finite differences such as forward, backward and centered difference which are all based on Taylor Series expansions. AAD is not based on Taylor Series expansion. Instead, the idea takes any given mathematical expression, f, and construct an abstract-syntax-tree (AST) structure by breaking down the expression into its basic operations, say +, -, /, *, ln(x), sqrt, e^(x) etc.
-				The idea is that for each of the basic operations, the derivative is known analytically, and this can be used to propagate derivative calculations (called adjoints) backwards through the AST, from output towards the input. This is made possible by chaining the basic operations together using the chain rule of calculus and the derivative rules i.e. the sum-rule, product-rule, quotient-rule etc. When the process completes df/dx1, df/dx2, ..., df/dxn has has been calculated for each input, 1 to n. In addition, the derivatives of all intermediary operations have been calculated with respect to f.
+			<h3>Automatic Adjoint Differentiation on general Tensors of rank (m, n)</h3>
+ 			<p>
+				Differentiating a quantity with respect to some parameter is a basic component of any simulation. The mathematical definition of this operation, which relies on taking a limit is straightforward. But this definition falls short in three essential ways. 
 				<br><br>
-				Many libraries implement AAD in C++ and some in Rust, but almost every implementation and every book on this subject assumes that functions are scalar-functions. They assume that the user is working on classical functions such as those prevalent in Finance (for example to calculate the price of an option). However, for most scientific purposes, relationships are not expressed naturally as scalar functions. Instead, many scientific relationships are expressed using Vectors or One-forms (sometimes called Dual Vectors). More generally, scientific relationships are expressed in Tensors, where Tensors of rank 0 are scalars, Tensors of Rank (1,0) are Vectors and Tensors of Rank (0,1) are One-forms. But many important scientific relationships are expressed in general Tensors of rank (m, n). Most notably Maxwells equations of electromagnetism in its covariant form is a (single) general Tensor equation. Another prominent example is Einsteins Field equations which, in its expanded form, consists of 16 partial differential equations that must all be true simultaneously. Therefore, it is quite unwieldy unless expressed as a general Tensor equation in which case it boils down to a single equation.
+				Firstly, in order to be useful for simulation purposes, the definition needs a concrete implementation on a computer. In moving from a mathematical definition to algorithmic implementation, we necessarily must choose a form of discretization and thereby introduce errors - either algorithmic or floating-point rounding errors. We also have to consider performance so we can perform these calculations in a reasonable amount of time. Often this leads to a tradeoff between precision and performance.
 				<br><br>
-				This project aims to implement AAD that operates on general (m, n) Tensors. There are plenty of books on Tensor Algebra (sometimes called multilinear algebra) and Tensor Calculus. These books provide the mathematical foundation for the implementation. The primary piece to this puzzle is of-course the chain-rule for Tensor calculus and the derivatives (sometimes called Covariant derivatives) for each basic Tensor operation in Tensor Algebra. There also exists a multitude of commercially available tools - especially for engineering-purposes, that probably run on a closed-source implementations of AAD for (m, n) Tensors. But there are very few open source libraries.
+				Secondly, the definition works on scalar values. Of course, there are other definitions such a directional derivatives along a vector. But all of these definitions have a major shortfall in common. They yield different results in different coordinate systems. Take for example, the gradient of a scalar. It is a directional derivative that yields a vector which points in the direction of the steepest increase and the length of the vector represents the size of the increase. But the directional derivative is defined in terms of some unit-vectors, i and j, which in turn only exists in the context of some coordinate system, S. Hence the directional derivative is represented by some vector in S. But if you choose another coordinate system, S', then the directional derivative yields a different vector. Or more precisely, the components of the vector is different between, S and S', even though they are supposed to represent the same physical, unchanging and coordinate-independent vector quantity.
+				<br><br>
+				Lastly, we may think about algorithmic support for partitioning our problem domain so that we can run some form of divide an conquer strategy and compute our results on parallel processes. This requires some design choices that allows for partial calculation of derivations and an interface that allows for combining partial results in order to continue calculation.
+				<br><br>
+				In order to address the first issue, we will implement Automatic Adjoint Differentiation (ADD). This method addresses the computational problem by breaking any given mathematical expression into its basic mathematical operations, say +, -, /, *, ln(x), sqrt, e^(x), cos(x), sin(x) etc. This yields the original expression in the form of an abstract syntax tree (AST). For each of these basic operations, the derivative is known analytically and so there will be no errors introduced due to algorithmic approximation. Then the result of each operation is calculated along with its (analytical) derivative. Finally, each derivative is combined by virtue of the chain rule of calculus and the derivative rules i.e. the sum-rule, product-rule, quotient-rule, etc. and propagated through the AST to yield the derivative of the original expression along with the derivative of each sub-expression along the way. This process works in forward mode or reverse mode. When done in reverse mode, we are technically not calculating and propagating derivatives but the related concept called adjoints. Adjoints can be thought of as dual to derivatives in the same sense one-forms are dual concepts to vectors. As suggested by the project title, we are aiming for the reserve mode, because it has better performance characteristics. This is because this algorithm traverses the AST only once to evaluate the function and once to calculate the derivative with respect to each of the parameters - this is irrespective of the number of parameters with which we need to differentiate. The forward mode has to traverse the AST once for each parameter. In terms of time complexity, we say that the forward mode of automatic differentiation runs in O(n), where n is the number of parameters with which we have to take the derivative. The reverse mode of automatic differentiation runs in time complexity O(1) - constant time. There are many alternatives to AAD. For example, finite differences and variations of it such as forward, backward and centered difference. All of these methods are based on Taylor Series expansions of the mathematical definition and ultimately, the Taylor series is cut off at some point yielding an inherent algorithmic error. For this reason, we do not consider these methods any further.
+				<br><br>
+				To address the second issue, we need to replace vectors as our foundation taking derivatives. Instead we should move on to a concept of combining vectors with dual vectors to yield objects that are invariant under coordinate transformation and therefore coordinate-independent. Expressions based solely on these types of objects yield the same result in all coordinate systems. Vectors have a single direction and dual vectors have a similar definition in terms of surfaces. Tensors is a generalization of these types of objects. Tensors have a rank to signify the extend of generalization and the notation for Tensors include any number of indices. Tensors of Rank (1,0) are Vectors and Tensors of Rank (0,1) are One-forms. More importantly, Tensors are invariant under coordinate transformation. Hence pure Tensor expressions yield the same result in all coordinate systems. Tensors are associated with a number of operations which can be used to build expressions. The derivative of these operations are known analytically, and therefore AAD can be implemented in a version that takes the derivative of general Tensor expressions.
+				<br><br>
+				To address the third issue, we will build the code with scalability being a top-of-mind design criteria rather than an afterthought. We will implement a partitioning strategy that allows for the calculation of sub expressions and an interface with which pre-calculated sub expressions can be injected and combined with other pre-calculated sub expressions.
+				<br><br>
+				In summary, this project aims to implement a version of AAD that operates on general Tensors of rank (m, n) and allows for partitioning. This implementation will serve as a foundation for further projects. In particular, it will serve as a useful abstraction for implementing scalable Partial Derivative Solvers on Tensor expressions.
 				<br><br>
 				The software for this project is MIT licensed and freely available on GitHub at the following location:
-				<a href="https://github.com/ncnielsen/automatic_adjoint_differentiation" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - software</a>
-				<br><br>
-				In addition to the code, there is a project on GitHub with a detailed roadmap of future development. The project is located here:
+				<a href="https://github.com/ncnielsen/automatic_adjoint_differentiation" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - software</a>. The code is associated with a GitHub-project which details a roadmap and future development. The project is located here:
 				<a href="https://github.com/users/ncnielsen/projects/1/views/4" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - project</a>
 
 			</p>
@@ -130,10 +137,10 @@
 	<div class="col-sm-12 col-md-12 col-lg-6">
 	<div class="os-animation" data-animation="fadeInLeft">
 		<div class="project-column text-center">
-			<h3>Scalable Partial Differential Equation Solvers that operate on Differential Geometries and Tensor Equations</h3>
-			<p>We are designing numerical solvers for partial differential equations (PDEs). The PDE solver is designed to employ mesh-free methods to operate on coordinate-free geometries - that is they are designed to operate on differential geometries. They are also designed to employ the AAD implementation on Tensor algebra to operate on tensor equations. This will allow us to simulate complex changing geometries such as those appearing in Einsteins Field equations.
-				<br><br>
-				While implementing PDE solvers is not exactly groundbreaking, in many implementations, scaling is an afterthought. Our PDE algorithms have built-in support for partitioning and our system architecture has built-in support for divide and conquer algorithms. These aspects combined enable us to run computationally scalable simulations on a suitable distributed compute environment.</p>
+			<h3>Scalable Partial Differential Equation Solvers that operate on general Tensors of rank (m, n)</h3>
+			<p>We are designing numerical solvers for partial differential equations (PDEs). The PDE solvers are designed to employ mesh-free methods to operate on coordinate-independent Tensors. They are also designed to make use of the AAD implementation on general Tensors to solve Tensor equations. The solvers will take full advantage of the fact that the AAD implementation supports partitioning by allowing for distributed calculations. It will support calculations that run both concurrently and in parallel. Concurrently, through async operations and in parallel by employing multi-threading. We also aim to provide support for fully distributed calculations across clusters of separate compute nodes using a network messaging protocol. This will allow us to simulate complex changing geometries such as those appearing in Einsteins Field equations in reasonable amounts of time.
+			<br><br>
+			While implementing PDE solvers is not exactly groundbreaking, in many implementations, scaling is an afterthought. In contrast, our PDE algorithms have built-in support for partitioning and our system architecture has built-in support for divide and conquer algorithms. These aspects combined enable us to run computationally scalable simulations on a suitable distributed compute environment. This will be full taken advantage of in a separate project which aims to build a scalable compute platform based on commodity hardware.</p>
 		</div>
 	</div>
 	</div>
@@ -153,7 +160,7 @@
 	</div>
 
 	<div class="col-sm-12 col-md-12 col-lg-6">
-	<div class="os-animation" data-animation="fadeInLeft">
+	<div class="os-animation" data-animation="fadeInUp">
 		<div class="project-column text-center">
 			<h3>More projects to follow...</h3>
 			<p>We have plenty more projects in the pipeline. In particular, we have some really interesting simulation use-cases that we can't wait to share with you.</p>
@@ -206,7 +213,7 @@
 				<br><br>
 				Tensors are coordinate-free objects. This means that the relationships expressed using Tensors are independent of the choice of coordinate system. This is an extremely desirable property when working with scientific relationships and therefore, expressing relationships using Tensors is often the most natural way to express scientific relationships. Indeed, one of the central goals of tensor calculus is to construct expressions that evaluate to the same result in all coordinate systems.
 				<br><br>				
-				Many standard expressions in mathematics are expressed in forms that depend on the choice of coordinate system. For example, the gradient of a scalar function is often expressed using partial derivatives with respect to the coordinates. Therefore, this expression is not coordinate-free and will change if the coordinate system is changed. But the gradient can be expressed as a Tensor operation in which case it will become coordinate-free and will yield the same result regardless of the choice of coordinate system.
+				Many standard expressions in mathematics are expressed in forms that depend on the choice of coordinate system. For example, the gradient of a scalar function is often expressed using partial derivatives with respect to the coordinates. Therefore, this expression is not coordinate-free and will change if the coordinate system is changed. But the gradient can be expressed as a Tensor operation in which case it will become coordinate-independent and will yield the same result regardless of the choice of coordinate system.
 				<br><br>
 				There are many good reasons to want to switch coordinate systems. For one, some coordinate systems are better suited for certain types of problems. For example, spherical coordinates are often used when dealing with problems that have spherical symmetry.
 				<br><br>
@@ -257,7 +264,7 @@
 
 
 <!--- Start Principles Section -->
-<div id="solutions" class="offset">
+<div id="principles" class="offset">
 
 
 <!--- Start Jumbotron -->
@@ -358,7 +365,7 @@
 
 
 <!--- Start technology stack  -->
-<div id="techstack" class="offset">
+<div id="freeandopensource" class="offset">
 
 <!--- Start Fixed Background IMG Dark .-->
 <div class="fixed-background">
