@@ -3,3 +3,10 @@ aws s3 cp ./index.html s3://numericalsolution.com/index.html --region eu-north-1
 
 Deploying privacy.html
 aws s3 cp ./privacy.html s3://numericalsolution.com/privacy.html --region eu-north-1
+
+Deploying terms.html
+aws s3 cp ./terms.html s3://numericalsolution.com/terms.html --region eu-north-1
+
+Invalidating the CloudFront cache (required - the S3 copy alone keeps serving
+the old page until the edge cache expires)
+aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths / /index.html /privacy.html /terms.html
