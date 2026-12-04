@@ -34,11 +34,11 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
-	<div class="stat"><b>113</b><span>automated tests passing (66 tensor library, 47 solver)</span></div>
+	<div class="stat"><b>120</b><span>automated tests passing (66 tensor library, 54 solver)</span></div>
 	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
 	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
 	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
@@ -49,7 +49,8 @@
 		<tbody>
 			<tr><td>Phase A &mdash; theory</td><td><span class="pill wip">In progress</span> Hypotheses, estimates and criteria done. Source-model choice and analytic predictions remain.</td><td>70%<div class="bar"><span style="width:70%"></span></div></td></tr>
 			<tr><td>M1 Grid and operators</td><td><span class="pill done">Done</span> Stencils, dissipation, parallel stepping, absorbing boundaries and interpolation onto spheres, all tested (G1&ndash;G5). Upwind stencils moved to M5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-			<tr><td>M2&ndash;M4 Linear code and runs</td><td><span class="pill todo">Next</span> Wave equations on the existing grid; everything they need from M1 is in place.</td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+			<tr><td>M2 Linear code</td><td><span class="pill done">Done</span> Maxwell and linearized gravity in flat space, tests L1, L4, L5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
+			<tr><td>M3&ndash;M4 Linear diagnostics and runs</td><td><span class="pill todo">Next</span> Energy and angular-momentum fluxes through spheres (L2, L3, D1, D2), consistent starting data, then the Phase B runs.</td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
 			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">Foundations</span> The ADM evolution with 1+log lapse and the fast path serve as template and reference. Upwind stencils belong here.</td><td>20%<div class="bar"><span style="width:20%"></span></div></td></tr>
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill wip">Foundations</span> Matter interface and its source term done and tested; field evolution remains.</td><td>25%<div class="bar"><span style="width:25%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill todo">Not started</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
@@ -66,11 +67,29 @@
 		<thead><tr><th>Component</th><th>Content</th><th class="num">Tests</th></tr></thead>
 		<tbody>
 			<tr><td><code>tensor-core</code></td><td>Tensor type and operations, metric and inverse, Enzyme derivatives, Christoffel symbols, covariant derivative, Riemann and Ricci tensors, Ricci scalar, Einstein tensor.</td><td class="num">66</td></tr>
-			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection.</td><td class="num">47</td></tr>
+			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection; flat-space Maxwell and linearized gravity (the linear baseline).</td><td class="num">54</td></tr>
 			<tr><td><code>simulation</code></td><td>Not started; waits for the linear baseline.</td><td class="num">&mdash;</td></tr>
 		</tbody>
 	</table>
 </div>
+
+<h2 id="linear">Finding: the linear code</h2>
+<p>The linear baseline evolves the electric and magnetic fields together with the ten components of the gravitational perturbation <span class="m"><i>h&#772;</i><sub>&mu;&nu;</sub></span> and their time derivatives: 26 numbers per grid point. Gravity is driven either by the electromagnetic field itself or by a prescribed source. The gauge condition (Lorenz gauge) is not imposed; it is monitored, because a violation reveals a source that does not conserve energy and momentum.</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Test</th><th>Result</th></tr></thead>
+		<tbody>
+			<tr><td>L1: electromagnetic and gravitational plane waves</td><td>4th-order convergence (3.97 and 3.94)</td></tr>
+			<tr><td>Divergence of E and B</td><td>unchanged to 10<sup>&minus;12</sup></td></tr>
+			<tr><td>Electromagnetic energy</td><td>conserved up to time-step error, which falls 32&times; when the step is halved, as predicted</td></tr>
+			<tr><td>L4: superposition</td><td>exact to 10<sup>&minus;14</sup></td></tr>
+			<tr><td>L5: gauge condition with a conserved rotating source</td><td>violation converges to zero at 4th order (3.87)</td></tr>
+			<tr><td>L5: same source with its momentum removed</td><td>violation about 1000&times; larger: a non-conserved source is detected</td></tr>
+			<tr><td>Electromagnetic pulse through the absorbing boundary</td><td>0.007% of the energy left behind</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>One lesson for the next step: the gauge condition only stays satisfied if the starting data satisfies it too. A source switched on gradually from zero is fine; an electromagnetic field already present at the start needs matching initial values for the gravitational field, a small extra calculation now part of M3.</p>
 
 <h2 id="spheres">Finding: integrals over spheres</h2>
 <p>Radiation, energy flow and angular momentum are all measured as integrals over spheres around the sources. Grid values are interpolated onto the sphere with 4th-order accuracy and integrated with a Gauss&ndash;Legendre rule that is exact for every spherical harmonic up to a known degree, so the only remaining error comes from interpolation.</p>
@@ -113,13 +132,14 @@
 	<li><span class="when">March 2026 &mdash; first prototype.</span> Built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, an ADM grid stepper and a rotating source. Retired in favour of a clean rewrite.</li>
 	<li><span class="when">April 2026 &mdash; restart.</span> Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping.</li>
 	<li><span class="when">June 2026 &mdash; ADM grid.</span> Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written.</li>
-	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1.</li>
+	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code, completing M2.</li>
 </ul>
 
 <h2 id="next">Next steps</h2>
 <ol>
 	<li><strong>Finish Phase A:</strong> fix the source model (pulse trains in the starting data) and compute the analytic radiation predictions for each protocol.</li>
-	<li><strong>M2&ndash;M4:</strong> build the linear code and run Phase B, which answers H1 and H2 early and cheaply.</li>
+	<li><strong>M3:</strong> measure energy and angular momentum flowing through spheres (tests L2, L3, D1, D2) and compute consistent starting data for gravity sourced by an electromagnetic field.</li>
+	<li><strong>M4:</strong> run Phase B, which answers H1 and H2 early and cheaply.</li>
 	<li><strong>Then M5&ndash;M7:</strong> Z4c with Maxwell's equations and constraint-satisfying initial data.</li>
 </ol>
 
