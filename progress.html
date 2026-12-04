@@ -34,11 +34,11 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#fluxes">Finding: measuring radiation</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#gatea">Gate A: predictions</a></li><li><a href="#fluxes">Finding: measuring radiation</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
-	<div class="stat"><b>127</b><span>automated tests passing (66 tensor library, 61 solver)</span></div>
+	<div class="stat"><b>133</b><span>automated tests passing (66 tensor library, 61 solver, 6 simulation)</span></div>
 	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
 	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
 	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
@@ -47,11 +47,11 @@
 	<table class="data">
 		<thead><tr><th>Milestone</th><th>Status</th><th style="width:130px">Estimate</th></tr></thead>
 		<tbody>
-			<tr><td>Phase A &mdash; theory</td><td><span class="pill wip">In progress</span> Hypotheses, estimates and criteria done. Source-model choice and analytic predictions remain.</td><td>70%<div class="bar"><span style="width:70%"></span></div></td></tr>
+			<tr><td>Phase A &mdash; theory</td><td><span class="pill done">Done</span> Hypotheses, estimates, criteria, source model, protocols and six pre-registered predictions. Gate A passed.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M1 Grid and operators</td><td><span class="pill done">Done</span> Stencils, dissipation, parallel stepping, absorbing boundaries and interpolation onto spheres, all tested (G1&ndash;G5). Upwind stencils moved to M5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M2 Linear code</td><td><span class="pill done">Done</span> Maxwell and linearized gravity in flat space, tests L1, L4, L5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M3 Linear diagnostics</td><td><span class="pill done">Done</span> Energy and angular-momentum flow through spheres, a Poisson solver, consistent starting data; tests L2, L3, D1, D2.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-			<tr><td>M4 Phase B runs</td><td><span class="pill todo">Next</span> Waits for Gate A: the source model and the predictions must be written down first.</td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+			<tr><td>M4 Phase B runs</td><td><span class="pill todo">Next</span> Run the protocol scans and test predictions P1&ndash;P6.</td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
 			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">Foundations</span> The ADM evolution with 1+log lapse and the fast path serve as template and reference. Upwind stencils belong here.</td><td>20%<div class="bar"><span style="width:20%"></span></div></td></tr>
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill wip">Foundations</span> Matter interface and its source term done and tested; field evolution remains.</td><td>25%<div class="bar"><span style="width:25%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill wip">Foundations</span> The Poisson solver exists and is tested; the full constraint solve remains.</td><td>10%<div class="bar"><span style="width:10%"></span></div></td></tr>
@@ -69,7 +69,33 @@
 		<tbody>
 			<tr><td><code>tensor-core</code></td><td>Tensor type and operations, metric and inverse, Enzyme derivatives, Christoffel symbols, covariant derivative, Riemann and Ricci tensors, Ricci scalar, Einstein tensor.</td><td class="num">66</td></tr>
 			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection; flat-space Maxwell and linearized gravity (the linear baseline) with driven currents and two radiating source models; a Poisson solver; energy and angular-momentum fluxes through spheres.</td><td class="num">61</td></tr>
-			<tr><td><code>simulation</code></td><td>Not started; waits for the linear baseline.</td><td class="num">&mdash;</td></tr>
+			<tr><td><code>simulation</code></td><td>Pump protocols: electromagnetic wave packets with exactly one-way starting data, and the rotating ring of emitters.</td><td class="num">6</td></tr>
+		</tbody>
+	</table>
+</div>
+
+<h2 id="gatea">Gate A: the predictions, written down first</h2>
+<p>The plan requires the source model and the expected outcomes to be fixed <em>before</em> any science run, so that results cannot be reinterpreted afterwards. On 4 December 2026 Gate A was passed.</p>
+<h3>The source model</h3>
+<p>Each emitter is represented by the electromagnetic wave packets it fires: localized pulses with a Gaussian envelope, a chosen wavelength and a chosen polarisation. They are exact solutions of Maxwell's equations, so energy and momentum are conserved without modelling the emitter hardware. The magnetic field is built wave by wave in Fourier space, which makes each packet travel forward only. A simpler textbook shortcut was tried first and rejected: it left several percent of the pulse moving backwards.</p>
+<p>A protocol is a ring of <i>N</i> emitters of radius <i>R</i>. They fire one after another, counter-clockwise, every &Delta;<i>t</i>, each shot aimed past the centre at a distance <i>b</i> so that it carries angular momentum around the axis. Baseline: 4 emitters, <i>R</i> = 3, <i>b</i> = 1, &Delta;<i>t</i> = 0.75, wavelength 1.5.</p>
+<h3>What linear theory says before we run anything</h3>
+<ul>
+	<li><strong>No storage at first order.</strong> At first order in the field strength the gravitational field carries no energy or angular momentum of its own: the measured total equals what the electromagnetic field holds. Any storage in spacetime (H3) is a second-order effect.</li>
+	<li><strong>Scaling.</strong> The gravitational field grows with the square of the pulse amplitude, its radiated energy with the fourth power.</li>
+	<li><strong>Coherence needs overlap.</strong> Successive cycles can only reinforce each other's gravitational waves if their bursts overlap in time, which requires the firing pattern to repeat faster than light crosses the ring.</li>
+</ul>
+<h3>Six predictions for Phase B</h3>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>ID</th><th>Prediction</th><th>Tests</th></tr></thead>
+		<tbody>
+			<tr><td>P1</td><td>After the last pulse passes, no electromagnetic energy stays near the centre.</td><td>no electromagnetic storage</td></tr>
+			<tr><td>P2</td><td>Doubling the amplitude multiplies the gravitational field by 4 and its radiated energy by 16.</td><td>scaling</td></tr>
+			<tr><td>P3</td><td>More cycles give proportionally more gravitational-wave energy, unless the pattern repeats faster than light crosses the ring; only then can cycles reinforce each other.</td><td>H1, interference</td></tr>
+			<tr><td>P4</td><td>During pumping, spacetime at the centre is dragged in the direction of the rotation, in proportion to amplitude&sup2; &times; <i>b</i>; none for <i>b</i> = 0.</td><td>H2, rotation</td></tr>
+			<tr><td>P5</td><td>Gravitational-wave energy does not stay near the centre: it leaves within one crossing time after the last burst.</td><td>H3, linear baseline</td></tr>
+			<tr><td>P6</td><td>The radiated gravitational angular momentum has the sense of the pattern's rotation.</td><td>radiated rotation</td></tr>
 		</tbody>
 	</table>
 </div>
@@ -149,13 +175,12 @@
 	<li><span class="when">March 2026 &mdash; first prototype.</span> Built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, an ADM grid stepper and a rotating source. Retired in favour of a clean rewrite.</li>
 	<li><span class="when">April 2026 &mdash; restart.</span> Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping.</li>
 	<li><span class="when">June 2026 &mdash; ADM grid.</span> Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written.</li>
-	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3).</li>
+	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions.</li>
 </ul>
 
 <h2 id="next">Next steps</h2>
 <ol>
-	<li><strong>Gate A:</strong> fix the source model and the pump protocols, and write down the analytic predictions for each protocol before any science run.</li>
-	<li><strong>M4:</strong> run Phase B with the linear code and the new radiation measurements, which answers H1 and H2 early and cheaply.</li>
+	<li><strong>M4:</strong> run Phase B: the protocol scans with the linear code and the radiation measurements, testing predictions P1&ndash;P6.</li>
 	<li><strong>Then M5&ndash;M7:</strong> Z4c with Maxwell's equations and constraint-satisfying initial data.</li>
 </ol>
 
