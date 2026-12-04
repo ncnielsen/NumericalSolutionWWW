@@ -38,7 +38,7 @@
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
-	<div class="stat"><b>153</b><span>automated tests passing (66 tensor library, 77 solver, 10 simulation)</span></div>
+	<div class="stat"><b>155</b><span>automated tests passing (66 tensor library, 79 solver, 10 simulation)</span></div>
 	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
 	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
 	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
@@ -54,7 +54,7 @@
 			<tr><td>M4 Phase B runs</td><td><span class="pill wip">Running</span> Infrastructure done and tested. The nine protocol runs execute in the background (about 7 hours on 7 cores); the analysis and Gate B follow when they finish.</td><td>30%<div class="bar"><span style="width:30%"></span></div></td></tr>
 			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">In progress</span> Equations verified; evolution on the grid passes four of the five standard test problems: robust stability, linear wave (4th order), gauge wave (4th order) and agreement with the independent ADM code (4th order). Remaining: the Teukolsky wave.</td><td>90%<div class="bar"><span style="width:90%"></span></div></td></tr>
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill wip">Nearly done</span> Maxwell's equations on a curved, evolving geometry, coupled to the Z4c gravity code. Verified against an exact transformed plane wave and an exact coupling check; a weak wave converges at 4th order on the coupled grid.</td><td>85%<div class="bar"><span style="width:85%"></span></div></td></tr>
-			<tr><td>M7 Initial data</td><td><span class="pill wip">Foundations</span> The Poisson solver exists and is tested; the full constraint solve remains.</td><td>10%<div class="bar"><span style="width:10%"></span></div></td></tr>
+			<tr><td>M7 Initial data</td><td><span class="pill wip">In progress</span> Starting data that satisfy Einstein's equations for a light pulse at rest in time (the energy constraint solved exactly); the case of moving pulses, which also carry momentum, remains.</td><td>50%<div class="bar"><span style="width:50%"></span></div></td></tr>
 			<tr><td>M8 Diagnostics</td><td><span class="pill wip">In progress</span> Constraint monitors, and energy and angular-momentum fluxes for the linear fields.</td><td>25%<div class="bar"><span style="width:25%"></span></div></td></tr>
 			<tr><td>M9&ndash;M10 Runner and science runs</td><td><span class="pill todo">Later</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
 		</tbody>
@@ -94,6 +94,9 @@
 
 <h3>Light on curved space, coupled to gravity</h3>
 <p>Maxwell's equations now run on a curved, evolving geometry and feed their energy and momentum into the Z4c gravity code: for the first time the code evolves the full Einstein&ndash;Maxwell system. The key check uses flat spacetime described with a tilted time coordinate, which looks curved to the equations (nonzero lapse, shift and extrinsic curvature) but has an exact answer: a plane light wave of the ordinary inertial frame, transformed into these coordinates. The equations reproduce its time evolution to 8 digits. A second check confirms the coupling exactly: a uniform electric field acts on the geometry with precisely the expected strength and signs. A weak light wave on the coupled grid converges at 4th order while leaving the geometry flat to 10<sup>&minus;12</sup>.</p>
+
+<h3>Starting data that satisfy Einstein's equations</h3>
+<p>Einstein's equations constrain the starting state: geometry and energy must already match. For a light pulse at the moment it is momentarily at rest, the constraint reduces to a single equation for how much space is stretched, solved here by repeated Poisson solves (8 iterations). Fed into the Z4c code, the leftover mismatch shrinks steadily as the grid is refined. Far away the solution shows exactly the total mass the energy inside implies (0.3%), and for a weak pulse that mass equals the pulse's energy, as it must (0.99998).</p>
 
 <h2 id="gatea">Gate A: the predictions, written down first</h2>
 <p>The plan requires the source model and the expected outcomes to be fixed <em>before</em> any science run, so that results cannot be reinterpreted afterwards. On 4 December 2026 Gate A was passed.</p>
