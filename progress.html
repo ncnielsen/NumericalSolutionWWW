@@ -38,7 +38,7 @@
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
-	<div class="stat"><b>133</b><span>automated tests passing (66 tensor library, 61 solver, 6 simulation)</span></div>
+	<div class="stat"><b>138</b><span>automated tests passing (66 tensor library, 62 solver, 10 simulation)</span></div>
 	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
 	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
 	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
@@ -51,7 +51,7 @@
 			<tr><td>M1 Grid and operators</td><td><span class="pill done">Done</span> Stencils, dissipation, parallel stepping, absorbing boundaries and interpolation onto spheres, all tested (G1&ndash;G5). Upwind stencils moved to M5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M2 Linear code</td><td><span class="pill done">Done</span> Maxwell and linearized gravity in flat space, tests L1, L4, L5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M3 Linear diagnostics</td><td><span class="pill done">Done</span> Energy and angular-momentum flow through spheres, a Poisson solver, consistent starting data; tests L2, L3, D1, D2.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-			<tr><td>M4 Phase B runs</td><td><span class="pill todo">Next</span> Run the protocol scans and test predictions P1&ndash;P6.</td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+			<tr><td>M4 Phase B runs</td><td><span class="pill wip">Running</span> Infrastructure done and tested (packet injection, gravity from interacting packets, frame-dragging probe); the protocol runs are in progress.</td><td>30%<div class="bar"><span style="width:30%"></span></div></td></tr>
 			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">Foundations</span> The ADM evolution with 1+log lapse and the fast path serve as template and reference. Upwind stencils belong here.</td><td>20%<div class="bar"><span style="width:20%"></span></div></td></tr>
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill wip">Foundations</span> Matter interface and its source term done and tested; field evolution remains.</td><td>25%<div class="bar"><span style="width:25%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill wip">Foundations</span> The Poisson solver exists and is tested; the full constraint solve remains.</td><td>10%<div class="bar"><span style="width:10%"></span></div></td></tr>
@@ -69,7 +69,7 @@
 		<tbody>
 			<tr><td><code>tensor-core</code></td><td>Tensor type and operations, metric and inverse, Enzyme derivatives, Christoffel symbols, covariant derivative, Riemann and Ricci tensors, Ricci scalar, Einstein tensor.</td><td class="num">66</td></tr>
 			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection; flat-space Maxwell and linearized gravity (the linear baseline) with driven currents and two radiating source models; a Poisson solver; energy and angular-momentum fluxes through spheres.</td><td class="num">61</td></tr>
-			<tr><td><code>simulation</code></td><td>Pump protocols: electromagnetic wave packets with exactly one-way starting data, and the rotating ring of emitters.</td><td class="num">6</td></tr>
+			<tr><td><code>simulation</code></td><td>Pump protocols: electromagnetic wave packets with exactly one-way starting data, and the rotating ring of emitters; the Phase B experiment (packets injected as they are fired, gravity from where packets interact, radiation and frame-dragging probes).</td><td class="num">10</td></tr>
 		</tbody>
 	</table>
 </div>
@@ -85,6 +85,8 @@
 	<li><strong>Scaling.</strong> The gravitational field grows with the square of the pulse amplitude, its radiated energy with the fourth power.</li>
 	<li><strong>Coherence needs overlap.</strong> Successive cycles can only reinforce each other's gravitational waves if their bursts overlap in time, which requires the firing pattern to repeat faster than light crosses the ring.</li>
 </ul>
+<h3>Two design decisions for running it</h3>
+<p>Sizing the first runs showed that placing the whole pulse train in the starting data needs a simulation box that grows with the train's duration: far too large. Instead, each emitter <em>injects</em> its pulses during the run, which Maxwell's linearity allows, so the box only has to contain the ring. And each emitter's pulses are evolved as a separate field, with gravity driven only by where pulses from different emitters overlap. This leaves out each pulse's own gravitational field, which simply travels with it, and keeps exactly the collective effect the hypotheses are about. It also removes spurious start-up radiation and stops pulses crossing a measurement sphere from polluting the readings.</p>
 <h3>Six predictions for Phase B</h3>
 <div class="table-responsive">
 	<table class="data">
