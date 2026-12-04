@@ -7,6 +7,11 @@ aws s3 cp ./privacy.html s3://numericalsolution.com/privacy.html --region eu-nor
 Deploying terms.html
 aws s3 cp ./terms.html s3://numericalsolution.com/terms.html --region eu-north-1
 
+Deploying the spacetime tornado project page and its documents
+aws s3 cp ./spacetime-tornado.html s3://numericalsolution.com/spacetime-tornado.html --region eu-north-1
+aws s3 cp ./papers/spacetime_tornado_plan.pdf s3://numericalsolution.com/papers/spacetime_tornado_plan.pdf --region eu-north-1
+aws s3 cp ./papers/spacetime_tornado.pdf s3://numericalsolution.com/papers/spacetime_tornado.pdf --region eu-north-1
+
 Invalidating the CloudFront cache (required - the S3 copy alone keeps serving
 the old page until the edge cache expires)
-aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths / /index.html /privacy.html /terms.html
+aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths / /index.html /privacy.html /terms.html /spacetime-tornado.html /papers/spacetime_tornado_plan.pdf /papers/spacetime_tornado.pdf
