@@ -3,499 +3,149 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Numerical Solution - Solving as opposed to selling</title>
-	<link rel="shortcut icon" href="img/favicon2.png">
-	<link rel="stylesheet" href="bootstrap-4.3.1-dist/css/bootstrap.min.css">
-	<link rel="stylesheet" href="indexstyle.css">
-	<link rel="stylesheet" href="css/animate.css">
-	<link rel="stylesheet" href="css/lightbox.css">
-	<link rel="stylesheet" href="css/owl.carousel.css">
-    <link rel="stylesheet" href="css/owl.theme.default.css">
-	<link rel="stylesheet" href="css/arrow.css">
-	<link rel="stylesheet" href="css/fixed.css">
-	<link rel="stylesheet" href="css/waypoints.css">
+	<title>Numerical Solution — Can spacetime be pumped?</title>
+	<meta name="description" content="An open research programme that builds solvers for Einstein's field equations from first principles to test one question: can a rotating ring of electromagnetic sources pump rotation into spacetime?">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon2.png">
+	<link rel="stylesheet" href="assets/site.css">
 </head>
-
-<body data-spy="scroll" data-target="#navbarResponsive">
-
-<!--- Start Home section -->
-<div id="home"> 
-
-<!--- Navigation -->
-<nav class="navbar navbar-expand-lg fixed-top">
-<div class="container-fluid">
-	<a class="navbar-brand" href="#"><img src="img/header_ns.png" alt=""></a>
-	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive">
-		<span class="custom-toggler-icon"><i class="fas fa-bars"></i></span>
-	</button>
-
-	<div class="collapse navbar-collapse" id="navbarResponsive">
-		<ul class="navbar-nav ml-auto">
-			<li class="nav-item">
-				<a class="nav-link" href="#home">Home</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#projects">Projects</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#mathematicalfoundation">Mathematical Foundation</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#principles">Principles</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#freeandopensource">Free and Open Source</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link" href="#contact">Contact</a>
-			</li>
-		</ul>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns2.png" alt="" width="38" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html" aria-current="page">Overview</a>
+			<a href="goal.html"><span class="num">1</span>Goal</a>
+			<a href="science.html"><span class="num">2</span>Science</a>
+			<a href="plan.html"><span class="num">3</span>Plan</a>
+			<a href="software.html"><span class="num">4</span>Software</a>
+			<a href="progress.html"><span class="num">5</span>Progress</a>
+			<a href="about.html">About</a>
+		</nav>
 	</div>
-</div>
+</header>
+<main>
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<div class="kicker">An open research programme in numerical relativity</div>
+			<h1>Can spacetime be pumped?</h1>
+			<p class="lead">A laser stores light between mirrors and builds up energy over time. We are asking whether the same can be done with spacetime itself: whether a ring of electromagnetic sources, switched in a rotating sequence, can pump rotation into spacetime and make it accumulate. To find out, we are building the software to simulate Einstein's field equations coupled to Maxwell's equations, from first principles and in the open.</p>
+			<div class="buttons">
+				<a class="btn btn-primary" href="goal.html">Start reading: the goal &rarr;</a>
+				<a class="btn btn-ghost" href="papers/spacetime_tornado_plan.pdf">Full research plan (PDF)</a>
+			</div>
+		</div>
+		<img class="hero-logo" src="img/ns2.png" alt="Numerical Solution logo" width="354" height="300">
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap">
+		<div class="kicker">The plan in five parts</div>
+		<h2>From a question to an answer</h2>
+		<p class="section-intro">The site follows the research plan. Each part builds on the one before, so it reads best in order.</p>
+		<div class="cards five">
+			<a class="card" href="goal.html"><span class="step">1</span><h3>The goal</h3><p>The idea of a &ldquo;spacetime pump&rdquo;, turned into four hypotheses that a simulation can confirm or refute.</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="science.html"><span class="step">2</span><h3>The science</h3><p>The equations, the orders of magnitude, and what known physics predicts for each hypothesis.</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="plan.html"><span class="step">3</span><h3>The research plan</h3><p>Five phases, each ending with a go/no-go gate, plus the lessons from our first attempt.</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="software.html"><span class="step">4</span><h3>The software</h3><p>The Rust libraries, the numerical methods, ten milestones and around thirty acceptance tests.</p><span class="more">Read &rarr;</span></a>
+			<a class="card accent" href="progress.html"><span class="step">5</span><h3>Progress</h3><p>What is built, what is measured, and what comes next.</p><span class="more">Read &rarr;</span></a>
+		</div>
+	</div>
+</section>
+
+<section class="section alt">
+	<div class="wrap">
+		<div class="kicker">The question</div>
+		<h2>Four hypotheses</h2>
+		<p class="section-intro">The idea is only useful if it can be tested. We split it into four claims, each with a different status under known physics.</p>
+		<div class="hyps">
+			<div class="hyp"><div class="tag">H1</div><h4>Interference</h4><p>Phased sources produce controllable, constructively interfering gravitational waves.</p><div class="expect yes">Expected to hold</div></div>
+			<div class="hyp"><div class="tag">H2</div><h4>Rotation</h4><p>Spacetime near the array acquires rotation (frame dragging).</p><div class="expect yes">Expected to hold, at a tiny scale</div></div>
+			<div class="hyp"><div class="tag">H3</div><h4>Accumulation</h4><p>Repeated pumping stores energy and angular momentum in spacetime beyond simple superposition.</p><div class="expect open">The open question</div></div>
+			<div class="hyp"><div class="tag">H4</div><h4>Practicality</h4><p>The effect is large enough to matter at energies we can produce.</p><div class="expect no">Only with a threshold effect</div></div>
+		</div>
+		<div class="callout blue">
+			<p><strong>The scale.</strong> A one-tesla magnetic field filling a cubic metre changes the geometry of spacetime by about one part in 10<sup>39</sup>. Effects beyond simple superposition are smaller still, unless there is a threshold. Measuring how the effect grows with source strength is the heart of the project, and a clear &ldquo;no&rdquo; is a valid result.</p>
+		</div>
+		<p><a href="goal.html">Read the full goal &rarr;</a> &nbsp;&middot;&nbsp; <a href="science.html">See the physics &rarr;</a></p>
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap">
+		<div class="kicker">Where we are</div>
+		<h2>Progress at a glance</h2>
+		<div class="stats">
+			<div class="stat"><b>105</b><span>automated tests passing</span></div>
+			<div class="stat"><b>~2&nbsp;&micro;s</b><span>per grid point per time step</span></div>
+			<div class="stat"><b>0.19%</b><span>wave reflection at the outer boundary</span></div>
+			<div class="stat"><b>M1</b><span>current milestone: grid and boundaries (70%)</span></div>
+		</div>
+		<div class="table-responsive">
+			<table class="data">
+				<thead><tr><th>Part of the plan</th><th>Status</th><th style="width:140px">Done</th></tr></thead>
+				<tbody>
+					<tr><td>Theory, estimates and criteria</td><td><span class="pill wip">In progress</span></td><td>70%<div class="bar"><span style="width:70%"></span></div></td></tr>
+					<tr><td>Grid, numerical operators, absorbing boundaries</td><td><span class="pill wip">In progress</span></td><td>70%<div class="bar"><span style="width:70%"></span></div></td></tr>
+					<tr><td>Linear baseline (Maxwell + linearized gravity)</td><td><span class="pill todo">Next</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+					<tr><td>Full nonlinear Einstein&ndash;Maxwell</td><td><span class="pill wip">Foundations</span></td><td>20%<div class="bar"><span style="width:20%"></span></div></td></tr>
+					<tr><td>Experiments and interpretation</td><td><span class="pill todo">Later</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p><a href="progress.html">Details, history and latest findings &rarr;</a></p>
+	</div>
+</section>
+
+<section class="section alt">
+	<div class="wrap">
+		<div class="kicker">Beyond this project</div>
+		<h2>The wider programme</h2>
+		<p class="section-intro">The spacetime question drives a longer-term effort: reusable, open software for simulating physics where geometry itself changes.</p>
+		<div class="cards">
+			<div class="card"><h3>Tensor calculus &amp; differentiation</h3><p>A Rust library for tensors and differential geometry, with exact derivatives through compiler-level automatic differentiation.</p></div>
+			<div class="card"><h3>Solvers for Einstein's equations</h3><p>3+1 evolution on 3D grids: fast, parallel, and checked against reference implementations and exact solutions.</p></div>
+			<div class="card"><h3>Compute on commodity hardware</h3><p>A planned platform for distributing large simulations across ordinary machines instead of supercomputers.</p></div>
+		</div>
+		<p style="margin-top:1.5rem"><a href="about.html">About the programme, our principles and how to get in touch &rarr;</a></p>
+	</div>
+</section>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="next" href="goal.html"><small>Next &rarr;</small>1. Goal</a>
 </nav>
-<!--- End Navigation -->
 
-<!--- Start Landing Page Image -->
-<div class="landing">
-	<div class="home-wrap">
-        <div class="home-inner">
-		</div>
-    </div>
-</div>
-<!--- End Landing Page Image -->
-
-<!--- Start Landing Page Caption -->
-<div class="caption text-center">
-	<div class="narrow">
-		<div class="os-animation" data-animation="bounceInDown" data-delay=".02s" style="padding-bottom: 0cm;">
-			<img src="img/ns2.png" class="img-fluid" alt="Numerical Solution">
-			<h1>Numerical Solution</h1>
-			<h3>For the passion of science and the promise of a better tomorrow</h3>
-		</div>
-	</div> <!-- End Narrow-->
-</div>
-<!--- End Landing Page Caption -->
-
-	<!--- Bouncing Down Arrow -->
-	<a class="down-arrow" href="#projects">
-		<div class="arrow bounce d-none d-md-block">
-			<i class="fas fa-angle-down" aria-hidden="true"></i>
-		</div>
-	</a>
-
-</div>
-<!--- End Home Section -->
-
-
-
-<!--- Start Projects Section -->
-<div id="projects" class="offset">
-
-<!--- Start Jumbotron -->
-<div class="jumbotron">
-<div class="project-narrow">
-
-	<div class="os-animation" data-animation="fadeInUp">
-		<h3 class="heading">Projects</h3>
-		<div class="heading-underline"></div>
-	</div>
-
-
-<!--- Start Projects Columns -->
-<div class="row justify-content-md-center">
-
-	<div class="col-sm-12 col-md-12 col-lg-12">
-	<div class="os-animation" data-animation="fadeInUp">
-		<div class="project-column text-center">
-			<h3>Automatic Differentiation and Tensor Calculus</h3>
- 			<p>
-				Differentiating a quantity with respect to some parameter is a basic component of any simulation. The mathematical definition of this operation, which relies on taking a limit is straightforward. But this definition falls short in three essential ways. 
-				<br><br>
-				Firstly, in order to be useful for simulation purposes, the definition needs a concrete implementation on a computer. In moving from a mathematical definition to algorithmic implementation, we necessarily must choose a form of discretization and thereby introduce errors - either algorithmic or floating-point rounding errors. We also have to consider performance so we can perform these calculations in a reasonable amount of time. Often this leads to a tradeoff between precision and performance.
-				<br><br>
-				Secondly, the definition works on scalar values. Of course, there are other definitions such a directional derivatives along a vector. But all of these definitions have a major shortfall in common. They yield different results in different coordinate systems. Take for example, the gradient of a scalar. It is a directional derivative that yields a vector which points in the direction of the steepest increase and the length of the vector represents the size of the increase. But the directional derivative is defined in terms of some unit-vectors, i and j, which in turn only exists in the context of some coordinate system, S. Hence the directional derivative is represented by some vector in S. But if you choose another coordinate system, S', then the directional derivative yields a different vector. Or more precisely, the components of the vector is different between, S and S', even though they are supposed to represent the same physical, unchanging and coordinate-independent vector quantity.
-				<br><br>
-				Lastly, we may think about algorithmic support for partitioning our problem domain so that we can run some form of divide and conquer strategy and compute our results on parallel processes. This requires some design choices that allows for partial calculation of derivatives and an interface that allows for combining partial results in order to continue calculation.
-				<br><br>
-				To address the first issue, we use automatic differentiation. Any expression is broken into its basic operations (+, -, *, /, ln, sqrt, exp, cos, sin, ...), whose derivatives are known exactly, and the chain rule combines them. This gives derivatives with no approximation error, only floating-point rounding. Reverse mode (adjoints) computes the derivative with respect to every parameter in a single backward pass, regardless of how many parameters there are.
-				<br><br>
-				The project started with our own Automatic Adjoint Differentiation (AAD) library, which recorded expressions in a tree at run time. We have since moved to <a href="https://enzyme.mit.edu" target="_blank" style="color: rgb(255, 72, 0)">Enzyme</a>, which differentiates code at the level of the LLVM compiler. Ordinary Rust functions on plain 64-bit numbers become differentiable without a run-time tape, at the full speed of compiled code. The original AAD library remains available but is no longer developed.
-				<br><br>
-				We now also use finite differences, but only where they belong. In a simulation on a grid, fields are known only at grid points, not as formulas, so spatial derivatives must be approximated. We use 2nd- and 4th-order stencils and verify the order of accuracy with automated convergence tests. Automatic differentiation is used wherever a quantity is given by an exact expression, for example in reference solutions and in derivatives of Christoffel symbols.
-				<br><br>
-				To address the second issue, the library <i>tensor-core</i> implements tensors of general rank together with the operations of differential geometry: the metric and its inverse, raising and lowering indices, contraction, Christoffel symbols, covariant derivatives, the Riemann and Ricci tensors, the Ricci scalar and the Einstein tensor. Every operation is covered by tests, 66 at the time of writing, including checks against known exact solutions such as the Schwarzschild metric.
-				<br><br>
-				To address the third issue, performance-critical code is written as flat arrays with no memory allocation per grid point and runs in parallel across all CPU cores. Each fast path is checked against a slower, readable tensor implementation that serves as its reference. Distributing a computation across machines is the subject of the compute-platform project below.
-				<br><br>
-				The software is MIT licensed and freely available on GitHub: <a href="https://github.com/ncnielsen/tensor" target="_blank" style="color: rgb(255, 72, 0)">Tensor calculus and solvers - software</a> and the earlier <a href="https://github.com/ncnielsen/automatic_adjoint_differentiation" target="_blank" style="color: rgb(255, 72, 0)">Automatic Adjoint Differentiation - software</a> (no longer developed). The roadmap is tracked in the associated GitHub project:
-				<a href="https://github.com/users/ncnielsen/projects/1/views/4" target="_blank" style="color: rgb(255, 72, 0)">project roadmap</a>
-				<br><br>
-				<br><br>
-				Sources and Further Reading:
-				<br><br>
-				The explanation above is necessarily brief and high-level. A full explanation would take several books and indeed there are plenty good books on these subjects.
-				<br>A particularly good book on Automatic Differentiation is "Evaluating Derivatives: Principles and Techniques of Algorithmic Differentiation" by Andreas Griewank and Andrea Walther.
-				<br>A good introduction to Tensors is "A Student's Guide to Vectors and Tensors" by Daniel Fleisch. It will help clarify exactly in what sense Tensors are coordinate-independent objects.
-				<br> More advanced Tensor concepts are covered in "Introduction to tensor analysis and the calculus of moving surfaces" by Pavel Grinfeld. Pavel is an incredibly clear writer and teacher and it is obvious that he has a deep understanding of the subject matter. He is also able resist the temptation to introduce unnecessary formalism making this book a breeze to read.
-			</p>
-		</div>
-	</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-6">
-	<div class="os-animation" data-animation="fadeInLeft">
-		<div class="project-column text-center">
-			<h3>Solvers for Einstein's Field Equations</h3>
-			<p>Einstein's field equations are a system of coupled, nonlinear partial differential equations (PDEs) for the geometry of spacetime. We solve them as an evolution problem: space is cut into slices, and each slice is evolved forward in time (the 3+1 or ADM formulation). The state on each slice is the spatial metric, the extrinsic curvature, and the gauge variables that describe how time and space coordinates advance.
-			<br><br>
-			The solver works on a uniform 3D grid with 2nd- or 4th-order finite differences, Runge&ndash;Kutta time stepping, Kreiss&ndash;Oliger dissipation to damp numerical noise, and absorbing outer boundaries that let gravitational waves leave the grid instead of reflecting. A generic matter interface couples any source of energy and momentum, such as an electromagnetic field, into the evolution. The equations are evaluated in parallel on all CPU cores with zero memory allocations per grid point; one time step costs about 2 microseconds per grid point.
-			<br><br>
-			Every part is checked by automated tests, 39 at the time of writing: convergence order, agreement with exact solutions, flat space staying exactly flat, and agreement between the fast solver and a slower reference implementation to 10<sup>-12</sup>. Next are a linearized-gravity solver, the more stable Z4c formulation, Maxwell's equations on curved spacetime, and initial data that satisfies Einstein's constraint equations. The design keeps scalability in mind, so the solvers can later be distributed across many machines on the compute platform described next.</p>
-		</div>
-	</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-6">
-	<div class="os-animation" data-animation="fadeInRight">
-		<div class="project-column text-center">
-			<h3>Scalable Compute Platform on Commodity Hardware</h3>
-			<p>We operate in the intersection between high performance computing and scientific computing. This project focuses on developing the software required to run simulations and perform large scale scientific computations and it will take full advantage of the distributed design of our PDE solvers as well as the support for partitioning in our AAD implementation. The output of this project is a software platform for distributed high performance computing and software strategies for partitioning large scale scientific computations.
-			<br><br>
-			Our distributed computing platform is designed to run on commodity hardware. It consists of compute nodes that run on each machine, an orchestration mechanism that is used to orchestrate the distribution of computation for a given simulation, and an administrative module that is used to configure clusters of nodes.
-			<br><br>
-			Our focus on commodity hardware is deliberate. It allows us to scale using readily available hardware rather than relying on specialized supercomputers. This not only reduces costs but also democratizes access to high-performance computing resources. This is in line with our philosophy to empower anyone to contribute to our shared efforts.				
-			</p>
-		</div>
-	</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-12">
-	<div class="os-animation" data-animation="fadeInUp">
-		<div class="project-column text-center">
-			<h3>Artificial spacetime manipulation - the spacetime tornado</h3>
-			<p>The tensor library and the solvers serve a concrete scientific goal: to find out whether spacetime can be set rotating by a ring of electromagnetic sources switched in a rotating sequence, a &ldquo;spacetime pump&rdquo; analogous to the pumping of a laser. The concept is explained at a high level in this <a target="_blank" href="./papers/spacetime_tornado.pdf" style="color: rgb(255, 72, 0)">paper</a>.
-			<br><br>
-			We have turned the idea into four testable hypotheses: that the sources produce controllable, constructively interfering gravitational waves (interference); that spacetime near the array acquires rotation, known as frame dragging (rotation); that repeated pumping stores energy and angular momentum in spacetime beyond simple superposition (accumulation); and that the effect is large enough to matter (practicality). Known physics predicts the first two, at an extremely small scale: a one-tesla magnetic field filling a cubic metre changes the geometry of spacetime by about one part in 10<sup>39</sup>. Accumulation is the genuinely open question, and answering it is what the simulations are for.
-			<br><br>
-			The research plan therefore first builds a linear baseline, then runs the full nonlinear Einstein&ndash;Maxwell equations at scaled amplitudes, and measures how the effect grows with source strength. Absorbing boundaries are essential: a box with reflecting walls acts as a mirror and would fake exactly the accumulation we are looking for. A clear negative answer is as valuable as a positive one.
-			<br><br>
-			Read the full description of the goal, the physics, the research and software plan, the test cases and the current progress on the <a href="./spacetime-tornado.html" style="color: rgb(255, 72, 0)">project page</a>, or download the detailed <a target="_blank" href="./papers/spacetime_tornado_plan.pdf" style="color: rgb(255, 72, 0)">research plan (PDF)</a>.</p>
-		</div>
-	</div>
-	</div>
-</div>
-<!--- End Projects Columns -->
-
-</div> <!--- End project-Narrow -->
-</div>
-<!--- End Jumbotron -->
-
-</div>
-<!--- End of projects Section -->
-
-
-
-
-
-
-
-
-<!--- Mathematical foundation section  -->
-<div id="mathematicalfoundation" class="offset">
-
-<!--- Start Fixed Background IMG Dark .-->
-<div class="fixed-background">
-
-<div class="row dark">
-
-	<div class="col-12 os-animation" data-animation="fadeInUp">
-		<h3 class="heading">Mathematical Foundation</h3>
-		<div class="heading-underline"></div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-12">
-		<div class="os-animation" data-animation="fadeInUp">
-			<div class="feature">
-				<h3>Tensor Calculus</h3>
-				<span class="fa-layers fa-4x">
-				<img src="solutions/tensor.png" style="width:130%" alt="">
-				</span>
-				<br><br>
-				<div class="quote-column"><i>“I admire the elegance of your method of computation; it must be nice to ride through these fields upon the horse of true mathematics while the like of us have to make our way laboriously on foot”</i><br><br>
-				- Albert Einstein in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</div>
-				<br><br>
-
-				<p class="lead">
-				
-				The laws of physics do not depend on the coordinate system in which you choose to represent them. Therefore, any mathematical expression that we use to represent relationships in physics should also be independent of the choice of coordinate system.
-				<br><br>
-				Tensors are independent of the choice of coordinate system. That is not to say that there is no coordinate system, only that Tensors are invariant under change of coordinate systems. Consequently, Tensors evaluate to the same result in all coordinate systems.
-				<br><br>
-				This is an extremely desirable property when working with scientific relationships and therefore, expressing relationships using Tensors is often the most natural way to express scientific relationships. Indeed, one of the central goals of Tensor calculus is to construct expressions that evaluate to the same result in all coordinate systems.
-				<br><br>
-				Many standard expressions in mathematics are expressed in forms that depend on the choice of coordinate system. For example, the gradient of a scalar function is often expressed using partial derivatives with respect to the coordinates. Therefore, this expression is not coordinate-independent and will change if the coordinate system is changed. But the gradient can be expressed as a Tensor operation in which case it will become coordinate-independent and will yield the same result regardless of the choice of coordinate system.
-				<br><br>
-				There are many good reasons for wanting to switch coordinate systems. For one, some coordinate systems are better suited for certain types of problems. For example, spherical coordinates are often used when dealing with problems that have spherical symmetry.
-				<br><br>
-				But more fundamentally, some expressions such as Einsteins Field equations describe relationships where the geometry itself is dynamic and changing. In such cases, there is no single coordinate system that can be used to express the relationships. Instead, the coordinate system must change along with the geometry. And then expressing relationships using Tensors is not just a convenience, it is a necessity.
-				<br><br>
-				Even when you are not directly working with changing geometries, expressing relationships using Tensors can greatly simplify the expressions. For example, Maxwells equations of electromagnetism can be expressed as a single Tensor equation in covariant form. This is much more concise and elegant than expressing the equations using the traditional vector calculus form which consists of four separate equations.
-				<br><br>
-				As a final motivation, consider the situation when you want to simulate Maxwells equations in or through gravitational fields in which case Tensors also become a necessity.
-				</p>
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
 			</div>
 		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; All software MIT licensed</div>
 	</div>
-
-<div> <!-- End of Row Dark -->
-
-
-	<div class="fixed-wrap">
-		<div id="fixed">
-		</div>
-	</div>
-
-</div>
-<!--- End Fixed Background IMG Dark -->
-
-
-
-</div>
-<!--- End of Mathematical foundation Section -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!--- Start Principles Section -->
-<div id="principles" class="offset">
-
-
-<!--- Start Jumbotron -->
-<div class="jumbotron">
-<div class="narrow">
-
-	<div class="os-animation" data-animation="fadeInUp">
-		<h3 class="heading">Principles</h3>
-		<div class="heading-underline"></div>
-	</div>
-
-<div class="row">
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInLeft">
-			<div class="pricing-column text-center">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/simulation.png" style="width:100%" alt="">
-				</span>
-				<h3>Uncompromising ambitions</h3>
-				<p>We aim to build state-of-the-art numerical methods to solve systems of equations and simulate dynamic aspects of those systems - accurately and in sufficient detail to achieve our ambitions. 
-					We are driven by the conviction that through rigorous scientific methodology, engineering excellence, and unwavering dedication, we can solve problems previously deemed intractable.
-					We embrace challenges that push the boundaries of what is known, and commit to the long-term vision required to achieve transformative breakthroughs.</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInUp">
-			<div class="pricing-column text-center">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/Science.png" style="width:100%" alt="">
-				</span>
-				<h3>Standing on the shoulders of giants</h3>
-				<p>We recognize the contributions of the scientific community throughout history and the hard work of the open source community. We make use of scientific contributions while we derive our solutions from first principles. We use software from license compatible sources, while recognizing that detailed and accurate simulations are paramount to our efforts, and engineering of our own software stack from the ground up, is necessary for the ambitions we aim to achieve.</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInRight">
-			<div class="pricing-column text-center">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/freepeople.png" style="width:120%" alt="">
-				</span>
-				<h3>Apolitical and driven by passion and curiosity</h3>
-				<p>Curiosity is the most fundamental driver of scientific progress and a bedrock of our civilization. We are engineers at our core, and we are focused on solving problems as opposed to selling products and services or dealing in political messaging. Science is a human endeavor, and it should be free and accessible to anyone. Anyone who wants to contribute to our common pursuit should be empowered to do so. </p>
-			</div>
-		</div>
-	</div>
-</div> <!--- End Row -->
-
-<div class="row">
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInLeft">
-			<div class="pricing-column text-center">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/digitalsovereiignty.png" style="width:100%" alt="">
-				</span>
-				<h3>Digital sovereignty</h3>
-				<p>We rely solely on free and open source software and tools in order to always maintain control over our processes and reduce exposure to potential attempts at coercion and economic or political pressure. This will help guarantee that our decisions are always driven by our ambitions and goals and unaffected by outside influence.</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInUp">
-			<div class="pricing-column text-center">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/ethical.png" style="width:120%" alt="">
-				</span>
-				<h3>Ethical responsibility</h3>
-				<p>Science and engineering are not value-neutral endeavors. We are deeply committed to ensuring that our work serves the needs of humanity and advances our collective flourishing. We recognize our responsibility to think critically about the broader impact of our innovations, to consider potential misuse, and to advocate for their principled application. Our commitment to ethical responsibility means we will always prioritize human welfare, dignity, and freedom over profit or political convenience.</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-4">
-		<div class="os-animation" data-animation="fadeInRight">
-			<div class="pricing-column text-center">
-				<span class="fa-layers fa-4x">
-					<img src="solutions/privacy.png" style="width:100%" alt="">
-				</span>
-				<h3>Privacy</h3>
-				<p>We believe that privacy is a fundamental right and that individuals should maintain control over their own data. We are committed to transparency in our data practices and will never sell, share, or exploit personal information. Your data is yours to own, and we support your right to access, modify, and delete information you share with us at any time.</p>
-			</div>
-		</div>
-	</div>
-
-</div> <!--- End Row -->
-
-</div> <!--- End Narrow -->
-</div>
-<!--- End Jumbotron -->
-
-
-</div>
-<!--- End of Principles Section -->
-
-
-<!--- Start technology stack  -->
-<div id="freeandopensource" class="offset">
-
-<!--- Start Fixed Background IMG Dark .-->
-<div class="fixed-background">
-
-<div class="row dark">
-
-	<div class="col-12 os-animation" data-animation="fadeInUp">
-		<h3 class="heading">Free and Open Source Software and Tools</h3>
-		<div class="heading-underline"></div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-6">
-		<div class="os-animation" data-animation="fadeInLeft">
-			<div class="feature">
-				<h3>Operating System</h3>
-				<span class="fa-layers fa-4x">
-				<img src="brands/GNULinux.png" style="width:130%" alt="">
-				</span>
-				<p class="lead">GNU/Linux is a popular free and open source operating system. We build on software from GNU and the Free Software Foundation and use Linux from the Debian family of distributions. This enables us to have full control of all aspects of the operating system and without binding ourselves to any particular commercial or political interests. We care about transparency and privacy and believe in the spread of free software as a tool to help facilitate these principles.
-				<br/>
-				<br/>
-				The Linux Kernel is owned by the Linux Foundation and the Linux Kernel is licensed under the GNU General Public License version 2. Many of the fundamental tools associated with GNU/Linux is maintained by the Free Software Foundation and are licensed under the GNU General Public License version 3. The Debian GNU/Linux distribution is managed by the Debian project. Debian is licensed in a manner consistent with the Debian Free Software Guidelines.</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="col-sm-12 col-md-12 col-lg-6">
-		<div class="os-animation" data-animation="fadeInRight">
-			<div class="feature">
-				<h3>Programming Language</h3>
-				<span class="fa-layers fa-4x">
-					<img src="brands/rust.png" style="width:100%" alt="">
-				</span>
-				<p class="lead">We are programming language agnostic and view programming languages as mere tools. But for practical reasons, we must focus on a set of tools and technologies which fit our philosophy and which can be used to create solutions to solve the types of problems we are aiming to solve.
-				<br/>
-				<br/>
-					The primary programming language for these efforts is Rust. This is because Rust is focused on high performance while providing advanced abstractions at minimal cost, as well as relative safety through a novel borrow-checker and enforcement of the RAII pattern across scares resources. It also provides excellent support for the functional style of programming which, in turn, lends itself well to scientific computations.
-				<br/>
-				<br/>
-				The Rust project is owned by the Rust Foundation, a nonprofit organization established to support the Rust programming language and its ecosystem, and the Rust compiler and standard library is dual licensed through the MIT and Apache 2.0 licenses making Rust highly license compatible and in line with our philosophy.</p>
-			</div>
-		</div>
-	</div>
-
-<div> <!-- End of Row Dark -->
-
-
-	<div class="fixed-wrap">
-		<div id="fixed">
-		</div>
-	</div>
-
-</div>
-<!--- End Fixed Background IMG Dark -->
-
-
-
-</div>
-<!--- End of technology stack Section -->
-
-
-<!--- Start Contact Section -->
-<div id="contact" class="offset">
-
-<footer>
-	<div class="row">
-	<div class="col-sm-12 col-md-12 col-lg-6">
-		<h3>Come join our efforts</h3>
-		<p>If you share our values and want to contribute or if you have questions or comments, feel free to contact us. You may use the email <a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a> to get in touch.</p>
-		<p>We respect your privacy and you may choose to encrypt your message by using our <a href="./key/ns.public.txt" target="_blank">public key</a> in conjunction with GnuPG before sending your email. Notice that the key rotates periodically, so please make sure you use the latest key at all times.
-			<br><br>
-			Obviously, if you require an encrypted response, please include a link to a public key of your own. In such cases, we will encrypt our response using your public key as well as digitally sign the response using our private key. The format will then be Your_Public_Key(NS_Private_Key(message)) -> Encrypted_Message. Your_public_key guarantees that only you can open it. NS_Private_Key guarantees that only we could have sent it. Then you may unlock the messages using Your_Private_Key( NS_Public_Key(Encrypted_Message)) -> message.
-			<br><br>
-			You can find more information about GnuPG and how to use it at the following location:
-			<a href="https://www.gnupg.org/index.html" target="_blank">Gnu Privacy Guard</a>
-			
-		</p>
-	</div>
-
-	<hr class="socket">
-	<a class="navbar-brand" href="#"><img src="img/header_ns.png" alt="">Numerical Solution <script type="text/javascript">var year = new Date();document.write(year.getFullYear());</script></a>
-	<a href="./privacy.html">Privacy Policy</a>
-	<a href="./terms.html">Terms of Service</a>
-
-
-</div> <!--- End of Row -->
-</footer> <!--- End of Footer -->
-
-</div>
-<!--- End Contact Section -->
-
-<!--- Top Scroll -->
-<a href="#home" class="top-scroll">
-	<i class="fas fa-angle-up"></i>
-</a>
-<!--- End of Top Scroll -->
-
-<!--- Script Source Files -->
-<script src="js/jquery-3.3.1.min.js"></script>
-<script src="bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
-<script src="https://use.fontawesome.com/releases/v5.6.3/js/all.js"></script>
-<script src="js/custom.js"></script>
-<script src="js/jquery.waypoints.min.js"></script>
-<script src="js/waypoints.js"></script>
-<script src="js/lightbox.js"></script>
-<script src="js/owl.carousel.js"></script>
-<script src="js/jquery.counterup.js"></script>
-<script src="js/validator.js"></script>
-<script src="js/contact.js"></script>
-<!--- End of Script Source Files -->
+</footer>
 
 </body>
 </html>

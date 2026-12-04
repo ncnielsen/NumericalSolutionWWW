@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>About — Numerical Solution</title>
+	<meta name="description" content="About Numerical Solution: the wider research programme, our principles, the free and open-source tools we build on, and how to get in touch.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon2.png">
+	<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns2.png" alt="" width="38" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Overview</a>
+			<a href="goal.html"><span class="num">1</span>Goal</a>
+			<a href="science.html"><span class="num">2</span>Science</a>
+			<a href="plan.html"><span class="num">3</span>Plan</a>
+			<a href="software.html"><span class="num">4</span>Software</a>
+			<a href="progress.html"><span class="num">5</span>Progress</a>
+			<a href="about.html" aria-current="page">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">About</div>
+		<h1>About Numerical Solution</h1>
+		<p class="lead">The wider programme behind the spacetime question, the principles we work by, and how to get involved.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#programme">The wider programme</a></li><li><a href="#principles">Principles</a></li><li><a href="#open">Free and open source</a></li><li><a href="#contact">Contact</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="programme">The wider programme</h2>
+<p>The spacetime question is the driving application of a longer-term effort: open, reusable software for simulating physics in which geometry itself changes. It has four parts, each building on the one before.</p>
+<div class="cards two">
+	<div class="card"><h3>1. Tensor calculus and differentiation</h3><p>Coordinate-independent mathematics with exact derivatives. <code>tensor-core</code> is in place and tested; see <a href="software.html#tensors">the software</a>.</p></div>
+	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>3+1 evolution on 3D grids, absorbing boundaries, matter coupling. Under active development; see <a href="progress.html">progress</a>.</p></div>
+	<div class="card"><h3>3. Compute on commodity hardware</h3><p>A platform that spreads large simulations across ordinary machines: compute nodes, an orchestrator that distributes the work, and tools to configure clusters. Planned once the solvers need more than one machine.</p></div>
+	<div class="card accent"><h3>4. The spacetime tornado</h3><p>The scientific question that sets the requirements for everything above. Start with <a href="goal.html">the goal</a>.</p></div>
+</div>
+<p>The focus on commodity hardware is deliberate. Scaling on readily available machines instead of specialised supercomputers lowers costs and lets anyone contribute.</p>
+
+<h2 id="principles">Principles</h2>
+<div class="cards">
+	<div class="card"><h3>Ambitious, rigorous</h3><p>We aim for state-of-the-art numerical methods, accurate enough for the questions we ask, and we take on problems that need long-term commitment.</p></div>
+	<div class="card"><h3>On the shoulders of giants</h3><p>We build on the work of the scientific and open-source communities, derive our solutions from first principles, and write our own stack where accuracy demands it.</p></div>
+	<div class="card"><h3>Curiosity first</h3><p>We are engineers at heart: focused on solving problems rather than selling products or political messages. Science should be open to anyone who wants to contribute.</p></div>
+	<div class="card"><h3>Digital sovereignty</h3><p>We rely only on free and open-source software and tools, so that our work stays under our own control and free from outside pressure.</p></div>
+	<div class="card"><h3>Ethical responsibility</h3><p>Science and engineering are not value-neutral. We consider the wider impact of our work and put human welfare, dignity and freedom ahead of profit or convenience.</p></div>
+	<div class="card"><h3>Privacy</h3><p>Privacy is a fundamental right. We never sell or exploit personal information. This website loads no trackers, no web fonts and no third-party scripts.</p></div>
+</div>
+
+<h2 id="open">Free and open source</h2>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Tool</th><th>Why we use it</th><th>License</th></tr></thead>
+		<tbody>
+			<tr><td><strong>GNU/Linux</strong> (Debian family)</td><td>Full control of the operating system, without binding ourselves to commercial or political interests.</td><td>GPL (kernel GPLv2, GNU tools GPLv3), Debian Free Software Guidelines</td></tr>
+			<tr><td><strong>Rust</strong></td><td>High performance with abstractions at little cost, memory safety through the borrow checker, and good support for a functional style that suits scientific computing.</td><td>MIT / Apache 2.0</td></tr>
+			<tr><td><strong>Enzyme</strong> and <strong>LLVM</strong></td><td>Automatic differentiation of compiled code at full speed.</td><td>Apache 2.0 with LLVM exception</td></tr>
+			<tr><td><strong>Our own code</strong></td><td>Tensor library, solvers and simulation, developed in the open on <a href="https://github.com/ncnielsen/tensor">GitHub</a>.</td><td>MIT</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>We see programming languages as tools rather than identities; these are the ones that best fit the problems we are solving and the way we want to work.</p>
+
+<h2 id="contact">Contact</h2>
+<p>If you share our values and want to contribute, or have questions or comments, write to <a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a>.</p>
+<h3>Encrypted email</h3>
+<p>You can encrypt your message with our <a href="key/ns.public.txt">public GPG key</a> before sending it. The key rotates periodically, so always use the latest version from this site. If you want an encrypted reply, include a link to your own public key: we will encrypt the reply with your key and sign it with ours, so that only you can read it and you can verify that it came from us. More about GnuPG at <a href="https://www.gnupg.org/">gnupg.org</a>.</p>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="progress.html"><small>&larr; Previous</small>5. Progress</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; All software MIT licensed</div>
+	</div>
+</footer>
+
+</body>
+</html>

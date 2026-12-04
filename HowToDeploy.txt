@@ -1,17 +1,29 @@
-Deploying index.html
-aws s3 cp ./index.html s3://numericalsolution.com/index.html --region eu-north-1
+Deploying the site
+==================
 
-Deploying privacy.html
-aws s3 cp ./privacy.html s3://numericalsolution.com/privacy.html --region eu-north-1
+The site is plain static HTML with one stylesheet (assets/site.css); there is
+no build step. Pages, in reading order:
 
-Deploying terms.html
-aws s3 cp ./terms.html s3://numericalsolution.com/terms.html --region eu-north-1
+  index.html  goal.html  science.html  plan.html  software.html  progress.html  about.html
+  privacy.html  terms.html                (legal pages, linked from the Google OAuth app)
+  spacetime-tornado.html                  (redirect stub for the old project page URL)
 
-Deploying the spacetime tornado project page and its documents
-aws s3 cp ./spacetime-tornado.html s3://numericalsolution.com/spacetime-tornado.html --region eu-north-1
+Upload pages, stylesheet, images and documents:
+
+for f in index goal science plan software progress about privacy terms spacetime-tornado; do
+  aws s3 cp ./$f.html s3://numericalsolution.com/$f.html --region eu-north-1
+done
+aws s3 cp ./assets/site.css s3://numericalsolution.com/assets/site.css --region eu-north-1
+aws s3 cp ./img/ns2.png s3://numericalsolution.com/img/ns2.png --region eu-north-1
+aws s3 cp ./img/favicon2.png s3://numericalsolution.com/img/favicon2.png --region eu-north-1
 aws s3 cp ./papers/spacetime_tornado_plan.pdf s3://numericalsolution.com/papers/spacetime_tornado_plan.pdf --region eu-north-1
 aws s3 cp ./papers/spacetime_tornado.pdf s3://numericalsolution.com/papers/spacetime_tornado.pdf --region eu-north-1
+aws s3 cp ./key/ns.public.txt s3://numericalsolution.com/key/ns.public.txt --region eu-north-1
 
 Invalidating the CloudFront cache (required - the S3 copy alone keeps serving
 the old page until the edge cache expires)
-aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths / /index.html /privacy.html /terms.html /spacetime-tornado.html /papers/spacetime_tornado_plan.pdf /papers/spacetime_tornado.pdf
+aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths "/*"
+
+Old files from the previous design (bootstrap-4.3.1-dist/, css/, js/,
+indexstyle.css, solutions/, brands/) are no longer referenced. They can stay
+in the bucket harmlessly, or be removed with aws s3 rm --recursive.

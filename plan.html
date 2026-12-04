@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>3. The research plan — Numerical Solution</title>
+	<meta name="description" content="Five research phases with go/no-go gates, the choice of source model, and the lessons from the first attempt at simulating the spacetime tornado.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon2.png">
+	<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns2.png" alt="" width="38" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Overview</a>
+			<a href="goal.html"><span class="num">1</span>Goal</a>
+			<a href="science.html"><span class="num">2</span>Science</a>
+			<a href="plan.html" aria-current="page"><span class="num">3</span>Plan</a>
+			<a href="software.html"><span class="num">4</span>Software</a>
+			<a href="progress.html"><span class="num">5</span>Progress</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Part 3 of 5</div>
+		<h1>The research plan</h1>
+		<p class="lead">Five phases, each ending with a decision made on evidence, and why the plan looks the way it does.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#lessons">Lessons from the first attempt</a></li><li><a href="#overview">Five phases</a></li><li><a href="#a">A — Theory</a></li><li><a href="#b">B — Linear baseline</a></li><li><a href="#c">C — Nonlinear validation</a></li><li><a href="#d">D — Pump experiments</a></li><li><a href="#e">E — Interpretation</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="lessons">Lessons from the first attempt</h2>
+<p>The first simulation plan prescribed the electromagnetic field of magnetic flux tubes arranged on a ring and switched them on one at a time. It fed their energy into the plain ADM equations with the simplest gauge, flat initial data and fixed boundary cells. Reviewing that plan against the goal is what shaped the current one:</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Aspect</th><th>Finding</th><th>Verdict</th></tr></thead>
+		<tbody>
+			<tr><td>Definition of success</td><td>No measurable meaning for &ldquo;tornado&rdquo; or &ldquo;accumulation&rdquo;, and no pass/fail criterion. A run would produce numbers but answer nothing.</td><td class="v-bad">Missing &mdash; critical</td></tr>
+			<tr><td>Maxwell's equations</td><td>The field was prescribed, never evolved: no propagation, no radiation, no back-reaction from gravity.</td><td class="v-bad">Missing &mdash; critical</td></tr>
+			<tr><td>Conservation</td><td>Switching a prescribed field on and off violates energy&ndash;momentum conservation, so Einstein's equations have no solution.</td><td class="v-bad">Inconsistent &mdash; critical</td></tr>
+			<tr><td>Choice of source</td><td>Static flux tubes don't radiate while on; the only gravitational signal would come from the unphysical on/off jumps.</td><td class="v-bad">Poor fit</td></tr>
+			<tr><td>Initial data</td><td>Flat space with nonzero energy density violates the Hamiltonian constraint from the first step.</td><td class="v-bad">Inconsistent</td></tr>
+			<tr><td>Boundaries</td><td>Fixed boundary cells reflect everything, turning the box into a cavity: the mirror trap. A false positive was likely.</td><td class="v-bad">Critical risk</td></tr>
+			<tr><td>Formulation and gauge</td><td>Plain ADM lets errors grow; geodesic slicing forms coordinate singularities.</td><td class="v-bad">Not viable long-term</td></tr>
+			<tr><td>Amplitude</td><td>Physical amplitudes are below double precision, and there was no scaling strategy.</td><td class="v-bad">Missing</td></tr>
+			<tr><td>Linear baseline</td><td>Without one, nothing can be attributed to nonlinearity, which is exactly what H3 is about.</td><td class="v-bad">Missing &mdash; critical</td></tr>
+			<tr><td>Architecture and numerics</td><td>Clean layering, a generic matter interface, 4th-order stencils, dissipation, a fast parallel evaluation, test-first development.</td><td class="v-good">Keep</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>The engineering was sound and carries over. The physics model and the experiment design were replaced.</p>
+
+<h2 id="overview">Five phases</h2>
+<p>Each phase ends with a <strong>gate</strong>: a decision that must be made on evidence before any further effort is spent.</p>
+<div class="phases">
+	<div class="phase"><b>A</b>Theory &amp; estimates</div>
+	<div class="phase"><b>B</b>Linear baseline</div>
+	<div class="phase"><b>C</b>Nonlinear validation</div>
+	<div class="phase"><b>D</b>Pump experiments</div>
+	<div class="phase"><b>E</b>Interpretation</div>
+</div>
+
+<h2 id="a">Phase A &mdash; Theory and estimates</h2>
+<ul>
+	<li>Fix the hypotheses, the measured quantities and the pass/fail criteria. These are set out in <a href="goal.html">part 1</a> and <a href="science.html">part 2</a>.</li>
+	<li><strong>Choose the source model.</strong> The primary model is the source-free Einstein&ndash;Maxwell system. The emitters on the ring are represented by the electromagnetic pulses they emit, placed in the starting data as a train of phased, circularly polarised pulses at increasing distances, so that they arrive at the centre one after another. This is a time-sequenced pump that conserves energy exactly and needs no model of the emitter hardware. A secondary model drives antennas with currents and includes the mechanical stresses that keep energy and momentum conserved.</li>
+	<li>Compute the analytic predictions (quadrupole formula) for each protocol. They become the targets for Phase B.</li>
+</ul>
+<p><span class="gate">Gate A</span> Definitions and predictions are written down before any simulation is run.</p>
+
+<h2 id="b">Phase B &mdash; Linear baseline</h2>
+<ul>
+	<li>Solve Maxwell's equations in flat space together with linearized gravity for every protocol. This is cheap, exactly linear, and works at any amplitude, including physical ones.</li>
+	<li>Measure radiation patterns and their rotational content (H1); energy and angular-momentum flow; frame dragging near the axis (H2); and the storage under repeated pumping, <span class="m">&#x1D4AE;<sub>1</sub>(<i>t</i>)</span>.</li>
+	<li>Optionally, compute the second-order correction directly from the first-order fields. This predicts the nonlinear coefficient <span class="m"><i>Q</i><sub>2</sub></span> independently of the full code.</li>
+</ul>
+<p><span class="gate">Gate B</span> H1 and H2 are confirmed or refuted at linear order, and the linear storage is known. If it falls back to zero after pumping, the only remaining question is the nonlinear part.</p>
+
+<h2 id="c">Phase C &mdash; Nonlinear validation</h2>
+<ul>
+	<li>Evolve the full Einstein&ndash;Maxwell system: Z4c (or BSSN), 1+log lapse, Gamma-driver shift, absorbing boundaries, and starting data that satisfies the constraint equations.</li>
+	<li>Validate on standard test problems from the numerical-relativity literature, on electromagnetic waves in flat space, and in the small-amplitude limit, where the full code must reproduce the linear code.</li>
+</ul>
+<p><span class="gate">Gate C</span> The code converges at its design order, the constraints converge to zero, and small-amplitude results match Phase B within error bars. No science run is trusted before this.</p>
+
+<h2 id="d">Phase D &mdash; Pump experiments</h2>
+<ul>
+	<li>For each protocol, scan the amplitude <span class="m">&epsilon;</span> &isin; {10<sup>&minus;6</sup>, 10<sup>&minus;4</sup>, 10<sup>&minus;3</sup>, 10<sup>&minus;2</sup>, 3&middot;10<sup>&minus;2</sup>, 10<sup>&minus;1</sup>}, together with the number of pump cycles, the rotational mode and the frequency relative to the light-crossing time of the ring.</li>
+	<li>Run every point at three resolutions and two box sizes. Report the nonlinear excess <span class="m">&Delta;(&epsilon;)</span> with error bars, and the storage during and after pumping.</li>
+	<li>Look specifically for behaviour that does not scale smoothly: thresholds, growth rates that change sign, trapped long-lived modes.</li>
+</ul>
+<p><span class="gate">Gate D</span> For every protocol tested, H3 is supported, refuted, or bounded by an upper limit.</p>
+
+<h2 id="e">Phase E &mdash; Interpretation</h2>
+<ul>
+	<li>Extrapolate to physical amplitudes using the fitted linear and quadratic coefficients, or the threshold if one is found. Translate the result into energies, field strengths and frame-dragging rates in ordinary units.</li>
+	<li>Publish the result, positive or negative, as an update to the original article.</li>
+</ul>
+<div class="callout blue">
+	<p>The order matters. The linear baseline (B) comes before the expensive nonlinear code (C), because it answers two of the four hypotheses cheaply and provides the reference every later result is measured against.</p>
+</div>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="science.html"><small>&larr; Previous</small>2. Science</a>
+	<a class="next" href="software.html"><small>Next &rarr;</small>4. Software</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; All software MIT licensed</div>
+	</div>
+</footer>
+
+</body>
+</html>

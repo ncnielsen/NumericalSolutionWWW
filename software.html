@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>4. The software — Numerical Solution</title>
+	<meta name="description" content="The open-source Rust software behind the spacetime tornado project: tensor calculus, automatic differentiation, numerical methods, architecture, milestones and acceptance tests.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon2.png">
+	<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns2.png" alt="" width="38" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Overview</a>
+			<a href="goal.html"><span class="num">1</span>Goal</a>
+			<a href="science.html"><span class="num">2</span>Science</a>
+			<a href="plan.html"><span class="num">3</span>Plan</a>
+			<a href="software.html" aria-current="page"><span class="num">4</span>Software</a>
+			<a href="progress.html"><span class="num">5</span>Progress</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Part 4 of 5</div>
+		<h1>The software</h1>
+		<p class="lead">Open-source Rust libraries built from first principles, with every result checked by an automated test.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerics">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#conventions">Engineering rules</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#tests">Acceptance tests</a></li><li><a href="#budget">Compute budget</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="tensors">Why tensors</h2>
+<blockquote>&ldquo;I admire the elegance of your method of computation; it must be nice to ride through these fields upon the horse of true mathematics while the like of us have to make our way laboriously on foot.&rdquo;<footer>Albert Einstein, in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</footer></blockquote>
+<p>The laws of physics do not depend on the coordinates used to describe them, so the mathematics that expresses them shouldn't either. Tensors have exactly this property: a tensor equation that holds in one coordinate system holds in all of them. For most problems this is a convenience. For Einstein's equations it is a necessity, because the geometry itself changes as the simulation runs, and no single fixed coordinate system can describe it.</p>
+<p>Our library <code>tensor-core</code> implements tensors of general rank together with the operations of differential geometry: the metric and its inverse, raising and lowering indices, contraction, Christoffel symbols, covariant derivatives, and the Riemann, Ricci and Einstein tensors. It is tested against exact solutions such as the Schwarzschild black hole.</p>
+
+<h2 id="derivatives">Derivatives</h2>
+<p>Every simulation is built on derivatives, and two different tools are used, each where it belongs.</p>
+<h3>Automatic differentiation for formulas</h3>
+<p>When a quantity is given by an exact formula, we use automatic differentiation. Any expression is broken into basic operations whose derivatives are known exactly, and the chain rule combines them. There is no approximation error, only floating-point rounding. The project began with our own automatic adjoint differentiation (AAD) library, which recorded expressions at run time. It now uses <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates compiled code inside the LLVM compiler: ordinary Rust functions on plain 64-bit numbers become differentiable at full compiled speed, with no run-time bookkeeping. The original AAD library remains available but is no longer developed.</p>
+<h3>Finite differences for grid fields</h3>
+<p>In a simulation, fields are known only at grid points, not as formulas, so spatial derivatives must be approximated from neighbouring values. We use 2nd- and 4th-order central stencils and check their accuracy with automated convergence tests: halving the grid spacing must reduce the error by the predicted factor.</p>
+
+<h2 id="numerics">Numerical methods</h2>
+<ul>
+	<li><strong>Grid:</strong> uniform 3D grid, with a 3-cell boundary zone on every face.</li>
+	<li><strong>Spatial derivatives:</strong> 2nd- or 4th-order finite differences; Christoffel-symbol derivatives either by differencing or analytically via the chain rule.</li>
+	<li><strong>Time stepping:</strong> 4th-order Runge&ndash;Kutta (method of lines), with matter recomputed at every sub-step.</li>
+	<li><strong>Dissipation:</strong> 6th-order Kreiss&ndash;Oliger dissipation, which damps grid-scale noise without affecting the smooth solution.</li>
+	<li><strong>Outer boundary:</strong> Sommerfeld radiative condition, so that outgoing waves leave the grid instead of reflecting (see <a href="progress.html#findings">latest findings</a>).</li>
+	<li><strong>Formulation:</strong> ADM today, as a reference; Z4c with 1+log lapse and Gamma-driver shift for production.</li>
+	<li><strong>Initial data:</strong> the conformal method, solving the constraint equations as nonlinear elliptic equations.</li>
+</ul>
+
+<h2 id="architecture">Architecture</h2>
+<p>Three layers, each depending only on the one below:</p>
+<div class="stack">
+	<div><code>simulation</code> &mdash; physics of the experiment: pump protocols, the scan runner, output, checkpoints</div>
+	<div class="arrow">&darr; uses</div>
+	<div><code>solver</code> &mdash; numerics: grids, finite differences, evolution equations, boundaries, initial data, diagnostics</div>
+	<div class="arrow">&darr; uses</div>
+	<div><code>tensor-core</code> &mdash; mathematics: tensors, metric, curvature, automatic differentiation</div>
+</div>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
+		<tbody>
+			<tr><td><code>tensor-core</code></td><td>Tensor algebra, metric, Christoffel symbols, Riemann/Ricci/Einstein tensors, Enzyme derivatives. Kept as the reference implementation.</td></tr>
+			<tr><td><code>solver::grid</code></td><td>Grid storage, stencils, dissipation, Runge&ndash;Kutta stepping, interpolation onto spheres.</td></tr>
+			<tr><td><code>solver::boundary</code></td><td>Sommerfeld radiative outer boundary for any field on the grid.</td></tr>
+			<tr><td><code>solver::linear</code></td><td>Flat-space Maxwell and linearized gravity for the Phase B baseline.</td></tr>
+			<tr><td><code>solver::z4c</code></td><td>Z4c/BSSN evolution with matter sources and evolving gauge; ADM remains as reference.</td></tr>
+			<tr><td><code>solver::maxwell</code></td><td>Maxwell's equations on the curved slice, producing the matter source terms.</td></tr>
+			<tr><td><code>solver::initial_data</code></td><td>Constraint-satisfying Einstein&ndash;Maxwell starting data.</td></tr>
+			<tr><td><code>solver::diagnostics</code></td><td>Constraint norms, <span class="m">&Psi;<sub>4</sub></span> and its modes, gravitational angular momentum, fluxes, frame dragging, energy budget.</td></tr>
+			<tr><td><code>simulation</code></td><td>Pump protocols, configuration-driven amplitude scans, output and restart.</td></tr>
+		</tbody>
+	</table>
+</div>
+
+<h2 id="conventions">Engineering rules</h2>
+<ul>
+	<li><strong>Rust and plain 64-bit arithmetic</strong> throughout.</li>
+	<li><strong>No memory allocation per grid point</strong> in hot loops: flat arrays and per-thread scratch buffers, parallelised over all cores with Rayon.</li>
+	<li><strong>Every fast path has a slow twin.</strong> The readable tensor implementation is kept as a test oracle, and the fast version must agree with it to 10<sup>&minus;12</sup>.</li>
+	<li><strong>Test first.</strong> A feature is done when its acceptance test passes, including the measured convergence order.</li>
+	<li><strong>Store deviations from flat space</strong> where possible, to keep precision at small amplitudes.</li>
+	<li><strong>MIT licensed</strong> and developed in the open.</li>
+</ul>
+
+<h2 id="milestones">Milestones</h2>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>ID</th><th>Milestone</th><th>Done when</th></tr></thead>
+		<tbody>
+			<tr><td>M1</td><td>Grid and operators</td><td>Stencils, dissipation, Sommerfeld boundaries, interpolation onto spheres; tests G1&ndash;G5 pass.</td></tr>
+			<tr><td>M2</td><td>Linear Maxwell and linearized gravity</td><td>L1&ndash;L5 pass; the gauge condition drift converges to zero.</td></tr>
+			<tr><td>M3</td><td>Linear diagnostics</td><td>Fluxes through spheres and angular momentum; D1, D2 pass.</td></tr>
+			<tr><td>M4</td><td>Phase B science runs</td><td>Linear results for every protocol, with convergence evidence.</td></tr>
+			<tr><td>M5</td><td>Z4c/BSSN with matter and evolving gauge</td><td>Z1&ndash;Z5 pass; agrees with the ADM reference on short runs.</td></tr>
+			<tr><td>M6</td><td>Maxwell coupled to gravity</td><td>E1&ndash;E3 pass.</td></tr>
+			<tr><td>M7</td><td>Constraint-satisfying initial data</td><td>I1&ndash;I3 pass.</td></tr>
+			<tr><td>M8</td><td>Nonlinear diagnostics</td><td>D3&ndash;D6 pass.</td></tr>
+			<tr><td>M9</td><td>Pump protocols, runner, scans</td><td>R1&ndash;R3 pass; a full scan point runs from a configuration file.</td></tr>
+			<tr><td>M10</td><td>Phase C and D science runs</td><td>X1&ndash;X3 pass; nonlinear excess reported with error bars.</td></tr>
+		</tbody>
+	</table>
+</div>
+
+<h2 id="tests">Acceptance tests</h2>
+<p>Convergence tests use at least three resolutions and must show the design order to within &plusmn;0.3.</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>ID</th><th>Test</th><th>Acceptance criterion</th></tr></thead>
+		<tbody>
+			<tr class="group"><td colspan="3">Grid and operators</td></tr>
+			<tr><td>G1</td><td>Derivatives of smooth fields</td><td>Order 2 or 4 as designed</td></tr>
+			<tr><td>G2</td><td>Mixed second derivatives</td><td>Order 2 or 4 as designed</td></tr>
+			<tr><td>G3</td><td>Dissipation on a grid-scale mode</td><td>Damped by the predicted factor; smooth modes unaffected</td></tr>
+			<tr><td>G4</td><td>Outgoing spherical pulse through the outer boundary</td><td>Reflection below 1% at the coarsest resolution, falling with resolution</td></tr>
+			<tr><td>G5</td><td>Interpolation onto a sphere</td><td>Integrals of spherical harmonics exact to interpolation order</td></tr>
+			<tr class="group"><td colspan="3">Linear physics</td></tr>
+			<tr><td>L1</td><td>Maxwell plane wave</td><td>Matches the exact solution at design order</td></tr>
+			<tr><td>L2</td><td>Oscillating electric dipole</td><td>Radiated power matches Larmor's formula within 2%</td></tr>
+			<tr><td>L3</td><td>Rotating mass quadrupole</td><td>Radiated energy and angular momentum match the quadrupole formula within 2%</td></tr>
+			<tr><td>L4</td><td>Superposition</td><td>Sum of two runs equals the combined run to round-off</td></tr>
+			<tr><td>L5</td><td>Gauge condition</td><td>Drift converges to zero for conserved sources</td></tr>
+			<tr class="group"><td colspan="3">Nonlinear evolution</td></tr>
+			<tr><td>Z1</td><td>Flat space with tiny random noise</td><td>No exponential growth over 1000 crossing times</td></tr>
+			<tr><td>Z2</td><td>Standard linear-wave test problem</td><td>Design-order convergence against the exact solution</td></tr>
+			<tr><td>Z3</td><td>Standard gauge-wave test problem</td><td>Stable and convergent over 100 crossing times</td></tr>
+			<tr><td>Z4</td><td>Small-amplitude Teukolsky wave</td><td><span class="m">&Psi;<sub>4</sub></span> matches the analytic solution</td></tr>
+			<tr><td>Z5</td><td>Fast vs. reference evaluation</td><td>Agree to 10<sup>&minus;12</sup></td></tr>
+			<tr class="group"><td colspan="3">Electromagnetism on curved space</td></tr>
+			<tr><td>E1</td><td>Electromagnetic wave on a flat slice</td><td>Equals the linear code to round-off</td></tr>
+			<tr><td>E2</td><td>Divergence constraints</td><td>Converge to zero</td></tr>
+			<tr><td>E3</td><td>Energy, momentum and stress of the field</td><td>Match the closed-form expressions</td></tr>
+			<tr class="group"><td colspan="3">Initial data</td></tr>
+			<tr><td>I1</td><td>Constraint residual</td><td>Converges at design order</td></tr>
+			<tr><td>I2</td><td>Weak-field limit</td><td>Matches the Newtonian potential to second order</td></tr>
+			<tr><td>I3</td><td>Spinning test data</td><td>Measured angular momentum equals the input</td></tr>
+			<tr class="group"><td colspan="3">Diagnostics</td></tr>
+			<tr><td>D1</td><td>Energy balance (linear)</td><td>Injected = stored + radiated, to truncation error</td></tr>
+			<tr><td>D2</td><td>Angular-momentum balance (linear)</td><td>Same balance for angular momentum</td></tr>
+			<tr><td>D3</td><td>Radiation extraction</td><td>Teukolsky-wave modes correct; independent of extraction radius</td></tr>
+			<tr><td>D4</td><td>Mass of a black hole</td><td>Schwarzschild data recovers its mass</td></tr>
+			<tr><td>D5</td><td>Angular momentum</td><td>Spinning data recovers its angular momentum</td></tr>
+			<tr><td>D6</td><td>Nonlinear energy budget</td><td>Balance closes to truncation error</td></tr>
+			<tr class="group"><td colspan="3">Runner</td></tr>
+			<tr><td>R1</td><td>Configuration round trip</td><td>Parse, write and re-parse give the same configuration</td></tr>
+			<tr><td>R2</td><td>Checkpoint and restart</td><td>Restarted run bitwise identical to an uninterrupted one</td></tr>
+			<tr><td>R3</td><td>Short end-to-end run</td><td>No invalid numbers, bounded constraints, readable output</td></tr>
+			<tr class="group"><td colspan="3">Cross-validation (science-critical)</td></tr>
+			<tr><td>X1</td><td>Small-amplitude limit</td><td>Full code reproduces the linear code, residual proportional to <span class="m">&epsilon;</span></td></tr>
+			<tr><td>X2</td><td>Domain independence</td><td>Storage unchanged when the box is enlarged 1.5&times; (guards against the mirror trap)</td></tr>
+			<tr><td>X3</td><td>Second-order consistency</td><td>Fitted quadratic coefficient matches second-order theory</td></tr>
+		</tbody>
+	</table>
+</div>
+
+<h2 id="budget">Compute budget</h2>
+<p>One 2nd-order time step currently costs about 1.8&nbsp;&micro;s per grid point; the 4th-order path with evolving gauge and dissipation about 7&nbsp;&micro;s. Z4c with Maxwell is expected to cost two to four times that. A run of 128&sup3; points for 10<sup>4</sup> steps is therefore of order 10&ndash;40 hours on a single workstation, and linear runs are about ten times cheaper. If radiation must be measured far from the sources, nested grids (mesh refinement) will be needed; that decision waits for the Phase B measurements.</p>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="plan.html"><small>&larr; Previous</small>3. Plan</a>
+	<a class="next" href="progress.html"><small>Next &rarr;</small>5. Progress</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; All software MIT licensed</div>
+	</div>
+</footer>
+
+</body>
+</html>

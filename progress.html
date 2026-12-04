@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>5. Progress — Numerical Solution</title>
+	<meta name="description" content="Current status of the spacetime tornado project: milestones, measurements, history, latest findings and next steps.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon2.png">
+	<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns2.png" alt="" width="38" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Overview</a>
+			<a href="goal.html"><span class="num">1</span>Goal</a>
+			<a href="science.html"><span class="num">2</span>Science</a>
+			<a href="plan.html"><span class="num">3</span>Plan</a>
+			<a href="software.html"><span class="num">4</span>Software</a>
+			<a href="progress.html" aria-current="page"><span class="num">5</span>Progress</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Part 5 of 5</div>
+		<h1>Progress</h1>
+		<p class="lead">What is built and tested, what we have measured, and what comes next. Last updated 4 December 2026.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#findings">Latest finding</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="status">Status by milestone</h2>
+<div class="stats">
+	<div class="stat"><b>105</b><span>automated tests passing (66 tensor library, 39 solver)</span></div>
+	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
+	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
+	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
+</div>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Milestone</th><th>Status</th><th style="width:130px">Estimate</th></tr></thead>
+		<tbody>
+			<tr><td>Phase A &mdash; theory</td><td><span class="pill wip">In progress</span> Hypotheses, estimates and criteria done. Source-model choice and analytic predictions remain.</td><td>70%<div class="bar"><span style="width:70%"></span></div></td></tr>
+			<tr><td>M1 Grid and operators</td><td><span class="pill wip">In progress</span> Stencils, dissipation, parallel stepping and absorbing boundaries done and tested (G1&ndash;G4). Interpolation onto spheres remains.</td><td>70%<div class="bar"><span style="width:70%"></span></div></td></tr>
+			<tr><td>M2&ndash;M4 Linear code and runs</td><td><span class="pill todo">Next</span> Wave equations on the existing grid.</td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">Foundations</span> The ADM evolution with 1+log lapse and the fast path serve as template and reference.</td><td>20%<div class="bar"><span style="width:20%"></span></div></td></tr>
+			<tr><td>M6 Maxwell coupling</td><td><span class="pill wip">Foundations</span> Matter interface and its source term done and tested; field evolution remains.</td><td>25%<div class="bar"><span style="width:25%"></span></div></td></tr>
+			<tr><td>M7 Initial data</td><td><span class="pill todo">Not started</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+			<tr><td>M8 Diagnostics</td><td><span class="pill wip">Foundations</span> Constraint monitors exist.</td><td>10%<div class="bar"><span style="width:10%"></span></div></td></tr>
+			<tr><td>M9&ndash;M10 Runner and science runs</td><td><span class="pill todo">Later</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+		</tbody>
+	</table>
+</div>
+
+<h2 id="built">What exists today</h2>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Component</th><th>Content</th><th class="num">Tests</th></tr></thead>
+		<tbody>
+			<tr><td><code>tensor-core</code></td><td>Tensor type and operations, metric and inverse, Enzyme derivatives, Christoffel symbols, covariant derivative, Riemann and Ricci tensors, Ricci scalar, Einstein tensor.</td><td class="num">66</td></tr>
+			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries.</td><td class="num">39</td></tr>
+			<tr><td><code>simulation</code></td><td>Not started; waits for the linear baseline.</td><td class="num">&mdash;</td></tr>
+		</tbody>
+	</table>
+</div>
+
+<h2 id="findings">Latest finding: absorbing boundaries</h2>
+<p>The <a href="science.html#mirror">mirror trap</a> makes absorbing boundaries a precondition for every result. We implemented the Sommerfeld radiative condition, which assumes every field leaves the grid as an outgoing spherical wave:</p>
+<div class="eq">&part;<sub><i>t</i></sub><i>u</i> = &minus;<i>v</i> [ (<i>x</i><sup><i>i</i></sup>/<i>r</i>) &part;<sub><i>i</i></sub><i>u</i> + (<i>u</i> &minus; <i>u</i><sub>0</sub>) / <i>r</i> ]</div>
+<p>Reflection is measured by comparing with a run in a box twice as large at the same resolution, so that only what the boundary sends back is counted.</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Test</th><th class="num">Fixed boundary</th><th class="num">Sommerfeld</th></tr></thead>
+		<tbody>
+			<tr><td>Scalar wave pulse, 33 points per side</td><td class="num">&asymp; 500%</td><td class="num">0.75%</td></tr>
+			<tr><td>Scalar wave pulse, 49 points per side</td><td class="num">&asymp; 400%</td><td class="num">0.19%</td></tr>
+			<tr><td>Same, with 2nd-order instead of 4th-order boundary stencils</td><td class="num">&mdash;</td><td class="num">8%</td></tr>
+			<tr><td>Gauge pulse in the full ADM system, small box</td><td class="num">63%</td><td class="num">7.5%</td></tr>
+			<tr><td>Same, box doubled</td><td class="num">&mdash;</td><td class="num">1.0%</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>The scalar test passes its acceptance criterion (G4), and the error falls at about third order with resolution. The remaining reflection in the ADM test does not come from the discretisation: a finer grid and a higher-order interior leave it almost unchanged. It comes from parts of the pulse that fall off faster than 1/<i>r</i>, which no condition of this kind can absorb.</p>
+<div class="callout">
+	<p><strong>Consequence for the plan:</strong> the outer boundary must sit well outside the source region. This makes the box-size test (X2) more important and nested grids more likely to be needed.</p>
+</div>
+
+<h2 id="history">History</h2>
+<ul class="timeline">
+	<li><span class="when">March 2026 &mdash; first prototype.</span> Built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, an ADM grid stepper and a rotating source. Retired in favour of a clean rewrite.</li>
+	<li><span class="when">April 2026 &mdash; restart.</span> Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping.</li>
+	<li><span class="when">June 2026 &mdash; ADM grid.</span> Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written.</li>
+	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, and absorbing boundaries were added.</li>
+</ul>
+
+<h2 id="next">Next steps</h2>
+<ol>
+	<li><strong>Finish Phase A:</strong> fix the source model (pulse trains in the starting data) and compute the analytic radiation predictions for each protocol.</li>
+	<li><strong>Finish M1:</strong> interpolation onto spheres, needed by every flux and radiation measurement.</li>
+	<li><strong>M2&ndash;M4:</strong> build the linear code and run Phase B, which answers H1 and H2 early and cheaply.</li>
+	<li><strong>Then M5&ndash;M7:</strong> Z4c with Maxwell's equations and constraint-satisfying initial data.</li>
+</ol>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="software.html"><small>&larr; Previous</small>4. Software</a>
+	<a class="next" href="about.html"><small>Next &rarr;</small>About</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; All software MIT licensed</div>
+	</div>
+</footer>
+
+</body>
+</html>
