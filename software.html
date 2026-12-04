@@ -77,6 +77,8 @@
 			<tr><td><code>solver::grid</code></td><td>Grid storage, stencils, dissipation, Runge&ndash;Kutta stepping.</td></tr>
 			<tr><td><code>solver::boundary</code></td><td>Sommerfeld radiative outer boundary for any field on the grid.</td></tr>
 			<tr><td><code>solver::sphere</code></td><td>Interpolation onto spheres, sphere quadrature, spherical harmonics and mode projection.</td></tr>
+			<tr><td><code>solver::flux</code></td><td>Energy and angular momentum carried by electromagnetic and gravitational waves through spheres.</td></tr>
+			<tr><td><code>solver::poisson</code></td><td>Conjugate-gradient Poisson solver for starting data.</td></tr>
 			<tr><td><code>solver::linear</code></td><td>Flat-space Maxwell and linearized gravity for the Phase B baseline.</td></tr>
 			<tr><td><code>solver::z4c</code></td><td>Z4c/BSSN evolution with matter sources and evolving gauge, with upwind stencils for the shift terms; ADM remains as reference.</td></tr>
 			<tr><td><code>solver::maxwell</code></td><td>Maxwell's equations on the curved slice, producing the matter source terms.</td></tr>
@@ -104,7 +106,7 @@
 		<tbody>
 			<tr><td>M1</td><td>Grid and operators</td><td>Stencils, dissipation, Sommerfeld boundaries, interpolation onto spheres; tests G1&ndash;G5 pass. <span class="pill done">Done</span></td></tr>
 			<tr><td>M2</td><td>Linear Maxwell and linearized gravity</td><td>L1, L4, L5 pass; the gauge condition drift converges to zero. <span class="pill done">Done</span></td></tr>
-			<tr><td>M3</td><td>Linear diagnostics</td><td>Fluxes through spheres and angular momentum; consistent starting data for electromagnetically sourced gravity; L2, L3, D1, D2 pass.</td></tr>
+			<tr><td>M3</td><td>Linear diagnostics</td><td>Fluxes through spheres and angular momentum; consistent starting data for electromagnetically sourced gravity; L2, L3, D1, D2 pass. <span class="pill done">Done</span></td></tr>
 			<tr><td>M4</td><td>Phase B science runs</td><td>Linear results for every protocol, with convergence evidence.</td></tr>
 			<tr><td>M5</td><td>Z4c/BSSN with matter and evolving gauge</td><td>Upwind stencils for the shift terms; Z1&ndash;Z5 pass; agrees with the ADM reference on short runs.</td></tr>
 			<tr><td>M6</td><td>Maxwell coupled to gravity</td><td>E1&ndash;E3 pass.</td></tr>
