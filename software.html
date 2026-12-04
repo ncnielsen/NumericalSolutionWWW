@@ -34,7 +34,7 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerics">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#conventions">Engineering rules</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#tests">Acceptance tests</a></li><li><a href="#budget">Compute budget</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerics">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#conventions">Engineering rules</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#tests">Acceptance tests</a></li><li><a href="#budget">Compute budget</a></li><li><a href="#code">Source code</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tensors">Why tensors</h2>
 <blockquote>&ldquo;I admire the elegance of your method of computation; it must be nice to ride through these fields upon the horse of true mathematics while the like of us have to make our way laboriously on foot.&rdquo;<footer>Albert Einstein, in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</footer></blockquote>
@@ -44,7 +44,7 @@
 <h2 id="derivatives">Derivatives</h2>
 <p>Every simulation is built on derivatives, and two different tools are used, each where it belongs.</p>
 <h3>Automatic differentiation for formulas</h3>
-<p>When a quantity is given by an exact formula, we use automatic differentiation. Any expression is broken into basic operations whose derivatives are known exactly, and the chain rule combines them. There is no approximation error, only floating-point rounding. The project began with our own automatic adjoint differentiation (AAD) library, which recorded expressions at run time. It now uses <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates compiled code inside the LLVM compiler: ordinary Rust functions on plain 64-bit numbers become differentiable at full compiled speed, with no run-time bookkeeping. The original AAD library remains available but is no longer developed.</p>
+<p>When a quantity is given by an exact formula, we use automatic differentiation. Any expression is broken into basic operations whose derivatives are known exactly, and the chain rule combines them. There is no approximation error, only floating-point rounding. The project began with our own <a href="https://github.com/ncnielsen/automatic_adjoint_differentiation">automatic adjoint differentiation (AAD) library</a>, which recorded expressions at run time. It now uses <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates compiled code inside the LLVM compiler: ordinary Rust functions on plain 64-bit numbers become differentiable at full compiled speed, with no run-time bookkeeping. The original AAD library remains available but is no longer developed.</p>
 <h3>Finite differences for grid fields</h3>
 <p>In a simulation, fields are known only at grid points, not as formulas, so spatial derivatives must be approximated from neighbouring values. We use 2nd- and 4th-order central stencils and check their accuracy with automated convergence tests: halving the grid spacing must reduce the error by the predicted factor.</p>
 
@@ -167,6 +167,14 @@
 
 <h2 id="budget">Compute budget</h2>
 <p>One 2nd-order time step currently costs about 1.8&nbsp;&micro;s per grid point; the 4th-order path with evolving gauge and dissipation about 7&nbsp;&micro;s. Z4c with Maxwell is expected to cost two to four times that. A run of 128&sup3; points for 10<sup>4</sup> steps is therefore of order 10&ndash;40 hours on a single workstation, and linear runs are about ten times cheaper. If radiation must be measured far from the sources, nested grids (mesh refinement) will be needed; that decision waits for the Phase B measurements.</p>
+
+<h2 id="code">Source code</h2>
+<p>All code is MIT licensed and developed in the open.</p>
+<div class="cards">
+	<a class="card accent" href="https://github.com/ncnielsen/tensor"><h3>tensor</h3><p>The main repository: <code>tensor-core</code> and <code>solver</code>, with the tests, benchmarks and the LaTeX source of the research plan.</p><span class="more">github.com/ncnielsen/tensor &rarr;</span></a>
+	<a class="card" href="https://github.com/users/ncnielsen/projects/1/views/4"><h3>Roadmap</h3><p>The GitHub project board that tracks planned and ongoing work.</p><span class="more">Open the roadmap &rarr;</span></a>
+	<a class="card" href="https://github.com/ncnielsen/automatic_adjoint_differentiation"><h3>automatic_adjoint_differentiation</h3><p>The original AAD library, used by the first prototype. Kept available, no longer developed.</p><span class="more">View the repository &rarr;</span></a>
+</div>
 
 		</div>
 	</div>
