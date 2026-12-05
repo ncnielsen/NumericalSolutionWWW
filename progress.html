@@ -34,7 +34,7 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#z4c">Finding: the Z4c equations</a></li><li><a href="#gatea">Gate A: predictions</a></li><li><a href="#fluxes">Finding: measuring radiation</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#phaseb1">First look at Phase B</a></li><li><a href="#z4c">Finding: the Z4c equations</a></li><li><a href="#gatea">Gate A: predictions</a></li><li><a href="#fluxes">Finding: measuring radiation</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
@@ -51,7 +51,7 @@
 			<tr><td>M1 Grid and operators</td><td><span class="pill done">Done</span> Stencils, dissipation, parallel stepping, absorbing boundaries and interpolation onto spheres, all tested (G1&ndash;G5). Upwind stencils moved to M5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M2 Linear code</td><td><span class="pill done">Done</span> Maxwell and linearized gravity in flat space, tests L1, L4, L5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M3 Linear diagnostics</td><td><span class="pill done">Done</span> Energy and angular-momentum flow through spheres, a Poisson solver, consistent starting data; tests L2, L3, D1, D2.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-			<tr><td>M4 Phase B runs</td><td><span class="pill wip">Running</span> Infrastructure done and tested. The nine protocol runs execute in the background (about 7 hours on 7 cores); the analysis and Gate B follow when they finish.</td><td>30%<div class="bar"><span style="width:30%"></span></div></td></tr>
+			<tr><td>M4 Phase B runs</td><td><span class="pill wip">Running</span> Two of nine runs done. First look: no electromagnetic energy stays behind (P1 confirmed); the gravitational-wave measurement is not yet reliable and needs diagnosis before the other predictions can be judged.</td><td>40%<div class="bar"><span style="width:40%"></span></div></td></tr>
 			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">In progress</span> Equations verified; evolution on the grid passes four of the five standard test problems: robust stability, linear wave (4th order), gauge wave (4th order) and agreement with the independent ADM code (4th order). Remaining: the Teukolsky wave.</td><td>90%<div class="bar"><span style="width:90%"></span></div></td></tr>
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill done">Done</span> Maxwell's equations on a curved, evolving geometry, coupled to Z4c. Verified against an exact transformed plane wave and an exact coupling check; on the full evolving system the divergence constraints of the electric and magnetic fields stay at truncation level and converge.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill done">Done</span> Starting data that satisfy both of Einstein's constraints, for light pulses at rest in time and for moving pulses that carry momentum; both constraint errors shrink steadily with resolution.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
@@ -73,6 +73,15 @@
 		</tbody>
 	</table>
 </div>
+
+<h2 id="phaseb1">A first look at Phase B (preliminary)</h2>
+<p>Two of the nine Phase B runs have finished. We report them as they stand, including what does not work yet.</p>
+<ul>
+	<li><strong>P1 confirmed:</strong> after the pulses have passed, essentially no electromagnetic energy remains near the centre (one part in 100&nbsp;000).</li>
+	<li><strong>The gravitational-wave measurement is not yet trustworthy.</strong> Real radiation carries the same energy through every sphere around the source, but the measured energy through a sphere of radius 5 is four times that through radius 7. The measurement is still picking up the non-radiating field close to the source. Until that is fixed, the predictions about interference, lingering energy and radiated rotation (P3, P5, P6) stay open.</li>
+	<li><strong>Frame dragging came out in the opposite sense of the rotation,</strong> but this run measures something other than prediction P4 asks for. To keep the runs affordable, gravity is driven only by where pulses overlap, and that deliberately leaves out each pulse's own field, which carries most of the angular momentum. Either that design choice or the prediction's wording has to change before P4 can be tested.</li>
+</ul>
+<p>Gate B is therefore not passed. Next: fix the radiation measurement, revisit the frame-dragging quantity, then analyse all nine runs.</p>
 
 <h2 id="z4c">Finding: the Z4c equations</h2>
 <p>Plain ADM lets small errors grow without bound, so production runs will use the Z4c formulation, which adds a variable &Theta; and rewrites the equations in conformal variables so that constraint violations are damped away. Its right-hand side is long and full of places for sign errors. Before putting it on a grid, every piece was checked against exact identities on deliberately imperfect test fields.</p>
