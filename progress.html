@@ -29,7 +29,7 @@
 	<div class="wrap">
 		<div class="kicker">Part 5 of 5</div>
 		<h1>Progress</h1>
-		<p class="lead">What is built and tested, what we have measured, and what comes next. Last updated 4 December 2026.</p>
+		<p class="lead">What is built and tested, what we have measured, and what comes next. Last updated 6 December 2026.</p>
 	</div>
 </section>
 <div class="wrap page-body">
@@ -51,7 +51,7 @@
 			<tr><td>M1 Grid and operators</td><td><span class="pill done">Done</span> Stencils, dissipation, parallel stepping, absorbing boundaries and interpolation onto spheres, all tested (G1&ndash;G5). Upwind stencils moved to M5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M2 Linear code</td><td><span class="pill done">Done</span> Maxwell and linearized gravity in flat space, tests L1, L4, L5.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M3 Linear diagnostics</td><td><span class="pill done">Done</span> Energy and angular-momentum flow through spheres, a Poisson solver, consistent starting data; tests L2, L3, D1, D2.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-			<tr><td>M4 Phase B runs</td><td><span class="pill wip">Gate B not passed</span> All nine runs done and analysed. Prediction P1 confirmed; numerics checked. The gravitational-wave measurement turned out to be dominated by the near field, so the interference and storage predictions are still open; a run with six measurement spheres is queued.</td><td>60%<div class="bar"><span style="width:60%"></span></div></td></tr>
+			<tr><td>M4 Phase B runs</td><td><span class="pill done">Gate B passed</span> Radiation computed exactly in the wave zone from the sources. P1, P3, P5 confirmed, P4 in sign, P6 refuted. Nothing is stored after pumping at linear order.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M5 Z4c/BSSN</td><td><span class="pill wip">In progress</span> Equations verified; evolution on the grid passes four of the five standard test problems: robust stability, linear wave (4th order), gauge wave (4th order) and agreement with the independent ADM code (4th order). Remaining: the Teukolsky wave.</td><td>90%<div class="bar"><span style="width:90%"></span></div></td></tr>
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill done">Done</span> Maxwell's equations on a curved, evolving geometry, coupled to Z4c. Verified against an exact transformed plane wave and an exact coupling check; on the full evolving system the divergence constraints of the electric and magnetic fields stay at truncation level and converge.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill done">Done</span> Starting data that satisfy both of Einstein's constraints, for light pulses at rest in time and for moving pulses that carry momentum; both constraint errors shrink steadily with resolution.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
@@ -95,9 +95,12 @@
 <h3>What the true radiation shows</h3>
 <ul>
 	<li><strong>Nothing lingers (P5 confirmed).</strong> After the last burst the radiation dies away to a millionth of its peak or less. At this level of the theory, spacetime does not store the pumped energy.</li>
-	<li><strong>Cycles reinforce each other when the pattern is fast (P3).</strong> Two fast cycles radiate 1.76&times; the energy of two independent ones; two slow cycles, whose pattern repeats more slowly than light crosses the ring, only 1.24&times;. That is the predicted difference. Three fast cycles gave 23&times;, a number we do not trust yet: part of that energy seems to come from the edge of the simulation box, and a check run is under way.</li>
+	<li><strong>Cycles reinforce each other when the pattern is fast (P3).</strong> Two fast cycles radiate 1.76&times; the energy of two independent ones; two slow cycles, whose pattern repeats more slowly than light crosses the ring, only 1.24&times;. That is the predicted difference. Three fast cycles gave 15&ndash;24&times; (see the check below).</li>
 	<li><strong>The radiated rotation is mixed (P6).</strong> Mostly in the pump's direction, but weak, and reversed in two runs.</li>
 </ul>
+<h3>Check: is the three-cycle result real?</h3>
+<p>We suspected that part of the three-cycle radiation came from pulses overlapping near the edge of the simulation box. A rerun counted only sources within 3 units of the ring. Without the outer sources the radiated energy went <em>up</em> slightly, not down, so the edge does not create the signal. The energy arrives just after the last burst, building up cycle by cycle. Cutting the region is not exact, so the true factor lies between the two counts: 15&times; (inner sources only) and 24&times; (all sources). That is more than three, the most that three identical, independent repeats could give coherently. The reason is that pulses from different cycles also meet each other, so the number of overlapping pairs grows faster than the number of cycles.</p>
+<p><strong>Decision (6 December 2026): Gate B is passed at linear order.</strong> P1 and P5 are confirmed: at this order nothing is stored after the pumping stops. P3 is confirmed: fast cycles reinforce each other. P4 holds in sign: the pump drags spacetime in its direction of rotation while it runs. P6 is refuted: the radiation is not a clean rotating wave. What remains open is whether the nonlinear terms store anything. Answering that needs the full Einstein&ndash;Maxwell code (Phase C).</p>
 
 <h2 id="phaseb1">A first look at Phase B (preliminary)</h2>
 <p>Two of the nine Phase B runs have finished. We report them as they stand, including what does not work yet.</p>
@@ -241,13 +244,14 @@
 	<li><span class="when">March 2026 &mdash; first prototype.</span> The article is published here. The first prototype is built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, an ADM grid stepper and a rotating source. Retired in favour of a clean rewrite.</li>
 	<li><span class="when">April 2026 &mdash; restart.</span> Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping.</li>
 	<li><span class="when">June 2026 &mdash; ADM grid.</span> Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written.</li>
-	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions. Work then began on the Z4c equations for the nonlinear phase.</li>
+	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions. Work then began on the Z4c equations for the nonlinear phase. The Phase B runs, with the radiation computed exactly in the wave zone, passed Gate B: at linear order nothing is stored after pumping.</li>
 </ul>
 
 <h2 id="next">Next steps</h2>
 <ol>
-	<li><strong>M4:</strong> run Phase B: the protocol scans with the linear code and the radiation measurements, testing predictions P1&ndash;P6.</li>
-	<li><strong>Then M5&ndash;M7:</strong> Z4c with Maxwell's equations and constraint-satisfying initial data.</li>
+	<li><strong>Phase C:</strong> run the Phase B protocol with the full nonlinear Einstein&ndash;Maxwell code at small amplitude and compare it with the linear results (Gate C).</li>
+	<li><strong>M5:</strong> the remaining standard test (a Teukolsky wave) for the Z4c code.</li>
+	<li>Speed up the radiation measurement, which is serial and now dominates the run time.</li>
 </ol>
 
 		</div>
