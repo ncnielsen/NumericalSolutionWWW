@@ -170,7 +170,7 @@
 </div>
 
 <h2 id="budget">Compute budget</h2>
-<p>One 2nd-order time step currently costs about 1.8&nbsp;&micro;s per grid point; the 4th-order path with evolving gauge and dissipation about 7&nbsp;&micro;s. Z4c with Maxwell is expected to cost two to four times that. A run of 128&sup3; points for 10<sup>4</sup> steps is therefore of order 10&ndash;40 hours on a single workstation, and linear runs are about ten times cheaper. If radiation must be measured far from the sources, nested grids (mesh refinement) will be needed; that decision waits for the Phase B measurements.</p>
+<p>One 2nd-order time step currently costs about 1.8&nbsp;&micro;s per grid point; the 4th-order path with evolving gauge and dissipation about 7&nbsp;&micro;s. Z4c with Maxwell is expected to cost two to four times that. A run of 128&sup3; points for 10<sup>4</sup> steps is therefore of order 10&ndash;40 hours on a single workstation, and linear runs are about ten times cheaper. Phase B showed that measurement spheres inside the box do not reach the radiation zone. In the linear code this is solved exactly by computing the radiation from the sources themselves, so no larger box is needed. That shortcut does not hold for the full nonlinear equations, so nested grids (mesh refinement) will probably be needed for the strong-field runs; the decision follows the small-amplitude comparison of Phase C.</p>
 
 <h2 id="code">Source code</h2>
 <p>All code is MIT licensed and developed in the open.</p>
