@@ -34,11 +34,11 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#gateb">Gate B: the nine runs</a></li><li><a href="#phaseb1">First look at Phase B</a></li><li><a href="#z4c">Finding: the Z4c equations</a></li><li><a href="#gatea">Gate A: predictions</a></li><li><a href="#fluxes">Finding: measuring radiation</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#status">Status by milestone</a></li><li><a href="#built">What exists today</a></li><li><a href="#x1">Cross-check: nonlinear vs. linear</a></li><li><a href="#gateb">Gate B: the nine runs</a></li><li><a href="#phaseb1">First look at Phase B</a></li><li><a href="#z4c">Finding: the Z4c equations</a></li><li><a href="#gatea">Gate A: predictions</a></li><li><a href="#fluxes">Finding: measuring radiation</a></li><li><a href="#linear">Finding: the linear code</a></li><li><a href="#spheres">Finding: sphere integrals</a></li><li><a href="#findings">Finding: boundaries</a></li><li><a href="#history">History</a></li><li><a href="#next">Next steps</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
-	<div class="stat"><b>162</b><span>automated tests passing (66 tensor library, 85 solver, 11 simulation)</span></div>
+	<div class="stat"><b>164</b><span>automated tests passing (66 tensor library, 87 solver, 11 simulation)</span></div>
 	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
 	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
 	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
@@ -56,7 +56,7 @@
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill done">Done</span> Maxwell's equations on a curved, evolving geometry, coupled to Z4c. Verified against an exact transformed plane wave and an exact coupling check; on the full evolving system the divergence constraints of the electric and magnetic fields stay at truncation level and converge.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill done">Done</span> Starting data that satisfy both of Einstein's constraints, for light pulses at rest in time and for moving pulses that carry momentum; both constraint errors shrink steadily with resolution.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M8 Diagnostics</td><td><span class="pill wip">In progress</span> Constraint monitors, and energy and angular-momentum fluxes for the linear fields.</td><td>25%<div class="bar"><span style="width:25%"></span></div></td></tr>
-			<tr><td>M9&ndash;M10 Runner and science runs</td><td><span class="pill todo">Later</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+			<tr><td>M9&ndash;M10 Runner and science runs</td><td><span class="pill wip">Started</span> The first cross-check (X1) passes: at weak fields the full code reproduces the linear one.</td><td>10%<div class="bar"><span style="width:10%"></span></div></td></tr>
 		</tbody>
 	</table>
 </div>
@@ -68,11 +68,16 @@
 		<thead><tr><th>Component</th><th>Content</th><th class="num">Tests</th></tr></thead>
 		<tbody>
 			<tr><td><code>tensor-core</code></td><td>Tensor type and operations, metric and inverse, Enzyme derivatives, Christoffel symbols, covariant derivative, Riemann and Ricci tensors, Ricci scalar, Einstein tensor.</td><td class="num">66</td></tr>
-			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection; flat-space Maxwell and linearized gravity (the linear baseline) with driven currents and two radiating source models; a Poisson solver; energy and angular-momentum fluxes through spheres; gravitational radiation computed exactly from the sources; the Z4c equations on the grid; Maxwell's equations on curved space; starting data that satisfy Einstein's constraints.</td><td class="num">85</td></tr>
+			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection; flat-space Maxwell and linearized gravity (the linear baseline) with driven currents and two radiating source models; a Poisson solver; energy and angular-momentum fluxes through spheres; gravitational radiation computed exactly from the sources; the Z4c equations on the grid; Maxwell's equations on curved space; starting data that satisfy Einstein's constraints.</td><td class="num">87</td></tr>
 			<tr><td><code>simulation</code></td><td>Pump protocols: electromagnetic wave packets with exactly one-way starting data, and the rotating ring of emitters; the Phase B experiment (packets injected as they are fired, gravity from where packets interact, radiation and frame-dragging probes).</td><td class="num">11</td></tr>
 		</tbody>
 	</table>
 </div>
+
+<h2 id="x1">Cross-check: the full code at weak fields</h2>
+<p>Phase C will run the pump with the full nonlinear equations and compare with the linear results. That only means something if the two codes agree where they must: for weak fields. Test X1 checks this. The same pulse of light, released from rest, is evolved by both codes, and the curvature of space they produce is compared after the pulse has spread.</p>
+<p>The two codes describe spacetime in different coordinates, so their raw numbers differ. The comparison uses the linearized curvature of space at one moment, which a small change of coordinates leaves unchanged. The difference between the codes then has two parts: discretization error, which shrinks as the grid is refined, and a genuine nonlinear part, which must grow with the square of the light's amplitude. Both hold. Halving the amplitude twice gives differences of 0.235, 0.103 and 0.070, which fit that form almost exactly (a step ratio of 4.05 where 4 is expected). With the nonlinear part taken out, the rest shrinks at 4th order (3.86) as the grid is refined. So for weak fields the full code reproduces the linear one, and Phase C results can be compared with Phase B. One caution: at this resolution the discretization part is still 6%, so precise comparisons will need finer grids.</p>
+<p>The radiation measurement now works in parallel and gives exactly the same results. The gain in a full Phase B run was only 15%, though, so it was not the main cost of a run.</p>
 
 <h2 id="gateb">Gate B: what the nine Phase B runs show</h2>
 <p>All nine runs of the linear pump experiment finished overnight, about 30&ndash;85 minutes each on seven cores. The analysis, done the next morning:</p>
@@ -244,13 +249,13 @@
 	<li><span class="when">March 2026 &mdash; first prototype.</span> The article is published here. The first prototype is built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, an ADM grid stepper and a rotating source. Retired in favour of a clean rewrite.</li>
 	<li><span class="when">April 2026 &mdash; restart.</span> Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping.</li>
 	<li><span class="when">June 2026 &mdash; ADM grid.</span> Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written.</li>
-	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions. Work then began on the Z4c equations for the nonlinear phase. The Phase B runs, with the radiation computed exactly in the wave zone, passed Gate B: at linear order nothing is stored after pumping. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5.</li>
+	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions. Work then began on the Z4c equations for the nonlinear phase. The Phase B runs, with the radiation computed exactly in the wave zone, passed Gate B: at linear order nothing is stored after pumping. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5, and the cross-check X1 showed that at weak fields it reproduces the linear code.</li>
 </ul>
 
 <h2 id="next">Next steps</h2>
 <ol>
 	<li><strong>Phase C:</strong> run the Phase B protocol with the full nonlinear Einstein&ndash;Maxwell code at small amplitude and compare it with the linear results (Gate C).</li>
-	<li>Speed up the radiation measurement, which is serial and now dominates the run time.</li>
+	<li><strong>D3:</strong> measure gravitational radiation in the full code (the Weyl scalar &Psi;<sub>4</sub>), needed to compare radiation in Phase C.</li>
 </ol>
 
 		</div>
