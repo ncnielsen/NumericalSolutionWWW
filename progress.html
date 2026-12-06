@@ -38,7 +38,7 @@
 		<div class="content prose">
 <h2 id="status">Status by milestone</h2>
 <div class="stats">
-	<div class="stat"><b>169</b><span>automated tests passing (66 tensor library, 92 solver, 11 simulation)</span></div>
+	<div class="stat"><b>170</b><span>automated tests passing (66 tensor library, 92 solver, 12 simulation)</span></div>
 	<div class="stat"><b>1.8&nbsp;&micro;s</b><span>per grid point per time step (2nd order)</span></div>
 	<div class="stat"><b>7&nbsp;&micro;s</b><span>per point, 4th order with evolving gauge</span></div>
 	<div class="stat"><b>0.19%</b><span>pulse reflection at the outer boundary</span></div>
@@ -56,7 +56,7 @@
 			<tr><td>M6 Maxwell coupling</td><td><span class="pill done">Done</span> Maxwell's equations on a curved, evolving geometry, coupled to Z4c. Verified against an exact transformed plane wave and an exact coupling check; on the full evolving system the divergence constraints of the electric and magnetic fields stay at truncation level and converge.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M7 Initial data</td><td><span class="pill done">Done</span> Starting data that satisfy both of Einstein's constraints, for light pulses at rest in time and for moving pulses that carry momentum; both constraint errors shrink steadily with resolution.</td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 			<tr><td>M8 Diagnostics</td><td><span class="pill wip">In progress</span> Constraint monitors; energy and angular-momentum fluxes for the linear fields; gravitational radiation in the full code (the Weyl scalar &Psi;<sub>4</sub>), checked against an exact wave, and the energy and angular momentum it carries away, checked against an orbiting binary; the total mass and angular momentum, checked against a black hole and a spinning solution.</td><td>80%<div class="bar"><span style="width:80%"></span></div></td></tr>
-			<tr><td>M9&ndash;M10 Runner and science runs</td><td><span class="pill wip">Started</span> The first cross-check (X1) passes: at weak fields the full code reproduces the linear one.</td><td>10%<div class="bar"><span style="width:10%"></span></div></td></tr>
+			<tr><td>M9&ndash;M10 Runner and science runs</td><td><span class="pill wip">Started</span> The first cross-check (X1) passes: at weak fields the full code reproduces the linear one. The Phase C runner is built and its first runs are under way.</td><td>20%<div class="bar"><span style="width:20%"></span></div></td></tr>
 		</tbody>
 	</table>
 </div>
@@ -69,7 +69,7 @@
 		<tbody>
 			<tr><td><code>tensor-core</code></td><td>Tensor type and operations, metric and inverse, Enzyme derivatives, Christoffel symbols, covariant derivative, Riemann and Ricci tensors, Ricci scalar, Einstein tensor.</td><td class="num">66</td></tr>
 			<tr><td><code>solver</code></td><td>Einstein-equation residual (checked on Schwarzschild), Newton&ndash;Raphson; ADM state, evolution equations and constraints; 1+log lapse; matter interface and source term; 22-field grid with Runge&ndash;Kutta stepping, 2nd/4th-order stencils, analytic Christoffel derivatives, dissipation; fast allocation-free parallel evaluation; Sommerfeld boundaries; interpolation onto spheres, sphere quadrature and spherical-harmonic projection; flat-space Maxwell and linearized gravity (the linear baseline) with driven currents and two radiating source models; a Poisson solver; energy and angular-momentum fluxes through spheres; gravitational radiation computed exactly from the sources; the Z4c equations on the grid; Maxwell's equations on curved space; starting data that satisfy Einstein's constraints.</td><td class="num">92</td></tr>
-			<tr><td><code>simulation</code></td><td>Pump protocols: electromagnetic wave packets with exactly one-way starting data, and the rotating ring of emitters; the Phase B experiment (packets injected as they are fired, gravity from where packets interact, radiation and frame-dragging probes).</td><td class="num">11</td></tr>
+			<tr><td><code>simulation</code></td><td>Pump protocols: electromagnetic wave packets with exactly one-way starting data, and the rotating ring of emitters; the Phase B experiment (packets injected as they are fired, gravity from where packets interact, radiation and frame-dragging probes); the Phase C runner for the full equations.</td><td class="num">12</td></tr>
 		</tbody>
 	</table>
 </div>
@@ -258,7 +258,7 @@
 <h2 id="next">Next steps</h2>
 <ol>
 	<li><strong>Phase C:</strong> run the Phase B protocol with the full nonlinear Einstein&ndash;Maxwell code at small amplitude and compare it with the linear results (Gate C).</li>
-	<li><strong>Phase C runner:</strong> the design is fixed (see the plan, &ldquo;Phase C design&rdquo;). All of the pump's light pulses are placed in the starting data, each set back along its path by its firing time, so that a single solve satisfies Einstein's constraints. Then the full code evolves them, measuring radiation on spheres around the source and the total mass and angular momentum. The linear code is rerun on exactly the same starting data for the comparison.</li>
+	<li><strong>Phase C runs (under way):</strong> the runner is built. In a short test the total mass of the starting data is as the constraint solve predicts and stays constant to a few parts in 100&nbsp;000, and the train carries angular momentum in the pump's direction. Four runs now execute on 7 cores: the baseline pump at three strengths (in ratio 1:2:4, each about a thousandth of the strength where gravity becomes strong) and one check at lower resolution. Next, the linear code gets the same starting data for the comparison. The design is fixed (see the plan, &ldquo;Phase C design&rdquo;). All of the pump's light pulses are placed in the starting data, each set back along its path by its firing time, so that a single solve satisfies Einstein's constraints. Then the full code evolves them, measuring radiation on spheres around the source and the total mass and angular momentum. The linear code is rerun on exactly the same starting data for the comparison.</li>
 </ol>
 
 		</div>
