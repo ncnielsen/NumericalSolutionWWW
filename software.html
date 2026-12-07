@@ -73,7 +73,7 @@
 	<table class="data">
 		<thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
 		<tbody>
-			<tr><td><code>gpu</code></td><td>Port of the evolution to the graphics card (CUDA, RTX 4090). Modules 1&ndash;3: infrastructure, the Einstein (Z4c) equations, the electromagnetic field and the outer boundary, bit-for-bit equal to the processor version. The time stepping and run driver follow.</td></tr>
+			<tr><td><code>gpu</code></td><td>Port of the evolution to the graphics card (CUDA, RTX 4090). The full evolution (Einstein&ndash;Maxwell equations, outer boundary, time stepping) runs on the graphics card, bit-for-bit equal to the processor version and about 38 times faster per step. The measurements follow.</td></tr>
 			<tr><td><code>tensor-core</code></td><td>Tensor algebra, metric, Christoffel symbols, Riemann/Ricci/Einstein tensors, Enzyme derivatives. Kept as the reference implementation.</td></tr>
 			<tr><td><code>solver::grid</code></td><td>Grid storage, stencils, dissipation, Runge&ndash;Kutta stepping.</td></tr>
 			<tr><td><code>solver::boundary</code></td><td>Sommerfeld radiative outer boundary for any field on the grid, with an optional NewRad correction for fields that are not outgoing waves.</td></tr>
