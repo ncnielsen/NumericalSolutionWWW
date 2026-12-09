@@ -27,3 +27,21 @@ aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths "/*"
 Old files from the previous design (bootstrap-4.3.1-dist/, css/, js/,
 indexstyle.css, solutions/, brands/) are no longer referenced. They can stay
 in the bucket harmlessly, or be removed with aws s3 rm --recursive.
+
+Taking the site offline and back online
+---------------------------------------
+The CloudFront Function "ns-offline" (viewer-request) answers every page with a
+503 "Temporarily offline" page (privacy and terms stay reachable). It stays in
+the account; it is switched by attaching it to or detaching it from the default
+cache behaviour of distribution E25TF7XESKX9OZ:
+
+  aws cloudfront get-distribution-config --id E25TF7XESKX9OZ > dist.json
+  # edit DistributionConfig.DefaultCacheBehavior.FunctionAssociations:
+  #   offline: {"Quantity": 1, "Items": [{"FunctionARN":
+  #     "arn:aws:cloudfront::525571883130:function/ns-offline", "EventType": "viewer-request"}]}
+  #   online:  {"Quantity": 0}
+  aws cloudfront update-distribution --id E25TF7XESKX9OZ --if-match <ETag from dist.json> \
+      --distribution-config file://<the DistributionConfig part only>
+  aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths "/*"
+
+Back online on 9 Dec 2026 (offline since 5 Dec).
