@@ -16,6 +16,9 @@ done
 aws s3 cp ./assets/site.css s3://numericalsolution.com/assets/site.css --region eu-north-1
 aws s3 cp ./img/ns2.png s3://numericalsolution.com/img/ns2.png --region eu-north-1
 aws s3 cp ./img/favicon2.png s3://numericalsolution.com/img/favicon2.png --region eu-north-1
+for f in machine_top machine_snapshots machine_tilt; do   # figures from tensor/simulation/tools/machine_figures.py
+  aws s3 cp ./img/$f.svg s3://numericalsolution.com/img/$f.svg --region eu-north-1 --content-type image/svg+xml
+done
 aws s3 cp ./papers/spacetime_tornado_plan.pdf s3://numericalsolution.com/papers/spacetime_tornado_plan.pdf --region eu-north-1
 aws s3 cp ./papers/spacetime_tornado.pdf s3://numericalsolution.com/papers/spacetime_tornado.pdf --region eu-north-1
 aws s3 cp ./key/ns.public.txt s3://numericalsolution.com/key/ns.public.txt --region eu-north-1
