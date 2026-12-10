@@ -17,11 +17,11 @@
 		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<a href="index.html">Overview</a>
+			<a href="software.html" aria-current="page">Package</a>
 			<a href="goal.html"><span class="num">1</span>Goal</a>
 			<a href="science.html"><span class="num">2</span>Science</a>
 			<a href="plan.html"><span class="num">3</span>Plan</a>
-			<a href="software.html" aria-current="page"><span class="num">4</span>Software</a>
-			<a href="progress.html"><span class="num">5</span>Progress</a>
+			<a href="progress.html"><span class="num">4</span>Progress</a>
 			<a href="about.html">About</a>
 		</nav>
 	</div>
@@ -29,15 +29,22 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Part 4 of 5</div>
-		<h1>The software</h1>
-		<p class="lead">Open-source Rust libraries built from first principles, with every result checked by an automated test.</p>
+		<div class="kicker">Open-source numerical relativity in Rust</div>
+		<h1>The package</h1>
+		<p class="lead">Open-source numerical relativity in Rust, built from first principles: Einstein&ndash;Maxwell evolution on a single GPU, with every result checked by an automated test.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerics">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#conventions">Engineering rules</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#tests">Acceptance tests</a></li><li><a href="#budget">Compute budget</a></li><li><a href="#code">Source code</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerics">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#conventions">Engineering rules</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#tests">Acceptance tests</a></li><li><a href="#budget">Compute budget</a></li><li><a href="#code">Source code</a></li></ol></aside>
 		<div class="content prose">
+<h2 id="get-started">Get started</h2>
+<p>The package is being prepared for its first release (0.1) on crates.io, the Rust package registry, with a user guide on this site. Until then it builds from source:</p>
+<pre><code>git clone https://github.com/ncnielsen/tensor
+cd tensor
+cargo test --release      # GPU tests need CUDA
+cargo run --release -p simulation --example phase_d -- --check simulation/runs/phase_d/r05_eps2e-3.run</code></pre>
+<p>A run is described by one small text file: the pump (emitters, ring, timing, strength, polarisation, focus), the grid and the measurements. The same file runs on the processor, on one GPU, or out-of-core beyond the GPU's memory. The build currently needs a nightly Rust toolchain; a stable build is part of the 0.1 release. Code and site are licensed MIT OR Apache-2.0.</p>
 <h2 id="tensors">Why tensors</h2>
 <blockquote>&ldquo;I admire the elegance of your method of computation; it must be nice to ride through these fields upon the horse of true mathematics while the like of us have to make our way laboriously on foot.&rdquo;<footer>Albert Einstein, in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</footer></blockquote>
 <p>The laws of physics do not depend on the coordinates used to describe them, so the mathematics that expresses them shouldn't either. Tensors have exactly this property: a tensor equation that holds in one coordinate system holds in all of them. For most problems this is a convenience. For Einstein's equations it is a necessity, because the geometry itself changes as the simulation runs, and no single fixed coordinate system can describe it.</p>
@@ -188,8 +195,8 @@
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="plan.html"><small>&larr; Previous</small>3. Plan</a>
-	<a class="next" href="progress.html"><small>Next &rarr;</small>5. Progress</a>
+	<a class="prev" href="index.html"><small>&larr; Previous</small>Overview</a>
+	<a class="next" href="goal.html"><small>Next &rarr;</small>Study 1. Goal</a>
 </nav>
 
 <footer class="site-footer">
@@ -197,7 +204,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+				<p>Open-source numerical relativity in Rust: Einstein&ndash;Maxwell evolution on a single GPU, verified to the last bit, and one concrete question about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Documents &amp; code</h4>

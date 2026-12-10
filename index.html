@@ -17,11 +17,11 @@
 		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<a href="index.html" aria-current="page">Overview</a>
+			<a href="software.html">Package</a>
 			<a href="goal.html"><span class="num">1</span>Goal</a>
 			<a href="science.html"><span class="num">2</span>Science</a>
 			<a href="plan.html"><span class="num">3</span>Plan</a>
-			<a href="software.html"><span class="num">4</span>Software</a>
-			<a href="progress.html"><span class="num">5</span>Progress</a>
+			<a href="progress.html"><span class="num">4</span>Progress</a>
 			<a href="about.html">About</a>
 		</nav>
 	</div>
@@ -30,13 +30,13 @@
 <section class="hero">
 	<div class="wrap hero-grid">
 		<div>
-			<div class="kicker">An open research programme in numerical relativity</div>
-			<h1>Can spacetime be pumped?</h1>
-			<p class="lead">A laser stores light between mirrors and builds up energy over time. We are asking whether the same can be done with spacetime itself: whether a ring of electromagnetic sources, switched in a rotating sequence, can pump rotation into spacetime and make it accumulate. To find out, we are building the software to simulate Einstein's field equations coupled to Maxwell's equations, from first principles and in the open.</p>
+			<div class="kicker">Open-source numerical relativity in Rust</div>
+			<h1>Einstein's equations on a single GPU</h1>
+			<p class="lead">We are building an open numerical-relativity package in Rust: the Einstein&ndash;Maxwell equations in the Z4c formulation, evolved on one graphics card and beyond its memory, with every GPU result checked to the last bit against the processor code. Its first application is a concrete question: can a rotating pattern of light pump rotation into spacetime?</p>
 			<div class="buttons">
-				<a class="btn btn-primary" href="goal.html">Start reading: the goal &rarr;</a>
-				<a class="btn btn-ghost" href="papers/spacetime_tornado_plan.pdf">Full research plan (PDF)</a>
-				<a class="btn btn-ghost" href="https://github.com/ncnielsen/tensor">View the code on GitHub</a>
+				<a class="btn btn-primary" href="software.html">The package &rarr;</a>
+				<a class="btn btn-ghost" href="https://github.com/ncnielsen/tensor">Code on GitHub</a>
+				<a class="btn btn-ghost" href="goal.html">The flagship study</a>
 			</div>
 		</div>
 		<img class="hero-logo" src="img/logo-dark-glow.svg" alt="Numerical Solution logo: the letters NS over a twisted spacetime grid" width="350" height="265">
@@ -45,15 +45,74 @@
 
 <section class="section">
 	<div class="wrap">
-		<div class="kicker">The plan in five parts</div>
-		<h2>From a question to an answer</h2>
-		<p class="section-intro">The site follows the research plan. Each part builds on the one before, so it reads best in order.</p>
-		<div class="cards five">
+		<div class="kicker">What it does today</div>
+		<h2>A verified Einstein&ndash;Maxwell code</h2>
+		<p class="section-intro">Everything below runs now, is covered by automated tests, and is used for the experiments on this site.</p>
+		<div class="cards three">
+			<div class="card"><h3>Einstein&ndash;Maxwell evolution</h3><p>The Z4c formulation with 1+log lapse and Gamma-driver shift, electromagnetic fields as the source, and initial data that satisfy Einstein's constraints.</p></div>
+			<div class="card"><h3>One GPU, and beyond its memory</h3><p>The whole evolution runs on one consumer graphics card. Larger grids stream through the card from main memory, giving identical results.</p></div>
+			<div class="card"><h3>Verified to the last bit</h3><p>Every GPU result equals the processor code's bit for bit; 196 automated tests, convergence studies and an independent review back the physics.</p></div>
+			<div class="card"><h3>A linear partner for every run</h3><p>Maxwell plus linearised gravity on the same starting data, so the genuinely nonlinear part of every result is isolated.</p></div>
+			<div class="card"><h3>Measurements built in</h3><p>Gravitational waves on extraction spheres, mass and angular momentum, and quasi-local measures of how much rotation spacetime itself holds.</p></div>
+			<div class="card"><h3>Reproducible runs</h3><p>One small text file per run, pause and resume at any time, and open source under MIT OR Apache-2.0.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="section alt">
+	<div class="wrap">
+		<div class="kicker">Honest comparison</div>
+		<h2>Where it stands among the established codes</h2>
+		<p class="section-intro">The established packages are far ahead in what they can simulate: black holes, mesh refinement, large clusters. What is different here is a modern language, a single-GPU design and bit-level verification. The roadmap below is how we intend to close the gap.</p>
+		<div class="table-responsive">
+		<table class="data">
+			<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
+			<tbody>
+				<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
+				<tr><td>Method</td><td>Z4c, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
+				<tr><td>Black holes</td><td>Not yet (roadmap)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+				<tr><td>Mesh refinement</td><td>Not yet (roadmap)</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+				<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
+				<tr><td>Clusters</td><td>No (single machine)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+				<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
+				<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="small">From the projects' public documentation as of December 2026; corrections are welcome.</p>
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap">
+		<div class="kicker">Roadmap</div>
+		<h2>From a research code to a general package</h2>
+		<div class="table-responsive">
+		<table class="data">
+			<thead><tr><th>Step</th><th>What it adds</th><th style="width:140px">Status</th></tr></thead>
+			<tbody>
+				<tr><td>Release 0.1</td><td>Today's capabilities as an installable Rust package with a user guide and versioned file formats.</td><td><span class="pill wip">In preparation</span></td></tr>
+				<tr><td>Standard benchmarks</td><td>The community &ldquo;Apples with Apples&rdquo; tests (robust stability, linear wave, gauge wave) and comparisons with published results.</td><td><span class="pill todo">Next</span></td></tr>
+				<tr><td>Black holes</td><td>Puncture initial data, moving-puncture gauge and an apparent-horizon finder.</td><td><span class="pill todo">Planned</span></td></tr>
+				<tr><td>Mesh refinement</td><td>Fixed, then adaptive refinement, so compact objects and distant wave zones fit on one GPU.</td><td><span class="pill todo">Planned</span></td></tr>
+				<tr><td>Several GPUs</td><td>Domain decomposition across GPUs and machines.</td><td><span class="pill todo">Later</span></td></tr>
+				<tr><td>More matter</td><td>Scalar fields, fluids and magnetohydrodynamics.</td><td><span class="pill todo">Later</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+	</div>
+</section>
+
+<section class="section alt">
+	<div class="wrap">
+		<div class="kicker">The flagship study</div>
+		<h2>Can spacetime be pumped?</h2>
+		<p class="section-intro">A laser stores light between mirrors and builds up energy over time. We ask whether the same can be done with spacetime itself: whether a ring of light sources, fired in a rotating sequence, can pump rotation into spacetime and make it accumulate. The study reads best in order.</p>
+		<div class="cards">
 			<a class="card" href="goal.html"><span class="step">1</span><h3>The goal</h3><p>The idea of a &ldquo;spacetime pump&rdquo;, turned into four hypotheses that a simulation can confirm or refute.</p><span class="more">Read &rarr;</span></a>
 			<a class="card" href="science.html"><span class="step">2</span><h3>The science</h3><p>The equations, the orders of magnitude, and what known physics predicts for each hypothesis.</p><span class="more">Read &rarr;</span></a>
 			<a class="card" href="plan.html"><span class="step">3</span><h3>The research plan</h3><p>Five phases, each ending with a go/no-go gate, plus the lessons from our first attempt.</p><span class="more">Read &rarr;</span></a>
-			<a class="card" href="software.html"><span class="step">4</span><h3>The software</h3><p>The Rust libraries, the numerical methods, ten milestones and around thirty acceptance tests.</p><span class="more">Read &rarr;</span></a>
-			<a class="card accent" href="progress.html"><span class="step">5</span><h3>Progress</h3><p>What is built, what is measured, and what comes next.</p><span class="more">Read &rarr;</span></a>
+			<a class="card accent" href="progress.html"><span class="step">4</span><h3>Progress</h3><p>What is built, what is measured, what was refuted, and what comes next.</p><span class="more">Read &rarr;</span></a>
 		</div>
 	</div>
 </section>
@@ -66,7 +125,7 @@
 		<div class="hyps">
 			<div class="hyp"><div class="tag">H1</div><h4>Interference</h4><p>Phased sources produce controllable, constructively interfering gravitational waves.</p><div class="expect yes">Expected to hold</div></div>
 			<div class="hyp"><div class="tag">H2</div><h4>Rotation</h4><p>Spacetime near the array acquires rotation (frame dragging).</p><div class="expect yes">Expected to hold, at a tiny scale</div></div>
-			<div class="hyp"><div class="tag">H3</div><h4>Accumulation</h4><p>Repeated pumping stores energy and angular momentum in spacetime beyond simple superposition.</p><div class="expect open">The open question</div></div>
+			<div class="hyp"><div class="tag">H3</div><h4>Accumulation</h4><p>Repeated pumping stores energy and angular momentum in spacetime beyond simple superposition.</p><div class="expect open">Refuted so far, provisionally: nothing is stored after pumping</div></div>
 			<div class="hyp"><div class="tag">H4</div><h4>Practicality</h4><p>The effect is large enough to matter at energies we can produce.</p><div class="expect no">Only with a threshold effect</div></div>
 		</div>
 		<div class="callout blue">
@@ -84,7 +143,7 @@
 			<div class="stat"><b>196</b><span>automated tests passing</span></div>
 			<div class="stat"><b>~2&nbsp;&micro;s</b><span>per grid point per time step</span></div>
 			<div class="stat"><b>0.19%</b><span>wave reflection at the outer boundary</span></div>
-			<div class="stat"><b>Gate B</b><span>passed: linear baseline complete</span></div>
+			<div class="stat"><b>Gate C</b><span>passed: nonlinear code verified</span></div>
 		</div>
 		<div class="table-responsive">
 			<table class="data">
@@ -93,8 +152,8 @@
 					<tr><td>Theory, protocols and pre-registered predictions</td><td><span class="pill done">Done</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 					<tr><td>Grid, numerical operators, absorbing boundaries, sphere integrals</td><td><span class="pill done">Done</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
 					<tr><td>Linear baseline (Maxwell + linearized gravity)</td><td><span class="pill done">Done, Gate B passed</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-					<tr><td>Full nonlinear Einstein&ndash;Maxwell</td><td><span class="pill done">Done, Gate C next</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-					<tr><td>Experiments and interpretation</td><td><span class="pill todo">Later</span></td><td>0%<div class="bar"><span style="width:0%"></span></div></td></tr>
+					<tr><td>Full nonlinear Einstein&ndash;Maxwell</td><td><span class="pill done">Done, Gate C passed</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
+					<tr><td>Experiments and interpretation</td><td><span class="pill wip">Running</span></td><td>60%<div class="bar"><span style="width:60%"></span></div></td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -102,23 +161,10 @@
 	</div>
 </section>
 
-<section class="section alt">
-	<div class="wrap">
-		<div class="kicker">Beyond this project</div>
-		<h2>The wider programme</h2>
-		<p class="section-intro">The spacetime question drives a longer-term effort: reusable, open software for simulating physics where geometry itself changes.</p>
-		<div class="cards">
-			<div class="card"><h3>Tensor calculus &amp; differentiation</h3><p>A Rust library for tensors and differential geometry, with exact derivatives through compiler-level automatic differentiation.</p></div>
-			<div class="card"><h3>Solvers for Einstein's equations</h3><p>3+1 evolution on 3D grids: fast, parallel, and checked against reference implementations and exact solutions.</p></div>
-			<div class="card"><h3>Compute on commodity hardware</h3><p>A planned platform for distributing large simulations across ordinary machines instead of supercomputers.</p></div>
-		</div>
-		<p style="margin-top:1.5rem"><a href="about.html">About the programme, our principles and how to get in touch &rarr;</a></p>
-	</div>
-</section>
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="next" href="goal.html"><small>Next &rarr;</small>1. Goal</a>
+	<a class="next" href="software.html"><small>Next &rarr;</small>The package</a>
 </nav>
 
 <footer class="site-footer">
@@ -126,7 +172,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>An open research programme: tensor calculus, solvers for Einstein's field equations, and one concrete question about spacetime. Solving as opposed to selling.</p>
+				<p>Open-source numerical relativity in Rust: Einstein&ndash;Maxwell evolution on a single GPU, verified to the last bit, and one concrete question about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Documents &amp; code</h4>
