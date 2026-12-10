@@ -105,3 +105,35 @@ for name, s in files.items():
     with open(os.path.join(OUT, name), "w") as fh:
         fh.write(s + "\n")
 print("wrote", ", ".join(files))
+
+def ns_small(bg, letter, grid, tiny=False):
+    """The full logo reduced for small sizes: solid letters, one orange geodesic, two twisted rings."""
+    global TILT, DEPTH
+    TILT, DEPTH = 0.38, 1.0
+    rings = (120, 300) if not tiny else (300,)
+    w = 14 if not tiny else 22
+    back = "".join(
+        f'<path d="{poly([P(r, 2*math.pi*k/160) for k in range(161)])}Z" fill="none" stroke="{grid}" stroke-width="{w}"/>'
+        for r in rings)
+    mask = (f'<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">'
+            f'<rect width="1000" height="1000" fill="#fff"/>'
+            f'<path d="{S_PATH}" fill="#000" stroke="#000" stroke-width="40" stroke-linejoin="round"/></mask></defs>')
+    letters = (f'<path d="{N_PATH}" mask="url(#m)" fill="{letter}"/>'
+               f'<path d="{S_PATH}" fill="{letter}"/>')
+    geo = (f'<path d="M 275 305 C 345 390, 415 545, 505 555 C 595 565, 665 445, 745 485" fill="none" '
+           f'stroke="{ORANGE}" stroke-width="{34 if not tiny else 46}" stroke-linecap="round"/>')
+    tile = f'<rect x="150" y="170" width="700" height="700" rx="130" fill="{bg}"/>' if bg else ""
+    body = mask + tile + back + letters + geo
+    if not bg:   # header: crop to the letters, no tile
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="190 260 620 500" width="620" height="500">{body}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 170 700 700" width="700" height="700">{body}</svg>'
+
+small = {
+    "ns-mark.svg": ns_small(None, NAVY8, BLUE3),                 # header on white
+    "ns-mark-tile.svg": ns_small(NAVY9, "#e6eff6", BLUE6),       # favicon >= 32 px
+    "ns-mark-tile-16.svg": ns_small(NAVY9, "#e6eff6", BLUE6, tiny=True),
+}
+for name, s in small.items():
+    with open(os.path.join(OUT, name), "w") as fh:
+        fh.write(s + "\n")
+print("wrote", ", ".join(small))
