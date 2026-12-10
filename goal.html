@@ -34,7 +34,7 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#laser">The laser analogy</a></li><li><a href="#machine">The machine</a></li><li><a href="#hypotheses">Four hypotheses</a></li><li><a href="#tornado">What a tornado means</a></li><li><a href="#success">What counts as success</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#laser">The laser analogy</a></li><li><a href="#machine">The machine</a></li><li><a href="#notation">Notation and units</a></li><li><a href="#hypotheses">Four hypotheses</a></li><li><a href="#tornado">What a tornado means</a></li><li><a href="#success">What counts as success</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="idea">The idea</h2>
 <p>In Einstein's general relativity, gravity is not a force but the curvature of spacetime, and every form of energy curves it. In principle we could curve spacetime ourselves using any energy source, for example a strong electromagnetic field. In practice gravity is so weak that no energy source on Earth can produce measurable curvature in an instant. A magnet easily lifts a nail; a hundred tonnes of iron placed next to the same nail has no visible effect at all.</p>
@@ -61,6 +61,52 @@
 	<img src="img/machine_tilt.svg" alt="Side view of the tilted pump: one pulse rises through the ring plane, another descends; red arrows along the paths show the photon spin. Left: all spins point upwards. Right: all spins point downwards." width="947" height="280" loading="lazy">
 	<figcaption>The out-of-plane spin pump, each pulse seen side-on. Even emitters fire upwards (blue), odd ones downwards (orange); every pulse still passes the centre at distance <i>b</i> in the ring plane. The photon spin (red) lies along or against the direction of travel. Left: every spin points up, with the pump's rotation; right: every spin points down, against it.</figcaption>
 </figure>
+
+<h3 id="notation">Notation and units</h3>
+<p>All quantities are in units where Newton's constant and the speed of light are 1 (<i>G</i>&nbsp;=&nbsp;<i>c</i>&nbsp;=&nbsp;1). One length <i>L</i> is left free: every length and time is a multiple of <i>L</i>, and the equations don't fix it, so each run describes every size at once. With <i>L</i>&nbsp;=&nbsp;1&nbsp;m, a time of 1 is 3.34&nbsp;ns, a mass of 1 is 1.35&times;10<sup>27</sup>&nbsp;kg, an energy of 1 is 1.21&times;10<sup>44</sup>&nbsp;J and an angular momentum of 1 is 4.04&times;10<sup>35</sup>&nbsp;J&nbsp;s. The weakest pump in the experiments (&epsilon;&nbsp;&asymp;&nbsp;0.002) is then 7&times;10<sup>41</sup>&nbsp;J of light in a ring 6&nbsp;m across, and the strongest (&epsilon;&nbsp;=&nbsp;0.25) 9&times;10<sup>43</sup>&nbsp;J. With <i>L</i>&nbsp;=&nbsp;1&nbsp;km, energies are 1000 times larger and times 1000 times longer. Only the dimensionless strength &epsilon; decides how nonlinear gravity is. In the table, &ldquo;1&rdquo; marks a pure number.</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th><th>Values</th></tr></thead>
+		<tbody>
+			<tr class="group"><td colspan="4">The machine</td></tr>
+			<tr><td><i>N</i></td><td>number of emitters on the ring</td><td>1</td><td>4</td></tr>
+			<tr><td><i>R</i></td><td>ring radius; also the size in &epsilon;</td><td><i>L</i></td><td>3</td></tr>
+			<tr><td><i>b</i></td><td>impact parameter: how far each pulse's path misses the centre</td><td><i>L</i></td><td>1</td></tr>
+			<tr><td>&Delta;<i>t</i></td><td>time between consecutive firings; one turn takes <i>N</i>&Delta;<i>t</i></td><td><i>L</i>/<i>c</i></td><td>0.75 (baseline); 1.5, 0.5, 0.375</td></tr>
+			<tr><td>rate</td><td>firing rate relative to the baseline, 0.75/&Delta;<i>t</i></td><td>1</td><td>1; 0.5, 1.5, 2</td></tr>
+			<tr><td><i>K</i></td><td>number of turns of the firing pattern; <i>NK</i> pulses in all</td><td>1</td><td>1; 2, 3, 6</td></tr>
+			<tr><td>&theta;</td><td>tilt of the out-of-plane spin pump</td><td>degrees</td><td>0; 30</td></tr>
+			<tr class="group"><td colspan="4">One pulse of light</td></tr>
+			<tr><td>&lambda;, <i>k</i></td><td>wavelength of the light; <i>k</i> = 2&pi;/&lambda;</td><td><i>L</i>, 1/<i>L</i></td><td>1.5</td></tr>
+			<tr><td>&sigma;</td><td>width of the pulse (Gaussian)</td><td><i>L</i></td><td>0.8</td></tr>
+			<tr><td><i>m</i></td><td>polarisation: linear, circular &plusmn;, spin aligned or anti-aligned</td><td>1</td><td>linear</td></tr>
+			<tr><td><i>A</i></td><td>amplitude of one pulse; the field strength is about <i>kA</i></td><td>1</td><td>10<sup>&minus;3</sup> to 0.3</td></tr>
+			<tr><td><i>U</i></td><td>energy of one pulse, proportional to <i>A</i><sup>2</sup></td><td><i>L</i> (energy <i>c</i><sup>4</sup><i>L</i>/<i>G</i>)</td><td></td></tr>
+			<tr class="group"><td colspan="4">Strength</td></tr>
+			<tr><td>&epsilon;</td><td>total energy of the light divided by the ring radius, <i>GU</i><sub>total</sub>/(<i>c</i><sup>4</sup><i>R</i>): how strongly gravity is bent. Spacetime is curved by about &epsilon;; a black hole would need &epsilon; of about 0.5</td><td>1</td><td>10<sup>&minus;6</sup> (reference) to 0.25</td></tr>
+			<tr><td>&epsilon;<sub>ref</sub></td><td>the weakest run of a set: it measures how much the two codes differ numerically</td><td>1</td><td>10<sup>&minus;6</sup></td></tr>
+			<tr class="group"><td colspan="4">The simulation</td></tr>
+			<tr><td><i>h</i></td><td>grid spacing; about 10 points per radiated wavelength</td><td><i>L</i></td><td>0.15; 0.11, 0.085, 0.075</td></tr>
+			<tr><td>half-width</td><td>the simulated box runs from &minus;half to +half in <i>x</i>, <i>y</i> and <i>z</i></td><td><i>L</i></td><td>15; 12.5 to 18</td></tr>
+			<tr><td><i>t</i></td><td>time</td><td><i>L</i>/<i>c</i></td><td>runs end at 25 to 32</td></tr>
+			<tr class="group"><td colspan="4">Measuring spheres</td></tr>
+			<tr><td><i>r</i></td><td>small spheres inside the ring, where stored rotation is measured</td><td><i>L</i></td><td>1, 2</td></tr>
+			<tr><td><i>R</i><sub>ext</sub></td><td>spheres where gravitational waves are measured</td><td><i>L</i></td><td>8, 9</td></tr>
+			<tr><td><i>R</i><sub>ADM</sub></td><td>sphere for the total mass and angular momentum</td><td><i>L</i></td><td>9.5</td></tr>
+			<tr class="group"><td colspan="4">What is measured</td></tr>
+			<tr><td><i>J<sub>z</sub></i>(<i>r</i>)</td><td>total angular momentum inside the sphere <i>r</i>, read off the curvature of spacetime on its surface</td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td><i>L<sub>z</sub></i>(<i>r</i>)</td><td>angular momentum of the light inside <i>r</i></td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td><i>S</i>(<i>r</i>, <i>t</i>)</td><td>stored rotation: <i>J<sub>z</sub></i> &minus; <i>L<sub>z</sub></i>, the angular momentum held by spacetime itself</td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td><i>J</i><sub>0</sub></td><td>total angular momentum of the pulses at the start</td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td>&Sigma;</td><td><i>S</i>/<i>J</i><sub>0</sub> in full general relativity minus the same in linear theory</td><td>1</td><td></td></tr>
+			<tr><td>&nu;</td><td>stored rotation beyond linear theory: &Sigma; minus its value in the reference run; quoted as &nu;/&epsilon;, which stays constant for a genuine second-order effect</td><td>1</td><td>|&nu;/&epsilon;| up to about 1</td></tr>
+			<tr><td>persists</td><td>&nu; is still clearly above the noise one light-crossing time after the pumping ends</td><td></td><td></td></tr>
+			<tr><td>&Psi;<sub>4</sub></td><td>outgoing gravitational waves</td><td>1/<i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td>&Delta;(&epsilon;)</td><td>radiated energy or angular momentum in full GR relative to linear theory, minus 1</td><td>1</td><td>about &minus;2&epsilon;</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>The full table, with every numerical parameter, is in the <a href="papers/spacetime_tornado_plan.pdf">plan</a> (Table&nbsp;3).</p>
 
 <h2 id="hypotheses">Four hypotheses</h2>
 <p>A simulation can only answer precise questions. The idea therefore splits into four separate claims, each with a different scientific status:</p>
