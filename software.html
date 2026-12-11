@@ -68,7 +68,7 @@ nr-run run --out results my_run.toml</code></pre>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
 <li><strong>AMD GPUs:</strong> A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.</li>
 </ul>
-<p>Planned next: Release 0.2; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<p>Planned next: Release 0.2; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
 
 <h2 id="gpus">Supported GPUs</h2>
@@ -136,7 +136,7 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> ### Added (toward 0.3: fluids) - <code>fluid</code>: relativistic perfect fluid in 1D special relativity (Γ-law, PLM/MC, HLLE, TVD RK3). - <code>fluid3d</code>: the Valencia formulation on a fixed curved slice (Cowling), and <code>Tov</code>, polytropic TOV stars in isotropic coordinates as initial data. - <code>Z4cGrid::gauge_with_derivatives</code>.</li>
+<li><strong>Unreleased:</strong> ### Added (toward 0.3: fluids) - <code>fluid</code>: relativistic perfect fluid in 1D special relativity (Γ-law, PLM/MC, HLLE, TVD RK3). - <code>fluid3d</code>: the Valencia formulation on a fixed curved slice (Cowling), and <code>Tov</code>, polytropic TOV stars in isotropic coordinates as initial data. - <code>Z4cGrid::gauge_with_derivatives</code>. - CCZ4 and Z4cc as options next to Z4c (<code>Z4cParams::scheme</code>, run-file <code>[gauge] scheme</code>, <code>nr-run testbed --scheme</code>); CPU, vacuum. - <code>Z4cGrid::set_source</code> and <code>fluid3d::FluidZ4c</code>: the fluid coupled to Z4c (its stress-energy as the source).</li>
 <li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
 </ul>
 <!-- /gen:releases -->
