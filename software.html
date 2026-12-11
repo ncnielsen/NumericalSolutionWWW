@@ -68,7 +68,7 @@ nr-run run --out results my_run.toml</code></pre>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
 <li><strong>AMD GPUs:</strong> A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.</li>
 </ul>
-<p>Planned next: Release 0.2; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<p>Planned next: Release 0.2; Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
 
 <h2 id="gpus">Supported GPUs</h2>
@@ -80,12 +80,12 @@ nr-run run --out results my_run.toml</code></pre>
 <tbody>
 <tr><td>NVIDIA</td><td>GeForce RTX 4090 (Ada, sm_89)</td><td>CUDA</td><td>Ubuntu 26.04</td><td><span class="pill done">Tested</span></td><td>All GP tests, 11 Dec 2026; the study's production machine</td></tr>
 <tr><td>NVIDIA</td><td>Other GeForce/RTX, Quadro/RTX A-series, compute capability 5.0 to 12.x (Maxwell to Blackwell)</td><td>CUDA</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Needs a driver for CUDA 12.4 or later; kernels are compiled for the card at start-up</td></tr>
-<tr><td>NVIDIA</td><td>Data-centre: V100, A100, H100, H200, B200</td><td>CUDA</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64 (half the f32 rate or better): the best choice for large runs</td></tr>
+<tr><td>NVIDIA</td><td>Data-centre: V100, A100, H100, H200, B200</td><td>CUDA</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64 (half the f32 rate or better): the best choice for large runs. Planned: tests on rented cloud instances</td></tr>
 <tr><td>NVIDIA</td><td>GeForce RTX 4090 (Ada, sm_89)</td><td>CUDA</td><td>Windows 11</td><td><span class="pill done">Tested</span></td><td>All GP tests, 11 Dec 2026 (driver 610.88, NVRTC 12.4); set up by gpu/test_on_windows.ps1</td></tr>
 <tr><td>NVIDIA</td><td>Other cards as above</td><td>CUDA</td><td>Windows</td><td><span class="pill wip">Expected to work</span></td><td>Same requirements as on Linux</td></tr>
 <tr><td>AMD</td><td>Radeon RX 9070 XT (RDNA4, gfx1201)</td><td>HIP (ROCm)</td><td>Ubuntu 26.04</td><td><span class="pill todo">Planned</span></td><td>Test machine available; first AMD test (ROCm from the Ubuntu archive)</td></tr>
 <tr><td>AMD</td><td>Radeon RX 9000 and 7000 series, Radeon PRO W7000 (RDNA3/4)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Cards on ROCm's support list</td></tr>
-<tr><td>AMD</td><td>Instinct MI200, MI300 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Fast f64; the GPUs of LUMI and Frontier</td></tr>
+<tr><td>AMD</td><td>Instinct MI200, MI300 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Fast f64; the GPUs of LUMI and Frontier. Planned: tests on rented cloud instances</td></tr>
 <tr><td>Apple</td><td>M-series</td><td>none</td><td>macOS</td><td><span class="pill todo">Not supported</span></td><td>Apple GPUs have no f64; the code runs on the processor</td></tr>
 <tr><td>Intel</td><td>Arc, Data Center GPU Max</td><td>none</td><td></td><td><span class="pill todo">Not supported</span></td><td>No backend; Arc lacks native f64</td></tr>
 </tbody>
