@@ -10,6 +10,7 @@ Single sources:
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Package status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
   ../tensor/CHANGELOG.md   releases (Package page)
+  ../tensor/gpu/devices.json   supported and tested GPUs (Package page)
 
 In the pages, generated parts sit between <!-- gen:NAME --> and <!-- /gen:NAME --> and are
 rewritten on every build; everything else is hand-written. --check rewrites nothing and exits 1
@@ -73,6 +74,18 @@ def releases():
     return "<ul>\n" + "\n".join(items) + "\n</ul>"
 
 
+def devices():
+    """From gpu/devices.json in the code repository: the GPU support table."""
+    rows = json.load(open(os.path.join(CODE, "gpu", "devices.json"), encoding="utf-8"))["devices"]
+    pill = {"tested": ("done", "Tested"), "expected": ("wip", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
+    body = "".join(
+        f'<tr><td>{d["vendor"]}</td><td>{d["devices"]}</td><td>{d["backend"]}</td><td>{d["os"]}</td>'
+        f'<td><span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span></td><td>{d["note"]}</td></tr>\n'
+        for d in rows)
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Vendor</th><th>Devices</th><th>Backend</th>'
+            '<th>System</th><th>Status</th><th>Note</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>")
+
+
 def render(name, prefix, facts):
     feats, steps, news = load("features.json"), load("roadmap.json"), load("news.json")
     if name == "head":
@@ -101,6 +114,8 @@ def render(name, prefix, facts):
         return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n["text"]}</li>\n' for n in hist) + "</ul>"
     if name == "releases":
         return releases()
+    if name == "devices":
+        return devices()
     if name.startswith("cap:"):
         step = next(s for s in steps if s["step"] == name[4:])
         return {"done": "Yes", "wip": f'Not yet released (<a href="{prefix}roadmap.html">in development</a>)'}.get(step["pill"], f'Not yet (<a href="{prefix}roadmap.html">roadmap</a>)')
