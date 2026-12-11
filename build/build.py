@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Build the site from single sources, so that no piece of information is kept in two places.
+
+    python3 -I build/build.py [--check]
+
+Single sources:
+  partials/head.html, header.html, footer.html   the shared <head> links, navigation and footer
+  data/facts.json      version and test counts (written by build/facts.py from the code repository)
+  data/features.json   the package's features: long form (Package page) and card form (Home)
+  data/roadmap.json    the roadmap steps and their status (Roadmap table, Package status)
+  data/news.json       news and history (Home: latest three; Roadmap: the history)
+  ../tensor/CHANGELOG.md   releases (Package page)
+
+In the pages, generated parts sit between <!-- gen:NAME --> and <!-- /gen:NAME --> and are
+rewritten on every build; everything else is hand-written. --check rewrites nothing and exits 1
+if a page is out of date. Standard library only.
+"""
+import html as htmlmod
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CODE = os.path.join(os.path.dirname(ROOT), "tensor")
+
+NAV = {"index.html": "Home", "software.html": "Package", "verification.html": "Verification", "studies.html": "Studies",
+       "roadmap.html": "Roadmap", "about.html": "About"}
+
+
+def load(name):
+    with open(os.path.join(ROOT, "data", name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def partial(name):
+    with open(os.path.join(ROOT, "partials", name), encoding="utf-8") as f:
+        return f.read().rstrip("\n")
+
+
+def pages():
+    out = []
+    for d, _, files in os.walk(ROOT):
+        rel = os.path.relpath(d, ROOT)
+        if rel.split(os.sep)[0] in (".git", "docs", "build", "partials", "data", "papers", "img", "assets", "key", "logo", "zohoverify"):
+            continue
+        for f in files:
+            if f.endswith(".html"):
+                p = os.path.normpath(os.path.join(rel, f))
+                with open(os.path.join(ROOT, p), encoding="utf-8") as fh:
+                    if 'http-equiv="refresh"' in fh.read():
+                        continue  # redirect stubs have no header or footer
+                out.append(p)
+    return sorted(out)
+
+
+def md_inline(s):
+    s = htmlmod.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+
+
+def releases():
+    """From CHANGELOG.md: every '## [x] — date' section with its first paragraph."""
+    text = open(os.path.join(CODE, "CHANGELOG.md"), encoding="utf-8").read()
+    items = []
+    for m in re.finditer(r"^## \[([^\]]+)\](?: — (\S+))?\n\n(.+?)\n\n", text, re.M | re.S):
+        ver, date, para = m.group(1), m.group(2), " ".join(m.group(3).split())
+        if ver == "Unreleased":
+            items.append(f"<li><strong>Unreleased:</strong> {md_inline(para)}</li>")
+        else:
+            items.append(f"<li><strong>{ver}, {date}:</strong> {md_inline(para)}</li>")
+    return "<ul>\n" + "\n".join(items) + "\n</ul>"
+
+
+def render(name, prefix, facts):
+    feats, steps, news = load("features.json"), load("roadmap.json"), load("news.json")
+    if name == "head":
+        return partial("head.html").replace("{{prefix}}", prefix)
+    if name == "features_cards":
+        cards = "".join(f'\t\t\t<div class="card"><h3>{f["card"]["title"]}</h3><p>{f["card"]["text"]}</p></div>\n' for f in feats if "card" in f)
+        return '<div class="cards three">\n' + cards + "\t\t</div>"
+    if name == "features_list":
+        return "<ul>\n" + "".join(f'<li><strong>{f["name"]}:</strong> {f["long"]}</li>\n' for f in feats if "long" in f) + "</ul>"
+    if name == "roadmap_table":
+        rows = "".join(f'<tr><td>{s["step"]}</td><td>{s["what"]}</td><td><span class="pill {s["pill"]}">{s["status"]}</span></td></tr>\n' for s in steps)
+        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Step</th><th>What it adds</th>'
+                '<th style="width:150px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+    if name == "roadmap_status":
+        now = [s for s in steps if s["pill"] == "wip"]
+        later = [s for s in steps if s["pill"] == "todo"]
+        li = "".join(f'<li><strong>{s["step"]}:</strong> {s["what"]}</li>\n' for s in now)
+        return (f"<p>Under way on the main branch:</p>\n<ul>\n{li}</ul>\n<p>Planned next: "
+                + "; ".join(s["step"] for s in later)
+                + f'. The details and the order are on the <a href="{prefix}roadmap.html">roadmap</a>.</p>')
+    if name == "news_latest":
+        latest = sorted([n for n in news if "summary" in n], key=lambda n: n["date"], reverse=True)[:3]
+        return '<ul class="log">\n' + "".join(f'\t\t\t<li><strong>{n["headline"]}</strong> {n["summary"]}</li>\n' for n in latest) + "\t\t</ul>"
+    if name == "history":
+        hist = sorted([n for n in news if n["kind"] in ("programme", "package") and "text" in n], key=lambda n: n["date"])
+        return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n["text"]}</li>\n' for n in hist) + "</ul>"
+    if name == "releases":
+        return releases()
+    if name.startswith("cap:"):
+        step = next(s for s in steps if s["step"] == name[4:])
+        return {"done": "Yes", "wip": f'Not yet released (<a href="{prefix}roadmap.html">in development</a>)'}.get(step["pill"], f'Not yet (<a href="{prefix}roadmap.html">roadmap</a>)')
+    if name.startswith("fact:"):
+        return str(facts[name[5:]])
+    raise KeyError(name)
+
+
+def build(check=False):
+    facts = load("facts.json")
+    header, footer = partial("header.html"), partial("footer.html")
+    stale = []
+    for p in pages():
+        path = os.path.join(ROOT, p)
+        old = open(path, encoding="utf-8").read()
+        depth = p.count(os.sep)
+        prefix = "../" * depth
+        cur = NAV.get(p, "Studies" if p.startswith("studies") else None)
+        s = old
+        h = header.replace("{{prefix}}", prefix)
+        for label in ["Home", "Package", "Docs", "Verification", "Studies", "Roadmap", "About"]:
+            h = h.replace(f"{{{{cur:{label}}}}}", ' aria-current="page"' if label == cur else "")
+        s = re.sub(r'<header class="site-header">.*?</header>', lambda m: h, s, count=1, flags=re.S)
+        s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer.replace("{{prefix}}", prefix), s, count=1, flags=re.S)
+
+        def gen(m):
+            body = render(m.group(1), prefix, facts)
+            body = re.sub(r"\{\{(\w+)\}\}", lambda x: str(facts[x.group(1)]), body)
+            # links inside data entries are written relative to the site root
+            if prefix and m.group(1) not in ("head",):
+                body = re.sub(r'href="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda x: f'href="{prefix}{x.group(1)}"', body)
+            inline = m.group(1).startswith(("fact:", "cap:"))
+            return f"<!-- gen:{m.group(1)} -->" + (body if inline else "\n" + body + "\n") + f"<!-- /gen:{m.group(1)} -->"
+        s = re.sub(r"<!-- gen:([\w: ]+) -->.*?<!-- /gen:\1 -->", gen, s, flags=re.S)
+        if s != old:
+            stale.append(p)
+            if not check:
+                open(path, "w", encoding="utf-8").write(s)
+    if check and stale:
+        print("out of date:", ", ".join(stale))
+        return 1
+    print(("checked " if check else "built ") + f"{len(pages())} pages" + (f", rewrote {len(stale)}" if not check else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(build("--check" in sys.argv))

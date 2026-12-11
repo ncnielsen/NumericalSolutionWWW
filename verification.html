@@ -6,10 +6,12 @@
 	<title>Verification — Numerical Solution</title>
 	<meta name="description" content="How the numerical-relativity package is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, independent reviews, and the known failures.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -39,7 +41,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#gpu">CPU and GPU, bit for bit</a></li><li><a href="#benchmarks">Standard benchmarks</a></li><li><a href="#blackholes">Black-hole tests</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tests">Automated tests</h2>
-<p>179 tests run with <code>cargo test --release</code>; the GPU tests run where a CUDA device is found. They are of three kinds:</p>
+<p>They are of three kinds:</p>
 <ul>
 <li><strong>Exact solutions and convergence.</strong> Gravitational and electromagnetic plane waves, the Teukolsky quadrupole wave and the gauge wave converge at the scheme's 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>; a user-written scalar field reproduces the exact spherical wave.</li>
 <li><strong>Robustness.</strong> Damaged or mismatched checkpoints are refused, a blown-up state is never written, run files round-trip and convert losslessly.</li>
