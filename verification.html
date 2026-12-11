@@ -65,7 +65,20 @@
 </tbody>
 </table>
 </div>
-<p><strong>Reading.</strong> In the specified (harmonic) gauge the gauge waves converge at exactly 4th order until they fail, and the failure time does not depend on resolution: the signature of a growing mode of the continuum equations in this gauge, which the published Z4c results show too. One result is not explained and disagrees with the literature: the A = 0.1 gauge wave in the puncture gauge fails, and more strongly at higher resolution, which points to a numerical cause in this code (candidates: the Gamma driver&rsquo;s &frac34; where Cao &amp; Hilditch use 1/&alpha;&sup2;, the dissipation normalisation, 4th- against 2nd-order differences). It is under investigation.</p>
+<p><strong>Reading.</strong> In the specified (harmonic) gauge the gauge waves converge at exactly 4th order until they fail. The failure has two parts, measured by fitting the growth of the error at four resolutions: a growing mode of the equations themselves in this gauge (the same rate at every resolution, about 0.3 per crossing time at A = 0.1; such exponentially growing, constraint-satisfying perturbations of the harmonic gauge wave were described by <a href="https://arxiv.org/abs/gr-qc/0511154">Babiuc, Szil&aacute;gyi &amp; Winicour 2006</a>), and, with too little dissipation, a numerical instability whose rate rises with resolution. The table above used weak dissipation (&sigma; = 0.02); the comparison paper uses &sigma; = 1 with the same normalisation. See the next section for what that changes.</p>
+
+<h3 id="gaugewave">The gauge wave, explained (11 December 2026)</h3>
+<p>The only scheme that passes the A = 0.1 gauge wave in the specified gauge in the comparison of <a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou (2018)</a> is <strong>damped CCZ4</strong>, the covariant relative of Z4c. The code now offers CCZ4 (and their hybrid Z4cc) as an option next to Z4c, written from the paper's equations and checked two ways: where the constraints of the underlying Z4 system hold it gives the Z4c right-hand side to 10<sup>&minus;17</sup>, and it damps those constraints at exactly the rates of the damped Z4 equations. Z4c stays the default; every earlier result is unchanged. With the paper's settings (&sigma; = 1, damping &kappa; = 1, Courant 0.25):</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Gauge wave A = 0.1, specified gauge, t = 1000</th><th>&rho; = 1</th><th>&rho; = 2</th><th>Published</th></tr></thead>
+<tbody>
+<tr><td>Damped CCZ4</td><td><span class="pill done">Pass</span> error 1.9</td><td><span class="pill done">Pass</span> error 0.17 (converging), lapse within [0.96, 1.06]</td><td>Passes (Daverio et al.)</td></tr>
+<tr><td>Damped Z4c</td><td>Reaches t = 1000, lapse drifted to [1.29, 1.41]</td><td><span class="pill wip">Running</span></td><td>Crashes (Daverio et al.)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Still running: &rho; = 4, and the puncture-gauge failure of the main table (A = 0.1, which disagrees with Cao &amp; Hilditch) repeated with &sigma; = 1. One difference from the paper remains: it also re-imposes the trace-free condition of &Atilde;<sub>ij</sub> after every time sub-step, which this code does not.</p>
 <p>The shifted gauge wave (with the new harmonic shift) and the polarized Gowdy waves in both directions now also run; they converge at 4th order on short runs, and their 1000-crossing results will be added here. How to run the benchmarks: <a href="docs/benchmarks.html">guide</a>.</p>
 
 <h2 id="blackholes">Black-hole tests</h2>
@@ -82,7 +95,7 @@
 
 <h2 id="limits">Known failures and limits</h2>
 <ul>
-<li>The gauge wave in harmonic slicing fails (above), as for other Z4c codes.</li>
+<li>The gauge wave in harmonic slicing fails with Z4c, as for other Z4c codes; damped CCZ4, now an option, passes it with the published settings (CPU only so far, without matter).</li>
 <li>No black holes, mesh refinement or several GPUs in the released version; see the <a href="roadmap.html">roadmap</a>.</li>
 <li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. GPU results do not depend on the thread count.</li>
 </ul>
