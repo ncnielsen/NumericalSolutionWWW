@@ -1,0 +1,864 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>numerical-relativity — user guide</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-810a7b66.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0232f808.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">numerical-relativity — user guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/ncnielsen/tensor" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p><strong>numerical-relativity</strong> is an open-source numerical-relativity code in Rust. It evolves
+Einstein’s equations, in the Z4c formulation, coupled to matter. It runs on the CPU, on one
+NVIDIA GPU, or out-of-core for grids larger than the GPU’s memory.</p>
+<p>What it does today:</p>
+<ul>
+<li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and a Gamma-driver shift, on uniform 3D
+grids, with 4th-order finite differences, Kreiss–Oliger dissipation, and radiative
+(Sommerfeld/NewRad) outer boundaries.</li>
+<li><strong>Matter:</strong> coupled through its stress-energy. The electromagnetic field (Maxwell on the
+curved slice) is built in. You can add your own matter, such as a scalar field or a fluid,
+in Rust for the CPU and in CUDA C for the GPU.</li>
+<li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate
+what is genuinely nonlinear.</li>
+<li><strong>Initial data:</strong> solved for Einstein’s constraints (the conformal thin-sandwich method)
+for given electromagnetic fields, or set analytically.</li>
+<li><strong>Measurements:</strong>
+<ul>
+<li>gravitational waves (Ψ₄ on spheres, radiated energy and angular momentum);</li>
+<li>ADM mass and angular momentum;</li>
+<li>Komar angular momentum and quasi-local storage;</li>
+<li>the Hamiltonian and momentum constraints.</li>
+</ul>
+</li>
+<li><strong>Running:</strong> one TOML file per run, the <code>nr-run</code> program, and checkpoints that make every
+run resumable.</li>
+<li><strong>Checking:</strong> every GPU path equals the CPU code bit for bit, and a test suite with
+convergence and exact-solution tests backs the physics.</li>
+</ul>
+<p>What it does <strong>not</strong> do yet:</p>
+<ul>
+<li>black holes (puncture evolution, horizon finders);</li>
+<li>mesh refinement;</li>
+<li>several GPUs or clusters.</li>
+</ul>
+<p>For those, the established codes (the Einstein Toolkit, SpECTRE, GRChombo) are the tools
+today. The <a href="https://numericalsolution.com/#roadmap">roadmap</a> shows the planned order.</p>
+<p>The code grew out of one research question: can a rotating pattern of light pump rotation
+into spacetime? That study runs on the same public interface, in the crate
+<code>numerical-relativity-pump</code>, and is described at
+<a href="https://numericalsolution.com">numericalsolution.com</a>.</p>
+<h2 id="the-crates"><a class="header" href="#the-crates">The crates</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Crate</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://docs.rs/numerical-relativity"><code>numerical-relativity</code></a></td><td>The core: evolution, matter, initial data, measurements, <code>Simulation</code></td></tr>
+<tr><td><a href="https://docs.rs/numerical-relativity-gpu"><code>numerical-relativity-gpu</code></a></td><td>CUDA backend: in-core, low-storage, out-of-core; user matter on the GPU</td></tr>
+<tr><td><a href="https://docs.rs/numerical-relativity-pump"><code>numerical-relativity-pump</code></a></td><td>The light-pump experiments and run files</td></tr>
+<tr><td><a href="https://docs.rs/numerical-relativity-tensor"><code>numerical-relativity-tensor</code></a></td><td>Tensor algebra and curvature (finite differences, or Enzyme autodiff)</td></tr>
+<tr><td><a href="https://crates.io/crates/nr-run"><code>nr-run</code></a></td><td>The program</td></tr>
+</tbody>
+</table>
+</div>
+<p>Licence: MIT OR Apache-2.0. Source: <a href="https://github.com/ncnielsen/tensor">https://github.com/ncnielsen/tensor</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+<h2 id="the-program"><a class="header" href="#the-program">The program</a></h2>
+<pre><code class="language-sh">cargo install nr-run
+</code></pre>
+<p>You need <a href="https://rustup.rs">Rust</a> (stable, 1.88 or newer). <code>nr-run</code> runs on the CPU
+anywhere. For the GPU see below.</p>
+<h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
+<pre><code class="language-toml">[dependencies]
+numerical-relativity = "0.1"
+numerical-relativity-gpu = "0.1"     # optional: CUDA backend
+</code></pre>
+<h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
+<ul>
+<li>An NVIDIA GPU with double precision, the NVIDIA driver, and the <strong>NVRTC</strong> library (part
+of the CUDA toolkit, or the <code>cuda-nvrtc</code> package).</li>
+<li>No CUDA is needed to <em>build</em>. The kernels are compiled at run time for the GPU found, and
+the CUDA driver is loaded at run time.</li>
+<li><strong>Memory:</strong>
+<ul>
+<li>in-core, about 1 kB per grid point with classical RK4, half that with the low-storage
+integrator;</li>
+<li>out-of-core, about 770 bytes per point of <em>host</em> memory (pinned), with the GPU holding
+only slabs.</li>
+</ul>
+</li>
+</ul>
+<h2 id="nightly-parts-optional"><a class="header" href="#nightly-parts-optional">Nightly parts (optional)</a></h2>
+<p>Everything builds on stable Rust. Two things need nightly Rust with
+<a href="https://enzyme.mit.edu">Enzyme</a> (automatic differentiation):</p>
+<ul>
+<li>the <code>autodiff</code> feature of <code>numerical-relativity-tensor</code> (exact metric derivatives
+instead of 4th-order finite differences);</li>
+<li>the unpublished <code>legacy</code> crate in the repository (the earlier ADM evolution).</li>
+</ul>
+<pre><code class="language-sh">RUSTFLAGS="-Zautodiff=Enable" cargo +nightly test -p numerical-relativity-tensor --features autodiff
+</code></pre>
+<h2 id="from-source"><a class="header" href="#from-source">From source</a></h2>
+<pre><code class="language-sh">git clone https://github.com/ncnielsen/tensor
+cd tensor
+cargo test --release            # GPU tests are skipped without a CUDA device
+cargo build --release -p nr-run # the program: target/release/nr-run
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="your-first-run"><a class="header" href="#your-first-run">Your first run</a></h1>
+<p>This runs the light-pump experiment at a coarse resolution on the CPU, a few minutes on a
+laptop.</p>
+<h2 id="1-write-a-run-file"><a class="header" href="#1-write-a-run-file">1. Write a run file</a></h2>
+<p>Save as <code>first.toml</code>:</p>
+<pre><code class="language-toml">format = 1
+
+[pump]
+amplitude = 0.042426     # field amplitude of each light pulse (sets the strength ε)
+cycles = 1               # turns of the rotating pattern
+
+[grid]
+h = 0.4                  # grid spacing
+half = 8.0               # the box is [-half, half]³
+t_end = 6.0
+
+[observe]
+radii = [5.0, 6.0]       # gravitational-wave extraction spheres
+adm_radius = 6.5
+inner_radii = [1.0, 2.0]
+
+[run]
+codes = ["nonlinear", "linear"]
+</code></pre>
+<p>Every key you leave out keeps its default (see the <a href="#run-file-reference">run-file reference</a>).
+Only <code>amplitude</code> is required.</p>
+<h2 id="2-check-it"><a class="header" href="#2-check-it">2. Check it</a></h2>
+<pre><code class="language-sh">nr-run check first.toml
+</code></pre>
+<p>This parses the file and prints the grid (n points per side, the actual spacing), the
+pump and the box. It exits non-zero if anything is wrong, such as a pulse train that does
+not fit the box.</p>
+<h2 id="3-run-it"><a class="header" href="#3-run-it">3. Run it</a></h2>
+<pre><code class="language-sh">nr-run run --out results first.toml
+</code></pre>
+<p><code>nr-run</code> first solves Einstein’s constraints for the light’s fields (the initial data),
+then evolves the full nonlinear equations, then the linear partner. Progress lines report
+the step, the time, the ADM mass and angular momentum, the constraint variable Θ and the
+smallest lapse.</p>
+<p><strong>Stopping and resuming:</strong> stop with Ctrl-C at any time. Running the same command again
+continues from the last checkpoint (written every 15 minutes by default), and finished runs
+are skipped.</p>
+<h2 id="4-the-results"><a class="header" href="#4-the-results">4. The results</a></h2>
+<p>In <code>results/</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>File</th><th>Contents</th></tr>
+</thead>
+<tbody>
+<tr><td><code>first.csv</code></td><td>The nonlinear run’s time series</td></tr>
+<tr><td><code>lin_first.csv</code></td><td>The linear partner’s time series</td></tr>
+<tr><td><code>summary.csv</code></td><td>One line per run and extraction radius: radiated energy and angular momentum</td></tr>
+<tr><td><code>ffi_summary.csv</code></td><td>The same by fixed-frequency integration, per cut-off frequency</td></tr>
+<tr><td><code>first.run</code></td><td>The run file, as read (every value explicit)</td></tr>
+<tr><td><code>first.provenance.txt</code></td><td>The program version, the git commit it was built from, the run file</td></tr>
+</tbody>
+</table>
+</div>
+<p>The columns are explained in the <a href="#output-reference">output reference</a>.</p>
+<h2 id="5-on-a-gpu"><a class="header" href="#5-on-a-gpu">5. On a GPU</a></h2>
+<p>Add to <code>[run]</code>:</p>
+<pre><code class="language-toml">gpu = true
+integrator = "lsrk"      # low-storage RK: half the memory
+</code></pre>
+<p>For grids larger than the GPU’s memory, also add <code>out_of_core = "auto"</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="run-file-reference"><a class="header" href="#run-file-reference">Run-file reference</a></h1>
+<p>A run file is TOML with <code>format = 1</code> and five sections. Units: G = c = 1, so lengths and
+times are in the same unit L (for example, L = 1 m). Defaults are the baseline protocol of
+the study.</p>
+<h2 id="pump-the-light-pulses"><a class="header" href="#pump-the-light-pulses"><code>[pump]</code>: the light pulses</a></h2>
+<p>The pump fires light pulses from emitters on a ring in the plane z = 0, one after another,
+so the firing pattern rotates.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>amplitude</code></td><td>required</td><td>Field amplitude A of each pulse; the strength ε = U/R grows as A²</td></tr>
+<tr><td><code>emitters</code></td><td>4</td><td>Number of emitters N on the ring</td></tr>
+<tr><td><code>ring_radius</code></td><td>3.0</td><td>Ring radius R</td></tr>
+<tr><td><code>impact_parameter</code></td><td>1.0</td><td>Distance b by which each pulse misses the axis (sets its angular momentum)</td></tr>
+<tr><td><code>cycles</code></td><td>1</td><td>Number of turns K (N·K pulses)</td></tr>
+<tr><td><code>interval</code></td><td>0.75</td><td>Time between consecutive pulses; one turn takes N·interval</td></tr>
+<tr><td><code>wavelength</code></td><td>1.5</td><td>Wavelength of the light</td></tr>
+<tr><td><code>width</code></td><td>0.8</td><td>Gaussian width σ of each pulse</td></tr>
+<tr><td><code>polarisation</code></td><td><code>"linear"</code></td><td><code>"linear"</code>, <code>"circular+"</code>, <code>"circular-"</code>, <code>"spin-aligned"</code>, <code>"spin-anti"</code> (the last two need a tilt)</td></tr>
+<tr><td><code>tilt_degrees</code></td><td>0.0</td><td>Out-of-plane angle; even emitters fire up, odd ones down</td></tr>
+<tr><td><code>focus</code></td><td><code>"start"</code></td><td>Where each pulse has its waist: <code>"start"</code> (its position at t = 0) or <code>"emitter"</code> (so every turn reaches the centre alike)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="grid"><a class="header" href="#grid"><code>[grid]</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>h</code></td><td>wavelength/10</td><td>Target grid spacing; the actual spacing makes the point count odd</td></tr>
+<tr><td><code>half</code></td><td>11.0</td><td>Half-width of the cubic box</td></tr>
+<tr><td><code>t_end</code></td><td>24.0</td><td>End time</td></tr>
+<tr><td><code>eps_ko</code></td><td>0.05</td><td>Kreiss–Oliger dissipation strength</td></tr>
+<tr><td><code>radpower</code></td><td>4.0</td><td>Fall-off power of the NewRad boundary correction; <code>"none"</code> for plain Sommerfeld</td></tr>
+<tr><td><code>sample_every</code></td><td>4</td><td>Full-state measurements every k steps (and on the last)</td></tr>
+</tbody>
+</table>
+</div>
+<p>The time step is dt = h/4.</p>
+<h2 id="gauge"><a class="header" href="#gauge"><code>[gauge]</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>lapse</code></td><td><code>"1+log"</code></td><td><code>"1+log"</code>, <code>"harmonic"</code> or <code>"frozen"</code></td></tr>
+<tr><td><code>shift</code></td><td><code>"gamma-driver"</code></td><td><code>"gamma-driver"</code> or <code>"frozen"</code></td></tr>
+<tr><td><code>kappa1</code>, <code>kappa2</code></td><td>0.02, 0.0</td><td>Z4c constraint damping</td></tr>
+<tr><td><code>eta</code></td><td>2.0</td><td>Gamma-driver damping</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="observe"><a class="header" href="#observe"><code>[observe]</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>radii</code></td><td>[8.0, 9.0]</td><td>Gravitational-wave extraction spheres</td></tr>
+<tr><td><code>n_theta</code></td><td>12</td><td>Gauss–Legendre nodes in θ on each sphere (2·n_theta in φ)</td></tr>
+<tr><td><code>cap_cos</code></td><td>0.5</td><td>Polar caps: |cos θ| &gt; cap_cos (the pulses never cross them)</td></tr>
+<tr><td><code>adm_radius</code></td><td>9.5</td><td>Sphere for the ADM integrals and the volume measures</td></tr>
+<tr><td><code>inner_radii</code></td><td>[1.0, 2.0]</td><td>Small spheres for angular momentum and storage</td></tr>
+<tr><td><code>komar</code></td><td>false</td><td>Also record the Komar angular momentum and the Killing-defect storage</td></tr>
+</tbody>
+</table>
+</div>
+<p>All radii must lie at least 1 inside the box.</p>
+<h2 id="run"><a class="header" href="#run"><code>[run]</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>codes</code></td><td><code>["nonlinear"]</code></td><td><code>"nonlinear"</code> and/or <code>"linear"</code></td></tr>
+<tr><td><code>gpu</code></td><td>false</td><td>Evolve on the GPU</td></tr>
+<tr><td><code>integrator</code></td><td><code>"rk4"</code></td><td><code>"rk4"</code> or <code>"lsrk"</code> (low-storage, GPU only)</td></tr>
+<tr><td><code>out_of_core</code></td><td>off</td><td><code>"auto"</code> or a number of x-planes per slab (GPU + lsrk)</td></tr>
+<tr><td><code>checkpoint_minutes</code></td><td>15.0</td><td>Interval between checkpoints</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="older-run-files"><a class="header" href="#older-run-files">Older run files</a></h2>
+<p>Files in the older <code>key = value</code> form (format 0) are read as before, with the same keys
+unsectioned (<code>evolve_lapse</code>, <code>harmonic</code> and <code>evolve_shift</code> instead of <code>lapse</code>/<code>shift</code>).
+Convert them with:</p>
+<pre><code class="language-sh">nr-run convert old.run      # writes old.toml
+</code></pre>
+<p>The conversion is lossless: both files give the same configuration.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="output-reference"><a class="header" href="#output-reference">Output reference</a></h1>
+<h2 id="the-time-series-namecsv-and-lin_namecsv"><a class="header" href="#the-time-series-namecsv-and-lin_namecsv">The time series: <code>&lt;name&gt;.csv</code> and <code>lin_&lt;name&gt;.csv</code></a></h2>
+<p>One row per sample (every <code>sample_every</code> steps). The linear partner’s file has the same
+columns; for it, the geometry is the Z4c image of the linearised metric.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Column</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>t</code></td><td>Time</td></tr>
+<tr><td><code>adm_mass</code>, <code>adm_jz</code></td><td>ADM mass and angular momentum about z, on the ADM sphere</td></tr>
+<tr><td><code>theta_rms</code></td><td>RMS of the Z4c constraint variable Θ inside the ADM sphere</td></tr>
+<tr><td><code>alpha_min</code></td><td>Smallest lapse on the grid (1 = flat; small values mean strong gravity)</td></tr>
+<tr><td><code>em_energy</code></td><td>Electromagnetic energy inside the ADM sphere, (1/8π)∫(E² + B²)</td></tr>
+<tr><td><code>jz_r&lt;r&gt;</code></td><td>Angular momentum about z on the inner sphere r (ADM form, flat measure)</td></tr>
+<tr><td><code>P_R&lt;R&gt;</code>, <code>T_R&lt;R&gt;</code></td><td>Radiated power dE/dt and torque dJ_z/dt on extraction sphere R</td></tr>
+<tr><td><code>Pcap_R&lt;R&gt;</code>, <code>Tcap_R&lt;R&gt;</code></td><td>The same over the polar caps only</td></tr>
+<tr><td><code>lz_r&lt;r&gt;</code></td><td>The light’s own angular momentum inside r (inner spheres, then the ADM sphere)</td></tr>
+<tr><td><code>S_r&lt;r&gt;</code></td><td>Storage: angular momentum held by spacetime itself, S = J_z − L_z</td></tr>
+<tr><td><code>jk_r&lt;r&gt;</code></td><td>(<code>komar = true</code>) Komar angular momentum, with the curved normal and area</td></tr>
+<tr><td><code>SK_r&lt;r&gt;</code></td><td>(<code>komar</code>) Komar storage, J_K − L_z</td></tr>
+<tr><td><code>SV_r&lt;r&gt;</code></td><td>(<code>komar</code>) Killing-defect storage: free of constraint violation by construction</td></tr>
+</tbody>
+</table>
+</div>
+<p>The identity J_K = L_z + S_V + (constraint residual) links the last three: S_K − S_V is
+the constraint residual plus quadrature effects.</p>
+<h2 id="summarycsv"><a class="header" href="#summarycsv"><code>summary.csv</code></a></h2>
+<p>One line per run and extraction radius:</p>
+<pre><code>name, n, h, amplitude, M_ctt, radius, E_rad, J_rad, E_caps, J_caps, seconds
+</code></pre>
+<ul>
+<li><code>M_ctt</code>: the ADM mass of the initial data.</li>
+<li><code>E_rad</code>, <code>J_rad</code>: radiated energy and angular momentum (time-domain integration of Ψ₄).</li>
+<li><code>E_caps</code>, <code>J_caps</code>: the same over the polar caps only.</li>
+<li><code>seconds</code>: wall time.</li>
+</ul>
+<h2 id="ffi_summarycsv"><a class="header" href="#ffi_summarycsv"><code>ffi_summary.csv</code></a></h2>
+<p>The radiated energy and angular momentum from fixed-frequency integration of the stored Ψ₄
+series. It is more robust against slow drifts than the time-domain sums. One line per run,
+cut-off frequency ω₀ and radius:</p>
+<pre><code>name, omega0, radius, E_ffi, J_ffi, E_caps_ffi, J_caps_ffi
+</code></pre>
+<h2 id="namerun-and-nameprovenancetxt"><a class="header" href="#namerun-and-nameprovenancetxt"><code>&lt;name&gt;.run</code> and <code>&lt;name&gt;.provenance.txt</code></a></h2>
+<ul>
+<li><code>&lt;name&gt;.run</code> is the run file as read, with every value explicit.</li>
+<li><code>&lt;name&gt;.provenance.txt</code> records the program version, the git commit it was built from
+(<code>-modified</code> if the source had uncommitted changes) and the run file.</li>
+</ul>
+<p>Every file is written atomically: it is complete or absent, never half-written.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="using-the-library"><a class="header" href="#using-the-library">Using the library</a></h1>
+<p>A simulation is an <strong>evolver</strong> (a system on a backend), advanced in time, with <strong>observers</strong>
+measuring it.</p>
+<pre class="playground"><code class="language-rust">use numerical_relativity::simulation::{ConstraintNorms, CpuZ4c, Gauge, Integrator, Simulation};
+use numerical_relativity::z4c_grid::{Z4cBoundary, Z4cGrid};
+
+fn main() -&gt; Result&lt;(), numerical_relativity::simulation::Error&gt; {
+    // 1. The grid and its initial data: here a small lapse perturbation of flat space.
+    let mut grid = Z4cGrid::new(65, 0.2, Z4cBoundary::Sommerfeld);
+    grid.set_radpower(Some(4.0)); // NewRad outer boundary
+    grid.fill_from_adm(|x| {
+        let r2 = x[0] * x[0] + x[1] * x[1] + x[2] * x[2];
+        let alpha = 1.0 + 0.01 * (-r2).exp();
+        // γ_ij (xx, xy, xz, yy, yz, zz), K_ij, lapse, shift
+        ([1.0, 0.0, 0.0, 1.0, 0.0, 1.0], [0.0; 6], alpha, [0.0; 3])
+    });
+
+    // 2. The evolver: Z4c on the CPU, 1+log slicing, Gamma driver, RK4, KO dissipation 0.1.
+    let evolver = CpuZ4c::new(grid, Gauge::default(), Integrator::Rk4, 0.1);
+
+    // 3. The simulation: to t = 4 with dt = 0.25 h; measure the constraints inside r = 4.
+    let mut sim = Simulation::new(Box::new(evolver), 4.0, 0.25);
+    sim.observe(Box::new(ConstraintNorms::new(4.0)));
+    sim.run(|line| println!("{line}"))?;
+    Ok(())
+}</code></pre>
+<h2 id="evolvers"><a class="header" href="#evolvers">Evolvers</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Evolver</th><th>Crate</th><th>System, backend</th></tr>
+</thead>
+<tbody>
+<tr><td><code>simulation::CpuZ4c</code></td><td>core</td><td>Z4c + the grid’s matter, CPU, RK4 or low-storage RK</td></tr>
+<tr><td><code>simulation::CpuLinear</code></td><td>core</td><td>Linear Maxwell + gravity, CPU</td></tr>
+<tr><td><code>evolvers::GpuZ4cEvolver</code></td><td>gpu</td><td>Z4c + matter on the GPU, RK4 or low-storage</td></tr>
+<tr><td><code>evolvers::OutOfCoreZ4cEvolver</code></td><td>gpu</td><td>Z4c + matter out-of-core (low-storage)</td></tr>
+<tr><td><code>evolvers::GpuLinearEvolver</code></td><td>gpu</td><td>Linear code on the GPU</td></tr>
+<tr><td><code>evolvers::OutOfCoreLinearEvolver</code></td><td>gpu</td><td>Linear code out-of-core</td></tr>
+</tbody>
+</table>
+</div>
+<p>Observers always see the geometry as a <code>Z4cGrid</code> view; for the linear code that is its Z4c
+image.</p>
+<h2 id="observers"><a class="header" href="#observers">Observers</a></h2>
+<p>Implement <code>simulation::Observer</code>:</p>
+<ul>
+<li><strong><code>observe</code></strong> is called every step with a <code>View</code>: the grid, the electromagnetic field,
+t, dt, and whether the full state is current (<code>sample_step</code>). It also gets a function
+that returns Ψ₄ on any sphere listed by <code>spheres()</code>. On the GPU, Ψ₄ is sampled on the card.</li>
+<li><strong><code>checkpoint_state</code></strong> and <strong><code>restore</code></strong> make your observer resumable.</li>
+</ul>
+<p>Built in:</p>
+<ul>
+<li><code>ConstraintNorms</code>: the Hamiltonian and momentum constraints.</li>
+<li>The study’s recorder, in the pump crate.</li>
+</ul>
+<h2 id="checkpoints"><a class="header" href="#checkpoints">Checkpoints</a></h2>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use numerical_relativity::simulation::CheckpointConfig;
+sim.checkpoint(CheckpointConfig {
+    path: "run.ckpt".into(),
+    minutes: 15.0,
+    config: my_config_text,   // a resume under a different configuration is refused
+    meta: vec![],
+}, &amp;mut |l| println!("{l}"))?;
+sim.run(|l| println!("{l}"))?;
+// write your results, then:
+numerical_relativity::simulation::remove_checkpoint(std::path::Path::new("run.ckpt"));
+<span class="boring">}</span></code></pre>
+<p>A checkpoint is written atomically, and the previous one is kept as <code>.prev</code>. A state that
+has blown up (NaN or infinity) is never written. Remove the checkpoint only after your
+results are on disk; then a kill at any moment loses nothing.</p>
+<h2 id="measurements-on-a-grid"><a class="header" href="#measurements-on-a-grid">Measurements on a grid</a></h2>
+<p><code>Z4cGrid</code> methods:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th>Measures</th></tr>
+</thead>
+<tbody>
+<tr><td><code>adm_mass(r, n_theta)</code></td><td>ADM mass on a sphere</td></tr>
+<tr><td><code>adm_angular_momentum_z(r, n_theta)</code></td><td>ADM angular momentum</td></tr>
+<tr><td><code>komar_angular_momentum_z(r, n_theta)</code></td><td>Komar angular momentum</td></tr>
+<tr><td><code>killing_defect_storage(&amp;radii)</code></td><td>The Killing-defect storage S_V</td></tr>
+<tr><td><code>constraints(r)</code></td><td>Hamiltonian and momentum constraints, and the Komar residual</td></tr>
+<tr><td><code>weyl_fields()</code></td><td>The Weyl fields E_ij, B_ij</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>psi4::sample_psi4</code> gives Ψ₄ on a sphere; <code>psi4::Psi4Flux</code> and <code>psi4::ffi_flux</code> give the
+radiated energy and angular momentum. The full API is on
+<a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="your-own-matter"><a class="header" href="#your-own-matter">Your own matter</a></h1>
+<p>Gravity sees matter only through its stress-energy in the 3+1 split: ρ, S_i, S_ij and
+S. A matter model provides that, plus its own evolution equations on the curved slice.</p>
+<h2 id="on-the-cpu-the-matter-trait"><a class="header" href="#on-the-cpu-the-matter-trait">On the CPU: the <code>Matter</code> trait</a></h2>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use numerical_relativity::matter::{Matter, MatterDerivs, MatterPoint, StressEnergy};
+
+struct ScalarField; // fields: φ, Π, Ψ_x, Ψ_y, Ψ_z
+
+impl Matter for ScalarField {
+    fn name(&amp;self) -&gt; &amp;str { "scalar-field" }
+    fn field_names(&amp;self) -&gt; &amp;[&amp;'static str] { &amp;["phi", "pi", "psi_x", "psi_y", "psi_z"] }
+    fn stress_energy(&amp;self, p: &amp;MatterPoint) -&gt; StressEnergy {
+        // p.fields (this model's fields), p.gamma (γ_ij), p.alpha, p.beta, p.ktr (K), p.x
+        todo!()
+    }
+    fn rhs(&amp;self, p: &amp;MatterPoint, d: &amp;MatterDerivs, out: &amp;mut [f64]) {
+        // d.dgamma (∂_k γ_ij), d.dalpha, d.dbeta, d.dfields[f][k] = ∂_k of field f
+        todo!()
+    }
+}
+<span class="boring">}</span></code></pre>
+<p>Then:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let grid = Z4cGrid::new_with_matter(n, h, Z4cBoundary::Sommerfeld, std::sync::Arc::new(ScalarField));
+<span class="boring">}</span></code></pre>
+<p>The matter fields are stored after the 22 Z4c fields at every point. Only first
+derivatives are provided, so write second-order equations in first-order form.
+<code>radiative(f)</code> sets a field’s outer-boundary data (asymptotic value and speed; by default
+it falls off to 0 at the speed of light).</p>
+<p>A complete, tested example is in the repository:
+<a href="https://github.com/ncnielsen/tensor/blob/main/solver/tests/user_matter_scalar_field.rs"><code>solver/tests/user_matter_scalar_field.rs</code></a>.
+At weak amplitude the scalar field reproduces the exact spherical wave
+φ = [F(t − r) − F(t + r)]/r, converging at 4th order.</p>
+<h2 id="on-the-gpu-gpumatter"><a class="header" href="#on-the-gpu-gpumatter">On the GPU: <code>GpuMatter</code></a></h2>
+<p>The GPU kernels are compiled at run time, and your matter’s CUDA C is compiled in with them.
+Implement <code>GpuMatter</code> by returning device functions with these exact signatures:</p>
+<pre><code class="language-c">__device__ void matter_stress_energy(const MatterPoint* p, Matter* out);
+__device__ void matter_rhs(const MatterPoint* p, const MatterDerivs* d, double* out);
+__device__ void matter_radiative(int f, double* asym, double* speed);
+</code></pre>
+<ul>
+<li><code>MatterPoint</code> has <code>f</code> (your fields), <code>gamma[6]</code>, <code>alpha</code>, <code>beta[3]</code>, <code>ktr</code> and <code>x[3]</code>.</li>
+<li><code>MatterDerivs</code> has <code>dgamma[3][6]</code>, <code>dalpha[3]</code>, <code>dbeta[3][3]</code>, and <code>df[field][3]</code>.</li>
+<li><code>Matter</code> (the output) has <code>rho</code>, <code>s_i[3]</code>, <code>s_ij[6]</code> and <code>s</code>.</li>
+</ul>
+<p>The same struct is used in-core and out-of-core.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use numerical_relativity_gpu::{GpuMatter, verify_matter};
+
+impl GpuMatter for ScalarField {
+    fn cuda_source(&amp;self) -&gt; String { include_str!("scalar_field.cu").to_string() }
+}
+
+// in your tests: CPU and GPU right-hand sides on a test state
+let (max_diff, scale) = verify_matter(&amp;ScalarField, &amp;grid, &amp;params, eps_ko)?;
+assert!(max_diff &lt;= 1e-12 * scale);
+<span class="boring">}</span></code></pre>
+<p>Kernels are compiled without fused multiply-add. If your CUDA performs the same operations
+in the same order as your Rust, CPU and GPU agree bit for bit, as they do for the built-in
+Maxwell and for the repository’s scalar-field test (GPU test GP13). Write the physics in
+both languages, and let <code>verify_matter</code> keep them in step.</p>
+<p>A model without <code>GpuMatter</code> runs on the CPU. A GPU evolver refuses it when the simulation
+is built, never mid-run.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="gpu-and-out-of-core"><a class="header" href="#gpu-and-out-of-core">GPU and out-of-core</a></h1>
+<h2 id="in-core"><a class="header" href="#in-core">In-core</a></h2>
+<p>The whole state lives in GPU memory. Only the sample steps copy it back, for the
+measurements that need the full field. The Weyl fields and their values on the extraction
+spheres are computed on the card every step.</p>
+<ul>
+<li><strong>Classical RK4:</strong> about 1 kB per grid point.</li>
+<li><strong>Low-storage RK</strong> (<code>integrator = "lsrk"</code>): the 5-stage 4th-order scheme of Carpenter and
+Kennedy, using half the memory.</li>
+</ul>
+<p>On an RTX 4090 (24 GB) that is up to about 38 million points (a 335³ grid) with the
+low-storage integrator.</p>
+<h2 id="out-of-core"><a class="header" href="#out-of-core">Out-of-core</a></h2>
+<p><code>out_of_core = "auto"</code> keeps the state in pinned host memory and streams it through the GPU
+in slabs of x-planes:</p>
+<ul>
+<li>each slab carries a halo of 3 planes for the stencils;</li>
+<li>a slab’s new state goes back only after the next slab has read its halo;</li>
+<li>uploads, kernels and downloads run on separate CUDA streams, so copies overlap with
+computation.</li>
+</ul>
+<p>The results equal the in-core results bit for bit.</p>
+<p>The limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
+million points. Speed is set by the PCIe link. On PCIe Gen 3 the transfers reach about
+18.5 GB/s, and a step takes about 2.7 times the in-core time (measured at n = 201).</p>
+<h2 id="choosing"><a class="header" href="#choosing">Choosing</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Grid</th><th>Use</th></tr>
+</thead>
+<tbody>
+<tr><td>Fits the GPU with RK4</td><td><code>gpu = true</code></td></tr>
+<tr><td>Fits only with half the memory</td><td><code>gpu = true</code>, <code>integrator = "lsrk"</code></td></tr>
+<tr><td>Larger than the GPU</td><td><code>gpu = true</code>, <code>integrator = "lsrk"</code>, <code>out_of_core = "auto"</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>nr-run check</code> prints the grid size, so you can estimate the memory before running.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="units-conventions-and-names"><a class="header" href="#units-conventions-and-names">Units, conventions and names</a></h1>
+<h2 id="units"><a class="header" href="#units">Units</a></h2>
+<ul>
+<li><strong>G = c = 1, with a free length unit L.</strong> All lengths and times are in units of L. For
+L = 1 m: one unit of time is 3.34 ns, of mass 1.35 × 10²⁷ kg, of energy 1.21 × 10⁴⁴ J.</li>
+<li><strong>Gaussian electromagnetic units:</strong> the energy density of the field is (E² + B²)/8π.</li>
+<li><strong>The strength of a pump:</strong> ε = U/R, the light’s total energy over the ring radius.
+Nonlinear effects scale as ε².</li>
+</ul>
+<h2 id="the-31-split-and-z4c"><a class="header" href="#the-31-split-and-z4c">The 3+1 split and Z4c</a></h2>
+<p>The 3+1 split uses lapse α, shift β^i, spatial metric γ_ij and extrinsic curvature K_ij.
+The evolved Z4c variables are:</p>
+<ul>
+<li>χ = (det γ)^(−1/3);</li>
+<li>γ̃_ij = χ γ_ij;</li>
+<li>K̂ = K − 2Θ;</li>
+<li>Ã_ij = χ(K_ij − γ_ij K/3);</li>
+<li>Θ;</li>
+<li>Γ̃^i;</li>
+<li>α and β^i.</li>
+</ul>
+<p>Matter fields follow them at every grid point.</p>
+<h2 id="names-and-their-einstein-toolkit-counterparts"><a class="header" href="#names-and-their-einstein-toolkit-counterparts">Names, and their Einstein Toolkit counterparts</a></h2>
+<p>Checked against the thorns’ <code>interface.ccl</code> files (McLachlan <code>ML_BSSN</code> and <code>ML_CCZ4</code>,
+<code>ADMBase</code>, <code>TmunuBase</code>).</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Here</th><th>Meaning</th><th>Einstein Toolkit</th></tr>
+</thead>
+<tbody>
+<tr><td>χ (<code>Z_CHI</code>)</td><td>conformal factor (det γ)^(−1/3)</td><td><code>phi</code> (a different function of det γ)</td></tr>
+<tr><td>γ̃_ij (<code>Z_GT</code>)</td><td>conformal metric</td><td><code>gt11 … gt33</code></td></tr>
+<tr><td>K̂ (<code>Z_KHAT</code>)</td><td>K − 2Θ</td><td><code>trK</code></td></tr>
+<tr><td>Ã_ij (<code>Z_AT</code>)</td><td>trace-free conformal extrinsic curvature</td><td><code>At11 … At33</code></td></tr>
+<tr><td>Θ (<code>Z_THETA</code>)</td><td>Z4 constraint variable</td><td><code>Theta</code> (ML_CCZ4)</td></tr>
+<tr><td>Γ̃^i (<code>Z_GAM</code>)</td><td>conformal connection</td><td><code>Xt1 Xt2 Xt3</code></td></tr>
+<tr><td>α (<code>Z_ALPHA</code>), β^i (<code>Z_BETA</code>)</td><td>lapse, shift</td><td><code>alp</code>, <code>betax …</code> (ADMBase); <code>alpha</code>, <code>beta1 …</code> (ML)</td></tr>
+<tr><td>γ_ij, K_ij (derived)</td><td>physical metric, extrinsic curvature</td><td><code>gxx … gzz</code>, <code>kxx … kzz</code> (ADMBase)</td></tr>
+<tr><td><code>StressEnergy</code></td><td>ρ, S_i, S_ij, S</td><td><code>eTtt eTtx … eTzz</code> (TmunuBase, the 4-tensor)</td></tr>
+<tr><td><code>ConstraintReport</code></td><td>Hamiltonian, momentum constraints</td><td><code>H</code>, <code>M1 M2 M3</code></td></tr>
+<tr><td>Ψ₄</td><td>Weyl scalar</td><td><code>Psi4r</code>, <code>Psi4i</code> (WeylScal4)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="grid-1"><a class="header" href="#grid-1">Grid</a></h2>
+<ul>
+<li><strong>Cell-centred cubic grid:</strong> n points per side (n odd), coordinates
+x_i = (i − (n − 1)/2)·h.</li>
+<li><strong>Boundary band:</strong> the outermost 3 planes on each face form the radiative boundary band.</li>
+<li><strong>Ordering:</strong> symmetric tensors are stored as (xx, xy, xz, yy, yz, zz).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="what-the-tests-guarantee"><a class="header" href="#what-the-tests-guarantee">What the tests guarantee</a></h1>
+<p><code>cargo test --release</code> runs about 170 tests; the GPU tests run where a CUDA device is found.
+The main kinds:</p>
+<p><strong>Exact solutions and convergence</strong></p>
+<ul>
+<li>Gravitational and electromagnetic plane waves, the Teukolsky quadrupole wave, and a
+gauge wave: errors fall at the scheme’s 4th order.</li>
+<li>The constraint monitor: on exact data (Schwarzschild, Bowen–York) H and M converge at
+4th order, and real violations are detected.</li>
+<li>A scalar field as user matter reproduces the exact spherical wave.</li>
+<li>The Komar angular momentum equals the spin of Bowen–York data within 0.1%, and the
+Killing-defect storage of those data vanishes, as it must, within 0.1% of the spin.</li>
+<li>The Schwarzschild Kretschmann scalar 48M²/r⁶ is reproduced to 3 × 10⁻⁸.</li>
+</ul>
+<p><strong>Bit for bit</strong></p>
+<ul>
+<li>Every GPU path (RK4, low-storage, out-of-core; Z4c, Maxwell, the linear code, user matter,
+the Weyl fields, the sphere samples) equals the CPU code exactly, with 0 differing values.</li>
+<li>A run halted at a checkpoint and resumed equals the straight run.</li>
+<li>The study’s runners, rebuilt on the public API, reproduce the earlier results byte for
+byte.</li>
+</ul>
+<p><strong>Robustness</strong></p>
+<ul>
+<li>Checkpoint rotation: a blown-up state is refused, a damaged file falls back to <code>.prev</code>,
+and a different configuration is refused.</li>
+<li>Run files: round trips, lossless conversion of all repository run files, and errors for
+unknown keys and sections.</li>
+</ul>
+<p>An independent review of the code and analysis is recorded in the repository
+(<code>REVIEW_fable.md</code>, <code>REVIEW_project_fable.md</code>).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="reproducing-the-study"><a class="header" href="#reproducing-the-study">Reproducing the study</a></h1>
+<p>Every run of the study “Can spacetime be pumped?” is a run file in the repository, under
+<code>simulation/runs/phase_d/</code>. Its results and write-ups are in <code>simulation/results/phase_d/</code>.
+The <code>README.md</code> there records each finding with the runs behind it.</p>
+<pre><code class="language-sh">git clone https://github.com/ncnielsen/tensor &amp;&amp; cd tensor
+cargo build --release -p nr-run
+./target/release/nr-run check simulation/runs/phase_d/r05_*.run
+./target/release/nr-run run --out my_results simulation/runs/phase_d/r05_*.run
+</code></pre>
+<h2 id="the-ladder-analysis"><a class="header" href="#the-ladder-analysis">The ladder analysis</a></h2>
+<p><code>simulation/tools/phase_d_ladder.py</code> (Python, standard library only) compares the runs of a
+strength ladder with their linear partner:</p>
+<ul>
+<li>the radiation, as departures from linear theory;</li>
+<li>the storage of angular momentum in spacetime, during and after pumping;</li>
+<li>the growth per turn.</li>
+</ul>
+<pre><code class="language-sh">python3 -I simulation/tools/phase_d_ladder.py my_results/ r05_eps r05_linear      # storage S
+python3 -I simulation/tools/phase_d_ladder.py my_results/ r05k_eps r05_linear SV  # Killing-defect storage
+</code></pre>
+<h2 id="bit-for-bit-reproduction"><a class="header" href="#bit-for-bit-reproduction">Bit-for-bit reproduction</a></h2>
+<p>The CPU code gives identical numbers on any machine when run with one thread
+(<code>RAYON_NUM_THREADS=1</code>). With more threads, parallel sums change the last digits of a few
+CPU-computed columns. The GPU results do not depend on the thread count. Each result’s
+<code>.provenance.txt</code> names the commit it was produced with.</p>
+<p>The results published on the website were produced with the code tagged
+<code>phase-d-production</code> and, from release 0.1, with the tagged releases.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
