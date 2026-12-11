@@ -16,12 +16,12 @@
 	<div class="wrap nav-wrap">
 		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
-			<a href="index.html" aria-current="page">Overview</a>
+			<a href="index.html" aria-current="page">Home</a>
 			<a href="software.html">Package</a>
-			<a href="docs/index.html">Guide</a>
+			<a href="docs/index.html">Docs</a>
 			<a href="verification.html">Verification</a>
-			<a href="programme.html">Programme</a>
 			<a href="studies.html">Studies</a>
+			<a href="roadmap.html">Roadmap</a>
 			<a href="about.html">About</a>
 		</nav>
 	</div>
@@ -32,12 +32,12 @@
 		<div>
 			<div class="kicker">Open-source numerical relativity in Rust</div>
 			<h1>Numerical relativity with GPU support</h1>
-			<p class="lead">We are building an open numerical-relativity package in Rust: the Einstein&ndash;Maxwell equations in the Z4c formulation, evolved on the processor or on a graphics card, also beyond the card's memory, with every GPU result checked to the last bit against the processor code. Its first study asks a concrete question: can a rotating pattern of light pump rotation into spacetime?</p>
+			<p class="lead">An open numerical-relativity package in Rust: Einstein's equations in the Z4c formulation coupled to matter, evolved on the processor or on a graphics card, also beyond the card's memory, with every GPU result checked to the last bit against the processor code. Studies done with it answer concrete questions about spacetime.</p>
 			<div class="buttons">
 				<a class="btn btn-primary" href="software.html">The package &rarr;</a>
 				<a class="btn btn-ghost" href="https://crates.io/crates/numerical-relativity">On crates.io</a>
 				<a class="btn btn-ghost" href="https://github.com/ncnielsen/tensor">Code on GitHub</a>
-				<a class="btn btn-ghost" href="studies.html">Studies</a>
+				<a class="btn btn-ghost" href="docs/index.html">Docs</a>
 			</div>
 		</div>
 		<img class="hero-logo" src="img/logo-dark-glow.svg" alt="Numerical Solution logo: the letters NS over a twisted spacetime grid" width="350" height="265">
@@ -48,124 +48,52 @@
 	<div class="wrap">
 		<div class="kicker">What it does today</div>
 		<h2>A verified Einstein&ndash;Maxwell code</h2>
-		<p class="section-intro">Everything below runs now, is covered by automated tests, and is used for the experiments on this site.</p>
+		<p class="section-intro">Everything below is in version 0.1 on crates.io and covered by automated tests. Black holes and mesh refinement are in development.</p>
 		<div class="cards three">
-			<div class="card"><h3>Einstein&ndash;Maxwell evolution</h3><p>The Z4c formulation with 1+log lapse and Gamma-driver shift, electromagnetic fields as the source, and initial data that satisfy Einstein's constraints.</p></div>
+			<div class="card"><h3>Einstein's equations with matter</h3><p>The Z4c formulation with 1+log or harmonic slicing and the Gamma driver; Maxwell built in, your own matter through a small interface, and initial data that satisfy Einstein's constraints.</p></div>
 			<div class="card"><h3>GPU support, beyond the card's memory</h3><p>The whole evolution runs on one consumer graphics card. Larger grids stream through the card from main memory, giving identical results.</p></div>
-			<div class="card"><h3>Verified to the last bit</h3><p>Every GPU result equals the processor code's bit for bit; 166 automated tests, convergence studies and an independent review back the physics.</p></div>
+			<div class="card"><h3>Verified to the last bit</h3><p>Every GPU result equals the processor code's bit for bit; 179 automated tests, the community benchmarks and an independent review back the physics. <a href="verification.html">Verification &rarr;</a></p></div>
 			<div class="card"><h3>A linear partner for every run</h3><p>Maxwell plus linearised gravity on the same starting data, so the genuinely nonlinear part of every result is isolated.</p></div>
 			<div class="card"><h3>Measurements built in</h3><p>Gravitational waves on extraction spheres, mass and angular momentum, and quasi-local measures of how much rotation spacetime itself holds.</p></div>
-			<div class="card"><h3>Reproducible runs</h3><p>One small text file per run, pause and resume at any time, and open source under MIT OR Apache-2.0.</p></div>
+			<div class="card"><h3>Reproducible runs</h3><p>One small TOML file per run, pause and resume at any time, provenance with every result, and open source under MIT OR Apache-2.0.</p></div>
 		</div>
 	</div>
 </section>
 
 <section class="section alt">
 	<div class="wrap">
-		<div class="kicker">Honest comparison</div>
-		<h2>Where it stands among the established codes</h2>
-		<p class="section-intro">The established packages are far ahead in what they can simulate: black holes, mesh refinement, large clusters. What is different here is a modern language, GPU support designed in from the start, and bit-level verification. The roadmap below is how we intend to close the gap.</p>
-		<div class="table-responsive">
-		<table class="data">
-			<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
-			<tbody>
-				<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
-				<tr><td>Method</td><td>Z4c, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
-				<tr><td>Black holes</td><td>Not yet (roadmap)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-				<tr><td>Mesh refinement</td><td>Not yet (roadmap)</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
-				<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
-				<tr><td>Clusters</td><td>No (single machine)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-				<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
-				<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
-			</tbody>
-		</table>
-		</div>
-		<p class="small">From the projects' public documentation as of December 2026; corrections are welcome.</p>
+		<div class="kicker">Get started</div>
+		<h2>Install and run</h2>
+<pre><code>cargo install nr-run
+nr-run run --out results my_run.toml</code></pre>
+		<p class="section-intro">Or add <code>numerical-relativity</code> to your own Rust project. The <a href="docs/index.html">user guide</a> starts with a first run; the <a href="software.html">package page</a> lists what it can and cannot do yet, and how it compares with the established codes.</p>
 	</div>
 </section>
 
 <section class="section">
 	<div class="wrap">
-		<div class="kicker">Roadmap</div>
-		<h2 id="roadmap">From a research code to a general package</h2>
-		<div class="table-responsive">
-		<table class="data">
-			<thead><tr><th>Step</th><th>What it adds</th><th style="width:140px">Status</th></tr></thead>
-			<tbody>
-				<tr><td>Release 0.1</td><td>Today's capabilities as installable Rust crates (<a href="https://crates.io/crates/numerical-relativity">crates.io</a>, <a href="https://docs.rs/numerical-relativity">docs.rs</a>): user-defined matter on CPU and GPU, TOML run files, the <code>nr-run</code> program.</td><td><span class="pill done">Released 11 Dec 2026</span></td></tr>
-				<tr><td>Standard benchmarks</td><td>The community &ldquo;Apples with Apples&rdquo; tests (robust stability, linear wave, gauge wave) and comparisons with published results.</td><td><span class="pill todo">Next</span></td></tr>
-				<tr><td>Black holes</td><td>Puncture initial data, moving-puncture gauge and an apparent-horizon finder.</td><td><span class="pill todo">Planned</span></td></tr>
-				<tr><td>Mesh refinement</td><td>Fixed, then adaptive refinement, so compact objects and distant wave zones fit on one GPU.</td><td><span class="pill todo">Planned</span></td></tr>
-				<tr><td>Several GPUs</td><td>Domain decomposition across GPUs and machines.</td><td><span class="pill todo">Later</span></td></tr>
-				<tr><td>More matter</td><td>Scalar fields, fluids and magnetohydrodynamics.</td><td><span class="pill todo">Later</span></td></tr>
-			</tbody>
-		</table>
-		</div>
+		<div class="kicker">Latest</div>
+		<h2>News</h2>
+		<ul class="log">
+			<li><strong>11 December 2026, standard benchmarks and black holes in development.</strong> The community &ldquo;Apples with Apples&rdquo; tests run with <code>nr-run testbed</code> and are compared with published Z4c results; puncture initial data, an apparent-horizon finder and mesh refinement are on the main branch, and a single black hole evolves stably. <a href="verification.html">Verification &rarr;</a></li>
+			<li><strong>11 December 2026, version 0.1.0 on crates.io.</strong> The code as five Rust crates with a user guide. <a href="software.html">The package &rarr;</a></li>
+			<li><strong>10 December 2026, spacetime pumping study.</strong> The turn-by-turn growth seen at the faster pumping rate is numerical, not stored in spacetime; nothing is stored after pumping in any protocol so far. <a href="results.html">Results &rarr;</a></li>
+		</ul>
 	</div>
 </section>
 
 <section class="section alt">
 	<div class="wrap">
-		<div class="kicker">The programme</div>
-		<h2>Open tools for simulating spacetime</h2>
-		<p class="section-intro">The package is one part of a longer-term programme: tensor calculus, solvers for Einstein's equations, compute on commodity hardware from desktop processors to consumer graphics cards, and studies that set the requirements. <a href="programme.html">The programme &rarr;</a></p>
-		<div class="kicker" style="margin-top:2.2rem">Studies</div>
-		<h2>Questions answered with the package</h2>
-		<p class="section-intro">Each study asks one concrete question about spacetime and publishes everything, including the negative results. The first, under way, is <strong>spacetime pumping</strong>: can a ring of light sources, fired in a rotating sequence, pump rotation into spacetime and make it accumulate, as a laser builds up light? More studies will follow. <a href="studies.html">All studies &rarr;</a></p>
+		<div class="kicker">Explore</div>
+		<h2>Where to go next</h2>
 		<div class="cards">
-			<a class="card" href="goal.html"><span class="step">1</span><h3>The goal</h3><p>The idea of a &ldquo;spacetime pump&rdquo;, turned into four hypotheses that a simulation can confirm or refute.</p><span class="more">Read &rarr;</span></a>
-			<a class="card" href="science.html"><span class="step">2</span><h3>The science</h3><p>The equations, the orders of magnitude, and what known physics predicts for each hypothesis.</p><span class="more">Read &rarr;</span></a>
-			<a class="card" href="plan.html"><span class="step">3</span><h3>The research plan</h3><p>Five phases, each ending with a go/no-go gate, plus the lessons from our first attempt.</p><span class="more">Read &rarr;</span></a>
-			<a class="card accent" href="results.html"><span class="step">4</span><h3>Results</h3><p>The main findings: what the runs show about each hypothesis, and how firm each finding is.</p><span class="more">Read &rarr;</span></a>
-			<a class="card" href="progress.html"><span class="step">5</span><h3>Progress</h3><p>The dated log: what was built, what each run showed at the time, and what changed.</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="docs/index.html"><h3>Docs</h3><p>Install, first run, run files, outputs, the library, your own matter, GPU, design.</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="verification.html"><h3>Verification</h3><p>Tests, CPU and GPU bit for bit, the standard benchmarks against published results, and the known failures.</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="studies.html"><h3>Studies</h3><p>Science done with the package. First: can a rotating pattern of light pump rotation into spacetime?</p><span class="more">Read &rarr;</span></a>
+			<a class="card" href="roadmap.html"><h3>Roadmap</h3><p>From a research code to a general package: what is done, under way and planned, and the programme behind it.</p><span class="more">Read &rarr;</span></a>
 		</div>
 	</div>
 </section>
-
-<section class="section alt">
-	<div class="wrap">
-		<div class="kicker">The question</div>
-		<h2>Four hypotheses</h2>
-		<p class="section-intro">The idea is only useful if it can be tested. We split it into four claims, each with a different status under known physics.</p>
-		<div class="hyps">
-			<div class="hyp"><div class="tag">H1</div><h4>Interference</h4><p>Phased sources produce controllable, constructively interfering gravitational waves.</p><div class="expect yes">Expected to hold</div></div>
-			<div class="hyp"><div class="tag">H2</div><h4>Rotation</h4><p>Spacetime near the array acquires rotation (frame dragging).</p><div class="expect yes">Expected to hold, at a tiny scale</div></div>
-			<div class="hyp"><div class="tag">H3</div><h4>Accumulation</h4><p>Repeated pumping stores energy and angular momentum in spacetime beyond simple superposition.</p><div class="expect open">Refuted so far, provisionally: nothing is stored after pumping</div></div>
-			<div class="hyp"><div class="tag">H4</div><h4>Practicality</h4><p>The effect is large enough to matter at energies we can produce.</p><div class="expect no">Only with a threshold effect</div></div>
-		</div>
-		<div class="callout blue">
-			<p><strong>The scale.</strong> A one-tesla magnetic field filling a cubic metre changes the geometry of spacetime by about one part in 10<sup>39</sup>. Effects beyond simple superposition are smaller still, unless there is a threshold. Measuring how the effect grows with source strength is the heart of the project, and a clear &ldquo;no&rdquo; is a valid result.</p>
-		</div>
-		<p><a href="goal.html">Read the full goal &rarr;</a> &nbsp;&middot;&nbsp; <a href="science.html">See the physics &rarr;</a></p>
-	</div>
-</section>
-
-<section class="section">
-	<div class="wrap">
-		<div class="kicker">Where we are</div>
-		<h2>Progress at a glance</h2>
-		<div class="stats">
-			<div class="stat"><b>166</b><span>automated tests passing</span></div>
-			<div class="stat"><b>~2&nbsp;&micro;s</b><span>per grid point per time step</span></div>
-			<div class="stat"><b>0.19%</b><span>wave reflection at the outer boundary</span></div>
-			<div class="stat"><b>Gate C</b><span>passed: nonlinear code verified</span></div>
-		</div>
-		<div class="table-responsive">
-			<table class="data">
-				<thead><tr><th>Part of the plan</th><th>Status</th><th style="width:140px">Done</th></tr></thead>
-				<tbody>
-					<tr><td>Theory, protocols and pre-registered predictions</td><td><span class="pill done">Done</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-					<tr><td>Grid, numerical operators, absorbing boundaries, sphere integrals</td><td><span class="pill done">Done</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-					<tr><td>Linear baseline (Maxwell + linearized gravity)</td><td><span class="pill done">Done, Gate B passed</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-					<tr><td>Full nonlinear Einstein&ndash;Maxwell</td><td><span class="pill done">Done, Gate C passed</span></td><td>100%<div class="bar"><span style="width:100%"></span></div></td></tr>
-					<tr><td>Experiments and interpretation</td><td><span class="pill wip">Running</span></td><td>60%<div class="bar"><span style="width:60%"></span></div></td></tr>
-				</tbody>
-			</table>
-		</div>
-		<p><a href="progress.html">Details, history and latest findings &rarr;</a></p>
-	</div>
-</section>
-
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
