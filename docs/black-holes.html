@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Black holes and mesh refinement — numerical-relativity user guide — Numerical Solution</title>
+	<meta name="description" content="numerical-relativity user guide: Black holes and mesh refinement.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Overview</a>
+			<a href="../software.html">Package</a>
+			<a href="index.html" aria-current="page">Guide</a>
+			<a href="../programme.html">Programme</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide, chapter 10 of 12</div>
+		<h1>Black holes and mesh refinement</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<div class="content prose guide">
+<blockquote>
+<p><strong>Status: in development</strong> (version 0.2, on <code>main</code>, not yet on crates.io). The pieces below are
+tested individually, and the first black-hole evolutions are running. The interfaces may
+still change.</p>
+</blockquote>
+<h2 id="initial-data-punctures"><a class="header" href="#initial-data-punctures">Initial data: punctures</a></h2>
+<p><code>numerical_relativity::punctures</code> provides conformally flat black-hole data for the
+moving-puncture method:</p>
+<ul>
+<li><strong>Brill–Lindquist</strong> (<code>brill_lindquist</code>): black holes at rest, γ_ij = ψ⁴δ_ij with
+ψ = 1 + Σ mₐ/(2rₐ) and K_ij = 0. These data satisfy both constraints exactly away from the
+punctures.</li>
+<li><strong>Bowen–York</strong> (<code>BowenYorkData::solve</code>): black holes with momentum P and spin S. The
+extrinsic curvature is the Bowen–York solution. The conformal factor is ψ = 1 + Σ m/(2r) + u,
+with u from the puncture equation, solved by fixed-point iteration of the 4th-order Poisson
+solver.</li>
+</ul>
+<pre><code class="language-rust">use numerical_relativity::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
+use numerical_relativity::z4c_grid::{Z4cBoundary, Z4cGrid};
+
+let (n, h) = (97, 1.0 / 6.0);
+let p = vec![BowenYork { mass: 1.0, position: staggered([0.0; 3], h), momentum: [0.0; 3], spin: [0.0, 0.0, 0.2] }];
+let data = BowenYorkData::solve(p, n, h, 1e-12)?;
+let mut g = Z4cGrid::new(n, h, Z4cBoundary::Sommerfeld);
+g.fill_from_adm(data.adm(InitialLapse::PreCollapsed));
+</code></pre>
+<ul>
+<li><strong>Positions:</strong> keep punctures off grid points. <code>staggered</code> moves a position half a cell off
+the grid.</li>
+<li><strong>Lapse:</strong> the pre-collapsed lapse α = ψ⁻² spares the gauge the initial collapse.</li>
+<li><strong>Checks:</strong> for these data the Hamiltonian and momentum constraints converge at 4th order
+away from the punctures, and the Komar angular momentum equals S.</li>
+</ul>
+<h2 id="evolution-the-moving-puncture-gauge"><a class="header" href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></h2>
+<p>The default <code>Z4cParams</code> are the moving-puncture gauge:</p>
+<ul>
+<li>1+log slicing, ∂ₜα = −2αK̂ + βⁱ∂ᵢα;</li>
+<li>the Gamma driver, ∂ₜβⁱ = ¾Γ̃ⁱ − ηβⁱ + βʲ∂ⱼβⁱ, with η = 2;</li>
+<li>constraint damping κ₁ = 0.02.</li>
+</ul>
+<p>The conformal factor χ = ψ⁻⁴ vanishes at a puncture. The right-hand side uses
+max(χ, <code>CHI_FLOOR</code> = 10⁻⁶), which leaves everything above that unchanged.</p>
+<h2 id="mesh-refinement"><a class="header" href="#mesh-refinement">Mesh refinement</a></h2>
+<p><code>numerical_relativity::refinement::Refined</code> evolves nested boxes:</p>
+<ul>
+<li><strong>Geometry:</strong> concentric cubes, each with half its parent’s spacing and n ≡ 1 (mod 4) points.
+The coarsest level has the outer radiative boundary.</li>
+<li><strong>Time stepping (Berger–Oliger):</strong> a level takes two steps per parent step.</li>
+<li><strong>Interfaces:</strong> a level’s boundary band is filled from its parent at every Runge–Kutta stage
+(4th-order Lagrange in space, quadratic in time). The parent takes the child’s values where
+they overlap.</li>
+</ul>
+<pre><code class="language-rust">use numerical_relativity::refinement::{nested_cubes, Refined};
+use numerical_relativity::punctures::{brill_lindquist, InitialLapse, Puncture};
+
+let mut r = Refined::new(nested_cubes(49, 0.5, 3)); // h = 0.5, 0.25, 0.125
+r.fill_from_adm(brill_lindquist(vec![Puncture { mass: 1.0, position: [0.0625; 3] }], InitialLapse::PreCollapsed));
+for _ in 0..320 {
+    r.step(0.125, &amp;Default::default(), 0.1); // coarse dt; finer levels take 2^l steps
+}
+</code></pre>
+<p>A pulse crossing a refinement interface agrees with a uniform fine grid, converging at 4th
+order. Refinement runs on the CPU for now; the GPU version is next on the roadmap.</p>
+<h2 id="apparent-horizons"><a class="header" href="#apparent-horizons">Apparent horizons</a></h2>
+<p><code>numerical_relativity::horizon::find_horizon(grid, centre, r0, settings)</code> finds the outermost
+surface of zero expansion around <code>centre</code>. Start it outside the horizon, with radius <code>r0</code>.</p>
+<ul>
+<li><strong>Method:</strong> the surface is star-shaped and expanded in spherical harmonics up to <code>l_max</code>; a
+simplified fast flow finds it.</li>
+<li><strong>Result:</strong> the area, the irreducible mass √(A/16π), the mean coordinate radius, and the
+residual expansion, a measure of the accuracy.</li>
+</ul>
+<p>For Schwarzschild data it recovers the mass to 3 × 10⁻⁵, converging at 4th order.</p>
+<h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
+<pre><code class="language-sh">cargo run --release -p numerical-relativity --example schwarzschild_refined -- 49 0.5 3 40 2
+cargo run --release -p numerical-relativity --example head_on -- 65 0.5 4 2.0 60 1 10
+</code></pre>
+<ul>
+<li><code>schwarzschild_refined</code> evolves one black hole and prints the lapse, the constraints outside
+the horizon, and the horizon mass and radius.</li>
+<li><code>head_on</code> collides two equal black holes from rest. It finds the individual and common
+horizons, and extracts Ψ₄ and the radiated energy.</li>
+</ul>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="benchmarks.html"><small>&larr; Previous</small>Standard benchmarks</a>
+	<a class="next" href="validation.html"><small>Next &rarr;</small>What the tests guarantee</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support: Einstein&ndash;Maxwell evolution verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="../papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="../papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

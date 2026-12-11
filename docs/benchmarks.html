@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Standard benchmarks — numerical-relativity user guide — Numerical Solution</title>
+	<meta name="description" content="numerical-relativity user guide: Standard benchmarks.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Overview</a>
+			<a href="../software.html">Package</a>
+			<a href="index.html" aria-current="page">Guide</a>
+			<a href="../programme.html">Programme</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide, chapter 9 of 12</div>
+		<h1>Standard benchmarks</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#not-yet-run">Not yet run</a></li><li><a href="#results">Results</a></li></ol></aside>
+		<div class="content prose guide">
+<p>The community “Apples with Apples” testbeds (Alcubierre et al., <em>Toward standard testbeds for
+numerical relativity</em>, Class. Quantum Grav. 21, 589 (2004)) compare evolution codes on simple
+problems with known answers: a periodic channel x ∈ [0, 1) of 50ρ points, ρ = 1, 2, 4, run for
+1000 crossing times. <code>nr-run</code> runs three of them as specified:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Test</th><th>Data</th><th>Gauge (as specified)</th><th>Time step</th><th>What it checks</th></tr>
+</thead>
+<tbody>
+<tr><td><code>robust-stability</code></td><td>flat space + noise ±10⁻¹⁰/ρ² in every field</td><td>harmonic slicing, zero shift</td><td>dx/2</td><td>no exponential growth</td></tr>
+<tr><td><code>linear-wave</code></td><td>γ_yy = 1 + b, γ_zz = 1 − b, b = 10⁻⁸ sin 2π(x − t)</td><td>lapse 1, zero shift</td><td>dx/4</td><td>error against the exact wave</td></tr>
+<tr><td><code>gauge-wave-0.01</code>, <code>gauge-wave-0.1</code></td><td>flat space in coordinates with H = 1 + A sin 2π(x − t)</td><td>harmonic slicing, zero shift</td><td>dx/4</td><td>error, constraints, crash time</td></tr>
+</tbody>
+</table></div>
+</div>
+<pre><code class="language-sh">nr-run testbed gauge-wave-0.01 --rho 1,2,4 --t-end 1000 --every 10 --out results
+nr-run testbed robust-stability --gauge puncture --ko 0.02 --kappa1 0.02 --out results
+</code></pre>
+<p>Options:</p>
+<ul>
+<li><code>--gauge puncture</code> replaces the specified gauge with 1+log slicing and the Gamma driver, as
+Cao &amp; Hilditch (Phys. Rev. D 85, 124032, 2012) ran Z4c.</li>
+<li><code>--ko</code> sets the Kreiss–Oliger dissipation σ.</li>
+<li><code>--kappa1</code> sets the Z4c constraint damping.</li>
+</ul>
+<p>Each run writes <code>&lt;test&gt;_&lt;gauge&gt;_rho&lt;ρ&gt;.csv</code> with columns
+<code>t, H_linf, H_l2, M_linf, M_l2, error, alpha_min, alpha_max</code>, and a <code>.provenance.txt</code> file with
+the settings. A run that becomes non-finite stops and reports the time: the paper’s “or until
+the code crashes”. The data vary along x only, so the channel is one point wide in y and z.
+This gives bit-for-bit the results of the specified 3 × 3 cross-section (a test in the
+repository proves it).</p>
+<p>From the library: <code>numerical_relativity::testbeds::{Testbed, TestbedRun, run}</code>.</p>
+<h2 id="not-yet-run"><a class="header" href="#not-yet-run">Not yet run</a></h2>
+<ul>
+<li><strong>The shifted gauge wave</strong> needs a harmonic shift condition, which the code does not have.</li>
+<li><strong>The polarized Gowdy waves</strong> (expanding direction) need a prescribed time-dependent lapse.</li>
+</ul>
+<p>Neither is run until the code can run it as specified.</p>
+<h2 id="results"><a class="header" href="#results">Results</a></h2>
+<p>The full matrix is three configurations × four tests × ρ = 1, 2, 4, to t = 1000. It is run by
+<code>benchmarks/runs/testbeds/run_all.sh</code> and summarised by <code>benchmarks/tools/testbeds.py</code>. The
+results, with a comparison against the published Z4c results, are recorded in the repository
+(<code>benchmarks/</code>) and will be summarised here when the matrix is complete.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="conventions.html"><small>&larr; Previous</small>Units, conventions and names</a>
+	<a class="next" href="black-holes.html"><small>Next &rarr;</small>Black holes and mesh refinement</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support: Einstein&ndash;Maxwell evolution verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="../papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="../papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
