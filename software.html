@@ -47,7 +47,7 @@ nr-run run --out results my_run.toml</code></pre>
 cd tensor
 cargo test --release      # GPU tests need CUDA
 cargo run --release -p simulation --example phase_d -- --check simulation/runs/phase_d/r05_eps2e-3.run</code></pre>
-<p>A run is described by one small text file: the pump (emitters, ring, timing, strength, polarisation, focus), the grid and the measurements. The same file runs on the processor, on one GPU, or out-of-core beyond the GPU's memory. The build currently needs a nightly Rust toolchain; a stable build is part of the 0.1 release. Code and site are licensed MIT OR Apache-2.0.</p>
+<p>A run is described by one small text file: the pump (emitters, ring, timing, strength, polarisation, focus), the grid and the measurements. The same file runs on the processor, on one GPU, or out-of-core beyond the GPU's memory. It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. Code and site are licensed MIT OR Apache-2.0.</p>
 <h2 id="tensors">Why tensors</h2>
 <blockquote>&ldquo;I admire the elegance of your method of computation; it must be nice to ride through these fields upon the horse of true mathematics while the like of us have to make our way laboriously on foot.&rdquo;<footer>Albert Einstein, in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</footer></blockquote>
 <p>The laws of physics do not depend on the coordinates used to describe them, so the mathematics that expresses them shouldn't either. Tensors have exactly this property: a tensor equation that holds in one coordinate system holds in all of them. For most problems this is a convenience. For Einstein's equations it is a necessity, because the geometry itself changes as the simulation runs, and no single fixed coordinate system can describe it.</p>
@@ -109,7 +109,7 @@ cargo run --release -p simulation --example phase_d -- --check simulation/runs/p
 	<li><strong>Every fast path has a slow twin.</strong> The readable tensor implementation is kept as a test oracle, and the fast version must agree with it to 10<sup>&minus;12</sup>.</li>
 	<li><strong>Test first.</strong> A feature is done when its acceptance test passes, including the measured convergence order.</li>
 	<li><strong>Store deviations from flat space</strong> where possible, to keep precision at small amplitudes.</li>
-	<li><strong>MIT licensed</strong> and developed in the open.</li>
+	<li><strong>Dual-licensed MIT OR Apache-2.0</strong> and developed in the open.</li>
 </ul>
 
 <h2 id="milestones">Milestones</h2>
@@ -186,7 +186,7 @@ cargo run --release -p simulation --example phase_d -- --check simulation/runs/p
 <p>One 2nd-order time step currently costs about 1.8&nbsp;&micro;s per grid point; the 4th-order path with evolving gauge and dissipation about 7&nbsp;&micro;s. Z4c with Maxwell is expected to cost two to four times that. A run of 128&sup3; points for 10<sup>4</sup> steps is therefore of order 10&ndash;40 hours on a single workstation, and linear runs are about ten times cheaper. Phase B showed that measurement spheres inside the box do not reach the radiation zone. In the linear code this is solved exactly by computing the radiation from the sources themselves, so no larger box is needed. That shortcut does not hold for the full nonlinear equations, so nested grids (mesh refinement) will probably be needed for the strong-field runs; the decision follows the small-amplitude comparison of Phase C.</p>
 
 <h2 id="code">Source code</h2>
-<p>All code is MIT licensed and developed in the open.</p>
+<p>All code is dual-licensed under MIT OR Apache-2.0, at the user's choice, and developed in the open.</p>
 <div class="cards">
 	<a class="card accent" href="https://github.com/ncnielsen/tensor"><h3>tensor</h3><p>The main repository: <code>tensor-core</code> and <code>solver</code>, with the tests, benchmarks and the LaTeX source of the research plan.</p><span class="more">github.com/ncnielsen/tensor &rarr;</span></a>
 	<a class="card" href="https://github.com/ncnielsen/automatic_adjoint_differentiation"><h3>automatic_adjoint_differentiation</h3><p>The original AAD library, used by the first prototype. Kept available, no longer developed.</p><span class="more">View the repository &rarr;</span></a>
