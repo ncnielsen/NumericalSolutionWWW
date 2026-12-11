@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The package — Numerical Solution</title>
+	<meta name="description" content="numerical-relativity: open-source numerical relativity in Rust with GPU support. Features, comparison with the Einstein Toolkit, SpECTRE and GRChombo, the crates, licence, how to cite, and releases.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Overview</a>
+			<a href="software.html" aria-current="page">Package</a>
+			<a href="docs/index.html">Guide</a>
+			<a href="verification.html">Verification</a>
+			<a href="programme.html">Programme</a>
+			<a href="studies.html">Studies</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">The package</div>
+		<h1>numerical-relativity</h1>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version 0.1 is on crates.io; black holes and mesh refinement are in development.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#features">What it does</a></li><li><a href="#next">In development</a></li><li><a href="#not-yet">Not yet</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">The crates</a></li><li><a href="#cite">Licence and citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="get-started">Get started</h2>
+<pre><code>cargo install nr-run
+nr-run check my_run.toml
+nr-run run --out results my_run.toml</code></pre>
+<p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
+
+<h2 id="features">What it does (version 0.1)</h2>
+<ul>
+<li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
+<li><strong>Matter:</strong> coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree.</li>
+<li><strong>GPU:</strong> the whole evolution on one NVIDIA card, in-core or out-of-core beyond its memory, equal to the CPU code bit for bit.</li>
+<li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate what is genuinely nonlinear.</li>
+<li><strong>Initial data:</strong> solved for Einstein&rsquo;s constraints (conformal thin sandwich) for given electromagnetic fields, or analytic.</li>
+<li><strong>Measurements:</strong> &Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; the Hamiltonian and momentum constraints.</li>
+<li><strong>Running:</strong> TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.</li>
+</ul>
+
+<h2 id="next">In development (on the main branch)</h2>
+<ul>
+<li><strong>Black holes:</strong> Brill&ndash;Lindquist and Bowen&ndash;York puncture data, the moving-puncture gauge, an apparent-horizon finder; a single black hole evolves stably.</li>
+<li><strong>Mesh refinement:</strong> fixed nested boxes on the CPU; the GPU version is next.</li>
+<li><strong>Standard benchmarks:</strong> the community &ldquo;Apples with Apples&rdquo; tests in <code>nr-run testbed</code>; results on <a href="verification.html#benchmarks">Verification</a>.</li>
+</ul>
+<p>These will form version 0.2. The order of the further steps is on the <a href="programme.html">roadmap</a>.</p>
+
+<h2 id="not-yet">Not yet</h2>
+<p>Binary black-hole orbits and moving refinement boxes, adaptive refinement, several GPUs or machines, fluids and magnetohydrodynamics. For those, the established codes below are the tools today.</p>
+
+<h2 id="comparison">Among the established codes</h2>
+<p>The established packages are far ahead in what they can simulate. What is different here is a modern language, GPU support designed in from the start, and bit-level verification.</p>
+<div class="table-responsive">
+<table class="data">
+	<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
+	<tbody>
+		<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
+		<tr><td>Method</td><td>Z4c, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
+		<tr><td>Black holes</td><td>In development</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Mesh refinement</td><td>Fixed, in development</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+		<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
+		<tr><td>Clusters</td><td>No (single machine)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
+		<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
+	</tbody>
+</table>
+</div>
+<p class="small">From the projects&rsquo; public documentation as of December 2026; corrections are welcome. A table mapping this package&rsquo;s names to the Einstein Toolkit&rsquo;s is in the guide, <a href="docs/conventions.html">Units, conventions and names</a>.</p>
+
+<h2 id="crates">The crates</h2>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Crate</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, matter, initial data, measurements, <code>Simulation</code></td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>CUDA backend: in-core, low-storage, out-of-core; user matter on the GPU</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a></td><td>Tensor algebra and curvature (finite differences, or Enzyme)</td></tr>
+<tr><td><a href="https://crates.io/crates/nr-run">nr-run</a></td><td>The program: run files and testbeds</td></tr>
+</tbody>
+</table>
+</div>
+<p>Source: <a href="https://github.com/ncnielsen/tensor">github.com/ncnielsen/tensor</a> (package crates at the top, studies in <code>studies/</code>, benchmarks in <code>benchmarks/</code>). How it is built inside: the guide&rsquo;s <a href="docs/design.html">Design</a> chapter.</p>
+
+<h2 id="cite">Licence and citing</h2>
+<p>Dual-licensed MIT OR Apache-2.0, at your choice. If you use the package in published work, please cite it as given in <a href="https://github.com/ncnielsen/tensor/blob/main/CITATION.cff">CITATION.cff</a>:</p>
+<pre><code>Nielsen, N. C., numerical-relativity: numerical relativity in Rust with GPU support,
+version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
+<p>A DOI for each release (Zenodo) is being set up.</p>
+
+<h2 id="releases">Releases</h2>
+<ul>
+<li><strong>0.1.0, 11 December 2026:</strong> the first release on crates.io. Z4c with Maxwell and user-defined matter on CPU and GPU, <code>Simulation</code> with evolvers and observers, constraint monitor, TOML run files and <code>nr-run</code>, the tensor crate on stable Rust.</li>
+<li><strong>Next: 0.2</strong> with black holes, fixed mesh refinement and the standard benchmarks (see above).</li>
+</ul>
+<p>Every change: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="index.html"><small>&larr; Previous</small>Overview</a>
+	<a class="next" href="docs/index.html"><small>Next &rarr;</small>Guide</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support: Einstein&ndash;Maxwell evolution verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
