@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Design — numerical-relativity user guide — Numerical Solution</title>
+	<meta name="description" content="numerical-relativity user guide: Design.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Overview</a>
+			<a href="../software.html">Package</a>
+			<a href="index.html" aria-current="page">Guide</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../programme.html">Programme</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide, chapter 9 of 13</div>
+		<h1>Design</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li></ol></aside>
+		<div class="content prose guide">
+<h2 id="why-tensors"><a class="header" href="#why-tensors">Why tensors</a></h2>
+<blockquote>
+<p>“I admire the elegance of your method of computation; it must be nice to ride through these
+fields upon the horse of true mathematics while the like of us have to make our way laboriously
+on foot.” — Albert Einstein, in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</p>
+</blockquote>
+<p>The laws of physics do not depend on the coordinates used to describe them, so the mathematics
+that expresses them shouldn’t either. Tensors have exactly this property: a tensor equation that
+holds in one coordinate system holds in all of them. For most problems this is a convenience.
+For Einstein’s equations it is a necessity, because the geometry itself changes as the
+simulation runs, and no single fixed coordinate system can describe it.</p>
+<p>The crate <code>numerical-relativity-tensor</code> provides tensors of general rank, together with the
+operations of differential geometry:</p>
+<ul>
+<li>the metric and its inverse;</li>
+<li>raising and lowering indices, and contraction;</li>
+<li>Christoffel symbols and covariant derivatives;</li>
+<li>the Riemann, Ricci and Einstein tensors.</li>
+</ul>
+<p>It is tested against exact solutions such as the Schwarzschild black hole.</p>
+<h2 id="derivatives"><a class="header" href="#derivatives">Derivatives</a></h2>
+<p>Every simulation is built on derivatives, and two different tools are used, each where it
+belongs.</p>
+<p><strong>Automatic differentiation for formulas.</strong> When a quantity is given by an exact formula, the
+tensor crate can differentiate it automatically. Any expression is broken into basic operations
+whose derivatives are known exactly, and the chain rule combines them. There is no approximation
+error, only floating-point rounding.</p>
+<p>The project began with its own automatic adjoint differentiation library, which recorded
+expressions at run time. It now uses <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates
+compiled code inside the LLVM compiler: ordinary Rust functions on plain 64-bit numbers become
+differentiable at full compiled speed, with no wrapper types and no run-time bookkeeping.
+Enzyme needs nightly Rust, so it is the optional <code>autodiff</code> feature; on stable Rust the crate
+uses 4th-order finite differences (<code>jacobian_fd4</code>).</p>
+<p><strong>Finite differences for grid fields.</strong> In a simulation, fields are known only at grid points,
+not as formulas, so spatial derivatives are approximated from neighbouring values with 4th-order
+stencils. Automated convergence tests check their accuracy: halving the grid spacing must reduce
+the error by the predicted factor.</p>
+<h2 id="numerical-methods"><a class="header" href="#numerical-methods">Numerical methods</a></h2>
+<ul>
+<li><strong>Formulation:</strong> Z4c (conformal variables χ, γ̃_ij, K̂, Ã_ij, Θ, Γ̃ⁱ), with constraint damping
+κ₁. The lapse is 1+log or harmonic; the shift is the Gamma driver, or frozen. All have
+advection terms, as the moving-puncture method needs.</li>
+<li><strong>Space:</strong> uniform Cartesian grids with 4th-order centred differences:
+<ul>
+<li>upwinded advection;</li>
+<li>6th-order Kreiss–Oliger dissipation;</li>
+<li>fixed mesh refinement as nested boxes (Berger–Oliger, on <code>main</code>).</li>
+</ul>
+</li>
+<li><strong>Time:</strong> the method of lines with classical RK4, or the low-storage 5-stage 4th-order scheme
+of Carpenter and Kennedy, which halves the memory.</li>
+<li><strong>Boundaries:</strong> periodic, or a Sommerfeld radiative condition with the NewRad correction.</li>
+<li><strong>Matter:</strong> coupled through its stress-energy (the <code>Matter</code> trait); Maxwell is built in.</li>
+<li><strong>Measurements:</strong>
+<ul>
+<li>Ψ₄ on spheres (Gauss–Legendre quadrature), radiated energy and angular momentum in the time
+domain and by fixed-frequency integration;</li>
+<li>ADM and Komar integrals;</li>
+<li>the Hamiltonian and momentum constraints;</li>
+<li>apparent horizons (on <code>main</code>).</li>
+</ul>
+</li>
+</ul>
+<h2 id="architecture"><a class="header" href="#architecture">Architecture</a></h2>
+<pre><code>nr-run                         the program: run files, testbeds
+numerical-relativity-gpu       CUDA backend (kernels compiled at run time), out-of-core
+numerical-relativity           grids, Z4c, matter, initial data, measurements, Simulation
+numerical-relativity-tensor    tensor algebra and curvature (independent)
+studies/&lt;name&gt;                 studies, each its own crate on top of the package
+</code></pre>
+<p>A simulation is an <strong>Evolver</strong> (a system on a backend: CPU or GPU, in-core or out-of-core,
+Z4c or the linear code) advanced in time, with <strong>Observers</strong> measuring it and checkpoints that
+make it resumable. See <a href="library.html">Using the library</a>.</p>
+<h2 id="engineering-rules"><a class="header" href="#engineering-rules">Engineering rules</a></h2>
+<ul>
+<li><strong>Language:</strong> Rust and plain 64-bit arithmetic throughout.</li>
+<li><strong>Hot loops:</strong> no memory allocation per grid point. Flat arrays and per-thread scratch buffers,
+parallelised over all cores with Rayon.</li>
+<li><strong>Every fast path has a slow twin:</strong> the GPU code must equal the CPU code bit for bit, and the
+readable tensor implementation is kept as a test oracle.</li>
+<li><strong>Test first:</strong> a feature is done when its test passes, including the measured convergence
+order.</li>
+<li><strong>Precision at small amplitudes:</strong> store deviations from flat space where possible.</li>
+<li><strong>Studies never change the package:</strong> package changes pass the full test suite and a
+bit-for-bit regression check.</li>
+<li><strong>Openness:</strong> dual-licensed MIT OR Apache-2.0, developed in the open.</li>
+</ul>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="conventions.html"><small>&larr; Previous</small>Units, conventions and names</a>
+	<a class="next" href="benchmarks.html"><small>Next &rarr;</small>Standard benchmarks</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support: Einstein&ndash;Maxwell evolution verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="../papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="../papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

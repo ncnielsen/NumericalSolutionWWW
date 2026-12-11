@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Verification — Numerical Solution</title>
+	<meta name="description" content="How the numerical-relativity package is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, independent reviews, and the known failures.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Overview</a>
+			<a href="software.html">Package</a>
+			<a href="docs/index.html">Guide</a>
+			<a href="verification.html" aria-current="page">Verification</a>
+			<a href="programme.html">Programme</a>
+			<a href="studies.html">Studies</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Verification</div>
+		<h1>How the code is checked</h1>
+		<p class="lead">A new numerical-relativity code is worth using only if its results can be trusted. This page collects the evidence: automated tests, bit-for-bit agreement between CPU and GPU, the community benchmarks compared with published results, the black-hole tests, independent reviews, and what does not work. Last updated 11 December 2026.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#gpu">CPU and GPU, bit for bit</a></li><li><a href="#benchmarks">Standard benchmarks</a></li><li><a href="#blackholes">Black-hole tests</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="tests">Automated tests</h2>
+<p>179 tests run with <code>cargo test --release</code> (63 in the tensor library, 80 in the core, 14 on the GPU, 22 in the pump study's crate); the GPU tests run where a CUDA device is found. They are of three kinds:</p>
+<ul>
+<li><strong>Exact solutions and convergence.</strong> Gravitational and electromagnetic plane waves, the Teukolsky quadrupole wave and the gauge wave converge at the scheme's 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>; a user-written scalar field reproduces the exact spherical wave.</li>
+<li><strong>Bit for bit.</strong> A run stopped at a checkpoint and resumed equals the straight run; the pump runners rebuilt on the public interface reproduce earlier results byte for byte; a one-point-wide benchmark channel equals the line of a full cube.</li>
+<li><strong>Robustness.</strong> Damaged or mismatched checkpoints are refused, a blown-up state is never written, run files round-trip and convert losslessly.</li>
+</ul>
+<p>The tests are listed in the guide, <a href="docs/validation.html">What the tests guarantee</a>.</p>
+
+<h2 id="gpu">CPU and GPU, bit for bit</h2>
+<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. Every GPU path equals the CPU code exactly, with zero differing values: Z4c, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres, in-core, with the low-storage integrator, and out-of-core beyond the card's memory. A test for each runs on the GPU machine.</p>
+
+<h2 id="benchmarks">Standard benchmarks</h2>
+<p>The community &ldquo;Apples with Apples&rdquo; testbeds (<a href="https://arxiv.org/abs/gr-qc/0305023">Alcubierre et al. 2004</a>): a periodic channel of 50&rho; points, &rho; = 1, 2, 4, run for 1000 crossing times. Three configurations: the specified gauge without damping; the same with dissipation &sigma; = 0.02 and constraint damping &kappa;<sub>1</sub> = 0.02; and the puncture gauge (1+log, Gamma driver) with the same damping, as <a href="https://arxiv.org/abs/1111.2177">Cao &amp; Hilditch (2012)</a> ran Z4c. Results at the highest resolution, &rho; = 4:</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Test</th><th>Configuration</th><th>Result at &rho; = 4</th><th>Published (Z4c)</th></tr></thead>
+<tbody>
+<tr><td>Robust stability</td><td>specified, undamped</td><td><span class="pill done">Pass</span> H&infin; falls 3&times;10<sup>&minus;6</sup> &rarr; 2&times;10<sup>&minus;8</sup> over 1000 crossings</td><td>No growth (Cao &amp; Hilditch, Fig. 2)</td></tr>
+<tr><td>Robust stability</td><td>puncture gauge, damped</td><td><span class="pill done">Pass</span> H&infin; falls to 7&times;10<sup>&minus;10</sup></td><td>Z4c constraints fall</td></tr>
+<tr><td>Linear wave, A = 10<sup>&minus;8</sup></td><td>specified (lapse 1)</td><td><span class="pill done">Pass</span> error 1.1&times;10<sup>&minus;10</sup> at t = 1000 (1% of A), H&infin; bounded at 3&times;10<sup>&minus;9</sup></td><td>error &asymp; 2&times;10<sup>&minus;9</sup>, 2nd-order code, different gauge (Fig. 4)</td></tr>
+<tr><td>Gauge wave, A = 0.01</td><td>specified, undamped</td><td><span class="pill todo">Fails</span> clean 4th-order convergence to t &asymp; 200, then growth; crash at t &asymp; 510</td><td rowspan="2">With harmonic slicing the gauge wave blows up for Z4c (Cao &amp; Hilditch; <a href="https://arxiv.org/abs/1810.12346">Daverio et al. 2018</a>: only damped CCZ4 reached t = 1000 at A = 0.1)</td></tr>
+<tr><td>Gauge wave, A = 0.1</td><td>specified, with or without damping</td><td><span class="pill todo">Fails</span> crash at t &asymp; 30 (undamped) and 50 (damped), at every resolution</td></tr>
+<tr><td>Gauge wave, A = 0.01</td><td>specified, damped</td><td><span class="pill todo">Fails</span> no crash, but by t = 1000 the solution has diverged (H&infin; &asymp; 13)</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p>The gauge-wave failures occur at the same time at every resolution, the signature of a growing mode of the continuum equations in this gauge rather than a numerical error; the published Z4c results show the same. The resolutions &rho; = 1 and 2 (convergence factors) and the gauge wave in the puncture gauge are running and will be added here. The shifted gauge wave and the Gowdy waves are not run: they need a harmonic shift and a prescribed lapse, which the code does not have yet. How to run the benchmarks: <a href="docs/benchmarks.html">guide</a>.</p>
+
+<h2 id="blackholes">Black-hole tests</h2>
+<p><span class="pill wip">In development</span> on the main branch, not yet in a release:</p>
+<ul>
+<li><strong>Initial data.</strong> Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures; the Komar angular momentum of a spinning puncture equals its spin to five digits.</li>
+<li><strong>Horizon finder.</strong> Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order.</li>
+<li><strong>Mesh refinement.</strong> A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order.</li>
+<li><strong>Single black hole.</strong> Evolved stably to t = 40M with the moving-puncture gauge on three refinement levels (8 points per M); the horizon settles; its mass drifts by 1% at this resolution. A run at twice the resolution is under way to show the drift converges away.</li>
+</ul>
+
+<h2 id="reviews">Independent reviews</h2>
+<p>A second AI model, Claude Fable, reviewed the analysis of the pump study and the whole project independently on 10 December 2026. Its findings, and what was done about each, are in the repository: <a href="https://github.com/ncnielsen/tensor/blob/main/REVIEW_fable.md">analysis review</a>, <a href="https://github.com/ncnielsen/tensor/blob/main/REVIEW_project_fable.md">project review</a>. Among them: a sign error in the spin-weighted harmonics (fixed and tested), a constraint monitor that was missing (added), and checkpoints that could resume under a different configuration (now refused). A review by human experts is welcome; see <a href="about.html#contact">contact</a>.</p>
+
+<h2 id="limits">Known failures and limits</h2>
+<ul>
+<li>The gauge wave in harmonic slicing fails (above), as for other Z4c codes.</li>
+<li>No black holes, mesh refinement or several GPUs in the released version; see the <a href="index.html#roadmap">roadmap</a>.</li>
+<li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. GPU results do not depend on the thread count.</li>
+</ul>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="docs/index.html"><small>&larr; Previous</small>Guide</a>
+	<a class="next" href="programme.html"><small>Next &rarr;</small>The programme</a>
+</nav>
+</main>
+
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support: Einstein&ndash;Maxwell evolution verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Documents &amp; code</h4>
+				<ul>
+					<li><a href="papers/spacetime_tornado_plan.pdf">Research plan (PDF)</a></li>
+					<li><a href="papers/spacetime_tornado.pdf">Original article (PDF)</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

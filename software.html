@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>The package — Numerical Solution</title>
-	<meta name="description" content="The open-source Rust software behind the spacetime tornado project: tensor calculus, automatic differentiation, numerical methods, architecture, milestones and acceptance tests.">
+	<meta name="description" content="numerical-relativity: open-source numerical relativity in Rust with GPU support. Features, comparison with the Einstein Toolkit, SpECTRE and GRChombo, the crates, licence, how to cite, and releases.">
 	<meta name="robots" content="index, follow">
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -19,6 +19,7 @@
 			<a href="index.html">Overview</a>
 			<a href="software.html" aria-current="page">Package</a>
 			<a href="docs/index.html">Guide</a>
+			<a href="verification.html">Verification</a>
 			<a href="programme.html">Programme</a>
 			<a href="studies.html">Studies</a>
 			<a href="about.html">About</a>
@@ -28,170 +29,89 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Open-source numerical relativity in Rust</div>
-		<h1>The package</h1>
-		<p class="lead">Open-source numerical relativity in Rust, built from first principles: Einstein&ndash;Maxwell evolution on the processor or with GPU support, with every result checked by an automated test.</p>
+		<div class="kicker">The package</div>
+		<h1>numerical-relativity</h1>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version 0.1 is on crates.io; black holes and mesh refinement are in development.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerics">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#conventions">Engineering rules</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#tests">Acceptance tests</a></li><li><a href="#budget">Compute budget</a></li><li><a href="#code">Source code</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#features">What it does</a></li><li><a href="#next">In development</a></li><li><a href="#not-yet">Not yet</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">The crates</a></li><li><a href="#cite">Licence and citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="get-started">Get started</h2>
-<p>Version 0.1 is on crates.io, the Rust package registry: <a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a> (the core), <a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a>, <a href="https://crates.io/crates/numerical-relativity-pump">numerical-relativity-pump</a>, <a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a> and the program <a href="https://crates.io/crates/nr-run">nr-run</a>. The <a href="docs/index.html">user guide</a> covers installation, run files, outputs, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
 <pre><code>cargo install nr-run
 nr-run check my_run.toml
 nr-run run --out results my_run.toml</code></pre>
-<p>A run file is TOML; older <code>key = value</code> files convert with <code>nr-run convert</code>. To build from source:</p>
-<pre><code>git clone https://github.com/ncnielsen/tensor
-cd tensor
-cargo test --release      # GPU tests need CUDA
-cargo run --release -p simulation --example phase_d -- --check simulation/runs/phase_d/r05_eps2e-3.run</code></pre>
-<p>A run is described by one small text file: the pump (emitters, ring, timing, strength, polarisation, focus), the grid and the measurements. The same file runs on the processor, on one GPU, or out-of-core beyond the GPU's memory. It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. Code and site are licensed MIT OR Apache-2.0.</p>
-<h2 id="tensors">Why tensors</h2>
-<blockquote>&ldquo;I admire the elegance of your method of computation; it must be nice to ride through these fields upon the horse of true mathematics while the like of us have to make our way laboriously on foot.&rdquo;<footer>Albert Einstein, in a letter to Tullio Levi-Civita, co-inventor of tensor calculus</footer></blockquote>
-<p>The laws of physics do not depend on the coordinates used to describe them, so the mathematics that expresses them shouldn't either. Tensors have exactly this property: a tensor equation that holds in one coordinate system holds in all of them. For most problems this is a convenience. For Einstein's equations it is a necessity, because the geometry itself changes as the simulation runs, and no single fixed coordinate system can describe it.</p>
-<p>Our library <code>tensor-core</code> implements tensors of general rank together with the operations of differential geometry: the metric and its inverse, raising and lowering indices, contraction, Christoffel symbols, covariant derivatives, and the Riemann, Ricci and Einstein tensors. It is tested against exact solutions such as the Schwarzschild black hole.</p>
+<p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
 
-<h2 id="derivatives">Derivatives</h2>
-<p>Every simulation is built on derivatives, and two different tools are used, each where it belongs.</p>
-<h3>Automatic differentiation for formulas</h3>
-<p>When a quantity is given by an exact formula, we use automatic differentiation. Any expression is broken into basic operations whose derivatives are known exactly, and the chain rule combines them. There is no approximation error, only floating-point rounding. The project began with our own <a href="https://github.com/ncnielsen/automatic_adjoint_differentiation">automatic adjoint differentiation (AAD) library</a>, which recorded expressions at run time. It now uses <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates compiled code inside the LLVM compiler: ordinary Rust functions on plain 64-bit numbers become differentiable at full compiled speed, with no run-time bookkeeping. The original AAD library remains available but is no longer developed.</p>
-<h3>Finite differences for grid fields</h3>
-<p>In a simulation, fields are known only at grid points, not as formulas, so spatial derivatives must be approximated from neighbouring values. We use 2nd- and 4th-order central stencils and check their accuracy with automated convergence tests: halving the grid spacing must reduce the error by the predicted factor.</p>
-
-<h2 id="numerics">Numerical methods</h2>
+<h2 id="features">What it does (version 0.1)</h2>
 <ul>
-	<li><strong>Grid:</strong> uniform 3D grid, with a 3-cell boundary zone on every face.</li>
-	<li><strong>Spatial derivatives:</strong> 2nd- or 4th-order finite differences; Christoffel-symbol derivatives either by differencing or analytically via the chain rule.</li>
-	<li><strong>Time stepping:</strong> 4th-order Runge&ndash;Kutta (method of lines), with matter recomputed at every sub-step.</li>
-	<li><strong>Dissipation:</strong> 6th-order Kreiss&ndash;Oliger dissipation, which damps grid-scale noise without affecting the smooth solution.</li>
-	<li><strong>Surface integrals:</strong> 4th-order interpolation from the grid onto spheres, Gauss&ndash;Legendre quadrature, and projection onto spherical harmonics.</li>
-	<li><strong>Outer boundary:</strong> Sommerfeld radiative condition, so that outgoing waves leave the grid instead of reflecting, with the NewRad correction for the parts of the field near the source that are not waves.</li>
-	<li><strong>Formulation:</strong> Z4c with 1+log lapse and Gamma-driver shift; the earlier ADM evolution survives only as a cross-check in the test suite.</li>
-	<li><strong>Initial data:</strong> the conformal method, solving the constraint equations as nonlinear elliptic equations.</li>
+<li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
+<li><strong>Matter:</strong> coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree.</li>
+<li><strong>GPU:</strong> the whole evolution on one NVIDIA card, in-core or out-of-core beyond its memory, equal to the CPU code bit for bit.</li>
+<li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate what is genuinely nonlinear.</li>
+<li><strong>Initial data:</strong> solved for Einstein&rsquo;s constraints (conformal thin sandwich) for given electromagnetic fields, or analytic.</li>
+<li><strong>Measurements:</strong> &Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; quasi-local storage; the Hamiltonian and momentum constraints.</li>
+<li><strong>Running:</strong> TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.</li>
 </ul>
 
-<h2 id="architecture">Architecture</h2>
-<p>Three layers, each depending only on the one below:</p>
-<div class="stack">
-	<div><code>simulation</code> &mdash; physics of the experiment: pump protocols, the scan runner, output, checkpoints</div>
-	<div class="arrow">&darr; uses</div>
-	<div><code>solver</code> &mdash; numerics: grids, finite differences, evolution equations, boundaries, initial data, diagnostics</div>
-	<div class="arrow">&darr; uses</div>
-	<div><code>tensor-core</code> &mdash; mathematics: tensors, metric, curvature, automatic differentiation</div>
-</div>
-<div class="table-responsive">
-	<table class="data">
-		<thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
-		<tbody>
-			<tr><td><code>gpu</code></td><td>Port of the evolution to the graphics card (CUDA, RTX 4090). The full evolution (Einstein&ndash;Maxwell equations, outer boundary, time stepping) runs on the graphics card, bit-for-bit equal to the processor version and about 38 times faster per step. The measurements follow. The linear reference code runs there too, and a low-storage time integrator halves the memory, so grids of up to about 40 million points fit on the 24&nbsp;GB card.</td></tr>
-			<tr><td><code>tensor-core</code></td><td>Tensor algebra, metric, Christoffel symbols, Riemann/Ricci/Einstein tensors, Enzyme derivatives. Kept as the reference implementation.</td></tr>
-			<tr><td><code>solver::grid</code></td><td>Grid storage, stencils, dissipation, Runge&ndash;Kutta stepping.</td></tr>
-			<tr><td><code>solver::boundary</code></td><td>Sommerfeld radiative outer boundary for any field on the grid, with an optional NewRad correction for fields that are not outgoing waves.</td></tr>
-			<tr><td><code>solver::sphere</code></td><td>Interpolation onto spheres, sphere quadrature, spherical harmonics and mode projection.</td></tr>
-			<tr><td><code>solver::flux</code></td><td>Energy and angular momentum carried by electromagnetic and gravitational waves through spheres.</td></tr>
-			<tr><td><code>solver::poisson</code></td><td>Conjugate-gradient Poisson solver for starting data.</td></tr>
-			<tr><td><code>solver::linear</code></td><td>Flat-space Maxwell and linearized gravity for the Phase B baseline.</td></tr>
-			<tr><td><code>solver::z4c</code></td><td>Z4c/BSSN evolution with matter sources and evolving gauge, with upwind stencils for the shift terms; ADM remains as reference.</td></tr>
-			<tr><td><code>solver::maxwell</code></td><td>Maxwell's equations on the curved slice, producing the matter source terms.</td></tr>
-			<tr><td><code>solver::initial_data</code></td><td>Constraint-satisfying Einstein&ndash;Maxwell starting data.</td></tr>
-			<tr><td><code>solver::diagnostics</code></td><td>Constraint norms, <span class="m">&Psi;<sub>4</sub></span> and its modes, gravitational angular momentum, fluxes, frame dragging, energy budget.</td></tr>
-			<tr><td><code>simulation</code></td><td>Pump protocols (done: one-way wave packets, rotating ring of emitters); later the configuration-driven amplitude scans, output and restart.</td></tr>
-		</tbody>
-	</table>
-</div>
-
-<h2 id="conventions">Engineering rules</h2>
+<h2 id="next">In development (on the main branch)</h2>
 <ul>
-	<li><strong>Rust and plain 64-bit arithmetic</strong> throughout.</li>
-	<li><strong>No memory allocation per grid point</strong> in hot loops: flat arrays and per-thread scratch buffers, parallelised over all cores with Rayon.</li>
-	<li><strong>Every fast path has a slow twin.</strong> The readable tensor implementation is kept as a test oracle, and the fast version must agree with it to 10<sup>&minus;12</sup>.</li>
-	<li><strong>Test first.</strong> A feature is done when its acceptance test passes, including the measured convergence order.</li>
-	<li><strong>Store deviations from flat space</strong> where possible, to keep precision at small amplitudes.</li>
-	<li><strong>Dual-licensed MIT OR Apache-2.0</strong> and developed in the open.</li>
+<li><strong>Black holes:</strong> Brill&ndash;Lindquist and Bowen&ndash;York puncture data, the moving-puncture gauge, an apparent-horizon finder; a single black hole evolves stably.</li>
+<li><strong>Mesh refinement:</strong> fixed nested boxes on the CPU; the GPU version is next.</li>
+<li><strong>Standard benchmarks:</strong> the community &ldquo;Apples with Apples&rdquo; tests in <code>nr-run testbed</code>; results on <a href="verification.html#benchmarks">Verification</a>.</li>
 </ul>
+<p>These will form version 0.2. The order of the further steps is on the <a href="programme.html">roadmap</a>.</p>
 
-<h2 id="milestones">Milestones</h2>
+<h2 id="not-yet">Not yet</h2>
+<p>Binary black-hole orbits and moving refinement boxes, adaptive refinement, several GPUs or machines, fluids and magnetohydrodynamics. For those, the established codes below are the tools today.</p>
+
+<h2 id="comparison">Among the established codes</h2>
+<p>The established packages are far ahead in what they can simulate. What is different here is a modern language, GPU support designed in from the start, and bit-level verification.</p>
 <div class="table-responsive">
-	<table class="data">
-		<thead><tr><th>ID</th><th>Milestone</th><th>Done when</th></tr></thead>
-		<tbody>
-			<tr><td>M1</td><td>Grid and operators</td><td>Stencils, dissipation, Sommerfeld boundaries, interpolation onto spheres; tests G1&ndash;G5 pass. <span class="pill done">Done</span></td></tr>
-			<tr><td>M2</td><td>Linear Maxwell and linearized gravity</td><td>L1, L4, L5 pass; the gauge condition drift converges to zero. <span class="pill done">Done</span></td></tr>
-			<tr><td>M3</td><td>Linear diagnostics</td><td>Fluxes through spheres and angular momentum; consistent starting data for electromagnetically sourced gravity; L2, L3, D1, D2 pass. <span class="pill done">Done</span></td></tr>
-			<tr><td>M4</td><td>Phase B science runs</td><td>Linear results for every protocol, with convergence evidence.</td></tr>
-			<tr><td>M5</td><td>Z4c/BSSN with matter and evolving gauge</td><td>Upwind stencils for the shift terms; Z1&ndash;Z5 pass; agrees with the ADM reference on short runs.</td></tr>
-			<tr><td>M6</td><td>Maxwell coupled to gravity</td><td>E1&ndash;E3 pass.</td></tr>
-			<tr><td>M7</td><td>Constraint-satisfying initial data</td><td>I1&ndash;I3 pass.</td></tr>
-			<tr><td>M8</td><td>Nonlinear diagnostics</td><td>D3&ndash;D6 pass.</td></tr>
-			<tr><td>M9</td><td>Pump protocols, runner, scans</td><td>R1&ndash;R3 pass; a full scan point runs from a configuration file.</td></tr>
-			<tr><td>M10</td><td>Phase C and D science runs</td><td>X1&ndash;X3 pass; nonlinear excess reported with error bars.</td></tr>
-		</tbody>
-	</table>
+<table class="data">
+	<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
+	<tbody>
+		<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
+		<tr><td>Method</td><td>Z4c, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
+		<tr><td>Black holes</td><td>In development</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Mesh refinement</td><td>Fixed, in development</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+		<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
+		<tr><td>Clusters</td><td>No (single machine)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
+		<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
+	</tbody>
+</table>
 </div>
+<p class="small">From the projects&rsquo; public documentation as of December 2026; corrections are welcome. A table mapping this package&rsquo;s names to the Einstein Toolkit&rsquo;s is in the guide, <a href="docs/conventions.html">Units, conventions and names</a>.</p>
 
-<h2 id="tests">Acceptance tests</h2>
-<p>Convergence tests use at least three resolutions and must show the design order to within &plusmn;0.3.</p>
+<h2 id="crates">The crates</h2>
 <div class="table-responsive">
-	<table class="data">
-		<thead><tr><th>ID</th><th>Test</th><th>Acceptance criterion</th></tr></thead>
-		<tbody>
-			<tr class="group"><td colspan="3">Grid and operators</td></tr>
-			<tr><td>G1</td><td>Derivatives of smooth fields</td><td>Order 2 or 4 as designed</td></tr>
-			<tr><td>G2</td><td>Mixed second derivatives</td><td>Order 2 or 4 as designed</td></tr>
-			<tr><td>G3</td><td>Dissipation on a grid-scale mode</td><td>Damped by the predicted factor; smooth modes unaffected</td></tr>
-			<tr><td>G4</td><td>Outgoing spherical pulse through the outer boundary</td><td>Reflection below 1% at the coarsest resolution, falling with resolution</td></tr>
-			<tr><td>G5</td><td>Interpolation onto a sphere</td><td>Integrals of spherical harmonics exact to interpolation order</td></tr>
-			<tr class="group"><td colspan="3">Linear physics</td></tr>
-			<tr><td>L1</td><td>Maxwell plane wave</td><td>Matches the exact solution at design order</td></tr>
-			<tr><td>L2</td><td>Oscillating electric dipole</td><td>Radiated power matches Larmor's formula within 2%</td></tr>
-			<tr><td>L3</td><td>Rotating mass quadrupole</td><td>Radiated energy and angular momentum match the quadrupole formula within 2%</td></tr>
-			<tr><td>L4</td><td>Superposition</td><td>Sum of two runs equals the combined run to round-off</td></tr>
-			<tr><td>L5</td><td>Gauge condition</td><td>Drift converges to zero for conserved sources</td></tr>
-			<tr class="group"><td colspan="3">Nonlinear evolution</td></tr>
-			<tr><td>Z1</td><td>Flat space with tiny random noise</td><td>No exponential growth over 1000 crossing times</td></tr>
-			<tr><td>Z2</td><td>Standard linear-wave test problem</td><td>Design-order convergence against the exact solution</td></tr>
-			<tr><td>Z3</td><td>Standard gauge-wave test problem</td><td>Stable and convergent over 100 crossing times</td></tr>
-			<tr><td>Z4</td><td>Small-amplitude Teukolsky wave</td><td>Metric and <span class="m">&Psi;<sub>4</sub></span> match the analytic solution at 4th order</td></tr>
-			<tr><td>Z5</td><td>Fast vs. reference evaluation</td><td>Agree to 10<sup>&minus;12</sup></td></tr>
-			<tr class="group"><td colspan="3">Electromagnetism on curved space</td></tr>
-			<tr><td>E1</td><td>Electromagnetic wave on a flat slice</td><td>Equals the linear code to round-off</td></tr>
-			<tr><td>E2</td><td>Divergence constraints</td><td>Converge to zero</td></tr>
-			<tr><td>E3</td><td>Energy, momentum and stress of the field</td><td>Match the closed-form expressions</td></tr>
-			<tr class="group"><td colspan="3">Initial data</td></tr>
-			<tr><td>I1</td><td>Constraint residual</td><td>Converges at design order</td></tr>
-			<tr><td>I2</td><td>Weak-field limit</td><td>Matches the Newtonian potential to second order</td></tr>
-			<tr><td>I3</td><td>Spinning test data</td><td>Measured angular momentum equals the input</td></tr>
-			<tr class="group"><td colspan="3">Diagnostics</td></tr>
-			<tr><td>D1</td><td>Energy balance (linear)</td><td>Injected = stored + radiated, to truncation error</td></tr>
-			<tr><td>D2</td><td>Angular-momentum balance (linear)</td><td>Same balance for angular momentum</td></tr>
-			<tr><td>D3</td><td>Radiation extraction</td><td>Teukolsky-wave modes correct; independent of extraction radius</td></tr>
-			<tr><td>D4</td><td>Mass of a black hole</td><td>Schwarzschild data recovers its mass</td></tr>
-			<tr><td>D5</td><td>Angular momentum</td><td>Spinning data recovers its angular momentum</td></tr>
-			<tr><td>D6</td><td>Nonlinear energy budget</td><td>Balance closes to truncation error</td></tr>
-			<tr class="group"><td colspan="3">Runner</td></tr>
-			<tr><td>R1</td><td>Configuration round trip</td><td>Parse, write and re-parse give the same configuration</td></tr>
-			<tr><td>R2</td><td>Checkpoint and restart</td><td>Restarted run bitwise identical to an uninterrupted one</td></tr>
-			<tr><td>R3</td><td>Short end-to-end run</td><td>No invalid numbers, bounded constraints, readable output</td></tr>
-			<tr class="group"><td colspan="3">Cross-validation (science-critical)</td></tr>
-			<tr><td>X1</td><td>Small-amplitude limit</td><td>Full code reproduces the linear code, residual proportional to <span class="m">&epsilon;</span></td></tr>
-			<tr><td>X2</td><td>Domain independence</td><td>Storage unchanged when the box is enlarged 1.5&times; (guards against the mirror trap)</td></tr>
-			<tr><td>X3</td><td>Second-order consistency</td><td>Fitted quadratic coefficient matches second-order theory</td></tr>
-		</tbody>
-	</table>
+<table class="data">
+<thead><tr><th>Crate</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, matter, initial data, measurements, <code>Simulation</code></td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>CUDA backend: in-core, low-storage, out-of-core; user matter on the GPU</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a></td><td>Tensor algebra and curvature (finite differences, or Enzyme)</td></tr>
+<tr><td><a href="https://crates.io/crates/nr-run">nr-run</a></td><td>The program: run files and testbeds</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-pump">numerical-relativity-pump</a></td><td>The spacetime-pumping study&rsquo;s experiments (see <a href="studies.html">Studies</a>)</td></tr>
+</tbody>
+</table>
 </div>
+<p>Source: <a href="https://github.com/ncnielsen/tensor">github.com/ncnielsen/tensor</a> (package crates at the top, studies in <code>studies/</code>, benchmarks in <code>benchmarks/</code>). How it is built inside: the guide&rsquo;s <a href="docs/design.html">Design</a> chapter.</p>
 
-<h2 id="budget">Compute budget</h2>
-<p>One 2nd-order time step currently costs about 1.8&nbsp;&micro;s per grid point; the 4th-order path with evolving gauge and dissipation about 7&nbsp;&micro;s. Z4c with Maxwell is expected to cost two to four times that. A run of 128&sup3; points for 10<sup>4</sup> steps is therefore of order 10&ndash;40 hours on a single workstation, and linear runs are about ten times cheaper. Phase B showed that measurement spheres inside the box do not reach the radiation zone. In the linear code this is solved exactly by computing the radiation from the sources themselves, so no larger box is needed. That shortcut does not hold for the full nonlinear equations, so nested grids (mesh refinement) will probably be needed for the strong-field runs; the decision follows the small-amplitude comparison of Phase C.</p>
+<h2 id="cite">Licence and citing</h2>
+<p>Dual-licensed MIT OR Apache-2.0, at your choice. If you use the package in published work, please cite it as given in <a href="https://github.com/ncnielsen/tensor/blob/main/CITATION.cff">CITATION.cff</a>:</p>
+<pre><code>Nielsen, N. C., numerical-relativity: numerical relativity in Rust with GPU support,
+version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
+<p>A DOI for each release (Zenodo) is being set up.</p>
 
-<h2 id="code">Source code</h2>
-<p>All code is dual-licensed under MIT OR Apache-2.0, at the user's choice, and developed in the open.</p>
-<div class="cards">
-	<a class="card accent" href="https://github.com/ncnielsen/tensor"><h3>tensor</h3><p>The main repository: <code>tensor-core</code> and <code>solver</code>, with the tests, benchmarks and the LaTeX source of the research plan.</p><span class="more">github.com/ncnielsen/tensor &rarr;</span></a>
-	<a class="card" href="https://github.com/ncnielsen/automatic_adjoint_differentiation"><h3>automatic_adjoint_differentiation</h3><p>The original AAD library, used by the first prototype. Kept available, no longer developed.</p><span class="more">View the repository &rarr;</span></a>
-</div>
-
+<h2 id="releases">Releases</h2>
+<ul>
+<li><strong>0.1.0, 11 December 2026:</strong> the first release on crates.io. Z4c with Maxwell and user-defined matter on CPU and GPU, <code>Simulation</code> with evolvers and observers, constraint monitor, TOML run files and <code>nr-run</code>, the tensor crate on stable Rust.</li>
+<li><strong>Next: 0.2</strong> with black holes, fixed mesh refinement and the standard benchmarks (see above).</li>
+</ul>
+<p>Every change: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 		</div>
 	</div>
 </div>
@@ -199,7 +119,7 @@ cargo run --release -p simulation --example phase_d -- --check simulation/runs/p
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="index.html"><small>&larr; Previous</small>Overview</a>
-	<a class="next" href="programme.html"><small>Next &rarr;</small>The programme</a>
+	<a class="next" href="docs/index.html"><small>Next &rarr;</small>Guide</a>
 </nav>
 
 <footer class="site-footer">
