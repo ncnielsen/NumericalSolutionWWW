@@ -74,11 +74,11 @@
 <thead><tr><th>Gauge wave A = 0.1, specified gauge, t = 1000</th><th>&rho; = 1</th><th>&rho; = 2</th><th>Published</th></tr></thead>
 <tbody>
 <tr><td>Damped CCZ4</td><td><span class="pill done">Pass</span> error 1.9</td><td><span class="pill done">Pass</span> error 0.17 (converging), lapse within [0.96, 1.06]</td><td>Passes (Daverio et al.)</td></tr>
-<tr><td>Damped Z4c</td><td>Reaches t = 1000, lapse drifted to [1.29, 1.41]</td><td><span class="pill wip">Running</span></td><td>Crashes (Daverio et al.)</td></tr>
+<tr><td>Damped Z4c</td><td>Reaches t = 1000, lapse drifted to [1.29, 1.41]</td><td><span class="pill done">Pass</span> error 0.10, lapse within [0.97, 1.08]</td><td>Crashes (Daverio et al.)</td></tr>
 </tbody>
 </table>
 </div>
-<p>Still running: &rho; = 4, and the puncture-gauge failure of the main table (A = 0.1, which disagrees with Cao &amp; Hilditch) repeated with &sigma; = 1. One difference from the paper remains: it also re-imposes the trace-free condition of &Atilde;<sub>ij</sub> after every time sub-step, which this code does not.</p>
+<p>With the same dissipation our damped Z4c also reaches t = 1000 at &rho; = 2, unlike in the comparison paper; at &rho; = 1 its lapse drifts. The puncture-gauge failure of the main table changes character with &sigma; = 1: the constraint blow-up is gone (the Hamiltonian constraint stays near 5&times;10<sup>&minus;4</sup> to t = 1000, for Z4c and CCZ4), but the lapse still collapses uniformly while the constraints stay small. That is a property of the 1+log slicing on this spacetime rather than a failure of the evolution, and it agrees with Cao &amp; Hilditch's &ldquo;no blow-up&rdquo;; whether their lapse collapses too is not stated. Still running: &rho; = 4. One difference from the paper remains: it also re-imposes the trace-free condition of &Atilde;<sub>ij</sub> after every time sub-step, which this code does not.</p>
 <p>The shifted gauge wave (with the new harmonic shift) and the polarized Gowdy waves in both directions now also run; they converge at 4th order on short runs, and their 1000-crossing results will be added here. How to run the benchmarks: <a href="docs/benchmarks.html">guide</a>.</p>
 
 <h2 id="blackholes">Black-hole tests</h2>
