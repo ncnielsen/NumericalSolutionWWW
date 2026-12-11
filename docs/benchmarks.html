@@ -37,12 +37,12 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#not-yet-run">Not yet run</a></li><li><a href="#results">Results</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#results">Results</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The community “Apples with Apples” testbeds (Alcubierre et al., <em>Toward standard testbeds for
 numerical relativity</em>, Class. Quantum Grav. 21, 589 (2004)) compare evolution codes on simple
 problems with known answers: a periodic channel x ∈ [0, 1) of 50ρ points, ρ = 1, 2, 4, run for
-1000 crossing times. <code>nr-run</code> runs four of them as specified:</p>
+1000 crossing times. <code>nr-run</code> runs all of them as specified:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -52,6 +52,8 @@ problems with known answers: a periodic channel x ∈ [0, 1) of 50ρ points, ρ 
 <tr><td><code>robust-stability</code></td><td>flat space + noise ±10⁻¹⁰/ρ² in every field</td><td>harmonic slicing, zero shift</td><td>dx/2</td><td>no exponential growth</td></tr>
 <tr><td><code>linear-wave</code></td><td>γ_yy = 1 + b, γ_zz = 1 − b, b = 10⁻⁸ sin 2π(x − t)</td><td>lapse 1, zero shift</td><td>dx/4</td><td>error against the exact wave</td></tr>
 <tr><td><code>gauge-wave-0.01</code>, <code>gauge-wave-0.1</code></td><td>flat space in coordinates with H = 1 + A sin 2π(x − t)</td><td>harmonic slicing, zero shift</td><td>dx/4</td><td>error, constraints, crash time</td></tr>
+<tr><td><code>gowdy-expanding</code></td><td>polarized Gowdy cosmology from t = 1</td><td>exact lapse t^(−1/4)e^(λ/4) prescribed, zero shift</td><td>dx/4</td><td>relative error of γ, crash time</td></tr>
+<tr><td><code>gowdy-collapsing</code></td><td>the same toward the singularity, from the 20th zero of J₀(2πt)</td><td>harmonic slicing from lapse 1, zero shift</td><td>dx/4</td><td>relative error of γ, constraints</td></tr>
 <tr><td><code>shifted-gauge-wave-0.01</code>, <code>-0.1</code></td><td>the same with a shift: ds² = −H dt² + 2(H−1)dt dx + (2−H)dx² + …, H = 1 − A sin 2π(x − t)</td><td>harmonic slicing, harmonic shift</td><td>dx/4</td><td>error, constraints, crash time</td></tr>
 </tbody>
 </table></div>
@@ -73,11 +75,6 @@ the code crashes”. The data vary along x only, so the channel is one point wid
 This gives bit-for-bit the results of the specified 3 × 3 cross-section (a test in the
 repository proves it).</p>
 <p>From the library: <code>numerical_relativity::testbeds::{Testbed, TestbedRun, run}</code>.</p>
-<h2 id="not-yet-run"><a class="header" href="#not-yet-run">Not yet run</a></h2>
-<ul>
-<li><strong>The polarized Gowdy waves</strong> (expanding direction) need a prescribed time-dependent lapse.</li>
-</ul>
-<p>It is not run until the code can run it as specified.</p>
 <h2 id="results"><a class="header" href="#results">Results</a></h2>
 <p>The results, compared with the published Z4c results, are on
 <a href="https://numericalsolution.com/verification.html#benchmarks">Verification</a>. The full matrix is run by
