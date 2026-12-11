@@ -495,3 +495,14 @@ pre {
   line-height: 1.5;
 }
 pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+
+/* ------------------------------------------------------------ study tabs (pages of one study) */
+.study-tabs { background: var(--paper-soft); border-bottom: 1px solid var(--line); }
+.study-tabs .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; padding-top: .5rem; padding-bottom: .5rem; font-size: .92rem; }
+.study-tabs a { display: flex; align-items: center; gap: .35rem; padding: .35rem .65rem; border-radius: 4px; color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+.study-tabs a:hover { color: var(--navy-800); background: var(--blue-100); }
+.study-tabs a[aria-current="page"] { color: var(--navy-800); background: var(--blue-100); }
+.study-tabs .back { font-weight: 500; margin-right: .6rem; }
+.study-tabs .label { color: var(--navy-800); font-weight: 700; margin-right: .3rem; }
+.study-tabs .num { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--navy-700); color: #fff; font-size: .72rem; font-weight: 700; }
+.study-tabs a[aria-current="page"] .num { background: var(--orange-500); }
