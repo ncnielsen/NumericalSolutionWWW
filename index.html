@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Numerical Solution — Can spacetime be pumped?</title>
-	<meta name="description" content="An open research programme that builds solvers for Einstein's field equations from first principles to test one question: can a rotating ring of electromagnetic sources pump rotation into spacetime?">
+	<title>Numerical Solution — numerical relativity with GPU support</title>
+	<meta name="description" content="Open-source numerical relativity in Rust, with GPU support: Einstein–Maxwell evolution in the Z4c formulation, user-defined matter, every GPU result checked bit for bit against the processor code. Published on crates.io, with studies of concrete questions about spacetime.">
 	<meta name="robots" content="index, follow">
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -19,10 +19,8 @@
 			<a href="index.html" aria-current="page">Overview</a>
 			<a href="software.html">Package</a>
 			<a href="docs/index.html">Guide</a>
-			<a href="goal.html"><span class="num">1</span>Goal</a>
-			<a href="science.html"><span class="num">2</span>Science</a>
-			<a href="plan.html"><span class="num">3</span>Plan</a>
-			<a href="progress.html"><span class="num">4</span>Progress</a>
+			<a href="programme.html">Programme</a>
+			<a href="studies.html">Studies</a>
 			<a href="about.html">About</a>
 		</nav>
 	</div>
@@ -32,13 +30,13 @@
 	<div class="wrap hero-grid">
 		<div>
 			<div class="kicker">Open-source numerical relativity in Rust</div>
-			<h1>Einstein's equations on a single GPU</h1>
-			<p class="lead">We are building an open numerical-relativity package in Rust: the Einstein&ndash;Maxwell equations in the Z4c formulation, evolved on one graphics card and beyond its memory, with every GPU result checked to the last bit against the processor code. Its first application is a concrete question: can a rotating pattern of light pump rotation into spacetime?</p>
+			<h1>Numerical relativity with GPU support</h1>
+			<p class="lead">We are building an open numerical-relativity package in Rust: the Einstein&ndash;Maxwell equations in the Z4c formulation, evolved on the processor or on a graphics card, also beyond the card's memory, with every GPU result checked to the last bit against the processor code. Its first study asks a concrete question: can a rotating pattern of light pump rotation into spacetime?</p>
 			<div class="buttons">
 				<a class="btn btn-primary" href="software.html">The package &rarr;</a>
 				<a class="btn btn-ghost" href="https://crates.io/crates/numerical-relativity">On crates.io</a>
 				<a class="btn btn-ghost" href="https://github.com/ncnielsen/tensor">Code on GitHub</a>
-				<a class="btn btn-ghost" href="goal.html">The flagship study</a>
+				<a class="btn btn-ghost" href="studies.html">Studies</a>
 			</div>
 		</div>
 		<img class="hero-logo" src="img/logo-dark-glow.svg" alt="Numerical Solution logo: the letters NS over a twisted spacetime grid" width="350" height="265">
@@ -52,7 +50,7 @@
 		<p class="section-intro">Everything below runs now, is covered by automated tests, and is used for the experiments on this site.</p>
 		<div class="cards three">
 			<div class="card"><h3>Einstein&ndash;Maxwell evolution</h3><p>The Z4c formulation with 1+log lapse and Gamma-driver shift, electromagnetic fields as the source, and initial data that satisfy Einstein's constraints.</p></div>
-			<div class="card"><h3>One GPU, and beyond its memory</h3><p>The whole evolution runs on one consumer graphics card. Larger grids stream through the card from main memory, giving identical results.</p></div>
+			<div class="card"><h3>GPU support, beyond the card's memory</h3><p>The whole evolution runs on one consumer graphics card. Larger grids stream through the card from main memory, giving identical results.</p></div>
 			<div class="card"><h3>Verified to the last bit</h3><p>Every GPU result equals the processor code's bit for bit; 166 automated tests, convergence studies and an independent review back the physics.</p></div>
 			<div class="card"><h3>A linear partner for every run</h3><p>Maxwell plus linearised gravity on the same starting data, so the genuinely nonlinear part of every result is isolated.</p></div>
 			<div class="card"><h3>Measurements built in</h3><p>Gravitational waves on extraction spheres, mass and angular momentum, and quasi-local measures of how much rotation spacetime itself holds.</p></div>
@@ -65,7 +63,7 @@
 	<div class="wrap">
 		<div class="kicker">Honest comparison</div>
 		<h2>Where it stands among the established codes</h2>
-		<p class="section-intro">The established packages are far ahead in what they can simulate: black holes, mesh refinement, large clusters. What is different here is a modern language, a single-GPU design and bit-level verification. The roadmap below is how we intend to close the gap.</p>
+		<p class="section-intro">The established packages are far ahead in what they can simulate: black holes, mesh refinement, large clusters. What is different here is a modern language, GPU support designed in from the start, and bit-level verification. The roadmap below is how we intend to close the gap.</p>
 		<div class="table-responsive">
 		<table class="data">
 			<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
@@ -107,9 +105,12 @@
 
 <section class="section alt">
 	<div class="wrap">
-		<div class="kicker">The flagship study</div>
-		<h2>Can spacetime be pumped?</h2>
-		<p class="section-intro">A laser stores light between mirrors and builds up energy over time. We ask whether the same can be done with spacetime itself: whether a ring of light sources, fired in a rotating sequence, can pump rotation into spacetime and make it accumulate. The study reads best in order.</p>
+		<div class="kicker">The programme</div>
+		<h2>Open tools for simulating spacetime</h2>
+		<p class="section-intro">The package is one part of a longer-term programme: tensor calculus, solvers for Einstein's equations, compute on commodity hardware from desktop processors to consumer graphics cards, and studies that set the requirements. <a href="programme.html">The programme &rarr;</a></p>
+		<div class="kicker" style="margin-top:2.2rem">Studies</div>
+		<h2>Questions answered with the package</h2>
+		<p class="section-intro">Each study asks one concrete question about spacetime and publishes everything, including the negative results. The first, under way, is <strong>spacetime pumping</strong>: can a ring of light sources, fired in a rotating sequence, pump rotation into spacetime and make it accumulate, as a laser builds up light? More studies will follow. <a href="studies.html">All studies &rarr;</a></p>
 		<div class="cards">
 			<a class="card" href="goal.html"><span class="step">1</span><h3>The goal</h3><p>The idea of a &ldquo;spacetime pump&rdquo;, turned into four hypotheses that a simulation can confirm or refute.</p><span class="more">Read &rarr;</span></a>
 			<a class="card" href="science.html"><span class="step">2</span><h3>The science</h3><p>The equations, the orders of magnitude, and what known physics predicts for each hypothesis.</p><span class="more">Read &rarr;</span></a>
@@ -174,7 +175,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>Open-source numerical relativity in Rust: Einstein&ndash;Maxwell evolution on a single GPU, verified to the last bit, and one concrete question about spacetime. Solving as opposed to selling.</p>
+				<p>Open-source numerical relativity in Rust, with GPU support: Einstein&ndash;Maxwell evolution verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Documents &amp; code</h4>
