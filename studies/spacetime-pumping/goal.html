@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Spacetime pumping, 1. The goal — Numerical Solution</title>
+	<meta name="description" content="The spacetime tornado idea, and the four falsifiable hypotheses the simulation project is designed to test.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Package</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Spacetime pumping study, part 1 of 5</div>
+		<h1>The goal</h1>
+		<p class="lead">Where the idea comes from, what exactly is claimed, and what would count as an answer.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Spacetime pumping study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Spacetime pumping</span>
+		<a href="goal.html" aria-current="page"><span class="num">1</span>Goal</a>
+		<a href="science.html"><span class="num">2</span>Science</a>
+		<a href="plan.html"><span class="num">3</span>Plan</a>
+		<a href="results.html"><span class="num">4</span>Results</a>
+		<a href="progress.html"><span class="num">5</span>Progress</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#laser">The laser analogy</a></li><li><a href="#machine">The machine</a></li><li><a href="#notation">Notation and units</a></li><li><a href="#hypotheses">Four hypotheses</a></li><li><a href="#tornado">What a tornado means</a></li><li><a href="#success">What counts as success</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="idea">The idea</h2>
+<p>In Einstein's general relativity, gravity is not a force but the curvature of spacetime, and every form of energy curves it. In principle we could curve spacetime ourselves using any energy source, for example a strong electromagnetic field. In practice gravity is so weak that no energy source on Earth can produce measurable curvature in an instant. A magnet easily lifts a nail; a hundred tonnes of iron placed next to the same nail has no visible effect at all.</p>
+<p>The <a href="../../papers/spacetime_tornado.pdf">original article</a> asks whether this limit can be sidestepped the same way lasers sidestep a similar one: not by producing a huge amount of energy at once, but by <em>storing</em> energy and <em>pumping</em> more in over time.</p>
+
+<h2 id="laser">The laser analogy</h2>
+<p>An ordinary light bulb radiates its light away the moment it is produced. A laser puts the light source between two mirrors. The mirrors trap the light, and as energy is pumped in, it builds up until it reaches a large steady state, far beyond what the source could produce in one go.</p>
+<p>No material can act as a mirror for gravity: anything placed in curved spacetime simply falls. But curvature does interact with curvature. The article proposes that gravitational waves, like waves on water, can interfere constructively, and that a ring of electromagnetic emitters, switched in a carefully timed rotating sequence, could make spacetime itself rotate. Pumping more energy in would build up a tornado-like rotating structure: a <em>spacetime tornado</em>.</p>
+<p>The first step is a computer simulation of Einstein's equations for gravity and Maxwell's equations for electromagnetism. A physical experiment would only make sense if the simulation shows the effect.</p>
+
+<h2 id="machine">The machine</h2>
+<p><strong>Nothing in the machine moves, and nothing physically rotates.</strong> Four emitters stand still on a ring. Each fires a short pulse of light along a straight line that misses the centre by a third of the ring's radius. All four are aimed the same way round, so every pulse circles the centre in the same direction and carries angular momentum about the ring's axis. The emitters fire one after another, counter-clockwise. <em>What rotates is the firing pattern</em>, like lights chasing round a sign.</p>
+<figure class="diagram">
+	<img src="../../img/machine_top.svg" alt="Top view: a ring with four emitters at right angles, each firing along a chord that misses the centre; the chords all touch a small dashed circle of radius b around the centre. An orange arrow shows the firing order rotating counter-clockwise. Right: the simulated box with the measuring spheres." width="878" height="376" loading="lazy">
+	<figcaption>The machine seen from above, to scale. Emitters (squares) on a ring of radius 3 fire in turn at the times shown (in units where light crosses one length unit per time unit). Each pulse travels along a chord (blue) that misses the centre by <i>b</i>&nbsp;=&nbsp;1; the dots mark the closest approach. The firing order rotates (orange): one turn takes 3 time units. Right: the whole simulated box, with the small spheres where stored rotation is measured (green), the spheres where gravitational waves are measured (red) and the sphere for the total mass and angular momentum (dashed).</figcaption>
+</figure>
+<p>The emitters themselves are not simulated: only the light and spacetime are. All pulses are placed in the starting data, each set back along its path by its firing time, so that they pass their emitters at the right moments and reach the centre one after another. There they overlap, and their energy curves spacetime most strongly. Then they fly apart. The question is whether spacetime keeps any of the rotation once the light has gone.</p>
+<figure class="diagram">
+	<img src="../../img/machine_snapshots.svg" alt="Three snapshots of four light pulses: at time 0 spread around the ring, at time 4 overlapping near the centre, at time 8 flying apart." width="1086" height="377" loading="lazy">
+	<figcaption>The four pulses of one turn, to scale (circles: pulse width; arrows: direction of travel; numbers: firing order). At <i>t</i>&nbsp;=&nbsp;0 they are placed in the starting data; around <i>t</i>&nbsp;=&nbsp;4 they overlap inside the measuring spheres (green); by <i>t</i>&nbsp;=&nbsp;8 they are flying apart. Whatever spacetime keeps after that is the stored rotation the project looks for.</figcaption>
+</figure>
+<p><strong>Variants.</strong> The pattern can run for several turns, fire faster or slower, and use linearly or circularly polarised light. Light also carries spin, along its direction of travel. In the ring's plane that spin cannot add to the rotation about the ring's axis, so a variant tilts the emitters: even ones fire 30&deg; upwards, odd ones 30&deg; downwards, and the handedness of each pulse is chosen so that every spin points with the pump's rotation, or, as a control, against it.</p>
+<figure class="diagram">
+	<img src="../../img/machine_tilt.svg" alt="Side view of the tilted pump: one pulse rises through the ring plane, another descends; red arrows along the paths show the photon spin. Left: all spins point upwards. Right: all spins point downwards." width="947" height="280" loading="lazy">
+	<figcaption>The out-of-plane spin pump, each pulse seen side-on. Even emitters fire upwards (blue), odd ones downwards (orange); every pulse still passes the centre at distance <i>b</i> in the ring plane. The photon spin (red) lies along or against the direction of travel. Left: every spin points up, with the pump's rotation; right: every spin points down, against it.</figcaption>
+</figure>
+
+<h3 id="notation">Notation and units</h3>
+<p>All quantities are in units where Newton's constant and the speed of light are 1 (<i>G</i>&nbsp;=&nbsp;<i>c</i>&nbsp;=&nbsp;1). One length <i>L</i> is left free: every length and time is a multiple of <i>L</i>, and the equations don't fix it, so each run describes every size at once. With <i>L</i>&nbsp;=&nbsp;1&nbsp;m, a time of 1 is 3.34&nbsp;ns, a mass of 1 is 1.35&times;10<sup>27</sup>&nbsp;kg, an energy of 1 is 1.21&times;10<sup>44</sup>&nbsp;J and an angular momentum of 1 is 4.04&times;10<sup>35</sup>&nbsp;J&nbsp;s. The weakest pump in the experiments (&epsilon;&nbsp;&asymp;&nbsp;0.002) is then 7&times;10<sup>41</sup>&nbsp;J of light in a ring 6&nbsp;m across, and the strongest (&epsilon;&nbsp;=&nbsp;0.25) 9&times;10<sup>43</sup>&nbsp;J. With <i>L</i>&nbsp;=&nbsp;1&nbsp;km, energies are 1000 times larger and times 1000 times longer. Only the dimensionless strength &epsilon; decides how nonlinear gravity is. In the table, &ldquo;1&rdquo; marks a pure number.</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th><th>Values</th></tr></thead>
+		<tbody>
+			<tr class="group"><td colspan="4">The machine</td></tr>
+			<tr><td><i>N</i></td><td>number of emitters on the ring</td><td>1</td><td>4</td></tr>
+			<tr><td><i>R</i></td><td>ring radius; also the size in &epsilon;</td><td><i>L</i></td><td>3</td></tr>
+			<tr><td><i>b</i></td><td>impact parameter: how far each pulse's path misses the centre</td><td><i>L</i></td><td>1</td></tr>
+			<tr><td>&Delta;<i>t</i></td><td>time between consecutive firings; one turn takes <i>N</i>&Delta;<i>t</i></td><td><i>L</i>/<i>c</i></td><td>0.75 (baseline); 1.5, 0.5, 0.375</td></tr>
+			<tr><td>rate</td><td>firing rate relative to the baseline, 0.75/&Delta;<i>t</i></td><td>1</td><td>1; 0.5, 1.5, 2</td></tr>
+			<tr><td><i>K</i></td><td>number of turns of the firing pattern; <i>NK</i> pulses in all</td><td>1</td><td>1; 2, 3, 6</td></tr>
+			<tr><td>&theta;</td><td>tilt of the out-of-plane spin pump</td><td>degrees</td><td>0; 30</td></tr>
+			<tr class="group"><td colspan="4">One pulse of light</td></tr>
+			<tr><td>&lambda;, <i>k</i></td><td>wavelength of the light; <i>k</i> = 2&pi;/&lambda;</td><td><i>L</i>, 1/<i>L</i></td><td>1.5</td></tr>
+			<tr><td>&sigma;</td><td>width of the pulse (Gaussian)</td><td><i>L</i></td><td>0.8</td></tr>
+			<tr><td><i>m</i></td><td>polarisation: linear, circular &plusmn;, spin aligned or anti-aligned</td><td>1</td><td>linear</td></tr>
+			<tr><td><i>A</i></td><td>amplitude of one pulse; the field strength is about <i>kA</i></td><td>1</td><td>10<sup>&minus;3</sup> to 0.3</td></tr>
+			<tr><td><i>U</i></td><td>energy of one pulse, proportional to <i>A</i><sup>2</sup></td><td><i>L</i> (energy <i>c</i><sup>4</sup><i>L</i>/<i>G</i>)</td><td></td></tr>
+			<tr class="group"><td colspan="4">Strength</td></tr>
+			<tr><td>&epsilon;</td><td>total energy of the light divided by the ring radius, <i>GU</i><sub>total</sub>/(<i>c</i><sup>4</sup><i>R</i>): how strongly gravity is bent. Spacetime is curved by about &epsilon;; a black hole would need &epsilon; of about 0.5</td><td>1</td><td>10<sup>&minus;6</sup> (reference) to 0.25</td></tr>
+			<tr><td>&epsilon;<sub>ref</sub></td><td>the weakest run of a set: it measures how much the two codes differ numerically</td><td>1</td><td>10<sup>&minus;6</sup></td></tr>
+			<tr class="group"><td colspan="4">The simulation</td></tr>
+			<tr><td><i>h</i></td><td>grid spacing; about 10 points per radiated wavelength</td><td><i>L</i></td><td>0.15; 0.11, 0.085, 0.075</td></tr>
+			<tr><td>half-width</td><td>the simulated box runs from &minus;half to +half in <i>x</i>, <i>y</i> and <i>z</i></td><td><i>L</i></td><td>15; 12.5 to 18</td></tr>
+			<tr><td><i>t</i></td><td>time</td><td><i>L</i>/<i>c</i></td><td>runs end at 25 to 32</td></tr>
+			<tr class="group"><td colspan="4">Measuring spheres</td></tr>
+			<tr><td><i>r</i></td><td>small spheres inside the ring, where stored rotation is measured</td><td><i>L</i></td><td>1, 2</td></tr>
+			<tr><td><i>R</i><sub>ext</sub></td><td>spheres where gravitational waves are measured</td><td><i>L</i></td><td>8, 9</td></tr>
+			<tr><td><i>R</i><sub>ADM</sub></td><td>sphere for the total mass and angular momentum</td><td><i>L</i></td><td>9.5</td></tr>
+			<tr class="group"><td colspan="4">What is measured</td></tr>
+			<tr><td><i>J<sub>z</sub></i>(<i>r</i>)</td><td>total angular momentum inside the sphere <i>r</i>, read off the curvature of spacetime on its surface</td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td><i>L<sub>z</sub></i>(<i>r</i>)</td><td>angular momentum of the light inside <i>r</i></td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td><i>S</i>(<i>r</i>, <i>t</i>)</td><td>stored rotation: <i>J<sub>z</sub></i> &minus; <i>L<sub>z</sub></i>, the angular momentum held by spacetime itself</td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td><i>J</i><sub>0</sub></td><td>total angular momentum of the pulses at the start</td><td><i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td>&Sigma;</td><td><i>S</i>/<i>J</i><sub>0</sub> in full general relativity minus the same in linear theory</td><td>1</td><td></td></tr>
+			<tr><td>&nu;</td><td>stored rotation beyond linear theory: &Sigma; minus its value in the reference run; quoted as &nu;/&epsilon;, which stays constant for a genuine second-order effect</td><td>1</td><td>|&nu;/&epsilon;| up to about 1</td></tr>
+			<tr><td>persists</td><td>&nu; is still clearly above the noise one light-crossing time after the pumping ends</td><td></td><td></td></tr>
+			<tr><td>&Psi;<sub>4</sub></td><td>outgoing gravitational waves</td><td>1/<i>L</i><sup>2</sup></td><td></td></tr>
+			<tr><td>&Delta;(&epsilon;)</td><td>radiated energy or angular momentum in full GR relative to linear theory, minus 1</td><td>1</td><td>about &minus;2&epsilon;</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>The full table, with every numerical parameter, is in the <a href="../../papers/spacetime_tornado_plan.pdf">plan</a> (Table&nbsp;3).</p>
+
+<h2 id="hypotheses">Four hypotheses</h2>
+<p>A simulation can only answer precise questions. The idea therefore splits into four separate claims, each with a different scientific status:</p>
+<div class="hyps">
+	<div class="hyp"><div class="tag">H1</div><h4>Interference</h4><p>A phased ring of time-varying electromagnetic sources produces gravitational radiation whose pattern can be controlled: constructive in chosen directions and carrying a chosen rotational mode.</p></div>
+	<div class="hyp"><div class="tag">H2</div><h4>Rotation</h4><p>That radiation, and the electromagnetic field itself, carry angular momentum, so spacetime near the array acquires a rotational component: it drags local reference frames around with it.</p></div>
+	<div class="hyp"><div class="tag">H3</div><h4>Accumulation</h4><p>Repeated, correctly timed pumping makes the energy and angular momentum stored in spacetime grow <em>beyond</em> what the same sources would give by plain superposition. Spacetime itself plays the role of the mirrors.</p></div>
+	<div class="hyp"><div class="tag">H4</div><h4>Practicality</h4><p>With realistic electromagnetic sources the accumulated effect becomes large enough to matter, directly or through a threshold or runaway mechanism.</p></div>
+</div>
+<p>The <a href="science.html">next part</a> shows that known physics predicts H1 and H2, at an extremely small scale. H3 is the genuinely open question, and H4 depends on it.</p>
+
+<h2 id="tornado">What a tornado means</h2>
+<p>&ldquo;Rotating spacetime&rdquo; needs a measurable definition. We define a <strong>spacetime tornado</strong> as a region where two quantities grow while pumping goes on <em>and</em> persist after it stops:</p>
+<ul>
+	<li>the <strong>frame-dragging rate</strong>: how fast local reference frames on the axis are dragged around, and</li>
+	<li>the <strong>angular momentum of the gravitational field</strong> inside a sphere around the array, after subtracting what the electromagnetic field itself carries.</li>
+</ul>
+
+<h2 id="success">What counts as success</h2>
+<p>The goal of the simulation project is to determine, with controlled numerical error, whether H1&ndash;H3 hold in general relativity coupled to electromagnetism, and to estimate the energy that H4 would require.</p>
+<div class="callout">
+	<p>A clear negative result counts as success: &ldquo;in general relativity, a pump of this kind does not accumulate, here is why, and here is by how much it falls short&rdquo;. The plan is built so that either answer can be reached and trusted.</p>
+</div>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../../studies.html"><small>&larr; Previous</small>Studies</a>
+	<a class="next" href="science.html"><small>Next &rarr;</small>2. Science</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../../software.html#cite">How to cite</a></li>
+					<li><a href="../../about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Spacetime pumping, 2. The science — Numerical Solution</title>
+	<meta name="description" content="The Einstein–Maxwell equations, the 3+1 formulation, linearized gravity, orders of magnitude, and what known physics predicts for the spacetime tornado hypotheses.">
+	<meta name="robots" content="index, follow">
+	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Package</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Spacetime pumping study, part 2 of 5</div>
+		<h1>The science</h1>
+		<p class="lead">The equations behind the simulation, how small the effects are, and what known physics already predicts.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Spacetime pumping study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Spacetime pumping</span>
+		<a href="goal.html"><span class="num">1</span>Goal</a>
+		<a href="science.html" aria-current="page"><span class="num">2</span>Science</a>
+		<a href="plan.html"><span class="num">3</span>Plan</a>
+		<a href="results.html"><span class="num">4</span>Results</a>
+		<a href="progress.html"><span class="num">5</span>Progress</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#equations">Field equations</a></li><li><a href="#consistency">A consistency condition</a></li><li><a href="#adm">Space and time, separately</a></li><li><a href="#maxwell">Electromagnetism</a></li><li><a href="#weak">Weak fields</a></li><li><a href="#scales">Orders of magnitude</a></li><li><a href="#predictions">What physics predicts</a></li><li><a href="#mirror">The mirror trap</a></li><li><a href="#observables">What we measure</a></li><li><a href="#criteria">Pass and fail</a></li></ol></aside>
+		<div class="content prose">
+<p>We use geometric units, in which the gravitational constant and the speed of light are both 1 (<span class="m"><i>G</i> = <i>c</i> = 1</span>). Electromagnetism uses Gaussian units. The full derivations are in the <a href="../../papers/spacetime_tornado_plan.pdf">research plan</a>.</p>
+
+<h2 id="equations">Field equations</h2>
+<p>Einstein's equations relate the curvature of spacetime (left) to its energy content (right). Maxwell's equations describe the electromagnetic field <span class="m"><i>F</i></span> and its currents <span class="m"><i>J</i></span>:</p>
+<div class="eq"><i>G</i><sub>&mu;&nu;</sub> = 8&pi; (<i>T</i><sup>EM</sup><sub>&mu;&nu;</sub> + <i>T</i><sup>drv</sup><sub>&mu;&nu;</sub>), &nbsp;&nbsp;&nbsp; &nabla;<sub>&nu;</sub><i>F</i><sup>&mu;&nu;</sup> = 4&pi; <i>J</i><sup>&mu;</sup></div>
+<div class="eq"><i>T</i><sup>EM</sup><sub>&mu;&nu;</sub> = (1/4&pi;) ( <i>F</i><sub>&mu;&alpha;</sub><i>F</i><sub>&nu;</sub><sup>&alpha;</sup> &minus; &frac14; <i>g</i><sub>&mu;&nu;</sub> <i>F</i><sub>&alpha;&beta;</sub><i>F</i><sup>&alpha;&beta;</sup> )</div>
+<p>Here <span class="m"><i>T</i><sup>EM</sup></span> is the energy and momentum of the electromagnetic field, and <span class="m"><i>T</i><sup>drv</sup></span> that of whatever carries the driving currents: the emitters themselves.</p>
+
+<h2 id="consistency">A consistency condition</h2>
+<p>A mathematical identity of the left-hand side (the Bianchi identity, <span class="m">&nabla;<sub>&mu;</sub><i>G</i><sup>&mu;&nu;</sup> &equiv; 0</span>) means the equations can only be solved if the <em>total</em> energy and momentum is conserved: <span class="m">&nabla;<sub>&mu;</sub><i>T</i><sup>&mu;&nu;</sup> = 0</span>. The electromagnetic part on its own is not conserved where currents flow:</p>
+<div class="eq">&nabla;<sub>&mu;</sub><i>T</i><sup>&mu;&nu;</sup><sub>EM</sub> = &minus;<i>F</i><sup>&nu;</sup><sub>&lambda;</sub><i>J</i><sup>&lambda;</sup></div>
+<p>This is the Lorentz force on the currents. Two consequences shape the whole plan: the field must obey Maxwell's equations (it cannot be switched on and off arbitrarily), and the momentum exchanged with the emitters must be accounted for. A simulation that ignores either is not computing general relativity at all.</p>
+
+<h2 id="adm">Space and time, separately</h2>
+<p>To evolve spacetime on a computer, it is cut into a stack of spatial slices, each evolved forward in time. This is the <em>3+1</em> or ADM formulation:</p>
+<div class="eq">d<i>s</i><sup>2</sup> = &minus;&alpha;<sup>2</sup> d<i>t</i><sup>2</sup> + &gamma;<sub><i>ij</i></sub> (d<i>x</i><sup><i>i</i></sup> + &beta;<sup><i>i</i></sup> d<i>t</i>)(d<i>x</i><sup><i>j</i></sup> + &beta;<sup><i>j</i></sup> d<i>t</i>)</div>
+<p>The <em>lapse</em> <span class="m">&alpha;</span> sets how much proper time passes between slices, the <em>shift</em> <span class="m">&beta;<sup><i>i</i></sup></span> how coordinates slide along, <span class="m">&gamma;<sub><i>ij</i></sub></span> is the geometry of each slice, and the <em>extrinsic curvature</em> <span class="m"><i>K</i><sub><i>ij</i></sub></span> how the slice bends in time. Matter enters through its energy density <span class="m">&rho;</span>, momentum density <span class="m"><i>j</i><sub><i>i</i></sub></span> and stress <span class="m"><i>S</i><sub><i>ij</i></sub></span>:</p>
+<div class="eq">&part;<sub><i>t</i></sub>&gamma;<sub><i>ij</i></sub> = &minus;2&alpha;<i>K</i><sub><i>ij</i></sub> + &#x2112;<sub>&beta;</sub>&gamma;<sub><i>ij</i></sub></div>
+<div class="eq">&part;<sub><i>t</i></sub><i>K</i><sub><i>ij</i></sub> = &minus;<i>D</i><sub><i>i</i></sub><i>D</i><sub><i>j</i></sub>&alpha; + &alpha;(<i>R</i><sub><i>ij</i></sub> + <i>K K</i><sub><i>ij</i></sub> &minus; 2<i>K</i><sub><i>ik</i></sub><i>K</i><sup><i>k</i></sup><sub><i>j</i></sub>) &minus; 8&pi;&alpha;(<i>S</i><sub><i>ij</i></sub> &minus; &frac12;&gamma;<sub><i>ij</i></sub>(<i>S</i> &minus; &rho;)) + &#x2112;<sub>&beta;</sub><i>K</i><sub><i>ij</i></sub></div>
+<p>Every slice must also satisfy two <em>constraint</em> equations, the Hamiltonian and momentum constraints:</p>
+<div class="eq">&#x210B; = <i>R</i> + <i>K</i><sup>2</sup> &minus; <i>K</i><sub><i>ij</i></sub><i>K</i><sup><i>ij</i></sup> &minus; 16&pi;&rho; = 0, &nbsp;&nbsp;&nbsp; &#x2133;<sub><i>i</i></sub> = <i>D</i><sub><i>j</i></sub>(<i>K</i><sup><i>j</i></sup><sub><i>i</i></sub> &minus; &delta;<sup><i>j</i></sup><sub><i>i</i></sub><i>K</i>) &minus; 8&pi;<i>j</i><sub><i>i</i></sub> = 0</div>
+<p>Monitoring how far these drift from zero is the main check that a simulation is still solving Einstein's equations.</p>
+<h3>Why plain ADM is not enough</h3>
+<p>In the ADM form, small errors in the constraints can grow without bound. Production codes therefore use reformulations, BSSN or its error-damping relative <strong>Z4c</strong>, together with a <em>1+log</em> lapse (<span class="m">&part;<sub><i>t</i></sub>&alpha; = &minus;2&alpha;<i>K</i></span>) and a <em>Gamma-driver</em> shift. The simplest choice, <span class="m">&alpha; = 1, &beta; = 0</span> (geodesic slicing), develops coordinate singularities wherever there is positive curvature and is only used in tests.</p>
+
+<h2 id="maxwell">Electromagnetism on curved space</h2>
+<p>The electric and magnetic fields seen by observers moving between slices evolve as</p>
+<div class="eq">&part;<sub><i>t</i></sub><i>E</i><sup><i>i</i></sup> = &epsilon;<sup><i>ijk</i></sup><i>D</i><sub><i>j</i></sub>(&alpha;<i>B</i><sub><i>k</i></sub>) &minus; 4&pi;&alpha;<i>J</i><sup><i>i</i></sup> + &alpha;<i>K E</i><sup><i>i</i></sup> + &#x2112;<sub>&beta;</sub><i>E</i><sup><i>i</i></sup></div>
+<div class="eq">&part;<sub><i>t</i></sub><i>B</i><sup><i>i</i></sup> = &minus;&epsilon;<sup><i>ijk</i></sup><i>D</i><sub><i>j</i></sub>(&alpha;<i>E</i><sub><i>k</i></sub>) + &alpha;<i>K B</i><sup><i>i</i></sup> + &#x2112;<sub>&beta;</sub><i>B</i><sup><i>i</i></sup></div>
+<p>with the constraints <span class="m"><i>D</i><sub><i>i</i></sub><i>E</i><sup><i>i</i></sup> = 4&pi;&rho;<sub>e</sub></span> and <span class="m"><i>D</i><sub><i>i</i></sub><i>B</i><sup><i>i</i></sup> = 0</span>. The field acts back on gravity through</p>
+<div class="eq">&rho; = (<i>E</i><sup>2</sup> + <i>B</i><sup>2</sup>)/8&pi;, &nbsp;&nbsp; <i>j</i><sub><i>i</i></sub> = (<b>E</b>&times;<b>B</b>)<sub><i>i</i></sub>/4&pi;, &nbsp;&nbsp; <i>S</i><sub><i>ij</i></sub> = [&minus;<i>E</i><sub><i>i</i></sub><i>E</i><sub><i>j</i></sub> &minus; <i>B</i><sub><i>i</i></sub><i>B</i><sub><i>j</i></sub> + &frac12;&gamma;<sub><i>ij</i></sub>(<i>E</i><sup>2</sup> + <i>B</i><sup>2</sup>)]/4&pi;</div>
+
+<h2 id="weak">Weak fields: linearized gravity and frame dragging</h2>
+<p>When spacetime is nearly flat, <span class="m"><i>g</i><sub>&mu;&nu;</sub> = &eta;<sub>&mu;&nu;</sub> + <i>h</i><sub>&mu;&nu;</sub></span> with small <span class="m"><i>h</i></span>, Einstein's equations reduce to ten ordinary wave equations (for the trace-reversed <span class="m"><i>h&#772;</i></span>, in Lorenz gauge):</p>
+<div class="eq">&#x25A1; <i>h&#772;</i><sub>&mu;&nu;</sub> = &minus;16&pi; <i>T</i><sub>&mu;&nu;</sub></div>
+<p>These equations are <strong>linear</strong>: the field of two sources is exactly the sum of their individual fields. Part of <span class="m"><i>h&#772;</i></span> behaves like a gravitational version of the magnetic field. A source with angular momentum <span class="m"><i>J</i></span> drags nearby reference frames around with it (the Lense&ndash;Thirring effect); on the rotation axis</p>
+<div class="eq">&Omega;<sub>LT</sub> &asymp; 2<i>J</i> / <i>r</i><sup>3</sup> &nbsp;&nbsp;&nbsp; (in SI units: 2<i>GJ</i>/(<i>c</i><sup>2</sup><i>r</i><sup>3</sup>))</div>
+<p>In this regime, the &ldquo;rotation of spacetime&rdquo; sought by the project <em>is</em> frame dragging. Radiated gravitational waves follow the quadrupole formula, where <span class="m"><i>Q</i><sub><i>ij</i></sub></span> describes how the energy is distributed:</p>
+<div class="eq">d<i>E</i>/d<i>t</i> = &frac15; &lang;<i>Q&#x20DB;</i><sub><i>ij</i></sub> <i>Q&#x20DB;</i><sub><i>ij</i></sub>&rang;, &nbsp;&nbsp;&nbsp; d<i>J</i>/d<i>E</i> = <i>m</i>/&omega;</div>
+<p>A rotating pattern with azimuthal mode <span class="m"><i>m</i></span> and frequency <span class="m">&omega;</span> radiates angular momentum together with energy.</p>
+
+<h2 id="scales">Orders of magnitude</h2>
+<p>The only measure of how strongly a configuration curves spacetime is the dimensionless number</p>
+<div class="eq">&epsilon; = <i>G E</i> / (<i>c</i><sup>4</sup> <i>R</i>)</div>
+<p>for energy <span class="m"><i>E</i></span> in a region of size <span class="m"><i>R</i></span>. The deviation of spacetime from flatness is about <span class="m">&epsilon;</span>.</p>
+<div class="table-responsive">
+	<table class="data">
+		<thead><tr><th>Configuration</th><th class="num">Energy</th><th class="num">&epsilon;</th></tr></thead>
+		<tbody>
+			<tr><td>1&nbsp;T magnetic field filling 1&nbsp;m&sup3;</td><td class="num">4&times;10<sup>5</sup>&nbsp;J</td><td class="num">3&times;10<sup>&minus;39</sup></td></tr>
+			<tr><td>45&nbsp;T (strongest steady magnet), 1 litre</td><td class="num">8&times;10<sup>5</sup>&nbsp;J</td><td class="num">7&times;10<sup>&minus;38</sup></td></tr>
+			<tr><td>1&nbsp;GJ stored within 1&nbsp;m</td><td class="num">10<sup>9</sup>&nbsp;J</td><td class="num">8&times;10<sup>&minus;36</sup></td></tr>
+			<tr><td>Earth's surface</td><td class="num">&mdash;</td><td class="num">7&times;10<sup>&minus;10</sup></td></tr>
+			<tr><td>Sun's surface</td><td class="num">&mdash;</td><td class="num">2&times;10<sup>&minus;6</sup></td></tr>
+			<tr><td>Neutron star</td><td class="num">&mdash;</td><td class="num">~0.2</td></tr>
+		</tbody>
+	</table>
+</div>
+<p>Two further estimates for the one-tesla cube: if all its field energy rotated as a quadrupole at 1&nbsp;kHz, it would radiate about <strong>2&times;10<sup>&minus;52</sup>&nbsp;W</strong> of gravitational waves. The largest frame-dragging rate it could cause is about <strong>2&times;10<sup>&minus;30</sup>&nbsp;rad/s</strong>.</p>
+<h3>What this means for simulation</h3>
+<ol>
+	<li><strong>Physical amplitudes cannot be simulated directly.</strong> At <span class="m">&epsilon; ~ 10<sup>&minus;38</sup></span> the change in geometry is far below what 64-bit floating point can resolve on top of flat space (about 10<sup>&minus;16</sup>). The full nonlinear code runs at <em>scaled</em> amplitudes, <span class="m">&epsilon;</span> between 10<sup>&minus;6</sup> and 10<sup>&minus;1</sup>.</li>
+	<li><strong>Scaling is legitimate.</strong> The vacuum Einstein&ndash;Maxwell equations have no built-in length scale, so one simulation describes every physical configuration with the same <span class="m">&epsilon;</span> and the same shape.</li>
+	<li><strong>The answer lies in how effects scale.</strong> Any measured quantity expands as <span class="m"><i>Q</i>(&epsilon;) = &epsilon;<i>Q</i><sub>1</sub> + &epsilon;<sup>2</sup><i>Q</i><sub>2</sub> + &hellip;</span>. <span class="m"><i>Q</i><sub>1</sub></span> is plain superposition; everything the idea hopes for lives in <span class="m"><i>Q</i><sub>2</sub></span> and beyond. At physical amplitudes those terms are suppressed by another factor of about 10<sup>&minus;38</sup>, <em>unless</em> there is a threshold, instability or resonance. Measuring this scaling is the central experiment.</li>
+</ol>
+
+<h2 id="predictions">What known physics predicts</h2>
+<div class="hyps">
+	<div class="hyp"><div class="tag">H1 &middot; Interference</div><p>Linear gravity is a wave theory, and a phased array of sources behaves like a phased antenna array.</p><div class="expect yes">Expected to hold</div></div>
+	<div class="hyp"><div class="tag">H2 &middot; Rotation</div><p>Rotating radiation carries angular momentum, and fields that hold angular momentum cause frame dragging directly. Size: of order <span class="m">&epsilon;</span>.</p><div class="expect yes">Expected to hold, tiny</div></div>
+	<div class="hyp"><div class="tag">H3 &middot; Accumulation</div><p>Not at linear order: once a source stops, its waves leave at the speed of light. Only nonlinear effects of order <span class="m">&epsilon;<sup>2</sup></span> could store anything.</p><div class="expect open">Open question</div></div>
+	<div class="hyp"><div class="tag">H4 &middot; Practicality</div><p>Order-<span class="m">&epsilon;</span> effects are about 10<sup>&minus;38</sup>, order-<span class="m">&epsilon;<sup>2</sup></span> about 10<sup>&minus;76</sup>. Only a threshold mechanism could change this.</p><div class="expect no">Unlikely without a threshold</div></div>
+</div>
+<p>On H3 in more detail: after the sources switch off, what remains in linear theory is the steady field of any energy and angular momentum still held by matter and the electromagnetic field, plus a permanent &ldquo;memory&rdquo; strain. Nothing confines gravitational waves the way mirrors confine light. Storage in spacetime itself would need gravitational waves to hold themselves together. Wheeler's <em>geons</em> are the classic example, and the analysis by Brill and Hartle indicates that weak geons disperse. Known second-order effects (the energy carried by gravitational waves, nonlinear memory, and conversion between gravitational and electromagnetic waves in a strong field) are all of order <span class="m">&epsilon;<sup>2</sup></span>.</p>
+<div class="callout">
+	<p><strong>The reframed question.</strong> The laser analogy works if the storage sits where storage is possible: in an electromagnetic cavity or ring holding angular momentum. Spacetime rotation then follows linearly from it. The genuinely open question is H3: <em>does curvature driven by phased sources store energy and angular momentum nonlinearly, and is there a source strength at which it starts to?</em> The research plan is built to answer exactly this, against a linear baseline.</p>
+</div>
+
+<h2 id="mirror">The mirror trap</h2>
+<p>A simulation runs in a finite box. If the box has reflecting walls, outgoing gravitational waves bounce back and pile up inside, which looks exactly like accumulation. In other words, a careless simulation supplies the very mirrors the idea is missing. Every claim about H3 therefore requires absorbing outer boundaries <em>and</em> a check that the result does not change when the box is made larger.</p>
+
+<h2 id="observables">What we measure</h2>
+<ul>
+	<li><strong>Frame dragging</strong> on the array axis, from the gravitomagnetic part of the curvature.</li>
+	<li><strong>Angular momentum of the gravitational field</strong> inside a sphere around the array, from a surface integral of the extrinsic curvature: <span class="m"><i>J</i> = (1/8&pi;) &oint; (<i>K</i><sub><i>ij</i></sub> &minus; &gamma;<sub><i>ij</i></sub><i>K</i>) &phi;<sup><i>i</i></sup> d<i>S</i><sup><i>j</i></sup></span>.</li>
+	<li><strong>Gravitational radiation</strong> through the Weyl scalar <span class="m">&Psi;<sub>4</sub></span> on extraction spheres, giving radiated energy and angular momentum.</li>
+	<li><strong>Electromagnetic radiation</strong>: energy and angular momentum flowing through the same spheres.</li>
+	<li><strong>The energy budget</strong>: injected = electromagnetic stored + electromagnetic radiated + gravitational radiated + gravitational stored.</li>
+	<li><strong>Constraint violation</strong>, monitored throughout every run.</li>
+</ul>
+
+<h2 id="criteria">Pass and fail</h2>
+<p>For each pump protocol (ring radius, number of emitters, rotational mode, frequency, duty cycle, number of cycles) we measure the gravitational storage <span class="m">&#x1D4AE;</span> in a sphere around the array, and its excess over the linear prediction <span class="m">&#x1D4AE;<sub>1</sub></span>:</p>
+<div class="eq">&Delta;(&epsilon;) = ( &#x1D4AE;(&epsilon;) &minus; &epsilon;&#x1D4AE;<sub>1</sub> ) / ( &epsilon;&#x1D4AE;<sub>1</sub> )</div>
+<ul>
+	<li><strong>H3 is supported</strong> if, for some protocol, storage keeps growing over successive pump cycles <em>and</em> persists after pumping stops, with the excess resolved above numerical error (three resolutions, two box sizes).</li>
+	<li><strong>H3 is refuted for a protocol</strong> if storage falls back to its linear value within one light-crossing time of the array after pumping stops, at every tested <span class="m">&epsilon;</span> up to about 0.1.</li>
+	<li><strong>H4</strong> can only be supported if the excess shows threshold behaviour. Otherwise the project reports the energy that would be needed.</li>
+</ul>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="goal.html"><small>&larr; Previous</small>1. Goal</a>
+	<a class="next" href="plan.html"><small>Next &rarr;</small>3. Plan</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../../software.html#cite">How to cite</a></li>
+					<li><a href="../../about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:admin@numericalsolution.com">admin@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
