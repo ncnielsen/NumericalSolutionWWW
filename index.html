@@ -6,10 +6,12 @@
 	<title>Numerical Solution — numerical relativity with GPU support</title>
 	<meta name="description" content="Open-source numerical relativity in Rust, with GPU support: Einstein–Maxwell evolution in the Z4c formulation, user-defined matter, every GPU result checked bit for bit against the processor code. Published on crates.io, with studies of concrete questions about spacetime.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -48,8 +50,9 @@
 	<div class="wrap">
 		<div class="kicker">What it does today</div>
 		<h2>A verified Einstein&ndash;Maxwell code</h2>
-		<p class="section-intro">Everything below is in version 0.1 on crates.io and covered by automated tests. Black holes and mesh refinement are in development.</p>
-		<div class="cards three">
+		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.1.0<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
+		<!-- gen:features_cards -->
+<div class="cards three">
 			<div class="card"><h3>Einstein's equations with matter</h3><p>The Z4c formulation with 1+log or harmonic slicing and the Gamma driver; Maxwell built in, your own matter through a small interface, and initial data that satisfy Einstein's constraints.</p></div>
 			<div class="card"><h3>GPU support, beyond the card's memory</h3><p>The whole evolution runs on one consumer graphics card. Larger grids stream through the card from main memory, giving identical results.</p></div>
 			<div class="card"><h3>Verified to the last bit</h3><p>Every GPU result equals the processor code's bit for bit; 179 automated tests, the community benchmarks and an independent review back the physics. <a href="verification.html">Verification &rarr;</a></p></div>
@@ -57,6 +60,8 @@
 			<div class="card"><h3>Measurements built in</h3><p>Gravitational waves on extraction spheres, mass and angular momentum, and quasi-local measures of how much rotation spacetime itself holds.</p></div>
 			<div class="card"><h3>Reproducible runs</h3><p>One small TOML file per run, pause and resume at any time, provenance with every result, and open source under MIT OR Apache-2.0.</p></div>
 		</div>
+<!-- /gen:features_cards -->
+	</div>
 	</div>
 </section>
 
@@ -74,11 +79,12 @@ nr-run run --out results my_run.toml</code></pre>
 	<div class="wrap">
 		<div class="kicker">Latest</div>
 		<h2>News</h2>
-		<ul class="log">
-			<li><strong>11 December 2026, standard benchmarks and black holes in development.</strong> The community &ldquo;Apples with Apples&rdquo; tests run with <code>nr-run testbed</code> and are compared with published Z4c results; puncture initial data, an apparent-horizon finder and mesh refinement are on the main branch, and a single black hole evolves stably. <a href="verification.html">Verification &rarr;</a></li>
+		<!-- gen:news_latest -->
+<ul class="log">
 			<li><strong>11 December 2026, version 0.1.0 on crates.io.</strong> The code as five Rust crates with a user guide. <a href="software.html">The package &rarr;</a></li>
 			<li><strong>10 December 2026, spacetime pumping study.</strong> The turn-by-turn growth seen at the faster pumping rate is numerical, not stored in spacetime; nothing is stored after pumping in any protocol so far. <a href="studies/spacetime-pumping/results.html">Results &rarr;</a></li>
 		</ul>
+<!-- /gen:news_latest -->
 	</div>
 </section>
 

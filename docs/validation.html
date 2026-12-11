@@ -6,10 +6,12 @@
 	<title>What the tests guarantee — numerical-relativity user guide — Numerical Solution</title>
 	<meta name="description" content="numerical-relativity user guide: What the tests guarantee.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="../img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 	<link rel="stylesheet" href="../assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -37,36 +39,16 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
 		<div class="content prose guide">
-<p><code>cargo test --release</code> runs about 170 tests; the GPU tests run where a CUDA device is found.
-The main kinds:</p>
-<p><strong>Exact solutions and convergence</strong></p>
-<ul>
-<li>Gravitational and electromagnetic plane waves, the Teukolsky quadrupole wave, and a
-gauge wave: errors fall at the scheme’s 4th order.</li>
-<li>The constraint monitor: on exact data (Schwarzschild, Bowen–York) H and M converge at
-4th order, and real violations are detected.</li>
-<li>A scalar field as user matter reproduces the exact spherical wave.</li>
-<li>The Komar angular momentum equals the spin of Bowen–York data within 0.1%, and the
-Killing-defect storage of those data vanishes, as it must, within 0.1% of the spin.</li>
-<li>The Schwarzschild Kretschmann scalar 48M²/r⁶ is reproduced to 3 × 10⁻⁸.</li>
-</ul>
-<p><strong>Bit for bit</strong></p>
-<ul>
-<li>Every GPU path (RK4, low-storage, out-of-core; Z4c, Maxwell, the linear code, user matter,
-the Weyl fields, the sphere samples) equals the CPU code exactly, with 0 differing values.</li>
-<li>A run halted at a checkpoint and resumed equals the straight run.</li>
-<li>The study’s runners, rebuilt on the public API, reproduce the earlier results byte for
-byte.</li>
-</ul>
-<p><strong>Robustness</strong></p>
-<ul>
-<li>Checkpoint rotation: a blown-up state is refused, a damaged file falls back to <code>.prev</code>,
-and a different configuration is refused.</li>
-<li>Run files: round trips, lossless conversion of all repository run files, and errors for
-unknown keys and sections.</li>
-</ul>
-<p>An independent review of the code and analysis is recorded in the repository
-(<code>REVIEW_fable.md</code>, <code>REVIEW_project_fable.md</code>).</p>
+<p>The evidence that the code is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
+standard benchmarks compared with published results, the known failures) is collected on the
+website’s <a href="https://numericalsolution.com/verification.html">Verification</a> page.</p>
+<p>Running the tests yourself:</p>
+<pre><code class="language-sh">cargo test --release                       # the whole suite; GPU tests run where a CUDA device is found
+cargo test --release -p numerical-relativity z4c_grid   # one module
+cargo test --release -- --ignored          # also the longer tests
+</code></pre>
+<p>The longer benchmarks (1000 crossing times) are run with <code>nr-run testbed</code>; see
+<a href="benchmarks.html">Standard benchmarks</a>.</p>
 		</div>
 	</div>
 </div>

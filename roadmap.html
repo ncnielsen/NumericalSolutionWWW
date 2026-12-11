@@ -6,10 +6,12 @@
 	<title>Roadmap — Numerical Solution</title>
 	<meta name="description" content="Roadmap of the numerical-relativity package and the programme behind it: standard benchmarks, black holes, mesh refinement, several GPUs, more matter; what is done, under way and planned; history.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -40,6 +42,7 @@
 		<div class="content prose">
 <h2 id="steps">Steps</h2>
 <p>From a research code to a general package. The work log behind this table, step by step, is in the repository (<a href="https://github.com/ncnielsen/tensor/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">roadmap_progress.md</a>).</p>
+<!-- gen:roadmap_table -->
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Step</th><th>What it adds</th><th style="width:150px">Status</th></tr></thead>
@@ -54,6 +57,7 @@
 </tbody>
 </table>
 </div>
+<!-- /gen:roadmap_table -->
 
 <h2 id="parts">The programme</h2>
 <p>The package is one part of a longer-term effort with four parts, each building on the one before.</p>
@@ -69,6 +73,7 @@
 <p>GPU support is therefore a design choice, not an add-on: the same run file runs on the processor or the graphics card, and every GPU result is checked against the processor code to the last bit.</p>
 
 <h2 id="history">History</h2>
+<!-- gen:history -->
 <ul class="timeline">
 	<li><span class="when">February 2021 &mdash; Numerical Solution.</span> This website goes online, the home of the programme.</li>
 	<li><span class="when">July&ndash;October 2023 &mdash; the idea.</span> The article <a href="papers/spacetime_tornado.pdf"><em>Artificial spacetime manipulation &mdash; or how to create a spacetime tornado</em></a> is written: first draft in July, two complete versions in October, rewritten later that month.</li>
@@ -77,13 +82,14 @@
 	<li><span class="when">March 2026 &mdash; first prototype.</span> The article is published here. The first prototype is built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, an ADM grid stepper and a rotating source. Retired in favour of a clean rewrite.</li>
 	<li><span class="when">April 2026 &mdash; restart.</span> Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping.</li>
 	<li><span class="when">June 2026 &mdash; ADM grid.</span> Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written.</li>
-	<li class="now"><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions. Work then began on the Z4c equations for the nonlinear phase. The Phase B runs, with the radiation computed exactly in the wave zone, passed Gate B: at linear order nothing is stored after pumping. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5, the full code learned to measure gravitational radiation (&Psi;<sub>4</sub>), and the cross-check X1 showed that at weak fields it reproduces the linear code.</li>
+	<li><span class="when">December 2026 &mdash; new plan.</span> The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Gate A was passed with six pre-registered predictions. Work then began on the Z4c equations for the nonlinear phase. The Phase B runs, with the radiation computed exactly in the wave zone, passed Gate B: at linear order nothing is stored after pumping. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5, the full code learned to measure gravitational radiation (&Psi;<sub>4</sub>), and the cross-check X1 showed that at weak fields it reproduces the linear code.</li>
 	<li><span class="when">7 December 2026 &mdash; a second machine.</span> A desktop PC with a 16-core processor and an RTX 4090 graphics card now takes runs as well. On its processor alone it is about 12 times faster than the development laptop, with bit-for-bit identical results. The graphics card is the target of the next big step, porting the code to the GPU before the full scans.</li>
 	<li><span class="when">7 December 2026 &mdash; GPU port started.</span> The first module runs on the RTX 4090. On a simple wave equation using the same numerical building blocks as the full code, the graphics card gives results identical to the processor to the last bit, and takes 21 milliseconds per time step on a grid of 17 million points. The second module moves Einstein's equations themselves to the graphics card: the GPU gives exactly the same numbers as the processor, to the last bit, at every grid point, and computes them about ten times faster than the 32-thread processor on the same machine, before any tuning. The third module adds the light (the electromagnetic field and its pull on spacetime) and the outer boundary, again identical to the last bit. The fourth module completes the port of the evolution: on the real simulation grid (38 million numbers) the graphics card reproduces the processor's result to the last bit, and takes 0.1 seconds per time step instead of 3.7. The measurements (gravitational waves, mass) still run on the processor and now take most of the time; moving them to the graphics card is the next step. Done in the fifth module: the gravitational-wave measurement now also runs on the graphics card (again identical to the last bit), and a short test simulation that took 107 seconds takes 41. At full production size, a simulation that took 42 minutes on the 32-thread processor (and about five hours on the laptop) now takes six and a half minutes on the graphics card, with the same gravitational-wave results to every digit. The planned parameter scans of Phase D become a matter of days instead of weeks.</li>
 	<li><span class="when">9 December 2026 &mdash; authorship.</span> The research plan now names its author and describes in full what the AI assistant Claude contributed: see <a href="about.html#authorship">who does the work</a>.</li>
 	<li><span class="when">10 December 2026 &mdash; beyond the graphics card's memory.</span> Equal turns need much larger simulation boxes than fit in the card's 24 GB. The simulation can now keep its state in the computer's 128 GB of main memory and stream it through the graphics card in slices, with uploads, computation and downloads overlapping. The results are identical to the last bit to those computed entirely on the card, including after pausing and resuming. It runs at a bit under three times the in-core time, which makes runs four times larger than before possible.</li>
 	<li><span class="when">11 December 2026 &mdash; the code as a package: release 0.1.0.</span> The simulation code is now published on crates.io, the Rust package registry, as five crates: numerical-relativity (the core), numerical-relativity-gpu, numerical-relativity-pump, numerical-relativity-tensor and the program nr-run, installed with <code>cargo install nr-run</code>. Others can now plug in their own matter, for example a scalar field, through a small interface; it runs on the processor and, with a few CUDA functions, on the graphics card, and a built-in check confirms that both give the same numbers. A scalar field written this way reproduces the exact solution for a spherical wave. The experiments here were rebuilt on the same public interface and give results identical to the last digit. New along the way: a monitor of Einstein's constraint equations, run files in the standard TOML format, a choice of coordinate gauge, and a record with every result of exactly which code and settings produced it. The running experiments stay on the frozen earlier code until their series is complete. Still running: the three-grid resolution check, three equal turns, the strongest six-turn point, and 2 times the rate. The design is fixed (see the plan, &ldquo;Phase C design&rdquo;). All of the pump's light pulses are placed in the starting data, each set back along its path by its firing time, so that a single solve satisfies Einstein's constraints. Then the full code evolves them, measuring radiation on spheres around the source and the total mass and angular momentum. The linear code is rerun on exactly the same starting data for the comparison.</li>
 </ul>
+<!-- /gen:history -->
 		</div>
 	</div>
 </div>

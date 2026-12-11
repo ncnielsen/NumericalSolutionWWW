@@ -6,10 +6,12 @@
 	<title>Verification — Numerical Solution</title>
 	<meta name="description" content="How the numerical-relativity package is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, independent reviews, and the known failures.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -39,7 +41,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#gpu">CPU and GPU, bit for bit</a></li><li><a href="#benchmarks">Standard benchmarks</a></li><li><a href="#blackholes">Black-hole tests</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tests">Automated tests</h2>
-<p>179 tests run with <code>cargo test --release</code> (63 in the tensor library, 80 in the core, 14 on the GPU, 22 in the pump study's crate); the GPU tests run where a CUDA device is found. They are of three kinds:</p>
+<p><!-- gen:fact:tests_total -->179<!-- /gen:fact:tests_total --> tests run with <code>cargo test --release</code> (<!-- gen:fact:tests_tensor -->63<!-- /gen:fact:tests_tensor --> in the tensor library, <!-- gen:fact:tests_core -->80<!-- /gen:fact:tests_core --> in the core, <!-- gen:fact:tests_gpu -->14<!-- /gen:fact:tests_gpu --> on the GPU, <!-- gen:fact:tests_study -->22<!-- /gen:fact:tests_study --> in the pump study's crate); the GPU tests run where a CUDA device is found. They are of three kinds:</p>
 <ul>
 <li><strong>Exact solutions and convergence.</strong> Gravitational and electromagnetic plane waves, the Teukolsky quadrupole wave and the gauge wave converge at the scheme's 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>; a user-written scalar field reproduces the exact spherical wave.</li>
 <li><strong>Bit for bit.</strong> A run stopped at a checkpoint and resumed equals the straight run; the pump runners rebuilt on the public interface reproduce earlier results byte for byte; a one-point-wide benchmark channel equals the line of a full cube.</li>

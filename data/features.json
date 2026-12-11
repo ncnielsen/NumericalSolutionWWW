@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Evolution",
+  "long": "Z4c with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.",
+  "card": {
+   "title": "Einstein's equations with matter",
+   "text": "The Z4c formulation with 1+log or harmonic slicing and the Gamma driver; Maxwell built in, your own matter through a small interface, and initial data that satisfy Einstein's constraints."
+  }
+ },
+ {
+  "name": "Matter",
+  "long": "coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree."
+ },
+ {
+  "name": "GPU",
+  "long": "the whole evolution on one NVIDIA card, in-core or out-of-core beyond its memory, equal to the CPU code bit for bit.",
+  "card": {
+   "title": "GPU support, beyond the card's memory",
+   "text": "The whole evolution runs on one consumer graphics card. Larger grids stream through the card from main memory, giving identical results."
+  }
+ },
+ {
+  "name": "Verification",
+  "card": {
+   "title": "Verified to the last bit",
+   "text": "Every GPU result equals the processor code's bit for bit; {{tests_total}} automated tests, the community benchmarks and an independent review back the physics. <a href=\"verification.html\">Verification &rarr;</a>"
+  }
+ },
+ {
+  "name": "A linear partner",
+  "long": "Maxwell plus linearised gravity on the same starting data, to isolate what is genuinely nonlinear.",
+  "card": {
+   "title": "A linear partner for every run",
+   "text": "Maxwell plus linearised gravity on the same starting data, so the genuinely nonlinear part of every result is isolated."
+  }
+ },
+ {
+  "name": "Initial data",
+  "long": "solved for Einstein&rsquo;s constraints (conformal thin sandwich) for given electromagnetic fields, or analytic."
+ },
+ {
+  "name": "Measurements",
+  "long": "&Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; quasi-local storage; the Hamiltonian and momentum constraints.",
+  "card": {
+   "title": "Measurements built in",
+   "text": "Gravitational waves on extraction spheres, mass and angular momentum, and quasi-local measures of how much rotation spacetime itself holds."
+  }
+ },
+ {
+  "name": "Running",
+  "long": "TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.",
+  "card": {
+   "title": "Reproducible runs",
+   "text": "One small TOML file per run, pause and resume at any time, provenance with every result, and open source under MIT OR Apache-2.0."
+  }
+ }
+]

@@ -6,10 +6,12 @@
 	<title>The package — Numerical Solution</title>
 	<meta name="description" content="numerical-relativity: open-source numerical relativity in Rust with GPU support. Features, comparison with the Einstein Toolkit, SpECTRE and GRChombo, the crates, licence, how to cite, and releases.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -31,12 +33,12 @@
 	<div class="wrap">
 		<div class="kicker">The package</div>
 		<h1>numerical-relativity</h1>
-		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version 0.1 is on crates.io; black holes and mesh refinement are in development.</p>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.1.0<!-- /gen:fact:version --> is on crates.io.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#features">What it does</a></li><li><a href="#next">In development</a></li><li><a href="#not-yet">Not yet</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">The crates</a></li><li><a href="#cite">Licence and citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#features">What it does</a></li><li><a href="#next">Status</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">The crates</a></li><li><a href="#cite">Licence and citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="get-started">Get started</h2>
 <pre><code>cargo install nr-run
@@ -44,7 +46,8 @@ nr-run check my_run.toml
 nr-run run --out results my_run.toml</code></pre>
 <p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
 
-<h2 id="features">What it does (version 0.1)</h2>
+<h2 id="features">What it does (version <!-- gen:fact:version -->0.1.0<!-- /gen:fact:version -->)</h2>
+<!-- gen:features_list -->
 <ul>
 <li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
 <li><strong>Matter:</strong> coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree.</li>
@@ -54,17 +57,18 @@ nr-run run --out results my_run.toml</code></pre>
 <li><strong>Measurements:</strong> &Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; quasi-local storage; the Hamiltonian and momentum constraints.</li>
 <li><strong>Running:</strong> TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.</li>
 </ul>
+<!-- /gen:features_list -->
 
-<h2 id="next">In development (on the main branch)</h2>
+<h2 id="next">Status</h2>
+<!-- gen:roadmap_status -->
+<p>Under way on the main branch:</p>
 <ul>
-<li><strong>Black holes:</strong> Brill&ndash;Lindquist and Bowen&ndash;York puncture data, the moving-puncture gauge, an apparent-horizon finder; a single black hole evolves stably.</li>
-<li><strong>Mesh refinement:</strong> fixed nested boxes on the CPU; the GPU version is next.</li>
-<li><strong>Standard benchmarks:</strong> the community &ldquo;Apples with Apples&rdquo; tests in <code>nr-run testbed</code>; results on <a href="verification.html#benchmarks">Verification</a>.</li>
+<li><strong>Standard benchmarks:</strong> The community &ldquo;Apples with Apples&rdquo; tests and comparisons with published results (<a href="verification.html#benchmarks">results</a>). The shifted gauge wave and Gowdy waves need a harmonic shift and a prescribed lapse first.</li>
+<li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York) and an apparent-horizon finder are done; a single black hole evolves stably. Next: a head-on collision, then moving boxes and binary orbits with waveforms compared with published ones.</li>
+<li><strong>Mesh refinement:</strong> Fixed nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
 </ul>
-<p>These will form version 0.2. The order of the further steps is on the <a href="roadmap.html">roadmap</a>.</p>
-
-<h2 id="not-yet">Not yet</h2>
-<p>Binary black-hole orbits and moving refinement boxes, adaptive refinement, several GPUs or machines, fluids and magnetohydrodynamics. For those, the established codes below are the tools today.</p>
+<p>Planned next: Release 0.2; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<!-- /gen:roadmap_status -->
 
 <h2 id="comparison">Among the established codes</h2>
 <p>The established packages are far ahead in what they can simulate. What is different here is a modern language, GPU support designed in from the start, and bit-level verification.</p>
@@ -74,10 +78,10 @@ nr-run run --out results my_run.toml</code></pre>
 	<tbody>
 		<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
 		<tr><td>Method</td><td>Z4c, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
-		<tr><td>Black holes</td><td>In development</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-		<tr><td>Mesh refinement</td><td>Fixed, in development</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+		<tr><td>Black holes</td><td><!-- gen:cap:Black holes -->Not yet released (<a href="roadmap.html">in development</a>)<!-- /gen:cap:Black holes --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Mesh refinement</td><td><!-- gen:cap:Mesh refinement -->Not yet released (<a href="roadmap.html">in development</a>)<!-- /gen:cap:Mesh refinement --></td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
 		<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
-		<tr><td>Clusters</td><td>No (single machine)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Clusters</td><td><!-- gen:cap:Several GPUs -->Not yet (<a href="roadmap.html">roadmap</a>)<!-- /gen:cap:Several GPUs --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 		<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
 		<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
 	</tbody>
@@ -107,10 +111,12 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <p>A DOI for each release (Zenodo) is being set up.</p>
 
 <h2 id="releases">Releases</h2>
+<!-- gen:releases -->
 <ul>
-<li><strong>0.1.0, 11 December 2026:</strong> the first release on crates.io. Z4c with Maxwell and user-defined matter on CPU and GPU, <code>Simulation</code> with evolvers and observers, constraint monitor, TOML run files and <code>nr-run</code>, the tensor crate on stable Rust.</li>
-<li><strong>Next: 0.2</strong> with black holes, fixed mesh refinement and the standard benchmarks (see above).</li>
+<li><strong>Unreleased:</strong> Toward 0.2.0 (on <code>main</code>, not yet published).</li>
+<li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
 </ul>
+<!-- /gen:releases -->
 <p>Every change: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 		</div>
 	</div>

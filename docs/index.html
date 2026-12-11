@@ -6,10 +6,12 @@
 	<title>User guide — numerical-relativity user guide — Numerical Solution</title>
 	<meta name="description" content="numerical-relativity user guide: Introduction.">
 	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
 	<link rel="icon" href="../img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 	<link rel="stylesheet" href="../assets/site.css">
+<!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
@@ -35,64 +37,17 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html" aria-current="page">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-crates">The crates</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html" aria-current="page">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
 		<div class="content prose guide">
-<p><strong>numerical-relativity</strong> is an open-source numerical-relativity code in Rust. It evolves
-Einstein’s equations, in the Z4c formulation, coupled to matter. It runs on the CPU, on one
-NVIDIA GPU, or out-of-core for grids larger than the GPU’s memory.</p>
-<p>What it does today:</p>
-<ul>
-<li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and a Gamma-driver shift, on uniform 3D
-grids, with 4th-order finite differences, Kreiss–Oliger dissipation, and radiative
-(Sommerfeld/NewRad) outer boundaries.</li>
-<li><strong>Matter:</strong> coupled through its stress-energy. The electromagnetic field (Maxwell on the
-curved slice) is built in. You can add your own matter, such as a scalar field or a fluid,
-in Rust for the CPU and in CUDA C for the GPU.</li>
-<li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate
-what is genuinely nonlinear.</li>
-<li><strong>Initial data:</strong> solved for Einstein’s constraints (the conformal thin-sandwich method)
-for given electromagnetic fields, or set analytically.</li>
-<li><strong>Measurements:</strong>
-<ul>
-<li>gravitational waves (Ψ₄ on spheres, radiated energy and angular momentum);</li>
-<li>ADM mass and angular momentum;</li>
-<li>Komar angular momentum and quasi-local storage;</li>
-<li>the Hamiltonian and momentum constraints.</li>
-</ul>
-</li>
-<li><strong>Running:</strong> one TOML file per run, the <code>nr-run</code> program, and checkpoints that make every
-run resumable.</li>
-<li><strong>Checking:</strong> every GPU path equals the CPU code bit for bit, and a test suite with
-convergence and exact-solution tests backs the physics.</li>
-</ul>
-<p>What it does <strong>not</strong> do yet:</p>
-<ul>
-<li>black holes (puncture evolution, horizon finders);</li>
-<li>mesh refinement;</li>
-<li>several GPUs or clusters.</li>
-</ul>
-<p>For those, the established codes (the Einstein Toolkit, SpECTRE, GRChombo) are the tools
-today. The <a href="https://numericalsolution.com/roadmap.html">roadmap</a> shows the planned order.</p>
-<p>The code grew out of one research question: can a rotating pattern of light pump rotation
-into spacetime? That study runs on the same public interface, in the crate
-<code>numerical-relativity-pump</code>, and is described at
-<a href="https://numericalsolution.com">numericalsolution.com</a>.</p>
-<h2 id="the-crates"><a class="header" href="#the-crates">The crates</a></h2>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Crate</th><th>Contents</th></tr>
-</thead>
-<tbody>
-<tr><td><a href="https://docs.rs/numerical-relativity"><code>numerical-relativity</code></a></td><td>The core: evolution, matter, initial data, measurements, <code>Simulation</code></td></tr>
-<tr><td><a href="https://docs.rs/numerical-relativity-gpu"><code>numerical-relativity-gpu</code></a></td><td>CUDA backend: in-core, low-storage, out-of-core; user matter on the GPU</td></tr>
-<tr><td><a href="https://docs.rs/numerical-relativity-pump"><code>numerical-relativity-pump</code></a></td><td>The light-pump experiments and run files</td></tr>
-<tr><td><a href="https://docs.rs/numerical-relativity-tensor"><code>numerical-relativity-tensor</code></a></td><td>Tensor algebra and curvature (finite differences, or Enzyme autodiff)</td></tr>
-<tr><td><a href="https://crates.io/crates/nr-run"><code>nr-run</code></a></td><td>The program</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>Licence: MIT OR Apache-2.0. Source: <a href="https://github.com/ncnielsen/tensor">https://github.com/ncnielsen/tensor</a>.</p>
+<p>This guide shows how to use <strong>numerical-relativity</strong>, an open-source numerical-relativity
+package in Rust with GPU support: installing it, running it, reading its outputs, using it as a
+library, adding your own matter, and how it is built inside.</p>
+<p>What the package can and cannot do, its status, the crates and how it compares with the
+established codes are described once, on the <a href="https://numericalsolution.com/software.html">Package</a>
+page; how it is checked is on <a href="https://numericalsolution.com/verification.html">Verification</a>, and what comes next on the
+<a href="https://numericalsolution.com/roadmap.html">Roadmap</a>. The API reference is on
+<a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
+<p>Start with <a href="installation.html">Installation</a> and <a href="first-run.html">Your first run</a>.</p>
 		</div>
 	</div>
 </div>
