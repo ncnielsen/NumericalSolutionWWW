@@ -13,14 +13,14 @@
  },
  {
   "step": "Black holes",
-  "what": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder and refinement boxes that follow the punctures are done; a single black hole evolves stably. Next: a head-on collision, then binary orbits with waveforms compared with published ones.",
+  "what": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Next: orbiting binaries through merger and ringdown.",
   "pill": "wip",
   "status": "Head-on done (0.2); orbits next",
   "cap": "Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href=\"{{prefix}}roadmap.html\">in development</a>"
  },
  {
   "step": "Mesh refinement",
-  "what": "Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.",
+  "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes in run files (0.5). Next: one moving chain of boxes per black hole; then adaptive refinement by an error criterion.",
   "pill": "wip",
   "status": "Under way",
   "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>"
@@ -74,9 +74,39 @@
   "status": "Later"
  },
  {
-  "step": "More matter",
-  "what": "The scalar field is built in (CPU and GPU). Next: fluids, then magnetohydrodynamics.",
+  "step": "Waveforms",
+  "what": "All &Psi;<sub>4</sub> modes, extraction at several radii and extrapolation to infinity, the strain from &Psi;<sub>4</sub>, comparison with catalogue waveforms; later Cauchy-characteristic extraction (waveforms at null infinity).",
   "pill": "todo",
-  "status": "Later"
+  "status": "Planned"
+ },
+ {
+  "step": "Horizon diagnostics",
+  "what": "Spin and multipoles of apparent horizons (quasi-local measures); the final black hole's mass and spin against the radiated energy and momentum.",
+  "pill": "todo",
+  "status": "Planned"
+ },
+ {
+  "step": "Binary initial data",
+  "what": "Spectral-accuracy initial data for black-hole binaries with momenta and spins; import of binary neutron-star data from standard solvers.",
+  "pill": "todo",
+  "status": "Planned"
+ },
+ {
+  "step": "Fluid numerics",
+  "what": "Higher-order reconstruction (PPM, WENO), the HLLC Riemann solver, piecewise-polytropic and tabulated nuclear equations of state, fluids on refined grids.",
+  "pill": "todo",
+  "status": "Planned"
+ },
+ {
+  "step": "Magnetohydrodynamics",
+  "what": "Ideal general-relativistic magnetohydrodynamics with the standard tests.",
+  "pill": "todo",
+  "status": "Planned"
+ },
+ {
+  "step": "Neutrino transport",
+  "what": "A leakage scheme, then a two-moment (M1) scheme, for neutron-star mergers.",
+  "pill": "todo",
+  "status": "Planned"
  }
 ]
