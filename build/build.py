@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
 NAV = {"index.html": "Home", "software.html": "Package", "verification.html": "Verification", "studies.html": "Studies",
-       "roadmap.html": "Roadmap", "about.html": "About"}
+       "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
 
 
 def load(name):
@@ -134,6 +134,21 @@ def render(name, prefix, facts):
         if "cap" in step:
             return step["cap"].replace("{{prefix}}", prefix)
         return {"done": "Yes", "wip": f'Not yet released (<a href="{prefix}roadmap.html">in development</a>)'}.get(step["pill"], f'Not yet (<a href="{prefix}roadmap.html">roadmap</a>)')
+    if name == "comments":
+        # Giscus: GitHub Discussions threads under the page (data/giscus.json; nothing until configured)
+        path = os.path.join(ROOT, "data", "giscus.json")
+        if not os.path.exists(path):
+            return ""
+        g = json.load(open(path, encoding="utf-8"))
+        if not g.get("category_id"):
+            return ""
+        return ('<section class="comments" aria-label="Discussion">\n<h2 id="discussion">Discussion</h2>\n'
+                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the package '
+                '(a GitHub account is needed to write; see the <a href="' + prefix + 'privacy.html#comments">privacy policy</a>).</p>\n'
+                f'<script src="https://giscus.app/client.js" data-repo="{g["repo"]}" data-repo-id="{g["repo_id"]}" '
+                f'data-category="{g["category"]}" data-category-id="{g["category_id"]}" data-mapping="pathname" data-strict="1" '
+                'data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" '
+                'data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>\n</section>')
     if name.startswith("fact:"):
         return str(facts[name[5:]])
     raise KeyError(name)
@@ -151,7 +166,7 @@ def build(check=False):
         cur = NAV.get(p, "Studies" if p.startswith("studies") else None)
         s = old
         h = header.replace("{{prefix}}", prefix)
-        for label in ["Home", "Package", "Docs", "Verification", "Studies", "Roadmap", "About"]:
+        for label in ["Home", "Package", "Docs", "Verification", "Studies", "Roadmap", "Community", "About"]:
             h = h.replace(f"{{{{cur:{label}}}}}", ' aria-current="page"' if label == cur else "")
         s = re.sub(r'<header class="site-header">.*?</header>', lambda m: h, s, count=1, flags=re.S)
         s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer.replace("{{prefix}}", prefix), s, count=1, flags=re.S)
