@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Running on several machines — numerical-relativity user guide — Numerical Solution</title>
+	<meta name="description" content="numerical-relativity user guide: Running on several machines.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../assets/site.css">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Package</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide, chapter 8 of 15</div>
+		<h1>Running on several machines</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html" aria-current="page">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-machines">The machines</a></li><li><a href="#a-job">A job</a></li><li><a href="#a-private-network">A private network</a></li></ol></aside>
+		<div class="content prose guide">
+<p><em>Since release 0.5.</em> <code>nr-farm</code> sends independent runs, such as the points of a parameter scan or the
+resolutions of a convergence test, to the machines that are free, and brings the results back. It runs
+on your own machine (the coordinator) and reaches the others over SSH.</p>
+<pre><code class="language-sh">cargo install nr-farm
+</code></pre>
+<h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
+<ul>
+<li><strong>Push model.</strong> The coordinator does everything over SSH with keys: it copies the code, starts the
+build and the run, checks on it and copies the results back. Workers hold no keys and never connect to
+the coordinator.</li>
+<li><strong>Code by commit.</strong> A job names a commit of the git repository you add it from. The coordinator sends
+that tree (<code>git archive</code>) and the worker builds it, so every result belongs to known code. Builds share
+one cache per worker.</li>
+<li><strong>One job, one folder.</strong> Everything the job writes into its folder (<code>$JOB</code>) comes back.</li>
+</ul>
+<h2 id="the-machines"><a class="header" href="#the-machines">The machines</a></h2>
+<p><code>~/.nr-farm/workers.toml</code> (or <code>$NR_FARM_DIR/workers.toml</code>) lists the workers:</p>
+<pre><code class="language-toml">[[worker]]
+name = "gpu-box"
+ssh = "gpu"                 # an SSH alias from ~/.ssh/config; omit for the coordinator itself
+kinds = ["cuda", "cpu"]     # what it can run: cpu, cuda, hip
+dir = "nr-farm"             # working folder, relative to the worker's home
+slots = 2                   # jobs at a time
+nice = 10                   # optional: lower priority
+cpus = "16-31"              # optional: the CPUs the jobs may use
+env = ["RAYON_NUM_THREADS=8"]
+
+[[worker]]
+name = "windows-pc"
+ssh = "winbox"
+kinds = ["cuda", "cpu"]
+dir = "nr-farm"
+windows = true              # PowerShell over SSH
+affinity = "0xFF000000"     # CPU mask; with `nice` set the job runs at Idle priority
+nice = 10
+</code></pre>
+<p>A machine that is also used for other things (a gaming PC, a laptop) can give the farm a few cores at
+low priority. On Windows, the machine does not go to sleep while a job runs; nothing in its power settings
+changes.</p>
+<h2 id="a-job"><a class="header" href="#a-job">A job</a></h2>
+<pre><code class="language-toml">name = "tov-z4c-h0.25"
+commit = "HEAD"             # resolved when added; "none": the job needs no code
+requires = "cpu"            # cpu, cuda or hip
+build = "cargo build --release -p nr-run"
+command = "./target/release/nr-run run --out $JOB/out runs/tov_h025.toml"
+inputs = []                 # files copied into $JOB first
+priority = 0                # higher first
+after = []                  # jobs that must be done first
+</code></pre>
+<pre><code class="language-sh">nr-farm add job.toml        # in the repository of the code
+nr-farm run 120             # dispatch and collect every 120 s until nothing is queued or running
+nr-farm status
+nr-farm cancel NAME         # stops a running job on its worker
+nr-farm retry NAME          # a failed or cancelled job back into the queue
+nr-farm migrate NAME        # a running job to another worker, resuming from its checkpoint
+</code></pre>
+<p>Results arrive in <code>~/.nr-farm/jobs/&lt;name&gt;/result/</code>. Since every <code>nr-run</code> run file checkpoints, a job that
+was stopped (or moved with <code>migrate</code>) continues where it was.</p>
+<h2 id="a-private-network"><a class="header" href="#a-private-network">A private network</a></h2>
+<p>The workers only need to be reachable by SSH. For machines in different places, <code>farm/vpn/</code> in the
+repository sets up a self-hosted WireGuard network (Headscale) with SSH keys only:</p>
+<ul>
+<li><code>setup_server.sh</code> on the machine that coordinates the network: it needs one TCP port reachable from
+outside (3478; at home, one port forward on the router), a DNS name and an e-mail address for the
+certificate (<code>NR_VPN_NAME</code>, <code>NR_VPN_CONTACT</code>).</li>
+<li><code>join.sh</code> on every other machine, with a one-time key from the server (<code>NR_VPN_SERVER</code>).</li>
+</ul>
+<p>Test from outside before relying on it, for instance from a phone hotspot:
+<code>curl -m 10 https://&lt;server&gt;:3478/key</code> must answer “capability version must be set”. Some home routers
+accept a port range but forward nothing; one port is enough, and the network then relays the traffic
+through the server.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="gpu.html"><small>&larr; Previous</small>GPU and out-of-core</a>
+	<a class="next" href="conventions.html"><small>Next &rarr;</small>Units, conventions and names</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../software.html#cite">How to cite</a></li>
+					<li><a href="../about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
