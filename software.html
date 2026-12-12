@@ -33,7 +33,7 @@
 	<div class="wrap">
 		<div class="kicker">The package</div>
 		<h1>numerical-relativity</h1>
-		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.2.2<!-- /gen:fact:version --> is on crates.io.</p>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.3.0<!-- /gen:fact:version --> is on crates.io.</p>
 	</div>
 </section>
 <div class="wrap page-body">
@@ -46,7 +46,7 @@ nr-run check my_run.toml
 nr-run run --out results my_run.toml</code></pre>
 <p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
 
-<h2 id="features">What it does (version <!-- gen:fact:version -->0.2.2<!-- /gen:fact:version -->)</h2>
+<h2 id="features">What it does (version <!-- gen:fact:version -->0.3.0<!-- /gen:fact:version -->)</h2>
 <!-- gen:features_list -->
 <ul>
 <li><strong>Evolution:</strong> Z4c, or CCZ4 / Z4cc with constraint damping (<code>[gauge] scheme</code>), with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
@@ -66,9 +66,8 @@ nr-run run --out results my_run.toml</code></pre>
 <ul>
 <li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder and refinement boxes that follow the punctures are done; a single black hole evolves stably. Next: a head-on collision, then binary orbits with waveforms compared with published ones.</li>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
-<li><strong>Release 0.3:</strong> Neutron stars: a relativistic perfect fluid coupled to Einstein's equations (Valencia formulation, shock capturing), TOV stars in run files, validated by their equilibrium and oscillation frequencies; on the processor, on uniform grids. AMD GPUs through the HIP backend, tested on an RX 9070 XT.</li>
 </ul>
-<p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<p>Planned next: Release 0.4; Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
 
 <h2 id="gpus">Supported GPUs</h2>
@@ -139,7 +138,7 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> ### Added: neutron stars (the perfect fluid) - A relativistic perfect fluid coupled to Einstein's equations: the Valencia formulation, PLM reconstruction with the MC limiter, the HLLE Riemann solver, third-order TVD Runge–Kutta, a Γ-law equation of state, an atmosphere (<code>fluid3d</code>, with the 1D special-relativistic solver <code>fluid</code> for the Riemann tests). The fluid's stress-energy is the source of Z4c (<code>Z4cGrid::set_source</code>); <code>FluidZ4c</code> advances both together. On the processor, one grid level. - TOV stars: <code>fluid3d::Tov</code> (integrated from the centre, isotropic coordinates); in run files <code>[initial_data] kind = "tov"</code> (k, gamma, rho_c, rho_atm), <code>[evolution] cowling</code> (the spacetime fixed), the observer <code>fluid</code> (t, central and maximum density, rest mass, central lapse); checkpoints, bit-for-bit resume. - Example <code>tov_oscillation</code> and <code>benchmarks/tools/tov_frequency.py</code> (the radial modes); <code>benchmarks/tools/srhd_riemann_exact.py</code> (the exact special-relativistic Riemann solution). - Validation: the Martí &amp; Müller shock tube against the exact solution; the TOV star in equilibrium, converging (central density drift to t = 20: 3.2%, 1.8%, 1.24% at h = 0.5, 0.25, 0.125); the radial F-mode within 1% of the mode calculations at the finest grids (spacetime fixed 2.686 kHz against 2.706; coupled 1.472 against 1.458). The coupled star with CCZ4 agrees with Z4c (F-mode 1.439 against 1.457 kHz at h = 0.5). Guide chapter "Neutron stars: the perfect fluid".</li>
+<li><strong>Unreleased:</strong> ## [0.3.0] — 2026-12-12</li>
 <li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
 <li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>
 <li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>
