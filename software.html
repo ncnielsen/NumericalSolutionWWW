@@ -67,8 +67,9 @@ nr-run run --out results my_run.toml</code></pre>
 <ul>
 <li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder and refinement boxes that follow the punctures are done; a single black hole evolves stably. Next: a head-on collision, then binary orbits with waveforms compared with published ones.</li>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
+<li><strong>Release 0.4:</strong> Neutron stars on the GPU: the fluid kernels in CUDA and HIP, bit for bit against the processor (done on NVIDIA, about 40 times faster than eight processor threads); the AMD check and the release to follow.</li>
 </ul>
-<p>Planned next: Release 0.4; Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
 
 <h2 id="gpus">Supported GPUs</h2>
@@ -139,7 +140,8 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> ## [0.3.0] — 2026-12-12</li>
+<li><strong>Unreleased:</strong> ### Added - The perfect fluid on the GPU (CUDA and HIP): <code>GpuFluid</code> on a fixed spacetime and <code>GpuFluidZ4c</code> coupled to Z4c, equal to <code>Fluid3d</code> and <code>FluidZ4c</code> bit for bit (tests GF1, GF2); the coupling goes through the matter interface of the Z4c kernels, which are unchanged. Example <code>tov_oscillation_gpu</code> (output identical to <code>tov_oscillation</code>); about 40 times faster than eight processor threads on an RTX 4090.</li>
+<li><strong>0.3.0, 2026-12-12:</strong> Neutron stars and AMD GPUs. A relativistic perfect fluid coupled to Einstein's equations, with TOV stars in run files, validated against the exact shock tube and the published oscillation frequencies (within 1%); the AMD backend (HIP), tested bit for bit on a Radeon RX 9070 XT; new cards tested: A100, H100, RTX 5090.</li>
 <li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
 <li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>
 <li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>

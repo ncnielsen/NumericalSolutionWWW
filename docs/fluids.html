@@ -37,9 +37,10 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html" aria-current="page">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#equations-and-numerics">Equations and numerics</a></li><li><a href="#a-star-in-a-run-file">A star in a run file</a></li><li><a href="#checks">Checks</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html" aria-current="page">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#equations-and-numerics">Equations and numerics</a></li><li><a href="#a-star-in-a-run-file">A star in a run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#on-the-gpu">On the GPU</a></li></ol></aside>
 		<div class="content prose guide">
-<p><em>Since release 0.3. On the processor, on one grid level; the GPU follows in 0.4, mesh refinement with fluids later.</em></p>
+<p><em>Since release 0.3 on the processor; on the GPU (NVIDIA and AMD) from 0.4, equal to the processor bit for bit. One grid
+level; mesh refinement with fluids later.</em></p>
 <p>A relativistic perfect fluid, coupled to Einstein’s equations: the matter of neutron stars.</p>
 <h2 id="equations-and-numerics"><a class="header" href="#equations-and-numerics">Equations and numerics</a></h2>
 <p>The fluid is evolved in the Valencia formulation (Banyuls, Font, Ibáñez, Martí &amp; Miralles 1997):
@@ -132,6 +133,24 @@ at the finest grids both cases are within 1%, as for the established 3D codes (2
 measured in arXiv:1011.3010). With CCZ4 instead of Z4c (<code>[gauge] scheme = "ccz4"</code>), the coupled star at h = 0.5 gives F = 1.439 kHz
 (Z4c: 1.457): the two formulations agree within the truncation error of the grid. The convergence is about first order: the star’s surface, where the
 density drops to the atmosphere, limits it, as in every finite-volume code.</p>
+<h2 id="on-the-gpu"><a class="header" href="#on-the-gpu">On the GPU</a></h2>
+<p><code>numerical_relativity_gpu::GpuFluid</code> (the spacetime fixed) and <code>GpuFluidZ4c</code> (coupled to Z4c) evolve
+the same star on the graphics card, equal to <code>Fluid3d</code> and <code>FluidZ4c</code> bit for bit: they start from the
+processor objects and return the same arrays.</p>
+<pre><code class="language-rust">use numerical_relativity_gpu::GpuFluidZ4c;
+let mut gz = GpuFluidZ4c::new(&amp;fz)?;      // fz: a FluidZ4c set up as on the processor
+for _ in 0..steps { gz.step(dt)?; }
+let (u, q) = gz.download_fluid()?;       // conserved and primitive variables, as Fluid3d::u and ::q
+let z = gz.download_z4c()?;              // the spacetime, as Z4cGrid::raw
+</code></pre>
+<p>The example <code>tov_oscillation_gpu</code> runs the oscillating star with the same arguments and output as
+<code>tov_oscillation</code>:</p>
+<pre><code class="language-sh">cargo run --release -p numerical-relativity-gpu --example tov_oscillation_gpu -- z4c 49 0.5 1000 1 &gt; z4c.txt
+</code></pre>
+<p>On an RTX 4090 a step of the coupled star at n = 49 takes 10.7 ms, about 40 times faster than eight
+processor threads; with the spacetime fixed, 3.0 ms. The coupling uses the matter interface of the Z4c
+kernels unchanged: the fluid’s stress-energy is written into extra fields of the GPU state before every
+right-hand side. Run files (<code>nr-run</code>) still evolve stars on the processor.</p>
 		</div>
 	</div>
 </div>
