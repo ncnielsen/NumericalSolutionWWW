@@ -86,7 +86,7 @@ nr-run run --out results my_run.toml</code></pre>
 <tr><td>NVIDIA</td><td>Other GeForce/RTX, Quadro/RTX A-series, compute capability 5.0 to 12.x (Maxwell to Blackwell)</td><td>CUDA</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Needs a driver for CUDA 12.4 or later; kernels are compiled for the card at start-up (a card newer than the NVRTC library, e.g. Blackwell with NVRTC 12.4, through the fallback to the newest architecture NVRTC knows)</td></tr>
 <tr><td>NVIDIA</td><td>Data-centre: V100, H200, B200</td><td>CUDA</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64 (half the f32 rate or better): the best choice for large runs. A100 and H100 tested (above)</td></tr>
 <tr><td>NVIDIA</td><td>GeForce RTX 4090 (Ada, sm_89)</td><td>CUDA</td><td>Windows 11</td><td><span class="pill done">Tested</span></td><td>All GP tests, 11 Dec 2026 (driver 610.88, NVRTC 12.4); set up by gpu/test_on_windows.ps1</td></tr>
-<tr><td>NVIDIA</td><td>Other cards as above</td><td>CUDA</td><td>Windows</td><td><span class="pill wip">Expected to work</span></td><td>Same requirements as on Linux</td></tr>
+<tr><td>NVIDIA</td><td>Other cards as above</td><td>CUDA</td><td>Windows</td><td><span class="pill wip">Expected to work</span></td><td>Same requirements as on Linux. Windows Server with data-centre cards not tested: reports welcome (an issue on GitHub with the log of gpu/test_on_windows.ps1)</td></tr>
 <tr><td>AMD</td><td>Radeon RX 9070 XT (RDNA4, gfx1201)</td><td>HIP (ROCm)</td><td>Ubuntu 26.04</td><td><span class="pill todo">Planned</span></td><td>Test machine available; first AMD test (ROCm from the Ubuntu archive)</td></tr>
 <tr><td>AMD</td><td>Radeon RX 9000 and 7000 series, Radeon PRO W7000 (RDNA3/4)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Cards on ROCm's support list</td></tr>
 <tr><td>AMD</td><td>Instinct MI200, MI300 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Fast f64; the GPUs of LUMI and Frontier. Planned: tests on rented cloud instances</td></tr>
@@ -140,7 +140,8 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> ### Fixed (GPU) - A card newer than the loaded NVRTC library failed to compile its kernels (RTX 5090, Blackwell sm_120, with NVRTC 12.4, which <code>gpu/test_on_windows.ps1</code> installs: "invalid value for --gpu-architecture"). The CUDA backend now falls back to the newest architecture NVRTC knows and lets the driver translate; results unchanged bit for bit (all GP tests on the RTX 5090 both ways).</li>
+<li><strong>Unreleased:</strong> ### Tested (GPU) - Rented data-centre and new cards (roadmap 3z), all GP tests passing bit for bit: A100 SXM 80 GB, H100 SXM 80 GB, RTX 5090. Z4c right-hand side, n = 149: 8.8, 4.6 and 9.4 ns per point. New script <code>gpu/test_on_cuda.sh</code> for Linux machines with an NVIDIA driver (fetches NVRTC if missing).</li>
+<li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>
 <li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>
 <li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
 </ul>
