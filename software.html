@@ -67,7 +67,7 @@ nr-run run --out results my_run.toml</code></pre>
 <ul>
 <li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder and refinement boxes that follow the punctures are done; a single black hole evolves stably. Next: a head-on collision, then binary orbits with waveforms compared with published ones.</li>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
-<li><strong>Release 0.4:</strong> Neutron stars on the GPU: the fluid kernels in CUDA and HIP, bit for bit against the processor (done on NVIDIA, about 40 times faster than eight processor threads); the AMD check and the release to follow.</li>
+<li><strong>Release 0.4:</strong> Neutron stars on the GPU: the fluid kernels in CUDA and HIP, bit for bit against the processor on NVIDIA and AMD (RTX 4090, MI300X), about 40 times faster than eight processor threads; `device = "gpu"` in run files. Ready for release.</li>
 </ul>
 <p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
@@ -89,7 +89,8 @@ nr-run run --out results my_run.toml</code></pre>
 <tr><td>NVIDIA</td><td>Other cards as above</td><td>CUDA</td><td>Windows</td><td><span class="pill wip">Expected to work</span></td><td>Same requirements as on Linux. Windows Server with data-centre cards not tested: reports welcome (an issue on GitHub with the log of gpu/test_on_windows.ps1)</td></tr>
 <tr><td>AMD</td><td>Radeon RX 9070 XT (RDNA4, gfx1201)</td><td>HIP (ROCm)</td><td>Ubuntu 26.04</td><td><span class="pill done">Tested</span></td><td>All GP tests bit for bit, 12 Dec 2026 (ROCm from the Ubuntu archive); Z4c 22.2 ns per point (consumer RDNA: slow f64)</td></tr>
 <tr><td>AMD</td><td>Radeon RX 9000 and 7000 series, Radeon PRO W7000 (RDNA3/4)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Cards on ROCm's support list; same backend as the tested RX 9070 XT</td></tr>
-<tr><td>AMD</td><td>Instinct MI200, MI300 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64; the GPUs of LUMI and Frontier. Same backend as the tested RX 9070 XT; a rented test is planned</td></tr>
+<tr><td>AMD</td><td>Instinct MI300X (CDNA3, gfx942)</td><td>HIP (ROCm)</td><td>Ubuntu 24.04</td><td><span class="pill done">Tested</span></td><td>All GP and fluid tests bit for bit, 12 Dec 2026 (rented; ROCm 6.4); Z4c 6.3 ns per point</td></tr>
+<tr><td>AMD</td><td>Instinct MI200, MI325, MI350 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64; the GPUs of LUMI and Frontier. Same backend as the tested MI300X and RX 9070 XT</td></tr>
 <tr><td>Apple</td><td>M-series</td><td>none</td><td>macOS</td><td><span class="pill todo">Not supported</span></td><td>Apple GPUs have no f64; the code runs on the processor</td></tr>
 <tr><td>Intel</td><td>Arc, Data Center GPU Max</td><td>none</td><td></td><td><span class="pill todo">Not supported</span></td><td>No backend; Arc lacks native f64</td></tr>
 </tbody>
@@ -140,7 +141,7 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> ### Added - The perfect fluid on the GPU (CUDA and HIP): <code>GpuFluid</code> on a fixed spacetime and <code>GpuFluidZ4c</code> coupled to Z4c, equal to <code>Fluid3d</code> and <code>FluidZ4c</code> bit for bit (tests GF1, GF2); the coupling goes through the matter interface of the Z4c kernels, which are unchanged. Example <code>tov_oscillation_gpu</code> (output identical to <code>tov_oscillation</code>); about 40 times faster than eight processor threads on an RTX 4090.</li>
+<li><strong>Unreleased:</strong> ### Added - The perfect fluid on the GPU (CUDA and HIP): <code>GpuFluid</code> on a fixed spacetime and <code>GpuFluidZ4c</code> coupled to Z4c, equal to <code>Fluid3d</code> and <code>FluidZ4c</code> bit for bit (tests GF1, GF2); the coupling goes through the matter interface of the Z4c kernels, which are unchanged. Example <code>tov_oscillation_gpu</code> (output identical to <code>tov_oscillation</code>); about 40 times faster than eight processor threads on an RTX 4090. - Run files: <code>[evolution] device = "gpu"</code> evolves a star on the GPU (nr-run), with the same output and checkpoints as on the processor, bit for bit (test GF3). The GPU fluid supports the NewRad boundary.</li>
 <li><strong>0.3.0, 2026-12-12:</strong> Neutron stars and AMD GPUs. A relativistic perfect fluid coupled to Einstein's equations, with TOV stars in run files, validated against the exact shock tube and the published oscillation frequencies (within 1%); the AMD backend (HIP), tested bit for bit on a Radeon RX 9070 XT; new cards tested: A100, H100, RTX 5090.</li>
 <li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
 <li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>

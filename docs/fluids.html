@@ -150,7 +150,8 @@ let z = gz.download_z4c()?;              // the spacetime, as Z4cGrid::raw
 <p>On an RTX 4090 a step of the coupled star at n = 49 takes 10.7 ms, about 40 times faster than eight
 processor threads; with the spacetime fixed, 3.0 ms. The coupling uses the matter interface of the Z4c
 kernels unchanged: the fluid’s stress-energy is written into extra fields of the GPU state before every
-right-hand side. Run files (<code>nr-run</code>) still evolve stars on the processor.</p>
+right-hand side. In a run file, <code>device = "gpu"</code> under <code>[evolution]</code> does the same through <code>nr-run</code>: the output and the
+checkpoints are those of a processor run, bit for bit.</p>
 		</div>
 	</div>
 </div>
