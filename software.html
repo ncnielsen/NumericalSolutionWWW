@@ -33,7 +33,7 @@
 	<div class="wrap">
 		<div class="kicker">The package</div>
 		<h1>numerical-relativity</h1>
-		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.1.0<!-- /gen:fact:version --> is on crates.io.</p>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.2.0<!-- /gen:fact:version --> is on crates.io.</p>
 	</div>
 </section>
 <div class="wrap page-body">
@@ -46,7 +46,7 @@ nr-run check my_run.toml
 nr-run run --out results my_run.toml</code></pre>
 <p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
 
-<h2 id="features">What it does (version <!-- gen:fact:version -->0.1.0<!-- /gen:fact:version -->)</h2>
+<h2 id="features">What it does (version <!-- gen:fact:version -->0.2.0<!-- /gen:fact:version -->)</h2>
 <!-- gen:features_list -->
 <ul>
 <li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
@@ -63,12 +63,12 @@ nr-run run --out results my_run.toml</code></pre>
 <!-- gen:roadmap_status -->
 <p>Under way on the main branch:</p>
 <ul>
-<li><strong>Standard benchmarks:</strong> The community &ldquo;Apples with Apples&rdquo; tests and comparisons with published results (<a href="verification.html#benchmarks">results</a>). All tests of the specification now run, the shifted gauge wave and Gowdy waves included.</li>
 <li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder and refinement boxes that follow the punctures are done; a single black hole evolves stably. Next: a head-on collision, then binary orbits with waveforms compared with published ones.</li>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
+<li><strong>Release 0.3:</strong> Neutron stars: a relativistic perfect fluid coupled to Einstein's equations (Valencia formulation, shock capturing), TOV stars in run files, validated by their equilibrium and oscillation frequencies; on the processor, on uniform grids. The AMD backend if it has been tested by then.</li>
 <li><strong>AMD GPUs:</strong> A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.</li>
 </ul>
-<p>Planned next: Release 0.2; Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
 
 <h2 id="gpus">Supported GPUs</h2>
@@ -136,7 +136,8 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> Toward 0.2.0 (on <code>main</code>, not yet published).</li>
+<li><strong>Unreleased:</strong> ### On <code>main</code> but not part of 0.2 (behind non-default features) - <code>unstable-fluids</code> (numerical-relativity): a relativistic perfect fluid, 1D (<code>fluid</code>) and on a curved slice coupled to Z4c with TOV stars (<code>fluid3d</code>). Planned for 0.3. - <code>hip</code> (numerical-relativity-gpu): an AMD backend (HIP/ROCm) for the same kernels; not yet run on AMD hardware (<code>gpu/test_on_amd.sh</code>).</li>
+<li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>
 <li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
 </ul>
 <!-- /gen:releases -->
