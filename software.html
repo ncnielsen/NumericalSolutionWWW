@@ -66,8 +66,7 @@ nr-run run --out results my_run.toml</code></pre>
 <ul>
 <li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder and refinement boxes that follow the punctures are done; a single black hole evolves stably. Next: a head-on collision, then binary orbits with waveforms compared with published ones.</li>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes on the CPU are done. Next: on the GPU, in run files, then adaptive refinement.</li>
-<li><strong>Release 0.3:</strong> Neutron stars: a relativistic perfect fluid coupled to Einstein's equations (Valencia formulation, shock capturing), TOV stars in run files, validated by their equilibrium and oscillation frequencies; on the processor, on uniform grids. The AMD backend if it has been tested by then.</li>
-<li><strong>AMD GPUs:</strong> A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.</li>
+<li><strong>Release 0.3:</strong> Neutron stars: a relativistic perfect fluid coupled to Einstein's equations (Valencia formulation, shock capturing), TOV stars in run files, validated by their equilibrium and oscillation frequencies; on the processor, on uniform grids. AMD GPUs through the HIP backend, tested on an RX 9070 XT.</li>
 </ul>
 <p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; More matter. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
@@ -87,9 +86,9 @@ nr-run run --out results my_run.toml</code></pre>
 <tr><td>NVIDIA</td><td>Data-centre: V100, H200, B200</td><td>CUDA</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64 (half the f32 rate or better): the best choice for large runs. A100 and H100 tested (above)</td></tr>
 <tr><td>NVIDIA</td><td>GeForce RTX 4090 (Ada, sm_89)</td><td>CUDA</td><td>Windows 11</td><td><span class="pill done">Tested</span></td><td>All GP tests, 11 Dec 2026 (driver 610.88, NVRTC 12.4); set up by gpu/test_on_windows.ps1</td></tr>
 <tr><td>NVIDIA</td><td>Other cards as above</td><td>CUDA</td><td>Windows</td><td><span class="pill wip">Expected to work</span></td><td>Same requirements as on Linux. Windows Server with data-centre cards not tested: reports welcome (an issue on GitHub with the log of gpu/test_on_windows.ps1)</td></tr>
-<tr><td>AMD</td><td>Radeon RX 9070 XT (RDNA4, gfx1201)</td><td>HIP (ROCm)</td><td>Ubuntu 26.04</td><td><span class="pill todo">Planned</span></td><td>Test machine available; first AMD test (ROCm from the Ubuntu archive)</td></tr>
-<tr><td>AMD</td><td>Radeon RX 9000 and 7000 series, Radeon PRO W7000 (RDNA3/4)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Cards on ROCm's support list</td></tr>
-<tr><td>AMD</td><td>Instinct MI200, MI300 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill todo">Planned</span></td><td>Fast f64; the GPUs of LUMI and Frontier. Planned: tests on rented cloud instances</td></tr>
+<tr><td>AMD</td><td>Radeon RX 9070 XT (RDNA4, gfx1201)</td><td>HIP (ROCm)</td><td>Ubuntu 26.04</td><td><span class="pill done">Tested</span></td><td>All GP tests bit for bit, 12 Dec 2026 (ROCm from the Ubuntu archive); Z4c 22.2 ns per point (consumer RDNA: slow f64)</td></tr>
+<tr><td>AMD</td><td>Radeon RX 9000 and 7000 series, Radeon PRO W7000 (RDNA3/4)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Cards on ROCm's support list; same backend as the tested RX 9070 XT</td></tr>
+<tr><td>AMD</td><td>Instinct MI200, MI300 (CDNA)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td>Fast f64; the GPUs of LUMI and Frontier. Same backend as the tested RX 9070 XT; a rented test is planned</td></tr>
 <tr><td>Apple</td><td>M-series</td><td>none</td><td>macOS</td><td><span class="pill todo">Not supported</span></td><td>Apple GPUs have no f64; the code runs on the processor</td></tr>
 <tr><td>Intel</td><td>Arc, Data Center GPU Max</td><td>none</td><td></td><td><span class="pill todo">Not supported</span></td><td>No backend; Arc lacks native f64</td></tr>
 </tbody>
