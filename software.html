@@ -33,7 +33,7 @@
 	<div class="wrap">
 		<div class="kicker">The package</div>
 		<h1>numerical-relativity</h1>
-		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.2.0<!-- /gen:fact:version --> is on crates.io.</p>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.2.2<!-- /gen:fact:version --> is on crates.io.</p>
 	</div>
 </section>
 <div class="wrap page-body">
@@ -46,7 +46,7 @@ nr-run check my_run.toml
 nr-run run --out results my_run.toml</code></pre>
 <p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
 
-<h2 id="features">What it does (version <!-- gen:fact:version -->0.2.0<!-- /gen:fact:version -->)</h2>
+<h2 id="features">What it does (version <!-- gen:fact:version -->0.2.2<!-- /gen:fact:version -->)</h2>
 <!-- gen:features_list -->
 <ul>
 <li><strong>Evolution:</strong> Z4c, or CCZ4 / Z4cc with constraint damping (<code>[gauge] scheme</code>), with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
@@ -141,6 +141,7 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <!-- gen:releases -->
 <ul>
 <li><strong>Unreleased:</strong> ### Tested (GPU) - Rented data-centre and new cards (roadmap 3z), all GP tests passing bit for bit: A100 SXM 80 GB, H100 SXM 80 GB, RTX 5090. Z4c right-hand side, n = 149: 8.8, 4.6 and 9.4 ns per point. New script <code>gpu/test_on_cuda.sh</code> for Linux machines with an NVIDIA driver (fetches NVRTC if missing).</li>
+<li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
 <li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>
 <li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>
 <li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
