@@ -51,9 +51,10 @@ nr-run run --out results my_run.toml</code></pre>
 <ul>
 <li><strong>Evolution:</strong> Z4c, or CCZ4 / Z4cc with constraint damping (<code>[gauge] scheme</code>), with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
 <li><strong>Matter:</strong> coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree.</li>
-<li><strong>GPU:</strong> the whole evolution on one NVIDIA card, in-core or out-of-core beyond its memory, equal to the CPU code bit for bit.</li>
+<li><strong>GPU:</strong> the whole evolution on one NVIDIA card (CUDA) or AMD card (HIP), in-core or out-of-core beyond its memory, equal to the processor code bit for bit; tested on the RTX 4090, RTX 5090, A100, H100 and Radeon RX 9070 XT.</li>
 <li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate what is genuinely nonlinear.</li>
 <li><strong>Black holes:</strong> puncture initial data (Brill&ndash;Lindquist), moving-puncture gauge, an apparent-horizon finder with irreducible mass, and fixed box-in-box mesh refinement on the processor; validated by a head-on collision that forms a common horizon.</li>
+<li><strong>Neutron stars:</strong> a relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations, TOV stars in run files, the spacetime evolving or fixed; validated by the exact shock tube and the published oscillation frequencies (within 1%). On the processor; the GPU follows in 0.4.</li>
 <li><strong>Initial data:</strong> solved for Einstein&rsquo;s constraints (conformal thin sandwich) for given electromagnetic fields, or analytic.</li>
 <li><strong>Measurements:</strong> &Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; quasi-local storage; the Hamiltonian and momentum constraints.</li>
 <li><strong>Running:</strong> TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.</li>
