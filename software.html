@@ -49,10 +49,11 @@ nr-run run --out results my_run.toml</code></pre>
 <h2 id="features">What it does (version <!-- gen:fact:version -->0.2.0<!-- /gen:fact:version -->)</h2>
 <!-- gen:features_list -->
 <ul>
-<li><strong>Evolution:</strong> Z4c with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
+<li><strong>Evolution:</strong> Z4c, or CCZ4 / Z4cc with constraint damping (<code>[gauge] scheme</code>), with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
 <li><strong>Matter:</strong> coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree.</li>
 <li><strong>GPU:</strong> the whole evolution on one NVIDIA card, in-core or out-of-core beyond its memory, equal to the CPU code bit for bit.</li>
 <li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate what is genuinely nonlinear.</li>
+<li><strong>Black holes:</strong> puncture initial data (Brill&ndash;Lindquist), moving-puncture gauge, an apparent-horizon finder with irreducible mass, and fixed box-in-box mesh refinement on the processor; validated by a head-on collision that forms a common horizon.</li>
 <li><strong>Initial data:</strong> solved for Einstein&rsquo;s constraints (conformal thin sandwich) for given electromagnetic fields, or analytic.</li>
 <li><strong>Measurements:</strong> &Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; quasi-local storage; the Hamiltonian and momentum constraints.</li>
 <li><strong>Running:</strong> TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.</li>
@@ -100,9 +101,9 @@ nr-run run --out results my_run.toml</code></pre>
 	<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
 	<tbody>
 		<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
-		<tr><td>Method</td><td>Z4c, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
-		<tr><td>Black holes</td><td><!-- gen:cap:Black holes -->Not yet released (<a href="roadmap.html">in development</a>)<!-- /gen:cap:Black holes --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-		<tr><td>Mesh refinement</td><td><!-- gen:cap:Mesh refinement -->Not yet released (<a href="roadmap.html">in development</a>)<!-- /gen:cap:Mesh refinement --></td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+		<tr><td>Method</td><td>Z4c and CCZ4, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
+		<tr><td>Black holes</td><td><!-- gen:cap:Black holes -->Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href="roadmap.html">in development</a><!-- /gen:cap:Black holes --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+		<tr><td>Mesh refinement</td><td><!-- gen:cap:Mesh refinement -->Fixed (box-in-box), on the processor (0.2); on the GPU <a href="roadmap.html">planned</a><!-- /gen:cap:Mesh refinement --></td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
 		<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
 		<tr><td>Clusters</td><td><!-- gen:cap:Several GPUs -->Not yet (<a href="roadmap.html">roadmap</a>)<!-- /gen:cap:Several GPUs --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 		<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>

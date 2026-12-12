@@ -118,6 +118,8 @@ def render(name, prefix, facts):
         return devices()
     if name.startswith("cap:"):
         step = next(s for s in steps if s["step"] == name[4:])
+        if "cap" in step:
+            return step["cap"].replace("{{prefix}}", prefix)
         return {"done": "Yes", "wip": f'Not yet released (<a href="{prefix}roadmap.html">in development</a>)'}.get(step["pill"], f'Not yet (<a href="{prefix}roadmap.html">roadmap</a>)')
     if name.startswith("fact:"):
         return str(facts[name[5:]])
