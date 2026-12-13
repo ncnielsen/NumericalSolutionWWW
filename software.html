@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">The package</div>
 		<h1>numerical-relativity</h1>
-		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.4.0<!-- /gen:fact:version --> is on crates.io.</p>
+		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> is on crates.io.</p>
 	</div>
 </section>
 <div class="wrap page-body">
@@ -47,7 +47,7 @@ nr-run check my_run.toml
 nr-run run --out results my_run.toml</code></pre>
 <p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
 
-<h2 id="features">What it does (version <!-- gen:fact:version -->0.4.0<!-- /gen:fact:version -->)</h2>
+<h2 id="features">What it does (version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version -->)</h2>
 <!-- gen:features_list -->
 <ul>
 <li><strong>Evolution:</strong> Z4c, or CCZ4 / Z4cc with constraint damping (<code>[gauge] scheme</code>), with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
@@ -69,7 +69,7 @@ nr-run run --out results my_run.toml</code></pre>
 <li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Next: orbiting binaries through merger and ringdown.</li>
 <li><strong>Mesh refinement:</strong> Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes in run files (0.5). Next: one moving chain of boxes per black hole; then adaptive refinement by an error criterion.</li>
 </ul>
-<p>Planned next: Release 0.5; Data-centre GPUs; Distributed computing; Several GPUs; Waveforms; Horizon diagnostics; Binary initial data; Fluid numerics; Magnetohydrodynamics; Neutrino transport; High-order methods; Formulations and boundaries; Initial data solver; Fundamental fields; Modified gravity; Cosmology; Scaling; Tools. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
+<p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; Waveforms; Horizon diagnostics; Binary initial data; Fluid numerics; Magnetohydrodynamics; Neutrino transport; High-order methods; Formulations and boundaries; Initial data solver; Fundamental fields; Modified gravity; Cosmology; Scaling; Tools. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
 <!-- /gen:roadmap_status -->
 
 <h2 id="gpus">Supported GPUs</h2>
@@ -185,7 +185,7 @@ version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
 <h2 id="releases">Releases</h2>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> Black holes on the GPU: mesh refinement in GPU kernels, boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. The run farm <code>nr-farm</code> joins the published crates.</li>
+<li><strong>Unreleased:</strong> ## [0.5.0] — 2026-12-13</li>
 <li><strong>0.4.0, 2026-12-12:</strong> Neutron stars on the GPU: the perfect fluid in CUDA and HIP, alone or coupled to Z4c, equal to the processor bit for bit on NVIDIA and AMD cards and about 40 times faster than eight processor threads; <code>device = "gpu"</code> for stars in run files. The AMD Instinct MI300X joins the tested cards.</li>
 <li><strong>0.3.0, 2026-12-12:</strong> Neutron stars and AMD GPUs. A relativistic perfect fluid coupled to Einstein's equations, with TOV stars in run files, validated against the exact shock tube and the published oscillation frequencies (within 1%); the AMD backend (HIP), tested bit for bit on a Radeon RX 9070 XT; new cards tested: A100, H100, RTX 5090.</li>
 <li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
