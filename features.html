@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Features — Numerical Solution</title>
+	<meta name="description" content="Simulation features of numerical-relativity by area (spacetime, black holes, mesh refinement, neutron stars, waves, initial data, GPUs, running), since which version, what comes next, and how it compares with the established codes.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Home</a>
+			<a href="software.html" aria-current="page">Software</a>
+			<a href="docs/index.html">Docs</a>
+			<a href="verification.html">Verification</a>
+			<a href="studies.html">Studies</a>
+			<a href="roadmap.html">Roadmap</a>
+			<a href="community.html">Community</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">The software</div>
+		<h1>Simulation features</h1>
+		<p class="lead">What version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> does, by area, what comes next, and how it compares with the established numerical-relativity codes. How each part is validated is on the <a href="verification.html">verification</a> page.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="The software">
+	<div class="wrap">
+		<span class="label">Software</span>
+		<a href="software.html"><span class="num">1</span>Overview</a>
+		<a href="get-started.html"><span class="num">2</span>Get started</a>
+		<a href="features.html" aria-current="page"><span class="num">3</span>Features</a>
+		<a href="gpus.html"><span class="num">4</span>Supported GPUs</a>
+		<a href="releases.html"><span class="num">5</span>Releases and citing</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#areas">By area</a></li><li><a href="#comparison">Among the established codes</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="areas">By area</h2>
+<!-- gen:capabilities -->
+<div class="table-responsive">
+<table class="data caps">
+<thead><tr><th style="width:120px">Area</th><th>What it does</th><th style="width:110px">Since</th><th style="width:220px">Next (<a href="roadmap.html">roadmap</a>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Spacetime</strong></td><td>Z4c, CCZ4 and Z4cc with constraint damping; 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearised gravity) isolates what is nonlinear.</td><td>0.1; CCZ4 0.2</td><td>The generalized harmonic formulation, constraint-preserving boundaries, hyperboloidal slices.</td></tr>
+<tr><td><strong>Black holes</strong></td><td>Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their irreducible mass; head-on collisions.</td><td>0.2; on the GPU 0.5</td><td>Orbiting binaries through merger and ringdown (0.6); horizon spin is on the main branch (a spinning black hole keeps J to 10<sup>&minus;3</sup>); spectral-accuracy initial data.</td></tr>
+<tr><td><strong>Mesh refinement</strong></td><td>Nested boxes (Berger&ndash;Oliger with RK4), fixed or following the black holes, on the processor and the GPU, bit for bit.</td><td>0.2; on the GPU and moving 0.5</td><td>One chain of boxes per black hole, merged when they meet (on the main branch, 0.6); adaptive refinement.</td></tr>
+<tr><td><strong>Neutron stars and matter</strong></td><td>A relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations; TOV stars, their oscillation, migration and collapse from run files. Maxwell is built in; your own matter plugs in through the <code>Matter</code> trait, on the processor and the GPU.</td><td>Maxwell 0.1; fluid 0.3; on the GPU 0.4</td><td>Higher-order fluid numerics, nuclear equations of state, magnetohydrodynamics, neutrino transport.</td></tr>
+<tr><td><strong>Waves and measurements</strong></td><td>&Psi;<sub>4</sub> on spheres with the radiated energy and angular momentum; ADM and Komar integrals; the Hamiltonian and momentum constraints, with the matter as their source.</td><td>0.1</td><td>Every (l, m) mode at several radii, extrapolation to infinity and the strain are on the main branch (0.6): the head-on collision extrapolates to 5.6&ndash;5.9&middot;10<sup>&minus;4</sup> M radiated. Then the comparison with catalogue waveforms.</td></tr>
+<tr><td><strong>Initial data</strong></td><td>Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures; TOV stars; analytic data.</td><td>0.1</td><td>A general elliptic solver for spinning black holes, boson stars and superposed objects.</td></tr>
+<tr><td><strong>GPUs</strong></td><td>The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result equal to the processor&rsquo;s bit for bit; 30 models tested, consumer to data centre (<a href="gpus.html">supported GPUs</a>).</td><td>NVIDIA 0.1; AMD 0.3</td><td>Several GPUs in one machine, then several machines.</td></tr>
+<tr><td><strong>Running</strong></td><td>TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines.</td><td>0.1; HDF5 0.2; run farm 0.5</td><td>3D output for ParaView and VisIt, a Python interface.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:capabilities -->
+
+<h2 id="comparison">Among the established codes</h2>
+<p>The established packages are far ahead in what they can simulate. What is different here is a modern language, GPU support designed in from the start, and bit-level verification.</p>
+<!-- gen:comparison -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
+<tbody>
+<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
+<tr><td>Method</td><td>Z4c and CCZ4, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
+<tr><td>Black holes</td><td>Punctures, horizons, head-on collisions; orbiting pairs in development</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Mesh refinement</td><td>Nested and moving boxes, on the processor and the GPU; adaptive in development</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+<tr><td>Matter</td><td>Perfect fluid, Maxwell, your own matter</td><td>Many modules (fluids, MHD, neutrinos)</td><td>Fluids, MHD</td><td>Scalar and vector fields</td></tr>
+<tr><td>GPU</td><td>The whole evolution on one NVIDIA or AMD card, bit for bit, also beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
+<tr><td>Clusters</td><td>Not yet; independent runs on several machines with <code>nr-farm</code></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Main focus</td><td>Verification to the last bit, hardware anyone can buy, open studies</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
+<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:comparison -->
+<p class="small">From the projects&rsquo; public documentation as of December 2026; corrections are welcome. A table mapping this package&rsquo;s names to the Einstein Toolkit&rsquo;s is in the guide, <a href="docs/conventions.html">Units, conventions and names</a>.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="get-started.html"><small>&larr; Previous</small>Get started</a>
+	<a class="next" href="gpus.html"><small>Next &rarr;</small>Supported GPUs</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="releases.html#cite">How to cite</a></li>
+					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
