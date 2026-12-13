@@ -23,6 +23,14 @@ inside those markers):
 
 Everything else on a page is written once, on that page; other pages link to it.
 
+## A new study
+
+Each study lives in `studies/<name>/` with its own pages (at least an overview, Results and Log) and a card in
+`data/studies.json`. Its Results page ends with a section **"What we learned, and how the software changed"**
+(see `studies/unstable-star-collapse/results.html`) when, and only when, the study led to changes in the
+software: the lessons, and the fixes and features it brought. A study that changed nothing in the software
+leaves the section out.
+
 ## Deploying
 
 ```sh
