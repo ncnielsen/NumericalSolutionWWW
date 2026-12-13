@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide, chapter 10 of 15</div>
+		<div class="kicker">User guide for 0.5.0, chapter 10 of 15</div>
 		<h1>Design</h1>
 	</div>
 </section>
@@ -80,32 +80,34 @@ the error by the predicted factor.</p>
 <h2 id="numerical-methods"><a class="header" href="#numerical-methods">Numerical methods</a></h2>
 <ul>
 <li><strong>Formulation:</strong> Z4c (conformal variables χ, γ̃_ij, K̂, Ã_ij, Θ, Γ̃ⁱ), with constraint damping
-κ₁. The lapse is 1+log or harmonic; the shift is the Gamma driver, or frozen. All have
+κ₁. The lapse is 1+log or harmonic; the shift is the Gamma driver, harmonic, or frozen. All have
 advection terms, as the moving-puncture method needs.</li>
 <li><strong>Space:</strong> uniform Cartesian grids with 4th-order centred differences:
 <ul>
 <li>upwinded advection;</li>
 <li>6th-order Kreiss–Oliger dissipation;</li>
-<li>fixed mesh refinement as nested boxes (Berger–Oliger, on <code>main</code>).</li>
+<li>fixed mesh refinement as nested boxes (Berger–Oliger), boxes that follow the black holes, on the
+processor and the GPU.</li>
 </ul>
 </li>
 <li><strong>Time:</strong> the method of lines with classical RK4, or the low-storage 5-stage 4th-order scheme
 of Carpenter and Kennedy, which halves the memory.</li>
 <li><strong>Boundaries:</strong> periodic, or a Sommerfeld radiative condition with the NewRad correction.</li>
-<li><strong>Matter:</strong> coupled through its stress-energy (the <code>Matter</code> trait); Maxwell is built in.</li>
+<li><strong>Matter:</strong> coupled through its stress-energy (the <code>Matter</code> trait); built in: Maxwell, a scalar field and a relativistic perfect fluid.</li>
 <li><strong>Measurements:</strong>
 <ul>
 <li>Ψ₄ on spheres (Gauss–Legendre quadrature), radiated energy and angular momentum in the time
 domain and by fixed-frequency integration;</li>
 <li>ADM and Komar integrals;</li>
 <li>the Hamiltonian and momentum constraints;</li>
-<li>apparent horizons (on <code>main</code>).</li>
+<li>apparent horizons, including the common horizon of two black holes.</li>
 </ul>
 </li>
 </ul>
 <h2 id="architecture"><a class="header" href="#architecture">Architecture</a></h2>
 <pre><code>nr-run                         the program: run files, testbeds
-numerical-relativity-gpu       CUDA backend (kernels compiled at run time), out-of-core
+numerical-relativity-gpu       GPU backend, CUDA and HIP (kernels compiled at run time), out-of-core
+nr-farm                        runs many run files across machines (a coordinator and workers over SSH)
 numerical-relativity           grids, Z4c, matter, initial data, measurements, Simulation
 numerical-relativity-tensor    tensor algebra and curvature (independent)
 studies/&lt;name&gt;                 studies, each its own crate on top of the package
@@ -150,7 +152,7 @@ bit-for-bit regression check.</li>
 					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
 					<li><a href="../licence.html#cite">How to cite</a></li>
-					<li><a href="../about.html#open">Licences: MIT OR Apache-2.0</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
 				</ul>
 			</div>
 			<div>

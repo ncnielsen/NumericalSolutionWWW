@@ -34,26 +34,23 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>How the code is checked</h1>
-		<p class="lead">A new numerical-relativity code is worth using only if its results can be trusted. This page collects the evidence: automated tests, bit-for-bit agreement between CPU and GPU, the community benchmarks compared with published results, the black-hole tests, independent reviews, and what does not work. Last updated 11 December 2026.</p>
+		<p class="lead">A new numerical-relativity code is worth using only if its results can be trusted. This page collects the evidence, area by area as on the <a href="features.html">Features</a> tab: automated tests, the community benchmarks compared with published results, black holes, neutron stars, waves, bit-for-bit agreement between processor and GPU, independent reviews, and what does not work.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#gpu">CPU and GPU, bit for bit</a></li><li><a href="#benchmarks">Standard benchmarks</a></li><li><a href="#blackholes">Black-hole tests</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#benchmarks">Spacetime: the standard benchmarks</a></li><li><a href="#blackholes">Black holes and mesh refinement</a></li><li><a href="#stars">Neutron stars and matter</a></li><li><a href="#waves">Waves and measurements</a></li><li><a href="#gpu">GPUs: bit for bit</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tests">Automated tests</h2>
-<p><!-- gen:fact:tests_total -->179<!-- /gen:fact:tests_total --> tests run with <code>cargo test --release</code> (<!-- gen:fact:tests_tensor -->63<!-- /gen:fact:tests_tensor --> in the tensor library, <!-- gen:fact:tests_core -->80<!-- /gen:fact:tests_core --> in the core, <!-- gen:fact:tests_gpu -->14<!-- /gen:fact:tests_gpu --> on the GPU, <!-- gen:fact:tests_study -->22<!-- /gen:fact:tests_study --> in the pump study's crate); the GPU tests run where a CUDA device is found. They are of three kinds:</p>
+<p><!-- gen:fact:tests_total -->222<!-- /gen:fact:tests_total --> tests run with <code>cargo test --release</code> (<!-- gen:fact:tests_tensor -->63<!-- /gen:fact:tests_tensor --> in the tensor library, <!-- gen:fact:tests_core -->116<!-- /gen:fact:tests_core --> in the core, <!-- gen:fact:tests_gpu -->21<!-- /gen:fact:tests_gpu --> on the GPU, <!-- gen:fact:tests_study -->22<!-- /gen:fact:tests_study --> in the pump study's crate); on the main branch; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
 <ul>
-<li><strong>Exact solutions and convergence.</strong> Gravitational and electromagnetic plane waves, the Teukolsky quadrupole wave and the gauge wave converge at the scheme's 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>; a user-written scalar field reproduces the exact spherical wave.</li>
+<li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the sections below list them by area.</li>
 <li><strong>Bit for bit.</strong> A run stopped at a checkpoint and resumed equals the straight run; the pump runners rebuilt on the public interface reproduce earlier results byte for byte; a one-point-wide benchmark channel equals the line of a full cube.</li>
 <li><strong>Robustness.</strong> Damaged or mismatched checkpoints are refused, a blown-up state is never written, run files round-trip and convert losslessly.</li>
 </ul>
 <p>The tests are listed in the guide, <a href="docs/validation.html">What the tests guarantee</a>.</p>
 
-<h2 id="gpu">CPU and GPU, bit for bit</h2>
-<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. Every GPU path equals the CPU code exactly, with zero differing values: Z4c, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres, in-core, with the low-storage integrator, and out-of-core beyond the card's memory. A test for each runs on the GPU machine. The same comparison has been run on <!-- gen:fact:gpu_models_tested -->30<!-- /gen:fact:gpu_models_tested --> graphics-card models: see <a href="gpus.html">Supported GPUs</a>.</p>
-
-<h2 id="benchmarks">Standard benchmarks</h2>
+<h2 id="benchmarks">Spacetime: the standard benchmarks</h2>
 <p>The community &ldquo;Apples with Apples&rdquo; testbeds (<a href="https://arxiv.org/abs/gr-qc/0305023">Alcubierre et al. 2004</a>): a periodic channel of 50&rho; points at &rho; = 1, 2, 4, run for 1000 crossing times, with Z4c and with CCZ4. Settings as in the comparison paper of <a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou (2018)</a>: dissipation &sigma; = 1 for the gauge waves and 0.05 for Gowdy, constraint damping &kappa; = 1, Courant factor 0.25. &ldquo;Error&rdquo; is the error against the exact solution at t = 100 and t = 1000, for &rho; = 1 / 2 / 4.</p>
 <div class="table-responsive">
 <table class="data">
@@ -72,14 +69,37 @@
 </div>
 <p><strong>Reading.</strong> Every gauge-wave test passes in both formulations and converges at 4th order; the weak waves keep 4th order over all 1000 crossing times. In the strong waves a slowly growing part of the error shrinks less than 16-fold between &rho; = 2 and 4 at late times: a growing mode of the equations themselves in harmonic slicing (<a href="https://arxiv.org/abs/gr-qc/0511154">Babiuc, Szil&aacute;gyi &amp; Winicour 2006</a>), seeded below the truncation error. Unlike in the comparison paper, damped Z4c also passes the strong gauge wave at &rho; &ge; 2. The dissipation decides it: with weak dissipation (&sigma; = 0.02) the strong gauge wave fails with Z4c, as for other Z4c codes. The collapsing Gowdy test converges at 4th order to the end; the expanding one fails, as it does for every scheme in the literature. With the puncture gauge (1+log slicing) the gauge waves keep small constraints but the lapse collapses uniformly, a property of that slicing on this spacetime. CCZ4 is checked two ways: where the constraints of the underlying Z4 system hold it gives the Z4c right-hand side to 10<sup>&minus;17</sup>, and it damps those constraints at exactly the rates of the damped Z4 equations. Runs: <code>benchmarks/runs/testbeds/</code>; how to run them: <a href="docs/benchmarks.html">guide</a>.</p>
 
-<h2 id="blackholes">Black-hole tests</h2>
-<p><span class="pill wip">In development</span> on the main branch, not yet in a release:</p>
+<!-- gen:verification_areas -->
+<h2 id="blackholes">Black holes and mesh refinement</h2>
 <ul>
-<li><strong>Initial data.</strong> Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures; the Komar angular momentum of a spinning puncture equals its spin to five digits.</li>
-<li><strong>Horizon finder.</strong> Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order.</li>
-<li><strong>Mesh refinement.</strong> A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order.</li>
-<li><strong>Single black hole.</strong> Evolved stably to t = 40M with the moving-puncture gauge on three refinement levels (8 points per M); the horizon settles; its mass drifts by 1% at this resolution. A run at twice the resolution is under way to show the drift converges away.</li>
+<li><strong>Initial data.</strong> Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures; the Komar angular momentum of a spinning puncture equals its spin to five digits. <small class="muted">(since 0.2)</small></li>
+<li><strong>Horizon finder.</strong> Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order. <small class="muted">(since 0.2)</small></li>
+<li><strong>Mesh refinement.</strong> A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order. <small class="muted">(since 0.2)</small></li>
+<li><strong>Single black hole.</strong> Stable with the moving-puncture gauge on nested boxes; the error of the horizon mass up to t = 14M falls from 6.7&times;10<sup>&minus;4</sup> at M/8 to 6&times;10<sup>&minus;5</sup> at M/16, near 4th order. Later the mass drifts slowly (see the limits below). <small class="muted">(since 0.2)</small></li>
+<li><strong>Head-on collision.</strong> Two equal black holes from rest: the common horizon appears at t = 6M and settles to an irreducible mass of 0.9987 against 1 &minus; E<sub>rad</sub> = 0.9991; the radiated energy at R = 10, 9.1&times;10<sup>&minus;4</sup> M, is within the published range for such collisions (Anninos et al. 1995). <small class="muted">(since 0.2)</small></li>
+<li><strong>On the GPU.</strong> Mesh refinement, boxes that follow the black holes and every observer give the processor&rsquo;s results bit for bit. <small class="muted">(since 0.5)</small></li>
+<li><strong>Chains of boxes.</strong> One chain of refinement boxes per black hole, merged when they meet; two boxes against a uniform grid converge at order 3.2. <span class="pill wip">on the main branch, for 0.6</span></li>
+<li><strong>A first orbiting binary.</strong> An equal-mass binary through merger and ringdown on the GPU: the final black hole&rsquo;s spin 0.6875 against the reference 0.6865 (Scheel et al. 2009), its mass 0.8% high at this resolution; mass and radiated energy balance to 0.1%. A resolution series is running. <span class="pill wip">on the main branch, for 0.6</span></li>
 </ul>
+
+<h2 id="stars">Neutron stars and matter</h2>
+<ul>
+<li><strong>Shock tube.</strong> The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller against its exact solution (shell velocity 0.719 on a coarse grid, exact 0.7139903); a flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>. <small class="muted">(since 0.3)</small></li>
+<li><strong>A star in equilibrium.</strong> With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>; coupled to Einstein&rsquo;s equations its drift to t = 20 falls from 3.2% to 1.8% and 1.24% as the grid is refined (below first order: the star&rsquo;s surface limits it). <small class="muted">(since 0.3)</small></li>
+<li><strong>Oscillation frequencies.</strong> The radial F-mode, with the spacetime fixed and coupled, within 1% of the published mode calculations at the finest grids; CCZ4 agrees with Z4c. <small class="muted">(since 0.3)</small></li>
+<li><strong>On the GPU.</strong> The fluid, alone or coupled to Z4c, gives the processor&rsquo;s results bit for bit on NVIDIA and AMD cards. <small class="muted">(since 0.4)</small></li>
+<li><strong>Your own matter.</strong> A user-written scalar field reproduces the exact spherical wave; Maxwell&rsquo;s plane waves converge at 4th order. <small class="muted">(since 0.1)</small></li>
+</ul>
+
+<h2 id="waves">Waves and measurements</h2>
+<ul>
+<li><strong>Exact waves.</strong> Gravitational plane waves and the Teukolsky quadrupole wave converge at the scheme&rsquo;s 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>. <small class="muted">(since 0.1)</small></li>
+<li><strong>Waveforms at infinity.</strong> Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity: the head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, against 5.56&times;10<sup>&minus;4</sup> M published for a larger initial separation. <span class="pill wip">on the main branch, for 0.6</span></li>
+</ul>
+<!-- /gen:verification_areas -->
+
+<h2 id="gpu">GPUs: bit for bit</h2>
+<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. Every GPU path equals the CPU code exactly, with zero differing values: Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres, in-core, with the low-storage integrator, and out-of-core beyond the card's memory. A test for each runs on the GPU machine. The same comparison has been run on <!-- gen:fact:gpu_models_tested -->30<!-- /gen:fact:gpu_models_tested --> graphics-card models: see <a href="gpus.html">Supported GPUs</a>.</p>
 
 <h2 id="reviews">Independent reviews</h2>
 <p>A second AI model, Claude Fable, reviewed the analysis of the pump study and the whole project independently on 10 December 2026. Its findings, and what was done about each, are in the repository: <a href="https://github.com/ncnielsen/tensor/blob/main/REVIEW_fable.md">analysis review</a>, <a href="https://github.com/ncnielsen/tensor/blob/main/REVIEW_project_fable.md">project review</a>. Among them: a sign error in the spin-weighted harmonics (fixed and tested), a constraint monitor that was missing (added), and checkpoints that could resume under a different configuration (now refused). A review by human experts is welcome; see <a href="about.html#contact">contact</a>.</p>
@@ -87,7 +107,9 @@
 <h2 id="limits">Known failures and limits</h2>
 <ul>
 <li>The strong gauge wave in harmonic slicing needs strong dissipation: with the testbeds&rsquo; minimal settings it fails with Z4c, as for other Z4c codes; with the comparison paper&rsquo;s settings it passes with CCZ4 and, at the two finer resolutions, with Z4c (CPU and GPU, bit for bit).</li>
-<li>No black holes, mesh refinement or several GPUs in the released version; see the <a href="roadmap.html">roadmap</a>.</li>
+<li>The expanding Gowdy test crashes at t = 20, as it does for every scheme in the literature (at about t = 30).</li>
+<li>Black holes on nested boxes lose horizon mass slowly after t &asymp; 20M (0.5% by t = 60M in the head-on collision); the outer boundary is the suspected cause, and a larger-box test is open.</li>
+<li>Not yet: one run across several GPUs, adaptive refinement, fluids on refined grids; see the <a href="roadmap.html">roadmap</a>.</li>
 <li>On different operating systems results agree to round-off, not bit for bit: the system&rsquo;s maths library (sin, exp, &hellip; in the initial data) can round the last bit differently, so Linux and Windows can differ in the 16th&ndash;17th significant digit. On one platform, and between CPU and GPU, results are identical bit for bit.</li>
 <li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. GPU results do not depend on the thread count.</li>
 </ul>
@@ -121,7 +143,7 @@
 					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
 					<li><a href="licence.html#cite">How to cite</a></li>
-					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
+					<li><a href="licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
 				</ul>
 			</div>
 			<div>

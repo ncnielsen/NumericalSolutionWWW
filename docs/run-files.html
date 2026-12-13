@@ -32,20 +32,18 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide, chapter 3 of 15</div>
+		<div class="kicker">User guide for 0.5.0, chapter 3 of 15</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#pump-the-light-pulses">[pump]: the light pulses</a></li><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#older-run-files">Older run files</a></li><li><a href="#format-2">Format 2</a></li><li><a href="#format-versions">Format versions</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#pump-the-light-pulses">[pump]: the light pulses</a></li><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#older-run-files">Older run files</a></li><li><a href="#format-2">Format 2</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p><strong>Two formats.</strong> Format 2 describes any evolution the package can do (grids and refinement
-levels, black holes, neutron stars, observers, one HDF5 output file); see <a href="#format-2">Format 2</a>
-below. Format 1, described first, is the spacetime-pumping study’s format: <code>nr-run</code> reads it when built with
-the <code>pump</code> feature (<code>cargo install nr-run --features pump</code>). Format 1 is <strong>frozen</strong>: it keeps working for
-reproducing the study, but gets no new features; new runs use format 2. See <a href="#format-versions">Format versions</a>.</p>
+levels, black holes, neutron stars, observers, one HDF5 output file); see <a href="#format-2">Format 2</a> below.
+Format 1, described first, is the spacetime-pumping study’s format.</p>
 </blockquote>
 <p>A run file is TOML with <code>format = 1</code> and five sections. Units: G = c = 1, so lengths and
 times are in the same unit L (for example, L = 1 m). Defaults are the baseline protocol of
@@ -154,12 +152,9 @@ centre = [0.0, 0.0, 0.0] # all levels are centred here
 boundary = "radiative"   # or "periodic" (one level only)
 follow = 1               # optional: refined boxes follow puncture 1, or "mean" (the punctures' mean)
 follow_from = 1          # refined levels from this one on move (1 = every refined level; the coarsest never moves)
-# or, for several black holes: one chain of boxes per puncture (instead of follow)
-# chains_from = 2        # levels from this one on hold one box per puncture, each following it
-# chain_points = 33      # points per side of those boxes (default: points)
 
 [initial_data]
-kind = "punctures"       # "flat" or "punctures"
+kind = "punctures"       # "flat", "punctures" or "tov" (a neutron star, below)
 [[initial_data.puncture]]
 mass = 0.5
 position = [0.0625, 0.0625, 1.0]   # not on a grid point of any level
@@ -193,34 +188,38 @@ r0 = 0.55                # start radius / 1.3
 <tbody>
 <tr><td><code>constraints</code></td><td><code>level</code> (finest), <code>r_in</code> (0), <code>r_out</code> (0.8 × the level’s half-width)</td><td>t, H_rms, M_rms</td></tr>
 <tr><td><code>adm</code></td><td><code>radius</code> (0.8 × the coarsest half-width), <code>n_theta</code> (16)</td><td>t, M_ADM, J_z</td></tr>
-<tr><td><code>horizon</code></td><td><code>puncture</code> or the centre, <code>level</code> (finest), <code>r0</code> (1.0), <code>l_max</code> (6)</td><td>t, M_irr, mean_radius, residual, J_x, J_y, J_z (quasi-local angular momentum), M_H (Christodoulou mass), chi (dimensionless spin)</td></tr>
+<tr><td><code>horizon</code></td><td><code>puncture</code> or the centre, <code>level</code> (finest), <code>r0</code> (1.0), <code>l_max</code> (6)</td><td>t, M_irr, mean_radius, residual; in a star run also rest_mass_outside</td></tr>
 <tr><td><code>track</code></td><td>—</td><td>t, x, y, z of each puncture (moved along −β)</td></tr>
 <tr><td><code>psi4</code></td><td><code>radius</code> (0.8 × the coarsest half-width), <code>n_theta</code> (12)</td><td>t, |ψ₄₂₀|, |ψ₄₂₂|, E_rad</td></tr>
-<tr><td><code>waves</code></td><td><code>radii</code> ([0.8 × the coarsest half-width]), <code>l_max</code> (4), <code>n_theta</code> (2 l_max + 4)</td><td>t, then <code>r&lt;R&gt;_l&lt;l&gt;m&lt;m&gt;_re</code> / <code>_im</code> for every radius and mode: the Ψ₄ modes, each sphere on the finest level that holds it</td></tr>
+<tr><td><code>fluid</code></td><td>— (star runs)</td><td>t, rho_c, rho_max, rest_mass, alpha_c</td></tr>
 </tbody>
 </table></div>
 </div>
+<p><strong>A neutron star</strong> (<code>kind = "tov"</code>, one level): a polytropic TOV star p = K ρ^Γ, evolved as a Γ-law perfect
+fluid; see <a href="fluids.html">Neutron stars</a>.</p>
+<pre><code class="language-toml">[initial_data]
+kind = "tov"
+k = 100.0
+gamma = 2.0
+rho_c = 1.28e-3
+rho_atm = 1e-10          # the atmosphere's density
+pressure_factor = 1.0    # the initial pressure times this (e.g. 0.995: a perturbation that starts a collapse)
+velocity = 0.0           # a radial velocity a·r/R inside the star (R its isotropic radius); a &lt; 0 inward
+
+[evolution]
+cowling = false          # true: the spacetime stays fixed, only the fluid evolves
+</code></pre>
+<p><strong>Other <code>[gauge]</code> keys:</strong> <code>kappa2</code> (0) for constraint damping, and <code>scheme</code> = <code>"z4c"</code> (default), <code>"ccz4"</code> or
+<code>"z4cc"</code>, as in the <a href="benchmarks.html">benchmarks</a>.</p>
 <p>A <code>horizon</code> observer without <code>puncture</code> in a run with two or more punctures searches for the <strong>common
 horizon</strong>: from the last surface found (also across a resume) or from ellipsoids along the punctures’ axis.
 Times before it forms give NaN; a surface whose expansion is far from zero anywhere is rejected, not reported.</p>
 <p><strong>Moving boxes.</strong> With <code>follow</code>, the refined boxes move in whole cells of their parent to stay centred on the
 puncture (as tracked by <code>track</code>); <code>nr-run check</code> and the run stop with an error, not a crash, if a moved box
 would leave its parent.</p>
-<p><strong>Chains of boxes.</strong> With <code>chains_from = k</code>, the levels from k on (k = 1 is the first refined level) hold one
-box per puncture, centred on it and following it; the coarser levels stay single boxes centred on <code>centre</code>. When
-two boxes of a level would overlap, as the black holes approach, they are merged into one box covering both (the
-log says when), and their finer boxes merge in turn once they meet. A <code>horizon</code> observer with <code>puncture</code> searches
-in that puncture’s box; without <code>puncture</code>, the common horizon is searched in a box holding every puncture, i.e.
-once the boxes have merged.</p>
 <p><strong>GPU.</strong> <code>device = "gpu"</code> runs flat, puncture and TOV runs (refined or not) on the graphics card, CUDA or HIP.
 Every observer, checkpoint and resume gives the processor’s results to the last bit. A study’s own kinds run
 on the processor.</p>
-<p><strong>Waveforms.</strong> <code>nr-run waves FILE.h5 --mass M [--order 2] [--omega0 W] [--out FILE.csv]</code> analyses a <code>waves</code>
-series: the radiated energy and angular momentum at each radius, the modes extrapolated to infinity in retarded
-time (a fit in 1/R of the given order across the radii; use radii spread over a factor of two or more), and with
-<code>--out</code> a CSV of R ψ_lm and the strain R h_lm at infinity. The cut-off ω₀ of the fixed-frequency integration should
-be below the signal’s lowest frequency (default: a quarter of the (2,2) mode’s mean frequency; for a head-on
-collision, where only m = 0 radiates, give it).</p>
 <p><code>levels</code> and <code>observe.level</code> count from 1 (the coarsest). <code>nr-run check</code> refuses a file whose
 horizon search cannot fit its level, or a puncture on a grid point.</p>
 <p><strong>Output:</strong> one HDF5 file, <code>&lt;name&gt;.h5</code>:</p>
@@ -232,23 +231,6 @@ horizon search cannot fit its level, or a puncture on a grid point.</p>
 <p><strong>Checkpoints:</strong> a checkpoint is written every 15 minutes to <code>checkpoints/&lt;name&gt;.ckpt</code> in the output
 folder, with the previous one kept. Running the same command again resumes from it, and the result
 equals an uninterrupted run bit for bit. A checkpoint written by a different run file is refused.</p>
-<p>For now format 2 runs on the CPU.</p>
-<h2 id="format-versions"><a class="header" href="#format-versions">Format versions</a></h2>
-<p>Every run file states its format (<code>format = 2</code>), and a reader refuses formats it does not know. The policy for
-changes:</p>
-<ul>
-<li><strong>Old files keep working.</strong> When a new format N appears, each release ships an upgrade step from N − 1 to N.
-An older file is upgraded in memory when it is read, step by step, so a file written for any earlier format
-still runs; only the newest format has a runner.</li>
-<li><strong><code>nr-run convert</code></strong> writes the upgraded file next to the old one, so it can be edited in the new format.</li>
-<li><strong>The repository moves first.</strong> A release that introduces format N converts the repository’s own run files,
-and a test checks that every run file in the repository parses with the current reader.</li>
-<li><strong>Results are not rewritten.</strong> The copy of a run file stored with its results records what actually ran and
-stays in the format it was run with.</li>
-<li><strong>Format 1 is frozen.</strong> The spacetime-pumping study’s format is kept as it is, read by the study’s crate
-(<code>nr-run --features pump</code>), for reproducing the published results. Whether to move the study to format 2 is
-decided after its production runs end.</li>
-</ul>
 		</div>
 	</div>
 </div>
@@ -272,7 +254,7 @@ decided after its production runs end.</li>
 					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
 					<li><a href="../licence.html#cite">How to cite</a></li>
-					<li><a href="../about.html#open">Licences: MIT OR Apache-2.0</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
 				</ul>
 			</div>
 			<div>

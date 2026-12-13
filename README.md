@@ -12,12 +12,13 @@ inside those markers):
 | Information | Single source |
 |---|---|
 | `<head>` links, navigation, footer | `partials/head.html`, `header.html`, `footer.html` |
-| Version, test counts | `data/facts.json`, written by `build/facts.py` from the code repository |
-| Features (Package list, Home cards) | `data/features.json` |
-| Roadmap steps and status (Roadmap table, Package status, comparison cells) | `data/roadmap.json` |
+| Version, test counts, releases and commit counts | `data/facts.json`, written by `build/facts.py` from the code repository |
+| What the package does (Features table, Comparison, Home cards) | `data/capabilities.json` |
+| Roadmap steps and status (Roadmap table, comparison cells) | `data/roadmap.json` |
 | News and history (Home, Roadmap) | `data/news.json` |
-| Releases (Package page) | `CHANGELOG.md` in the code repository |
-| The user guide (`docs/`) | `docs/guide/` in the code repository, built by its `site_build.py` |
+| Releases (Releases tab) | `CHANGELOG.md` in the code repository |
+| The version under way (Releases tab, Roadmap versions) | `data/versions.json` (status "In progress") |
+| The user guide (`docs/`) | `docs/guide/` of the latest release: branch `guide-release` of the code repository, in the worktree `../tensor-guide`, built by main's `site_build.py` (documentation fixes go on that branch and are merged into main) |
 | Study results and log | the study's own `results.html` / `progress.html` (`studies/<name>/`); other pages link to them |
 
 Everything else on a page is written once, on that page; other pages link to it.
