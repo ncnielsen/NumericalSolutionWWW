@@ -34,18 +34,31 @@
 	<div class="wrap">
 		<div class="kicker">About</div>
 		<h1>About Numerical Solution</h1>
-		<p class="lead">Who does the work, the principles we work by, and how to get involved. The programme itself has <a href="roadmap.html">its own page</a>.</p>
+		<p class="lead">The mission, who does the work, the principles we work by, and how to get in touch. The steps ahead are on the <a href="roadmap.html">roadmap</a>.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#authorship">Who does the work</a></li><li><a href="#principles">Principles</a></li><li><a href="#open">Free and open source</a></li><li><a href="#contact">Contact</a></li></ol></aside>
 		<div class="content prose">
+<h2 id="mission">Mission</h2>
+<p>Open tools for simulating spacetime on hardware anyone can buy, verified to the last bit, and used to answer concrete questions about gravity. The work has four parts, each building on the one before, and follows current research, not only established methods.</p>
+<div class="cards two">
+	<div class="card"><h3>1. Tensor calculus and differentiation</h3><p>Coordinate-independent mathematics: tensors, curvature, and exact derivatives by automatic differentiation. Released as <a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a>.</p></div>
+	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>Evolution of Einstein&rsquo;s equations with matter: black holes, neutron stars and fields, mesh refinement, horizons and gravitational waves. Released as the <a href="software.html">numerical-relativity package</a>; what comes next is on the <a href="roadmap.html">roadmap</a>.</p></div>
+	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, also beyond its memory, and a run farm spreads independent runs over the machines at hand. Next: one run across several GPUs, then several machines.</p></div>
+	<div class="card accent"><h3>4. Studies</h3><p>Concrete scientific questions, answered with the tools above. They set the requirements, and studies in different fields (black holes, neutron stars, fields) show by results rather than claims what the package can do.</p></div>
+</div>
+
+<h3 id="hardware">Why commodity hardware</h3>
+<p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card does tens of trillions of operations per second and costs as much as a laptop. Building for such hardware from the start, and scaling out across ordinary machines when one is not enough, lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
+<p>GPU support is therefore a design choice, not an add-on: the same run file runs on the processor or the graphics card, and every GPU result is checked against the processor code to the last bit.</p>
+
 <h2 id="authorship">Who does the work</h2>
 <p>The project is led by <strong>Niels Christian Nielsen</strong>, together with the AI assistant <strong>Claude</strong> (Anthropic), working in Claude Code since March 2026.</p>
 <div class="cards two">
 	<div class="card"><h3>The author</h3><p>Conceived the project and its central question, sets the direction and the priorities, makes the scientific and design decisions, wrote the automatic-differentiation project the tensor library grew from, provides and runs the compute machines, and is responsible for the content.</p></div>
-	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and five releases on crates.io: 390 of 438 commits by 13 December 2026); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
+	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and <!-- gen:fact:releases_published -->7<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->401<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->450<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
 </div>
 <p>This division of labour is why the project moves as fast as it does: work that would have taken one person years took months. Every result can be reproduced from the repository, and the tests record what was checked.</p>
 
@@ -62,7 +75,7 @@
 <h2 id="open">Free and open source</h2>
 <div class="table-responsive">
 	<table class="data">
-		<thead><tr><th>Tool</th><th>Why we use it</th><th>License</th></tr></thead>
+		<thead><tr><th>Tool</th><th>Why we use it</th><th>Licence</th></tr></thead>
 		<tbody>
 			<tr><td><strong>GNU/Linux</strong> (Debian family)</td><td>Full control of the operating system, without binding ourselves to commercial or political interests.</td><td>GPL (kernel GPLv2, GNU tools GPLv3), Debian Free Software Guidelines</td></tr>
 			<tr><td><strong>Rust</strong></td><td>High performance with abstractions at little cost, memory safety through the borrow checker, and good support for a functional style that suits scientific computing.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
@@ -101,7 +114,7 @@
 					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
 					<li><a href="licence.html#cite">How to cite</a></li>
-					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
+					<li><a href="licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
 				</ul>
 			</div>
 			<div>

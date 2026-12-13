@@ -6,11 +6,12 @@
 Single sources:
   partials/head.html, header.html, footer.html   the shared <head> links, navigation and footer
   data/facts.json      version and test counts (written by build/facts.py from the code repository)
-  data/features.json   the package's features: long form (Package page) and card form (Home)
-  data/roadmap.json    the roadmap steps and their status (Roadmap table, Package status)
+  data/verification.json   the Verification page's sections by area
+  data/capabilities.json   what the package does: Features tab (table), Comparison (short), Home (cards)
+  data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
-  ../tensor/CHANGELOG.md   releases (Package page)
-  ../tensor/gpu/devices.json   supported and tested GPUs (Package page)
+  ../tensor/CHANGELOG.md   releases (Software pages)
+  ../tensor/gpu/devices.json   supported and tested GPUs (Software pages)
 
 In the pages, generated parts sit between <!-- gen:NAME --> and <!-- /gen:NAME --> and are
 rewritten on every build; everything else is hand-written. --check rewrites nothing and exits 1
@@ -181,17 +182,16 @@ def devices():
 
 
 def render(name, prefix, facts):
-    feats, steps, news = load("features.json"), load("roadmap.json"), load("news.json")
+    steps, news = load("roadmap.json"), load("news.json")
     if name == "head":
         # the stylesheet's address carries a fingerprint of its content, so browsers fetch every new version
         import hashlib
         v = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:10]
         return partial("head.html").replace("assets/site.css", f"assets/site.css?v={v}").replace("{{prefix}}", prefix)
     if name == "features_cards":
-        cards = "".join(f'\t\t\t<div class="card"><h3>{f["card"]["title"]}</h3><p>{f["card"]["text"]}</p></div>\n' for f in feats if "card" in f)
+        # Home: the card form of data/capabilities.json (the Features tab's table is the long form)
+        cards = "".join(f'\t\t\t<div class="card"><h3>{c["card"]["title"]}</h3><p>{c["card"]["text"]}</p></div>\n' for c in load("capabilities.json") if "card" in c)
         return '<div class="cards three">\n' + cards + "\t\t</div>"
-    if name == "features_list":
-        return "<ul>\n" + "".join(f'<li><strong>{f["name"]}:</strong> {f["long"]}</li>\n' for f in feats if "long" in f) + "</ul>"
     if name == "roadmap_table":
         rows = "".join(f'<tr><td>{s["step"]}</td><td>{s["what"]}</td><td><span class="pill {s["pill"]}">{s["status"]}</span></td></tr>\n' for s in steps)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Step</th><th>What it adds</th>'
@@ -221,6 +221,27 @@ def render(name, prefix, facts):
         return releases(1)
     if name == "releases_all":
         return releases(None)
+    if name == "verification_areas":
+        # data/verification.json: one section per area; items newer than the release are marked as on main
+        released = tuple(int(x) for x in facts["version"].split(".")[:2])
+        out = ""
+        for a in load("verification.json")["areas"]:
+            li = ""
+            for it in a["items"]:
+                v = tuple(int(x) for x in it["since"].split("."))
+                tag = (f' <span class="pill wip">on the main branch, for {it["since"]}</span>' if v > released
+                       else f' <small class="muted">(since {it["since"]})</small>')
+                li += f'<li><strong>{it["title"]}.</strong> {it["text"]}{tag}</li>\n'
+            out += f'<h2 id="{a["id"]}">{a["title"]}</h2>\n<ul>\n{li}</ul>\n\n'
+        return out.rstrip("\n")
+    if name == "release_next":
+        # the version under way (data/versions.json): what the main branch adds before its release
+        v = next((v for v in load("versions.json") if v["status"] == "In progress"), None)
+        if v is None:
+            return "<p>Nothing is under way between releases at the moment.</p>"
+        return (f'<p><strong>{v["version"]}, {v["theme"].lower()}</strong> (in progress on the main branch, not yet on crates.io): '
+                f'{v["adds"][0].lower() + v["adds"][1:]} The guide describes the latest release; the details of every change are in the '
+                '<a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
     if name == "study_cards":
         return study_cards()
     if name == "capabilities":
