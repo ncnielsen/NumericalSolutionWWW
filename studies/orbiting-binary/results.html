@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Results — Orbiting binary study — Numerical Solution</title>
+	<meta name="description" content="Study 3 results: an equal-mass binary's final mass and spin, radiated energy and waveform against published results.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=3e0c138d4e">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Orbiting binary study, part 2 of 3</div>
+		<h1>Results</h1>
+		<p class="lead">The final black hole, the radiation and the waveform at three resolutions, against the paper and the catalogue; and what the study changed in the software. Last updated 13 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Orbiting binary study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Orbiting binary</span>
+		<a href="index.html"><span class="num">1</span>Overview</a>
+		<a href="results.html" aria-current="page"><span class="num">2</span>Results</a>
+		<a href="progress.html"><span class="num">3</span>Log</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#summary">The findings</a></li><li><a href="#remnant">The final black hole</a></li><li><a href="#radiation">Radiation and balance</a></li><li><a href="#waveform">The waveform</a></li><li><a href="#merger">The merger time</a></li><li><a href="#lessons">What we learned</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="summary">The findings</h2>
+<ul><li><strong>The final black hole agrees with the catalogue:</strong> mass 0.9515 against 0.9516, spin 0.6875 against 0.6864 (0.16%).</li><li><strong>The results converge</strong> with resolution, at a high order where they can be measured.</li><li><strong>The gravitational wave's peak</strong> agrees with the catalogue to 0.3% at the finest resolution.</li><li><strong>Open:</strong> the merger comes about 10 M (5%) later than in the paper, at every resolution.</li></ul>
+
+<h2 id="remnant">The final black hole</h2>
+<div class="table-responsive"><table class="data"><thead><tr><th></th><th>M/32</th><th>M/38</th><th>M/48</th><th>converged</th><th>reference</th></tr></thead><tbody>
+<tr><td>spin &chi;</td><td>0.68744</td><td>0.68759</td><td>0.68751</td><td>0.6875 &plusmn; 0.0001</td><td>0.6864 (SXS); 0.688 (paper)</td></tr>
+<tr><td>mass M<sub>H</sub>/M</td><td>0.95058</td><td>0.95107</td><td>0.95128</td><td>0.9515</td><td>0.9516 (SXS)</td></tr>
+</tbody></table></div>
+<p>M is the sum of the initial black holes' masses (1.01). The mass converges at an order of about five; its extrapolation agrees with the catalogue to 10<sup>&minus;4</sup>. The spin is measured on the common horizon with an approximate Killing vector; its mass quadrupole M<sub>2</sub> (Ashtekar et al. 2004) is &minus;0.380.</p>
+
+<h2 id="radiation">Radiation and balance</h2>
+<p>Radiated energy (all modes up to l = 4, extrapolated to infinity): 3.38%, 3.53% and 3.59% of M at the three resolutions, converging to about 3.62%; the paper reports about 3.5%. The final mass and the radiated energy add up to the initial ADM mass to 0.1%. The angular momentum does not balance as well: the final black hole's 0.635 plus the radiated 0.255 exceeds the initial 0.866 by 2.8%, which points at the radiated angular momentum, extrapolated from radii of only 30&ndash;50 M (to be checked with larger radii).</p>
+
+<h2 id="waveform">The waveform</h2>
+<p>The (2,2) mode of the strain, extrapolated to infinity, against SXS:BBH:1132 after aligning time and phase at the peak: the peak amplitude r|h<sub>22</sub>|/M is 0.3944 against 0.3934, and the mismatch over the last 150 M before and 80 M after the peak is 2.5&middot;10<sup>&minus;2</sup>, dominated by the late inspiral, where R1's short, slightly eccentric start differs from the catalogue's long quasi-circular inspiral. The runs end 250 M after the start, too early for a clean measurement of the ringdown frequency from the waveform extrapolated from 50 M: the next runs go to 300 M.</p>
+
+<h2 id="merger">The merger time</h2>
+<p>The peak of the (2,2) mode of &Psi;<sub>4</sub> at r = 40 comes at t = 213.6, 213.0 and 213.6 at the three resolutions, against 203.9 &plusmn; 0.2 in Brügmann et al. 2008 for the same initial data: about 10 M (5%) later, and independent of the resolution, with about 2.3 orbits before the merger against the paper's 1.8. Gauge, dissipation, the outer boundary and the definition of the merger time are the candidates; a run with larger refinement boxes to 300 M is under way. This is open: roadmap item 2g-b.</p>
+
+<h2 id="lessons">What we learned, and how the software changed</h2>
+<ul><li><strong>Initial data on refinement boxes were wrong.</strong> Each box solved the equation for the black holes' initial data on its own, with far-field boundary values of only its own source, so near a black hole the data depended on the box size. The first runs merged about 50 M too early, at every resolution &ndash; the clue was that larger boxes changed the result while finer grids did not. Fixed in 0.6: every box is solved with boundary values from its parent; a test now requires the same data for different box sizes (difference 7&middot;10<sup>&minus;6</sup>, before 6&middot;10<sup>&minus;4</sup>). This error was in the earlier releases.</li><li><strong>Uneven samples in the waveform analysis.</strong> When the time step does not divide the output interval, the samples are uneven, and <code>nr-run waves</code> overestimated the radiated energy (twice the value in one run). Fixed in 0.6: the samples are first resampled evenly.</li><li><strong>Check the configuration against the paper first.</strong> The first run used R1's parameters as remembered (4% too much momentum).</li><li><strong>Measure where the time goes.</strong> A new time-per-phase report showed that moving the refinement boxes took 28% of a run and the horizon diagnostics up to 46%. Moving the boxes on the GPU is done for 0.7; cheaper horizon diagnostics are under way.</li></ul>
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="index.html"><small>&larr; Previous</small>Overview</a>
+	<a class="next" href="progress.html"><small>Next &rarr;</small>Log</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>
