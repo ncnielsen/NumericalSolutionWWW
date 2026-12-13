@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Unstable neutron star, results — Numerical Solution</title>
+	<meta name="description" content="Results of study 2: the unstable star migrates when left alone and collapses to a black hole after a small inward kick; horizon mass, threshold, oscillation.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../../assets/site.css">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Package</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Unstable neutron star study, part 2 of 3</div>
+		<h1>Results</h1>
+		<p class="lead">What the runs show so far, at one resolution. The dated history is in <a href="progress.html">Progress</a>. Last updated 13 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Unstable neutron star study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Unstable neutron star</span>
+		<a href="index.html"><span class="num">1</span>Overview</a>
+		<a href="results.html" aria-current="page"><span class="num">2</span>Results</a>
+		<a href="progress.html"><span class="num">3</span>Progress</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#summary">The findings so far</a></li><li><a href="#migration">Migration</a></li><li><a href="#collapse">Collapse</a></li><li><a href="#lessons">What it taught the package</a></li><li><a href="#next">Next</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="summary">The findings so far</h2>
+<div class="callout">
+<p><strong>The unstable star does both things the theory predicts.</strong> Left alone, it migrates: it expands far
+beyond the stable star's size and then oscillates about the stable branch, the oscillation slowly dying out. Pushed
+inward by a small enough kick, it collapses: the lapse at its centre falls towards zero, an apparent horizon appears
+and grows to the star's mass, and almost all the matter falls in.</p>
+</div>
+<p>All runs at a grid spacing of 0.25 (the star's radius is 17 grid points), on the GPU, coupled to Z4c with 1+log
+slicing and a Gamma-driver shift. Results at one resolution are provisional; the convergence study comes next.</p>
+
+<h2 id="migration">Migration</h2>
+<figure class="diagram"><img src="img/migration_rho_c.svg" alt="Central density against time, logarithmic scale, for two box sizes. Both curves start at 8 thousandths, fall below 0.3 thousandths by time 130 to 170, then oscillate with decreasing amplitude around 0.7 to 1 thousandth, below a dashed line at 1.35 thousandths marking the stable star of the full rest mass." width="792" height="374" loading="lazy">
+<figcaption>Central density of the unstable star, disturbed only by the numerical error, in boxes of half-width 12 and 24.
+The dashed line is the stable star with the star's full rest mass; the star settles lower because part of its
+matter leaves the box.</figcaption></figure>
+<ul>
+<li>The star leaves its equilibrium at t &asymp; 30 and expands to a central density 25 times lower than at the start
+(3.1&middot;10<sup>&minus;4</sup> at t = 127 in the larger box), then oscillates. In the larger box the period settles
+at about 130 and the amplitude decays slowly: maxima of 2.60, 1.57, 1.35, 1.25, 1.18 and 1.15 &middot;10<sup>&minus;3</sup>.</li>
+<li>Matter thrown out at each bounce leaves the box: 11% of the rest mass through the boundary at r = 24, 27% at r = 12.
+The star then oscillates about the stable star of the matter that stayed: 1.368 of rest mass belongs on the stable
+branch to a central density of about 1.02&middot;10<sup>&minus;3</sup>.</li>
+<li>Whether the matter thrown out escapes for good is not measured yet.</li>
+</ul>
+
+<h2 id="collapse">Collapse</h2>
+<figure class="diagram"><img src="img/collapse.svg" alt="Left: central lapse against time for three inward kicks. For kick 0.003 the lapse rises from 0.27 to 0.62 by time 80 (migration); for kicks 0.006 and 0.010 it falls to about 0.04, at times 72 and 58. Right: horizon mass against time for the two collapsing runs, rising from 1.26 and 1.28 to 1.456, just above a dashed line at the star's mass 1.448." width="792" height="352" loading="lazy">
+<figcaption>Left: the lapse at the star's centre (the rate of its clocks in the simulation's time) after inward velocity
+kicks v = a&middot;r/R of three sizes a. Right: the mass of the apparent horizon in the two runs that collapse; the
+dashed line is the star's mass.</figcaption></figure>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>inward kick a</th><th>outcome</th><th>horizon appears</th><th>final horizon mass</th><th>matter outside</th></tr></thead>
+<tbody>
+<tr><td>0.001</td><td>migrates</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>0.003</td><td>migrates</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>0.006</td><td>collapses</td><td>t = 70</td><td>1.4557</td><td>0.1% of the rest mass</td></tr>
+<tr><td>0.010</td><td>collapses</td><td>t = 55</td><td>1.4565</td><td>0.03%</td></tr>
+</tbody></table></div>
+<ul>
+<li>The horizon grows from 1.26 to its final mass within about six time units; the final mass is 0.6% above the
+star's mass, 1.4476. Some excess is expected at this resolution; the convergence study will show how much is error.</li>
+<li>The threshold lies between kicks of 0.003 and 0.006: below it the numerical error's push towards expansion wins and the
+star migrates.</li>
+<li>Each collapse run ends a few time units after the horizon forms, when the matter deep inside the black hole can no
+longer be evolved. Nothing there can affect the outside, but following the black hole longer needs excision, the
+removal of its interior from the grid (on the <a href="../../roadmap.html">roadmap</a>).</li>
+</ul>
+
+<h2 id="lessons">What the study taught the package</h2>
+<ul>
+<li><strong>The box must be large.</strong> In a box only 1.7 beyond the star's surface, the outer boundary pushed the star
+outward so strongly that even a 5% pressure cut migrated.</li>
+<li><strong>A pressure cut is not a clean trigger for this star.</strong> It is so compact that its internal energy is
+80% of its rest mass at the centre: lowering the pressure at a fixed spacetime also removes gravitating energy, and
+here that wins. A radial velocity kick is the clean trigger.</li>
+<li><strong>Fixes:</strong> the star's initial data had a small error at the central point (now fixed); the constraint
+monitor ignored the fluid (now included); the fluid's surface and the interior of a collapse no longer stop a run.
+Run files gained a pressure factor, a velocity kick and a horizon search for stars.</li>
+</ul>
+
+<h2 id="next">Next</h2>
+<ul>
+<li>Resolution study: spacings 0.25 and 0.125 for the collapse (the box of half-width 12 fits one GPU at both).</li>
+<li>Comparison with the published collapse times, horizon masses and migration frequencies.</li>
+<li>Whether the matter thrown out during the migration escapes.</li>
+</ul>
+
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the package (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="index.html"><small>&larr; Previous</small>1. Overview</a>
+	<a class="next" href="progress.html"><small>Next &rarr;</small>3. Progress</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, with GPU support, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../../software.html#cite">How to cite</a></li>
+					<li><a href="../../about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>
