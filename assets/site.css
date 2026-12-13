@@ -518,12 +518,19 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 .log li { margin-bottom: .9rem; }
 
 /* ------------------------------------------------------------ study tags (studies.html) */
-.tag-filter { margin: 0 0 1.2rem; }
-.tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .45rem; }
-.tag-group-name { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); width: 6.5rem; }
-button.tag { font: inherit; font-size: .85rem; padding: .2rem .6rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-soft); cursor: pointer; }
-button.tag:hover { border-color: var(--navy-700); color: var(--navy-800); }
+.tag-filter { margin: 0 0 1.4rem; padding: .8rem 1rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-soft); font-size: .8rem; }
+.tag-filter-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .8rem; margin-bottom: .55rem; color: var(--ink-soft); }
+.tag-filter-head strong { color: var(--navy-800); font-size: .82rem; }
+.tag-hint { font-size: .75rem; }
+#tag-count { margin-left: auto; font-weight: 600; color: var(--navy-800); }
+.tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-bottom: .4rem; }
+.tag-group-name { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); width: 5.5rem; }
+button.tag, button.tag-clear { font: inherit; font-size: .76rem; line-height: 1.3; padding: .15rem .55rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-soft); cursor: pointer; }
+button.tag:hover, button.tag-clear:hover { border-color: var(--navy-700); color: var(--navy-800); }
 button.tag[aria-pressed="true"] { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
-.chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .6rem; }
-.chip { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; background: var(--paper-soft); border: 1px solid var(--line); color: var(--ink-soft); }
+button.tag[aria-pressed="true"]::before { content: "\2713\00a0"; }
+button.tag-clear { border-color: var(--orange-500); color: var(--orange-600, #b85c12); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin: .7rem 0 .6rem; padding-top: .55rem; border-top: 1px solid var(--line); }
+.chips-label { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); margin-right: .2rem; }
+.chip { font-size: .66rem; line-height: 1.3; padding: .05rem .45rem; border-radius: 999px; background: var(--paper-soft); border: 1px solid var(--line); color: var(--ink-soft); }
 a.card[hidden] { display: none; }
