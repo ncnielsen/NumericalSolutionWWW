@@ -72,6 +72,7 @@
 <tr><td>NVIDIA RTX PRO 6000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">10.9</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX A5000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">39.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX 4000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">41.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX A6000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">30.3</td><td>13 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA Other RTX A, Ada and PRO cards; Quadro</td><td>Maxwell to Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend</td></tr>
 <tr><td>AMD Radeon PRO W7000 series</td><td>RDNA3</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Cards on ROCm's support list</td></tr>
 </tbody>
@@ -109,7 +110,7 @@
 </tbody>
 </table>
 </div>
-<p>29 models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>
+<p>30 models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>
 <!-- /gen:devices -->
 <p>Testing a card yourself: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) in the <a href="https://github.com/ncnielsen/tensor">repository</a> runs every GPU test and the speed measurement and writes one log file; results for cards not yet in the table are welcome in the <a href="community.html">forum</a>. Back to <a href="software.html">the package</a>.</p>
 	</div>
