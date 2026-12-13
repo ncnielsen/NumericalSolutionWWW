@@ -40,9 +40,41 @@
 <section class="section">
 	<div class="wrap">
 		<h2 id="studies">Studies</h2>
-		<div class="cards two">
-			<a class="card" href="studies/unstable-star-collapse/index.html"><span class="kicker">Study 2 &middot; neutron stars and black holes &middot; under way</span><h3>Collapse and migration of an unstable neutron star</h3><p>A star past the maximum mass settles on a stable configuration or collapses to a black hole: how, how fast, and what black hole forms?</p><p class="muted"><strong>So far:</strong> left alone it migrates and oscillates; a small inward kick makes a black hole of the star's mass.</p><span class="more">Read the study &rarr;</span></a>
-		</div>
+		<p class="section-intro">Each study carries tags for its field, matter, methods, hardware and status; choose tags to show only the studies that have all of them.</p>
+<!-- gen:study_cards -->
+<div class="tag-filter" hidden>
+<div class="tag-group"><span class="tag-group-name">Field</span><button type="button" class="tag" data-tag="gravitational-waves" aria-pressed="false">Gravitational waves</button><button type="button" class="tag" data-tag="black-holes" aria-pressed="false">Black holes</button><button type="button" class="tag" data-tag="neutron-stars" aria-pressed="false">Neutron stars</button><button type="button" class="tag" data-tag="electromagnetism" aria-pressed="false">Electromagnetism</button></div>
+<div class="tag-group"><span class="tag-group-name">Matter</span><button type="button" class="tag" data-tag="maxwell" aria-pressed="false">Maxwell</button><button type="button" class="tag" data-tag="perfect-fluid" aria-pressed="false">Perfect fluid</button></div>
+<div class="tag-group"><span class="tag-group-name">Methods</span><button type="button" class="tag" data-tag="z4c" aria-pressed="false">Z4c</button><button type="button" class="tag" data-tag="linear-gravity" aria-pressed="false">Linear gravity</button><button type="button" class="tag" data-tag="horizons" aria-pressed="false">Horizons</button><button type="button" class="tag" data-tag="constraint-solved-data" aria-pressed="false">Constraint-solved data</button></div>
+<div class="tag-group"><span class="tag-group-name">Hardware</span><button type="button" class="tag" data-tag="gpu" aria-pressed="false">GPU</button><button type="button" class="tag" data-tag="processor" aria-pressed="false">Processor</button></div>
+<div class="tag-group"><span class="tag-group-name">Status</span><button type="button" class="tag" data-tag="under-way" aria-pressed="false">Under way</button></div>
+<p class="muted small" id="tag-count"></p>
+</div>
+<div class="cards two studies">
+	<a class="card" href="studies/unstable-star-collapse/index.html" data-tags="neutron-stars black-holes perfect-fluid z4c horizons gpu under-way"><span class="kicker">Study 2 &middot; neutron stars and black holes</span><h3>Collapse and migration of an unstable neutron star</h3><p>A star past the maximum mass settles on a stable configuration or collapses to a black hole: how, how fast, and what black hole forms?</p><p class="muted"><strong>So far:</strong> left alone it migrates and oscillates; a small inward kick makes a black hole of the star's mass.</p><p class="chips"><span class="chip">Neutron stars</span><span class="chip">Black holes</span><span class="chip">Perfect fluid</span><span class="chip">Z4c</span><span class="chip">Horizons</span><span class="chip">GPU</span><span class="chip">Under way</span></p><span class="more">Read the study &rarr;</span></a>
+</div>
+<script>
+(function () {
+  var box = document.querySelector('.tag-filter'); if (!box) return; box.hidden = false;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards.studies a.card'));
+  var count = document.getElementById('tag-count');
+  function apply() {
+    var on = Array.prototype.slice.call(box.querySelectorAll('button[aria-pressed="true"]')).map(function (b) { return b.dataset.tag; });
+    var shown = 0;
+    cards.forEach(function (c) {
+      var tags = c.dataset.tags.split(' ');
+      var ok = on.every(function (t) { return tags.indexOf(t) >= 0; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = on.length ? shown + ' of ' + cards.length + ' studies' : '';
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button.tag'); if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); apply();
+  });
+})();
+</script>
+<!-- /gen:study_cards -->
 	</div>
 </section>
 <section class="section alt">
