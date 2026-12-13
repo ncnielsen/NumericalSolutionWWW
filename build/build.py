@@ -79,6 +79,50 @@ def gpu_models_tested():
     return sum(1 for d in rows if d["status"] == "tested")
 
 
+def study_cards():
+    """From data/studies.json: one card per study with its tags, and filter buttons per tag group (a small script
+    shows the studies carrying every selected tag; without JavaScript all cards show)."""
+    d = load("studies.json")
+    used = {t for st in d["studies"] for t in st["tags"]}
+    slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    groups = ""
+    for g in d["tag_groups"]:
+        tags = [t for t in g["tags"] if t in used]
+        if tags:
+            groups += f'<div class="tag-group"><span class="tag-group-name">{g["group"]}</span>' + "".join(
+                f'<button type="button" class="tag" data-tag="{slug(t)}" aria-pressed="false">{t}</button>' for t in tags) + "</div>\n"
+    filt = ('<div class="tag-filter" hidden>\n' + groups + '<p class="muted small" id="tag-count"></p>\n</div>\n')
+    cards = ""
+    for st in d["studies"]:
+        tl = " ".join(slug(t) for t in st["tags"])
+        chips = "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
+        cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">Study {st["number"]} &middot; {st["field"]}</span>'
+                  f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>So far:</strong> {st["so_far"]}</p>'
+                  f'<p class="chips">{chips}</p><span class="more">Read the study &rarr;</span></a>\n')
+    script = """<script>
+(function () {
+  var box = document.querySelector('.tag-filter'); if (!box) return; box.hidden = false;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards.studies a.card'));
+  var count = document.getElementById('tag-count');
+  function apply() {
+    var on = Array.prototype.slice.call(box.querySelectorAll('button[aria-pressed="true"]')).map(function (b) { return b.dataset.tag; });
+    var shown = 0;
+    cards.forEach(function (c) {
+      var tags = c.dataset.tags.split(' ');
+      var ok = on.every(function (t) { return tags.indexOf(t) >= 0; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = on.length ? shown + ' of ' + cards.length + ' studies' : '';
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button.tag'); if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); apply();
+  });
+})();
+</script>"""
+    return filt + '<div class="cards two studies">\n' + cards + "</div>\n" + script
+
+
 def capabilities():
     """From data/capabilities.json: what the package does, by area, since which version, and what is next."""
     caps = load("capabilities.json")
@@ -158,6 +202,8 @@ def render(name, prefix, facts):
         return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n["text"]}</li>\n' for n in hist) + "</ul>"
     if name == "releases":
         return releases()
+    if name == "study_cards":
+        return study_cards()
     if name == "capabilities":
         return capabilities()
     if name == "comparison":
