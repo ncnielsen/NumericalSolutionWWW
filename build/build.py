@@ -25,7 +25,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
-NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "capabilities.html": "Software",
+NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software",
        "gpus.html": "Software", "releases.html": "Software", "verification.html": "Verification", "studies.html": "Studies",
        "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
 
