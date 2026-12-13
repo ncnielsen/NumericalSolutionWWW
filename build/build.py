@@ -194,7 +194,7 @@ def render(name, prefix, facts):
         return '<div class="cards three">\n' + cards + "\t\t</div>"
     if name == "roadmap_table":
         rows = "".join(f'<tr><td>{s["step"]}</td><td>{s["what"]}</td><td><span class="pill {s["pill"]}">{s["status"]}</span></td></tr>\n' for s in steps)
-        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Step</th><th>What it adds</th>'
+        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Milestone</th><th>What it adds</th>'
                 '<th style="width:150px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "versions_plan":
         vs = load("versions.json")
