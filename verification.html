@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Verification — Numerical Solution</title>
-	<meta name="description" content="How the numerical-relativity package is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, independent reviews, and the known failures.">
+	<meta name="description" content="How the numerical-relativity software is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, independent reviews, and the known failures.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
@@ -77,8 +77,8 @@
 <li><strong>Single black hole.</strong> Stable with the moving-puncture gauge on nested boxes; the error of the horizon mass up to t = 14M falls from 6.7&times;10<sup>&minus;4</sup> at M/8 to 6&times;10<sup>&minus;5</sup> at M/16, near 4th order. Later the mass drifts slowly (see the limits below). <small class="muted">(since 0.2)</small></li>
 <li><strong>Head-on collision.</strong> Two equal black holes from rest: the common horizon appears at t = 6M and settles to an irreducible mass of 0.9987 against 1 &minus; E<sub>rad</sub> = 0.9991; the radiated energy at R = 10, 9.1&times;10<sup>&minus;4</sup> M, is within the published range for such collisions (Anninos et al. 1995). <small class="muted">(since 0.2)</small></li>
 <li><strong>On the GPU.</strong> Mesh refinement, boxes that follow the black holes and every observer give the processor&rsquo;s results bit for bit. <small class="muted">(since 0.5)</small></li>
-<li><strong>Chains of boxes.</strong> One chain of refinement boxes per black hole, merged when they meet; two boxes against a uniform grid converge at order 3.2. <span class="pill wip">on the main branch, for 0.6</span></li>
-<li><strong>A first orbiting binary.</strong> An equal-mass binary (the R1 configuration of Brügmann et al. 2008) through merger and ringdown on the GPU, compared with a catalogue waveform. Being redone at three resolutions: the first runs revealed an error in the black holes' initial data on refined grids (each box was solved with the wrong boundary values), now fixed. <span class="pill wip">on the main branch, for 0.6</span></li>
+<li><strong>Chains of boxes.</strong> One chain of refinement boxes per black hole, merged when they meet; two boxes against a uniform grid converge at order 3.2. <small class="muted">(since 0.6)</small></li>
+<li><strong>A first orbiting binary.</strong> An equal-mass binary (the R1 configuration of Brügmann et al. 2008) through merger and ringdown on the GPU, compared with a catalogue waveform. Being redone at three resolutions: the first runs revealed an error in the black holes' initial data on refined grids (each box was solved with the wrong boundary values), now fixed. <small class="muted">(since 0.6)</small></li>
 </ul>
 
 <h2 id="stars">Neutron stars and matter</h2>
@@ -93,7 +93,7 @@
 <h2 id="waves">Waves and measurements</h2>
 <ul>
 <li><strong>Exact waves.</strong> Gravitational plane waves and the Teukolsky quadrupole wave converge at the scheme&rsquo;s 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>. <small class="muted">(since 0.1)</small></li>
-<li><strong>Waveforms at infinity.</strong> Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity: the head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, against 5.56&times;10<sup>&minus;4</sup> M published for a larger initial separation. <span class="pill wip">on the main branch, for 0.6</span></li>
+<li><strong>Waveforms at infinity.</strong> Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity: the head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, against 5.56&times;10<sup>&minus;4</sup> M published for a larger initial separation. <small class="muted">(since 0.6)</small></li>
 </ul>
 <!-- /gen:verification_areas -->
 
@@ -122,7 +122,7 @@
 <div class="wrap page-body"><!-- gen:comments -->
 <section class="comments" aria-label="Discussion">
 <h2 id="discussion">Discussion</h2>
-<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the package (a GitHub account is needed to write; see the <a href="privacy.html#comments">privacy policy</a>).</p>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software (a GitHub account is needed to write; see the <a href="privacy.html#comments">privacy policy</a>).</p>
 <script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
 </section>
 <!-- /gen:comments --></div>

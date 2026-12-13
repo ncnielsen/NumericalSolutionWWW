@@ -7,7 +7,7 @@ Single sources:
   partials/head.html, header.html, footer.html   the shared <head> links, navigation and footer
   data/facts.json      version and test counts (written by build/facts.py from the code repository)
   data/verification.json   the Verification page's sections by area
-  data/capabilities.json   what the package does: Features tab (table), Comparison (short), Home (cards)
+  data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
   ../tensor/CHANGELOG.md   releases (Software pages)
@@ -137,7 +137,7 @@ def study_cards():
 
 
 def capabilities():
-    """From data/capabilities.json: what the package does, by area, since which version, and what is next."""
+    """From data/capabilities.json: what the software does, by area, since which version, and what is next."""
     caps = load("capabilities.json")
     rows = "".join(f'<tr><td><strong>{c["area"]}</strong></td><td>{c["now"]}</td><td>{c["since"]}</td><td>{c["next"]}</td></tr>\n' for c in caps)
     return ('<div class="table-responsive">\n<table class="data caps">\n<thead><tr><th style="width:120px">Area</th><th>What it does</th>'
@@ -145,10 +145,10 @@ def capabilities():
 
 
 def comparison():
-    """From data/comparison.json, this package's cells from data/capabilities.json ("cap:<area>")."""
+    """From data/comparison.json, this software's cells from data/capabilities.json ("cap:<area>")."""
     caps = {c["area"]: c["short"] for c in load("capabilities.json")}
     cmp = load("comparison.json")
-    head = "<thead><tr><th></th><th>This package</th>" + "".join(f"<th>{c}</th>" for c in cmp["codes"]) + "</tr></thead>"
+    head = "<thead><tr><th></th><th>This software</th>" + "".join(f"<th>{c}</th>" for c in cmp["codes"]) + "</tr></thead>"
     body = ""
     for r in cmp["rows"]:
         ours = caps[r["ours"][4:]] if r["ours"].startswith("cap:") else r["ours"]
@@ -269,7 +269,7 @@ def render(name, prefix, facts):
         if not g.get("category_id"):
             return ""
         return ('<section class="comments" aria-label="Discussion">\n<h2 id="discussion">Discussion</h2>\n'
-                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the package '
+                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software '
                 '(a GitHub account is needed to write; see the <a href="' + prefix + 'privacy.html#comments">privacy policy</a>).</p>\n'
                 f'<script src="https://giscus.app/client.js" data-repo="{g["repo"]}" data-repo-id="{g["repo_id"]}" '
                 f'data-category="{g["category"]}" data-category-id="{g["category_id"]}" data-mapping="pathname" data-strict="1" '
