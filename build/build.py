@@ -115,7 +115,7 @@ def render(name, prefix, facts):
     if name == "versions_plan":
         vs = load("versions.json")
         rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]} <small>(items {v["ids"]})</small></td><td>{v["studies"]}</td>'
-                       f'<td><span class="pill {"wip" if v["status"] != "Planned" else "todo"}">{v["status"]}</span></td></tr>\n' for v in vs)
+                       f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th>'
                 '<th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "roadmap_status":
