@@ -12,6 +12,7 @@ for p in pages:
         if not url or re.match(r"(https?:|mailto:|data:)", url):
             continue
         f, _, frag = url.partition("#")
+        f = f.split("?", 1)[0]  # a query string (e.g. the stylesheet fingerprint) is not part of the file name
         target = os.path.normpath(os.path.join(os.path.dirname(p), f)) if f else os.path.normpath(p)
         if f and not os.path.exists(target):
             bad.add((p, url, "missing file"))
