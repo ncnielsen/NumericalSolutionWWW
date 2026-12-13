@@ -81,6 +81,7 @@
 <tr><td>NVIDIA RTX 5000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">17.5</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX 6000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">12.5</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX PRO 4000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">27.7</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX PRO 4500 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">20.7</td><td>13 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX PRO 6000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">10.9</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX A5000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">39.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA RTX 4000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">41.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
@@ -105,10 +106,12 @@
 <tr><td>NVIDIA H100 NVL</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA H200</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA B200</td><td>Blackwell (sm_100)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">3.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA B300</td><td>Blackwell Ultra (sm_103)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">16.0</td><td>13 Dec 2026, rented (RunPod); slow in double precision (Blackwell Ultra cuts FP64)</td></tr>
 <tr><td>AMD Instinct MI300X</td><td>CDNA3 (gfx942)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">6.3</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>AMD Instinct MI350X</td><td>CDNA4 (gfx950)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">5.0</td><td>13 Dec 2026, rented (RunPod)</td></tr>
 <tr><td>NVIDIA L40</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">13.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA B300, GB200; data-centre cards under Windows Server</td><td>Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same architecture as the tested B200; Windows Server reports welcome</td></tr>
-<tr><td>AMD Instinct MI200, MI325, MI350</td><td>CDNA2, CDNA3, CDNA4</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend as the tested MI300X</td></tr>
+<tr><td>NVIDIA GB200, GB300; data-centre cards under Windows Server</td><td>Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same architectures as the tested B200 and B300; Windows Server reports welcome</td></tr>
+<tr><td>AMD Instinct MI200, MI325, MI355X</td><td>CDNA2, CDNA3, CDNA4</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend as the tested MI300X</td></tr>
 </tbody>
 </table>
 </div>
@@ -122,7 +125,7 @@
 </tbody>
 </table>
 </div>
-<p>30 models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>
+<p>33 models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>
 <!-- /gen:devices -->
 <p>Testing a card yourself: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) in the <a href="https://github.com/ncnielsen/tensor">repository</a> runs every GPU test and the speed measurement and writes one log file; results for cards not yet in the table are welcome as an <a href="https://github.com/ncnielsen/tensor/issues/new/choose">issue on GitHub</a>, whether they pass or not (see <a href="community.html">Community</a>).</p>
 	</div>
