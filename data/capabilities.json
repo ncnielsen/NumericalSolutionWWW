@@ -12,21 +12,21 @@
  },
  {
   "area": "Black holes",
-  "since": "0.2; on the GPU 0.5",
-  "now": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their irreducible mass; head-on collisions.",
-  "next": "Orbiting binaries are on the main branch (0.6): the R1 binary through merger and ringdown, being redone at three resolutions after a fix in the initial data on refined grids; horizon spin; spectral-accuracy initial data.",
-  "short": "Punctures, horizons, head-on collisions; a first orbiting binary merged on the main branch (0.6)",
+  "since": "0.2; on the GPU 0.5; orbiting binaries 0.6",
+  "now": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their mass, spin (approximate Killing vector) and multipoles; head-on collisions and orbiting binaries through merger and ringdown: the R1 binary of Brügmann et al. 2008 leaves a black hole of mass 0.9515 and spin 0.6875 (catalogue: 0.9516 and 0.6864).",
+  "next": "Spectral-accuracy binary initial data; unequal masses and spins; recoil kicks.",
+  "short": "Punctures, horizons with spin and multipoles, head-on collisions, orbiting binaries through merger",
   "card": {
    "title": "Black holes and mesh refinement",
-   "text": "Punctures with momenta and spins, the moving-puncture gauge, refinement boxes that follow the black holes, and a horizon finder that catches the common horizon as it forms."
+   "text": "Punctures with momenta and spins, refinement boxes that follow each black hole and merge with it, horizons with spin and multipoles, and binaries through merger and ringdown."
   }
  },
  {
   "area": "Mesh refinement",
-  "since": "0.2; on the GPU and moving 0.5",
-  "now": "Nested boxes (Berger&ndash;Oliger with RK4), fixed or following the black holes, on the processor and the GPU, bit for bit.",
-  "next": "One chain of boxes per black hole, merged when they meet (on the main branch, 0.6); adaptive refinement.",
-  "short": "Nested and moving boxes, on the processor and the GPU; adaptive refinement planned"
+  "since": "0.2; on the GPU and moving 0.5; one chain per black hole 0.6",
+  "now": "Nested boxes (Berger&ndash;Oliger with RK4), fixed, following the black holes, or one chain of boxes per black hole merged when they meet; on the processor and the GPU, bit for bit.",
+  "next": "Boxes moved on the GPU itself; adaptive refinement by an error criterion.",
+  "short": "Nested and moving boxes, one chain per black hole, on the processor and the GPU; adaptive refinement planned"
  },
  {
   "area": "Neutron stars and matter",
@@ -41,9 +41,9 @@
  },
  {
   "area": "Waves and measurements",
-  "since": "0.1",
-  "now": "&Psi;<sub>4</sub> on spheres with the radiated energy and angular momentum; ADM and Komar integrals; the Hamiltonian and momentum constraints, with the matter as their source.",
-  "next": "Every (l, m) mode at several radii, extrapolation to infinity and the strain are on the main branch (0.6): the head-on collision extrapolates to 5.6&ndash;5.9&middot;10<sup>&minus;4</sup> M radiated. Then the comparison with catalogue waveforms.",
+  "since": "0.1; all modes and extrapolation 0.6",
+  "now": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity, the strain, radiated energy and angular momentum; ADM and Komar integrals; horizon mass, spin and multipoles; the constraints. The R1 binary's (2,2) strain matches a catalogue waveform at its peak to 0.3%.",
+  "next": "Cauchy-characteristic extraction: waveforms at null infinity.",
   "short": "&Psi;<sub>4</sub>, radiated energy and momentum",
   "card": {
    "title": "Waves and measurements",
@@ -71,7 +71,7 @@
  {
   "area": "Running",
   "since": "0.1; HDF5 0.2; run farm 0.5",
-  "now": "TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines.",
+  "now": "TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared.",
   "next": "3D output for ParaView and VisIt, a Python interface.",
   "short": "",
   "card": {
@@ -82,8 +82,8 @@
  {
   "area": "Extending it",
   "since": "0.1; study plugins 0.6",
-  "now": "Your own matter through the <code>Matter</code> trait, on the processor and the GPU; all of it usable as a Rust library in your own programs.",
-  "next": "Study plugins are on the main branch (0.6): a study brings its own run files, runner and measurements to <code>nr-run</code> as a plugin, compiled in only when wanted, so anyone can add a study without changing the software.",
-  "short": "Your own matter and programs; study plugins on the main branch (0.6)"
+  "now": "Your own matter through the <code>Matter</code> trait, on the processor and the GPU; your own study as a plugin for <code>nr-run</code> (its run files, runner and measurements, compiled in only when wanted); the whole package as a Rust library.",
+  "next": "Plugins that add initial data, sources and observers to the general run files.",
+  "short": "Your own matter, study plugins, the package as a library"
  }
 ]

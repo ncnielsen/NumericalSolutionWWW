@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>An orbiting black-hole binary — Orbiting binary study — Numerical Solution</title>
+	<meta name="description" content="Study 3: an equal-mass black-hole binary through merger and ringdown, on the GPU, compared with published results.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=3e0c138d4e">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Orbiting binary study, part 1 of 3</div>
+		<h1>An orbiting black-hole binary</h1>
+		<p class="lead">Two equal black holes on a close orbit spiral together, merge and ring down: a standard test that any code for black holes must pass, compared with published results and a catalogue waveform. The question, the configuration and the plan. Last updated 13 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Orbiting binary study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Orbiting binary</span>
+		<a href="index.html" aria-current="page"><span class="num">1</span>Overview</a>
+		<a href="results.html"><span class="num">2</span>Results</a>
+		<a href="progress.html"><span class="num">3</span>Log</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#configuration">The configuration</a></li><li><a href="#method">How it is run</a></li><li><a href="#plan">The plan</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="question">The question</h2>
+<p>Two black holes of equal mass, without spin, orbit each other, lose energy and angular momentum to gravitational waves, merge, and leave one spinning black hole that rings down. Simulating this from first principles was the breakthrough of numerical relativity in 2005; since then it is the test every code for black holes is measured against. Does this software reproduce it: the final black hole's mass and spin, the radiated energy, and the shape of the gravitational wave?</p>
+<p>It is also the first study whose purpose is to test the software against established results rather than to ask a new physical question, and it exercises nearly everything at once: initial data for moving black holes, the moving-puncture gauge, refinement boxes that follow each black hole and merge with it, the horizon finder with spin and multipoles, and the extraction of gravitational waves.</p>
+
+<h2 id="configuration">The configuration</h2>
+<p>The <em>R1</em> configuration of Brügmann et al. 2008 (Phys. Rev. D 77, 024027), originally from Baker et al.: Bowen&ndash;York punctures with mass parameters m = 0.483 at a separation of 6.514, with momenta &plusmn;0.133 perpendicular to the line joining them (each black hole's mass 0.505, total ADM mass 0.996). The paper reports about 1.8 orbits and a merger near t &asymp; 160 M. The reference for the final black hole and the waveform is the SXS catalogue's equal-mass, non-spinning binary SXS:BBH:1132 (a long, quasi-circular inspiral; final mass 0.9516, spin 0.6864).</p>
+
+<h2 id="method">How it is run</h2>
+<p>Z4c with the moving-puncture gauge, 7 refinement levels (outer boundary at 80 M), one chain of boxes per black hole from level 5 on, merged as the black holes approach; Ψ<sub>4</sub> modes up to l = 4 on spheres at r = 30, 40 and 50, extrapolated to infinity; the common horizon with its spin and multipoles. Three resolutions, finest spacing M/32, M/38 and M/48, on graphics cards: the coarsest on the RTX 4090 next to other runs (1 h 52 min), the finer two on rented H100s (1 h 29 min and 2 h 49 min).</p>
+
+<h2 id="plan">The plan</h2>
+<ol><li>Check the configuration against the paper (done).</li><li>Three resolutions and their convergence (done).</li><li>Compare the final black hole, the radiated energy and the waveform with the paper and the catalogue (done).</li><li>Understand the remaining difference in the merger time (open: roadmap 2g-b).</li><li>Unequal masses and spins, and the recoil kicks: the next study (0.7).</li></ol>
+
+<h2 id="reproduce">Reproducing it</h2>
+<p>The run files are in the <a href="https://github.com/ncnielsen/tensor/tree/main/benchmarks/runs/black_holes">repository</a> (<code>binary_r1.toml</code>, <code>binary_r1m.toml</code>, <code>binary_r1f.toml</code>): <code>nr-run run binary_r1.toml</code> with version 0.6 or later, then <code>nr-run waves binary_r1.h5 --mass 1.01</code> for the waveform and <code>benchmarks/tools/compare_catalogue.py</code> for the comparison. The coarsest needs about 4 GB of GPU memory, the 1.2&times; finer one about 8.5 GB.</p>
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../../studies.html"><small>&larr; Previous</small>All studies</a>
+	<a class="next" href="results.html"><small>Next &rarr;</small>Results</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>
