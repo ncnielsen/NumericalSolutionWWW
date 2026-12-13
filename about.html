@@ -45,7 +45,7 @@
 <p>The project is led by <strong>Niels Christian Nielsen</strong>, together with the AI assistant <strong>Claude</strong> (Anthropic), working in Claude Code since March 2026.</p>
 <div class="cards two">
 	<div class="card"><h3>The author</h3><p>Conceived the project and its central question, sets the direction and the priorities, makes the scientific and design decisions, wrote the automatic-differentiation project the tensor library grew from, provides and runs the compute machines, and is responsible for the content.</p></div>
-	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, initial data, diagnostics, the GPU port, the run and analysis tools, and the public API of the 0.1 release: 174 of 221 commits); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
+	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and five releases on crates.io: 390 of 438 commits by 13 December 2026); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
 </div>
 <p>This division of labour is why the project moves as fast as it does: work that would have taken one person years took months. Every result can be reproduced from the repository, and the tests record what was checked. By the usual conventions an AI system is not listed as an author, because it cannot take responsibility for the work, so its contribution is described here and in the <a href="papers/spacetime_tornado_plan.pdf">research plan</a> instead.</p>
 
@@ -56,7 +56,7 @@
 	<div class="card"><h3>Curiosity first</h3><p>We are engineers at heart: focused on solving problems rather than selling products or political messages. Science should be open to anyone who wants to contribute.</p></div>
 	<div class="card"><h3>Digital sovereignty</h3><p>We rely only on free and open-source software and tools, so that our work stays under our own control and free from outside pressure.</p></div>
 	<div class="card"><h3>Ethical responsibility</h3><p>Science and engineering are not value-neutral. We consider the wider impact of our work and put human welfare, dignity and freedom ahead of profit or convenience.</p></div>
-	<div class="card"><h3>Privacy</h3><p>Privacy is a fundamental right. We never sell or exploit personal information. This website loads no trackers, no web fonts and no third-party scripts.</p></div>
+	<div class="card"><h3>Privacy</h3><p>Privacy is a fundamental right. We never sell or exploit personal information. This website loads no trackers and no web fonts; the only third-party script is the optional comment section, from GitHub through giscus (see the <a href="privacy.html">privacy policy</a>).</p></div>
 </div>
 
 <h2 id="open">Free and open source</h2>
@@ -67,6 +67,7 @@
 			<tr><td><strong>GNU/Linux</strong> (Debian family)</td><td>Full control of the operating system, without binding ourselves to commercial or political interests.</td><td>GPL (kernel GPLv2, GNU tools GPLv3), Debian Free Software Guidelines</td></tr>
 			<tr><td><strong>Rust</strong></td><td>High performance with abstractions at little cost, memory safety through the borrow checker, and good support for a functional style that suits scientific computing.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
 			<tr><td><strong>Enzyme</strong> and <strong>LLVM</strong></td><td>Automatic differentiation of compiled code at full speed.</td><td>Apache 2.0 with LLVM exception</td></tr>
+			<tr><td><strong>ROCm / HIP</strong> (AMD) and <strong>CUDA</strong> (NVIDIA)</td><td>The GPU backends: the same kernels on AMD and NVIDIA cards. ROCm is open source; CUDA is not, but most graphics cards people own are NVIDIA, and the package only needs its driver and run-time compiler.</td><td>ROCm: MIT and others; CUDA: NVIDIA&rsquo;s licence</td></tr>
 			<tr><td><strong>Our own code</strong></td><td>Tensor library, solvers and simulation, developed in the open on <a href="https://github.com/ncnielsen/tensor">GitHub</a>.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
 		</tbody>
 	</table>
@@ -74,7 +75,7 @@
 <p>We see programming languages as tools rather than identities; these are the ones that best fit the problems we are solving and the way we want to work.</p>
 
 <h2 id="contact">Contact</h2>
-<p>If you share our values and want to contribute, or have questions or comments, write to <a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a>.</p>
+<p>If you share our values and want to contribute, or have questions or comments, write to <a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a>, or join the <a href="community.html">forum</a>.</p>
 <h3>Encrypted email</h3>
 <p>You can encrypt your message with our <a href="key/ns.public.txt">public GPG key</a> before sending it. The key rotates periodically, so always use the latest version from this site. If you want an encrypted reply, include a link to your own public key: we will encrypt the reply with your key and sign it with ours, so that only you can read it and you can verify that it came from us. More about GnuPG at <a href="https://www.gnupg.org/">gnupg.org</a>.</p>
 
