@@ -90,13 +90,15 @@ def study_cards():
     for g in d["tag_groups"]:
         tags = [t for t in g["tags"] if t in used]
         if tags:
-            groups += f'<div class="tag-group"><span class="tag-group-name">{g["group"]}</span>' + "".join(
+            groups += f'<div class="tag-group" data-group="{slug(g["group"])}"><span class="tag-group-name">{g["group"]}</span>' + "".join(
                 f'<button type="button" class="tag" data-tag="{slug(t)}" aria-pressed="false">{t}</button>' for t in tags) + "</div>\n"
-    filt = ('<div class="tag-filter" hidden>\n' + groups + '<p class="muted small" id="tag-count"></p>\n</div>\n')
+    filt = ('<div class="tag-filter" hidden>\n<div class="tag-filter-head"><strong>Filter by tag</strong>'
+            '<span class="tag-hint">several in a group: any of them; across groups: all</span>'
+            '<button type="button" class="tag-clear" hidden>Clear</button><span id="tag-count"></span></div>\n' + groups + '</div>\n')
     cards = ""
     for st in d["studies"]:
         tl = " ".join(slug(t) for t in st["tags"])
-        chips = "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
+        chips = '<span class="chips-label">Tags</span>' + "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
         cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">Study {st["number"]} &middot; {st["field"]}</span>'
                   f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>So far:</strong> {st["so_far"]}</p>'
                   f'<p class="chips">{chips}</p><span class="more">Read the study &rarr;</span></a>\n')
@@ -105,17 +107,26 @@ def study_cards():
   var box = document.querySelector('.tag-filter'); if (!box) return; box.hidden = false;
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards.studies a.card'));
   var count = document.getElementById('tag-count');
+  var clear = box.querySelector('.tag-clear');
+  // within a group any selected tag matches (OR), across groups every group must match (AND)
   function apply() {
-    var on = Array.prototype.slice.call(box.querySelectorAll('button[aria-pressed="true"]')).map(function (b) { return b.dataset.tag; });
+    var groups = Array.prototype.slice.call(box.querySelectorAll('.tag-group')).map(function (g) {
+      return Array.prototype.slice.call(g.querySelectorAll('button[aria-pressed="true"]')).map(function (b) { return b.dataset.tag; });
+    }).filter(function (sel) { return sel.length; });
     var shown = 0;
     cards.forEach(function (c) {
       var tags = c.dataset.tags.split(' ');
-      var ok = on.every(function (t) { return tags.indexOf(t) >= 0; });
+      var ok = groups.every(function (sel) { return sel.some(function (t) { return tags.indexOf(t) >= 0; }); });
       c.hidden = !ok; if (ok) shown++;
     });
-    count.textContent = on.length ? shown + ' of ' + cards.length + ' studies' : '';
+    count.textContent = groups.length ? shown + ' of ' + cards.length + ' studies' : '';
+    clear.hidden = !groups.length;
   }
   box.addEventListener('click', function (e) {
+    if (e.target.closest('.tag-clear')) {
+      box.querySelectorAll('button.tag').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      apply(); return;
+    }
     var b = e.target.closest('button.tag'); if (!b) return;
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); apply();
   });
