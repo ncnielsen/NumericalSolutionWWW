@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Releases and citing — Numerical Solution</title>
+	<meta name="description" content="numerical-relativity: licence (MIT OR Apache-2.0), how to cite it, and every release with its summary.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Home</a>
+			<a href="software.html" aria-current="page">Software</a>
+			<a href="docs/index.html">Docs</a>
+			<a href="verification.html">Verification</a>
+			<a href="studies.html">Studies</a>
+			<a href="roadmap.html">Roadmap</a>
+			<a href="community.html">Community</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">The software</div>
+		<h1>Releases and citing</h1>
+		<p class="lead">The licence, how to cite the package, and every release.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="The software">
+	<div class="wrap">
+		<span class="label">Software</span>
+		<a href="software.html"><span class="num">1</span>Overview</a>
+		<a href="get-started.html"><span class="num">2</span>Get started</a>
+		<a href="capabilities.html"><span class="num">3</span>Capabilities</a>
+		<a href="gpus.html"><span class="num">4</span>Supported GPUs</a>
+		<a href="releases.html" aria-current="page"><span class="num">5</span>Releases and citing</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#licence">Licence</a></li><li><a href="#cite">Citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="licence">Licence</h2>
+<p>Dual-licensed <a href="https://opensource.org/licenses/MIT">MIT</a> OR <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, at your choice: use it, change it and build on it, also commercially. The site&rsquo;s own terms are in the <a href="terms.html">Terms of Service</a>.</p>
+
+<h2 id="cite">Citing</h2>
+<p>If you use the package in published work, please cite it as given in <a href="https://github.com/ncnielsen/tensor/blob/main/CITATION.cff">CITATION.cff</a>:</p>
+<pre><code>Nielsen, N. C., numerical-relativity: numerical relativity in Rust with GPU support,
+version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> (2026), https://github.com/ncnielsen/tensor</code></pre>
+<p>A DOI for each release (Zenodo) is being set up.</p>
+
+<h2 id="releases">Releases</h2>
+<!-- gen:releases_all -->
+<ul>
+<li><strong>0.5.0, 2026-12-13:</strong> Black holes on the GPU: mesh refinement in GPU kernels, boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Star runs can be perturbed and searched for a horizon, so a neutron star's collapse to a black hole runs from a run file. The run farm <code>nr-farm</code> joins the published crates.</li>
+<li><strong>0.4.0, 2026-12-12:</strong> Neutron stars on the GPU: the perfect fluid in CUDA and HIP, alone or coupled to Z4c, equal to the processor bit for bit on NVIDIA and AMD cards and about 40 times faster than eight processor threads; <code>device = "gpu"</code> for stars in run files. The AMD Instinct MI300X joins the tested cards.</li>
+<li><strong>0.3.0, 2026-12-12:</strong> Neutron stars and AMD GPUs. A relativistic perfect fluid coupled to Einstein's equations, with TOV stars in run files, validated against the exact shock tube and the published oscillation frequencies (within 1%); the AMD backend (HIP), tested bit for bit on a Radeon RX 9070 XT; new cards tested: A100, H100, RTX 5090.</li>
+<li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
+<li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>
+<li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>
+<li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
+</ul>
+<!-- /gen:releases_all -->
+<p>Every change, also those not yet released: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="gpus.html"><small>&larr; Previous</small>Supported GPUs</a>
+	<a class="next" href="docs/index.html"><small>Next &rarr;</small>Docs</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="releases.html#cite">How to cite</a></li>
+					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
