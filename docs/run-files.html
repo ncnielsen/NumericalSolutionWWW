@@ -38,13 +38,14 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#pump-the-light-pulses">[pump]: the light pulses</a></li><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#older-run-files">Older run files</a></li><li><a href="#format-2">Format 2</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#pump-the-light-pulses">[pump]: the light pulses</a></li><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#older-run-files">Older run files</a></li><li><a href="#format-2">Format 2</a></li><li><a href="#format-versions">Format versions</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p><strong>Two formats.</strong> Format 2 describes any evolution the package can do (grids and refinement
 levels, black holes, neutron stars, observers, one HDF5 output file); see <a href="#format-2">Format 2</a>
 below. Format 1, described first, is the spacetime-pumping study’s format: <code>nr-run</code> reads it when built with
-the <code>pump</code> feature (<code>cargo install nr-run --features pump</code>).</p>
+the <code>pump</code> feature (<code>cargo install nr-run --features pump</code>). Format 1 is <strong>frozen</strong>: it keeps working for
+reproducing the study, but gets no new features; new runs use format 2. See <a href="#format-versions">Format versions</a>.</p>
 </blockquote>
 <p>A run file is TOML with <code>format = 1</code> and five sections. Units: G = c = 1, so lengths and
 times are in the same unit L (for example, L = 1 m). Defaults are the baseline protocol of
@@ -232,6 +233,22 @@ horizon search cannot fit its level, or a puncture on a grid point.</p>
 folder, with the previous one kept. Running the same command again resumes from it, and the result
 equals an uninterrupted run bit for bit. A checkpoint written by a different run file is refused.</p>
 <p>For now format 2 runs on the CPU.</p>
+<h2 id="format-versions"><a class="header" href="#format-versions">Format versions</a></h2>
+<p>Every run file states its format (<code>format = 2</code>), and a reader refuses formats it does not know. The policy for
+changes:</p>
+<ul>
+<li><strong>Old files keep working.</strong> When a new format N appears, each release ships an upgrade step from N − 1 to N.
+An older file is upgraded in memory when it is read, step by step, so a file written for any earlier format
+still runs; only the newest format has a runner.</li>
+<li><strong><code>nr-run convert</code></strong> writes the upgraded file next to the old one, so it can be edited in the new format.</li>
+<li><strong>The repository moves first.</strong> A release that introduces format N converts the repository’s own run files,
+and a test checks that every run file in the repository parses with the current reader.</li>
+<li><strong>Results are not rewritten.</strong> The copy of a run file stored with its results records what actually ran and
+stays in the format it was run with.</li>
+<li><strong>Format 1 is frozen.</strong> The spacetime-pumping study’s format is kept as it is, read by the study’s crate
+(<code>nr-run --features pump</code>), for reproducing the published results. Whether to move the study to format 2 is
+decided after its production runs end.</li>
+</ul>
 		</div>
 	</div>
 </div>
