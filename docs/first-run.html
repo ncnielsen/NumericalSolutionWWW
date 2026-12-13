@@ -40,66 +40,70 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li></ol></aside>
 		<div class="content prose guide">
+<p>This evolves a neutron star, a relativistic fluid coupled to Einstein’s equations, at a coarse
+resolution on the CPU: about two and a half minutes on a laptop with 8 threads.</p>
 <h2 id="1-write-a-run-file"><a class="header" href="#1-write-a-run-file">1. Write a run file</a></h2>
 <p>Save as <code>first.toml</code>:</p>
-<pre><code class="language-toml">format = 1
-
-cycles = 1               # turns of the rotating pattern
+<pre><code class="language-toml">format = 2
 
 [grid]
-h = 0.4                  # grid spacing
-half = 8.0               # the box is [-half, half]³
-t_end = 6.0
+spacing = 0.5            # grid spacing (units G = c = M☉ = 1)
+points = 41              # per side: the box is [-10, 10]³
 
-[observe]
-radii = [5.0, 6.0]       # gravitational-wave extraction spheres
-adm_radius = 6.5
-inner_radii = [1.0, 2.0]
+[initial_data]
+kind = "tov"             # an equilibrium star, polytrope p = K ρ^Γ (K = 100, Γ = 2 by default)
+rho_c = 1.28e-3          # its central density: mass 1.40
 
-[run]
-codes = ["nonlinear", "linear"]
+[evolution]
+t_end = 50.0
+
+[[observe]]
+kind = "fluid"           # central density, rest mass, central lapse
+every = 1.0
+
+[[observe]]
+kind = "constraints"     # how well Einstein's constraints hold
+every = 5.0
+r_out = 8.0
 </code></pre>
-<p>Every key you leave out keeps its default (see the <a href="run-files.html">run-file reference</a>).
-Only <code>amplitude</code> is required.</p>
+<p>Every key you leave out keeps its default (see the <a href="run-files.html#format-2">run-file reference</a>).</p>
 <h2 id="2-check-it"><a class="header" href="#2-check-it">2. Check it</a></h2>
 <pre><code class="language-sh">nr-run check first.toml
 </code></pre>
-<p>It exits non-zero if anything is wrong, such as a pulse train that does
-not fit the box.</p>
+<p>This parses the file and prints the grid, its memory and the observers. It exits non-zero if anything
+is wrong, such as a box too small for the star.</p>
 <h2 id="3-run-it"><a class="header" href="#3-run-it">3. Run it</a></h2>
 <pre><code class="language-sh">nr-run run --out results first.toml
 </code></pre>
-<p><code>nr-run</code> first solves Einstein’s constraints for the light’s fields (the initial data),
-then evolves the full nonlinear equations, then the linear partner. Progress lines report
-the step, the time, the ADM mass and angular momentum, the constraint variable Θ and the
-smallest lapse.</p>
-<p><strong>Stopping and resuming:</strong> stop with Ctrl-C at any time. Running the same command again
-continues from the last checkpoint (written every 15 minutes by default), and finished runs
-are skipped.</p>
+<p><code>nr-run</code> builds the star’s initial data, then evolves the fluid and the Z4c equations together.
+Progress lines report the time and the wall-clock time.</p>
+<p><strong>Stopping and resuming:</strong> stop with Ctrl-C at any time. Running the same command again continues
+from the last checkpoint (written every 15 minutes by default), and finished runs are skipped. A
+resumed run gives the same result as an uninterrupted one, to the last bit.</p>
 <h2 id="4-the-results"><a class="header" href="#4-the-results">4. The results</a></h2>
-<p>In <code>results/</code>:</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>File</th><th>Contents</th></tr>
-</thead>
-<tbody>
-<tr><td><code>first.csv</code></td><td>The nonlinear run’s time series</td></tr>
-<tr><td><code>lin_first.csv</code></td><td>The linear partner’s time series</td></tr>
-<tr><td><code>summary.csv</code></td><td>One line per run and extraction radius: radiated energy and angular momentum</td></tr>
-<tr><td><code>ffi_summary.csv</code></td><td>The same by fixed-frequency integration, per cut-off frequency</td></tr>
-<tr><td><code>first.run</code></td><td>The run file, as read (every value explicit)</td></tr>
-<tr><td><code>first.provenance.txt</code></td><td>The program version, the git commit it was built from, the run file</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>The columns are explained in the <a href="outputs.html">output reference</a>.</p>
-<h2 id="5-on-a-gpu"><a class="header" href="#5-on-a-gpu">5. On a GPU</a></h2>
-<p>Add to <code>[run]</code>:</p>
-<pre><code class="language-toml">gpu = true
-integrator = "lsrk"      # low-storage RK: half the memory
+<p><code>results/first.h5</code> is one HDF5 file: a group per observer with one dataset per column, and the run
+file, the program version and the git commit as attributes. Read it with any HDF5 tool, or print it
+as CSV with the package’s example:</p>
+<pre><code class="language-sh">cargo run --release -p numerical-relativity --example h5dump -- results/first.h5 fluid
 </code></pre>
-<p>For grids larger than the GPU’s memory, also add <code>out_of_core = "auto"</code>.</p>
+<pre><code class="language-text"># fluid: t, rho_c, rho_max, rest_mass, alpha_c
+0.000000e0, 1.280000e-3, 1.280000e-3, 1.506135e0, 6.698612e-1
+...
+5.000000e1, 1.106951e-3, 1.106951e-3, 1.506017e0, 6.632788e-1
+</code></pre>
+<p>The rest mass is conserved to 10⁻⁴. The central density drifts down by 13% over this run: at a
+spacing of 0.5 the star’s radius spans only 16 grid points, and the truncation error is large. Halve the
+spacing (<code>spacing = 0.25</code>, <code>points = 81</code>, eight times the points and twice the steps) to see how much of
+the drift is numerical; <a href="fluids.html">Fluids</a> shows the converged oscillation frequencies against the
+published ones. The columns are explained in the <a href="outputs.html">output reference</a>.</p>
+<h2 id="5-on-a-gpu"><a class="header" href="#5-on-a-gpu">5. On a GPU</a></h2>
+<p>Add to <code>[evolution]</code>:</p>
+<pre><code class="language-toml">device = "gpu"
+</code></pre>
+<p>The results are the same to the last bit, about 40 times faster than eight processor threads on an
+RTX 4090. The same key runs black holes with mesh refinement on the GPU (see
+<a href="black-holes.html">Black holes and mesh refinement</a>).</p>
+
 		</div>
 	</div>
 </div>
