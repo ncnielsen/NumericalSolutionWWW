@@ -13,16 +13,16 @@
  },
  {
   "step": "Black holes",
-  "what": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Next: orbiting binaries through merger and ringdown.",
-  "pill": "wip",
-  "status": "First binary merged (main)",
+  "what": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Orbiting binaries through merger and ringdown (0.6). Next: unequal masses and spins, recoil kicks, spectral-accuracy initial data (0.7).",
+  "pill": "done",
+  "status": "Done (0.6)",
   "cap": "Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href=\"{{prefix}}roadmap.html\">in development</a>"
  },
  {
   "step": "Mesh refinement",
-  "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes in run files (0.5), and one chain of boxes per black hole, merged when they meet (on main, for 0.6). Next: adaptive refinement by an error criterion.",
+  "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes in run files (0.5), and one chain of boxes per black hole, merged when they meet (0.6). Next: boxes moved on the GPU itself (0.7), adaptive refinement by an error criterion (0.8).",
   "pill": "wip",
-  "status": "Under way",
+  "status": "Chains done (0.6)",
   "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>"
  },
  {
@@ -46,6 +46,12 @@
  {
   "step": "Release 0.5",
   "what": "Black holes on the GPU: mesh refinement in GPU kernels (bit for bit against the processor), refinement boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Also the run farm <code>nr-farm</code>, which sends independent runs to several machines over a private network. Star runs gain perturbations and a horizon search (neutron-star collapse) (<a href=\"https://crates.io/crates/numerical-relativity\">crates.io</a>).",
+  "pill": "done",
+  "status": "Released 13 Dec 2026"
+ },
+ {
+  "step": "Release 0.6",
+  "what": "Orbiting black-hole binaries: one chain of refinement boxes per black hole, followed and merged on the GPU; every &Psi;<sub>4</sub> mode extrapolated to infinity and the strain; horizon spin with an approximate Killing vector and horizon multipoles; the R1 binary at three resolutions against the catalogue (<a href=\"studies/orbiting-binary/index.html\">Study 3</a>); study plugins; a fix of the black holes' initial data on refinement boxes (<a href=\"https://crates.io/crates/numerical-relativity\">crates.io</a>).",
   "pill": "done",
   "status": "Released 13 Dec 2026"
  },
@@ -81,15 +87,15 @@
  },
  {
   "step": "Waveforms",
-  "what": "All &Psi;<sub>4</sub> modes, extraction at several radii and extrapolation to infinity, the strain from &Psi;<sub>4</sub>, comparison with catalogue waveforms; later Cauchy-characteristic extraction (waveforms at null infinity).",
-  "pill": "wip",
-  "status": "On main (0.6)"
+  "what": "All &Psi;<sub>4</sub> modes, extraction at several radii and extrapolation to infinity, the strain from &Psi;<sub>4</sub>, comparison with catalogue waveforms (Study 3); later Cauchy-characteristic extraction (waveforms at null infinity).",
+  "pill": "done",
+  "status": "Done (0.6)"
  },
  {
   "step": "Horizon diagnostics",
-  "what": "Spin and multipoles of apparent horizons (quasi-local measures); the final black hole's mass and spin against the radiated energy and momentum. Spin is done (on main, for 0.6); multipoles next.",
-  "pill": "wip",
-  "status": "Spin on main (0.6)"
+  "what": "Spin and multipoles of apparent horizons (quasi-local measures, approximate Killing vector); the final black hole's mass and spin against the radiated energy and angular momentum (Study 3: the mass balances to 0.1%).",
+  "pill": "done",
+  "status": "Done (0.6)"
  },
  {
   "step": "Binary initial data",
@@ -160,12 +166,12 @@
  {
   "step": "Study plugins",
   "what": "Each study's own code as a plugin for <code>nr-run</code>: its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing the software. Next, only if needed: plugins that add initial data, sources and observers to the general run files.",
-  "pill": "wip",
-  "status": "On main (0.6)"
+  "pill": "done",
+  "status": "Done (0.6)"
  },
  {
   "step": "Tools",
-  "what": "Tracer particles, standard 3D output for ParaView and VisIt, and a Python interface for setting up, running and analysing. (Tags to filter the studies by are done, on main for 0.6.)",
+  "what": "Tracer particles, standard 3D output for ParaView and VisIt, and a Python interface for setting up, running and analysing. (Tags to filter the studies by: done in 0.6.)",
   "pill": "todo",
   "status": "Planned"
  }
