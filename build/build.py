@@ -183,7 +183,10 @@ def devices():
 def render(name, prefix, facts):
     feats, steps, news = load("features.json"), load("roadmap.json"), load("news.json")
     if name == "head":
-        return partial("head.html").replace("{{prefix}}", prefix)
+        # the stylesheet's address carries a fingerprint of its content, so browsers fetch every new version
+        import hashlib
+        v = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:10]
+        return partial("head.html").replace("assets/site.css", f"assets/site.css?v={v}").replace("{{prefix}}", prefix)
     if name == "features_cards":
         cards = "".join(f'\t\t\t<div class="card"><h3>{f["card"]["title"]}</h3><p>{f["card"]["text"]}</p></div>\n' for f in feats if "card" in f)
         return '<div class="cards three">\n' + cards + "\t\t</div>"
