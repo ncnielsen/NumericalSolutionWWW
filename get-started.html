@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Get started — Numerical Solution</title>
+	<meta name="description" content="Install numerical-relativity (nr-run from crates.io or from source), the requirements for NVIDIA and AMD graphics cards, a first run, and where to go next in the guide.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Home</a>
+			<a href="software.html" aria-current="page">Software</a>
+			<a href="docs/index.html">Docs</a>
+			<a href="verification.html">Verification</a>
+			<a href="studies.html">Studies</a>
+			<a href="roadmap.html">Roadmap</a>
+			<a href="community.html">Community</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">The software</div>
+		<h1>Get started</h1>
+		<p class="lead">From nothing to a first simulation: what you need, how to install, a first run, and where the user guide goes from there.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="The software">
+	<div class="wrap">
+		<span class="label">Software</span>
+		<a href="software.html"><span class="num">1</span>Overview</a>
+		<a href="get-started.html" aria-current="page"><span class="num">2</span>Get started</a>
+		<a href="capabilities.html"><span class="num">3</span>Capabilities</a>
+		<a href="gpus.html"><span class="num">4</span>Supported GPUs</a>
+		<a href="releases.html"><span class="num">5</span>Releases and citing</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#needs">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#first">A first run</a></li><li><a href="#library">As a library</a></li><li><a href="#source">From source</a></li><li><a href="#next">Next</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="needs">What you need</h2>
+<ul>
+<li><strong>Rust</strong>, stable, 1.88 or newer (<a href="https://rustup.rs">rustup.rs</a>). Everything runs on the processor of any machine.</li>
+<li><strong>For an NVIDIA card:</strong> the NVIDIA driver and the NVRTC library (part of the CUDA toolkit, or the <code>cuda-nvrtc</code> package). No CUDA toolkit is needed to build: the kernels are compiled at run time for the card found.</li>
+<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list.</li>
+<li><strong>Memory:</strong> about 1 kB of GPU memory per grid point (half with the low-storage integrator); beyond the card&rsquo;s memory the grid streams through it from main memory. <code>nr-run check</code> estimates what a run file needs.</li>
+</ul>
+<p>Which cards are tested: <a href="gpus.html">supported GPUs</a>.</p>
+
+<h2 id="install">Install</h2>
+<pre><code>cargo install nr-run</code></pre>
+<p>This installs the program <code>nr-run</code>, which runs, checks and analyses run files.</p>
+
+<h2 id="first">A first run</h2>
+<p>A neutron star coupled to Einstein&rsquo;s equations, about two and a half minutes on a laptop. Save as <code>first.toml</code>:</p>
+<pre><code>format = 2
+[grid]
+spacing = 0.5
+points = 41
+[initial_data]
+kind = "tov"
+rho_c = 1.28e-3
+[evolution]
+t_end = 50.0
+[[observe]]
+kind = "fluid"
+every = 1.0</code></pre>
+<p>Then</p>
+<pre><code>nr-run check first.toml
+nr-run run --out results first.toml</code></pre>
+<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add <code>device = "gpu"</code> under <code>[evolution]</code> to run on the graphics card, with the same results to the last bit. The guide walks through this run and its output: <a href="docs/first-run.html">Your first run</a>.</p>
+
+<h2 id="library">As a library</h2>
+<pre><code>[dependencies]
+numerical-relativity = "<!-- gen:fact:version_short -->0.5<!-- /gen:fact:version_short -->"
+numerical-relativity-gpu = "<!-- gen:fact:version_short -->0.5<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
+<p>The API is documented on <a href="https://docs.rs/numerical-relativity">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model.</p>
+
+<h2 id="source">From source</h2>
+<pre><code>git clone https://github.com/ncnielsen/tensor
+cd tensor
+cargo test --release            # GPU tests are skipped without a GPU
+cargo build --release -p nr-run # the program: target/release/nr-run</code></pre>
+<p>To test a graphics card completely: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) runs every GPU test and the speed measurement and writes one log file.</p>
+
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="docs/run-files.html">Run files</a>: every key, black holes, chains of refinement boxes, observers.</li>
+<li><a href="docs/black-holes.html">Black holes and mesh refinement</a> and <a href="docs/fluids.html">Fluids</a>: the physics modules and their validation.</li>
+<li><a href="docs/gpu.html">GPU and out-of-core</a>, <a href="docs/farm.html">Running on several machines</a>.</li>
+<li><a href="docs/outputs.html">Output reference</a>, and <code>nr-run waves</code> for gravitational waveforms.</li>
+</ul>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="software.html"><small>&larr; Previous</small>Overview</a>
+	<a class="next" href="capabilities.html"><small>Next &rarr;</small>Capabilities</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="releases.html#cite">How to cite</a></li>
+					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

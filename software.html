@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>The package — Numerical Solution</title>
-	<meta name="description" content="The numerical-relativity package: what it does (black holes, neutron stars, mesh refinement, waves; NVIDIA and AMD GPUs, bit for bit), how to start, how it compares, crates, citing and releases.">
+	<title>Software — Numerical Solution</title>
+	<meta name="description" content="The numerical-relativity software: an open Rust package for black holes, neutron stars and gravitational waves on processors and NVIDIA and AMD graphics cards, verified to the last bit.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
@@ -19,7 +19,7 @@
 		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<a href="index.html">Home</a>
-			<a href="software.html" aria-current="page">Package</a>
+			<a href="software.html" aria-current="page">Software</a>
 			<a href="docs/index.html">Docs</a>
 			<a href="verification.html">Verification</a>
 			<a href="studies.html">Studies</a>
@@ -32,21 +32,24 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">The package</div>
+		<div class="kicker">The software</div>
 		<h1>numerical-relativity</h1>
 		<p class="lead">An open numerical-relativity package in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/numerical-relativity">crates.io</a>.</p>
 	</div>
 </section>
-<nav class="study-tabs" aria-label="The package">
+<nav class="study-tabs" aria-label="The software">
 	<div class="wrap">
-		<span class="label">Package</span>
+		<span class="label">Software</span>
 		<a href="software.html" aria-current="page"><span class="num">1</span>Overview</a>
-		<a href="gpus.html"><span class="num">2</span>Supported GPUs</a>
+		<a href="get-started.html"><span class="num">2</span>Get started</a>
+		<a href="capabilities.html"><span class="num">3</span>Capabilities</a>
+		<a href="gpus.html"><span class="num">4</span>Supported GPUs</a>
+		<a href="releases.html"><span class="num">5</span>Releases and citing</a>
 	</div>
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#strengths">What is different</a></li><li><a href="#get-started">Get started</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">Crates, licence, citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#strengths">What is different</a></li><li><a href="#crates">The crates</a></li><li><a href="#latest">Latest release</a></li><li><a href="#more">More</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="strengths">What is different</h2>
 <div class="cards three">
@@ -55,58 +58,7 @@
 	<div class="card"><h3>Open and reproducible</h3><p>MIT or Apache licence, on crates.io; every result carries the code version and run file it came from, and the <a href="studies.html">studies</a> are published in full.</p></div>
 </div>
 
-<h2 id="get-started">Get started</h2>
-<pre><code>cargo install nr-run
-nr-run check first.toml
-nr-run run --out results first.toml</code></pre>
-<p>It builds on stable Rust. The <a href="docs/index.html">user guide</a> starts with <a href="docs/first-run.html">a first run</a> (a neutron star, a few minutes on a laptop) and covers installation, run files, output, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
-
-<h2 id="capabilities">Capabilities</h2>
-<p>What version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> does, by area, and what comes next. How each part is validated is on the <a href="verification.html">verification</a> page.</p>
-<!-- gen:capabilities -->
-<div class="table-responsive">
-<table class="data caps">
-<thead><tr><th style="width:120px">Area</th><th>What it does</th><th style="width:110px">Since</th><th style="width:220px">Next (<a href="roadmap.html">roadmap</a>)</th></tr></thead>
-<tbody>
-<tr><td><strong>Spacetime</strong></td><td>Z4c, CCZ4 and Z4cc with constraint damping; 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearised gravity) isolates what is nonlinear.</td><td>0.1; CCZ4 0.2</td><td>The generalized harmonic formulation, constraint-preserving boundaries, hyperboloidal slices.</td></tr>
-<tr><td><strong>Black holes</strong></td><td>Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their irreducible mass; head-on collisions.</td><td>0.2; on the GPU 0.5</td><td>Orbiting binaries through merger and ringdown (0.6); horizon spin is on the main branch (a spinning black hole keeps J to 10<sup>&minus;3</sup>); spectral-accuracy initial data.</td></tr>
-<tr><td><strong>Mesh refinement</strong></td><td>Nested boxes (Berger&ndash;Oliger with RK4), fixed or following the black holes, on the processor and the GPU, bit for bit.</td><td>0.2; on the GPU and moving 0.5</td><td>One chain of boxes per black hole, merged when they meet (on the main branch, 0.6); adaptive refinement.</td></tr>
-<tr><td><strong>Neutron stars and matter</strong></td><td>A relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations; TOV stars, their oscillation, migration and collapse from run files. Maxwell is built in; your own matter plugs in through the <code>Matter</code> trait, on the processor and the GPU.</td><td>Maxwell 0.1; fluid 0.3; on the GPU 0.4</td><td>Higher-order fluid numerics, nuclear equations of state, magnetohydrodynamics, neutrino transport.</td></tr>
-<tr><td><strong>Waves and measurements</strong></td><td>&Psi;<sub>4</sub> on spheres with the radiated energy and angular momentum; ADM and Komar integrals; the Hamiltonian and momentum constraints, with the matter as their source.</td><td>0.1</td><td>Every (l, m) mode at several radii, extrapolation to infinity and the strain are on the main branch (0.6): the head-on collision extrapolates to 5.6&ndash;5.9&middot;10<sup>&minus;4</sup> M radiated. Then the comparison with catalogue waveforms.</td></tr>
-<tr><td><strong>Initial data</strong></td><td>Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures; TOV stars; analytic data.</td><td>0.1</td><td>A general elliptic solver for spinning black holes, boson stars and superposed objects.</td></tr>
-<tr><td><strong>GPUs</strong></td><td>The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result equal to the processor&rsquo;s bit for bit; 30 models tested, consumer to data centre (<a href="gpus.html">supported GPUs</a>).</td><td>NVIDIA 0.1; AMD 0.3</td><td>Several GPUs in one machine, then several machines.</td></tr>
-<tr><td><strong>Running</strong></td><td>TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines.</td><td>0.1; HDF5 0.2; run farm 0.5</td><td>3D output for ParaView and VisIt, a Python interface.</td></tr>
-</tbody>
-</table>
-</div>
-<!-- /gen:capabilities -->
-
-<h2 id="hardware">Hardware</h2>
-<p><!-- gen:fact:gpu_models_tested -->30<!-- /gen:fact:gpu_models_tested --> graphics-card models are tested, from consumer cards to data-centre accelerators, NVIDIA and AMD, every result equal to the processor&rsquo;s bit for bit; any machine with a recent processor runs the package too. The cards, their status and their speed: <a href="gpus.html">supported GPUs</a>.</p>
-
-<h2 id="comparison">Among the established codes</h2>
-<p>The established packages are far ahead in what they can simulate. What is different here is a modern language, GPU support designed in from the start, and bit-level verification.</p>
-<!-- gen:comparison -->
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
-<tbody>
-<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
-<tr><td>Method</td><td>Z4c and CCZ4, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
-<tr><td>Black holes</td><td>Punctures, horizons, head-on collisions; orbiting pairs in development</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Mesh refinement</td><td>Nested and moving boxes, on the processor and the GPU; adaptive in development</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
-<tr><td>Matter</td><td>Perfect fluid, Maxwell, your own matter</td><td>Many modules (fluids, MHD, neutrinos)</td><td>Fluids, MHD</td><td>Scalar and vector fields</td></tr>
-<tr><td>GPU</td><td>The whole evolution on one NVIDIA or AMD card, bit for bit, also beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
-<tr><td>Clusters</td><td>Not yet; independent runs on several machines with <code>nr-farm</code></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Main focus</td><td>Verification to the last bit, hardware anyone can buy, open studies</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
-<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
-</tbody>
-</table>
-</div>
-<!-- /gen:comparison -->
-<p class="small">From the projects&rsquo; public documentation as of December 2026; corrections are welcome. A table mapping this package&rsquo;s names to the Einstein Toolkit&rsquo;s is in the guide, <a href="docs/conventions.html">Units, conventions and names</a>.</p>
-
-<h2 id="crates">Crates, licence and citing</h2>
+<h2 id="crates">The crates</h2>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th>Contents</th></tr></thead>
@@ -120,20 +72,21 @@ nr-run run --out results first.toml</code></pre>
 </table>
 </div>
 <p>Source: <a href="https://github.com/ncnielsen/tensor">github.com/ncnielsen/tensor</a> (package crates at the top, studies in <code>studies/</code>, benchmarks in <code>benchmarks/</code>); how it is built inside: the guide&rsquo;s <a href="docs/design.html">design</a> chapter.</p>
-<p id="cite">Dual-licensed MIT OR Apache-2.0, at your choice. If you use the package in published work, please cite it as given in <a href="https://github.com/ncnielsen/tensor/blob/main/CITATION.cff">CITATION.cff</a>:</p>
-<pre><code>Nielsen, N. C., numerical-relativity: numerical relativity in Rust with GPU support,
-version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> (2026), https://github.com/ncnielsen/tensor</code></pre>
 
-<h2 id="releases">Releases</h2>
-<p>The latest:</p>
-<!-- gen:releases -->
+<h2 id="latest">Latest release</h2>
+<!-- gen:releases_latest -->
 <ul>
 <li><strong>0.5.0, 2026-12-13:</strong> Black holes on the GPU: mesh refinement in GPU kernels, boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Star runs can be perturbed and searched for a horizon, so a neutron star's collapse to a black hole runs from a run file. The run farm <code>nr-farm</code> joins the published crates.</li>
-<li><strong>0.4.0, 2026-12-12:</strong> Neutron stars on the GPU: the perfect fluid in CUDA and HIP, alone or coupled to Z4c, equal to the processor bit for bit on NVIDIA and AMD cards and about 40 times faster than eight processor threads; <code>device = "gpu"</code> for stars in run files. The AMD Instinct MI300X joins the tested cards.</li>
-<li><strong>0.3.0, 2026-12-12:</strong> Neutron stars and AMD GPUs. A relativistic perfect fluid coupled to Einstein's equations, with TOV stars in run files, validated against the exact shock tube and the published oscillation frequencies (within 1%); the AMD backend (HIP), tested bit for bit on a Radeon RX 9070 XT; new cards tested: A100, H100, RTX 5090.</li>
 </ul>
-<!-- /gen:releases -->
-<p>Every release and change: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+<!-- /gen:releases_latest -->
+
+<h2 id="more">More</h2>
+<ul>
+<li><a href="get-started.html">Get started</a>: install it and make a first run.</li>
+<li><a href="capabilities.html">Capabilities</a>: what it does by area, what comes next, and how it compares with the established codes.</li>
+<li><a href="gpus.html">Supported GPUs</a>: the <!-- gen:fact:gpu_models_tested -->30<!-- /gen:fact:gpu_models_tested --> tested cards and their speed.</li>
+<li><a href="releases.html">Releases and citing</a>: licence, how to cite, every release.</li>
+</ul>
 		</div>
 	</div>
 </div>
@@ -141,7 +94,7 @@ version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> (2026), https:/
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="index.html"><small>&larr; Previous</small>Home</a>
-	<a class="next" href="docs/index.html"><small>Next &rarr;</small>Docs</a>
+	<a class="next" href="get-started.html"><small>Next &rarr;</small>Get started</a>
 </nav>
 
 <footer class="site-footer">
@@ -156,7 +109,7 @@ version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> (2026), https:/
 				<ul>
 					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
-					<li><a href="software.html#cite">How to cite</a></li>
+					<li><a href="releases.html#cite">How to cite</a></li>
 					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
 				</ul>
 			</div>

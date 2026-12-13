@@ -25,7 +25,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
-NAV = {"index.html": "Home", "software.html": "Package", "gpus.html": "Package", "verification.html": "Verification", "studies.html": "Studies",
+NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "capabilities.html": "Software",
+       "gpus.html": "Software", "releases.html": "Software", "verification.html": "Verification", "studies.html": "Studies",
        "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
 
 
@@ -71,7 +72,7 @@ def releases(limit=3):
         if ver == "Unreleased" or not date or para.startswith("#"):
             continue
         items.append(f"<li><strong>{ver}, {date}:</strong> {md_inline(para)}</li>")
-    return "<ul>\n" + "\n".join(items[:limit]) + "\n</ul>"
+    return "<ul>\n" + "\n".join(items if limit is None else items[:limit]) + "\n</ul>"
 
 
 def gpu_models_tested():
@@ -202,6 +203,10 @@ def render(name, prefix, facts):
         return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n["text"]}</li>\n' for n in hist) + "</ul>"
     if name == "releases":
         return releases()
+    if name == "releases_latest":
+        return releases(1)
+    if name == "releases_all":
+        return releases(None)
     if name == "study_cards":
         return study_cards()
     if name == "capabilities":
@@ -238,6 +243,7 @@ def render(name, prefix, facts):
 def build(check=False):
     facts = load("facts.json")
     facts["gpu_models_tested"] = gpu_models_tested()
+    facts["version_short"] = facts["version"].rsplit(".", 1)[0]
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
     for p in pages():
@@ -248,7 +254,7 @@ def build(check=False):
         cur = NAV.get(p, "Studies" if p.startswith("studies") else None)
         s = old
         h = header.replace("{{prefix}}", prefix)
-        for label in ["Home", "Package", "Docs", "Verification", "Studies", "Roadmap", "Community", "About"]:
+        for label in ["Home", "Software", "Docs", "Verification", "Studies", "Roadmap", "Community", "About"]:
             h = h.replace(f"{{{{cur:{label}}}}}", ' aria-current="page"' if label == cur else "")
         s = re.sub(r'<header class="site-header">.*?</header>', lambda m: h, s, count=1, flags=re.S)
         s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer.replace("{{prefix}}", prefix), s, count=1, flags=re.S)

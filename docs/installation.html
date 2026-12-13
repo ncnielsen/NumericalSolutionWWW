@@ -19,7 +19,7 @@
 		<a class="brand" href="../index.html"><img src="../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
 			<a href="../index.html">Home</a>
-			<a href="../software.html">Package</a>
+			<a href="../software.html">Software</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
 			<a href="../studies.html">Studies</a>
@@ -47,13 +47,14 @@
 anywhere. For the GPU see below.</p>
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <pre><code class="language-toml">[dependencies]
-numerical-relativity = "0.1"
-numerical-relativity-gpu = "0.1"     # optional: CUDA backend
+numerical-relativity = "0.5"
+numerical-relativity-gpu = "0.5"     # optional: GPU backend (CUDA and HIP)
 </code></pre>
 <h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
 <ul>
-<li>An NVIDIA GPU with double precision, the NVIDIA driver, and the <strong>NVRTC</strong> library (part
+<li><strong>NVIDIA:</strong> a GPU with double precision, the NVIDIA driver, and the <strong>NVRTC</strong> library (part
 of the CUDA toolkit, or the <code>cuda-nvrtc</code> package).</li>
+<li><strong>AMD:</strong> Linux with ROCm (the HIP runtime and <strong>hipRTC</strong>) and a card on ROCm’s support list.</li>
 <li>No CUDA is needed to <em>build</em>. The kernels are compiled at run time for the GPU found, and
 the CUDA driver is loaded at run time.</li>
 <li><strong>Memory:</strong>
@@ -78,7 +79,7 @@ instead of 4th-order finite differences);</li>
 <h2 id="from-source"><a class="header" href="#from-source">From source</a></h2>
 <pre><code class="language-sh">git clone https://github.com/ncnielsen/tensor
 cd tensor
-cargo test --release            # GPU tests are skipped without a CUDA device
+cargo test --release            # GPU tests are skipped without a GPU
 cargo build --release -p nr-run # the program: target/release/nr-run
 </code></pre>
 		</div>
@@ -103,7 +104,7 @@ cargo build --release -p nr-run # the program: target/release/nr-run
 				<ul>
 					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
-					<li><a href="../software.html#cite">How to cite</a></li>
+					<li><a href="../releases.html#cite">How to cite</a></li>
 					<li><a href="../about.html#open">Licences: MIT OR Apache-2.0</a></li>
 				</ul>
 			</div>
