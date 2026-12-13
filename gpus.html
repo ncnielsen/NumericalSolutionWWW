@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Supported GPUs — Numerical Solution</title>
+	<meta name="description" content="The graphics cards numerical-relativity runs on, NVIDIA and AMD, consumer to data centre: tested status and speed, every result equal to the processor bit for bit.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	<link rel="stylesheet" href="assets/site.css">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="index.html"><img src="img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="index.html">Home</a>
+			<a href="software.html" aria-current="page">Package</a>
+			<a href="docs/index.html">Docs</a>
+			<a href="verification.html">Verification</a>
+			<a href="studies.html">Studies</a>
+			<a href="roadmap.html">Roadmap</a>
+			<a href="community.html">Community</a>
+			<a href="about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">The package</div>
+		<h1>Supported GPUs</h1>
+		<p class="lead">The cards the package runs on, whether each is tested, and how fast it evaluates Einstein&rsquo;s equations. Every tested card gives the processor&rsquo;s results to the last bit.</p>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="content prose">
+<!-- gen:devices -->
+<h3>Consumer cards</h3>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA GeForce RTX 3070</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">52.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA GeForce RTX 3090</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">30.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA GeForce RTX 4080 SUPER</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">21.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA GeForce RTX 4090</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux, Windows 11</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">&mdash;</td><td>11 Dec 2026; the study's production machine</td></tr>
+<tr><td>NVIDIA GeForce RTX 5090</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">9.4</td><td>12 Dec 2026, rented; found and fixed the NVRTC fallback</td></tr>
+<tr><td>AMD Radeon RX 9070 XT</td><td>RDNA4 (gfx1201)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">22.2</td><td>12 Dec 2026; found and fixed a stack overflow in one kernel</td></tr>
+<tr><td>NVIDIA GeForce RTX 3080</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">36.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA GeForce RTX 5080</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">19.3</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA Other GeForce GTX 900 to RTX 50 series</td><td>Maxwell to Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend; a driver for CUDA 12.4 or later</td></tr>
+<tr><td>AMD Other Radeon RX 7000 and 9000 series</td><td>RDNA3, RDNA4</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Cards on ROCm's support list</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Workstation cards</h3>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA RTX A2000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">104.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX A4000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">56.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX A4500</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">46.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX 5000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">17.5</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX 6000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">12.5</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX PRO 4000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">27.7</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX PRO 6000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">10.9</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX A5000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">39.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA RTX 4000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">41.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA Other RTX A, Ada and PRO cards; Quadro</td><td>Maxwell to Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend</td></tr>
+<tr><td>AMD Radeon PRO W7000 series</td><td>RDNA3</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Cards on ROCm's support list</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Data-centre cards</h3>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA Tesla V100</td><td>Volta (sm_70)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">15.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA A40</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">32.9</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA A100 80 GB PCIe</td><td>Ampere (sm_80)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">8.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA A100 80 GB SXM</td><td>Ampere (sm_80)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">8.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA L4</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">43.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA L40S</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">13.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA H100 SXM</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA H100 NVL</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA H200</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA B200</td><td>Blackwell (sm_100)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">3.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>AMD Instinct MI300X</td><td>CDNA3 (gfx942)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">6.3</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA L40</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">13.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
+<tr><td>NVIDIA B300, GB200; data-centre cards under Windows Server</td><td>Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same architecture as the tested B200; Windows Server reports welcome</td></tr>
+<tr><td>AMD Instinct MI200, MI325, MI350</td><td>CDNA2, CDNA3, CDNA4</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend as the tested MI300X</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Not supported</h3>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Apple M-series</td><td></td><td></td><td>macOS</td><td><span class="pill todo">Not supported</span></td><td style="text-align:right">&mdash;</td><td>No double precision on the GPU; the code runs on the processor</td></tr>
+<tr><td>Intel Arc, Data Center GPU Max</td><td></td><td></td><td></td><td><span class="pill todo">Not supported</span></td><td style="text-align:right">&mdash;</td><td>No backend; Arc lacks native double precision</td></tr>
+</tbody>
+</table>
+</div>
+<p>29 models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>
+<!-- /gen:devices -->
+<p>Testing a card yourself: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) in the <a href="https://github.com/ncnielsen/tensor">repository</a> runs every GPU test and the speed measurement and writes one log file; results for cards not yet in the table are welcome in the <a href="community.html">forum</a>. Back to <a href="software.html">the package</a>.</p>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="software.html"><small>&larr; Previous</small>The package</a>
+	<a class="next" href="docs/index.html"><small>Next &rarr;</small>Docs</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Package</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="software.html#cite">How to cite</a></li>
+					<li><a href="about.html#open">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution &middot; numericalsolution.com &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
