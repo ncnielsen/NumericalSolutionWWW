@@ -25,7 +25,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
-NAV = {"index.html": "Home", "software.html": "Package", "verification.html": "Verification", "studies.html": "Studies",
+NAV = {"index.html": "Home", "software.html": "Package", "gpus.html": "Package", "verification.html": "Verification", "studies.html": "Studies",
        "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
 
 
@@ -61,17 +61,42 @@ def md_inline(s):
     return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
 
 
-def releases():
-    """From CHANGELOG.md: every '## [x] — date' section with its first paragraph."""
+def releases(limit=3):
+    """From CHANGELOG.md: the latest `limit` released versions ('## [x] — date') with their first paragraph
+    (the summary; a section starting with a heading has none and is skipped)."""
     text = open(os.path.join(CODE, "CHANGELOG.md"), encoding="utf-8").read()
     items = []
     for m in re.finditer(r"^## \[([^\]]+)\](?: — (\S+))?\n\n(.+?)\n\n", text, re.M | re.S):
         ver, date, para = m.group(1), m.group(2), " ".join(m.group(3).split())
-        if ver == "Unreleased":
-            items.append(f"<li><strong>Unreleased:</strong> {md_inline(para)}</li>")
-        else:
-            items.append(f"<li><strong>{ver}, {date}:</strong> {md_inline(para)}</li>")
-    return "<ul>\n" + "\n".join(items) + "\n</ul>"
+        if ver == "Unreleased" or not date or para.startswith("#"):
+            continue
+        items.append(f"<li><strong>{ver}, {date}:</strong> {md_inline(para)}</li>")
+    return "<ul>\n" + "\n".join(items[:limit]) + "\n</ul>"
+
+
+def gpu_models_tested():
+    rows = json.load(open(os.path.join(CODE, "gpu", "devices.json"), encoding="utf-8"))["devices"]
+    return sum(1 for d in rows if d["status"] == "tested")
+
+
+def capabilities():
+    """From data/capabilities.json: what the package does, by area, since which version, and what is next."""
+    caps = load("capabilities.json")
+    rows = "".join(f'<tr><td><strong>{c["area"]}</strong></td><td>{c["now"]}</td><td>{c["since"]}</td><td>{c["next"]}</td></tr>\n' for c in caps)
+    return ('<div class="table-responsive">\n<table class="data caps">\n<thead><tr><th style="width:120px">Area</th><th>What it does</th>'
+            '<th style="width:110px">Since</th><th style="width:220px">Next (<a href="roadmap.html">roadmap</a>)</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+
+
+def comparison():
+    """From data/comparison.json, this package's cells from data/capabilities.json ("cap:<area>")."""
+    caps = {c["area"]: c["short"] for c in load("capabilities.json")}
+    cmp = load("comparison.json")
+    head = "<thead><tr><th></th><th>This package</th>" + "".join(f"<th>{c}</th>" for c in cmp["codes"]) + "</tr></thead>"
+    body = ""
+    for r in cmp["rows"]:
+        ours = caps[r["ours"][4:]] if r["ours"].startswith("cap:") else r["ours"]
+        body += f'<tr><td>{r["row"]}</td><td>{ours}</td>' + "".join(f"<td>{o}</td>" for o in r["others"]) + "</tr>\n"
+    return '<div class="table-responsive">\n<table class="data">\n' + head + "\n<tbody>\n" + body + "</tbody>\n</table>\n</div>"
 
 
 def devices():
@@ -133,6 +158,10 @@ def render(name, prefix, facts):
         return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n["text"]}</li>\n' for n in hist) + "</ul>"
     if name == "releases":
         return releases()
+    if name == "capabilities":
+        return capabilities()
+    if name == "comparison":
+        return comparison()
     if name == "devices":
         return devices()
     if name.startswith("cap:"):
@@ -162,6 +191,7 @@ def render(name, prefix, facts):
 
 def build(check=False):
     facts = load("facts.json")
+    facts["gpu_models_tested"] = gpu_models_tested()
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
     for p in pages():

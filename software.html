@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>The package — Numerical Solution</title>
-	<meta name="description" content="numerical-relativity: open-source numerical relativity in Rust with GPU support. Features, comparison with the Einstein Toolkit, SpECTRE and GRChombo, the crates, licence, how to cite, and releases.">
+	<meta name="description" content="The numerical-relativity package: what it does (black holes, neutron stars, mesh refinement, waves; NVIDIA and AMD GPUs, bit for bit), how to start, how it compares, crates, citing and releases.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
@@ -34,167 +34,99 @@
 	<div class="wrap">
 		<div class="kicker">The package</div>
 		<h1>numerical-relativity</h1>
-		<p class="lead">Open-source numerical relativity in Rust: Einstein&rsquo;s equations in the Z4c formulation coupled to matter, on the processor or a graphics card, with every GPU result equal to the processor&rsquo;s bit for bit. Version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> is on crates.io.</p>
+		<p class="lead">An open numerical-relativity package in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/numerical-relativity">crates.io</a>.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#get-started">Get started</a></li><li><a href="#features">What it does</a></li><li><a href="#next">Status</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">The crates</a></li><li><a href="#cite">Licence and citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#strengths">What is different</a></li><li><a href="#get-started">Get started</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#comparison">Among the established codes</a></li><li><a href="#crates">Crates, licence, citing</a></li><li><a href="#releases">Releases</a></li></ol></aside>
 		<div class="content prose">
+<h2 id="strengths">What is different</h2>
+<div class="cards three">
+	<div class="card"><h3>Verified to the last bit</h3><p>Every GPU result equals the processor&rsquo;s bit for bit, and a resumed run equals an uninterrupted one. Differences between runs are physics, not hardware or restarts.</p></div>
+	<div class="card"><h3>Hardware anyone can buy</h3><p>A whole evolution runs on one consumer graphics card, NVIDIA or AMD, also beyond its memory; independent runs spread over the machines at hand.</p></div>
+	<div class="card"><h3>Open and reproducible</h3><p>MIT or Apache licence, on crates.io; every result carries the code version and run file it came from, and the <a href="studies.html">studies</a> are published in full.</p></div>
+</div>
+
 <h2 id="get-started">Get started</h2>
 <pre><code>cargo install nr-run
-nr-run check my_run.toml
-nr-run run --out results my_run.toml</code></pre>
-<p>It builds on stable Rust; only the optional automatic differentiation (Enzyme) needs nightly. The <a href="docs/index.html">user guide</a> covers installation, a first run, the run-file and output reference, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>. How the code is checked: <a href="verification.html">Verification</a>.</p>
+nr-run check first.toml
+nr-run run --out results first.toml</code></pre>
+<p>It builds on stable Rust. The <a href="docs/index.html">user guide</a> starts with <a href="docs/first-run.html">a first run</a> (a neutron star, a few minutes on a laptop) and covers installation, run files, output, the library and writing your own matter; the API documentation is on <a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
 
-<h2 id="features">What it does (version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version -->)</h2>
-<!-- gen:features_list -->
-<ul>
-<li><strong>Evolution:</strong> Z4c, or CCZ4 / Z4cc with constraint damping (<code>[gauge] scheme</code>), with 1+log or harmonic slicing and the Gamma-driver shift, 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator, radiative (Sommerfeld/NewRad) or periodic boundaries.</li>
-<li><strong>Matter:</strong> coupled through its stress-energy. Maxwell on the curved slice is built in; your own matter (a scalar field, a fluid) plugs in through the <code>Matter</code> trait on the CPU and, with a few CUDA functions, on the GPU, with a check that both agree.</li>
-<li><strong>GPU:</strong> the whole evolution on one NVIDIA card (CUDA) or AMD card (HIP), in-core or out-of-core beyond its memory, equal to the processor code bit for bit; tested on the RTX 4090, RTX 5090, A100, H100 and Radeon RX 9070 XT and Instinct MI300X.</li>
-<li><strong>A linear partner:</strong> Maxwell plus linearised gravity on the same starting data, to isolate what is genuinely nonlinear.</li>
-<li><strong>Black holes:</strong> puncture initial data (Brill&ndash;Lindquist), moving-puncture gauge, an apparent-horizon finder with irreducible mass, and fixed box-in-box mesh refinement on the processor; validated by a head-on collision that forms a common horizon.</li>
-<li><strong>Neutron stars:</strong> a relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations, TOV stars in run files, the spacetime evolving or fixed, on the processor or the GPU (bit for bit); validated by the exact shock tube and the published oscillation frequencies (within 1%).</li>
-<li><strong>Initial data:</strong> solved for Einstein&rsquo;s constraints (conformal thin sandwich) for given electromagnetic fields, or analytic.</li>
-<li><strong>Measurements:</strong> &Psi;<sub>4</sub> on spheres and the radiated energy and angular momentum; ADM and Komar integrals; the Hamiltonian and momentum constraints.</li>
-<li><strong>Running:</strong> TOML run files and the <code>nr-run</code> program; checkpoints make every run resumable; each result carries the code version and run file it came from.</li>
-</ul>
-<!-- /gen:features_list -->
+<h2 id="capabilities">Capabilities</h2>
+<p>What version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> does, by area, and what comes next. How each part is validated is on the <a href="verification.html">verification</a> page.</p>
+<!-- gen:capabilities -->
+<div class="table-responsive">
+<table class="data caps">
+<thead><tr><th style="width:120px">Area</th><th>What it does</th><th style="width:110px">Since</th><th style="width:220px">Next (<a href="roadmap.html">roadmap</a>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Spacetime</strong></td><td>Z4c, CCZ4 and Z4cc with constraint damping; 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearised gravity) isolates what is nonlinear.</td><td>0.1; CCZ4 0.2</td><td>The generalized harmonic formulation, constraint-preserving boundaries, hyperboloidal slices.</td></tr>
+<tr><td><strong>Black holes</strong></td><td>Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their irreducible mass; head-on collisions.</td><td>0.2; on the GPU 0.5</td><td>Orbiting binaries through merger and ringdown (0.6), horizon spin, spectral-accuracy initial data.</td></tr>
+<tr><td><strong>Mesh refinement</strong></td><td>Nested boxes (Berger&ndash;Oliger with RK4), fixed or following the black holes, on the processor and the GPU, bit for bit.</td><td>0.2; on the GPU and moving 0.5</td><td>One chain of boxes per black hole, merged when they meet (on the main branch, 0.6); adaptive refinement.</td></tr>
+<tr><td><strong>Neutron stars and matter</strong></td><td>A relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations; TOV stars, their oscillation, migration and collapse from run files. Maxwell is built in; your own matter plugs in through the <code>Matter</code> trait, on the processor and the GPU.</td><td>Maxwell 0.1; fluid 0.3; on the GPU 0.4</td><td>Higher-order fluid numerics, nuclear equations of state, magnetohydrodynamics, neutrino transport.</td></tr>
+<tr><td><strong>Waves and measurements</strong></td><td>&Psi;<sub>4</sub> on spheres with the radiated energy and angular momentum; ADM and Komar integrals; the Hamiltonian and momentum constraints, with the matter as their source.</td><td>0.1</td><td>Every (l, m) mode at several radii, extrapolation to infinity and the strain (on the main branch, 0.6).</td></tr>
+<tr><td><strong>Initial data</strong></td><td>Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures; TOV stars; analytic data.</td><td>0.1</td><td>A general elliptic solver for spinning black holes, boson stars and superposed objects.</td></tr>
+<tr><td><strong>GPUs</strong></td><td>The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result equal to the processor&rsquo;s bit for bit; 29 models tested, consumer to data centre (<a href="gpus.html">supported GPUs</a>).</td><td>NVIDIA 0.1; AMD 0.3</td><td>Several GPUs in one machine, then several machines.</td></tr>
+<tr><td><strong>Running</strong></td><td>TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines.</td><td>0.1; HDF5 0.2; run farm 0.5</td><td>3D output for ParaView and VisIt, a Python interface.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:capabilities -->
 
-<h2 id="next">Status</h2>
-<!-- gen:roadmap_status -->
-<p>Under way on the main branch:</p>
-<ul>
-<li><strong>Black holes:</strong> Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Next: orbiting binaries through merger and ringdown.</li>
-<li><strong>Mesh refinement:</strong> Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes in run files (0.5), and one chain of boxes per black hole, merged when they meet (on main, for 0.6). Next: adaptive refinement by an error criterion.</li>
-</ul>
-<p>Planned next: Data-centre GPUs; Distributed computing; Several GPUs; Waveforms; Horizon diagnostics; Binary initial data; Fluid numerics; Magnetohydrodynamics; Neutrino transport; High-order methods; Formulations and boundaries; Initial data solver; Fundamental fields; Modified gravity; Cosmology; Scaling; Tools. The details and the order are on the <a href="roadmap.html">roadmap</a>.</p>
-<!-- /gen:roadmap_status -->
-
-<h2 id="gpus">Supported GPUs</h2>
-<p>The GPU backend needs double precision (f64) in hardware. &ldquo;Tested&rdquo; means the GPU tests pass on that device, every result equal to the processor&rsquo;s bit for bit; &ldquo;expected&rdquo; means the device meets the backend&rsquo;s requirements but has not been run. Gaming cards compute f64 at a small fraction of their f32 speed, so data-centre cards are much faster for large runs. Without a supported GPU everything runs on the processor.</p>
-<!-- gen:devices -->
-<h3>Consumer cards</h3>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>NVIDIA GeForce RTX 3070</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">52.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA GeForce RTX 3090</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">30.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA GeForce RTX 4080 SUPER</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">21.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA GeForce RTX 4090</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux, Windows 11</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">&mdash;</td><td>11 Dec 2026; the study's production machine</td></tr>
-<tr><td>NVIDIA GeForce RTX 5090</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">9.4</td><td>12 Dec 2026, rented; found and fixed the NVRTC fallback</td></tr>
-<tr><td>AMD Radeon RX 9070 XT</td><td>RDNA4 (gfx1201)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">22.2</td><td>12 Dec 2026; found and fixed a stack overflow in one kernel</td></tr>
-<tr><td>NVIDIA Other GeForce GTX 900 to RTX 50 series</td><td>Maxwell to Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend; a driver for CUDA 12.4 or later</td></tr>
-<tr><td>AMD Other Radeon RX 7000 and 9000 series</td><td>RDNA3, RDNA4</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Cards on ROCm's support list</td></tr>
-</tbody>
-</table>
-</div>
-<h3>Workstation cards</h3>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>NVIDIA RTX A2000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">104.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA RTX A4000</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">56.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA RTX A4500</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">46.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA RTX 5000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">17.5</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA RTX 6000 Ada</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">12.5</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA RTX PRO 4000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">27.7</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA RTX PRO 6000 Blackwell</td><td>Blackwell (sm_120)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">10.9</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA Other RTX A, Ada and PRO cards; Quadro</td><td>Maxwell to Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend</td></tr>
-<tr><td>AMD Radeon PRO W7000 series</td><td>RDNA3</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Cards on ROCm's support list</td></tr>
-</tbody>
-</table>
-</div>
-<h3>Data-centre cards</h3>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>NVIDIA Tesla V100</td><td>Volta (sm_70)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">15.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA A40</td><td>Ampere (sm_86)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">32.9</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA A100 80 GB PCIe</td><td>Ampere (sm_80)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">8.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA A100 80 GB SXM</td><td>Ampere (sm_80)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">8.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA L4</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">43.0</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA L40S</td><td>Ada (sm_89)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">13.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA H100 SXM</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.6</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA H100 NVL</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.8</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA H200</td><td>Hopper (sm_90)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">4.2</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA B200</td><td>Blackwell (sm_100)</td><td>CUDA</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">3.4</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>AMD Instinct MI300X</td><td>CDNA3 (gfx942)</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill done">Tested, bit for bit</span></td><td style="text-align:right">6.3</td><td>12 Dec 2026, rented (RunPod)</td></tr>
-<tr><td>NVIDIA B300, GB200; data-centre cards under Windows Server</td><td>Blackwell</td><td>CUDA</td><td>Linux, Windows</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same architecture as the tested B200; Windows Server reports welcome</td></tr>
-<tr><td>AMD Instinct MI200, MI325, MI350</td><td>CDNA2, CDNA3, CDNA4</td><td>HIP (ROCm)</td><td>Linux</td><td><span class="pill wip">Expected to work</span></td><td style="text-align:right">&mdash;</td><td>Same backend as the tested MI300X</td></tr>
-</tbody>
-</table>
-</div>
-<h3>Not supported</h3>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th><th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>Apple M-series</td><td></td><td></td><td>macOS</td><td><span class="pill todo">Not supported</span></td><td style="text-align:right">&mdash;</td><td>No double precision on the GPU; the code runs on the processor</td></tr>
-<tr><td>Intel Arc, Data Center GPU Max</td><td></td><td></td><td></td><td><span class="pill todo">Not supported</span></td><td style="text-align:right">&mdash;</td><td>No backend; Arc lacks native double precision</td></tr>
-</tbody>
-</table>
-</div>
-<p>24 models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>
-<!-- /gen:devices -->
+<h2 id="hardware">Hardware</h2>
+<p><!-- gen:fact:gpu_models_tested -->29<!-- /gen:fact:gpu_models_tested --> graphics-card models are tested, from consumer cards to data-centre accelerators, NVIDIA and AMD, every result equal to the processor&rsquo;s bit for bit; any machine with a recent processor runs the package too. The cards, their status and their speed: <a href="gpus.html">supported GPUs</a>.</p>
 
 <h2 id="comparison">Among the established codes</h2>
 <p>The established packages are far ahead in what they can simulate. What is different here is a modern language, GPU support designed in from the start, and bit-level verification.</p>
+<!-- gen:comparison -->
 <div class="table-responsive">
 <table class="data">
-	<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
-	<tbody>
-		<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
-		<tr><td>Method</td><td>Z4c and CCZ4, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
-		<tr><td>Black holes</td><td><!-- gen:cap:Black holes -->Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href="roadmap.html">in development</a><!-- /gen:cap:Black holes --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-		<tr><td>Mesh refinement</td><td><!-- gen:cap:Mesh refinement -->Fixed (box-in-box), on the processor (0.2); on the GPU <a href="roadmap.html">planned</a><!-- /gen:cap:Mesh refinement --></td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
-		<tr><td>GPU</td><td>Whole evolution on one GPU, out-of-core beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
-		<tr><td>Clusters</td><td><!-- gen:cap:Several GPUs -->Not yet (<a href="roadmap.html">roadmap</a>)<!-- /gen:cap:Several GPUs --></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-		<tr><td>Main focus</td><td>Einstein&ndash;Maxwell with light sources; verification</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
-		<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
-	</tbody>
+<thead><tr><th></th><th>This package</th><th>Einstein Toolkit</th><th>SpECTRE</th><th>GRChombo</th></tr></thead>
+<tbody>
+<tr><td>Language</td><td>Rust</td><td>C, C++, Fortran</td><td>C++</td><td>C++</td></tr>
+<tr><td>Method</td><td>Z4c and CCZ4, finite differences</td><td>BSSN and Z4c, finite differences</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
+<tr><td>Black holes</td><td>Punctures, horizons, head-on collisions; orbiting pairs in development</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Mesh refinement</td><td>Nested and moving boxes, on the processor and the GPU; adaptive in development</td><td>Yes</td><td>Yes</td><td>Yes (adaptive)</td></tr>
+<tr><td>Matter</td><td>Perfect fluid, Maxwell, your own matter</td><td>Many modules (fluids, MHD, neutrinos)</td><td>Fluids, MHD</td><td>Scalar and vector fields</td></tr>
+<tr><td>GPU</td><td>The whole evolution on one NVIDIA or AMD card, bit for bit, also beyond its memory</td><td>Partly, in newer modules</td><td>In development</td><td>Through a newer port</td></tr>
+<tr><td>Clusters</td><td>Not yet; independent runs on several machines with <code>nr-farm</code></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Main focus</td><td>Verification to the last bit, hardware anyone can buy, open studies</td><td>Community framework, many physics modules</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
+<tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>MIT</td><td>BSD-3-Clause</td></tr>
+</tbody>
 </table>
 </div>
+<!-- /gen:comparison -->
 <p class="small">From the projects&rsquo; public documentation as of December 2026; corrections are welcome. A table mapping this package&rsquo;s names to the Einstein Toolkit&rsquo;s is in the guide, <a href="docs/conventions.html">Units, conventions and names</a>.</p>
 
-<h2 id="crates">The crates</h2>
+<h2 id="crates">Crates, licence and citing</h2>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th>Contents</th></tr></thead>
 <tbody>
-<tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, matter, initial data, measurements, <code>Simulation</code></td></tr>
-<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>CUDA backend: in-core, low-storage, out-of-core; user matter on the GPU</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, mesh refinement, black holes, fluids, initial data, measurements, run files</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>The GPU backend, CUDA and HIP: evolution, mesh refinement and fluids on NVIDIA and AMD cards</td></tr>
 <tr><td><a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a></td><td>Tensor algebra and curvature (finite differences, or Enzyme)</td></tr>
-<tr><td><a href="https://crates.io/crates/nr-run">nr-run</a></td><td>The program: run files and testbeds</td></tr>
+<tr><td><a href="https://crates.io/crates/nr-run">nr-run</a></td><td>The program: run files, testbeds, waveform analysis</td></tr>
+<tr><td><a href="https://crates.io/crates/nr-farm">nr-farm</a></td><td>The run farm: independent runs on several machines over SSH</td></tr>
 </tbody>
 </table>
 </div>
-<p>Source: <a href="https://github.com/ncnielsen/tensor">github.com/ncnielsen/tensor</a> (package crates at the top, studies in <code>studies/</code>, benchmarks in <code>benchmarks/</code>). How it is built inside: the guide&rsquo;s <a href="docs/design.html">Design</a> chapter.</p>
-
-<h2 id="cite">Licence and citing</h2>
-<p>Dual-licensed MIT OR Apache-2.0, at your choice. If you use the package in published work, please cite it as given in <a href="https://github.com/ncnielsen/tensor/blob/main/CITATION.cff">CITATION.cff</a>:</p>
+<p>Source: <a href="https://github.com/ncnielsen/tensor">github.com/ncnielsen/tensor</a> (package crates at the top, studies in <code>studies/</code>, benchmarks in <code>benchmarks/</code>); how it is built inside: the guide&rsquo;s <a href="docs/design.html">design</a> chapter.</p>
+<p id="cite">Dual-licensed MIT OR Apache-2.0, at your choice. If you use the package in published work, please cite it as given in <a href="https://github.com/ncnielsen/tensor/blob/main/CITATION.cff">CITATION.cff</a>:</p>
 <pre><code>Nielsen, N. C., numerical-relativity: numerical relativity in Rust with GPU support,
-version 0.1.0 (2026), https://github.com/ncnielsen/tensor</code></pre>
-<p>A DOI for each release (Zenodo) is being set up.</p>
+version <!-- gen:fact:version -->0.5.0<!-- /gen:fact:version --> (2026), https://github.com/ncnielsen/tensor</code></pre>
 
 <h2 id="releases">Releases</h2>
+<p>The latest:</p>
 <!-- gen:releases -->
 <ul>
-<li><strong>Unreleased:</strong> ### Added - Several refinement boxes per level (<code>refinement_tree::RefinedTree</code>, on the GPU <code>GpuRefinedTree</code>): in run files <code>[grid] chains_from = k</code> (levels k.. hold one box per puncture, each following its puncture) and <code>chain_points</code>; two boxes that would overlap are merged into one. Bit for bit on the GPU (test GR4), and a single box per level steps exactly as before. Checkpoint format 04 (stores the box layout; 03 and 02 still resume).</li>
 <li><strong>0.5.0, 2026-12-13:</strong> Black holes on the GPU: mesh refinement in GPU kernels, boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Star runs can be perturbed and searched for a horizon, so a neutron star's collapse to a black hole runs from a run file. The run farm <code>nr-farm</code> joins the published crates.</li>
 <li><strong>0.4.0, 2026-12-12:</strong> Neutron stars on the GPU: the perfect fluid in CUDA and HIP, alone or coupled to Z4c, equal to the processor bit for bit on NVIDIA and AMD cards and about 40 times faster than eight processor threads; <code>device = "gpu"</code> for stars in run files. The AMD Instinct MI300X joins the tested cards.</li>
 <li><strong>0.3.0, 2026-12-12:</strong> Neutron stars and AMD GPUs. A relativistic perfect fluid coupled to Einstein's equations, with TOV stars in run files, validated against the exact shock tube and the published oscillation frequencies (within 1%); the AMD backend (HIP), tested bit for bit on a Radeon RX 9070 XT; new cards tested: A100, H100, RTX 5090.</li>
-<li><strong>0.2.2, 2026-12-12:</strong> All five crates; no code changes.</li>
-<li><strong>0.2.1, 2026-12-12:</strong> Only <code>numerical-relativity-gpu</code> changes; the other crates stay at 0.2.0 and pick it up automatically.</li>
-<li><strong>0.2.0, 2026-12-12:</strong> Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, horizons, a head-on collision), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output.</li>
-<li><strong>0.1.0, 2026-12-11:</strong> The first release, published on crates.io.</li>
 </ul>
 <!-- /gen:releases -->
-<p>Every change: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+<p>Every release and change: <a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 		</div>
 	</div>
 </div>
