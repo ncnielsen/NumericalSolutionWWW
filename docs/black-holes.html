@@ -104,6 +104,12 @@ for _ in 0..320 {
 order. Refinement also runs on the GPU (<code>device = "gpu"</code> in run files, or
 <code>numerical_relativity_gpu::refine::GpuRefined</code> in code), equal to the processor bit for bit and 40–50 times
 faster than eight processor threads on an RTX 4090.</p>
+<p>For several black holes, <code>numerical_relativity::refinement_tree::RefinedTree</code> holds several boxes per level:
+<code>RefinedTree::puncture_layout</code> builds single boxes down to a chosen level and one chain of boxes per puncture
+below it; <code>follow</code> moves each box toward the punctures it contains and merges boxes that would overlap. Stepping
+is the same Berger–Oliger scheme (a tree with one box per level steps to the same bits as <code>Refined</code>), and the
+GPU version <code>numerical_relativity_gpu::GpuRefinedTree</code> equals it bit for bit, merges included. A pulse through
+two fine boxes converges to a uniform fine grid at third order.</p>
 <h2 id="apparent-horizons"><a class="header" href="#apparent-horizons">Apparent horizons</a></h2>
 <p><code>numerical_relativity::horizon::find_horizon(grid, centre, r0, settings)</code> finds the outermost
 surface of zero expansion around <code>centre</code>. Start it outside the horizon, with radius <code>r0</code>.</p>
