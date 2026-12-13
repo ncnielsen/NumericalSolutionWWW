@@ -1,6 +1,6 @@
 # NumericalSolutionWWW
 
-The website numericalsolution.com: the numerical-relativity package, its docs, verification,
+The website numericalsolution.com: the numerical-relativity software, its docs, verification,
 studies and roadmap.
 
 ## One source for every piece of information
@@ -13,7 +13,7 @@ inside those markers):
 |---|---|
 | `<head>` links, navigation, footer | `partials/head.html`, `header.html`, `footer.html` |
 | Version, test counts, releases and commit counts | `data/facts.json`, written by `build/facts.py` from the code repository |
-| What the package does (Features table, Comparison, Home cards) | `data/capabilities.json` |
+| What the software does (Features table, Comparison, Home cards) | `data/capabilities.json` |
 | Roadmap steps and status (Roadmap table, comparison cells) | `data/roadmap.json` |
 | News and history (Home, Roadmap) | `data/news.json` |
 | Releases (Releases tab) | `CHANGELOG.md` in the code repository |

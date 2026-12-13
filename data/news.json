@@ -73,7 +73,7 @@
  },
  {
   "date": "2026-12-11a",
-  "when": "11 December 2026 &mdash; the code as a package: release 0.1.0.",
+  "when": "11 December 2026 &mdash; the code as installable software: release 0.1.0.",
   "kind": "programme",
   "text": "The simulation code is now published on crates.io, the Rust package registry, as five crates: numerical-relativity (the core), numerical-relativity-gpu, numerical-relativity-pump, numerical-relativity-tensor and the program nr-run, installed with <code>cargo install nr-run</code>. Others can now plug in their own matter, for example a scalar field, through a small interface; it runs on the processor and, with a few CUDA functions, on the graphics card, and a built-in check confirms that both give the same numbers. A scalar field written this way reproduces the exact solution for a spherical wave. The experiments here were rebuilt on the same public interface and give results identical to the last digit. New along the way: a monitor of Einstein's constraint equations, run files in the standard TOML format, a choice of coordinate gauge, and a record with every result of exactly which code and settings produced it. The running experiments stay on the frozen earlier code until their series is complete. Still running: the three-grid resolution check, three equal turns, the strongest six-turn point, and 2 times the rate. The design is fixed (see the plan, &ldquo;Phase C design&rdquo;). All of the pump's light pulses are placed in the starting data, each set back along its path by its firing time, so that a single solve satisfies Einstein's constraints. Then the full code evolves them, measuring radiation on spheres around the source and the total mass and angular momentum. The linear code is rerun on exactly the same starting data for the comparison."
  },
@@ -93,15 +93,15 @@
  },
  {
   "date": "2026-12-11p",
-  "when": "11 December 2026 &mdash; package.",
+  "when": "11 December 2026 &mdash; software.",
   "kind": "package",
-  "headline": "11 December 2026, package.",
+  "headline": "11 December 2026, software.",
   "summary": "CCZ4 is now an option next to Z4c, and with the published settings it passes the hardest standard benchmark, the strong gauge wave, for 1000 crossing times; the GPU code is now tested on Windows as well as Linux, and an AMD (HIP) backend is in development. <a href=\"verification.html#benchmarks\">Verification &rarr;</a>",
   "text": "CCZ4 added as an option; it passes the strong gauge wave with the published settings. GPU code tested on Windows; AMD backend in development."
  },
  {
   "date": "2026-12-12p",
-  "when": "12 December 2026 &mdash; package.",
+  "when": "12 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "12 December 2026, release 0.2.",
   "summary": "Version 0.2 is on crates.io: the standard benchmarks, which now pass with CCZ4 and Z4c at 4th order with the comparison paper's settings, black holes with a head-on collision that forms a common horizon, fixed mesh refinement, and a general run-file format with HDF5 output. <a href=\"releases.html\">Release notes &rarr;</a>",
@@ -109,7 +109,7 @@
  },
  {
   "date": "2026-12-12q",
-  "when": "12 December 2026 &mdash; package.",
+  "when": "12 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "12 December 2026, releases 0.2.1 and 0.2.2.",
   "summary": "A fix for the newest NVIDIA cards: on RTX 50-series GPUs (Blackwell) the GPU code failed to compile with older versions of NVIDIA's run-time compiler. Found by testing on rented machines, where the A100, H100 and RTX 5090 now pass every GPU test bit for bit. Version 0.2.2 repairs the links on the crates.io pages. <a href=\"releases.html\">Release notes &rarr;</a>",
@@ -117,7 +117,7 @@
  },
  {
   "date": "2026-12-12r",
-  "when": "12 December 2026 &mdash; package.",
+  "when": "12 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "12 December 2026, release 0.3.",
   "summary": "Version 0.3 is on crates.io: neutron stars, with a relativistic perfect fluid coupled to Einstein's equations, validated against the exact shock tube and the published oscillation frequencies of a standard star (within 1%); and AMD GPUs, with the new HIP backend passing every GPU test bit for bit on a Radeon RX 9070 XT. <a href=\"releases.html\">Release notes &rarr;</a>",
@@ -125,7 +125,7 @@
  },
  {
   "date": "2026-12-12s",
-  "when": "12 December 2026 &mdash; package.",
+  "when": "12 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "12 December 2026, release 0.4.",
   "summary": "Version 0.4 is on crates.io: neutron stars on the GPU. The perfect fluid runs on NVIDIA and AMD graphics cards, alone or coupled to Einstein's equations, with results equal to the processor's bit for bit and about 40 times faster than eight processor threads; in run files, <code>device = \"gpu\"</code>. The AMD Instinct MI300X joins the tested cards. <a href=\"releases.html\">Release notes &rarr;</a>",
@@ -133,7 +133,7 @@
  },
  {
   "date": "2026-12-13",
-  "when": "13 December 2026 &mdash; package.",
+  "when": "13 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "13 December 2026, release 0.5.",
   "summary": "Version 0.5 is on crates.io: black holes on the GPU. Mesh refinement runs in GPU kernels, equal to the processor bit for bit and 40&ndash;50 times faster than eight processor threads; refinement boxes follow the black holes; every run file runs on the GPU; and the horizon finder catches the common horizon as soon as it forms. Star runs can be perturbed and searched for a horizon, so a neutron star's collapse to a black hole runs from a run file. The run farm <code>nr-farm</code> is published too. <a href=\"releases.html\">Release notes &rarr;</a>",
@@ -149,7 +149,7 @@
  },
  {
   "date": "2026-12-13c",
-  "when": "13 December 2026 &mdash; package.",
+  "when": "13 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "13 December 2026, the first binary.",
   "summary": "Two black holes orbit, merge and ring down on one graphics card: an equal-mass binary from Bowen&ndash;York data, with a chain of refinement boxes following each black hole and merging as they meet. The final black hole spins at &chi; = 0.6875 against 0.6865 in the high-accuracy reference (Scheel et al. 2009), and the radiated energy and the final mass add up to the initial mass. Two hours on an RTX 4090; on the main branch, for release 0.6. <a href=\"https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/black_holes/binary_r1.md\">Results &rarr;</a> <em>Update, evening: the black holes' initial data on the refinement boxes contained an error (each box was solved with the wrong boundary values), so these numbers are not final; fixed, and the run is being redone at three resolutions.</em>",
