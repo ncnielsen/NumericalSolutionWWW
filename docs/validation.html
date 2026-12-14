@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.6.0, chapter 15 of 16</div>
+		<div class="kicker">User guide for 0.7.0, chapter 16 of 17</div>
 		<h1>What the tests guarantee</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#before-each-release-the-integration-test">Before each release: the integration test</a></li></ol></aside>
 		<div class="content prose guide">
 <p>Before you build on a simulation, you’ll want to know why you should believe it. The evidence that the code
 is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
@@ -53,6 +53,38 @@ cargo test --release -- --ignored          # also the longer tests
 <p>The longer benchmarks (1000 crossing times) are not part of the test suite; they’re run with
 <code>nr-run testbed</code>. See
 <a href="benchmarks.html">Standard benchmarks</a>.</p>
+<h2 id="before-each-release-the-integration-test"><a class="header" href="#before-each-release-the-integration-test">Before each release: the integration test</a></h2>
+<p>Unit tests check the parts; before every release a few real simulations are also run end to end — run file,
+initial data, evolution on the GPU, refinement boxes moving and merging, horizon finder, wave extraction,
+analysis — and their results are compared with stored reference values. This catches regressions that only
+show in a whole run. One case per study, at coarse resolution, about 3 hours on an RTX 4090 in total:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>case</th><th>run file</th><th>quantities</th></tr>
+</thead>
+<tbody>
+<tr><td><code>r1</code></td><td><code>benchmarks/runs/black_holes/binary_r1.toml</code> (orbiting binary, ~2 h)</td><td>final χ, M_H and J_akv of the common horizon (mean over t ≥ 220), time of the peak of |Ψ₄ (2,2)| at r = 40, E_rad and J_z,rad extrapolated to infinity (as <code>nr-run waves --mass 1.01 --order 1</code>), time the common horizon is first found</td></tr>
+<tr><td><code>star</code></td><td><code>studies/unstable-star-collapse/runs/collapse_vm001_h025_box12.toml</code> (collapsing neutron star, ~15 min)</td><td>horizon formation time, horizon mass and rest mass outside at t = 61, central density at t = 20, 40, 50, the time the run stops (inside the black hole, expected)</td></tr>
+<tr><td><code>headon</code></td><td><code>benchmarks/runs/black_holes/head_on_gpu.toml</code> (head-on collision, ~30–40 min)</td><td>time the common horizon is first found, final irreducible mass, radiated energy at r = 10</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The definitions, reference values and tolerances are in <code>benchmarks/regression/reference.toml</code>, each tolerance
+with its reason: relative 10⁻⁶ where no thread-dependent sum enters (the GPU evolution is deterministic, the
+analysis serial), 10⁻⁵ for the binary, whose Bowen–York data come from a conjugate-gradient solve with parallel
+sums, and the exact output sample for times read off the series. The test is <code>#[ignore]</code>d, so <code>cargo test</code>
+skips it:</p>
+<pre><code class="language-sh">benchmarks/regression/run.sh                       # all cases on the GPU; the log goes to benchmarks/regression/logs/
+NR_REGRESSION_CASES=star,headon benchmarks/regression/run.sh     # a subset
+cargo test --release -p nr-run --test release_regression -- --ignored --nocapture   # the same without the log
+</code></pre>
+<p>It prints a table (quantity, reference, value, difference, tolerance, ok) and fails on any deviation, on a
+quantity it cannot measure, and on a quantity without a reference. After an intended change of results, record
+the new values with <code>NR_REGRESSION_RECORD=1</code> (the file keeps its comments), check them, and run once more
+without recording: the second run shows the run-to-run variation the tolerances must cover. With
+<code>NR_REGRESSION_OUTPUTS=dir1:dir2</code> the test measures existing outputs (<code>&lt;run file name&gt;.h5</code>) instead of running.
+The quantities are computed with the code of the tools (<code>nr_run::analyse_waves</code> is <code>nr-run waves</code>).</p>
 		</div>
 	</div>
 </div>
