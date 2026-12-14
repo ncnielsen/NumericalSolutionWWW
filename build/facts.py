@@ -36,7 +36,7 @@ if "--tests" in sys.argv:
 # crates' tests/ folders. Documentation: comment lines in the code (/// //! //) and the guide's Markdown. Blank lines
 # are not counted.
 STAT_CRATES = [("tensor-core", "numerical-relativity-tensor"), ("solver", "numerical-relativity"), ("gpu", "numerical-relativity-gpu"),
-               ("nr-run", "nr-run"), ("farm", "numerical-relativity-farm"), ("studies/spacetime-pumping", "numerical-relativity-pump")]
+               ("nr-run", "nr-run"), ("farm", "nr-farm"), ("studies/spacetime-pumping", "numerical-relativity-pump")]
 
 
 def line_counts(text, is_test_file):
