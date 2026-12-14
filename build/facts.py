@@ -29,5 +29,75 @@ if "--tests" in sys.argv:
         out = subprocess.run(["cargo", "test", "-q", "--release", "-p", crate, "--", "--list"], cwd=CODE, capture_output=True, text=True).stdout
         facts[key] = sum(1 for line in out.splitlines() if line.endswith(": test"))
     facts["tests_total"] = sum(facts[k] for k in CRATES)
+
+# Software statistics of the latest release, read from its tag (no build): per published crate the tests (#[test]
+# functions) and the lines in three categories. Source code: non-blank, non-comment lines of Rust and of the CUDA/HIP
+# kernels (.cu) outside test code. Tests: non-blank lines in test modules (#[cfg(test)] mod …), tests.rs files and the
+# crates' tests/ folders. Documentation: comment lines in the code (/// //! //) and the guide's Markdown. Blank lines
+# are not counted.
+STAT_CRATES = [("tensor-core", "numerical-relativity-tensor"), ("solver", "numerical-relativity"), ("gpu", "numerical-relativity-gpu"),
+               ("nr-run", "nr-run"), ("farm", "numerical-relativity-farm")]
+
+
+def line_counts(text, is_test_file):
+    """(source, tests, documentation) non-blank lines of one Rust or CUDA file."""
+    src = tst = doc = 0
+    depth = None  # brace depth inside a #[cfg(test)] module, None outside
+    pending = False
+    for line in text.splitlines():
+        t = line.strip()
+        if not t:
+            continue
+        if t.startswith("//") or t.startswith("/*") or t.startswith("*"):
+            if is_test_file or depth is not None:
+                tst += 1
+            else:
+                doc += 1
+            continue
+        if is_test_file or depth is not None or pending:
+            tst += 1
+        else:
+            src += 1
+        if depth is None and not is_test_file:
+            if t.startswith("#[cfg(test)]"):
+                pending = True
+                continue
+            if pending:
+                pending = False
+                if re.match(r"(pub(\(crate\))? )?mod \w+ \{", t):
+                    depth = 0
+                else:
+                    continue
+        if depth is not None:
+            depth += t.count("{") - t.count("}")
+            if depth <= 0 and "}" in t:
+                depth = None
+    return src, tst, doc
+
+
+def release_stats(tag):
+    files = git("ls-tree", "-r", "--name-only", tag).split()
+    crates, total = [], {"tests": 0, "source": 0, "test_lines": 0, "docs": 0}
+    for folder, name in STAT_CRATES:
+        c = {"crate": name, "tests": 0, "source": 0, "test_lines": 0, "docs": 0}
+        for f in files:
+            if not f.startswith(folder + "/") or not f.endswith((".rs", ".cu")):
+                continue
+            text = git("show", f"{tag}:{f}")
+            test_file = "/tests/" in "/" + f[len(folder):] or f.endswith("/tests.rs")
+            a, b, d = line_counts(text, test_file)
+            c["source"] += a; c["test_lines"] += b; c["docs"] += d
+            c["tests"] += len(re.findall(r"^\s*#\[test\]", text, re.M))
+        crates.append(c)
+        for k in total:
+            total[k] += c[k]
+    guide = sum(1 for f in files if f.startswith("docs/guide/src/") and f.endswith(".md")
+                for l in git("show", f"{tag}:{f}").splitlines() if l.strip())
+    total["guide"] = guide
+    total["docs"] += guide
+    return {"tag": tag, "crates": crates, "total": total}
+
+
+facts["stats"] = release_stats("v" + facts["version"])
 json.dump(facts, open(path, "w"), indent=1)
 print(facts)

@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/favicon-ns.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-	<link rel="stylesheet" href="assets/site.css?v=6c4f04f012">
+	<link rel="stylesheet" href="assets/site.css?v=c644635b30">
 <!-- /gen:head -->
 </head>
 <body>
@@ -74,6 +74,27 @@
 </table>
 </div>
 <p>Source: <a href="https://github.com/ncnielsen/tensor">github.com/ncnielsen/tensor</a> (the software's crates at the top, studies in <code>studies/</code>, benchmarks in <code>benchmarks/</code>); how it is built inside: the guide&rsquo;s <a href="docs/design.html">design</a> chapter.</p>
+
+<h2 id="numbers">By the numbers</h2>
+<!-- gen:software_stats -->
+<p>Release 0.6.0: 238 tests, and for every 100 lines of source code there are 51 lines of tests.</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Crate</th><th class="r">Tests</th><th class="r">Source code</th><th class="r">Tests</th><th class="r">Documentation</th></tr>
+<tr><th></th><th class="r"><small>number</small></th><th class="r" colspan="3"><small>lines</small></th></tr></thead>
+<tbody>
+<tr><td>numerical-relativity-tensor</td><td class="r">67</td><td class="r">787</td><td class="r">1,654</td><td class="r">258</td></tr>
+<tr><td>numerical-relativity</td><td class="r">121</td><td class="r">8,505</td><td class="r">5,072</td><td class="r">1,917</td></tr>
+<tr><td>numerical-relativity-gpu</td><td class="r">21</td><td class="r">4,819</td><td class="r">1,196</td><td class="r">582</td></tr>
+<tr><td>nr-run</td><td class="r">1</td><td class="r">414</td><td class="r">40</td><td class="r">58</td></tr>
+<tr><td>numerical-relativity-farm</td><td class="r">2</td><td class="r">507</td><td class="r">93</td><td class="r">75</td></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">1,121</td></tr>
+<tr><th>Total</th><th class="r">238</th><th class="r">17,428</th><th class="r">8,877</th><th class="r">4,572</th></tr>
+</tbody>
+</table>
+</div>
+<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): tests are the <code>#[test]</code> functions; source code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside test code; test lines are those in test modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>
+<!-- /gen:software_stats -->
 
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
