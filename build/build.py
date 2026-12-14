@@ -244,6 +244,23 @@ def render(name, prefix, facts):
                 '<a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
     if name == "study_cards":
         return study_cards()
+    if name == "software_stats":
+        # data/facts.json "stats" (build/facts.py): per crate of the latest release, tests and lines by category
+        st = load("facts.json")["stats"]
+        f = lambda n: f"{n:,}"
+        rows = "".join(f'<tr><td>{c["crate"]}</td><td class="r">{f(c["tests"])}</td><td class="r">{f(c["source"])}</td>'
+                       f'<td class="r">{f(c["test_lines"])}</td><td class="r">{f(c["docs"])}</td></tr>\n' for c in st["crates"])
+        t = st["total"]
+        rows += (f'<tr><td>The guide</td><td></td><td></td><td></td><td class="r">{f(t["guide"])}</td></tr>\n'
+                 f'<tr><th>Total</th><th class="r">{f(t["tests"])}</th><th class="r">{f(t["source"])}</th><th class="r">{f(t["test_lines"])}</th><th class="r">{f(t["docs"])}</th></tr>\n')
+        per100 = round(100 * t["test_lines"] / t["source"])
+        return (f'<p>Release {st["tag"][1:]}: {f(t["tests"])} tests, and for every 100 lines of source code there are {per100} lines of tests.</p>\n'
+                '<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Crate</th><th class="r">Tests</th><th class="r">Source code</th>'
+                '<th class="r">Tests</th><th class="r">Documentation</th></tr>\n<tr><th></th><th class="r"><small>number</small></th><th class="r" colspan="3">'
+                '<small>lines</small></th></tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n'
+                '<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): tests are the <code>#[test]</code> functions; '
+                'source code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside test code; test lines are those in test '
+                'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>')
     if name == "planned_studies":
         # data/studies.json "planned": the studies the version plan pairs with each coming version
         rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["purpose"]}</td><td>{s["version"]}</td></tr>\n' for s in load("studies.json")["planned"])
