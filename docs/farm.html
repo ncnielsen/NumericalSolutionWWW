@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.7.0, chapter 10 of 17</div>
+		<div class="kicker">User guide for 0.8.0, chapter 10 of 18</div>
 		<h1>Running on several machines</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html" aria-current="page">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-machines">The machines</a></li><li><a href="#a-job">A job</a></li><li><a href="#a-private-network">A private network</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html" aria-current="page">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-machines">The machines</a></li><li><a href="#a-job">A job</a></li><li><a href="#checking-results-on-a-second-machine">Checking results on a second machine</a></li><li><a href="#a-private-network">A private network</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>Since release 0.5.</em> A parameter scan or a convergence test is often many independent runs, and if you have
 more than one computer, there’s no reason to run them one after another on a single machine. <code>nr-farm</code> sends
@@ -103,6 +103,66 @@ nr-farm migrate NAME        # a running job to another worker, resuming from its
 </code></pre>
 <p>Results arrive in <code>~/.nr-farm/jobs/&lt;name&gt;/result/</code>. Since every <code>nr-run</code> run file checkpoints, a job that
 was stopped (or moved with <code>migrate</code>) continues where it was, so you can take a machine back at any time.</p>
+<h2 id="checking-results-on-a-second-machine"><a class="header" href="#checking-results-on-a-second-machine">Checking results on a second machine</a></h2>
+<p><em>Since release 0.8.</em> A run can be done twice, on two different workers, and the two results compared value by
+value. On one platform the software’s results are identical bit for bit (the GPU equals the processor, a resumed
+run equals a straight one), so a duplicate that differs points at a faulty machine, a broken installation or a
+bug. Between operating systems the maths library can differ in the last bits (the initial data of one run
+file on Linux and on Windows differ there), and the comparison says so instead of calling it an error.</p>
+<pre><code class="language-toml">name = "bbh-d10"
+command = "./target/release/nr-run run --out $JOB/out runs/bbh_d10.toml"
+verify = true               # run a duplicate, bbh-d10.verify, on another worker
+verify_minutes = 60         # optional: the duplicate only for its first hour (a segment)
+verify_tolerance = 1e-9     # optional: the round-off allowed between platforms (the default)
+</code></pre>
+<pre><code class="language-sh">nr-farm verify NAME [MINUTES]          # a duplicate for a job added without `verify`
+nr-farm verify NAME [MINUTES] --from-checkpoint   # from the running job's latest checkpoint
+nr-farm compare NAME                   # compare again (after a retry, or by hand)
+nr-farm compare DIR DIR                # any two result folders, bit for bit
+</code></pre>
+<p>The duplicate <code>NAME.verify</code> is an ordinary job: it never runs on the worker of its job, and it appears in
+<code>status</code>, can be cancelled and retried (<code>nr-farm retry NAME.verify</code> checks again, also after it is done). When
+both have finished, <code>nr-farm</code> compares them and writes the verdict into <code>status</code> (<code>verify: identical</code>), into
+<code>jobs/NAME/verify.txt</code> and into <code>verify-summary.txt</code> (one line per job):</p>
+<pre><code class="language-text">verdict: differs (on one platform the results must be identical bit for bit)
+job:       bbh-d10 on gpu-box (linux), exit 0
+duplicate: bbh-d10.verify on laptop (linux), exit 0
+out/bbh_d10.h5 constraints: 412 rows identical
+out/bbh_d10.h5 track: 412 rows, differing values: 3; first at row 380 (t = 189.5), column x1: 1.2345e0 vs
+  1.2346e0; max |diff| 1e-4, relative to the column 2.9e-5 at row 412 (t = 205.5), column y2
+</code></pre>
+<p><strong>What is compared.</strong> Every HDF5 output (<code>*.h5</code>: each series, column by column) and every CSV file (<code>*.csv</code>, and
+the <code>*.csv.partial</code> of a testbed that has not finished) in the two job folders, row by row; not the checkpoints,
+not the logs, not the HDF5 attributes (they hold the timing). CSV columns with wall-clock times (<code>seconds</code>,
+<code>*wall*</code>, <code>*elapsed*</code>) are skipped. Rows are counted from 1, without the CSV header.</p>
+<p><strong>The verdicts.</strong></p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Verdict</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>identical</td><td>every compared value equal bit for bit</td></tr>
+<tr><td>round-off</td><td>the workers are on different platforms and every difference is at most <code>verify_tolerance</code> (default 10⁻⁹) times the largest magnitude in its column: the maths library, not the run</td></tr>
+<tr><td>differs</td><td>any difference on one platform; between platforms a larger one; or a missing file or series, other columns, another number of rows, another exit code</td></tr>
+<tr><td>inconclusive</td><td>nothing to compare yet (a segment stopped before its first output)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The platform of a worker is <code>"windows"</code> for a Windows worker and <code>"linux"</code> otherwise; set <code>platform = "..."</code> in
+<code>workers.toml</code> for anything else (a Mac). The tolerance is relative to the column, not to each value, so that
+values crossing zero (a constraint, a coordinate) do not make it meaningless; 10⁻⁹ leaves seven orders of
+magnitude for the growth of a last-bit difference in the initial data and is far below any discretisation
+error of a run. A long or chaotic evolution (a merger, a collapse) may amplify round-off beyond it: then compare
+on one platform, or raise <code>verify_tolerance</code> for that job and say so.</p>
+<p><strong>Segments.</strong> A full duplicate doubles the cost. With <code>verify_minutes</code> the duplicate is stopped after that long
+(its exit shows <code>segment</code>) and the rows both runs have are compared. <code>--from-checkpoint</code> copies the running job’s
+folder, with its latest checkpoint, to another worker, and the duplicate continues from there: the rows that came
+with the copy are skipped, so several such checks verify a long run piece by piece. The checkpoints themselves are
+not compared: they are written by wall-clock time (every 15 minutes), so two machines write them at different
+steps; the output series, which both runs write at the same simulation times, are compared instead. A format-2 run
+writes its HDF5 file every 5 minutes and at each checkpoint, so a segment should be longer than that (shorter ones
+come out inconclusive). The pumping study’s format-1 runs write their CSV only at the end: verify them in full.</p>
 <h2 id="a-private-network"><a class="header" href="#a-private-network">A private network</a></h2>
 <p>The workers only need to be reachable by SSH. That’s easy on one home network; for machines in different
 places, <code>farm/vpn/</code> in the

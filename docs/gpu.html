@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.7.0, chapter 9 of 17</div>
+		<div class="kicker">User guide for 0.8.0, chapter 9 of 18</div>
 		<h1>GPU and out-of-core</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A graphics card can run a simulation many times faster than the processor, with the same results to the
 last bit. The question is mostly one of memory: does your grid fit on the card? This chapter explains the
@@ -88,12 +88,34 @@ In the spacetime-pumping study’s format 1, the <code>[run]</code> section choo
 </div>
 <p>If you’re not sure which row you’re in, <code>nr-run check</code> prints the grid size, so you can estimate the memory
 before running.</p>
+<h2 id="initial-data-on-the-gpu"><a class="header" href="#initial-data-on-the-gpu">Initial data on the GPU</a></h2>
+<p>Before a run of the spacetime-pumping study evolves, it solves its initial data: a constraint solve (CTT)
+made of a dozen Poisson problems, each taking hundreds of conjugate-gradient iterations over the whole
+grid. On the processor that takes 30–60 minutes on production grids. When the run evolves on the GPU
+(<code>gpu = true</code>), it now solves its initial data there too, and that takes minutes instead.</p>
+<p>You don’t need to change anything in your run files, and the results don’t change either: the GPU solve
+gives the same numbers as the processor’s, bit for bit. The card does the iterations with the same
+operations in the same order, and the dot products are added up in one fixed order that both follow. The
+setting up around the iterations (sources, boundary values, the extrinsic curvature) stays on the processor,
+in the same code as before.</p>
+<p>A few things worth knowing:</p>
+<ul>
+<li>The log says <code>initial data solved on the GPU</code> when it happened there.</li>
+<li>If you’d rather keep the GPU out of it, set the environment variable <code>NR_CTT_ON_CPU</code> (any value) and the
+run solves its initial data on the processor, as before:
+<pre><code class="language-sh">NR_CTT_ON_CPU=1 nr-run run --out results a.toml
+</code></pre>
+</li>
+<li>If the GPU solve fails, for example because the card is short of memory (it needs 32 bytes per grid point,
+about 1.3 GB for 339³), the run says so in its log and solves on the processor instead, with the same result.</li>
+<li>The solve uses plain conjugate gradients, the method the pumping study has always used; the
+multigrid-preconditioned method of the solver library runs on the processor only.</li>
+</ul>
 <h2 id="several-runs-in-a-row-initial-data-prepared-ahead"><a class="header" href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></h2>
-<p>If you queue up several runs, there’s a way to keep the graphics card from waiting. A run’s initial data are
-solved on the processor before it evolves. For the spacetime-pumping study that is a constraint solve (CTT)
-that takes 30–60 minutes on large grids, during which the GPU would sit idle. When <code>nr-run run</code> is given
-several files, it therefore solves the <strong>next</strong> file’s initial data on the processor while
-the GPU evolves the current one:</p>
+<p>If you queue up several runs, there’s a way to keep the graphics card from waiting even for those minutes.
+When <code>nr-run run</code> is given several files, it solves the <strong>next</strong> file’s initial data on the processor while
+the GPU evolves the current one (the card is busy, so these stay on the processor; the first file, with
+nothing to overlap, solves its own on the GPU as above):</p>
 <pre><code class="language-sh">nr-run run --out results a.toml b.toml c.toml     # b's initial data are solved while a evolves, and so on
 </code></pre>
 <p>The details:</p>

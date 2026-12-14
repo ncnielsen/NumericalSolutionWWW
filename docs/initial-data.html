@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Initial data: the extended conformal thin sandwich — numerical-relativity user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/nr/nr-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/nr/nr-mark.svg">
+	<link rel="apple-touch-icon" href="../img/nr/nr-mark-180.png">
+	<meta name="description" content="numerical-relativity user guide: Initial data: the extended conformal thin sandwich.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=0e68f205be">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.8.0, chapter 15 of 18</div>
+		<h1>Initial data: the extended conformal thin sandwich</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html" aria-current="page">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#discretisation-and-solver">Discretisation and solver</a></li><li><a href="#black-holes-punctures">Black holes: punctures</a></li><li><a href="#matter">Matter</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#from-the-library">From the library</a></li><li><a href="#checks">Checks</a></li></ol></aside>
+		<div class="content prose guide">
+<p><em>Since release 0.8.</em></p>
+<p><code>numerical_relativity::xcts</code> solves the constraint equations in the extended conformal thin-sandwich (XCTS)
+formulation (Pfeiffer &amp; York 2003). You give the free data and the objects; the solver returns the conformal
+factor, the lapse and the shift that go with them. Unlike the puncture solvers of
+<a href="black-holes.html">Black holes</a>, it accepts general free data and matter.</p>
+<h2 id="the-equations"><a class="header" href="#the-equations">The equations</a></h2>
+<p>The physical metric is γ_ij = ψ⁴ γ̄_ij. The free data are:</p>
+<ul>
+<li>the conformal metric γ̄_ij and its time derivative ū_ij = ∂_t γ̄_ij;</li>
+<li>the mean curvature K and its time derivative ∂_t K;</li>
+<li>the matter’s energy density ρ, stress trace S and momentum density S_i.</li>
+</ul>
+<p>The unknowns are ψ, the lapse in the combination η = αψ, and the shift β^i. They solve:</p>
+<pre><code class="language-text">∇̄²ψ − R̄ψ/8 − K²ψ⁵/12 + ψ⁻⁷ Ā_ijĀ^ij/8 = −2πψ⁵ρ
+∇̄²η − η [R̄/8 + 5ψ⁴K²/12 + 7ψ⁻⁸Ā_ijĀ^ij/8 + 2πψ⁴(ρ + 2S)] = −ψ⁵(∂_tK − β^k∂_kK)
+(Δ̄_Lβ)^i − (L̄β − ū)^ij ∂_j ln ᾱ = D̄_jū^ij + (η/ψ) γ̄^ij (4/3 ∂_jK + 16π S_j)
+</code></pre>
+<p>Here ᾱ = ηψ⁻⁷ and Ā^ij = (L̄β − ū)^ij/(2ᾱ). The initial data are then γ_ij = ψ⁴γ̄_ij,
+K_ij = ψ⁻²Ā_ij + ⅓γ_ij K, α = η/ψ and β^i.</p>
+<h2 id="discretisation-and-solver"><a class="header" href="#discretisation-and-solver">Discretisation and solver</a></h2>
+<ul>
+<li><strong>Grid:</strong> 4th-order finite differences, as in the rest of the software. The unknowns sit at the points
+<code>[2, n−2)³</code>; the two outer layers hold boundary values.</li>
+<li><strong>Curved conformal metric:</strong> the operators are expanded as a principal part (with compact second-derivative
+stencils) plus first- and zeroth-order terms. Their coefficients (Christoffel symbols, Ricci tensor) come from
+4th-order differences of γ̄ on the grid extended by four ghost layers. A flat conformal metric skips all of this.</li>
+<li><strong>Newton–Raphson</strong> on the coupled system: five unknowns per point (u, v, β). The Jacobian is applied exactly,
+without being stored, by evaluating the residual in dual numbers. Each linear step is solved by BiCGSTAB,
+preconditioned with one multigrid V-cycle of the Laplacian per component (the multigrid of the Poisson
+solver). It typically takes 4 to 7 Newton steps and 15 to 80 BiCGSTAB iterations in all.</li>
+<li><strong>Outer boundary</strong> (asymptotic flatness: ψ → 1, αψ → 1, β → Ω × r):
+<ul>
+<li>On the coarsest grid, the boundary layers take the far-field solution of the current sources: the monopole
+and dipole of the Green’s function for ψ and η, and Kelvin’s monopole solution of the vector Laplacian for β.
+This coupling through the sources is part of the Newton Jacobian, so Newton keeps converging fast.</li>
+<li>A refinement box takes the regular parts on its boundary layers (and as its first guess) from its parent’s
+solution. The boxes are solved level by level, as the Bowen–York solver does. Solving all levels as one
+problem would also feed the fine levels back into the coarse ones, but it needs a composite operator across
+level interfaces, and the level-by-level solve already makes the data independent of the box sizes.</li>
+</ul>
+</li>
+</ul>
+<h2 id="black-holes-punctures"><a class="header" href="#black-holes-punctures">Black holes: punctures</a></h2>
+<p>Black holes are punctures. The singular parts are analytic:</p>
+<ul>
+<li><strong>Conformal factor:</strong> ψ = 1 + Σ mₐ/(2rₐ) + u.</li>
+<li><strong>Lapse:</strong> αψ = 1 + Σ α_p mₐ/(2rₐ) + v.</li>
+<li><strong>Unknowns:</strong> u and v are regular.</li>
+</ul>
+<p>The lapse at every puncture is α_p (<code>lapse_at_puncture</code>, from 0 to 1). The default 0 lets α vanish there,
+as a pre-collapsed lapse does.</p>
+<p>The extrinsic curvature carries the analytic Bowen–York part of each hole:
+Ā^ij = Σ Ā^ij_BY + (L̄β − ū)^ij/(2ᾱ). The Bowen–York part is trace-free and divergence-free in the flat
+conformal metric. It carries the momenta and spins exactly and drops out of the shift equation.</p>
+<p>Why not let the shift carry the momenta, as in pure thin-sandwich data? The weight 1/(2ᾱ) ∝ ψ⁷/η is singular
+at a puncture. Hannam, Evans, Cook &amp; Baumgarte (Phys. Rev. D 68, 064003, 2003) showed that the thin-sandwich
+and puncture requirements then conflict: quasi-equilibrium slices with an everywhere positive lapse cannot be had,
+and some relaxation is needed. This split is the relaxation chosen here. We chose
+punctures rather than excision with apparent-horizon boundary conditions (Cook &amp; Pfeiffer 2004) for two
+reasons. On Cartesian 4th-order grids, excision needs boundary stencils on a sphere that cuts through the
+grid. And the evolutions here use the moving-puncture method.</p>
+<p>With the data the run files use (K = 0, ū = 0, no matter near the holes), two things follow. β = Ω × r solves
+the shift equation exactly, and ψ is the Bowen–York puncture solution of <code>punctures</code>. What the XCTS solve adds
+is the lapse of maximal slicing, ∂_tK = 0, which comes with the data.</p>
+<h2 id="matter"><a class="header" href="#matter">Matter</a></h2>
+<p>Matter enters through the trait <code>XctsMatter</code>. It returns ρ, S and S_i at a position, optionally as
+ψ^p times the physical values (the conformally rescaled sources of some matter models). <code>TovMatter</code> is a
+TOV star. Boson stars and other fields implement the same trait.</p>
+<h2 id="in-a-run-file"><a class="header" href="#in-a-run-file">In a run file</a></h2>
+<pre><code class="language-toml">[initial_data]
+kind = "xcts"
+omega = [0.0, 0.0, 0.0]  # angular velocity of the frame: the shift → Ω × r far away (corotation)
+lapse_at_puncture = 0.0  # α at the punctures, 0 to 1
+tolerance = 1e-10        # Newton: largest update
+initial_gauge = "xcts"   # lapse and shift from the solve; "standard": [gauge] initial_lapse, zero shift
+[[initial_data.black_hole]]
+mass = 0.5
+position = [3.0, 0.03, 0.03]       # not on a grid point of any level
+momentum = [0.0, 0.1, 0.0]
+spin = [0.0, 0.0, 0.0]
+</code></pre>
+<p>Instead of black holes, a star:</p>
+<pre><code class="language-toml">[initial_data.star]      # a TOV star at the centre, the matter source; one level, evolved like kind = "tov"
+k = 100.0
+gamma = 2.0
+rho_c = 1.28e-3
+rho_atm = 1e-10
+</code></pre>
+<p>The run files use a flat conformal metric, K = 0, ∂_tK = 0 and ū = 0. For other free data, use the library.
+Black holes and a star together are not available yet. <code>nr-run check</code> describes the data and the solver.</p>
+<h2 id="from-the-library"><a class="header" href="#from-the-library">From the library</a></h2>
+<pre><code class="language-rust">use numerical_relativity::punctures::{staggered, BowenYork};
+use numerical_relativity::xcts::{solve, XctsGrid, XctsOptions, XctsProblem};
+use numerical_relativity::z4c_grid::{Z4cBoundary, Z4cGrid};
+
+let (n, h) = (97, 1.0 / 6.0);
+let bh = BowenYork { mass: 1.0, position: staggered([0.0; 3], h), momentum: [0.0; 3], spin: [0.0, 0.0, 0.2] };
+let problem = XctsProblem { black_holes: vec![bh], ..Default::default() };
+let sol = solve(&amp;problem, &amp;XctsGrid::new(n, h, [0.0; 3]), &amp;XctsOptions::default())?;
+let mut g = Z4cGrid::new(n, h, Z4cBoundary::Sommerfeld);
+g.fill_from_adm(sol.adm(None)); // None: the XCTS lapse and shift
+</code></pre>
+<p>General free data are functions of position: <code>conformal_metric</code>, <code>conformal_metric_dot</code>, <code>mean_curvature</code>,
+<code>mean_curvature_dot</code> and <code>matter</code>. <code>XctsGrid</code> takes optional boundary values, an initial guess, and points held
+at given values (an excised region with known data, as in the tests below).</p>
+<h2 id="checks"><a class="header" href="#checks">Checks</a></h2>
+<p>These tests run with the suite (<code>cargo test -p numerical-relativity xcts</code>). Orders are between the two
+resolutions; errors are maxima over the solved points.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Test</th><th>Free data</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>Schwarzschild, isotropic</td><td>flat, K = 0; r &lt; M and the outer layers exact</td><td>ψ: 1.9e-4 → 4.6e-6, α: 1.7e-4 → 4.3e-6 (h = 0.25 → 0.125), order 5.4</td></tr>
+<tr><td>Schwarzschild, Kerr–Schild</td><td>γ̄ = δ + 2H l l, K of Kerr–Schild, ū = 0; r &lt; 2M and the outer layers exact</td><td>ψ, α, β reproduced (ψ = 1, β ≠ 0): 1.4e-5, 2.9e-5, 3.7e-5 → 1.9e-6, 3.4e-6, 5.1e-6 (h = 0.25 → 0.156), orders 4.3, 4.6, 4.2</td></tr>
+<tr><td>TOV star (K = 100, Γ = 2, ρ_c = 1.28e-3)</td><td>flat, K = 0, the star’s ρ and S</td><td>ψ: 5.3e-6 → 6.0e-7, α: 8.2e-6 → 9.3e-7 (h = 0.5 → 0.25), order 3.1. The density has a kink at the surface. With far-field boundary values instead of exact ones: 1.4e-6, 1.8e-6, order 2.7–2.9</td></tr>
+<tr><td>Spinning puncture (m = 1, S = 0.2)</td><td>flat, K = 0</td><td>u equals the Bowen–York solve with the same boundary values to 1e-14. Angular-momentum flux 0.200000 at r = 3 and 6, Komar J_z 0.20000. H: 6.0e-5 → 3.6e-6, M: 1.7e-5 → 1.1e-6 in the shell 2 &lt; r &lt; 5 (h = 1/3 → 1/6), orders 4.0, 4.0. Lapse positive, 0 at the puncture</td></tr>
+<tr><td>Binary, corotating (m = 0.5 at ±2.5, P = ±0.1, one spin 0.05, Ω = 0.05)</td><td>flat, K = 0</td><td>Momentum flux around hole 1 0.100000 (its P); J_z total 0.550000 as input;</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Two more tests go through run files:</p>
+<ul>
+<li><strong>Black holes on three refined levels:</strong> χ and Ã_ij equal those of <code>kind = "punctures"</code> on every level to the
+difference of the coarsest level’s far-field sums (≤ 4e-5 on a small 25³ grid). The lapse lies between 0.24
+and 0.94, and the shift is Ω × r to 1e-15.</li>
+<li><strong>A star from <code>kind = "xcts"</code>:</strong> χ and α equal the TOV solution’s to 2e-5 at h = 0.5, and the star stays in
+equilibrium over a short run.</li>
+</ul>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="black-holes.html"><small>&larr; Previous</small>Black holes and mesh refinement</a>
+	<a class="next" href="fluids.html"><small>Next &rarr;</small>Neutron stars: the perfect fluid</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
