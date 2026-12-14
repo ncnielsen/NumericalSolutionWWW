@@ -246,9 +246,9 @@ def render(name, prefix, facts):
         return study_cards()
     if name == "planned_studies":
         # data/studies.json "planned": the studies the version plan pairs with each coming version
-        rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["version"]}</td></tr>\n' for s in load("studies.json")["planned"])
+        rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["purpose"]}</td><td>{s["version"]}</td></tr>\n' for s in load("studies.json")["planned"])
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Study</th><th>The question</th>'
-                '<th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+                '<th style="width:130px">Purpose</th><th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "capabilities":
         return capabilities()
     if name == "comparison":
