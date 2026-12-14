@@ -40,15 +40,18 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
 		<div class="content prose guide">
-<p>The evidence that the code is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
+<p>Before you build on a simulation, you’ll want to know why you should believe it. The evidence that the code
+is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
 standard benchmarks compared with published results, the known failures) is collected on the
 website’s <a href="https://numericalsolution.com/verification.html">Verification</a> page.</p>
-<p>Running the tests yourself:</p>
+<p>You don’t have to take that page’s word for it: the tests are part of the repository, and you can run them
+yourself.</p>
 <pre><code class="language-sh">cargo test --release                       # the whole suite; GPU tests run where a CUDA or HIP device is found
 cargo test --release -p numerical-relativity z4c_grid   # one module
 cargo test --release -- --ignored          # also the longer tests
 </code></pre>
-<p>The longer benchmarks (1000 crossing times) are run with <code>nr-run testbed</code>; see
+<p>The longer benchmarks (1000 crossing times) are not part of the test suite; they’re run with
+<code>nr-run testbed</code>. See
 <a href="benchmarks.html">Standard benchmarks</a>.</p>
 		</div>
 	</div>
