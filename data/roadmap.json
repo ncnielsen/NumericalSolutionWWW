@@ -20,9 +20,9 @@
  },
  {
   "step": "Mesh refinement",
-  "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes in run files (0.5), and one chain of boxes per black hole, merged when they meet (0.6). Next: boxes moved on the GPU itself (0.7), adaptive refinement by an error criterion (0.8).",
-  "pill": "wip",
-  "status": "Chains done (0.6)",
+  "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes (0.5), one chain of boxes per black hole merged as they meet (0.6), moved on the GPU itself (0.7), and adaptive refinement by an error criterion and by tags from users and matter models (0.8).",
+  "pill": "done",
+  "status": "Adaptive done (0.8)",
   "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>"
  },
  {
@@ -56,6 +56,30 @@
   "status": "Released 13 Dec 2026"
  },
  {
+  "step": "Release 0.7",
+  "what": "Precise initial data and speed: spectral-accuracy binary initial data, multigrid for the initial-data solves, refinement boxes moved on the GPU, horizon diagnostics 6&ndash;9 times cheaper, fused RK4 stages on the GPU, 3D and orbital-plane output with films, and an integration test before every release; the R1 binary&rsquo;s waveform converges to the SXS catalogue&rsquo;s.",
+  "pill": "done",
+  "status": "Released 14 Dec 2026"
+ },
+ {
+  "step": "Release 0.8",
+  "what": "Adaptive refinement and general initial data: refinement by an error criterion and by tags from users and matter models, initial data in the extended conformal thin-sandwich formulation, the pumping study&rsquo;s initial data on the GPU, farm runs verified by duplicates, and the Python interface on PyPI.",
+  "pill": "done",
+  "status": "Released 14 Dec 2026"
+ },
+ {
+  "step": "Release 0.8.1",
+  "what": "BSSN as a fourth formulation, for comparisons with published BSSN runs (the R1 merger-time question).",
+  "pill": "wip",
+  "status": "In progress"
+ },
+ {
+  "step": "Release 0.9",
+  "what": "Neutron-star mergers: fluids on refined grids (on the processor and the GPU), higher-order fluid numerics, piecewise-polytropic equations of state with a thermal part, imported binary-neutron-star initial data (LORENE), tracer particles; a benchmark merger against published runs.",
+  "pill": "wip",
+  "status": "In progress"
+ },
+ {
   "step": "AMD GPUs",
   "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.",
   "pill": "done",
@@ -76,8 +100,8 @@
  {
   "step": "Performance",
   "what": "Where the time goes, measured per phase and with a profiler; a multigrid solver for the initial data; fewer kernel launches for the refinement boxes and fewer memory passes per time step. Without fast-math or lower precision: the GPU keeps equalling the processor bit for bit.",
-  "pill": "wip",
-  "status": "Under way"
+  "pill": "done",
+  "status": "Done for now (0.7)"
  },
  {
   "step": "Several GPUs",
@@ -100,14 +124,14 @@
  {
   "step": "Binary initial data",
   "what": "Spectral-accuracy initial data for black-hole binaries with momenta and spins; import of binary neutron-star data from standard solvers.",
-  "pill": "todo",
-  "status": "Planned"
+  "pill": "wip",
+  "status": "Spectral data done (0.7); neutron stars in 0.9"
  },
  {
   "step": "Fluid numerics",
   "what": "Higher-order reconstruction (PPM, WENO), the HLLC Riemann solver, piecewise-polytropic and tabulated nuclear equations of state, fluids on refined grids.",
-  "pill": "todo",
-  "status": "Planned"
+  "pill": "wip",
+  "status": "In progress (0.9)"
  },
  {
   "step": "Magnetohydrodynamics",
@@ -130,14 +154,14 @@
  {
   "step": "Formulations and boundaries",
   "what": "The generalized harmonic formulation next to Z4c and CCZ4; constraint-preserving, absorbing outer boundaries; black-hole excision; characteristic matching to null infinity; hyperboloidal slices that reach null infinity directly, with moving excision for long evolutions around black holes.",
-  "pill": "todo",
-  "status": "Planned"
+  "pill": "wip",
+  "status": "BSSN in 0.8.1; the rest later"
  },
  {
   "step": "Initial data solver",
   "what": "A general elliptic solver (extended conformal thin sandwich) for spinning black holes, boson stars and superposed objects.",
-  "pill": "todo",
-  "status": "Planned"
+  "pill": "done",
+  "status": "Done (0.8)"
  },
  {
   "step": "Fundamental fields",
@@ -172,7 +196,7 @@
  {
   "step": "Tools",
   "what": "Tracer particles, standard 3D output for ParaView and VisIt, and a Python interface for setting up, running and analysing. (Tags to filter the studies by: done in 0.6.)",
-  "pill": "todo",
-  "status": "Planned"
+  "pill": "wip",
+  "status": "3D output (0.7), Python (0.8); tracers in 0.9"
  }
 ]
