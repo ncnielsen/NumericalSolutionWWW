@@ -40,7 +40,8 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html" aria-current="page">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-a-plugin">When to write a plugin</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-plugins">Building a program with plugins</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-plugins-working">Keeping plugins working</a></li><li><a href="#the-pumping-study-as-an-example">The pumping study as an example</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
-<p>The software is built to be extended without changing it. Two extension points cover most needs:</p>
+<p>Sooner or later a study outgrows what a run file can say. When that happens, you shouldn’t have to fork the
+software to carry on: it’s built to be extended without changing it. Two extension points cover most needs:</p>
 <ul>
 <li><strong>Your own matter</strong> plugs into the evolution through the <code>Matter</code> trait, on the processor and the GPU
 (<a href="matter.html">Your own matter</a>).</li>
@@ -48,8 +49,10 @@
 and measurements, its own conversion of old files. This chapter describes plugins.</li>
 </ul>
 <p>A plugin lives in the study’s own crate. The software never depends on it, and the general <code>nr-run</code> installs
-without it; a program that needs the study is built with it. The spacetime-pumping study is the first plugin.</p>
+without it; a program that needs the study is built with it. The spacetime-pumping study is the first plugin,
+and it’s used as the example throughout.</p>
 <h2 id="when-to-write-a-plugin"><a class="header" href="#when-to-write-a-plugin">When to write a plugin</a></h2>
+<p>Before you write one, check whether you need to. Often you don’t:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -64,7 +67,7 @@ without it; a program that needs the study is built with it. The spacetime-pumpi
 </table></div>
 </div>
 <h2 id="the-interface"><a class="header" href="#the-interface">The interface</a></h2>
-<p>A plugin implements one trait, <code>numerical_relativity::plugin::StudyPlugin</code>:</p>
+<p>The whole interface is one trait. A plugin implements <code>numerical_relativity::plugin::StudyPlugin</code>:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -83,12 +86,16 @@ without it; a program that needs the study is built with it. The spacetime-pumpi
 </tbody>
 </table></div>
 </div>
-<p>The last three let <code>nr-run</code> solve the next file’s initial data on the processor while the GPU evolves the current
-one (<a href="gpu.html#several-runs-in-a-row-initial-data-prepared-ahead">GPU: several runs in a row</a>). <code>prepare</code> must compute
+<p>Only the first five are required. The last three are there for speed: they let <code>nr-run</code> solve the next
+file’s initial data on the processor while the GPU evolves the current one
+(<a href="gpu.html#several-runs-in-a-row-initial-data-prepared-ahead">GPU: several runs in a row</a>). <code>prepare</code> must compute
 exactly what <code>run</code> would compute itself, so the results do not change; the pumping study prepares its CTT solve.</p>
-<p><code>nr-run</code> reads and checks every file before it runs any of them, so a mistake in the tenth file is found before
-hours of computing on the first nine. Format-2 files are always read by the software itself.</p>
+<p>You get one thing for free: <code>nr-run</code> reads and checks every file before it runs any of them, so a mistake in the
+tenth file is found before hours of computing on the first nine. Format-2 files are always read by the software
+itself.</p>
 <h2 id="writing-one"><a class="header" href="#writing-one">Writing one</a></h2>
+<p>Here’s the skeleton of a plugin. Most of the work is in your own parser and runner; the plugin just connects
+them to <code>nr-run</code>:</p>
 <pre><code class="language-rust ignore">use numerical_relativity::plugin::StudyPlugin;
 use std::path::Path;
 
@@ -110,7 +117,8 @@ impl StudyPlugin for Plugin {
 <p>Your runner is built on the library like any other program: the evolvers, matter, observers, checkpoints and the
 GPU backend are all available, and the GPU results stay equal to the processor’s bit for bit.</p>
 <h2 id="building-a-program-with-plugins"><a class="header" href="#building-a-program-with-plugins">Building a program with plugins</a></h2>
-<p><code>nr-run</code> is also a library. A program with your plugin is one function:</p>
+<p>To use your plugin, you build your own copy of <code>nr-run</code> with it. That’s easier than it sounds, because
+<code>nr-run</code> is also a library, and a program with your plugin is one function:</p>
 <pre><code class="language-rust ignore">// src/main.rs
 fn main() -&gt; std::process::ExitCode {
     nr_run::main_with(std::env::args().skip(1).collect(), &amp;[&amp;my_study::Plugin])
@@ -122,14 +130,14 @@ added. Several plugins can be listed together.</p>
 nr-run plugins                           # lists the plugins built in
 </code></pre>
 <h2 id="why-compiled-in"><a class="header" href="#why-compiled-in">Why compiled in</a></h2>
-<p>Plugins are compiled into the program, not loaded from shared libraries at run time. Rust has no stable binary
-interface, so a separately compiled plugin would have to match the program’s compiler and every dependency
+<p>You might wonder why plugins are compiled into the program rather than loaded from shared libraries at run
+time. The reason is that Rust has no stable binary interface, so a separately compiled plugin would have to match the program’s compiler and every dependency
 exactly, and loading it would need unsafe code. Compiled in, a plugin is checked by the compiler against the
 version of the software it is built with, costs nothing at run time, and keeps the guarantees of the rest of the code: GPU
 support and results that are identical bit for bit.</p>
 <h2 id="keeping-plugins-working"><a class="header" href="#keeping-plugins-working">Keeping plugins working</a></h2>
-<p>A plugin that is off by default is not compiled by a default build, so a change in the software could break it
-unnoticed. Two tests prevent that for the repository’s plugins:</p>
+<p>There’s a catch with compiled-in plugins: one that is off by default is not compiled by a default build, so a
+change in the software could break it unnoticed. Two tests prevent that for the repository’s plugins:</p>
 <ul>
 <li><code>nr-run</code>’s test <code>plugin_features</code> builds <code>nr-run</code> with every plugin feature listed in its <code>Cargo.toml</code>
 (<code>[package.metadata.nr-run] plugins</code>), and checks that each is registered.</li>
@@ -137,15 +145,15 @@ unnoticed. Two tests prevent that for the repository’s plugins:</p>
 the study checks, and that its runs work. The pumping study’s test also runs a file and its converted form and
 requires the same bytes.</li>
 </ul>
-<p>Both run with <code>cargo test --workspace</code>. A new plugin in the repository adds its feature to <code>nr-run/Cargo.toml</code>
+<p>Both run with <code>cargo test --workspace</code>. If you’re adding a new plugin to the repository, it adds its feature to <code>nr-run/Cargo.toml</code>
 (the feature, the <code>plugins</code> list) and one line in <code>builtin_plugins()</code>, and brings a test of its own.</p>
 <h2 id="the-pumping-study-as-an-example"><a class="header" href="#the-pumping-study-as-an-example">The pumping study as an example</a></h2>
-<p><code>studies/spacetime-pumping/src/plugin.rs</code> is a complete plugin in about eighty lines: it claims the study’s run
+<p>If you’d like to see a real one, <code>studies/spacetime-pumping/src/plugin.rs</code> is a complete plugin in about eighty lines: it claims the study’s run
 files (format 1 and the older <code>key = value</code> form), checks that the light pulses fit the box, runs the nonlinear
 code and its linear partner, prepares its CTT initial data ahead, and converts format 0 to format 1. Its results are byte for byte those of the
 program before plugins existed.</p>
 <h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
-<p>Today a plugin handles whole run files. Plugins that add pieces to format-2 run files instead (an initial-data
+<p>One limit to be aware of: today a plugin handles whole run files. Plugins that add pieces to format-2 run files instead (an initial-data
 kind, a source, an observer) are a possible later step on the <a href="https://numericalsolution.com/roadmap.html">roadmap</a>.</p>
 		</div>
 	</div>
