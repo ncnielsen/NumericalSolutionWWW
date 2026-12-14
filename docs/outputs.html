@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.6.0, chapter 4 of 16</div>
+		<div class="kicker">User guide for 0.7.0, chapter 4 of 17</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#namerun-and-nameprovenancetxt">&lt;name&gt;.run and &lt;name&gt;.provenance.txt</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#namerun-and-nameprovenancetxt">&lt;name&gt;.run and &lt;name&gt;.provenance.txt</a></li><li><a href="#3d-output-and-films-the-fields-observer">3D output and films: the fields observer</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, the summaries of radiated energy and angular momentum, and a record of exactly what ran. This
@@ -95,6 +95,83 @@ cut-off frequency ω₀ and radius:</p>
 </ul>
 <p>Every file is written atomically: it is complete or absent, never half-written, so a run that’s interrupted
 never leaves you a truncated file.</p>
+<h2 id="3d-output-and-films-the-fields-observer"><a class="header" href="#3d-output-and-films-the-fields-observer">3D output and films: the <code>fields</code> observer</a></h2>
+<p>Numbers tell you what happened; pictures let you see it. A <code>fields</code> observer in a
+<a href="run-files.html#format-2">format-2 run file</a> writes chosen fields on the grid, every refinement box, at regular
+times, in a form ParaView and VisIt open directly (XDMF + HDF5). Here is one with every key:</p>
+<pre><code class="language-toml">[[observe]]
+kind = "fields"
+every = 5.0
+fields = ["alpha", "chi", "K", "H"]   # the default (a star run adds "rho")
+levels = "all"                         # or a list, e.g. [1, 4] (1 = the coarsest)
+stride = 1                             # every stride-th point along each axis (2: one eighth of the data)
+precision = "double"                   # or "single": half the disk space
+plane = "xy"                           # optional: only the plane z = [grid] centre ("xz", "yz" likewise)
+plane_at = 0.0                         # optional, with plane: where the plane lies on its axis
+</code></pre>
+<p><strong>Fields.</strong> You can choose from:</p>
+<ul>
+<li><code>alpha</code> (the lapse), <code>chi</code> (the conformal factor χ), <code>psi</code> (ψ = χ^(−1/4), for punctures about 1 + m/2r);</li>
+<li><code>K</code> (the trace of the extrinsic curvature, K̂ + 2Θ), <code>Khat</code>, <code>Theta</code>, <code>beta</code> (the shift, a vector), <code>Gamma</code>
+(Γ̃^i, a vector), <code>gt_xx</code> … <code>gt_zz</code> (the conformal metric), <code>At_xx</code> … <code>At_zz</code> (the trace-free conformal
+curvature);</li>
+<li><code>H</code> (the Hamiltonian constraint) and <code>M</code> (|M| = (γ^ij M_i M_j)^½, the momentum constraint);</li>
+<li><code>psi4_re</code>, <code>psi4_im</code> and <code>abs_psi4</code>: the Weyl scalar Ψ₄, computed at each point exactly as the <code>waves</code>
+observer computes it (the same Weyl parts and the same tetrad, centred on <code>[grid] centre</code>), so at a grid
+point the field equals, to the last bit, what the wave extraction finds there. It is radiation only in the wave zone; near the black holes it is
+just a curvature component;</li>
+<li>in star runs, <code>rho</code>, <code>press</code> (the pressure) and <code>vel</code> (v^i, a vector).</li>
+</ul>
+<p><code>H</code> and <code>M</code> are NaN within four points of a box’s faces, and the Ψ₄ fields within five, where their stencils
+would leave the box. The derived fields are computed on the processor when they are written; on the GPU the
+state is copied back for every observer step anyway, so they work the same there.</p>
+<p><strong>A plane instead of the volume.</strong> With <code>plane</code>, only one layer of points is written from each box the plane
+cuts: the layer nearest the plane, whose true coordinate is recorded. That makes the files small enough to
+write often, which is what a film needs: for the R1 binary, the orbital plane of every box of all seven
+levels is about 0.6 MB per output in single precision, against gigabytes for the volume.</p>
+<p><strong>Levels.</strong> Every box of every chosen level is written as a block of its own, and nothing is resampled, so
+what you see is exactly what the simulation held. The levels overlap: the coarse ones reach far out, where the
+waves travel, and the fine ones hold the black holes. To make one picture, paint the levels from coarsest to
+finest, so each point shows the finest level that has it; <code>benchmarks/tools/render_fields.py</code> does exactly
+that (and in ParaView you can show one level at a time, or put the finer blocks on top).</p>
+<p><strong>Files.</strong> For a run <code>&lt;name&gt;</code> and the observer’s series <code>fields</code> (or <code>fields_&lt;k&gt;</code> when a file has several):</p>
+<pre><code class="language-text">&lt;name&gt;_fields.xmf            the XDMF file: every output so far, a temporal collection
+&lt;name&gt;_fields/000000.h5      one HDF5 file per output time (000001.h5, …)
+    /level&lt;L&gt;_box&lt;B&gt;/&lt;field&gt;   [nz][ny][nx] (vectors [nz][ny][nx][3]), float64 or float32; on a plane one of
+                               the three sizes is 1
+</code></pre>
+<p>Each block is a uniform grid (XDMF <code>3DCoRectMesh</code>, geometry <code>ORIGIN_DXDYDZ</code> in the global coordinates), so
+nested levels and boxes that move or merge (<code>follow</code>, <code>chains_from</code>) appear exactly as they were. The run’s main
+file <code>&lt;name&gt;.h5</code> records the outputs too: series <code>fields</code> (t, blocks) and <code>fields_blocks</code> (output, level, box,
+origin x0/y0/z0, spacing dx, points nx/ny/nz).</p>
+<p><strong>Opening the files.</strong></p>
+<ul>
+<li><em>ParaView:</em> File → Open → <code>&lt;name&gt;_fields.xmf</code>, choose “XDMF Reader” (or “Xdmf3 Reader S”), Apply. The times
+appear in the animation toolbar and each box is a block (Multiblock Inspector, or “Extract Block” for one
+level). A slice or contour of <code>alpha</code> or <code>chi</code> shows the black holes; <code>H</code> on a log scale shows where the
+constraints are violated.</li>
+<li><em>VisIt:</em> Open → <code>&lt;name&gt;_fields.xmf</code>; the blocks appear as domains of one mesh, the times as a time series.</li>
+<li><em>Python:</em> the HDF5 files open with h5py (<code>h5py.File("&lt;name&gt;_fields/000000.h5")["level1_box1/alpha"][...]</code>,
+indexed <code>[iz, iy, ix]</code>); the XDMF file is plain XML.</li>
+</ul>
+<p><strong>A film.</strong> For plane output, the script <code>benchmarks/tools/render_fields.py</code> makes a looping film and a still:</p>
+<pre><code class="language-text">python3 benchmarks/tools/render_fields.py results/binary_r1_movie_fields.xmf --movie r1.mp4 --still r1.png --at 150
+</code></pre>
+<p>By default it shows two panels: χ near the black holes, and r Re Ψ₄ over the whole plane (multiplied by the
+radius so the waves keep their brightness as they spread out), with the time in M. It writes MP4 when ffmpeg is
+installed, and otherwise an animated GIF or WebP. <code>--help</code> lists the choices (other fields, sizes, colour scale).
+It needs numpy, h5py and matplotlib. The run file <code>benchmarks/runs/black_holes/binary_r1_movie.toml</code> is the R1
+binary with such an observer.</p>
+<p><strong>Disk space.</strong> <code>nr-run check</code> tells you the size of one output and of all of them (for the boxes as laid out
+at the start; with <code>chains_from</code>, boxes that merge later make it smaller). Per box it is (points per side /
+stride)³ values per field, or (points per side / stride)² on a plane, at 8 bytes each (4 in single
+precision). For example, 5 levels of 129³ with the four default fields are 340 MB per output. If that’s too
+much, thin with <code>plane</code>, <code>stride</code>, <code>levels</code>, fewer <code>fields</code> or <code>precision = "single"</code>.</p>
+<p><strong>Stopping and resuming.</strong> The XDMF file is written again (atomically) at every output from the series in
+<code>&lt;name&gt;.h5</code>, which the checkpoints hold, and every HDF5 file is written once, atomically. So a resumed run
+carries on with the same collection, and a run stopped and resumed writes the same files, byte for byte, as one
+that ran straight through. A run started afresh in the same folder overwrites the files it writes again; files
+of a longer earlier run beyond the new last output stay on disk but aren’t listed in the XDMF file.</p>
 		</div>
 	</div>
 </div>

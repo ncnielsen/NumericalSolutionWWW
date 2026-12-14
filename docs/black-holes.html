@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.6.0, chapter 13 of 16</div>
+		<div class="kicker">User guide for 0.7.0, chapter 14 of 17</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p>Punctures, horizons and mesh refinement are released since 0.2; refinement on the GPU, boxes that follow
@@ -83,6 +83,42 @@ the grid.</li>
 <li><strong>Checks:</strong> for these data the Hamiltonian and momentum constraints converge at 4th order
 away from the punctures, and the Komar angular momentum equals S.</li>
 </ul>
+<h3 id="spectral-puncture-data-two_punctures"><a class="header" href="#spectral-puncture-data-two_punctures">Spectral puncture data (<code>two_punctures</code>)</a></h3>
+<blockquote>
+<p>On the 0.7 branch; not yet released.</p>
+</blockquote>
+<p><code>numerical_relativity::two_punctures::TwoPunctures</code> solves the same puncture equation for one or
+two Bowen–York punctures (any masses, momenta and spins) once, on all of space, to round-off,
+independently of the evolution grid. It follows Ansorg, Brügmann &amp; Tichy 2004 (the “TwoPunctures”
+method):</p>
+<ul>
+<li><strong>Coordinates:</strong> prolate spheroidal coordinates about the punctures’ axis, compactified so that
+A ∈ [0, 1] (A = 1 is infinity) and B ∈ [−1, 1], with the angle φ about the axis. The punctures are
+the points (A, B) = (0, ∓1), where the solution is smooth.</li>
+<li><strong>Method:</strong> Chebyshev collocation in A and B, Fourier in φ; Newton’s method, each step solved by
+BiCGStab preconditioned mode by mode in φ.</li>
+<li><strong>Accuracy:</strong> exponential convergence. For the R1 binary (m = 0.483 at ±3.257, momenta ±0.133) u
+agrees with a 48 × 48 × 16 solution to 1e-10 at the default 40 × 40 × 16 (about 2 s on 8 threads).
+ADM mass 0.9957033068 (the 1/r coefficient at infinity; the volume integral of the source gives the
+same to 1e-12), puncture masses 0.505085 (Brügmann et al. 2008 quote 0.996 and 0.505). Against the
+finite-difference solver the difference is that solver’s error and falls with its grid.</li>
+<li><strong>Evaluation:</strong> u, ψ and the ADM data at any point (<code>adm(lapse)</code>), so every box of every refinement
+level gets the same solution. Brill–Lindquist data give u = 0 exactly.</li>
+</ul>
+<pre><code class="language-rust">use numerical_relativity::punctures::{BowenYork, InitialLapse};
+use numerical_relativity::two_punctures::{SpectralResolution, TwoPunctures};
+
+let p = [
+    BowenYork { mass: 0.483, position: [3.257, 0.0, 0.0], momentum: [0.0, 0.133, 0.0], spin: [0.0; 3] },
+    BowenYork { mass: 0.483, position: [-3.257, 0.0, 0.0], momentum: [0.0, -0.133, 0.0], spin: [0.0; 3] },
+];
+let data = TwoPunctures::solve(&amp;p, SpectralResolution::default())?;
+println!("M_ADM = {}", data.adm_mass());
+tree.fill_from_adm(data.adm(InitialLapse::PreCollapsed)); // any grid or RefinedTree
+</code></pre>
+<p>In run files, <code>solver = "spectral"</code> under <code>[initial_data]</code> (with <code>kind = "punctures"</code>) selects it;
+the optional keys <code>n_a</code>, <code>n_b</code>, <code>n_phi</code> set the resolution (4–64 each; the preconditioner needs
+8 (n_a n_b)² (n_phi/2 + 1) bytes, 180 MB at the default). The default stays <code>"finite-difference"</code>.</p>
 <h2 id="evolution-the-moving-puncture-gauge"><a class="header" href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></h2>
 <p>You don’t need to configure anything special to evolve black holes: the default <code>Z4cParams</code> are the
 moving-puncture gauge:</p>
@@ -122,7 +158,9 @@ faster than eight processor threads on an RTX 4090.</p>
 <code>RefinedTree::puncture_layout</code> builds single boxes down to a chosen level and one chain of boxes per puncture
 below it, and <code>follow</code> moves each box toward the punctures it contains and merges boxes that would overlap.
 Stepping is the same Berger–Oliger scheme (a tree with one box per level steps to the same bits as <code>Refined</code>), and the
-GPU version <code>numerical_relativity_gpu::GpuRefinedTree</code> equals it bit for bit, merges included. A pulse through
+GPU version <code>numerical_relativity_gpu::GpuRefinedTree</code> equals it bit for bit, merges included. On the GPU a box
+that shifts is moved in GPU memory, with only the new layer filled from its parent; only the rare moves in which
+boxes merge copy the state to the processor and back. A pulse through
 two fine boxes converges to a uniform fine grid at third order.</p>
 <h2 id="apparent-horizons"><a class="header" href="#apparent-horizons">Apparent horizons</a></h2>
 <p>The apparent horizon is how you know a black hole is there, and how big it is.
