@@ -120,5 +120,26 @@
 		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
 	</div>
 </footer>
+<script>
+/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+   a muted video that is off screen at load and never retry); respects reduced motion */
+(function () {
+  var vids = document.querySelectorAll('video[autoplay]');
+  if (!vids.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (still) { v.removeAttribute('autoplay'); v.controls = true; v.pause(); }
+  });
+  if (still || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
 </body>
 </html>
