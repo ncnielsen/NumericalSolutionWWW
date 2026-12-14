@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.7.0, chapter 14 of 17</div>
+		<div class="kicker">User guide for 0.8.0, chapter 14 of 18</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p>Punctures, horizons and mesh refinement are released since 0.2; refinement on the GPU, boxes that follow
@@ -119,6 +119,10 @@ tree.fill_from_adm(data.adm(InitialLapse::PreCollapsed)); // any grid or Refined
 <p>In run files, <code>solver = "spectral"</code> under <code>[initial_data]</code> (with <code>kind = "punctures"</code>) selects it;
 the optional keys <code>n_a</code>, <code>n_b</code>, <code>n_phi</code> set the resolution (4–64 each; the preconditioner needs
 8 (n_a n_b)² (n_phi/2 + 1) bytes, 180 MB at the default). The default stays <code>"finite-difference"</code>.</p>
+<h3 id="thin-sandwich-data-xcts"><a class="header" href="#thin-sandwich-data-xcts">Thin-sandwich data (<code>xcts</code>)</a></h3>
+<p><code>numerical_relativity::xcts</code> (since release 0.8) solves the extended conformal thin-sandwich equations for the
+same punctures, or for general free data and matter. It returns the lapse and shift of a quasi-equilibrium
+slice together with the constraint-satisfying data. See <a href="initial-data.html">Initial data</a>.</p>
 <h2 id="evolution-the-moving-puncture-gauge"><a class="header" href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></h2>
 <p>You don’t need to configure anything special to evolve black holes: the default <code>Z4cParams</code> are the
 moving-puncture gauge:</p>
@@ -162,6 +166,34 @@ GPU version <code>numerical_relativity_gpu::GpuRefinedTree</code> equals it bit 
 that shifts is moved in GPU memory, with only the new layer filled from its parent; only the rare moves in which
 boxes merge copy the state to the processor and back. A pulse through
 two fine boxes converges to a uniform fine grid at third order.</p>
+<p><strong>Adaptive refinement.</strong> <code>RefinedTree::regrid</code> rebuilds the boxes of the finer levels from an error indicator and
+from tags (<code>[grid] adaptive = true</code> in run files, see “Run files”):</p>
+<ul>
+<li><strong>Indicator:</strong> the undivided centred difference of χ or the lapse (first, h|∂u|, or second, h²|∂²u|, the
+largest over the axes) on every box of level l − 1; a point above <code>threshold</code> needs level l. χ marks black holes
+whatever the slicing; undivided differences scale with the spacing, so one threshold nests the levels. A
+Richardson estimate would cost an extra step per level; the differences need only the current fields.</li>
+<li><strong>Tags from users and matter models:</strong> anything implementing <code>refinement_tree::RefinementTagger</code> (a closure
+<code>|level, x, h| -&gt; bool</code> does) adds tags: <code>PunctureTags</code> a cube around each puncture, <code>Tov::surface_tags</code> a star’s
+surface; run files take a program’s tagger through <code>RunOptions::tagger</code>.</li>
+<li><strong>Clustering:</strong> Berger–Rigoutsos (cut at holes in the tag signatures, then at inflections, then in the middle)
+into rectangles with at least <code>efficiency</code> of their points tagged, grown by <code>buffer</code> cells and made into cubes
+(the boxes are cubes) centred on parent points, at least <code>min_box</code> points per side; overlapping cubes merge, and
+at most <code>max_boxes</code> per level.</li>
+<li><strong>Nesting and filling:</strong> levels are built finest first and widened until every finer box, with the four parent
+cells of the interpolation stencils, lies in one box; new boxes copy the old boxes’ values where they overlap and
+are interpolated from their parent elsewhere (as when boxes move or merge).</li>
+</ul>
+<pre><code class="language-rust ignore">use numerical_relativity::refinement_tree::{Criterion, RegridSettings};
+
+let s = RegridSettings { criterion: Criterion::ChiGradient, threshold: 0.05, ..Default::default() };
+let star = |_level: usize, x: [f64; 3], _h: f64| x[0].hypot(x[1]).hypot(x[2]) &lt; 2.0; // a user's tags
+tree.regrid(&amp;s, Some(&amp;star))?; // every few coarse steps</code></pre>
+<p>A flat metric in distorted coordinates carried across the grid by a constant shift (an exact solution that moves)
+is followed by the regridded boxes with the error of a fixed box covering its whole path (converging at order 3.5
+like it, with 38% of its fine points); two Brill–Lindquist
+black holes get one box each on the finest level, merged into one as they approach. On the GPU the regrid goes
+through the processor (the state is copied there and back), so the results equal the processor’s bit for bit.</p>
 <h2 id="apparent-horizons"><a class="header" href="#apparent-horizons">Apparent horizons</a></h2>
 <p>The apparent horizon is how you know a black hole is there, and how big it is.
 <code>numerical_relativity::horizon::find_horizon(grid, centre, r0, settings)</code> finds the outermost
@@ -211,7 +243,7 @@ outer boundary is the suspected cause.</p>
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="benchmarks.html"><small>&larr; Previous</small>Standard benchmarks</a>
-	<a class="next" href="fluids.html"><small>Next &rarr;</small>Neutron stars: the perfect fluid</a>
+	<a class="next" href="initial-data.html"><small>Next &rarr;</small>Initial data: the extended conformal thin sandwich</a>
 </nav>
 
 <footer class="site-footer">

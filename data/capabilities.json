@@ -23,10 +23,10 @@
  },
  {
   "area": "Mesh refinement",
-  "since": "0.2; on the GPU and moving 0.5; one chain per black hole 0.6; moved on the GPU 0.7",
-  "now": "Nested boxes (Berger&ndash;Oliger with RK4), fixed, following the black holes, or one chain of boxes per black hole merged when they meet (sized to stay large enough as the binary turns); boxes are moved on the GPU itself; on the processor and the GPU, bit for bit.",
-  "next": "Adaptive refinement by an error criterion and by tags from users and matter models (0.8); fluids on refined grids (0.9).",
-  "short": "Nested and moving boxes, one chain per black hole, on the processor and the GPU; adaptive refinement planned"
+  "since": "0.2; on the GPU and moving 0.5; one chain per black hole 0.6; moved on the GPU 0.7; adaptive 0.8",
+  "now": "Nested boxes (Berger&ndash;Oliger with RK4), fixed, following the black holes, or one chain of boxes per black hole merged when they meet (sized to stay large enough as the binary turns); boxes are moved on the GPU itself; or adaptive, regridded by an error criterion and by tags set by users and matter models; on the processor and the GPU, bit for bit.",
+  "next": "Fluids on refined grids (0.9).",
+  "short": "Nested, moving and adaptive boxes, one chain per black hole, on the processor and the GPU"
  },
  {
   "area": "Neutron stars and matter",
@@ -52,9 +52,9 @@
  },
  {
   "area": "Initial data",
-  "since": "0.1; multigrid and spectral punctures 0.7",
-  "now": "Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures, solved with multigrid level by level or to spectral accuracy; TOV stars; analytic data.",
-  "next": "A general elliptic solver (extended conformal thin sandwich) for black holes and stars, also on the GPU (0.8); imported binary-neutron-star data (0.9).",
+  "since": "0.1; multigrid and spectral punctures 0.7; XCTS 0.8",
+  "now": "Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures, solved with multigrid level by level or to spectral accuracy; TOV stars; a general elliptic solver in the extended conformal thin-sandwich formulation (XCTS) for black holes and stars; the conformal thin-sandwich solve also on the GPU; analytic data.",
+  "next": "Imported binary-neutron-star data (0.9).",
   "short": ""
  },
  {
@@ -70,9 +70,9 @@
  },
  {
   "area": "Running",
-  "since": "0.1; HDF5 0.2; run farm 0.5; 3D output 0.7",
-  "now": "TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into films.",
-  "next": "A Python interface (0.8; an alpha is on PyPI); verification of farm runs by duplicates (0.8).",
+  "since": "0.1; HDF5 0.2; run farm 0.5; 3D output 0.7; Python 0.8",
+  "now": "TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into films; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results; farm runs verified by duplicates on different machines.",
+  "next": "Building simulations from Python.",
   "short": "",
   "card": {
    "title": "Reproducible runs",
