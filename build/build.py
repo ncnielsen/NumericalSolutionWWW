@@ -68,7 +68,7 @@ def releases(limit=3):
     (the summary; a section starting with a heading has none and is skipped)."""
     text = open(os.path.join(CODE, "CHANGELOG.md"), encoding="utf-8").read()
     items = []
-    for m in re.finditer(r"^## \[([^\]]+)\](?: — (\S+))?\n\n(.+?)\n\n", text, re.M | re.S):
+    for m in re.finditer(r"^## \[([^\]]+)\](?: — (\S+))?\n\n(?!#)(.+?)\n\n", text, re.M | re.S):
         ver, date, para = m.group(1), m.group(2), " ".join(m.group(3).split())
         if ver == "Unreleased" or not date or para.startswith("#"):
             continue
