@@ -9,21 +9,35 @@
   "step": "Standard benchmarks",
   "what": "The community &ldquo;Apples with Apples&rdquo; tests and comparisons with published results (<a href=\"verification.html#benchmarks\">results</a>). All tests of the specification now run, the shifted gauge wave and Gowdy waves included.",
   "pill": "done",
-  "status": "Done (0.2)"
+  "status": "Done (0.2)",
+  "versions": [
+   "0.2"
+  ]
  },
  {
   "step": "Black holes",
   "what": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Orbiting binaries through merger and ringdown (0.6). Next: unequal masses and spins, recoil kicks, spectral-accuracy initial data (0.7).",
   "pill": "done",
   "status": "Done (0.6)",
-  "cap": "Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href=\"{{prefix}}roadmap.html\">in development</a>"
+  "cap": "Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href=\"{{prefix}}roadmap.html\">in development</a>",
+  "versions": [
+   "0.2",
+   "0.5",
+   "0.6",
+   "0.11"
+  ]
  },
  {
   "step": "Mesh refinement",
   "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes (0.5), one chain of boxes per black hole merged as they meet (0.6), moved on the GPU itself (0.7), and adaptive refinement by an error criterion and by tags from users and matter models (0.8).",
   "pill": "done",
   "status": "Adaptive done (0.8)",
-  "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>"
+  "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>",
+  "versions": [
+   "0.2",
+   "0.5",
+   "0.8"
+  ]
  },
  {
   "step": "Release 0.2",
@@ -65,7 +79,7 @@
   "step": "Release 0.8.1",
   "what": "BSSN as a fourth formulation, for comparisons with published BSSN runs (the R1 merger-time question).",
   "pill": "done",
-  "status": "Released 15 december 2026"
+  "status": "Released 15 Dec 2026"
  },
  {
   "step": "Release 0.9",
@@ -77,120 +91,190 @@
   "step": "AMD GPUs",
   "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.",
   "pill": "done",
-  "status": "Tested (RX 9070 XT)"
+  "status": "Tested (RX 9070 XT)",
+  "versions": [
+   "0.3"
+  ]
  },
  {
   "step": "Data-centre GPUs",
   "what": "The GPU code tested on data-centre cards (NVIDIA A100, H100 and others, AMD Instinct MI300X) rented by the hour from a cloud provider: the bit-for-bit tests against the processor and speed measurements, listed on the <a href=\"gpus.html\">supported GPUs</a> page.",
   "pill": "done",
-  "status": "Tested (A100, H100, MI300X …)"
+  "status": "Tested (A100, H100, MI300X …)",
+  "versions": [
+   "0.3"
+  ]
  },
  {
   "step": "Distributed computing",
   "what": "Machines in different places working as one: a run farm that hands independent runs (the strengths, protocols and resolutions of a study) to whatever is free, graphics cards and processors alike, moves runs between machines through their checkpoints, and checks that different machines give identical bits. Connected through a self-hosted WireGuard network, SSH keys only. One run is not split across the internet: the data exchanged at every step would take far longer than the computation.",
   "pill": "wip",
-  "status": "Run farm released (0.5)"
+  "status": "Run farm released (0.5)",
+  "versions": [
+   "0.5",
+   "1.0"
+  ]
  },
  {
   "step": "Performance",
   "what": "Where the time goes, measured per phase and with a profiler; a multigrid solver for the initial data; fewer kernel launches for the refinement boxes and fewer memory passes per time step. Without fast-math or lower precision: the GPU keeps equalling the processor bit for bit.",
   "pill": "done",
-  "status": "Done for now (0.7)"
+  "status": "Done for now (0.7)",
+  "versions": [
+   "0.7"
+  ]
  },
  {
   "step": "Several GPUs",
   "what": "Domain decomposition across GPUs in one machine, then across machines.",
   "pill": "todo",
-  "status": "Later"
+  "status": "Later",
+  "versions": [
+   "1.0"
+  ]
  },
  {
   "step": "Waveforms",
   "what": "All &Psi;<sub>4</sub> modes, extraction at several radii and extrapolation to infinity, the strain from &Psi;<sub>4</sub>, comparison with catalogue waveforms (Study 3); later Cauchy-characteristic extraction (waveforms at null infinity).",
   "pill": "done",
-  "status": "Done (0.6)"
+  "status": "Done (0.6)",
+  "versions": [
+   "0.6",
+   "0.12"
+  ]
  },
  {
   "step": "Horizon diagnostics",
   "what": "Spin and multipoles of apparent horizons (quasi-local measures, approximate Killing vector); the final black hole's mass and spin against the radiated energy and angular momentum (Study 3: the mass balances to 0.1%).",
   "pill": "done",
-  "status": "Done (0.6)"
+  "status": "Done (0.6)",
+  "versions": [
+   "0.6"
+  ]
  },
  {
   "step": "Binary initial data",
   "what": "Spectral-accuracy initial data for black-hole binaries with momenta and spins; import of binary neutron-star data from standard solvers.",
   "pill": "wip",
-  "status": "Spectral data (0.7), LORENE (0.9); FUKA for 0.10"
+  "status": "Spectral data (0.7), LORENE (0.9); FUKA for 0.10",
+  "versions": [
+   "0.7",
+   "0.9",
+   "0.10"
+  ]
  },
  {
   "step": "Fluid numerics",
   "what": "Higher-order reconstruction (PPM, WENO), the HLLC Riemann solver, piecewise-polytropic and tabulated nuclear equations of state, fluids on refined grids.",
   "pill": "wip",
-  "status": "Done for 0.9; tabulated EOS for 0.10"
+  "status": "Done for 0.9; tabulated EOS for 0.10",
+  "versions": [
+   "0.9",
+   "0.10"
+  ]
  },
  {
   "step": "Magnetohydrodynamics",
   "what": "Ideal general-relativistic magnetohydrodynamics with the standard tests.",
   "pill": "wip",
-  "status": "Done on a branch, for 0.10"
+  "status": "Done on a branch, for 0.10",
+  "versions": [
+   "0.10"
+  ]
  },
  {
   "step": "Neutrino transport",
   "what": "A leakage scheme, then a two-moment (M1) scheme, for neutron-star mergers.",
   "pill": "wip",
-  "status": "Leakage done; M1 under way (0.10)"
+  "status": "Leakage done; M1 under way (0.10)",
+  "versions": [
+   "0.10"
+  ]
  },
  {
   "step": "High-order methods",
   "what": "A discontinuous Galerkin discretisation with a finite-volume fallback where shocks form, for long and very accurate waveforms.",
   "pill": "todo",
-  "status": "Planned"
+  "status": "Planned",
+  "versions": [
+   "1.0"
+  ]
  },
  {
   "step": "Formulations and boundaries",
   "what": "The generalized harmonic formulation next to Z4c and CCZ4; constraint-preserving, absorbing outer boundaries; black-hole excision; characteristic matching to null infinity; hyperboloidal slices that reach null infinity directly, with moving excision for long evolutions around black holes.",
   "pill": "wip",
-  "status": "BSSN done (0.8.1); the rest later"
+  "status": "BSSN done (0.8.1); the rest later",
+  "versions": [
+   "0.8.1",
+   "0.11",
+   "1.0"
+  ]
  },
  {
   "step": "Initial data solver",
   "what": "A general elliptic solver (extended conformal thin sandwich) for spinning black holes, boson stars and superposed objects.",
   "pill": "done",
-  "status": "Done (0.8)"
+  "status": "Done (0.8)",
+  "versions": [
+   "0.8"
+  ]
  },
  {
   "step": "Fundamental fields",
   "what": "Complex scalar fields (boson stars, self-interaction) and massive vector fields as built-in matter, on the processor and the GPU.",
   "pill": "todo",
-  "status": "Planned"
+  "status": "Planned",
+  "versions": [
+   "0.11"
+  ]
  },
  {
   "step": "Modified gravity",
   "what": "Scalar&ndash;Gauss&ndash;Bonnet type theories in a well-posed formulation, to test general relativity with mergers.",
   "pill": "todo",
-  "status": "Planned"
+  "status": "Planned",
+  "versions": [
+   "0.11"
+  ]
  },
  {
   "step": "Cosmology",
   "what": "Expanding backgrounds and cosmological initial data, beyond the periodic box.",
   "pill": "todo",
-  "status": "Planned"
+  "status": "Planned",
+  "versions": [
+   "0.11"
+  ]
  },
  {
   "step": "Scaling",
   "what": "Task-based parallelism with load balancing for many nodes; refinement criteria set by users and matter models.",
   "pill": "todo",
-  "status": "Planned"
+  "status": "Planned",
+  "versions": [
+   "1.0"
+  ]
  },
  {
   "step": "Study plugins",
   "what": "Each study's own code as a plugin for <code>nr-run</code>: its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing Roemer. Next, only if needed: plugins that add initial data, sources and observers to the general run files.",
   "pill": "done",
-  "status": "Done (0.6)"
+  "status": "Done (0.6)",
+  "versions": [
+   "0.6",
+   "1.0"
+  ]
  },
  {
   "step": "Tools",
   "what": "Tracer particles, standard 3D output for ParaView and VisIt, and a Python interface for setting up, running and analysing. (Tags to filter the studies by: done in 0.6.)",
   "pill": "wip",
-  "status": "3D output (0.7), Python (0.8); tracers in 0.9"
+  "status": "3D output (0.7), Python (0.8); tracers in 0.9",
+  "versions": [
+   "0.7",
+   "0.8",
+   "0.9"
+  ]
  }
 ]
