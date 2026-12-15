@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.0, chapter 3 of 18</div>
+		<div class="kicker">User guide for 0.8.1, chapter 3 of 18</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
@@ -247,8 +247,11 @@ spin = [0.0, 0.0, 0.0]
 </code></pre>
 <p>With refinement, every level is solved in turn, with boundary values from its parent. <code>nr-run check</code> describes
 the data and solves them.</p>
-<p><strong>Other <code>[gauge]</code> keys:</strong> <code>kappa2</code> (0) for constraint damping, and <code>scheme</code> = <code>"z4c"</code> (default), <code>"ccz4"</code> or
-<code>"z4cc"</code>, as in the <a href="benchmarks.html">benchmarks</a>.</p>
+<p><strong>Other <code>[gauge]</code> keys:</strong> <code>kappa2</code> (0) for constraint damping, and <code>scheme</code> = <code>"z4c"</code> (default), <code>"ccz4"</code>,
+<code>"z4cc"</code> or <code>"bssn"</code>, as in the <a href="benchmarks.html">benchmarks</a>. BSSN is there to compare with published runs that
+used it (see <a href="black-holes.html#bssn">black holes</a>). It has no Θ and so no constraint damping, which is why a run file
+with <code>scheme = "bssn"</code> can’t also set <code>kappa1</code> or <code>kappa2</code>: you’d get an error rather than a setting that silently
+does nothing.</p>
 <p>The notes below explain the behaviours that don’t fit in a table.</p>
 <p><strong>The common horizon.</strong> In a run with two or more punctures, a <code>horizon</code> observer without <code>puncture</code> searches
 for the <strong>common horizon</strong>: from the last surface found (also across a resume) or from ellipsoids along the
