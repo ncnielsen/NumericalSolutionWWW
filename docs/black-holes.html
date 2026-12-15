@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.0, chapter 14 of 18</div>
+		<div class="kicker">User guide for 0.8.1, chapter 14 of 18</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p>Punctures, horizons and mesh refinement are released since 0.2; refinement on the GPU, boxes that follow
@@ -133,6 +133,27 @@ moving-puncture gauge:</p>
 </ul>
 <p>The conformal factor χ = ψ⁻⁴ vanishes at a puncture, so the right-hand side uses
 max(χ, <code>CHI_FLOOR</code> = 10⁻⁶), which leaves everything above that unchanged.</p>
+<h2 id="bssn"><a class="header" href="#bssn">BSSN</a></h2>
+<p>Our black holes are evolved with Z4c, but much of the published work on binaries used BSSN, and when you compare
+with such a paper it can help to run its own formulation. So BSSN is there as an option: put
+<code>scheme = "bssn"</code> under <code>[gauge]</code> (in code, <code>Z4cParams { scheme: Scheme::Bssn, .. }</code>). It is the moving-puncture
+BSSN with the conformal factor χ = ψ⁻⁴ of Brügmann et al. 2008 (Phys. Rev. D 77, 024027, Sec. II.B–C):</p>
+<ul>
+<li>Θ is not evolved. It stays zero in the state, so K̂ is K, and initial data, output, checkpoints and the GPU work
+as before.</li>
+<li>There’s no constraint damping, so a BSSN run file can’t set <code>kappa1</code> or <code>kappa2</code>.</li>
+<li>As in their code, where Γ̃ⁱ appears undifferentiated, the one computed from γ̃ is used. In our equations that
+touches a single term of the Ricci tensor; the Γ̃ⁱ equation already takes the computed Γ̃ⁱ in its shift terms.</li>
+</ul>
+<p>The gauge is the same moving-puncture gauge as above. Brügmann et al. imposed det γ̃ = 1 and a trace-free Ã at
+every step; we don’t, in BSSN as in Z4c.</p>
+<p>What should you expect? A single black hole (m = 1, five levels, finest spacing M/10) settles to the trumpet as
+with Z4c, with M_irr = 1.0017 at t = 60 (Z4c: 0.9954). The constraints in a shell just outside the horizon are
+about ten times Z4c’s (H_rms 7.6·10⁻³ at t = 60, against 7.7·10⁻⁴), and they creep up slowly, about linearly,
+rather than staying flat: without Θ there is nothing to carry constraint violations away or damp them. The
+puncture, placed half a cell off the grid’s centre, drifts along the diagonal in both formulations, by 0.08 M over 75 M with
+BSSN and 0.04 M with Z4c (less than a cell of the finest grid). <code>studies/orbiting-binary/runs/binary_r1_bssn.toml</code>
+runs the R1 binary of that paper this way.</p>
 <h2 id="mesh-refinement"><a class="header" href="#mesh-refinement">Mesh refinement</a></h2>
 <p>Nested boxes let the grid be fine near the black holes and coarse far away.
 <code>numerical_relativity::refinement::Refined</code> evolves them:</p>

@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.0, chapter 6 of 18</div>
+		<div class="kicker">User guide for 0.8.1, chapter 6 of 18</div>
 		<h1>Python</h1>
 	</div>
 </section>
@@ -117,7 +117,7 @@ plt.ylabel("ρ_c / ρ_c(0)")
 </code></pre>
 <p>For a run with a <code>waves</code> observer, for example the binary in the repository’s benchmarks, the (2,2) strain at
 infinity is</p>
-<pre><code class="language-python">w = nr.waves("benchmarks/results/black_holes/binary_r1m.h5", mass=1.01, order=1)
+<pre><code class="language-python">w = nr.waves("studies/orbiting-binary/results/binary_r1m.h5", mass=1.01, order=1)
 print(w.e_rad, w.e_rad_inf)               # per radius, and extrapolated
 h22 = w.strain[(2, 2)]
 plt.plot(w.u, h22.real, label="Re R h₂₂")
