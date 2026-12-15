@@ -39,13 +39,13 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#authorship">Who does the work</a></li><li><a href="#principles">Principles</a></li><li><a href="#open">Free and open source</a></li><li><a href="#publisher">Who publishes it</a></li><li><a href="#contact">Contact</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#authorship">Who does the work</a></li><li><a href="#principles">Principles</a></li><li><a href="#open">Free and open source</a></li><li><a href="#name">The name</a></li><li><a href="#publisher">Who publishes it</a></li><li><a href="#contact">Contact</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="mission">Mission</h2>
 <p>Open tools for simulating spacetime on hardware anyone can buy, verified to the last bit, and used to answer concrete questions about gravity. The work has four parts, each building on the one before, and follows current research, not only established methods.</p>
 <div class="cards two">
 	<div class="card"><h3>1. Tensor calculus and differentiation</h3><p>Coordinate-independent mathematics: tensors, curvature, and exact derivatives by automatic differentiation. Released as <a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a>.</p></div>
-	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>Evolution of Einstein&rsquo;s equations with matter: black holes, neutron stars and fields, mesh refinement, horizons and gravitational waves. Released as the <a href="software.html">numerical-relativity software</a>; what comes next is on the <a href="roadmap.html">roadmap</a>.</p></div>
+	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>Evolution of Einstein&rsquo;s equations with matter: black holes, neutron stars and fields, mesh refinement, horizons and gravitational waves. Released as <a href="software.html">Roemer</a>, the crates <code>numerical-relativity</code>; what comes next is on the <a href="roadmap.html">roadmap</a>.</p></div>
 	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, also beyond its memory, and a run farm spreads independent runs over the machines at hand. Next: one run across several GPUs, then several machines.</p></div>
 	<div class="card accent"><h3>4. Studies</h3><p>Concrete scientific questions, answered with the tools above. They set the requirements, and studies in different fields (black holes, neutron stars, fields) show by results rather than claims what the software can do.</p></div>
 </div>
@@ -58,7 +58,7 @@
 <p>The project is led by <strong>Niels Christian Nielsen</strong>, together with the AI assistant <strong>Claude</strong> (Anthropic), working in Claude Code since March 2026.</p>
 <div class="cards two">
 	<div class="card"><h3>The author</h3><p>Conceived the project and its central question, sets the direction and the priorities, makes the scientific and design decisions, wrote the automatic-differentiation project the tensor library grew from, provides and runs the compute machines, and is responsible for the content.</p></div>
-	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and <!-- gen:fact:releases_published -->11<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->590<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->646<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
+	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and <!-- gen:fact:releases_published -->11<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->591<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->647<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
 </div>
 <p>This division of labour is why the project moves as fast as it does: work that would have taken one person years took months. Every result can be reproduced from the repository, and the tests record what was checked.</p>
 
@@ -86,6 +86,9 @@
 	</table>
 </div>
 <p>We see programming languages as tools rather than identities; these are the ones that best fit the problems we are solving and the way we want to work.</p>
+
+<h2 id="name">The name</h2>
+<p>The software is called <strong>Roemer</strong> (in Danish, Rømer), after the Danish astronomer Ole Rømer, who in 1676 was the first to measure the speed of light, from the timing of the eclipses of Jupiter&rsquo;s moon Io. The speed of light is where relativity begins, and a careful measurement checked against nature is what the software aims for. Its crates and Python package keep the descriptive name <code>numerical-relativity</code>.</p>
 
 <h2 id="publisher">Who publishes it</h2>
 <p>The website and the software are published by <strong>Numerical Solution ApS</strong>, a Danish private limited company (anpartsselskab) in Copenhagen working in software development and IT consulting, CVR&nbsp;42108642, founded in 2014. Its managing director is Niels Christian Nielsen. The company&rsquo;s registration can be checked in the public Danish business register, <a href="https://datacvr.virk.dk/enhed/virksomhed/42108642">CVR</a>. The software is free and open source.</p>
