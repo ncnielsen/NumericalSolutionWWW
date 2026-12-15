@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Binary neutron-star merger, overview — Numerical Solution</title>
+	<meta name="description" content="Study 4: two neutron stars merge, form a massive remnant and collapse to a black hole. A benchmark of the software against published runs: the question, the binary, the plan.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
+	<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=0e68f205be">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns-mark.svg" alt="" width="40" height="32"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Binary neutron-star merger study</div>
+		<h1>A binary neutron-star merger</h1>
+		<p class="lead">Two neutron stars orbit, merge, form a hot massive remnant that collapses to a black hole. A benchmark of the software against published runs, for release 0.9. Under way; last updated 15 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Binary neutron-star merger study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Neutron-star merger</span>
+		<a href="index.html" aria-current="page"><span class="num">1</span>Overview</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#plan">The plan</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="question">The question</h2>
+<p>Two neutron stars of equal mass orbit each other about three times, merge, and form a hot, massive remnant that
+collapses to a black hole, throwing out a little matter. Does the software reproduce what established codes find
+for this standard binary: the inspiral and the merger time, the gravitational waves, the remnant&rsquo;s collapse and
+the black hole, the conservation of the stars&rsquo; matter? The study is a <strong>benchmark</strong>: it tests the
+fluid on refined grids, the boxes that follow the stars and the imported initial data, all new in 0.9, against
+published work.</p>
+
+<h2 id="binary">The binary</h2>
+<p>The LORENE initial data set <code>G2_I14vs14_D4R33_45km</code> (Meudon group): two irrotational stars, a
+polytrope with &Gamma; = 2 and K = 123.6 (units G = c = M&#8857; = 1), each 1.515 solar masses in isolation and 1.625
+in rest mass, 45&nbsp;km apart. Published evolutions merge after about three orbits (7.5&ndash;7.8&nbsp;ms), and the
+remnant collapses at about 19&nbsp;ms. We compare with Cook et al. 2023 (GR-Athena++, arXiv:2311.04989, section 6.1),
+Bernuzzi et al. 2014 (BAM, arXiv:1311.4443), Doulis et al. 2022 (BAM, arXiv:2202.08839) and the CoRe database
+entry BAM:0027.</p>
+
+<h2 id="plan">The plan</h2>
+<ol>
+<li><strong>Three resolutions</strong>, finest spacing 554, 369 and 277&nbsp;m, the same as Cook et al.&rsquo;s
+N&nbsp;=&nbsp;64, 96 and 128, evolved to t&nbsp;=&nbsp;5000 (24.6&nbsp;ms) through the collapse. The coarse and medium runs
+on one RTX 4090; the fine run needs about 55&nbsp;GB after the merger and runs on a rented H100. The software
+gives the same results to the last bit on either card.</li>
+<li><strong>Comparison</strong> with the published runs: the merger time, the gravitational-wave frequency at the
+merger, the collapse time, the black hole&rsquo;s mass, the conservation of rest mass, the binding energy against
+angular momentum; and the convergence across the three resolutions.</li>
+<li><strong>Films</strong> of the merger in the orbital plane: the density and the lapse, from the inspiral to the
+black hole.</li>
+</ol>
+
+<h2 id="learned">What we learned, and how the software changed</h2>
+<p>The first coarse run (15 December) used the software&rsquo;s default strength of numerical dissipation, which damps
+noise at the scale of the grid. After the merger the lapse at the centre of the remnant began to jitter, and the
+jitter doubled about every 300 time units; at t&nbsp;=&nbsp;3540, before the remnant had collapsed, the run broke off.
+A rerun gave the same numbers to the last bit, so it was the method, not chance. The codes we compare with use a
+dissipation five times stronger (Cook et al. 2023, section 3.5; Daszuta et al. 2021), with the same definition as
+ours. To test that quickly the software gained a new ability (coming in 0.10): a run can now <strong>branch from a
+checkpoint</strong> with changed numerical settings. Branched from just after the merger with the published
+strength, the jitter stayed flat and the constraint violation ended at a fifth of the original&rsquo;s. The run files now
+set this strength, and every resolution is run from the start with it.</p>
+
+<h2 id="reproduce">Reproducing it</h2>
+<p>The run files are in the repository (<a href="https://github.com/ncnielsen/tensor/tree/release-0.9-rc/studies/neutron-star-merger/runs">runs/</a>); the study&rsquo;s
+<a href="https://github.com/ncnielsen/tensor/tree/release-0.9-rc/studies/neutron-star-merger/README.md">README</a> lists the grids, the settings and their sources. The initial data come from
+LORENE through the software&rsquo;s exporter (guide, &ldquo;Binary neutron stars&rdquo;):</p>
+<pre><code>nr-run lorene-points studies/neutron-star-merger/runs/bns_g2_45km_n64.toml
+lorene-export -j 6 resu.d studies/neutron-star-merger/data/bns_g2_45km_n64.points studies/neutron-star-merger/data/bns_g2_45km_n64.values
+nr-run run studies/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pre>
+<p>The coarse run takes about 8 hours on one RTX 4090.</p>
+
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../../studies.html"><small>&larr; Previous</small>All studies</a>
+	
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/tensor">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+<script>
+/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+   a muted video that is off screen at load and never retry); respects reduced motion */
+(function () {
+  var vids = document.querySelectorAll('video[autoplay]');
+  if (!vids.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (still) { v.removeAttribute('autoplay'); v.controls = true; v.pause(); }
+  });
+  if (still || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+</body>
+</html>
