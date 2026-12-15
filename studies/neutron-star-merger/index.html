@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Binary neutron-star merger, overview — Numerical Solution</title>
-	<meta name="description" content="Study 4: two neutron stars merge, form a massive remnant and collapse to a black hole. A benchmark of the software against published runs: the question, the binary, the plan.">
+	<meta name="description" content="Study 4: two neutron stars merge, form a massive remnant and collapse to a black hole. A benchmark of Roemer against published runs: the question, the binary, the plan.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../../img/favicon-ns.ico" sizes="any">
@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Binary neutron-star merger study</div>
 		<h1>A binary neutron-star merger</h1>
-		<p class="lead">Two neutron stars orbit, merge, form a hot massive remnant that collapses to a black hole. A benchmark of the software against published runs, for release 0.9. Under way; last updated 15 December 2026.</p>
+		<p class="lead">Two neutron stars orbit, merge, form a hot massive remnant that collapses to a black hole. A benchmark of <a href="../../software.html">Roemer</a> against published runs, for release 0.9. Under way; last updated 15 December 2026.</p>
 	</div>
 </section>
 <nav class="study-tabs" aria-label="Binary neutron-star merger study">
@@ -50,7 +50,7 @@
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>Two neutron stars of equal mass orbit each other about three times, merge, and form a hot, massive remnant that
-collapses to a black hole, throwing out a little matter. Does the software reproduce what established codes find
+collapses to a black hole, throwing out a little matter. Does Roemer reproduce what established codes find
 for this standard binary: the inspiral and the merger time, the gravitational waves, the remnant&rsquo;s collapse and
 the black hole, the conservation of the stars&rsquo; matter? The study is a <strong>benchmark</strong>: it tests the
 fluid on refined grids, the boxes that follow the stars and the imported initial data, all new in 0.9, against
@@ -78,12 +78,12 @@ black hole.</li>
 </ol>
 
 <h2 id="learned">What we learned, and how the software changed</h2>
-<p>The first coarse run (15 December) used the software&rsquo;s default strength of numerical dissipation, which damps
+<p>The first coarse run (15 December) used Roemer&rsquo;s default strength of numerical dissipation, which damps
 noise at the scale of the grid. After the merger the lapse at the centre of the remnant began to jitter, and the
 jitter doubled about every 300 time units; at t&nbsp;=&nbsp;3540, before the remnant had collapsed, the run broke off.
 A rerun gave the same numbers to the last bit, so it was the method, not chance. The codes we compare with use a
 dissipation five times stronger (Cook et al. 2023, section 3.5; Daszuta et al. 2021), with the same definition as
-ours. To test that quickly the software gained a new ability (coming in 0.10): a run can now <strong>branch from a
+ours. To test that quickly Roemer gained a new ability (coming in 0.10): a run can now <strong>branch from a
 checkpoint</strong> with changed numerical settings. Branched from just after the merger with the published
 strength, the jitter stayed flat and the constraint violation ended at a fifth of the original&rsquo;s. The run files now
 set this strength, and every resolution is run from the start with it.</p>
@@ -91,7 +91,7 @@ set this strength, and every resolution is run from the start with it.</p>
 <h2 id="reproduce">Reproducing it</h2>
 <p>The run files are in the repository (<a href="https://github.com/ncnielsen/tensor/tree/release-0.9-rc/studies/neutron-star-merger/runs">runs/</a>); the study&rsquo;s
 <a href="https://github.com/ncnielsen/tensor/tree/release-0.9-rc/studies/neutron-star-merger/README.md">README</a> lists the grids, the settings and their sources. The initial data come from
-LORENE through the software&rsquo;s exporter (guide, &ldquo;Binary neutron stars&rdquo;):</p>
+LORENE through Roemer&rsquo;s exporter, <code>lorene-export</code> (guide, &ldquo;Binary neutron stars&rdquo;):</p>
 <pre><code>nr-run lorene-points studies/neutron-star-merger/runs/bns_g2_45km_n64.toml
 lorene-export -j 6 resu.d studies/neutron-star-merger/data/bns_g2_45km_n64.points studies/neutron-star-merger/data/bns_g2_45km_n64.values
 nr-run run studies/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pre>
@@ -103,7 +103,7 @@ nr-run run studies/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pre>
 <div class="wrap page-body"><!-- gen:comments -->
 <section class="comments" aria-label="Discussion">
 <h2 id="discussion">Discussion</h2>
-<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
 <script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
 </section>
 <!-- /gen:comments --></div>
