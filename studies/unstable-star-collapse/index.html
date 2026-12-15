@@ -58,8 +58,8 @@ violently to the stable star with the same amount of matter and oscillating abou
 black hole. How does each happen, how fast, and what black hole forms?</p>
 <p>Both are standard tests of codes that couple a fluid to Einstein's equations, with published results to compare
 against (Font et al. 2002, Phys. Rev. D 65, 084024; Baiotti et al. 2005, Phys. Rev. D 71, 024035). Here they run
-with the software's fluid coupled to the Z4c equations on a GPU, every result reproducible to the last bit. The study
-also tests the software: the star exercises the fluid, its surface, the coupling to the spacetime, the horizon finder
+with <a href="../../software.html">Roemer</a>'s fluid coupled to the Z4c equations on a GPU, every result reproducible to the last bit. The study
+also tests Roemer: the star exercises the fluid, its surface, the coupling to the spacetime, the horizon finder
 and the GPU together.</p>
 
 <h2 id="stars">The stars</h2>
@@ -76,7 +76,7 @@ and the GPU together.</p>
 
 <h2 id="film">Seeing the collapse</h2>
 <figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/collapse_film_poster.webp" aria-label="An unstable neutron star collapses to a black hole"><source src="img/collapse_film.webm" type="video/webm"><source src="img/collapse_film.mp4" type="video/mp4"></video>
-<figcaption><strong>The unstable star collapses to a black hole</strong> (t = 0&ndash;80, the plane through the star&rsquo;s centre, 20 units or about 30&nbsp;km across; one unit of time is about 5 microseconds). The star is given a small inward push (a velocity of 0.01&middot;r/R) and the software evolves the fluid together with Einstein&rsquo;s equations.
+<figcaption><strong>The unstable star collapses to a black hole</strong> (t = 0&ndash;80, the plane through the star&rsquo;s centre, 20 units or about 30&nbsp;km across; one unit of time is about 5 microseconds). The star is given a small inward push (a velocity of 0.01&middot;r/R) and Roemer evolves the fluid together with Einstein&rsquo;s equations.
 <em>Left:</em> the density of the star&rsquo;s matter on a logarithmic scale; black is the near-vacuum around it. The star contracts and its centre grows denser.
 <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all, as seen from far away). It falls towards zero at the centre as gravity there grows stronger.
 At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451, the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The film is <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
@@ -107,7 +107,7 @@ RTX 4090; a collapse run about 20 minutes.</p>
 <div class="wrap page-body"><!-- gen:comments -->
 <section class="comments" aria-label="Discussion">
 <h2 id="discussion">Discussion</h2>
-<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
 <script src="https://giscus.app/client.js" data-repo="ncnielsen/tensor" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
 </section>
 <!-- /gen:comments --></div>

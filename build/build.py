@@ -285,7 +285,7 @@ def render(name, prefix, facts):
         if not g.get("category_id"):
             return ""
         return ('<section class="comments" aria-label="Discussion">\n<h2 id="discussion">Discussion</h2>\n'
-                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of the software '
+                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of Roemer '
                 '(a GitHub account is needed to write; see the <a href="' + prefix + 'privacy.html#comments">privacy policy</a>).</p>\n'
                 f'<script src="https://giscus.app/client.js" data-repo="{g["repo"]}" data-repo-id="{g["repo_id"]}" '
                 f'data-category="{g["category"]}" data-category-id="{g["category_id"]}" data-mapping="pathname" data-strict="1" '
