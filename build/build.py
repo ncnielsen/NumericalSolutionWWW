@@ -198,7 +198,7 @@ def render(name, prefix, facts):
                 '<th style="width:150px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "versions_plan":
         vs = load("versions.json")
-        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]} <small>(items {v["ids"]})</small></td><td>{v.get("studies") or "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in load("studies.json")["planned"] if s["version"] == v["version"]))}</td>'
+        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{v.get("studies") or "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in load("studies.json")["planned"] if s["version"] == v["version"]))}</td>'
                        f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th>'
                 '<th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
