@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.1, chapter 1 of 18</div>
+		<div class="kicker">User guide for 0.8.2, chapter 1 of 18</div>
 		<h1>Installation</h1>
 	</div>
 </section>
@@ -51,8 +51,14 @@ GPU, see below.</p>
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <p>To use the software from your own program, add it to your <code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-numerical-relativity = "0.5"
-numerical-relativity-gpu = "0.5"     # optional: GPU backend (CUDA and HIP)
+numerical-relativity = "0.8"
+numerical-relativity-gpu = "0.8"     # optional: GPU backend (CUDA and HIP)
+</code></pre>
+<p>The core crate is also published under the software’s name, <strong>Roemer</strong>: <code>roemer = "0.8"</code> is a facade that
+re-exports <code>numerical-relativity</code> unchanged, with the same version. To write <code>roemer::…</code> in your code while
+depending on the core crate itself, let Cargo rename it:</p>
+<pre><code class="language-toml">[dependencies]
+roemer = { package = "numerical-relativity", version = "0.8" }
 </code></pre>
 <h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
 <p>You don’t need a graphics card, but if you want to use one, here’s what it takes:</p>
