@@ -177,7 +177,7 @@ def devices():
     out.append(f'<p>{n_tested} models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the '
                'Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision '
                'throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
-               'Per-card results: <a href="https://github.com/ncnielsen/tensor/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>')
+               'Per-card results: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>')
     return "\n".join(out)
 
 
@@ -243,7 +243,7 @@ def render(name, prefix, facts):
             return "<p>Nothing is under way between releases at the moment.</p>"
         return (f'<p><strong>{v["version"]}, {v["theme"].lower()}</strong> (in progress on the main branch, not yet on crates.io): '
                 f'{v["adds"][0].lower() + v["adds"][1:]} The guide describes the latest release; the details of every change are in the '
-                '<a href="https://github.com/ncnielsen/tensor/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
+                '<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
     if name == "study_cards":
         return study_cards()
     if name == "software_stats":
@@ -287,7 +287,7 @@ def render(name, prefix, facts):
         if not g.get("category_id"):
             return ""
         return ('<section class="comments" aria-label="Discussion">\n<h2 id="discussion">Discussion</h2>\n'
-                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/tensor/discussions">GitHub Discussions</a> of Roemer '
+                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer '
                 '(a GitHub account is needed to write; see the <a href="' + prefix + 'privacy.html#comments">privacy policy</a>).</p>\n'
                 f'<script src="https://giscus.app/client.js" data-repo="{g["repo"]}" data-repo-id="{g["repo_id"]}" '
                 f'data-category="{g["category"]}" data-category-id="{g["category_id"]}" data-mapping="pathname" data-strict="1" '
