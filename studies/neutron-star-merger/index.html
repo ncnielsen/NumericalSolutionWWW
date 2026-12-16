@@ -46,7 +46,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#plan">The plan</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#plan">The plan</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#results">Compared</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>Two neutron stars of equal mass orbit each other about three times, merge, and form a hot, massive remnant that
@@ -100,6 +100,22 @@ so this is numerical error, most likely because the hole is only 2&ndash;5 grid 
 mass is quoted from it; the medium and fine runs will tell. The rest mass lost by t&nbsp;&asymp;&nbsp;3400 does not shrink with
 resolution (1.0, 1.0 and 1.4&nbsp;&times;&nbsp;10<sup>&minus;3</sup>); whether it leaves through the boundary or is removed by the
 fluid&rsquo;s resets is not yet separated. The comparison with the published runs is still to come.</p>
+
+<h2 id="results">The inspiral and the merger, compared</h2>
+<p>From the three runs&rsquo; gravitational waves, extracted at r&nbsp;=&nbsp;400 (16 December 2026):</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th></th><th>N&nbsp;=&nbsp;64</th><th>N&nbsp;=&nbsp;96</th><th>N&nbsp;=&nbsp;128</th><th>Published</th></tr></thead>
+<tbody>
+<tr><td>Merger time</td><td>8.01&nbsp;ms</td><td>8.08&nbsp;ms</td><td>7.92&nbsp;ms</td><td>7.28 / 7.64 / 7.73&nbsp;ms (GR-Athena++, N&nbsp;=&nbsp;64 / 96 / 128; continuum estimate 7.80); 7.83&nbsp;ms (BAM)</td></tr>
+<tr><td>Frequency at the merger</td><td>1.309&nbsp;kHz</td><td>1.311&nbsp;kHz</td><td>1.338&nbsp;kHz</td><td>about 1.34&nbsp;kHz</td></tr>
+<tr><td>Peak strain amplitude R|h<sub>22</sub>|/M</td><td>0.230</td><td>0.231</td><td>0.233</td><td>0.221&ndash;0.236</td></tr>
+<tr><td>Orbits to the merger</td><td>2.9</td><td>2.9</td><td>2.9</td><td>about three</td></tr>
+<tr><td>Rest mass lost by the merger</td><td>8.1&middot;10<sup>&minus;4</sup></td><td>8.3&middot;10<sup>&minus;4</sup></td><td>1.3&middot;10<sup>&minus;3</sup></td><td>about 10<sup>&minus;7</sup> (GR-Athena++); 0.8&ndash;2&nbsp;% to the collapse (BAM)</td></tr>
+</tbody></table></div>
+<p>Published values from Cook et al. 2023 (section 6.1, Figs. 17 and 19) and Bernuzzi et al. 2014 (appendix C).</p>
+<figure><img src="img/strain_comparison.webp" alt="The gravitational-wave strain of the three runs near the merger, with the published amplitudes and merger times" width="1200" height="840" loading="lazy" style="width:100%;height:auto">
+<figcaption>The strain of the (2,2) mode near the merger at three resolutions (coloured), with the published amplitudes and merger times (grey and black, read from Cook et al. 2023, Fig. 19). Vertical lines: the merger, the peak of the amplitude.</figcaption></figure>
+<p><strong>What it shows.</strong> The inspiral and the merger agree with the published runs to a few per cent: the merger time within 0.1&ndash;0.2&nbsp;ms, the frequency within 0.1&ndash;2&nbsp;%, the amplitude inside the published range. But the three resolutions <strong>do not converge</strong>: the medium run is the outlier in the merger time and the phase. A likely reason is our own set-up: the three run files differ in more than the finest spacing, and they were run by different builds. A clean series is the first task of 0.9.1. About 10<sup>&minus;3</sup> of the stars&rsquo; matter is lost by the merger: about 10<sup>4</sup> times more than in GR-Athena++, whose mesh refinement conserves mass exactly, and of the order of BAM&rsquo;s. Its cause is being investigated. The full comparison, its method and its caveats are in the study&rsquo;s <code>results/</code> in the repository.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The run files are in the repository (<a href="https://github.com/ncnielsen/roemer/tree/release-0.9-rc/studies/neutron-star-merger/runs">runs/</a>); the study&rsquo;s
