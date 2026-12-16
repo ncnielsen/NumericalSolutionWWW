@@ -67,9 +67,9 @@ entry BAM:0027.</p>
 <h2 id="plan">The plan</h2>
 <ol>
 <li><strong>Three resolutions</strong>, finest spacing 554, 369 and 277&nbsp;m, the same as Cook et al.&rsquo;s
-N&nbsp;=&nbsp;64, 96 and 128, evolved to t&nbsp;=&nbsp;5000 (24.6&nbsp;ms) through the collapse. The coarse and medium runs
-on one RTX 4090; the fine run needs about 55&nbsp;GB after the merger and runs on a rented H100. The software
-gives the same results to the last bit on either card.</li>
+N&nbsp;=&nbsp;64, 96 and 128, evolved to t&nbsp;=&nbsp;5000 (24.6&nbsp;ms) through the collapse. The coarse run on the RTX 4090 at home, the medium run on a rented A100 and the fine run (about 55&nbsp;GB after the merger) on a rented H100;
+the software gives the same results to the last bit on either card. Since 16 December (decision D23) a release waits only for the coarse
+run; the medium and fine runs continue from their checkpoints on the RTX 4090 after version&nbsp;1.</li>
 <li><strong>Comparison</strong> with the published runs: the merger time, the gravitational-wave frequency at the
 merger, the collapse time, the black hole&rsquo;s mass, the conservation of rest mass, the binding energy against
 angular momentum; and the convergence across the three resolutions.</li>
@@ -82,19 +82,32 @@ black hole.</li>
 noise at the scale of the grid. After the merger the lapse at the centre of the remnant began to jitter, and the
 jitter doubled about every 300 time units; at t&nbsp;=&nbsp;3540, before the remnant had collapsed, the run broke off.
 A rerun gave the same numbers to the last bit, so it was the method, not chance. The codes we compare with use a
-dissipation five times stronger (Cook et al. 2023, section 3.5; Daszuta et al. 2021), with the same definition as
-ours. To test that quickly Roemer gained a new ability (coming in 0.10): a run can now <strong>branch from a
+dissipation five times stronger (Cook et al. 2023, introduction to section 4; Daszuta et al. 2021), with the same definition as
+ours. To test that quickly Roemer gained a new ability (in 0.9): a run can now <strong>branch from a
 checkpoint</strong> with changed numerical settings. Branched from just after the merger with the published
 strength, the jitter stayed flat and the constraint violation ended at a fifth of the original&rsquo;s. The run files now
 set this strength, and every resolution is run from the start with it.</p>
+<p><strong>Where the runs stand (16 December).</strong> All three resolutions went through the inspiral, the merger and the
+post-merger phase. The remnant collapsed to a black hole in two of them: the horizon was found at t&nbsp;=&nbsp;4806 (coarse) and
+3424 (medium). The fine run was stopped at t&nbsp;=&nbsp;3534, before any collapse. These collapse times <strong>do not
+converge</strong> (the order is medium, fine, coarse; Cook et al. report about 3860 at the coarse resolution; ours lie
+6.8&nbsp;ms apart), so they do not yet give a collapse time.
+A few hundred time units after the black hole formed, the runs stopped next to it. The cause was found and fixed for 0.9:
+the young black hole drifts slowly, while the horizon search and the removal of matter inside it stayed at the centre of the
+grid; and three faults in the fluid next to the hole let non-finite values reach the spacetime. With the fix the coarse run
+reaches t&nbsp;=&nbsp;5000. But its horizon&rsquo;s mass rises from 2.17 to 2.50 and then falls to 2.05: a horizon cannot shrink,
+so this is numerical error, most likely because the hole is only 2&ndash;5 grid cells across at this resolution. No black-hole
+mass is quoted from it; the medium and fine runs will tell. The rest mass lost by t&nbsp;&asymp;&nbsp;3400 does not shrink with
+resolution (1.0, 1.0 and 1.4&nbsp;&times;&nbsp;10<sup>&minus;3</sup>); whether it leaves through the boundary or is removed by the
+fluid&rsquo;s resets is not yet separated. The comparison with the published runs is still to come.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The run files are in the repository (<a href="https://github.com/ncnielsen/roemer/tree/release-0.9-rc/studies/neutron-star-merger/runs">runs/</a>); the study&rsquo;s
 <a href="https://github.com/ncnielsen/roemer/tree/release-0.9-rc/studies/neutron-star-merger/README.md">README</a> lists the grids, the settings and their sources. The initial data come from
 LORENE through Roemer&rsquo;s exporter, <code>lorene-export</code> (guide, &ldquo;Binary neutron stars&rdquo;):</p>
-<pre><code>nr-run lorene-points studies/neutron-star-merger/runs/bns_g2_45km_n64.toml
+<pre><code>roemer lorene-points studies/neutron-star-merger/runs/bns_g2_45km_n64.toml
 lorene-export -j 6 resu.d studies/neutron-star-merger/data/bns_g2_45km_n64.points studies/neutron-star-merger/data/bns_g2_45km_n64.values
-nr-run run studies/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pre>
+roemer run studies/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pre>
 <p>The coarse run takes about 8 hours on one RTX 4090.</p>
 
 		</div>
