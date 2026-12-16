@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Get started — Numerical Solution</title>
-	<meta name="description" content="Install numerical-relativity (nr-run from crates.io or from source), the requirements for NVIDIA and AMD graphics cards, a first run, and where to go next in the guide.">
+	<meta name="description" content="Install numerical-relativity (the program roemer from crates.io, or from source), the requirements for NVIDIA and AMD graphics cards, a first run, and where to go next in the guide.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
@@ -63,8 +63,8 @@
 <p>Which cards are tested: <a href="gpus.html">supported GPUs</a>.</p>
 
 <h2 id="install">Install</h2>
-<pre><code>cargo install nr-run</code></pre>
-<p>This installs the program <code>nr-run</code>, which runs and checks run files.</p>
+<pre><code>cargo install roemer</code></pre>
+<p>This installs the program <code>roemer</code>, which runs and checks run files.</p>
 
 <h2 id="first">A first run</h2>
 <p>A neutron star coupled to Einstein&rsquo;s equations, about two and a half minutes on a laptop. Save as <code>first.toml</code>:</p>
@@ -81,8 +81,8 @@ t_end = 50.0
 kind = "fluid"
 every = 1.0</code></pre>
 <p>Then</p>
-<pre><code>nr-run check first.toml
-nr-run run --out results first.toml</code></pre>
+<pre><code>roemer check first.toml
+roemer run --out results first.toml</code></pre>
 <p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add <code>device = "gpu"</code> under <code>[evolution]</code> to run on the graphics card, with the same results to the last bit. The guide walks through this run and its output: <a href="docs/first-run.html">Your first run</a>.</p>
 
 <h2 id="library">As a library</h2>
@@ -105,7 +105,7 @@ print(res.series["fluid"]["rho_c"])</code></pre>
 <pre><code>git clone https://github.com/ncnielsen/roemer
 cd roemer
 cargo test --release            # GPU tests are skipped without a GPU
-cargo build --release -p nr-run # the program: target/release/nr-run</code></pre>
+cargo build --release -p roemer # the program: target/release/roemer</code></pre>
 <p>To test a graphics card completely: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) runs every GPU test and the speed measurement and writes one log file.</p>
 
 <h2 id="next">Next</h2>

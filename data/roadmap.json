@@ -108,9 +108,9 @@
  },
  {
   "step": "Distributed computing",
-  "what": "Machines in different places working as one: a run farm that hands independent runs (the strengths, protocols and resolutions of a study) to whatever is free, graphics cards and processors alike, moves runs between machines through their checkpoints, and checks that different machines give identical bits. Connected through a self-hosted WireGuard network, SSH keys only. One run is not split across the internet: the data exchanged at every step would take far longer than the computation.",
+  "what": "Machines in different places working as one: <code>roemer cluster</code>, which hands independent runs (the strengths, protocols and resolutions of a study) to whatever is free, graphics cards and processors alike, moves runs between machines through their checkpoints, and checks that different machines give identical bits. Connected through a self-hosted WireGuard network, SSH keys only. One run is not split across the internet: the data exchanged at every step would take far longer than the computation.",
   "pill": "wip",
-  "status": "Run farm released (0.5)",
+  "status": "Several machines since 0.5 (roemer cluster since 0.9)",
   "versions": [
    "0.5"
   ]
@@ -260,8 +260,8 @@
   ]
  },
  {
-  "step": "Study plugins",
-  "what": "Each study's own code as a plugin for <code>nr-run</code>: its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing Roemer. The spacetime-pumping study is the first plugin. Next, only if needed: plugins that add initial data, sources and observers to the general run files.",
+  "step": "Extensions",
+  "what": "Each study's own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing Roemer. The spacetime-pumping study is the first extension. Next (1.0): extensions that add initial data, sources and observers to the general run files.",
   "pill": "done",
   "status": "Done (0.6)",
   "versions": [
