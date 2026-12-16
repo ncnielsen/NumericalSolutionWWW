@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Extending the software: extensions — numerical-relativity user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="numerical-relativity user guide: Extending the software: extensions.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=4d39a79340">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.9.0, chapter 8 of 19</div>
+		<h1>Extending the software: extensions</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#the-pumping-study-as-an-example">The pumping study as an example</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<div class="content prose guide">
+<p>Sooner or later a study outgrows what a run file can say. When that happens, you shouldn’t have to fork the
+software to carry on: it’s built to be extended without changing it. Two extension points cover most needs:</p>
+<ul>
+<li><strong>Your own matter</strong> plugs into the evolution through the <code>Matter</code> trait, on the processor and the GPU
+(<a href="matter.html">Your own matter</a>).</li>
+<li><strong>Your own code</strong> plugs into the <code>roemer</code> program as an <em>extension</em>: its own run-file format, its own runner
+and measurements, its own conversion of old files. This chapter describes extensions.</li>
+</ul>
+<p>An extension adds to Roemer without changing Roemer: a study’s experiment, new physics, an importer of initial
+data, observers, or private research code. It lives in its own crate. The software never depends on it, and the
+general <code>roemer</code> installs without it; a program that needs it is built with it. Extensions are compiled in, not
+loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>). The spacetime-pumping study is the first extension,
+and it’s used as the example throughout.</p>
+<h2 id="when-to-write-an-extension"><a class="header" href="#when-to-write-an-extension">When to write an extension</a></h2>
+<p>Before you write one, check whether you need to. Often you don’t:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Your runs need</th><th>Use</th></tr>
+</thead>
+<tbody>
+<tr><td>Grids, black holes, stars, the built-in observers</td><td>a format-2 run file; no extension</td></tr>
+<tr><td>A new kind of matter</td><td>the <code>Matter</code> trait, from your own code (the library or an extension’s runner); a format-2 run file has no key that selects it</td></tr>
+<tr><td>Their own run files, runner or measurements, run by <code>roemer</code> like any other file</td><td>an extension</td></tr>
+<tr><td>Full control in your own program</td><td>the library directly (<a href="library.html">Using the library</a>)</td></tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="the-interface"><a class="header" href="#the-interface">The interface</a></h2>
+<p>The whole interface is one trait. An extension implements <code>numerical_relativity::extension::Extension</code>:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Method</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>name()</code></td><td>a short name, the same as the cargo feature that enables it (for example <code>pump</code>)</td></tr>
+<tr><td><code>about()</code></td><td>one line for <code>roemer extensions</code></td></tr>
+<tr><td><code>claims(text)</code></td><td>whether the extension reads a run file with this text; asked only for files that are not format 2, and the first extension that claims a file handles it</td></tr>
+<tr><td><code>check(name, text)</code></td><td>parse and check the file: a one-line description, or what is wrong</td></tr>
+<tr><td><code>run(name, text, out, log)</code></td><td>run the file, write the results into the folder <code>out</code>, report progress through <code>log</code></td></tr>
+<tr><td><code>convert(text)</code></td><td>optional: the file rewritten in the extension’s current format, for <code>roemer convert</code></td></tr>
+<tr><td><code>evolves_on_gpu(text)</code></td><td>optional: whether the run evolves on the GPU, so <code>roemer</code> prepares the next file meanwhile</td></tr>
+<tr><td><code>prepare(name, text, out)</code></td><td>optional: the run’s initial data, computed ahead on another thread (or <code>None</code>: nothing to prepare now)</td></tr>
+<tr><td><code>run_prepared(name, text, out, prepared, log)</code></td><td>optional: <code>run</code> with those data; by default it ignores them and calls <code>run</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Only the first five are required. The last three are there for speed: they let <code>roemer</code> solve the next
+file’s initial data on the processor while the GPU evolves the current one
+(<a href="gpu.html#several-runs-in-a-row-initial-data-prepared-ahead">GPU: several runs in a row</a>). <code>prepare</code> must compute
+exactly what <code>run</code> would compute itself, so the results do not change; the pumping study prepares its CTT solve.</p>
+<p>You get one thing for free: <code>roemer</code> reads and checks every file before it runs any of them, so a mistake in the
+tenth file is found before hours of computing on the first nine. Format-2 files are always read by the software
+itself.</p>
+<h2 id="writing-one"><a class="header" href="#writing-one">Writing one</a></h2>
+<p>Here’s the skeleton of an extension. Most of the work is in your own parser and runner; the extension just
+connects them to <code>roemer</code>:</p>
+<pre><code class="language-rust">use numerical_relativity::extension::Extension;
+use std::path::Path;
+
+pub struct MyStudy;
+
+impl Extension for MyStudy {
+    fn name(&amp;self) -&gt; &amp;'static str { "my-study" }
+    fn about(&amp;self) -&gt; &amp;'static str { "my study: its run files (format my-1)" }
+    fn claims(&amp;self, text: &amp;str) -&gt; bool { text.contains("format = \"my-1\"") }
+    fn check(&amp;self, _name: &amp;str, text: &amp;str) -&gt; Result&lt;String, String&gt; {
+        let spec = my_study::parse(text)?;           // your parser
+        Ok(format!("{} points, to t = {}", spec.points, spec.t_end))
+    }
+    fn run(&amp;self, name: &amp;str, text: &amp;str, out: &amp;Path, log: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(), String&gt; {
+        let spec = my_study::parse(text)?;
+        my_study::run(&amp;spec, out, name, |line| log(line)) // your runner, built on the library
+    }
+}
+</code></pre>
+<p>Your runner is built on the library like any other program: the evolvers, matter, observers, checkpoints and the
+GPU backend are all available, and the GPU results stay equal to the processor’s bit for bit.</p>
+<h2 id="building-a-program-with-extensions"><a class="header" href="#building-a-program-with-extensions">Building a program with extensions</a></h2>
+<p>To use your extension, you build your own copy of <code>roemer</code> with it. That’s easier than it sounds, because
+<code>roemer</code> is also a library, and a program with your extension is one function:</p>
+<pre><code class="language-rust no_run">// src/main.rs
+fn main() -&gt; std::process::ExitCode {
+    roemer::cli::main_with(std::env::args().skip(1).collect(), &amp;[&amp;my_study::MyStudy])
+}</code></pre>
+<p>It behaves exactly like <code>roemer</code> (<code>run</code>, <code>check</code>, <code>convert</code>, <code>testbed</code>, <code>waves</code>, <code>extensions</code>), with your run
+files added. Several extensions can be listed together.</p>
+<p>The repository’s own extensions are built into <code>roemer</code> behind cargo features instead:</p>
+<pre><code class="language-sh">cargo install roemer --features pump     # with the spacetime-pumping study
+roemer extensions                        # lists the extensions built in
+</code></pre>
+<h2 id="why-compiled-in"><a class="header" href="#why-compiled-in">Why compiled in</a></h2>
+<p>You might wonder why extensions are compiled into the program rather than loaded from shared libraries at run
+time. The reason is that Rust has no stable binary interface, so a separately compiled extension would have to
+match the program’s compiler and every dependency exactly, and loading it would need unsafe code. Compiled in, an
+extension is checked by the compiler against the version of the software it is built with, costs nothing at run
+time, and keeps the guarantees of the rest of the code: GPU support and results that are identical bit for bit.</p>
+<h2 id="keeping-extensions-working"><a class="header" href="#keeping-extensions-working">Keeping extensions working</a></h2>
+<p>There’s a catch with compiled-in extensions: one that is off by default is not compiled by a default build, so a
+change in the software could break it unnoticed. Two tests prevent that for the repository’s extensions:</p>
+<ul>
+<li><code>roemer</code>’s test <code>extension_features</code> builds <code>roemer</code> with every extension feature listed in its <code>Cargo.toml</code>
+(<code>[package.metadata.roemer] extensions</code>), and checks that each is registered.</li>
+<li>Each extension’s crate tests the extension through <code>roemer</code>’s library: which files it claims, that every run
+file of the study checks, and that its runs work. The pumping study’s test also runs a file and its converted
+form and requires the same bytes.</li>
+</ul>
+<p>Both run with <code>cargo test --workspace</code>. If you’re adding a new extension to the repository, it adds its feature to
+<code>roemer/Cargo.toml</code> (the feature, the <code>extensions</code> list) and one line in <code>builtin_extensions()</code>, and brings a test
+of its own.</p>
+<h2 id="the-pumping-study-as-an-example"><a class="header" href="#the-pumping-study-as-an-example">The pumping study as an example</a></h2>
+<p>If you’d like to see a real one, <code>studies/spacetime-pumping/src/extension.rs</code> is a complete extension in about
+eighty lines: it claims the study’s run files (format 1 and the older <code>key = value</code> form), checks that the light
+pulses fit the box, runs the nonlinear code and its linear partner, prepares its CTT initial data ahead, and
+converts format 0 to format 1. Its results are byte for byte those of the program before the extension interface
+existed.</p>
+<h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
+<p>One limit to be aware of: today an extension handles whole run files. Extensions that add pieces to format-2 run
+files instead (an initial-data kind, a source, an observer) are planned for 1.0, with the stable interface (see the
+<a href="https://numericalsolution.com/roadmap.html">roadmap</a>).</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="matter.html"><small>&larr; Previous</small>Your own matter</a>
+	<a class="next" href="gpu.html"><small>Next &rarr;</small>GPU and out-of-core</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/numerical-relativity">crates.io</a> &middot; <a href="https://docs.rs/numerical-relativity">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

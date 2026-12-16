@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 2 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 2 of 19</div>
 		<h1>Your first run</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li><li><a href="#the-pumping-studys-run-files">The pumping study’s run files</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li><li><a href="#the-pumping-studys-run-files">The pumping study’s run files</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The quickest way to get a feel for the software is to run something real. Here you’ll evolve a neutron
 star, a relativistic fluid coupled to Einstein’s equations, at a coarse resolution on the CPU. It takes
@@ -71,18 +71,23 @@ r_out = 8.0
 </code></pre>
 <p>Any key you leave out keeps its default (see the <a href="run-files.html#format-2">run-file reference</a>).</p>
 <h2 id="2-check-it"><a class="header" href="#2-check-it">2. Check it</a></h2>
-<p>Before you spend time on a run, it’s worth letting <code>nr-run</code> look over the file:</p>
-<pre><code class="language-sh">nr-run check first.toml
+<p>Before you spend time on a run, it’s worth letting <code>roemer</code> look over the file:</p>
+<pre><code class="language-sh">roemer check first.toml
 </code></pre>
-<p>This parses the file and prints the grid, its memory and the observers. It exits non-zero if anything
-is wrong, such as a box too small for the star.</p>
+<p>This parses the file and prints the grid, its memory and the observers, and lays out the boxes, without setting
+up the initial data, so a file meant for a larger computer can be checked on a laptop. It warns when the memory
+estimate exceeds what this machine has available (and then doesn’t lay out the boxes either), and when the file
+asks for the GPU (<code>device = "gpu"</code>) and no usable card is found. It exits non-zero if anything is wrong, such as a
+box too small for the star. <code>roemer check --data first.toml</code> also sets up the initial data, as the run will.</p>
 <h2 id="3-run-it"><a class="header" href="#3-run-it">3. Run it</a></h2>
-<pre><code class="language-sh">nr-run run --out results first.toml
+<pre><code class="language-sh">roemer run --out results first.toml
 </code></pre>
-<p><code>nr-run</code> builds the star’s initial data, then evolves the fluid and the Z4c equations together. As it
+<p><code>roemer</code> builds the star’s initial data, then evolves the fluid and the Z4c equations together. As it
 goes, progress lines report the time and the wall-clock time.</p>
 <p><strong>Stopping and resuming:</strong> you can stop with Ctrl-C at any time. Running the same command again
-continues from the last checkpoint (written every 15 minutes by default), and finished runs are skipped.
+continues from the last checkpoint (written every 15 minutes by default). A run whose output says it completed,
+made from the same run file, is skipped with a message; <code>roemer run --rerun</code> computes it again and replaces its
+output.
 A resumed run gives the same result as an uninterrupted one, to the last bit.</p>
 <h2 id="4-the-results"><a class="header" href="#4-the-results">4. The results</a></h2>
 <p>Everything ends up in <code>results/first.h5</code>, a single HDF5 file: a group per observer with one dataset per
@@ -110,8 +115,8 @@ threads on an RTX 4090. The same key runs black holes with mesh refinement on th
 <a href="black-holes.html">Black holes and mesh refinement</a>).</p>
 <h2 id="the-pumping-studys-run-files"><a class="header" href="#the-pumping-studys-run-files">The pumping study’s run files</a></h2>
 <p>You may come across run files with <code>format = 1</code>. These belong to the
-<a href="reproducing.html">spacetime-pumping study</a>, and <code>nr-run</code> reads them when built with the <code>pump</code> feature:</p>
-<pre><code class="language-sh">cargo install nr-run --features pump
+<a href="reproducing.html">spacetime-pumping study</a>, and <code>roemer</code> reads them when built with the <code>pump</code> feature:</p>
+<pre><code class="language-sh">cargo install roemer --features pump
 </code></pre>
 <p>From here, the <a href="run-files.html">run-file reference</a> is where you’ll find everything else a run file can say.</p>
 		</div>

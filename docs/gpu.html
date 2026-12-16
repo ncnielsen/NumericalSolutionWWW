@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 9 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 9 of 19</div>
 		<h1>GPU and out-of-core</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#checking-kernels-without-a-card">Checking kernels without a card</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A graphics card can run a simulation many times faster than the processor, with the same results to the
 last bit. The question is mostly one of memory: does your grid fit on the card? This chapter explains the
@@ -86,8 +86,20 @@ In the spacetime-pumping study’s format 1, the <code>[run]</code> section choo
 </tbody>
 </table></div>
 </div>
-<p>If you’re not sure which row you’re in, <code>nr-run check</code> prints the grid size, so you can estimate the memory
-before running.</p>
+<p>If you’re not sure which row you’re in, <code>roemer check</code> prints the grid size, so you can estimate the memory
+before running. For stars on refined grids with <code>device = "gpu"</code> it also prints the card’s memory the run needs
+(see <a href="fluids.html#refined-stars-on-the-gpu">Refined stars on the GPU</a>).</p>
+<h2 id="checking-kernels-without-a-card"><a class="header" href="#checking-kernels-without-a-card">Checking kernels without a card</a></h2>
+<p>The GPU crate has a feature for its developers, <code>emulate</code>, that runs the GPU code on the processor: the kernels are
+compiled as C++ by the system’s <code>g++</code>, with <code>-ffp-contract=off</code> so that no multiply and add are fused into one
+rounding (what <code>fmad = false</code> does for NVRTC), and the rest of the crate is the code that runs on a card. The GPU
+tests then run on any machine:</p>
+<pre><code class="language-sh">cargo test --release -p numerical-relativity-gpu --features emulate
+</code></pre>
+<p>That checks the kernels’ arithmetic and the order of the host’s launches against the processor’s Rust, bit for bit.
+It doesn’t check the device compilers themselves, or races that only real parallel threads show, so the tests on a
+card still decide. As a control, <code>NR_EMULATE_FLAGS="-march=native -ffp-contract=fast"</code> lets the compiler fuse, and
+the tests then fail at the first step.</p>
 <h2 id="initial-data-on-the-gpu"><a class="header" href="#initial-data-on-the-gpu">Initial data on the GPU</a></h2>
 <p>Before a run of the spacetime-pumping study evolves, it solves its initial data: a constraint solve (CTT)
 made of a dozen Poisson problems, each taking hundreds of conjugate-gradient iterations over the whole
@@ -103,7 +115,7 @@ in the same code as before.</p>
 <li>The log says <code>initial data solved on the GPU</code> when it happened there.</li>
 <li>If you’d rather keep the GPU out of it, set the environment variable <code>NR_CTT_ON_CPU</code> (any value) and the
 run solves its initial data on the processor, as before:
-<pre><code class="language-sh">NR_CTT_ON_CPU=1 nr-run run --out results a.toml
+<pre><code class="language-sh">NR_CTT_ON_CPU=1 roemer run --out results a.toml
 </code></pre>
 </li>
 <li>If the GPU solve fails, for example because the card is short of memory (it needs 32 bytes per grid point,
@@ -113,10 +125,10 @@ multigrid-preconditioned method of the solver library runs on the processor only
 </ul>
 <h2 id="several-runs-in-a-row-initial-data-prepared-ahead"><a class="header" href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></h2>
 <p>If you queue up several runs, there’s a way to keep the graphics card from waiting even for those minutes.
-When <code>nr-run run</code> is given several files, it solves the <strong>next</strong> file’s initial data on the processor while
+When <code>roemer run</code> is given several files, it solves the <strong>next</strong> file’s initial data on the processor while
 the GPU evolves the current one (the card is busy, so these stay on the processor; the first file, with
 nothing to overlap, solves its own on the GPU as above):</p>
-<pre><code class="language-sh">nr-run run --out results a.toml b.toml c.toml     # b's initial data are solved while a evolves, and so on
+<pre><code class="language-sh">roemer run --out results a.toml b.toml c.toml     # b's initial data are solved while a evolves, and so on
 </code></pre>
 <p>The details:</p>
 <ul>
@@ -128,8 +140,8 @@ threads as the run would.</li>
 beside processor runs (tests use it), <code>--prepare-ahead never</code> turns it off; the default is <code>auto</code>.</li>
 <li>A run that resumes from its checkpoint, or is already finished, needs no initial data and gets none prepared.
 An error while preparing a file is reported as that file’s failure when its turn comes; the current run goes on.</li>
-<li>Today this applies to plugin run files (the pumping study); format-2 runs solve their (much cheaper) puncture
-data themselves. Plugins opt in through <code>prepare</code> and <code>run_prepared</code> (<a href="plugins.html">Study plugins</a>).</li>
+<li>Today this applies to run files read by extensions (the pumping study); format-2 runs solve their (much cheaper) puncture
+data themselves. Extensions opt in through <code>prepare</code> and <code>run_prepared</code> (<a href="extensions.html">Extensions</a>).</li>
 </ul>
 		</div>
 	</div>
@@ -137,8 +149,8 @@ data themselves. Plugins opt in through <code>prepare</code> and <code>run_prepa
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="plugins.html"><small>&larr; Previous</small>Extending the software: study plugins</a>
-	<a class="next" href="farm.html"><small>Next &rarr;</small>Running on several machines</a>
+	<a class="prev" href="extensions.html"><small>&larr; Previous</small>Extending the software: extensions</a>
+	<a class="next" href="cluster.html"><small>Next &rarr;</small>Running on several machines</a>
 </nav>
 
 <footer class="site-footer">

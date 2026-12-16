@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 4 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 4 of 19</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#namerun-and-nameprovenancetxt">&lt;name&gt;.run and &lt;name&gt;.provenance.txt</a></li><li><a href="#3d-output-and-films-the-fields-observer">3D output and films: the fields observer</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#namerun-and-nameprovenancetxt">&lt;name&gt;.run and &lt;name&gt;.provenance.txt</a></li><li><a href="#3d-output-and-films-the-fields-observer">3D output and films: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, the summaries of radiated energy and angular momentum, and a record of exactly what ran. This
@@ -162,7 +162,7 @@ radius so the waves keep their brightness as they spread out), with the time in 
 installed, and otherwise an animated GIF or WebP. <code>--help</code> lists the choices (other fields, sizes, colour scale).
 It needs numpy, h5py and matplotlib. The run file <code>studies/orbiting-binary/runs/binary_r1_movie.toml</code> is the R1
 binary with such an observer.</p>
-<p><strong>Disk space.</strong> <code>nr-run check</code> tells you the size of one output and of all of them (for the boxes as laid out
+<p><strong>Disk space.</strong> <code>roemer check</code> tells you the size of one output and of all of them (for the boxes as laid out
 at the start; with <code>chains_from</code>, boxes that merge later make it smaller). Per box it is (points per side /
 stride)³ values per field, or (points per side / stride)² on a plane, at 8 bytes each (4 in single
 precision). For example, 5 levels of 129³ with the four default fields are 340 MB per output. If that’s too
@@ -172,6 +172,62 @@ much, thin with <code>plane</code>, <code>stride</code>, <code>levels</code>, fe
 carries on with the same collection, and a run stopped and resumed writes the same files, byte for byte, as one
 that ran straight through. A run started afresh in the same folder overwrites the files it writes again; files
 of a longer earlier run beyond the new last output stay on disk but aren’t listed in the XDMF file.</p>
+<h2 id="tracer-histories-the-tracers-observer"><a class="header" href="#tracer-histories-the-tracers-observer">Tracer histories: the <code>tracers</code> observer</a></h2>
+<p>A <code>tracers</code> observer in a star run (<a href="fluids.html#tracer-particles">Neutron stars</a> explains what tracers are and
+how they move) writes into the run’s own <code>&lt;name&gt;.h5</code>, like the other observers: one series for the whole group
+and one per tracer, each a row per output.</p>
+<pre><code class="language-toml">[[observe]]
+kind = "tracers"
+every = 1.0              # output interval
+count = 1000             # placed by rest mass (or points + box_min + box_max, or positions)
+rho_min = 1e-8           # optional: only matter denser than this (default 100 × rho_atm)
+integrate_every = 1      # coarse steps per tracer step
+unbound = "bernoulli"    # or "geodesic"
+</code></pre>
+<p>For an observer whose series is <code>tracers</code> (or <code>tracers_&lt;k&gt;</code> when a file has several):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Series</th><th>Columns</th></tr>
+</thead>
+<tbody>
+<tr><td><code>tracers</code></td><td>t; how many tracers are <code>moving</code>, have <code>left</code> the grid, are <code>excised</code>; how many moving ones are <code>unbound</code>; <code>unbound_mass</code>, that count times the rest mass each tracer stands for (when placed by mass; NaN otherwise)</td></tr>
+<tr><td><code>tracers_0001</code>, <code>tracers_0002</code>, …</td><td>t; position x, y, z; <code>rho</code> (rest-mass density) and <code>eps</code> (specific internal energy, the temperature proxy) of the matter there; <code>vx</code>, <code>vy</code>, <code>vz</code> (the Eulerian velocity v^i); <code>minus_u_t</code> (−u_t) and <code>bernoulli</code> (−h u_t); <code>unbound</code> (1 or 0, by the observer’s criterion); <code>status</code> (0 moving, 1 left the grid, 2 entered the excised region)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Each tracer’s quantities are interpolated to its position (trilinearly, on the finest box there). A tracer that
+has stopped repeats its last state, so all series have the same rows. The root attribute <code>tracers_tracers</code> says
+how they were placed (and, by mass, the rest mass of each), how often they step and which criterion counts as
+unbound.</p>
+<p>In Python:</p>
+<pre><code class="language-python">import h5py
+f = h5py.File("star.h5")
+t, x, unbound = (f["tracers_0007"][c][...] for c in ("t", "x", "unbound"))
+</code></pre>
+<p>The tracers’ state travels in the checkpoints, so a resumed run writes the same histories, bit for bit, as one
+that ran straight through, and a GPU run the same as the processor’s.</p>
+<h2 id="when-a-run-fails-the-failure-snapshot"><a class="header" href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></h2>
+<p><em>Since release 0.9, for stars on refined grids, on the processor and the GPU.</em></p>
+<p>When a refined star run stops, on a failed primitive recovery or because a value is no longer finite, it writes
+what it was doing before it exits:</p>
+<ul>
+<li><code>failure_&lt;name&gt;_t&lt;time&gt;.h5</code> and <code>failure_&lt;name&gt;_t&lt;time&gt;.xmf</code> in the output folder. The groups
+<code>failed_level&lt;L&gt;_box&lt;B&gt;</code> (the box the message names, or else the first box with a non-finite value, as it was when
+the run stopped) and <code>parent_level&lt;L-1&gt;_box&lt;B'&gt;</code> hold every Z4c field at the points (<code>chi</code>, <code>gt_xx</code> … <code>gt_zz</code>,
+<code>Khat</code>, <code>At_xx</code> … <code>At_zz</code>, <code>Theta</code>, <code>Gamma_x</code> …, <code>alpha</code>, <code>beta_x</code> …) and the fluid’s <code>D</code>, <code>S_x</code> … <code>tau</code> and
+<code>rho</code>, <code>vel_x</code> …, <code>press</code> at the cells, ghost cells included. Each group’s attributes give its level, box, time,
+first point (<code>origin_xyz</code>), first cell centre (<code>cell_origin_xyz</code>) and spacing; datasets are (z, y, x), z slowest.
+The XDMF file opens it in ParaView or VisIt (a grid of points and one of cells per group).</li>
+<li>Once a horizon exists, the finest boxes’ states after each of their last four fine steps are kept, in memory on
+the processor and as copies on the card (downloaded only when the run fails). They are written as
+<code>ring1_level&lt;L&gt;_box&lt;B&gt;</code> (the most recent) to <code>ring4_…</code>, spacetime and conserved variables. Observers fire only at
+coarse steps, which on a deep grid are many fine steps apart; the ring shows how the NaN develops.</li>
+<li>One log line per box: largest |Γ̃|, |K|, |Θ| and |Ã_ij|, smallest α and χ, the algebraic constraints’ largest
+violations |det γ̃ − 1| and |γ̃^ij Ã_ij|, and how many points and cells are not finite.</li>
+</ul>
+<p>The output’s attribute <code>failure_snapshot</code> names the file. There are no keys: the snapshot costs nothing until a
+horizon exists, and then a copy of the finest boxes per fine step.</p>
 		</div>
 	</div>
 </div>
