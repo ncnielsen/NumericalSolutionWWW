@@ -168,6 +168,8 @@ li { margin-bottom: .35rem; }
 .hero-title { display: flex; align-items: flex-start; gap: 1.1rem; }
 .hero-title img { flex: none; width: 64px; height: 64px; margin-top: .35rem; }
 .hero-title h1 { max-width: 20ch; }
+/* the small mark beside the headline only where the large hero picture is hidden (phones), so the R is not shown twice */
+@media (min-width: 861px) { .hero-title img { display: none; } }
 @media (max-width: 860px) { .hero-title img { width: 44px; height: 44px; margin-top: .25rem; } }
 .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
 .hero-logo { width: 300px; height: auto; }
