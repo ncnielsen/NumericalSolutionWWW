@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Spacetime pumping, 4. Results — Numerical Solution</title>
-	<meta name="description" content="Main findings of the spacetime pumping study: in every protocol tested, spacetime stores nothing after the pumping stops; the four hypotheses and their verdicts.">
+	<meta name="description" content="The conclusion of the spacetime pumping study: empty spacetime stores no rotation; what lasts is the angle a gyroscope at the centre has been turned, and, for strong enough light, a spinning black hole.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Spacetime pumping study, part 4 of 5</div>
 		<h1>Results</h1>
-		<p class="lead">The main findings so far, what each rests on, and how firm it is. The dated history of how they were reached is in <a href="progress.html">Log</a>. Last updated 13 December 2026.</p>
+		<p class="lead">The study is concluded. Empty spacetime stores no rotation; what lasts is an angle: space at the centre has been turned, but is no longer turning. The only rotation that lasts by itself is a black hole. Below: what each finding rests on, and how firm it is. The dated history is in <a href="progress.html">Log</a>. Last updated 16 December 2026.</p>
 	</div>
 </section>
 <nav class="study-tabs" aria-label="Spacetime pumping study">
@@ -50,86 +50,126 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#answer">The answer so far</a></li><li><a href="#hypotheses">The four hypotheses</a></li><li><a href="#storage">1. Nothing is stored</a></li><li><a href="#radiation">2. No threshold</a></li><li><a href="#transient">3. While pumping</a></li><li><a href="#spin">4. Photon spin</a></li><li><a href="#linear">5. Linear order</a></li><li><a href="#open">Still being checked</a></li><li><a href="#reading">How to read the numbers</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#answer">The answer</a></li><li><a href="#hypotheses">The four hypotheses</a></li><li><a href="#storage">1. Spacetime keeps no rotation</a></li><li><a href="#angle">2. What lasts: an angle</a></li><li><a href="#hole">3. A spinning black hole</a></li><li><a href="#corrections">Corrections</a></li><li><a href="#radiation">No threshold below collapse</a></li><li><a href="#transient">While pumping</a></li><li><a href="#spin">Photon spin</a></li><li><a href="#linear">Linear order</a></li><li><a href="#closed">Checks and cancelled runs</a></li><li><a href="#reading">How to read the numbers</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="answer">The answer so far</h2>
+<h2 id="answer">The answer</h2>
+<p>The question was: can a ring of light sources, fired in a rotating sequence, pump rotation into spacetime and make it accumulate, as a laser builds up light? <strong>No: empty spacetime stores no rotation. But two things last.</strong></p>
 <div class="callout">
-<p><strong>No: in every protocol tested, spacetime keeps nothing once the pumping stops.</strong> While the light passes, spacetime is dragged round with it, and the radiation it gives off is shaped by the rotating pattern, both as general relativity predicts. But one light-crossing time after the last pulse, the angular momentum held by spacetime itself is back to zero, at every strength we could reach. The central hypothesis of the study, accumulation (H3), is refuted for these protocols.</p>
+<ol>
+<li><strong>Spacetime keeps no rotation.</strong> After the light has passed, the geometry&rsquo;s own share of the angular momentum, S<sub>V</sub>, falls to 0.1% of its peak, on all three grids. For weak pumps this follows from a theorem (Speck, <a href="https://arxiv.org/abs/1009.6038">arXiv:1009.6038</a>); the study shows it up to &epsilon; = 0.27, at the strongest strengths for the centre only, because some light was still inside the outer measuring sphere when those runs ended.</li>
+<li><strong>What lasts is an angle.</strong> A gyroscope at the centre is turned by each turn of pulses, by about 5&ndash;6&middot;&epsilon; radians per turn. The turns add up, with no gain and no threshold. Space at the centre has been turned, but is no longer turning.</li>
+<li><strong>The only rotation that lasts by itself is a black hole.</strong> Strong enough light collapses into a spinning black hole that holds nearly all the rotation: at &epsilon; = 0.7 this is confirmed on two grids (mass 2.056, spin 0.76), and at &epsilon; = 0.5 it is very likely. The threshold lies between 0.3 and 0.5. For a ring of 1 m radius, &epsilon; = 0.7 is light weighing half as much as Jupiter.</li>
+</ol>
 </div>
-<p>This is a negative result, and it is the main result. It holds for every protocol in the table below, at strengths up to &epsilon; = 0.27 (at the strongest, the lapse at the centre, the rate of clocks there in the simulation's coordinates, falls to 0.56), and, for the baseline protocol, three grid resolutions and two box sizes. Some protocols have been run at one resolution only, so their verdicts are provisional; the checks under way are listed <a href="#open">below</a>.</p>
+<p>The central hypothesis, accumulation (H3), is refuted: what builds up turn by turn is the angle, not a rotation that spacetime keeps. Findings 2 and 3 come from an independent review of the study on 16 December 2026 by Claude Fable, an AI model, which ran its own small programs for them (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/reviews/fable_review_2026-12-16.md">the review</a>, item 2). The study&rsquo;s remaining runs were cancelled on the same day, because none of them could change the answer (<a href="#closed">below</a>).</p>
 
 <h2 id="hypotheses">The four hypotheses</h2>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Hypothesis</th><th>Verdict</th><th>Evidence</th></tr></thead>
 <tbody>
-<tr><td><strong>H1 Interference</strong>: the ring's radiation pattern can be controlled</td><td><span class="pill done">Partly confirmed</span></td><td>Fast cycles reinforce each other: two fast cycles radiate 1.76&times; the energy of two independent ones, two slow cycles only 1.24&times;. But the radiation is not a clean rotating wave: its rotation is weak and reversed in some runs (prediction P6 refuted).</td></tr>
-<tr><td><strong>H2 Rotation</strong>: spacetime near the ring is dragged round</td><td><span class="pill done">Confirmed in sign</span></td><td>While the pump runs, spacetime at the centre is dragged in the pump's direction. The drag follows the light's own angular momentum inside the ring, as linear theory predicts.</td></tr>
-<tr><td><strong>H3 Accumulation</strong>: spacetime stores what is pumped in</td><td><span class="pill todo">Refuted</span></td><td>Nothing persists after pumping in any protocol, at any strength, resolution or box tested (finding 1). During pumping, the geometry's own share is small and does not build up (finding 3).</td></tr>
-<tr><td><strong>H4 Practicality</strong>: a large effect, a threshold or a runaway</td><td><span class="pill todo">No sign</span></td><td>It depended on H3. No threshold either: the radiation changes smoothly with strength up to the strongest runs (finding 2).</td></tr>
+<tr><td><strong>H1 Interference</strong>: the ring&rsquo;s radiation pattern can be controlled</td><td><span class="pill done">Partly confirmed</span></td><td>Fast cycles reinforce each other: two fast cycles radiate 1.76&times; the energy of two independent ones, two slow cycles only 1.24&times;. But the radiation is not a clean rotating wave: its rotation is weak and reversed in some runs (prediction P6 refuted).</td></tr>
+<tr><td><strong>H2 Rotation</strong>: spacetime near the ring is dragged round</td><td><span class="pill wip">Expected; not measured by the study</span></td><td>The study&rsquo;s &ldquo;dragged in the pump&rsquo;s direction&rdquo; was an estimate from the light&rsquo;s momentum, not the measure fixed in advance (<a href="#corrections">corrections</a>). In the review&rsquo;s own linear-gravity runs a gyroscope at the centre does turn with the pump (finding 2).</td></tr>
+<tr><td><strong>H3 Accumulation</strong>: spacetime stores what is pumped in</td><td><span class="pill todo">Refuted</span></td><td>The geometry&rsquo;s own share falls to 0.1% of its peak after pumping and does not build up over the turns (finding 1). For weak pumps a theorem says the same.</td></tr>
+<tr><td><strong>H4 Practicality</strong>: a large effect, a threshold or a runaway</td><td><span class="pill todo">No, below collapse</span></td><td>No threshold up to &epsilon; = 0.27: the radiation changes smoothly with strength. The one threshold is collapse to a black hole, between &epsilon; = 0.3 and 0.5 (finding 3), far beyond any machine.</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2 id="storage">1. Nothing is stored after pumping</h2>
-<p>The measure is the angular momentum held by spacetime itself inside small spheres at the centre, with what linear theory predicts subtracted, so that only the genuinely nonlinear part, &nu;, remains. Against it the test is strict: anything left one crossing time after the last pulse would be storage.</p>
+<h2 id="storage">1. Spacetime keeps no rotation</h2>
+<p>The measure is the angular momentum held by the geometry itself inside a sphere of radius 2 at the centre, the <em>Killing-defect storage</em> S<sub>V</sub>. It counts only what the curved geometry holds and contains none of the small violations of Einstein&rsquo;s constraint equations that every simulation has. In the last 6 time units of the runs it is <strong>0.1% of its peak</strong> on all three grids (the runs at 1.5&times; the rate, spacings 0.149, 0.11 and 0.085), and 0.03% in the runs with equally focused turns at three strengths.</p>
+<p>Earlier versions of this page rested the result on another number, the part &nu; beyond linear theory, and quoted &ldquo;&le; 0.003&rdquo; after pumping. That number is the signed average of an oscillation, so it understates what is left; its error part does not shrink with the grid either (RMS 0.038, 0.037, 0.036 on the three grids at late times), so it is not the numerical floor we called it. S<sub>V</sub> has neither problem, and the result now rests on it.</p>
+<p>The protocols tested, all with nothing left after the light had gone:</p>
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th>Protocol</th><th>Strengths &epsilon;</th><th>Left after pumping (|&nu;|/&epsilon;, r = 2)</th><th>Stored?</th></tr></thead>
+<thead><tr><th>Protocol</th><th>Strengths &epsilon;</th></tr></thead>
 <tbody>
-<tr><td>Baseline: 4 emitters, 1 turn, linear polarisation</td><td>up to 0.095</td><td>&le; 0.002 (three resolutions, two boxes)</td><td>No</td></tr>
-<tr><td>2 turns</td><td>up to 0.18</td><td>&le; 0.002</td><td>No</td></tr>
-<tr><td>3 turns</td><td>up to 0.27</td><td>&le; 0.003</td><td>No</td></tr>
-<tr><td>Circular polarisation, both senses</td><td>up to 0.095</td><td>&le; 0.002</td><td>No</td></tr>
-<tr><td>Slower pumping (0.5&times; rate), 2 turns</td><td>up to 0.19</td><td>&le; 0.002</td><td>No</td></tr>
-<tr><td>Faster pumping (1.5&times; rate), 3 turns</td><td>up to 0.25</td><td>&le; 0.003</td><td>No</td></tr>
-<tr><td>Faster pumping, 6 turns</td><td>up to 0.155</td><td>&le; 0.003</td><td>No</td></tr>
-<tr><td>Spin pump, photon spin along / against the rotation</td><td>up to 0.095</td><td>&le; 0.001</td><td>No</td></tr>
+<tr><td>Baseline: 4 emitters, 1 turn, linear polarisation (three resolutions, two boxes)</td><td>up to 0.095</td></tr>
+<tr><td>2 turns</td><td>up to 0.18</td></tr>
+<tr><td>3 turns</td><td>up to 0.27</td></tr>
+<tr><td>Circular polarisation, both senses</td><td>up to 0.095</td></tr>
+<tr><td>Slower pumping (0.5&times; rate), 2 turns</td><td>up to 0.19</td></tr>
+<tr><td>Faster pumping (1.5&times; rate), 3 turns, with S<sub>V</sub> on three grids</td><td>up to 0.25</td></tr>
+<tr><td>Faster pumping, 6 turns</td><td>up to 0.155</td></tr>
+<tr><td>Equal turns (every turn focused alike), with S<sub>V</sub></td><td>0.0028, 0.028, 0.081</td></tr>
+<tr><td>Spin pump, photon spin along / against the rotation</td><td>up to 0.095</td></tr>
 </tbody>
 </table>
 </div>
-<p>For scale: while the pulses pass, &nu; reaches up to about &epsilon; itself. Afterwards it is hundreds of times smaller, at the level of the numerical floor.</p>
+<p>S<sub>V</sub> was recorded from 10 December on, so the earlier protocols have only &nu;, the weaker measure. For weak pumps the answer does not depend on the simulations at all: light pulses in otherwise empty space spread out, and spacetime returns to flat (J. Speck, <a href="https://arxiv.org/abs/1009.6038">arXiv:1009.6038</a>). The theorem does not say how small &ldquo;small&rdquo; is; the study adds that nothing is left at the centre up to &epsilon; = 0.27. At the strongest strengths a third to a half of the light&rsquo;s angular momentum was still inside the outer sphere when the runs ended, so there the result covers the centre only.</p>
 
-<h2 id="radiation">2. No threshold: the radiation changes smoothly with strength</h2>
-<p>A runaway or threshold would show up as radiation that departs abruptly from linear theory above some strength. It does not. The nonlinear correction to the radiated energy grows in proportion to &epsilon;, a reduction of about 1&ndash;3% per 0.01 of &epsilon; depending on the protocol, and stays on that line up to the strongest runs. The radiated angular momentum falls slightly below its line at the strongest points: saturation, not amplification. For the baseline protocol this holds at all three resolutions.</p>
+<h2 id="angle">2. What lasts: an angle</h2>
+<p>A gyroscope at the centre of the ring is turned a little by every pulse. The turning stops when the light has gone, but the angle stays, and the angles of successive turns add up. The gyroscope feels no twist; it is space at the centre that has been turned against the distant stars. <strong>Space at the centre has been turned, but is no longer turning.</strong></p>
+<p><strong>Measured in the review&rsquo;s own runs</strong> (Claude Fable&rsquo;s small program: linear gravity with each pulse&rsquo;s own field):</p>
+<ul>
+<li>One pulse at &epsilon; = 0.28 turns the gyroscope by +1.38 rad, 4.98&middot;&epsilon;, against 4.88&middot;&epsilon; expected from the light&rsquo;s momentum. Aimed straight at the centre (b = 0), it gives 0.0000.</li>
+<li>One full turn of four pulses: 4.70&middot;&epsilon; (5.31&middot;&epsilon; on a finer grid). The value changes by 10&ndash;13% with the grid, because the light itself is not well resolved, so the honest figure is <strong>about 5&ndash;6&middot;&epsilon; per turn</strong>. On both grids the sign is that of the light&rsquo;s rotation, the angle stays, and it agrees with the light&rsquo;s momentum to 2% or better.</li>
+<li>Two and three turns: +9.46 rad and +13.12 rad. In the review&rsquo;s runs each later turn adds somewhat less, in step with the light&rsquo;s own integral, probably because later pulses lose strength on their longer way over a coarse grid (not checked).</li>
+<li>The firing order alone does almost nothing: a full turn with every pulse aimed at the centre gives &minus;0.14&middot;&epsilon;. The twist comes from aiming the pulses past the centre.</li>
+</ul>
+<p><strong>In the study&rsquo;s own runs</strong> the angle is only estimated, from the light&rsquo;s momentum (the quantity <code>omega_qs</code>, which ignores travel time): about 2.9&middot;&epsilon; per turn, the same for each turn to 2%.</p>
+<p>It is a first-order effect, plain superposition: no gain, no threshold. In everyday terms, at a weak pump of &epsilon; = 0.1 one turn leaves the gyroscope turned by about 30&deg;. For laboratory light it is tiny: 1 GW for a year through a ring of 1 m gives about 10<sup>&minus;27</sup> radians. Far from the source the matching effects are known as spin memory and gyroscopic memory.</p>
 
-<h2 id="transient">3. While pumping: a passing, second-order effect</h2>
-<p>While the light is inside the ring, &nu; is not zero. It is a second-order effect (it scales as &epsilon;&sup2;), it oscillates about zero at the pulse rate, and it vanishes after pumping. At the baseline rate its size levels off within three turns.</p>
-<p>At 1.5&times; the rate its amplitude seemed to grow turn by turn (&times;4.8 over three turns), and with six turns it levelled off after the third. A separate measure settled what this growth is. The <em>Killing-defect storage</em> S<sub>V</sub> counts only the angular momentum held by the geometry and is unaffected by the small violations of Einstein's constraint equations that every simulation has. It shows <strong>no growth</strong>: it is largest in the first turn and falls with every turn (0.026, 0.010, 0.004 in units of &epsilon;), and it agrees between three strengths to within 2&ndash;8%, as a clean second-order quantity must. The growing part lives entirely in the constraint violation, so it is a numerical effect, not physics. What remains physically is a small amount of angular momentum held by the geometry, largest while the first turn passes, that does not build up and does not persist.</p>
-<p><strong>The resolution series confirms it (11 December).</strong> The same run on three grids (spacings 0.149, 0.11 and 0.085) shows the growing part shrinking as the grid is refined: in the first two turns by a factor of about 2.2 per refinement, close to third order. In the third turn it halves between the two finer grids, but is smaller on the coarsest grid than on the middle one, so by the rule written down before the results that turn is formally inconclusive. In no turn is it the same on all grids, which a physical effect would be. The geometry's own share, S<sub>V</sub>, falls from turn to turn on every grid. Its size still grows by 20&ndash;60% with each refinement, so it is not yet resolved; a finer grid is needed to put an error bar on it. Runs in which every turn arrives equally focused show the same picture: S<sub>V</sub> stays level and does not accumulate.</p>
-<p><strong>Equal turns (11 December).</strong> In the runs above, later turns arrive less focused than the first. With every turn focused alike, at three strengths (&epsilon; = 0.0028, 0.028, 0.081), S<sub>V</sub>/&epsilon; follows the same curve at all three: the second turn is 0.037, 0.037 and 0.038, the third stays at or below the second, and the first falls slightly with strength. No build-up over the turns, and nothing persists after pumping.</p>
+<h2 id="hole">3. The only rotation that lasts by itself: a black hole</h2>
+<p>A regular electromagnetic field cannot stay in empty space for ever, and nor can a self-held wave; the only object that keeps rotation without matter is a rotating black hole. The review tested this directly (its own program, with Roemer&rsquo;s solver and horizon finder): four pulses fired together and focused where they pass the centre, b = 1, ring radius 3, the full Einstein&ndash;Maxwell equations, two grids.</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>&epsilon;</th><th>Spacing 0.2</th><th>Spacing 0.15</th></tr></thead>
+<tbody>
+<tr><td>0.3</td><td>no horizon; the light gathers and leaves</td><td>the same</td></tr>
+<tr><td>0.4</td><td>a small horizon from t &asymp; 15.5</td><td>a small horizon from t &asymp; 18; possibly caused by the grid</td></tr>
+<tr><td>0.5</td><td>a horizon from t &asymp; 13, spin 0.90</td><td>a horizon from t &asymp; 17: mass 1.44, spin 0.94, 93% of the rotation</td></tr>
+<tr><td>0.7</td><td>a horizon from t &asymp; 4.5: mass 2.057, spin 0.757</td><td>the same: mass 2.056, spin 0.767</td></tr>
+</tbody>
+</table>
+</div>
+<p>At &epsilon; = 0.7 the two grids agree to 0.1% in mass and about 1% in spin, and the hole ends with 98% of the mass and 96% of the angular momentum: <strong>confirmed</strong>. At &epsilon; = 0.5 a hole is very likely, but it is only 4 cells in radius. At 0.4 it is a hint only. So the threshold lies between 0.3 and 0.5. Finding it properly is the subject of a new planned study: rotating light collapsing to a spinning black hole. Light that carries rotation and collapses has, as far as the review found, not been simulated before.</p>
+<p>It is a threshold, not a gain that builds up turn by turn, and it is far from any machine: for a ring of 1 m radius, &epsilon; = 0.7 is light weighing half as much as Jupiter. It is also classical physics. Whether quantum effects in light&rsquo;s interaction with itself would prevent it is disputed: Page (2025, <a href="https://arxiv.org/abs/2505.16202">arXiv:2505.16202</a>) against &Aacute;lvarez-Dom&iacute;nguez, Garay, Mart&iacute;n-Mart&iacute;nez and Polo-G&oacute;mez (2024, &ldquo;No black holes from light&rdquo;, Phys. Rev. Lett. 133, 041401, <a href="https://arxiv.org/abs/2405.02389">arXiv:2405.02389</a>).</p>
 
-<h2 id="spin">4. The spin of the light does not matter</h2>
-<p>Pulses with photon spin along the rotation and against it give the same nonlinear effect within 4%, at equal energy. Circular polarisation of either sense gives results identical to eleven digits (for in-plane pulses the two are mirror images). The nonlinear response follows the light's energy, not its spin.</p>
+<h2 id="corrections">Corrections</h2>
+<ul>
+<li><strong>&ldquo;Spacetime is dragged in the pump&rsquo;s direction&rdquo; was an estimate.</strong> Earlier versions of this page said H2 was &ldquo;confirmed in sign&rdquo;. The plan fixed the measure in advance: the rate of dragging at the centre from the evolved field. In the linear runs (Phase B) the evolved field contains only the overlap of different pulses, and that part has the <em>opposite</em> sign (&minus;0.233, &minus;0.515, &minus;0.796 summed over one, two and three turns). This is correct: overlapping pulses drag less, and theory predicts these values to 13% (&minus;0.205, &minus;0.455, &minus;0.706). The co-rotating sign came from <code>omega_qs</code>, an estimate from the light&rsquo;s momentum, whose sign follows from the light&rsquo;s angular momentum and so hardly tests anything. The direction itself was not measured by the study. This is an exception to &ldquo;predictions and decision rules written down before the runs&rdquo;: P4&rsquo;s outcome was read from a different quantity than the one fixed in advance.</li>
+<li><strong>The growth at the faster rate is numerical, now settled.</strong> An exact identity, J<sub>K</sub> = L<sub>z</sub> + S<sub>V</sub> + (momentum-constraint error), puts all the turn-by-turn growth in the constraint-error part. That part converges away at order about 3 (2.9 to 3.3 between the two finer grids), while S<sub>V</sub> falls. The rule fixed in advance called the third turn &ldquo;inconclusive&rdquo;, and that stays on record; the identity decides the matter without it.</li>
+<li><strong>S<sub>V</sub>&rsquo;s peak is resolved better than we said.</strong> It is 2.34, 2.81 and 2.96 &times; 10<sup>&minus;6</sup> on the three grids: convergence of order about 3.4, extrapolated about 3.1 &times; 10<sup>&minus;6</sup>, the finest grid 4% off. Only the small later turns are unresolved.</li>
+</ul>
 
-<h2 id="linear">5. At linear order (Phase B)</h2>
+<h2 id="radiation">No threshold below collapse: the radiation changes smoothly</h2>
+<p>A runaway or threshold would show up as radiation that departs abruptly from linear theory above some strength. It does not, up to &epsilon; = 0.27. The nonlinear correction to the radiated energy grows in proportion to &epsilon;, a reduction of about 1&ndash;3% per 0.01 of &epsilon; depending on the protocol. The radiated angular momentum falls slightly below its line at the strongest points: saturation, not amplification. For the baseline protocol this holds at all three resolutions. Collapse (finding 3) lies just above the strongest pump runs.</p>
+
+<h2 id="transient">While pumping: a passing, second-order effect</h2>
+<p>While the light is inside the ring, the geometry holds a small extra angular momentum. It is a second-order effect (it scales as &epsilon;&sup2;): S<sub>V</sub>/&epsilon; agrees between three strengths to within 2&ndash;8%, as a clean second-order quantity must. It is largest while the first turn passes and does not build up: at 1.5&times; the rate 0.026, 0.010, 0.004 per turn in units of &epsilon;; with every turn focused alike it stays level (the second turn 0.037, 0.037 and 0.038 at &epsilon; = 0.0028, 0.028 and 0.081). The apparent growth from turn to turn in the simpler measures was numerical (see <a href="#corrections">corrections</a>).</p>
+
+<h2 id="spin">Photon spin does not matter</h2>
+<p>Pulses with photon spin along the rotation and against it give the same nonlinear effect within 4%, at equal energy. Circular polarisation of either sense gives results identical to eleven digits (for in-plane pulses the two are mirror images). The nonlinear response follows the light&rsquo;s energy, not its spin.</p>
+
+<h2 id="linear">At linear order (Phase B)</h2>
 <ul>
 <li><strong>Nothing lingers</strong> (P1, P5 confirmed). After the last pulse the radiation dies away to a millionth of its peak, and essentially no electromagnetic energy remains at the centre.</li>
 <li><strong>Fast cycles reinforce</strong> (P3 confirmed). Three fast cycles give a reinforcement factor of 15&ndash;24, more than three identical, independent repeats could give, because pulses from different cycles also meet each other.</li>
-<li><strong>Spacetime is dragged in the pump's direction</strong> (P4, in sign). The drag follows the light's own angular momentum held inside the ring.</li>
+<li><strong>Dragging at the centre</strong> (P4): not measured by the study; the co-rotating sign was an estimate (see <a href="#corrections">corrections</a>).</li>
 <li><strong>The radiation is not a clean rotating wave</strong> (P6 refuted).</li>
 </ul>
 <p>The full nonlinear code reproduces these linear results at weak fields (Gate C), which is what makes the nonlinear comparison above meaningful.</p>
 
-<h2 id="open">Still being checked</h2>
+<h2 id="closed">Checks and cancelled runs</h2>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Check</th><th>Why</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>Resolution series at 1.5&times; the rate (three grids)</td><td>How fast the numerical growth of finding 3 shrinks as the grid is refined</td><td><span class="pill done">Done: it shrinks at about third order; S<sub>V</sub> needs a finer grid</span></td></tr>
-<tr><td>Equal turns</td><td>In the runs above, later turns arrive less focused than the first. Runs with every turn focused alike test build-up fairly.</td><td><span class="pill done">Done at three strengths: no build-up</span></td></tr>
-<tr><td>Larger box at 1.5&times; the rate</td><td>That the outer boundary plays no part</td><td><span class="pill wip">Queued</span></td></tr>
-<tr><td>Other coordinate conditions</td><td>S<sub>V</sub> depends on the choice of time slicing; harmonic slicing is the comparison</td><td><span class="pill todo">Planned</span></td></tr>
-<tr><td>The strongest pumps run to the end</td><td>Some strongest runs stop before all light has left</td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td>Resolution series at 1.5&times; the rate (three grids)</td><td>Whether the growth while pumping is numerical</td><td><span class="pill done">Done: numerical, order about 3</span></td></tr>
+<tr><td>Equal turns</td><td>Later turns arrived less focused; equal turns test build-up fairly</td><td><span class="pill done">Done at three strengths: no build-up</span></td></tr>
+<tr><td>Larger box at 1.5&times; the rate; rate 2; more turns</td><td>The outer boundary; other rates</td><td><span class="pill todo">Cancelled 16 Dec</span></td></tr>
+<tr><td>Other coordinate conditions</td><td>The size of S<sub>V</sub> depends on the time slicing; &ldquo;nothing remains&rdquo; does not</td><td><span class="pill todo">Cancelled 16 Dec</span></td></tr>
+<tr><td>The strongest pumps run to the end</td><td>Some strongest runs stop before all light has left</td><td><span class="pill todo">Cancelled 16 Dec: the result there covers the centre only</span></td></tr>
 </tbody>
 </table>
 </div>
-<p>If any of these changes a finding, this page will say so, and the change will be dated in the Log.</p>
+<p>The owner cancelled the remaining runs on 16 December. For weak pumps the answer follows from a theorem, and the growth at the faster rate is settled as numerical, so more turns, rates or boxes at small &epsilon; could not change the verdict. The results, run files and checkpoints are kept.</p>
 
 <h2 id="reading">How to read the numbers</h2>
 <ul>
-<li><strong>&epsilon;</strong> is the strength of a pump: the light's total energy divided by the ring's radius (in units where G = c = 1). Nonlinear effects scale as &epsilon;&sup2;. At &epsilon; = 0.5 the light's total mass-energy would have a Schwarzschild radius equal to the ring's radius.</li>
-<li><strong>&nu;</strong> is the angular momentum held by spacetime inside a sphere, beyond what linear theory gives for the same light, in units of the light's total angular momentum.</li>
+<li><strong>&epsilon;</strong> is the strength of a pump: the light&rsquo;s total energy divided by the ring&rsquo;s radius (in units where G = c = 1). Nonlinear effects scale as &epsilon;&sup2;; the gyroscope&rsquo;s angle scales as &epsilon;.</li>
+<li><strong>S<sub>V</sub></strong> is the angular momentum held by the geometry inside a sphere, free of constraint error by construction. <strong>&nu;</strong> is the angular momentum held by spacetime beyond what linear theory gives for the same light, in units of the light&rsquo;s total angular momentum.</li>
 <li>All runs, data and analysis scripts are in the <a href="https://github.com/ncnielsen/roemer/tree/main/studies/spacetime-pumping/results/phase_d">repository</a>, with a write-up of each finding. The method is in the <a href="../../papers/spacetime_tornado_plan.pdf">research plan</a>.</li>
 </ul>
 		</div>
