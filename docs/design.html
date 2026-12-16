@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 12 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 12 of 19</div>
 		<h1>Design</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li></ol></aside>
 		<div class="content prose guide">
 <p>You don’t need this chapter to run simulations, but if you want to know how the software is built and why
 it’s built that way, read on. It covers the mathematics at its core, the numerical methods, how the crates
@@ -111,12 +111,12 @@ domain and by fixed-frequency integration;</li>
 </ul>
 <h2 id="architecture"><a class="header" href="#architecture">Architecture</a></h2>
 <p>The software is split into these crates:</p>
-<pre><code>nr-run                         the program (and its library, main_with): run files, testbeds, study plugins
+<pre><code>roemer                         the program (and its library, main_with): run files, testbeds, extensions
 numerical-relativity-gpu       GPU backend, CUDA and HIP (kernels compiled at run time), out-of-core
-nr-farm                        runs many run files across machines (a coordinator and workers over SSH)
+numerical-relativity-cluster   `roemer cluster`: many run files across machines (a coordinator and workers over SSH)
 numerical-relativity           grids, Z4c, matter, initial data, measurements, Simulation
 numerical-relativity-tensor    tensor algebra and curvature (independent)
-studies/&lt;name&gt;                 studies, each its own crate on top of the software (a StudyPlugin if it has its own run files)
+studies/&lt;name&gt;                 studies, each its own crate on top of the software (an Extension if it has its own run files)
 </code></pre>
 <p>Inside, the central idea is that a simulation is an <strong>Evolver</strong> (a system on a backend: CPU or GPU, in-core or out-of-core,
 Z4c or the linear code) advanced in time, with <strong>Observers</strong> measuring it and checkpoints that

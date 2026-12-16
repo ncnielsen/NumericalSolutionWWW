@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 7 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 7 of 19</div>
 		<h1>Your own matter</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
 		<div class="content prose guide">
 <p>If you want to put a kind of matter into spacetime that the software doesn’t have yet, you can write it
 yourself. Gravity sees matter only through its stress-energy in
@@ -93,10 +93,11 @@ __device__ void matter_radiative(int f, double* asym, double* speed);
 <li><code>Matter</code> (the output) has <code>rho</code>, <code>s_i[3]</code>, <code>s_ij[6]</code> and <code>s</code>.</li>
 </ul>
 <p>The same struct is used in-core and out-of-core.</p>
-<pre><code class="language-rust">use numerical_relativity_gpu::{GpuMatter, verify_matter};
+<pre><code class="language-rust no_run">use numerical_relativity_gpu::{GpuMatter, verify_matter};
 
 impl GpuMatter for ScalarField {
-    fn cuda_source(&amp;self) -&gt; String { include_str!("scalar_field.cu").to_string() }
+    // the device functions above, e.g. include_str!("scalar_field.cu")
+    fn cuda_source(&amp;self) -&gt; String { SCALAR_FIELD_CU.to_string() }
 }
 
 // in your tests: CPU and GPU right-hand sides on a test state
@@ -116,7 +117,7 @@ simulation is built, never mid-run, so you won’t lose a run to it.</p>
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="python.html"><small>&larr; Previous</small>Python</a>
-	<a class="next" href="plugins.html"><small>Next &rarr;</small>Extending the software: study plugins</a>
+	<a class="next" href="extensions.html"><small>Next &rarr;</small>Extending the software: extensions</a>
 </nav>
 
 <footer class="site-footer">

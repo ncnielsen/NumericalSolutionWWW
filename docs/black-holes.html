@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 14 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 14 of 19</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p>Punctures, horizons and mesh refinement are released since 0.2; refinement on the GPU, boxes that follow
@@ -66,7 +66,7 @@ so the data do not depend on the boxes’ sizes. (Before 0.6 every box used the 
 source, which changed the data near a black hole with the box size; see the CHANGELOG.)</li>
 </ul>
 <p>Here’s a single spinning black hole, solved and loaded onto a grid:</p>
-<pre><code class="language-rust">use numerical_relativity::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
+<pre><code class="language-rust no_run">use numerical_relativity::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
 use numerical_relativity::z4c_grid::{Z4cBoundary, Z4cGrid};
 
 let (n, h) = (97, 1.0 / 6.0);
@@ -105,7 +105,7 @@ finite-difference solver the difference is that solver’s error and falls with 
 <li><strong>Evaluation:</strong> u, ψ and the ADM data at any point (<code>adm(lapse)</code>), so every box of every refinement
 level gets the same solution. Brill–Lindquist data give u = 0 exactly.</li>
 </ul>
-<pre><code class="language-rust">use numerical_relativity::punctures::{BowenYork, InitialLapse};
+<pre><code class="language-rust no_run">use numerical_relativity::punctures::{BowenYork, InitialLapse};
 use numerical_relativity::two_punctures::{SpectralResolution, TwoPunctures};
 
 let p = [
@@ -165,7 +165,7 @@ The coarsest level has the outer radiative boundary.</li>
 (4th-order Lagrange in space, quadratic in time). The parent takes the child’s values where
 they overlap.</li>
 </ul>
-<pre><code class="language-rust">use numerical_relativity::refinement::{nested_cubes, Refined};
+<pre><code class="language-rust no_run">use numerical_relativity::refinement::{nested_cubes, Refined};
 use numerical_relativity::punctures::{brill_lindquist, InitialLapse, Puncture};
 
 let mut r = Refined::new(nested_cubes(49, 0.5, 3)); // h = 0.5, 0.25, 0.125
@@ -205,11 +205,12 @@ at most <code>max_boxes</code> per level.</li>
 cells of the interpolation stencils, lies in one box; new boxes copy the old boxes’ values where they overlap and
 are interpolated from their parent elsewhere (as when boxes move or merge).</li>
 </ul>
-<pre><code class="language-rust ignore">use numerical_relativity::refinement_tree::{Criterion, RegridSettings};
+<pre><code class="language-rust">use numerical_relativity::refinement_tree::{Criterion, RegridSettings};
 
 let s = RegridSettings { criterion: Criterion::ChiGradient, threshold: 0.05, ..Default::default() };
 let star = |_level: usize, x: [f64; 3], _h: f64| x[0].hypot(x[1]).hypot(x[2]) &lt; 2.0; // a user's tags
-tree.regrid(&amp;s, Some(&amp;star))?; // every few coarse steps</code></pre>
+tree.regrid(&amp;s, Some(&amp;star))?; // every few coarse steps
+</code></pre>
 <p>A flat metric in distorted coordinates carried across the grid by a constant shift (an exact solution that moves)
 is followed by the regridded boxes with the error of a fixed box covering its whole path (converging at order 3.5
 like it, with 38% of its fine points); two Brill–Lindquist
@@ -252,9 +253,12 @@ individual and common horizons (each on the finest level that holds it), and ext
 radiated energy.</li>
 </ul>
 <p>Here’s what <code>head_on</code> gives with separation 2, n = 65, 4 levels, to t = 60. The common horizon appears at
-t ≈ 6 and settles to an irreducible mass of 0.9987 by t ≈ 15, against 1 − E_rad = 0.9991. Ψ₄₂₀ peaks about
-10M after the start at the extraction radius 10, and the radiated energy is 9.1 × 10⁻⁴ M at that radius (not
-extrapolated, so not directly comparable with published values at infinity). One thing to be aware of: after
+t ≈ 6 and settles to an irreducible mass of 0.9987 by t ≈ 15. Ψ₄₂₀ peaks about 10M after the start at the
+extraction radius 10, and the radiated energy is 9.1 × 10⁻⁴ M at that radius; but R = 10 is too close to the
+holes. Extrapolated to infinity from several radii the energy is 5.6–5.9 × 10⁻⁴ M
+(<code>benchmarks/results/black_holes/head_on_waves.md</code>), so 1 − E_rad = 0.9994 against the horizon’s 0.9987. The
+published 5.56 × 10⁻⁴ M (Sperhake et al. 2011) is close, but the runs start differently (a close start carries
+spurious initial radiation and less infall), so that comparison is a plausibility check, not a validation. One thing to be aware of: after
 t ≈ 20 the horizon mass drifts down slowly (0.5% by t = 60), as for a single black hole on this grid; the
 outer boundary is the suspected cause.</p>
 		</div>

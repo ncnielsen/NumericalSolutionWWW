@@ -35,7 +35,7 @@
 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
 		<div class="kicker">The software</div>
 		<h1>Roemer</h1>
-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.8.2<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/numerical-relativity">crates.io</a>.</p>
+		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.9.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/numerical-relativity">crates.io</a>.</p>
 	</div>
 </section>
 <nav class="study-tabs" aria-label="The software">
@@ -78,18 +78,18 @@
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
-<p>Release 0.8.2: 295 test cases, and for every 100 lines of program code there are 55 lines of test code.</p>
+<p>Release 0.9.0: 416 test cases, and for every 100 lines of program code there are 57 lines of test code.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th><th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>
 <tbody>
 <tr><td>numerical-relativity-tensor</td><td class="r">67</td><td class="r">787</td><td class="r">1,654</td><td class="r">258</td></tr>
-<tr><td>numerical-relativity</td><td class="r">169</td><td class="r">12,279</td><td class="r">7,077</td><td class="r">2,823</td></tr>
-<tr><td>numerical-relativity-gpu</td><td class="r">32</td><td class="r">5,132</td><td class="r">1,817</td><td class="r">715</td></tr>
-<tr><td>roemer</td><td class="r">0</td><td class="r">2</td><td class="r">0</td><td class="r">10</td></tr>
-<tr><td>numerical-relativity-cluster</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
-<tr><td>The guide</td><td></td><td></td><td></td><td class="r">1,832</td></tr>
-<tr><th>Total</th><th class="r">295</th><th class="r">20,625</th><th class="r">11,389</th><th class="r">6,208</th></tr>
+<tr><td>numerical-relativity</td><td class="r">254</td><td class="r">17,457</td><td class="r">9,978</td><td class="r">4,088</td></tr>
+<tr><td>numerical-relativity-gpu</td><td class="r">53</td><td class="r">7,045</td><td class="r">3,147</td><td class="r">1,014</td></tr>
+<tr><td>roemer</td><td class="r">11</td><td class="r">512</td><td class="r">878</td><td class="r">105</td></tr>
+<tr><td>numerical-relativity-cluster</td><td class="r">4</td><td class="r">974</td><td class="r">64</td><td class="r">172</td></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">2,861</td></tr>
+<tr><th>Total</th><th class="r">416</th><th class="r">29,200</th><th class="r">16,562</th><th class="r">9,068</th></tr>
 </tbody>
 </table>
 </div>
@@ -99,7 +99,7 @@
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
 <ul>
-<li><strong>0.8.2, 2026-12-15:</strong> The software is named <strong>Roemer</strong> (Rømer in Danish), after Ole Rømer, who showed in 1676, from the eclipses of Jupiter's moon Io, that light takes time to travel. No change to the code: every result is bit for bit 0.8.1's.</li>
+<li><strong>0.9.0, 2026-12-16:</strong> Neutron-star mergers: fluids on refined grids on the processor and the GPU, higher-order fluid numerics, piecewise-polytropic equations of state with a thermal part, imported LORENE initial data with boxes that follow the stars, tracer particles, and the handling of a remnant's collapse to a black hole. The software has a name, <strong>Roemer</strong>: the program is <code>roemer</code> (<code>cargo install roemer</code>; <code>nr-run</code> and <code>nr-farm</code> are retired), the run farm is <code>roemer cluster</code>, study plugins are extensions. The benchmark merger (Study 4) has run through the inspiral and the merger at three resolutions, and the remnant collapsed to a black hole at two of them: horizon found at t = 4806 (coarse) and 3424 (medium); the fine run was stopped at t = 3534 before any collapse (its last horizon search, at t = 3528, found none). The collapse times do not converge (the published runs at N = 64 give about 3860), and after the coarse run's collapse its horizon's irreducible mass first rises and then falls, which a horizon cannot do: numerical error, so no black-hole mass is quoted from these runs. The study's page says what is known; the comparison with the published runs is still to come.</li>
 </ul>
 <!-- /gen:releases_latest -->
 

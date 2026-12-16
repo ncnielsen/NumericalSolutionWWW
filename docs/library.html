@@ -32,19 +32,19 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.8.2, chapter 5 of 18</div>
+		<div class="kicker">User guide for 0.9.0, chapter 5 of 19</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="plugins.html">Extending the software: study plugins</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="farm.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#study-plugins">Study plugins</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
 		<div class="content prose guide">
-<p><code>nr-run</code> covers a lot, but sometimes you’ll want more control: your own initial data, your own
+<p><code>roemer</code> covers a lot, but sometimes you’ll want more control: your own initial data, your own
 measurements, or a simulation embedded in a larger program. For that, you use the software as a Rust
 library. The idea is simple: a simulation is an <strong>evolver</strong> (a system on a backend), advanced in time, with
 <strong>observers</strong> measuring it. Here’s a complete program that sets one up and runs it:</p>
-<pre><code class="language-rust">use numerical_relativity::simulation::{ConstraintNorms, CpuZ4c, Gauge, Integrator, Simulation};
+<pre><code class="language-rust no_run">use numerical_relativity::simulation::{ConstraintNorms, CpuZ4c, Gauge, Integrator, Simulation};
 use numerical_relativity::z4c_grid::{Z4cBoundary, Z4cGrid};
 
 fn main() -&gt; Result&lt;(), numerical_relativity::simulation::Error&gt; {
@@ -113,7 +113,9 @@ sim.run(|l| println!("{l}"))?;
 numerical_relativity::simulation::remove_checkpoint(std::path::Path::new("run.ckpt"));
 </code></pre>
 <p>A checkpoint is written atomically, and the previous one is kept as <code>.prev</code>. A state that
-has blown up (NaN or infinity) is never written. The one thing to get right is the order: remove the
+has blown up (NaN or infinity) is never written. (The same holds for the run-file runners <code>roemer</code> uses, vacuum, star
+on one level and stars on refined levels, since release 0.9: each checks its whole state before writing a checkpoint
+and keeps the one before as <code>.ckpt.prev</code>.) The one thing to get right is the order: remove the
 checkpoint only after your results are on disk. Then a kill at any moment loses nothing.</p>
 <h2 id="measurements-on-a-grid"><a class="header" href="#measurements-on-a-grid">Measurements on a grid</a></h2>
 <p>When you write an observer, you’ll often want these ready-made measurements. They’re <code>Z4cGrid</code> methods:</p>
@@ -135,9 +137,9 @@ checkpoint only after your results are on disk. Then a kill at any moment loses 
 <p><code>psi4::sample_psi4</code> gives Ψ₄ on a sphere; <code>psi4::Psi4Flux</code> and <code>psi4::ffi_flux</code> give the
 radiated energy and angular momentum. The full API is on
 <a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
-<h2 id="study-plugins"><a class="header" href="#study-plugins">Study plugins</a></h2>
-<p>If your study has grown its own run files, you can plug it into <code>nr-run</code> as a plugin rather than writing a
-separate program: see <a href="plugins.html">Extending the software</a>.</p>
+<h2 id="extensions"><a class="header" href="#extensions">Extensions</a></h2>
+<p>If your study has grown its own run files, you can add it to <code>roemer</code> as an extension rather than writing a
+separate program: see <a href="extensions.html">Extending the software</a>.</p>
 		</div>
 	</div>
 </div>
