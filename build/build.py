@@ -106,7 +106,7 @@ def study_cards():
         tl = " ".join(slug(t) for t in st["tags"])
         chips = '<span class="chips-label">Tags</span>' + "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
         cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">Study {st["number"]} &middot; {st["field"]}</span>'
-                  f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>So far:</strong> {st["so_far"]}</p>'
+                  f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>{"Answer" if "Completed" in st["tags"] else "So far"}:</strong> {st["so_far"]}</p>'
                   f'<p class="chips">{chips}</p><span class="more">Read the study &rarr;</span></a>\n')
     script = """<script>
 (function () {
