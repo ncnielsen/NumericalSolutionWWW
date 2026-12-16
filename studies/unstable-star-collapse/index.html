@@ -48,7 +48,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#stars">The stars</a></li><li><a href="#plan">The plan</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#stars">The stars</a></li><li><a href="#versus">Collapse or migration</a></li><li><a href="#plan">The plan</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>A neutron star holds itself up against its own gravity with the pressure of its matter. Along the sequence of
@@ -80,6 +80,23 @@ and the GPU together.</p>
 <em>Left:</em> the density of the star&rsquo;s matter on a logarithmic scale; black is the near-vacuum around it. The star contracts and its centre grows denser.
 <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all, as seen from far away). It falls towards zero at the centre as gravity there grows stronger.
 At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451, the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The film is <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
+
+<h2 id="versus">Collapse or migration: one star, two fates</h2>
+<p>Both films below start from the <strong>same unstable star</strong>, 1.448 solar masses and so compact that it lies past the top of the stable sequence. It cannot stay as it is, and a small push decides which way it goes.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th></th><th>Collapse</th><th>Migration</th></tr></thead>
+<tbody>
+<tr><td>The push</td><td>inward (a velocity of 0.01&middot;r/R)</td><td>none: only the numerical error</td></tr>
+<tr><td>What happens</td><td>gravity wins: the star contracts faster and faster</td><td>pressure wins: the star expands</td></tr>
+<tr><td>Result</td><td>a <strong>black hole</strong> (horizon at t = 55, mass 1.451)</td><td>a <strong>stable neutron star</strong> with the same amount of matter, but larger (radius 5.8 &rarr; 9.5) and less dense (central density about 6&times; lower)</td></tr>
+<tr><td>Course</td><td>fast and one-way, about 0.3&nbsp;ms</td><td>the star overshoots, oscillates (period about 130, 0.6&nbsp;ms) and settles slowly as shocks at its surface damp the oscillation</td></tr>
+<tr><td>Energy</td><td>almost all of it ends up in the black hole</td><td>at most 0.023 solar masses released as motion, heat and radiation</td></tr>
+</tbody></table></div>
+<p>Both are classic tests of relativistic fluid codes (Font et al. 2002; Baiotti et al. 2005). Together they test whether the software gets right on which side of the knife-edge the star falls: at this resolution an inward push of 0.006&middot;r/R or more gives a collapse, 0.003 or less a migration.</p>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/pair_film_poster.webp" aria-label="The same unstable star collapsing on the left and migrating on the right"><source src="img/pair_film.webm" type="video/webm"><source src="img/pair_film.mp4" type="video/mp4"></video>
+<figcaption><strong>Side by side, on one clock</strong> (t = 0&ndash;400, the plane through the star&rsquo;s centre, 36 units or about 53&nbsp;km across, the same scales in both columns). <em>Top:</em> the density, logarithmic. <em>Bottom:</em> the lapse, how fast time runs compared with far away (1: at the same rate; 0: not at all). <em>Left:</em> the star pushed inward collapses; at t = 55 the horizon appears (the white circle), and the column then holds the black hole (its run ends at t = 80 and covers a smaller box, half-width 12). <em>Right:</em> the same star left alone swells to almost twice its radius, falls back, and rings, its lapse returning close to 1 as gravity at its centre weakens. The small bumps along the axes of the migrating star are an imprint of the Cartesian grid; the box&rsquo;s outer boundary at half-width 24 lets about 6&nbsp;% of the matter flow out by t = 400.</figcaption></figure>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/migration_film_poster.webp" aria-label="An unstable neutron star migrating to a stable one"><source src="img/migration_film.webm" type="video/webm"><source src="img/migration_film.mp4" type="video/mp4"></video>
+<figcaption><strong>The migration on its own</strong> (t = 0&ndash;400, 28 units across): the density (left, logarithmic) and the lapse (right). The central density falls from 8&middot;10<sup>&minus;3</sup> to 3&middot;10<sup>&minus;4</sup> by t = 120, rises again to 2.4&middot;10<sup>&minus;3</sup> at t = 240, and keeps oscillating about the stable star&rsquo;s 1.3&middot;10<sup>&minus;3</sup>. The run is <code>runs/migration_h025_box24_movie.toml</code>.</figcaption></figure>
 
 <h2 id="plan">The plan</h2>
 <ol>
