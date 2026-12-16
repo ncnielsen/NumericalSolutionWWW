@@ -42,7 +42,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#benchmarks">Spacetime: the standard benchmarks</a></li><li><a href="#blackholes">Black holes and mesh refinement</a></li><li><a href="#stars">Neutron stars and matter</a></li><li><a href="#waves">Waves and measurements</a></li><li><a href="#release-test">Before every release</a></li><li><a href="#gpu">GPUs: bit for bit</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tests">Automated tests</h2>
-<p><!-- gen:fact:tests_total -->307<!-- /gen:fact:tests_total --> tests run with <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the run farm and the studies&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
+<p><!-- gen:fact:tests_total -->307<!-- /gen:fact:tests_total --> tests run with <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the cluster tool and the studies&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
 <ul>
 <li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the sections below list them by area.</li>
 <li><strong>Bit for bit.</strong> A run stopped at a checkpoint and resumed equals the straight run; the pump runners rebuilt on the public interface reproduce earlier results byte for byte; a one-point-wide benchmark channel equals the line of a full cube.</li>
