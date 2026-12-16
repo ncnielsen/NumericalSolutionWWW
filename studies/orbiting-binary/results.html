@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=8d01ab965f">
+	<link rel="stylesheet" href="../../assets/site.css?v=4d39a79340">
 <!-- /gen:head -->
 </head>
 <body>
@@ -51,7 +51,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#summary">The findings</a></li><li><a href="#remnant">The final black hole</a></li><li><a href="#radiation">Radiation and balance</a></li><li><a href="#waveform">The waveform</a></li><li><a href="#merger">The merger time</a></li><li><a href="#lessons">What we learned</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="summary">The findings</h2>
-<ul><li><strong>The final black hole agrees with the catalogue:</strong> mass 0.9515 against 0.9516, spin 0.6875 against 0.6864 (0.16%).</li><li><strong>The results converge</strong> with resolution, at a high order where they can be measured.</li><li><strong>The waveform converges to the catalogue:</strong> over the last orbits, the merger and the ringdown, the &Psi;<sub>4</sub> (2,2) mode&rsquo;s mismatch with SXS:BBH:1132 halves with each refinement, to 8.5&middot;10<sup>&minus;4</sup> at the finest resolution; the peak amplitude agrees to 0.5% and the ringdown frequency to 0.1%.</li><li><strong>The merger time is robust:</strong> resolution, box size, constraint damping and spectral initial data all leave it within 0.5 M. It comes about 7 M (3.5%) later than in Brügmann et al. 2008; the remaining difference is between the two codes&rsquo; gauge and formulation, to be tested next.</li></ul>
+<ul><li><strong>The final black hole agrees with the catalogue:</strong> mass <!-- gen:fact:study3_mass -->0.9515<!-- /gen:fact:study3_mass --> against <!-- gen:fact:study3_mass_sxs -->0.9516<!-- /gen:fact:study3_mass_sxs -->, spin <!-- gen:fact:study3_spin -->0.6875<!-- /gen:fact:study3_spin --> against <!-- gen:fact:study3_spin_sxs -->0.6864<!-- /gen:fact:study3_spin_sxs --> (0.16%).</li><li><strong>The results converge</strong> with resolution, at a high order where they can be measured.</li><li><strong>The waveform converges to the catalogue:</strong> over the last orbits, the merger and the ringdown, the &Psi;<sub>4</sub> (2,2) mode&rsquo;s mismatch with SXS:BBH:1132 halves with each refinement, to <!-- gen:fact:study3_mismatch -->8.5&middot;10<sup>&minus;4</sup><!-- /gen:fact:study3_mismatch --> at the finest resolution; the peak amplitude agrees to 0.5% and the ringdown frequency to 0.1%.</li><li><strong>The merger time is robust:</strong> resolution, box size, constraint damping and spectral initial data all leave it within 0.5 M. It comes about 7 M (3.5%) later than in Brügmann et al. 2008; the remaining difference is between the two codes&rsquo; gauge and formulation, to be tested next.</li></ul>
 
 <h2 id="remnant">The final black hole</h2>
 <div class="table-responsive"><table class="data"><thead><tr><th></th><th>M/32</th><th>M/38</th><th>M/48</th><th>converged</th><th>reference</th></tr></thead><tbody>
@@ -84,7 +84,7 @@
 <tr><td>without constraint damping (&kappa;<sub>1</sub> = 0)</td><td class="r">213.6</td></tr>
 <tr><td>spectral initial data, as in the paper</td><td class="r">213.3</td></tr>
 </tbody></table></div>
-<p>Brügmann et al. 2008 report t<sub>max</sub> = 203.9 &plusmn; 0.2 M, &ldquo;the time of the maximum amplitude in rΨ4 (extracted at 40M)&rdquo;, in units of the total black-hole mass M = 1.010, about 206 in our units: our merger comes about 7 M (3.5%) later. Resolution, box size, constraint damping and the initial data are excluded. What remains are differences in how the two codes write the equations: they evolve BSSN with the Gamma-driver shift in a two-step form, we evolve Z4c with its one-step form, and in these moving-puncture gauges the coordinate time of a merger can depend on such choices by a few M. Both choices will be available as options and compared next (roadmap 2g-b). The waveform itself, aligned at its peak, agrees with the catalogue to the precision above.</p>
+<p>Brügmann et al. 2008 report t<sub>max</sub> = 203.9 &plusmn; 0.2 M, &ldquo;the time of the maximum amplitude in rΨ4 (extracted at 40M)&rdquo;, in units of the total black-hole mass M = 1.010, about 206 in our units: our merger comes <!-- gen:fact:study3_merger_delay -->about 7 M<!-- /gen:fact:study3_merger_delay --> (3.5%) later. Resolution, box size, constraint damping and the initial data are excluded. What remains are differences in how the two codes write the equations: they evolve BSSN with the Gamma-driver shift in a two-step form, we evolve Z4c with its one-step form, and in these moving-puncture gauges the coordinate time of a merger can depend on such choices by a few M. Both choices will be available as options and compared next (roadmap 2g-b). The waveform itself, aligned at its peak, agrees with the catalogue to the precision above.</p>
 
 <h2 id="lessons">What we learned, and how the software changed</h2>
 <ul><li><strong>Initial data on refinement boxes were wrong.</strong> Each box solved the equation for the black holes' initial data on its own, with far-field boundary values of only its own source, so near a black hole the data depended on the box size. The first runs merged about 50 M too early, at every resolution &ndash; the clue was that larger boxes changed the result while finer grids did not. Fixed in 0.6: every box is solved with boundary values from its parent; a test now requires the same data for different box sizes (difference 7&middot;10<sup>&minus;6</sup>, before 6&middot;10<sup>&minus;4</sup>). This error was in the earlier releases.</li><li><strong>Uneven samples in the waveform analysis.</strong> When the time step does not divide the output interval, the samples are uneven, and <code>nr-run waves</code> overestimated the radiated energy (twice the value in one run). Fixed in 0.6: the samples are first resampled evenly.</li><li><strong>Measure where the time goes.</strong> A new time-per-phase report showed that moving the refinement boxes took 28% of a run and the horizon diagnostics up to 46%. Moving the boxes on the GPU is done for 0.7; cheaper horizon diagnostics are under way.</li></ul>
@@ -110,7 +110,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

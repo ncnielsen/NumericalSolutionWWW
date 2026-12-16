@@ -5,7 +5,9 @@
 
 Single sources:
   partials/head.html, header.html, footer.html   the shared <head> links, navigation and footer
-  data/facts.json      version and test counts (written by build/facts.py from the code repository)
+  data/facts.json      version and test counts (written by build/facts.py from the code repository), and the headline
+                       results quoted on several pages (study3_*: kept by hand; facts.py leaves them alone);
+                       used as {{key}} in data entries and <!-- gen:fact:key --> in pages
   data/verification.json   the Verification page's sections by area
   data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
@@ -83,7 +85,9 @@ def gpu_models_tested():
 
 def study_cards():
     """From data/studies.json: one card per study with its tags, and filter buttons per tag group (a small script
-    shows the studies carrying every selected tag; without JavaScript all cards show)."""
+    shows the studies carrying every selected tag; without JavaScript all cards show). The filter, its explanation
+    and its script appear only from FILTER_FROM studies on: with a handful of studies the tags on the cards suffice."""
+    FILTER_FROM = 12
     d = load("studies.json")
     used = {t for st in d["studies"] for t in st["tags"]}
     slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -93,8 +97,9 @@ def study_cards():
         if tags:
             groups += f'<div class="tag-group" data-group="{slug(g["group"])}"><span class="tag-group-name">{g["group"]}</span>' + "".join(
                 f'<button type="button" class="tag" data-tag="{slug(t)}" aria-pressed="false">{t}</button>' for t in tags) + "</div>\n"
-    filt = ('<div class="tag-filter" hidden>\n<div class="tag-filter-head"><strong>Filter by tag</strong>'
-            '<span class="tag-hint">several in a group: any of them; across groups: all</span>'
+    filt = ('<p class="section-intro">Each study carries tags for its field, matter, methods, hardware and status. Choose tags to narrow the list: '
+            'several tags in one group show studies with any of them, tags in different groups those with all.</p>\n'
+            '<div class="tag-filter" hidden>\n<div class="tag-filter-head"><strong>Filter by tag</strong>'
             '<button type="button" class="tag-clear" hidden>Clear</button><span id="tag-count"></span></div>\n' + groups + '</div>\n')
     cards = ""
     for st in d["studies"]:
@@ -133,6 +138,8 @@ def study_cards():
   });
 })();
 </script>"""
+    if len(d["studies"]) < FILTER_FROM:
+        return '<div class="cards two studies">\n' + cards + "</div>"
     return filt + '<div class="cards two studies">\n' + cards + "</div>\n" + script
 
 
@@ -196,11 +203,17 @@ def render(name, prefix, facts):
         rows = "".join(f'<tr><td>{s["step"]}</td><td>{s["what"]}</td><td><span class="pill {s["pill"]}">{s["status"]}</span></td></tr>\n' for s in steps)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Milestone</th><th>What it adds</th>'
                 '<th style="width:150px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
-    if name == "versions_plan":
-        vs = load("versions.json")
+    if name in ("versions_plan", "versions_released"):
+        # data/versions.json: the versions under way and planned first (versions_plan), the released ones apart (versions_released)
+        vs = [v for v in load("versions.json") if v["status"].startswith("Released") == (name == "versions_released")]
+        planned = load("studies.json")["planned"]
         def ms(ver):
             return ", ".join(st["step"] for st in steps if ver in st.get("versions", []))
-        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{v.get("studies") or "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in load("studies.json")["planned"] if s["version"] == v["version"]))}</td>'
+        def studies(v):
+            if v.get("studies"):
+                return v["studies"]
+            return "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in planned if s["version"] == v["version"]))
+        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{studies(v)}</td>'
                        f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th>'
                 '<th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
@@ -227,14 +240,16 @@ def render(name, prefix, facts):
         # data/verification.json: one section per area; items newer than the release are marked as on main
         released = tuple(int(x) for x in facts["version"].split("."))
         out = ""
+        # one table per area: test | our result | expected or published | since
         for a in load("verification.json")["areas"]:
-            li = ""
+            rows = ""
             for it in a["items"]:
                 v = tuple(int(x) for x in it["since"].split("."))
-                tag = (f' <span class="pill wip">on the main branch, for {it["since"]}</span>' if v > released
-                       else f' <small class="muted">(since {it["since"]})</small>')
-                li += f'<li><strong>{it["title"]}.</strong> {it["text"]}{tag}</li>\n'
-            out += f'<h2 id="{a["id"]}">{a["title"]}</h2>\n<ul>\n{li}</ul>\n\n'
+                since = (f'<span class="pill wip">on the main branch, for {it["since"]}</span>' if v > released else it["since"])
+                rows += f'<tr><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{since}</td></tr>\n'
+            out += (f'<h2 id="{a["id"]}">{a["title"]}</h2>\n<div class="table-responsive">\n<table class="data verify">\n'
+                    '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th>'
+                    f'<th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n\n')
         return out.rstrip("\n")
     if name == "release_next":
         # the version under way (data/versions.json): what the main branch adds before its release
