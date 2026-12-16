@@ -225,7 +225,7 @@ def render(name, prefix, facts):
         return releases(None)
     if name == "verification_areas":
         # data/verification.json: one section per area; items newer than the release are marked as on main
-        released = tuple(int(x) for x in facts["version"].split(".")[:2])
+        released = tuple(int(x) for x in facts["version"].split("."))
         out = ""
         for a in load("verification.json")["areas"]:
             li = ""
