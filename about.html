@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=8d01ab965f">
+	<link rel="stylesheet" href="assets/site.css?v=4d39a79340">
 <!-- /gen:head -->
 </head>
 <body>
@@ -39,10 +39,10 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#name">The name</a></li><li><a href="#principles">Principles</a></li><li><a href="#open">Free and open source</a></li><li><a href="#authorship">Who does the work</a></li><li><a href="#publisher">Who publishes it</a></li><li><a href="#contact">Contact</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#name">The name</a></li><li><a href="#mission">Mission</a></li><li><a href="#principles">Principles</a></li><li><a href="#open">Free and open source</a></li><li><a href="#authorship">Who does the work</a></li><li><a href="#publisher">Who publishes it</a></li><li><a href="#contact">Contact</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="name">The name</h2>
-<p>The software is called <strong>Roemer</strong> (in Danish, Rømer), after the Danish astronomer Ole Rømer, who in 1676 was the first to measure the speed of light, from the timing of the eclipses of Jupiter&rsquo;s moon Io. The speed of light is where relativity begins, and a careful measurement checked against nature is what the software aims for. Its crates and Python package keep the descriptive name <code>numerical-relativity</code>.</p>
+<p>The software is called <strong>Roemer</strong> (in Danish, Rømer), after the Danish astronomer Ole Rømer. In 1676 he showed from the timing of the eclipses of Jupiter&rsquo;s moon Io that light takes time to travel: about 22 minutes to cross the diameter of the Earth&rsquo;s orbit. He gave a time, not a speed; Christiaan Huygens made the first calculation of the speed from it. The speed of light is where relativity begins, and a careful measurement checked against nature is what we aim for. Its crates and Python package keep the descriptive name <code>numerical-relativity</code>.</p>
 
 <figure class="about-photo" style="max-width:420px;margin:1.2rem 0">
 <img src="img/roemer/roemer-plaque.webp" alt="A stone plaque on a red-brick facade in Copenhagen, above a round window divided by a circle and a cross: HER LAA INDTIL 1728 DEN PROFESSOR-RESIDENS HVOR OLE RØMER PROFESSOR I ASTRONOMI POLITIMESTER I KØBENHAVN BOEDE TIL SIN DØD 19 SEPTEMBER 1710" width="900" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:6px">
@@ -50,7 +50,7 @@
 </figure>
 
 <h2 id="mission">Mission</h2>
-<p>Open tools for simulating spacetime on hardware anyone can buy, verified to the last bit, and used to answer concrete questions about gravity. The work has four parts, each building on the one before, and follows current research, not only established methods.</p>
+<p>We build open tools for simulating spacetime on hardware anyone can buy, verify them to the last bit, and use them to answer concrete questions about gravity. Our work has four parts, each building on the one before, and we follow current research, not only established methods.</p>
 <div class="cards two">
 	<div class="card"><h3>1. Tensor calculus and differentiation</h3><p>Coordinate-independent mathematics: tensors, curvature, and exact derivatives by automatic differentiation. Released as <a href="https://crates.io/crates/numerical-relativity-tensor">numerical-relativity-tensor</a>.</p></div>
 	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>Evolution of Einstein&rsquo;s equations with matter: black holes, neutron stars and fields, mesh refinement, horizons and gravitational waves. Released as <a href="software.html">Roemer</a>, the crates <code>numerical-relativity</code>; what comes next is on the <a href="roadmap.html">roadmap</a>.</p></div>
@@ -59,8 +59,8 @@
 </div>
 
 <h3 id="hardware">Why commodity hardware</h3>
-<p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card does tens of trillions of operations per second and costs as much as a laptop. Building for such hardware from the start, and scaling out across ordinary machines when one is not enough, lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
-<p>GPU support is therefore a design choice, not an add-on: the same run file runs on the processor or the graphics card, and every GPU result is checked against the processor code to the last bit.</p>
+<p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card does tens of trillions of operations per second and costs as much as a laptop. We build for such hardware from the start, and scale out across ordinary machines when one is not enough. That lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
+<p>For us, GPU support is therefore a design choice, not an add-on: the same run file runs on the processor or the graphics card, and every GPU result is checked against the processor code to the last bit.</p>
 
 <h2 id="principles">Principles</h2>
 <div class="cards">
@@ -91,7 +91,7 @@
 <p>The project is led by <strong>Niels Christian Nielsen</strong>, together with the AI assistant <strong>Claude</strong> (Anthropic), working in Claude Code since March 2026.</p>
 <div class="cards two">
 	<div class="card"><h3>The author</h3><p>Conceived the project and its central question, sets the direction and the priorities, makes the scientific and design decisions, wrote the automatic-differentiation project the tensor library grew from, provides and runs the compute machines, and is responsible for the content.</p></div>
-	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and <!-- gen:fact:releases_published -->12<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->656<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->712<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
+	<div class="card"><h3>Claude</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, farm and analysis tools, and <!-- gen:fact:releases_published -->12<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->660<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->716<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. A second Claude model (Claude Fable) independently reviewed the analysis and the whole project; its findings and the responses are in the repository.</p></div>
 </div>
 <p>This division of labour is why the project moves as fast as it does: work that would have taken one person years took months. Every result can be reproduced from the repository, and the tests record what was checked.</p>
 
@@ -117,7 +117,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

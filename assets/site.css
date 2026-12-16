@@ -136,8 +136,19 @@ li { margin-bottom: .35rem; }
 
 @media (max-width: 860px) {
   .nav-wrap { flex-wrap: wrap; gap: .3rem; padding-top: .5rem; padding-bottom: .4rem; }
-  .site-nav { margin-left: 0; width: 100%; }
-  .brand span { display: none; }
+  /* the menu gets its own row and scrolls sideways: the right edge fades out to show that more follows,
+     and a spacer at the end lets the last item scroll clear of the fade; the company's name stays */
+  .site-nav {
+    margin-left: 0; width: 100%;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .site-nav::after { content: ""; flex: 0 0 2.5rem; }
+  .site-nav a { padding: .45rem .55rem; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: .8rem; letter-spacing: .03em; }
+  .brand img { height: 34px; }
 }
 
 /* ------------------------------------------------------------ hero (overview) */
@@ -153,6 +164,11 @@ li { margin-bottom: .35rem; }
 .hero h1 { color: #fff; font-size: 3rem; max-width: 18ch; }
 .hero .lead { font-size: 1.22rem; max-width: 46rem; color: #cfdbe5; }
 .hero .kicker { color: var(--orange-500); }
+/* Home: Roemer's mark beside the headline */
+.hero-title { display: flex; align-items: flex-start; gap: 1.1rem; }
+.hero-title img { flex: none; width: 64px; height: 64px; margin-top: .35rem; }
+.hero-title h1 { max-width: 20ch; }
+@media (max-width: 860px) { .hero-title img { width: 44px; height: 44px; margin-top: .25rem; } }
 .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
 .hero-logo { width: 300px; height: auto; }
 @media (max-width: 860px) {
@@ -197,6 +213,9 @@ li { margin-bottom: .35rem; }
 .page-head h1 { color: #fff; }
 .page-head .kicker { color: var(--orange-500); }
 .page-head .lead { font-size: 1.15rem; max-width: 46rem; color: #c3d1dd; margin: 0; }
+/* links on the dark heading bands: the lighter orange (6.2:1 on --navy-900; the darker one gives only 3.6:1) */
+.page-head a:not(.btn), .hero a:not(.btn) { color: var(--orange-500); }
+.page-head a:not(.btn):hover, .hero a:not(.btn):hover { color: #fff; }
 /* inline code on the dark heading bands: light text on a faint light tint, kept on one line */
 .page-head code, .hero code { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); color: #e8eef4; white-space: nowrap; }
 
@@ -566,3 +585,8 @@ figure.film video[poster$="waves2d.webp"] { aspect-ratio: 1 / 1; max-width: 560p
 
 /* the software's logo (Rømer) on the dark heading band of the Software page */
 .page-head .product-logo { display: block; margin: 0 0 1rem; max-width: 100%; height: auto; }
+
+/* folded sections (Roadmap: the released versions and the history) */
+details.fold { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1rem; background: var(--paper-soft); }
+details.fold > summary { cursor: pointer; font-weight: 700; color: var(--navy-800); }
+details.fold[open] > summary { margin-bottom: .8rem; }

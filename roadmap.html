@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=8d01ab965f">
+	<link rel="stylesheet" href="assets/site.css?v=4d39a79340">
 <!-- /gen:head -->
 </head>
 <body>
@@ -39,11 +39,29 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#versions">Versions</a></li><li><a href="#history">History</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#versions">Coming next</a></li><li><a href="#released">Released</a></li><li><a href="#history">History</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="versions">Versions</h2>
-<p>The releases so far and those planned, from a research code to general software: what each adds, the milestones it reaches (a milestone that spans several versions is listed with each), and the studies that show what it can do. The planned versions are preliminary, not a promise: their content and order stay open until they are released, and the studies may change as results come in. The item numbers refer to the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">work log</a>, which has the steps behind this table one by one.</p>
+<h2 id="versions">Coming next</h2>
+<p>The version under way and those planned: what each adds, the milestones it reaches (a milestone that spans several versions is listed with each), and the studies that show what it can do. The planned versions are preliminary, not a promise. Their content and order stay open until they are released, and the studies may change as results come in. The released versions are <a href="#released">below</a>. The item numbers refer to the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">work log</a>, which has the steps behind this table one by one.</p>
 <!-- gen:versions_plan -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>
+<tbody>
+<tr><td><strong>0.9</strong><br>Neutron-star mergers</td><td>Higher-order fluid numerics, piecewise-polytropic and tabulated equations of state, fluids on refined grids, binary neutron-star initial data from standard solvers, tracer particles. <small>(items 5d, 5e, 5f, 5g, 5l)</small></td><td>Tools</td><td>A binary neutron-star merger (Study 4, in progress).</td><td><span class="pill wip">In progress</span></td></tr>
+<tr><td><strong>0.10</strong><br>Magnetic fields and neutrinos</td><td>Magnetohydrodynamics with constrained transport, tabulated nuclear equations of state, neutrino leakage and M1 transport, initial data imported from FUKA, and out-of-core refinement trees so large merger runs fit one graphics card and an ordinary PC's memory. <small>(items 5c, 5h, tabulated EOS, FUKA import, out-of-core refinement)</small></td><td>Binary initial data, Fluid numerics, Magnetohydrodynamics, Neutrino transport</td><td>A magnetised merger remnant; neutrino-driven winds</td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><strong>0.11</strong><br>Fundamental fields, the generalized harmonic formulation and beyond general relativity</td><td>Complex scalar fields and boson stars (equilibrium, stability, collisions), Proca stars, the generalized harmonic formulation with black-hole excision, scalar&ndash;Gauss&ndash;Bonnet gravity in the full theory (modified harmonic gauge), expanding cosmological backgrounds. <small>(items 5i, 5j, 5k, 7g, 7b, 2n)</small></td><td>Fundamental fields, Modified gravity, Cosmology</td><td>Scalar-induced gravitational waves; boson stars; a binary black hole in the generalized harmonic formulation</td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><strong>0.12</strong><br>Waveforms at null infinity</td><td>Cauchy-characteristic extraction and matching, hyperboloidal slices with moving excision, superradiance of scalar and vector fields around rotating black holes. <small>(items 2m, 2o, 7j, 5j)</small></td><td>Waveforms at null infinity</td><td>Superradiance; gravitational-wave memory; long ringdowns and tails</td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><strong>1.0</strong><br>Scale and new methods</td><td>Several GPUs and machines in one run, task-based parallelism with load balancing, a discontinuous Galerkin discretisation, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries. <small>(items 4a, 4b, 4c, 3y-6, 7e, 7a, 7c, 6x-g)</small></td><td>Several GPUs, High-order methods, Formulations and boundaries, Scaling, Study plugins</td><td>Long binary waveforms; a survey across volunteer machines</td><td><span class="pill todo">Planned</span></td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:versions_plan -->
+
+<h2 id="released">Released</h2>
+<details class="fold">
+<summary>The released versions, from 0.1 on: what each added</summary>
+<!-- gen:versions_released -->
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>
@@ -51,23 +69,22 @@
 <tr><td><strong>0.2</strong><br>Benchmarks and black holes</td><td>The &ldquo;Apples with Apples&rdquo; testbeds, puncture black holes with an apparent-horizon finder, fixed mesh refinement, CCZ4 and Z4cc beside Z4c, a built-in scalar field, run-file format 2. Patch releases 0.2.1 (newer GPUs) and 0.2.2 (links).</td><td>Standard benchmarks</td><td>The standard benchmarks; a single black hole and a head-on collision on refined grids.</td><td><span class="pill done">Released 12 Dec 2026</span></td></tr>
 <tr><td><strong>0.3</strong><br>Neutron stars and AMD GPUs</td><td>A relativistic perfect fluid coupled to Einstein&rsquo;s equations (Valencia formulation), TOV stars in run files, the HIP backend for AMD cards; tested bit for bit on rented data-centre GPUs.</td><td>AMD GPUs, Data-centre GPUs</td><td>The shock tube against the exact solution; a TOV star in equilibrium.</td><td><span class="pill done">Released 12 Dec 2026</span></td></tr>
 <tr><td><strong>0.4</strong><br>The fluid on the GPU</td><td>The perfect fluid on the GPU (CUDA and HIP), on a fixed spacetime and coupled to Z4c; stars evolved on the GPU from run files.</td><td></td><td>Stars on the GPU, bit for bit with the processor, on an AMD Instinct MI300X as well.</td><td><span class="pill done">Released 12 Dec 2026</span></td></tr>
-<tr><td><strong>0.5</strong><br>Black holes on the GPU</td><td>Mesh refinement on the GPU, boxes that follow the black holes, every run file on the GPU, the common-horizon search, the run farm <code>nr-farm</code>. <small>(items 6d)</small></td><td>Distributed computing</td><td>Collapse and migration of an unstable neutron star (under way); head-on collision of two black holes on the GPU.</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
-<tr><td><strong>0.6</strong><br>Orbiting binaries</td><td>One moving chain of boxes per black hole, an equal-mass binary through merger and ringdown, all &Psi;<sub>4</sub> modes with extrapolation and the strain, horizon spin and multipoles; tags to filter the studies by. <small>(items 2g, 2i, 2j, 2k, 3w-a, 3v-a, 6x-f, 6x-g, 7k, 7l)</small></td><td>Black holes, Waveforms, Horizon diagnostics</td><td>Ringdown of a black hole</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
-<tr><td><strong>0.7</strong><br>Precise initial data and speed</td><td>Spectral-accuracy binary initial data with momenta and spins, multigrid for the initial-data solves, refinement boxes moved on the GPU, cheaper horizon diagnostics, fused time steps, an integration test before each release, 3D and orbital-plane output with films. <small>(items 2l, 3v-b, 3v-e, 3v-f, 3v-d, 2g-b, 2g-c, 7h, 6r)</small></td><td>Performance</td><td>Unequal-mass and spinning binaries</td><td><span class="pill done">Released 14 Dec 2026</span></td></tr>
-<tr><td><strong>0.8</strong><br>Adaptive refinement and tools</td><td>Refinement by an error criterion and by tags set by users and matter models, a Python interface, duplicate-run verification across machines; a general elliptic solver for initial data (also on the GPU). <small>(items 3d, 7f, 7i, 3y-5, 7d, 3w-b, 3v-c)</small></td><td>Mesh refinement, Initial data solver</td><td>A black hole in a magnetic field; high-energy head-on collisions; collapse of a scalar field</td><td><span class="pill done">Released 14 Dec 2026</span></td></tr>
-<tr><td><strong>0.8.1</strong><br>BSSN</td><td>BSSN as a fourth formulation, for comparisons with published runs that used it. <small>(items 2g-b)</small></td><td></td><td></td><td><span class="pill done">Released 15 Dec 2026</span></td></tr>
+<tr><td><strong>0.5</strong><br>Black holes on the GPU</td><td>Mesh refinement on the GPU, boxes that follow the black holes, every run file on the GPU, the common-horizon search, the run farm <code>nr-farm</code>. <small>(items 6d)</small></td><td>Distributed computing</td><td>Collapse and migration of an unstable neutron star (Study 2); head-on collision of two black holes on the GPU.</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
+<tr><td><strong>0.6</strong><br>Orbiting binaries</td><td>One moving chain of boxes per black hole, an equal-mass binary through merger and ringdown, all &Psi;<sub>4</sub> modes with extrapolation and the strain, horizon spin and multipoles; tags to filter the studies by. <small>(items 2g, 2i, 2j, 2k, 3w-a, 3v-a, 6x-f, 6x-g, 7k, 7l)</small></td><td>Black holes, Waveforms, Horizon diagnostics</td><td>An orbiting black-hole binary against the catalogue (Study 3).</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
+<tr><td><strong>0.7</strong><br>Precise initial data and speed</td><td>Spectral-accuracy binary initial data with momenta and spins, multigrid for the initial-data solves, refinement boxes moved on the GPU, cheaper horizon diagnostics, fused time steps, an integration test before each release, 3D and orbital-plane output with films. <small>(items 2l, 3v-b, 3v-e, 3v-f, 3v-d, 2g-b, 2g-c, 7h, 6r)</small></td><td>Performance</td><td>The waveform of Study 3&rsquo;s binary converges to the catalogue.</td><td><span class="pill done">Released 14 Dec 2026</span></td></tr>
+<tr><td><strong>0.8</strong><br>Adaptive refinement and tools</td><td>Refinement by an error criterion and by tags set by users and matter models, a Python interface, duplicate-run verification across machines; a general elliptic solver for initial data (also on the GPU). <small>(items 3d, 7f, 7i, 3y-5, 7d, 3w-b, 3v-c)</small></td><td>Mesh refinement, Initial data solver</td><td>&ndash;</td><td><span class="pill done">Released 14 Dec 2026</span></td></tr>
+<tr><td><strong>0.8.1</strong><br>BSSN</td><td>BSSN as a fourth formulation, for comparisons with published runs that used it. <small>(items 2g-b)</small></td><td></td><td>&ndash;</td><td><span class="pill done">Released 15 Dec 2026</span></td></tr>
 <tr><td><strong>0.8.2</strong><br>The name</td><td>The software is named Roemer: descriptions and guide; the facade crate <code>roemer</code> and <code>import roemer</code> in Python. No change to the code.</td><td></td><td>&ndash;</td><td><span class="pill done">Released 15 Dec 2026</span></td></tr>
-<tr><td><strong>0.9</strong><br>Neutron-star mergers</td><td>Higher-order fluid numerics, piecewise-polytropic and tabulated equations of state, fluids on refined grids, binary neutron-star initial data from standard solvers, tracer particles. <small>(items 5d, 5e, 5f, 5g, 5l)</small></td><td>Tools</td><td></td><td><span class="pill wip">In progress</span></td></tr>
-<tr><td><strong>0.10</strong><br>Magnetic fields and neutrinos</td><td>Magnetohydrodynamics with constrained transport, tabulated nuclear equations of state, neutrino leakage and M1 transport, initial data imported from FUKA, and out-of-core refinement trees so large merger runs fit one graphics card and an ordinary PC's memory. <small>(items 5c, 5h, tabulated EOS, FUKA import, out-of-core refinement)</small></td><td>Binary initial data, Fluid numerics, Magnetohydrodynamics, Neutrino transport</td><td>A magnetised merger remnant; neutrino-driven winds</td><td><span class="pill todo">Planned</span></td></tr>
-<tr><td><strong>0.11</strong><br>Fundamental fields, the generalized harmonic formulation and beyond general relativity</td><td>Complex scalar fields and boson stars (equilibrium, stability, collisions), Proca stars, the generalized harmonic formulation with black-hole excision, scalar&ndash;Gauss&ndash;Bonnet gravity in the full theory (modified harmonic gauge), expanding cosmological backgrounds. <small>(items 5i, 5j, 5k, 7g, 7b, 2n)</small></td><td>Fundamental fields, Modified gravity, Cosmology</td><td>Scalar-induced gravitational waves in full general relativity (frontier); a head-on collision of two boson stars and a binary black hole in the generalized harmonic formulation against Z4c and SXS:BBH:1132 (benchmarks).</td><td><span class="pill todo">Planned</span></td></tr>
-<tr><td><strong>0.12</strong><br>Waveforms at null infinity</td><td>Cauchy-characteristic extraction and matching, hyperboloidal slices with moving excision, superradiance of scalar and vector fields around rotating black holes. <small>(items 2m, 2o, 7j, 5j)</small></td><td>Waveforms at null infinity</td><td>Gravitational-wave memory; long ringdowns and tails</td><td><span class="pill todo">Planned</span></td></tr>
-<tr><td><strong>1.0</strong><br>Scale and new methods</td><td>Several GPUs and machines in one run, task-based parallelism with load balancing, a discontinuous Galerkin discretisation, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries. <small>(items 4a, 4b, 4c, 3y-6, 7e, 7a, 7c, 6x-g)</small></td><td>Several GPUs, High-order methods, Formulations and boundaries, Scaling, Study plugins</td><td>Long binary waveforms; a survey across volunteer machines</td><td><span class="pill todo">Planned</span></td></tr>
 </tbody>
 </table>
 </div>
-<!-- /gen:versions_plan -->
+<!-- /gen:versions_released -->
+</details>
+<p>The notes of every release: <a href="releases.html">Releases</a>.</p>
 
 <h2 id="history">History</h2>
+<details class="fold">
+<summary>From the first website in 2021 to today</summary>
 <!-- gen:history -->
 <ul class="timeline">
 	<li><span class="when">February 2021 &mdash; Numerical Solution.</span> This website goes online, the home of the programme.</li>
@@ -98,6 +115,7 @@
 	<li><span class="when">15 December 2026 &mdash; software.</span> Version 0.8.2 released: the name Roemer on crates.io and PyPI.</li>
 </ul>
 <!-- /gen:history -->
+</details>
 		</div>
 	</div>
 </div>
@@ -120,7 +138,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

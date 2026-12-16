@@ -3,14 +3,14 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Numerical Solution — numerical relativity with GPU support</title>
-	<meta name="description" content="Open numerical-relativity software in Rust for black holes, neutron stars and gravitational waves, on processors and NVIDIA and AMD graphics cards, every GPU result verified to the last bit. Published on crates.io, with studies of concrete questions about spacetime.">
+	<title>Roemer: numerical relativity on hardware anyone can buy</title>
+	<meta name="description" content="Roemer: open numerical-relativity software in Rust for black holes, neutron stars and gravitational waves, on processors and NVIDIA and AMD graphics cards, every GPU result verified to the last bit. Published by Numerical Solution on crates.io and PyPI, with studies of concrete questions about spacetime.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=8d01ab965f">
+	<link rel="stylesheet" href="assets/site.css?v=4d39a79340">
 <!-- /gen:head -->
 </head>
 <body>
@@ -34,10 +34,10 @@
 	<div class="wrap hero-grid">
 		<div>
 			<div class="kicker">Open-source numerical relativity in Rust</div>
-			<h1>Numerical relativity on hardware anyone can buy</h1>
-			<p class="lead"><strong>Roemer</strong> is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves. It runs on the processor or on NVIDIA and AMD graphics cards, and every GPU result is checked against the processor code to the last bit. Studies done with it answer concrete questions about spacetime, and the roadmap leads towards the capabilities of the established codes and of the latest research.</p>
+			<div class="hero-title"><img src="img/roemer/roemer-mark-16.svg" alt="Roemer&rsquo;s mark: an R whose leg is a ray of light" width="64" height="64"><h1>Roemer: numerical relativity on hardware anyone can buy</h1></div>
+			<p class="lead"><a href="software.html"><strong>Roemer</strong></a> is open-source software in Rust that solves Einstein&rsquo;s equations for black holes, neutron stars and gravitational waves, on an ordinary processor or on an NVIDIA or AMD graphics card. Such simulations have mostly needed supercomputers, which few people can use; Roemer brings them to hardware anyone can buy, with every GPU result checked against the processor to the last bit.</p>
 			<div class="buttons">
-				<a class="btn btn-primary" href="software.html">Roemer &rarr;</a>
+				<a class="btn btn-primary" href="get-started.html">Get started &rarr;</a>
 				<a class="btn btn-ghost" href="https://crates.io/crates/numerical-relativity">On crates.io</a>
 				<a class="btn btn-ghost" href="https://github.com/ncnielsen/roemer">Code on GitHub</a>
 				<a class="btn btn-ghost" href="docs/index.html">Docs</a>
@@ -61,9 +61,9 @@
 		<h2>Spacetime, computed</h2>
 		<p class="section-intro">Pictures made from Roemer&rsquo;s own results, with the scripts in the repository, so anyone can make them from the published data.</p>
 		<div class="examples">
-			<figure><video autoplay muted loop playsinline preload="metadata" poster="img/r1/r1_closeup.webp" aria-label="Two black holes orbit and merge"><source src="img/r1/r1_closeup.mp4" type="video/mp4"><source src="img/r1/r1_closeup.webm" type="video/webm"></video>
+			<figure><video autoplay muted loop playsinline preload="metadata" poster="img/r1/r1_closeup_merger.webp" aria-label="Two black holes orbit and merge"><source src="img/r1/r1_closeup.mp4" type="video/mp4"><source src="img/r1/r1_closeup.webm" type="video/webm"></video>
 			<figcaption><strong>Two black holes merge.</strong> Two black holes of equal mass circle each other about twice and merge into one: the dark spheres are their horizons, the trails their recent paths. <a href="studies/orbiting-binary/index.html#seeing">Study 3</a></figcaption></figure>
-			<figure><video autoplay muted loop playsinline preload="metadata" poster="img/r1/r1_surface.webp" aria-label="Gravitational waves spiral outward from the merger"><source src="img/r1/r1_surface.mp4" type="video/mp4"><source src="img/r1/r1_surface.webm" type="video/webm"></video>
+			<figure><video autoplay muted loop playsinline preload="metadata" poster="img/r1/r1_surface_merger.webp" aria-label="Gravitational waves spiral outward from the merger"><source src="img/r1/r1_surface.mp4" type="video/mp4"><source src="img/r1/r1_surface.webm" type="video/webm"></video>
 			<figcaption><strong>&hellip; and send out gravitational waves.</strong> The waves from the same merger spiral outward at the speed of light, strongest at the moment of merger. <a href="studies/orbiting-binary/index.html#seeing">Study 3</a></figcaption></figure>
 		</div>
 	</div>
@@ -76,7 +76,7 @@
 		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.8.2<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
 		<!-- gen:features_cards -->
 <div class="cards three">
-			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Z4c, CCZ4 and Z4cc with the standard gauges, checked with all the community &ldquo;Apples with Apples&rdquo; tests; a linear partner isolates what is nonlinear.</p></div>
+			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in four standard forms: Z4c, CCZ4, Z4cc and BSSN, with the standard gauges. Checked with all the community &ldquo;Apples with Apples&rdquo; tests; a linear partner isolates what is nonlinear.</p></div>
 			<div class="card"><h3>Black holes and mesh refinement</h3><p>Punctures with momenta and spins, refinement boxes that follow each black hole and merge with it, horizons with spin and multipoles, and binaries through merger and ringdown.</p></div>
 			<div class="card"><h3>Neutron stars and matter</h3><p>A relativistic perfect fluid coupled to Einstein&rsquo;s equations: TOV stars, their oscillation, migration and collapse. Maxwell is built in; your own matter plugs in through a small interface.</p></div>
 			<div class="card"><h3>Waves and measurements</h3><p>Gravitational waves on extraction spheres with the radiated energy and angular momentum, ADM and Komar integrals, horizon masses, and the constraints.</p></div>
@@ -84,7 +84,6 @@
 			<div class="card"><h3>Reproducible runs</h3><p>Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and a run farm for many runs across machines.</p></div>
 		</div>
 <!-- /gen:features_cards -->
-	</div>
 	</div>
 </section>
 
@@ -94,7 +93,7 @@
 		<h2>Install and run</h2>
 <pre><code>cargo install nr-run
 nr-run run --out results my_run.toml</code></pre>
-		<p class="section-intro">Or add <code>numerical-relativity</code> to your own Rust project. The <a href="docs/index.html">user guide</a> starts with a first run; the Software pages list <a href="features.html">what it can and cannot do yet</a> and <a href="comparison.html">how it compares with the established codes</a>.</p>
+		<p class="section-intro">From Python: <code>pip install roemer</code>. Or add <code>numerical-relativity</code> to your own Rust project. Step by step: <a href="get-started.html">Get started</a>. The <a href="docs/index.html">user guide</a> starts with a first run; the Software pages list <a href="features.html">what it can and cannot do yet</a> and <a href="comparison.html">how it compares with the established codes</a>.</p>
 	</div>
 </section>
 
@@ -105,7 +104,7 @@ nr-run run --out results my_run.toml</code></pre>
 		<!-- gen:news_latest -->
 <ul class="log">
 			<li><strong>15 December 2026, release 0.8.2.</strong> Version 0.8.2 carries the new name: Roemer on crates.io, PyPI and docs.rs, the facade crate <code>roemer</code> (<code>cargo add roemer</code>) and <code>import roemer</code> in Python. The code is unchanged, every result bit for bit 0.8.1&rsquo;s. <a href="releases.html">Release notes &rarr;</a></li>
-			<li><strong>15 December 2026, the software gets a name: Roemer.</strong> The software is now called Roemer (Rømer in Danish), after Ole Rømer, who first measured the speed of light in 1676. The crates and the Python package keep their names, so nothing changes for users. <a href="about.html#name">About the name &rarr;</a></li>
+			<li><strong>15 December 2026, the software gets a name: Roemer.</strong> The software is now called Roemer (Rømer in Danish), after Ole Rømer, who showed in 1676 that light takes time to travel. The crates and the Python package keep their names, so nothing changes for users. <a href="about.html#name">About the name &rarr;</a></li>
 			<li><strong>15 December 2026, a neutron-star merger: an instability found and fixed.</strong> The 0.9 benchmark, two merging neutron stars, broke off after the merger: the lapse at the remnant&rsquo;s centre jittered and the jitter grew. The cause was too little numerical dissipation, five times less than the codes we compare with; with their setting the jitter stays flat. Three resolutions are now running, the finest on a rented H100. <a href="studies/neutron-star-merger/index.html">The study &rarr;</a></li>
 		</ul>
 <!-- /gen:news_latest -->
@@ -134,7 +133,7 @@ nr-run run --out results my_run.toml</code></pre>
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>Open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

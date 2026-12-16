@@ -1,5 +1,5 @@
 {
- "_about": "Verification page, one section per area (the same areas as the Features tab). 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Keep each item to what a test or a recorded run shows, with its source.",
+ "_about": "Verification page, one section per area (the same areas as the Features tab). 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. Keep each item to what a test or a recorded run shows, with its source.",
  "areas": [
   {
    "id": "blackholes",
@@ -8,62 +8,74 @@
     {
      "since": "0.2",
      "title": "Initial data",
-     "text": "Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures; the Komar angular momentum of a spinning puncture equals its spin to five digits."
+     "result": "Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures. The Komar angular momentum of a spinning puncture equals its spin to five digits.",
+     "expected": "Both constraints at 4th order; the puncture&rsquo;s spin"
     },
     {
      "since": "0.2",
      "title": "Horizon finder",
-     "text": "Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order."
+     "result": "Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order.",
+     "expected": "The exact mass"
     },
     {
      "since": "0.2",
      "title": "Mesh refinement",
-     "text": "A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order."
+     "result": "A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order.",
+     "expected": "A uniform fine grid"
     },
     {
      "since": "0.2",
      "title": "Single black hole",
-     "text": "Stable with the moving-puncture gauge on nested boxes; the error of the horizon mass up to t = 14M falls from 6.7&times;10<sup>&minus;4</sup> at M/8 to 6&times;10<sup>&minus;5</sup> at M/16, order 3.5. Later the mass drifts slowly (see the limits below)."
+     "result": "Stable with the moving-puncture gauge on nested boxes. The error of the horizon mass up to t = 14M falls from 6.7&times;10<sup>&minus;4</sup> at M/8 to 6&times;10<sup>&minus;5</sup> at M/16: order 3.5. Later the mass drifts slowly (see the limits below).",
+     "expected": "The exact mass"
     },
     {
      "since": "0.2",
      "title": "Head-on collision",
-     "text": "Two equal black holes from rest: the common horizon appears at t = 6M and settles to an irreducible mass of 0.9987; the radiated energy extrapolated to infinity, 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, gives 1 &minus; E<sub>rad</sub> = 0.9994. It is close to the 5.56&times;10<sup>&minus;4</sup> M published for a larger initial separation (Anninos et al. 1995), a plausibility check rather than a validation, because the starts differ."
+     "result": "Two equal black holes from rest. The common horizon appears at t = 6M and settles to an irreducible mass of 0.9987. The radiated energy, extrapolated to infinity, is 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, which gives 1 &minus; E<sub>rad</sub> = 0.9994.",
+     "expected": "5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation (Anninos et al. 1995). Close, but a plausibility check rather than a validation, because the starts differ."
     },
     {
      "since": "0.5",
      "title": "On the GPU",
-     "text": "Mesh refinement, boxes that follow the black holes and every observer give the processor&rsquo;s results bit for bit."
+     "result": "Mesh refinement, boxes that follow the black holes and every observer: bit for bit.",
+     "expected": "The processor&rsquo;s results"
     },
     {
      "since": "0.6",
      "title": "Two chains of boxes against one grid",
-     "text": "With one chain of refinement boxes per black hole, merged when they meet, the solution converges to a uniform fine grid at order 3.2."
+     "result": "One chain of refinement boxes per black hole, merged when they meet. The solution converges to a uniform fine grid at order 3.2.",
+     "expected": "A uniform fine grid"
     },
     {
      "since": "0.6",
      "title": "An orbiting binary",
-     "text": "The R1 binary of Brügmann et al. 2008 through merger and ringdown on the GPU at three resolutions: the final black hole's mass 0.9515 and spin 0.6875 against 0.9516 and 0.6864 in the SXS catalogue, converging; the mass balance closes to 0.1%; the merger comes about 7 M later than in the paper (open). See <a href=\"studies/orbiting-binary/results.html\">Study 3</a>."
+     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. The final black hole&rsquo;s mass is {{study3_mass}} and its spin {{study3_spin}}, converging. The mass balance closes to 0.1%. The merger comes {{study3_merger_delay}} later than in the paper (open). See <a href=\"studies/orbiting-binary/results.html\">Study 3</a>.",
+     "expected": "Mass {{study3_mass_sxs}} and spin {{study3_spin_sxs}} in the SXS catalogue; the paper&rsquo;s merger time"
     },
     {
      "since": "0.6",
      "title": "Initial data on refinement boxes",
-     "text": "Bowen&ndash;York data no longer depend on the boxes' sizes (difference 7&middot;10<sup>&minus;6</sup> between two box sizes, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6)."
+     "result": "Bowen&ndash;York data no longer depend on the boxes' sizes: the difference between two box sizes is 7&middot;10<sup>&minus;6</sup>, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6.",
+     "expected": "No dependence on the boxes"
     },
     {
      "since": "0.8",
      "title": "Initial data that solve the constraints",
-     "text": "The XCTS solver reproduces Schwarzschild in isotropic and in Kerr&ndash;Schild coordinates at 4th order (Kerr&ndash;Schild: orders 4.2&ndash;4.6) and a TOV star's conformal factor and lapse (order 3.1, limited by the kink of the density at the surface); the spectral solver converges exponentially (the R1 binary: 10<sup>&minus;10</sup> at its default resolution)."
+     "result": "The XCTS solver reproduces Schwarzschild in isotropic and in Kerr&ndash;Schild coordinates at 4th order (Kerr&ndash;Schild: orders 4.2&ndash;4.6). It reproduces a TOV star&rsquo;s conformal factor and lapse at order 3.1, limited by the kink of the density at the surface. The spectral solver converges exponentially (the R1 binary: 10<sup>&minus;10</sup> at its default resolution).",
+     "expected": "The exact solutions"
     },
     {
      "since": "0.8",
      "title": "Adaptive refinement",
-     "text": "A run that regrids itself and is stopped and resumed equals the straight run bit for bit, on the processor and on the GPU."
+     "result": "A run that regrids itself and is stopped and resumed equals the straight run bit for bit, on the processor and on the GPU.",
+     "expected": "The straight run"
     },
     {
      "since": "0.8.1",
      "title": "BSSN beside Z4c",
-     "text": "The BSSN right-hand side is checked against the ADM equations, and the GPU gives the processor's values bit for bit. With BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c; two resolutions are too few to show convergence."
+     "result": "The BSSN right-hand side is checked against the ADM equations, and the GPU gives the processor's values bit for bit. With BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c. Two resolutions are too few to show convergence.",
+     "expected": "The ADM equations; the processor&rsquo;s values; the merger time found with Z4c"
     }
    ]
   },
@@ -74,32 +86,38 @@
     {
      "since": "0.3",
      "title": "Shock tube",
-     "text": "The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller against its exact solution (shell velocity 0.719 on a coarse grid, exact 0.7139903); a flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>."
+     "result": "The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller: shell velocity 0.719 on a coarse grid. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>.",
+     "expected": "The exact solution: 0.7139903"
     },
     {
      "since": "0.3",
      "title": "A star in equilibrium",
-     "text": "With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>; coupled to Einstein&rsquo;s equations its drift to t = 20 falls from 3.2% to 1.8% and 1.24% as the grid is refined (below first order: the star&rsquo;s surface limits it)."
+     "result": "With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>. Coupled to Einstein&rsquo;s equations, its drift to t = 20 falls from 3.2% to 1.8% and 1.24% as the grid is refined: below first order, because the star&rsquo;s surface limits it.",
+     "expected": "A star at rest"
     },
     {
      "since": "0.3",
      "title": "Oscillation frequencies",
-     "text": "The radial F-mode, with the spacetime fixed and coupled, within 1% of the published mode calculations at the finest grids; CCZ4 agrees with Z4c."
+     "result": "The radial F-mode, with the spacetime fixed and coupled, is within 1% at the finest grids. CCZ4 agrees with Z4c.",
+     "expected": "The published mode calculations"
     },
     {
      "since": "0.4",
      "title": "On the GPU",
-     "text": "The fluid, alone or coupled to Z4c, gives the processor&rsquo;s results bit for bit on NVIDIA and AMD cards."
+     "result": "The fluid, alone or coupled to Z4c: bit for bit on NVIDIA and AMD cards.",
+     "expected": "The processor&rsquo;s results"
     },
     {
      "since": "0.1",
      "title": "Exact matter waves",
-     "text": "A scalar field written by a user through the <code>Matter</code> trait reproduces the exact spherical wave; Maxwell&rsquo;s plane waves converge at 4th order."
+     "result": "A scalar field written by a user through the <code>Matter</code> trait reproduces the exact spherical wave. Maxwell&rsquo;s plane waves converge at 4th order.",
+     "expected": "The exact solutions"
     },
     {
      "since": "0.8",
      "title": "An unstable star: collapse or migration",
-     "text": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone, as in Font et al. 2002 and Baiotti et al. 2005; the knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href=\"studies/unstable-star-collapse/\">Study 2</a>."
+     "result": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. The knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href=\"studies/unstable-star-collapse/\">Study 2</a>.",
+     "expected": "Both outcomes, as in Font et al. 2002 and Baiotti et al. 2005"
     }
    ]
   },
@@ -110,12 +128,14 @@
     {
      "since": "0.1",
      "title": "Exact waves",
-     "text": "Gravitational plane waves and the Teukolsky quadrupole wave converge at the scheme&rsquo;s 4th order; the constraint monitors converge at 4th order on exact data and detect real violations; the Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>."
+     "result": "Gravitational plane waves and the Teukolsky quadrupole wave converge at the scheme&rsquo;s 4th order. The constraint monitors converge at 4th order on exact data and detect real violations. The Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>.",
+     "expected": "The exact solutions"
     },
     {
      "since": "0.6",
      "title": "Waveforms at infinity",
-     "text": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity: the head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, against 5.56&times;10<sup>&minus;4</sup> M published for a larger initial separation."
+     "result": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity. The head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M.",
+     "expected": "5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation"
     }
    ]
   }
