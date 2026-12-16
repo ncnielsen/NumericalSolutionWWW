@@ -46,7 +46,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#plan">The plan</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#results">Compared</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#plan">The plan</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#film">The film</a></li><li><a href="#results">Compared</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>Two neutron stars of equal mass orbit each other about three times, merge, and form a hot, massive remnant that
@@ -100,6 +100,14 @@ so this is numerical error, most likely because the hole is only 2&ndash;5 grid 
 mass is quoted from it; the medium and fine runs will tell. The rest mass lost by t&nbsp;&asymp;&nbsp;3400 does not shrink with
 resolution (1.0, 1.0 and 1.4&nbsp;&times;&nbsp;10<sup>&minus;3</sup>); whether it leaves through the boundary or is removed by the
 fluid&rsquo;s resets is not yet separated. The comparison with the published runs is still to come.</p>
+
+<h2 id="film">The merger, filmed</h2>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/merger_film_poster.webp" aria-label="Two neutron stars orbit, merge and collapse to a black hole"><source src="img/merger_film.mp4" type="video/mp4"><source src="img/merger_film.webm" type="video/webm"></video>
+<figcaption><strong>Two neutron stars merge and collapse to a black hole</strong> (t = 0&ndash;3960, or 0&ndash;19.5&nbsp;ms; the orbital plane, 52 units or about 77&nbsp;km across; one unit of time is about 5 microseconds). The LORENE binary G2_I14vs14_D4R33_45km: two stars of 1.5 solar masses each, 45&nbsp;km apart. Roemer evolves the fluid together with Einstein&rsquo;s equations, at the medium resolution of the benchmark: finest spacing 0.25, about 370&nbsp;m. A frame is shown every 24 units (0.12&nbsp;ms), so the motion jumps a little near the merger.
+<em>Left:</em> the density of the stars&rsquo; matter, on a logarithmic scale; black is the near-vacuum around them. <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all).
+The stars orbit about three times, stretch towards each other, and touch at about 8&nbsp;ms. They merge into a single remnant that spins and throws out spiral arms of thinner matter. Its centre grows denser and its lapse falls as it slowly contracts.
+At t = 3424 (16.9&nbsp;ms) the software finds an apparent horizon, drawn as a white circle: the remnant has collapsed to a black hole. Inside it the software no longer evolves the matter (it cannot influence the outside), so the centre turns black on the left. Outside, a thin disc of matter remains: 0.055 of the rest mass by the end, against 3.25 at the start.
+This is one resolution only. The collapse time does not yet converge: 16.9&nbsp;ms here, 23.7&nbsp;ms in the coarse run, no collapse by 17.4&nbsp;ms in the fine run, and about 19&nbsp;ms in the published runs (Cook et al. 2023). The film ends at t = 3960 (19.5&nbsp;ms), where this run stopped because the fluid solver failed next to the horizon, a fault found and fixed for release 0.9 (see above). Rendered with <code>tools/render_merger_film.py</code> from <code>runs/bns_g2_45km_n96.toml</code>.</figcaption></figure>
 
 <h2 id="results">The inspiral and the merger, compared</h2>
 <p>From the three runs&rsquo; gravitational waves, extracted at r&nbsp;=&nbsp;400 (16 December 2026):</p>
