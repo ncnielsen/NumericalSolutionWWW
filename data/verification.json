@@ -37,8 +37,8 @@
     },
     {
      "since": "0.6",
-     "title": "Chains of boxes",
-     "text": "One chain of refinement boxes per black hole, merged when they meet; two boxes against a uniform grid converge at order 3.2."
+     "title": "Two chains of boxes against one grid",
+     "text": "With one chain of refinement boxes per black hole, merged when they meet, the solution converges to a uniform fine grid at order 3.2."
     },
     {
      "since": "0.6",
@@ -49,6 +49,21 @@
      "since": "0.6",
      "title": "Initial data on refinement boxes",
      "text": "Bowen&ndash;York data no longer depend on the boxes' sizes (difference 7&middot;10<sup>&minus;6</sup> between two box sizes, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6)."
+    },
+    {
+     "since": "0.8",
+     "title": "Initial data that solve the constraints",
+     "text": "The XCTS solver reproduces Schwarzschild in isotropic and in Kerr&ndash;Schild coordinates at 4th order (Kerr&ndash;Schild: orders 4.2&ndash;4.6) and a TOV star's conformal factor and lapse (order 3.1, limited by the kink of the density at the surface); the spectral solver converges exponentially (the R1 binary: 10<sup>&minus;10</sup> at its default resolution)."
+    },
+    {
+     "since": "0.8",
+     "title": "Adaptive refinement",
+     "text": "A run that regrids itself and is stopped and resumed equals the straight run bit for bit, on the processor and on the GPU."
+    },
+    {
+     "since": "0.8.1",
+     "title": "BSSN beside Z4c",
+     "text": "The BSSN right-hand side is checked against the ADM equations; with BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 converges with resolution, and the waveform converges to the SXS catalogue's (mismatch 8.5&middot;10<sup>&minus;4</sup> of the (2,2) mode at the finest resolution)."
     }
    ]
   },
@@ -78,8 +93,13 @@
     },
     {
      "since": "0.1",
-     "title": "Your own matter",
-     "text": "A user-written scalar field reproduces the exact spherical wave; Maxwell&rsquo;s plane waves converge at 4th order."
+     "title": "Exact matter waves",
+     "text": "A scalar field written by a user through the <code>Matter</code> trait reproduces the exact spherical wave; Maxwell&rsquo;s plane waves converge at 4th order."
+    },
+    {
+     "since": "0.8",
+     "title": "An unstable star: collapse or migration",
+     "text": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone, as in Font et al. 2002 and Baiotti et al. 2005; the knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href=\"studies/unstable-star-collapse/\">Study 2</a>."
     }
    ]
   },
