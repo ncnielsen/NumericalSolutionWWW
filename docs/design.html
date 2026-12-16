@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.0, chapter 12 of 19</div>
+		<div class="kicker">User guide for 0.9.1, chapter 12 of 19</div>
 		<h1>Design</h1>
 	</div>
 </section>
@@ -49,30 +49,24 @@ that expresses them shouldn’t either. Tensors have exactly this property: a te
 holds in one coordinate system holds in all of them. For most problems this is a convenience.
 For Einstein’s equations it is a necessity, because the geometry itself changes as the
 simulation runs, and no single fixed coordinate system can describe it.</p>
-<p>That’s why the software starts from tensors. The crate <code>numerical-relativity-tensor</code> provides tensors of
-general rank, together with the
-operations of differential geometry:</p>
+<p>That’s why the software started from tensors. Its first generation, the crate <code>numerical-relativity-tensor</code> (archived in
+0.10: branch <code>archive/tensor-core</code>), provided tensors of general rank, together with the operations of differential
+geometry:</p>
 <ul>
 <li>the metric and its inverse;</li>
 <li>raising and lowering indices, and contraction;</li>
 <li>Christoffel symbols and covariant derivatives;</li>
 <li>the Riemann, Ricci and Einstein tensors.</li>
 </ul>
-<p>It is tested against exact solutions such as the Schwarzschild black hole.</p>
+<p>It was tested against exact solutions such as the Schwarzschild black hole. Today’s evolution works in the 3+1 form
+(Z4c, BSSN) and computes the same geometry component by component inside its right-hand sides, on the processor and the
+GPU; nothing in Roemer uses the general tensor crate any more.</p>
 <h2 id="derivatives"><a class="header" href="#derivatives">Derivatives</a></h2>
-<p>Every simulation is built on derivatives, and the software uses two different tools for them, each where
-it belongs.</p>
-<p><strong>Automatic differentiation for formulas.</strong> When a quantity is given by an exact formula, the
-tensor crate can differentiate it automatically. Any expression is broken into basic operations
-whose derivatives are known exactly, and the chain rule combines them. There is no approximation
-error, only floating-point rounding.</p>
-<p>This went through one change of approach. The project began with its own automatic adjoint differentiation
-library, which recorded
-expressions at run time. It now uses <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates
-compiled code inside the LLVM compiler: ordinary Rust functions on plain 64-bit numbers become
-differentiable at full compiled speed, with no wrapper types and no run-time bookkeeping.
-Enzyme needs nightly Rust, so it is the optional <code>autodiff</code> feature; on stable Rust the crate
-uses 4th-order finite differences (<code>jacobian_fd4</code>).</p>
+<p>Every simulation is built on derivatives.</p>
+<p><strong>Automatic differentiation, in the first generation.</strong> The archived tensor crate differentiated exact formulas
+automatically: first with the project’s own automatic adjoint differentiation library, which recorded expressions at run
+time, later with <a href="https://enzyme.mit.edu">Enzyme</a>, which differentiates compiled code inside the LLVM compiler (nightly
+Rust). Today’s evolution doesn’t need it: its derivatives are of fields on a grid.</p>
 <p><strong>Finite differences for grid fields.</strong> In a simulation, fields are known only at grid points,
 not as formulas, so spatial derivatives are approximated from neighbouring values with 4th-order
 stencils. Automated convergence tests check their accuracy: halving the grid spacing must reduce
@@ -115,7 +109,6 @@ domain and by fixed-frequency integration;</li>
 numerical-relativity-gpu       GPU backend, CUDA and HIP (kernels compiled at run time), out-of-core
 numerical-relativity-cluster   `roemer cluster`: many run files across machines (a coordinator and workers over SSH)
 numerical-relativity           grids, Z4c, matter, initial data, measurements, Simulation
-numerical-relativity-tensor    tensor algebra and curvature (independent)
 studies/&lt;name&gt;                 studies, each its own crate on top of the software (an Extension if it has its own run files)
 </code></pre>
 <p>Inside, the central idea is that a simulation is an <strong>Evolver</strong> (a system on a backend: CPU or GPU, in-core or out-of-core,

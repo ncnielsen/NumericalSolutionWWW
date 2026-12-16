@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.0, chapter 1 of 19</div>
+		<div class="kicker">User guide for 0.9.1, chapter 1 of 19</div>
 		<h1>Installation</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-program">The program</a></li><li><a href="#the-libraries">The libraries</a></li><li><a href="#gpu-requirements">GPU requirements</a></li><li><a href="#nightly-parts-optional">Nightly parts (optional)</a></li><li><a href="#from-source">From source</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-program">The program</a></li><li><a href="#the-libraries">The libraries</a></li><li><a href="#gpu-requirements">GPU requirements</a></li><li><a href="#from-source">From source</a></li></ol></aside>
 		<div class="content prose guide">
 <p>There are two ways in: the <code>roemer</code> program, if you want to run simulations from run files, and the
 libraries, if you want to call the software from your own Rust code. If you’re not sure, start with the program.
@@ -86,16 +86,6 @@ only slabs.</li>
 </ul>
 </li>
 </ul>
-<h2 id="nightly-parts-optional"><a class="header" href="#nightly-parts-optional">Nightly parts (optional)</a></h2>
-<p>Everything builds on stable Rust, so you can skip this section unless you need one of the two things that
-require nightly Rust with <a href="https://enzyme.mit.edu">Enzyme</a> (automatic differentiation):</p>
-<ul>
-<li>the <code>autodiff</code> feature of <code>numerical-relativity-tensor</code> (exact metric derivatives
-instead of 4th-order finite differences);</li>
-<li>the unpublished <code>legacy</code> crate in the repository (the earlier ADM evolution).</li>
-</ul>
-<pre><code class="language-sh">RUSTFLAGS="-Zautodiff=Enable" cargo +nightly test -p numerical-relativity-tensor --features autodiff
-</code></pre>
 <h2 id="from-source"><a class="header" href="#from-source">From source</a></h2>
 <p>If you’d rather build from the repository, to run the tests or work on the code itself:</p>
 <pre><code class="language-sh">git clone https://github.com/ncnielsen/roemer
