@@ -70,20 +70,20 @@
  },
  {
   "area": "Running",
-  "since": "0.1; HDF5 0.2; run farm 0.5; 3D output 0.7; Python 0.8",
-  "now": "TOML run files and the <code>nr-run</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into films; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results; farm runs verified by duplicates on different machines.",
+  "since": "0.1; HDF5 0.2; several machines 0.5; 3D output 0.7; Python 0.8; the program roemer 0.9",
+  "now": "TOML run files and the <code>roemer</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; the run farm <code>nr-farm</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into films; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results; farm runs verified by duplicates on different machines.",
   "next": "Building simulations from Python.",
   "short": "",
   "card": {
    "title": "Reproducible runs",
-   "text": "Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and a run farm for many runs across machines."
+   "text": "Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and <code>roemer cluster</code> for many runs across machines."
   }
  },
  {
   "area": "Extending it",
-  "since": "0.1; study plugins 0.6",
-  "now": "Your own matter through the <code>Matter</code> trait, on the processor and the GPU; your own study as a plugin for <code>nr-run</code> (its run files, runner and measurements, compiled in only when wanted); the whole software as a Rust library.",
-  "next": "Extensions (as plugins are called from 0.9) that add initial data, sources and observers to the general run files.",
-  "short": "Your own matter, study plugins, Roemer as a library"
+  "since": "0.1; extensions 0.6 (study plugins until 0.9)",
+  "now": "Your own matter through the <code>Matter</code> trait, on the processor and the GPU; your own study as an extension of <code>roemer</code> (its run files, runner and measurements, compiled in only when wanted); the whole software as a Rust library.",
+  "next": "Extensions that add pieces (initial data, sources, observers) to the general run files (1.0).",
+  "short": "Your own matter, extensions, Roemer as a library"
  }
 ]
