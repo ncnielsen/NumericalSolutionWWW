@@ -13,7 +13,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
-CRATES = {"tests_tensor": "numerical-relativity-tensor", "tests_core": "numerical-relativity", "tests_gpu": "numerical-relativity-gpu", "tests_study": "numerical-relativity-pump"}
+CRATES = {"tests_core": "numerical-relativity", "tests_gpu": "numerical-relativity-gpu", "tests_study": "numerical-relativity-pump"}
 
 path = os.path.join(ROOT, "data", "facts.json")
 facts = json.load(open(path)) if os.path.exists(path) else {}
@@ -35,7 +35,7 @@ if "--tests" in sys.argv:
 # kernels (.cu) outside test code. Tests: non-blank lines in test modules (#[cfg(test)] mod …), tests.rs files and the
 # crates' tests/ folders. Documentation: comment lines in the code (/// //! //) and the guide's Markdown. Blank lines
 # are not counted.
-STAT_CRATES = [("tensor-core", "numerical-relativity-tensor"), ("solver", "numerical-relativity"), ("gpu", "numerical-relativity-gpu"),
+STAT_CRATES = [("solver", "numerical-relativity"), ("gpu", "numerical-relativity-gpu"),
                ("roemer", "roemer"), ("cluster", "numerical-relativity-cluster"), ("studies/spacetime-pumping", "numerical-relativity-pump")]
 
 

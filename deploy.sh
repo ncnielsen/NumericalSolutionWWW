@@ -15,7 +15,7 @@ python3 -I build/build.py
 #   git -C ../tensor branch -f guide-release vX.Y.Z   (after merging any fixes on it into main)
 GUIDE=../tensor-guide
 [ -d "$GUIDE" ] || git -C ../tensor worktree add "$PWD/$GUIDE" guide-release
-TAG=$(git -C ../tensor describe --tags --abbrev=0 main)
+TAG=$(git -C ../tensor describe --tags --abbrev=0 --match 'v*' main)
 git -C "$GUIDE" merge-base --is-ancestor "$TAG" HEAD || { echo "the guide branch is older than $TAG: move guide-release to it"; exit 1; }
 (cd "$GUIDE/docs/guide" && ~/.cargo/bin/mdbook build >/dev/null 2>&1 && python3 -I "$SITE/../tensor/docs/guide/site_build.py" book "$SITE" "$PWD")
 python3 -I build/build.py --check
