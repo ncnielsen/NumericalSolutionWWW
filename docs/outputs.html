@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.1, chapter 4 of 19</div>
+		<div class="kicker">User guide for 0.9.2, chapter 4 of 19</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#namerun-and-nameprovenancetxt">&lt;name&gt;.run and &lt;name&gt;.provenance.txt</a></li><li><a href="#3d-output-and-films-the-fields-observer">3D output and films: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#namerun-and-nameprovenancetxt">&lt;name&gt;.run and &lt;name&gt;.provenance.txt</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#3d-output-and-films-the-fields-observer">3D output and films: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, the summaries of radiated energy and angular momentum, and a record of exactly what ran. This
@@ -91,10 +91,38 @@ cut-off frequency ω₀ and radius:</p>
 <ul>
 <li><code>&lt;name&gt;.run</code> is the run file as read, with every value explicit.</li>
 <li><code>&lt;name&gt;.provenance.txt</code> records the program version, the git commit it was built from
-(<code>-modified</code> if the source had uncommitted changes) and the run file.</li>
+(<code>-modified</code> if the source had uncommitted changes) and the run file.
+The HDF5 outputs of format-2 runs keep the same in their attributes <code>version</code> and <code>git_commit</code>. A program built
+from a copy without git (a rented machine) does not know its commit: build it with <code>ROEMER_GIT_COMMIT=&lt;commit&gt;</code>
+set (since 0.9.1), else <code>git_commit</code> is “unknown” and <code>roemer run</code> warns when the run starts.</li>
 </ul>
 <p>Every file is written atomically: it is complete or absent, never half-written, so a run that’s interrupted
 never leaves you a truncated file.</p>
+<h2 id="the-rest-mass-budget-the-fluid_interventions-series"><a class="header" href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the <code>fluid_interventions</code> series</a></h2>
+<p><em>Since release 0.9.1.</em> A star run on refined levels with a <code>fluid</code> observer writes, at each of that observer’s
+outputs, one row of the series <code>fluid_interventions</code> in its HDF5 file: what changed the rest mass in the interval
+since the row before (the first row: zeros). The terms are explained in <a href="fluids.html">Neutron stars</a>, “Interventions”.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Column</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>t</code></td><td>Time</td></tr>
+<tr><td><code>rest_mass</code></td><td>The rest mass Σ D h³ over the composite grid (the <code>fluid</code> observer’s <code>rest_mass</code>)</td></tr>
+<tr><td><code>change</code></td><td>Its change since the row before</td></tr>
+<tr><td><code>outflow</code></td><td>Rest mass that left through the faces of level 0’s active region (negative: entered)</td></tr>
+<tr><td><code>regrid</code></td><td>Rest mass added when boxes moved, merged or were rebuilt</td></tr>
+<tr><td><code>&lt;path&gt;_cells</code></td><td>Cells where the path acted, for each path: <code>covered</code>, <code>strong_field</code>, <code>excised</code>, <code>tau_nonpositive</code>, <code>reset_below</code>, <code>cold</code>, <code>cold_collapsed</code>, <code>momentum_cap</code>, <code>floor</code></td></tr>
+<tr><td><code>&lt;path&gt;_mass</code></td><td>Rest mass the path added (negative: removed); zero for <code>covered</code>, <code>cold</code>, <code>cold_collapsed</code> and <code>momentum_cap</code></td></tr>
+<tr><td><code>zero_fluxes</code></td><td>Face fluxes set to zero (not finite), counted at every Runge–Kutta stage</td></tr>
+<tr><td><code>remainder</code></td><td><code>change</code> − (−<code>outflow</code> + Σ <code>&lt;path&gt;_mass</code> + <code>regrid</code>): round-off, unless something is not accounted for</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>At the end the attribute <code>fluid_interventions</code> sums up the whole run (cells and rest mass per path, the outflow, the
+regrids, the zeroed fluxes and where the first one was), and the log has the same line. While the run goes on, the
+attribute <code>fluid_budget_pending</code> holds the counters of the last checkpoint, for a resume.</p>
 <h2 id="3d-output-and-films-the-fields-observer"><a class="header" href="#3d-output-and-films-the-fields-observer">3D output and films: the <code>fields</code> observer</a></h2>
 <p>Numbers tell you what happened; pictures let you see it. A <code>fields</code> observer in a
 <a href="run-files.html#format-2">format-2 run file</a> writes chosen fields on the grid, every refinement box, at regular
