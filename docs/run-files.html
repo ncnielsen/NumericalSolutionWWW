@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.2, chapter 3 of 19</div>
+		<div class="kicker">User guide for 0.9.3, chapter 3 of 19</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
@@ -261,6 +261,7 @@ reset_below = 1e-6       # failed recoveries below this density become atmospher
 cold_below = 1e-4        # ... below this one take the cold recovery (default 1e6 rho_atm)
 pressure_floor = 1e-22   # the recovery's lowest pressure (default 1e-16)
 profile = { r0 = 60.0, power = 3 }   # a floor falling off beyond r0 (default: none)
+failed_recovery = "atmosphere"       # below reset_below: "atmosphere" (default) or "keep_density" (D kept; 0.9.3)
 </code></pre>
 <p><code>[fluid]</code> and <code>[fluid.atmosphere]</code> are new in release 0.9; <code>excision_lapse</code> was <code>[evolution] fluid_excision_lapse</code> in releases 0.7 and 0.8, a name that is still read (with a note) and gives the same run.
 Release 0.10 adds its tabulated nuclear equations of state as one more kind of <code>[fluid.eos]</code> and the magnetic
