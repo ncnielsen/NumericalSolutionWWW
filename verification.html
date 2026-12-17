@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Verification — Numerical Solution</title>
-	<meta name="description" content="How the numerical-relativity software is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, independent reviews, and the known failures.">
+	<meta name="description" content="How the numerical-relativity software is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, reviews, and the known failures.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
@@ -34,12 +34,12 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>How the code is checked</h1>
-		<p class="lead">A new numerical-relativity code is worth using only if its results can be trusted. This page collects the evidence, area by area as on the <a href="features.html">Features</a> tab. What the software does is listed there; here is how we know it works: automated tests, the community benchmarks compared with published results, black holes, neutron stars, waves, the test before every release, bit-for-bit agreement between processor and GPU, independent reviews, and what does not work.</p>
+		<p class="lead">A new numerical-relativity code is worth using only if its results can be trusted. This page collects the evidence, area by area as on the <a href="features.html">Features</a> tab. What the software does is listed there; here is how we know it works: automated tests, the community benchmarks compared with published results, black holes, neutron stars, waves, the test before every release, bit-for-bit agreement between processor and GPU, reviews, and what does not work.</p>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#benchmarks">Spacetime: the standard benchmarks</a></li><li><a href="#blackholes">Black holes and mesh refinement</a></li><li><a href="#stars">Neutron stars and matter</a></li><li><a href="#waves">Waves and measurements</a></li><li><a href="#release-test">Before every release</a></li><li><a href="#gpu">GPUs: bit for bit</a></li><li><a href="#reviews">Independent reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#benchmarks">Spacetime: the standard benchmarks</a></li><li><a href="#blackholes">Black holes and mesh refinement</a></li><li><a href="#stars">Neutron stars and matter</a></li><li><a href="#waves">Waves and measurements</a></li><li><a href="#release-test">Before every release</a></li><li><a href="#gpu">GPUs: bit for bit</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tests">Automated tests</h2>
 <p><!-- gen:fact:tests_total -->307<!-- /gen:fact:tests_total --> tests (ignored slow tests included) are listed by <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the cluster tool and the studies&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
@@ -124,8 +124,8 @@
 <p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: in-core, with the low-storage integrator, and out-of-core beyond the card's memory. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
 <p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models: see <a href="gpus.html">Supported GPUs</a>.</p>
 
-<h2 id="reviews">Independent reviews</h2>
-<p>Its findings, and what was done about each, are in the repository: <a href="https://github.com/ncnielsen/roemer/blob/main/REVIEW_fable.md">analysis review</a>, <a href="https://github.com/ncnielsen/roemer/blob/main/REVIEW_project_fable.md">project review</a>. Among them: a sign error in the spin-weighted harmonics (fixed and tested), a constraint monitor that was missing (added), and checkpoints that could resume under a different configuration (now refused). A review by human experts is welcome; see <a href="about.html#contact">contact</a>.</p>
+<h2 id="reviews">Reviews</h2>
+<p>The findings, and what was done about each, are in the repository: <a href="https://github.com/ncnielsen/roemer/blob/main/REVIEW_analysis_2026-12-10.md">analysis review</a>, <a href="https://github.com/ncnielsen/roemer/blob/main/REVIEW_project_2026-12-10.md">project review</a>. Among them: a sign error in the spin-weighted harmonics (fixed and tested), a constraint monitor that was missing (added), and checkpoints that could resume under a different configuration (now refused). A review by human experts is welcome; see <a href="about.html#contact">contact</a>.</p>
 
 <h2 id="limits">Known failures and limits</h2>
 <ul>
