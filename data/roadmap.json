@@ -164,7 +164,7 @@
   "step": "Binary initial data",
   "what": "Spectral-accuracy initial data for black-hole binaries with momenta and spins; import of binary neutron-star data from standard solvers.",
   "pill": "wip",
-  "status": "Spectral data (0.7), LORENE (0.9); FUKA for 0.10",
+  "status": "Spectral data (0.7), LORENE (0.9); FUKA in 0.10 (merged)",
   "versions": [
    "0.10"
   ]
@@ -173,7 +173,7 @@
   "step": "Fluid numerics",
   "what": "Higher-order reconstruction (PPM, WENO), the HLLC Riemann solver, piecewise-polytropic and tabulated nuclear equations of state, fluids on refined grids.",
   "pill": "wip",
-  "status": "Done for 0.9; tabulated EOS for 0.10",
+  "status": "Done for 0.9; tabulated EOS in 0.10 (merged)",
   "versions": [
    "0.10"
   ]
@@ -182,7 +182,7 @@
   "step": "Magnetohydrodynamics",
   "what": "Ideal general-relativistic magnetohydrodynamics with the standard tests.",
   "pill": "wip",
-  "status": "Done on a branch, for 0.10",
+  "status": "Merged for 0.10",
   "versions": [
    "0.10"
   ]
@@ -191,7 +191,7 @@
   "step": "Neutrino transport",
   "what": "A leakage scheme, then a two-moment (M1) scheme, for neutron-star mergers.",
   "pill": "wip",
-  "status": "Leakage done; M1 under way (0.10)",
+  "status": "Leakage and M1 merged for 0.10",
   "versions": [
    "0.10"
   ]
@@ -226,9 +226,10 @@
  {
   "step": "Fundamental fields",
   "what": "Complex scalar fields (boson stars, self-interaction) and massive vector fields as built-in matter, on the processor and the GPU.",
-  "pill": "todo",
-  "status": "Planned",
+  "pill": "wip",
+  "status": "Boson and Proca stars merged for 0.10; more in 0.11",
   "versions": [
+   "0.10",
    "0.11"
   ]
  },
@@ -261,10 +262,11 @@
  },
  {
   "step": "Extensions",
-  "what": "Each study's own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing Roemer. The spacetime-pumping study is the first extension. Next (1.0): extensions that add initial data, sources and observers to the general run files.",
+  "what": "Each study's own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing Roemer. The spacetime-pumping study is the first extension. Since 0.10 a registry lets extensions add initial data, sources and observers to the general run files; the rotating-light software is its first real user.",
   "pill": "done",
-  "status": "Done (0.6)",
+  "status": "Done (0.6); registry in 0.10",
   "versions": [
+   "0.10",
    "1.0"
   ]
  },
@@ -275,6 +277,15 @@
   "status": "3D output (0.7), Python (0.8); tracers in 0.9",
   "versions": [
    "0.9"
+  ]
+ },
+ {
+  "step": "Confining curvature",
+  "what": "Generic pieces for studies of curvature that confines waves: observers for a test gyroscope, the Weyl curvature at the centre, the energy in spherical shells and the torque on sources; several light pulses in one run; thin-shell and perturbed boson stars; conducting walls and prescribed currents for electromagnetic fields; a Teukolsky wave as initial data.",
+  "pill": "todo",
+  "status": "After 1.0 (versions open)",
+  "versions": [
+   "after 1.0"
   ]
  }
 ]
