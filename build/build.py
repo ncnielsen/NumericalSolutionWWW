@@ -71,7 +71,8 @@ def releases(limit=3):
     text = open(os.path.join(CODE, "CHANGELOG.md"), encoding="utf-8").read()
     items = []
     for m in re.finditer(r"^## \[([^\]]+)\](?: — (\S+))?\n\n(?!#)(.+?)\n\n", text, re.M | re.S):
-        ver, date, para = m.group(1), m.group(2), " ".join(m.group(3).split())
+        # the summary ends where a list starts, even without a blank line before it
+        ver, date, para = m.group(1), m.group(2), " ".join(re.split(r"\n\s*[-*] ", m.group(3))[0].split())
         if ver == "Unreleased" or not date or para.startswith("#"):
             continue
         items.append(f"<li><strong>{ver}, {date}:</strong> {md_inline(para)}</li>")
