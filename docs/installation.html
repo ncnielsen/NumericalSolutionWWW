@@ -60,8 +60,8 @@ GPU, see below.</p>
 </table></div>
 </div>
 <p>Everything else, including magnetic fields, neutrinos and neutron stars, needs no feature. <code>roemer extensions</code> lists what
-your installation has. To add an extension later, run the command again with all the features you want: the new
-program replaces the old one. The Python packages on PyPI come without the extensions
+your installation has. To add an extension later, run the command again with all the features you want: the
+program just built replaces the installed one. The Python packages on PyPI come without the extensions
 (<a href="python.html">Python</a>).</p>
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <p>To use the software from your own program, add it to your <code>Cargo.toml</code>:</p>
@@ -101,7 +101,7 @@ only slabs.</li>
 <h2 id="from-source"><a class="header" href="#from-source">From source</a></h2>
 <p>If you’d rather build from the repository, to run the tests or work on the code itself:</p>
 <pre><code class="language-sh">git clone https://github.com/ncnielsen/roemer
-cd tensor
+cd roemer
 cargo test --release            # GPU tests are skipped without a GPU
 cargo build --release -p roemer # the program: target/release/roemer
 </code></pre>

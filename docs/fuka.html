@@ -40,15 +40,15 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html" aria-current="page">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-origin">The origin</a></li><li><a href="#the-equation-of-state">The equation of state</a></li><li><a href="#building-fuka">Building FUKA</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></aside>
 		<div class="content prose guide">
-<p><em>Since release 0.10, on the processor and the GPU. The exporter, <code>tools/fuka-export</code>, builds against FUKA 3.0’s
-exporter-only library (a release candidate when 0.10 was made) and against FUKA 2.4.5. The frontier study’s coarse
+<p><em>On the processor and the GPU. The exporter, <code>tools/fuka-export</code>, builds against FUKA 3.0’s
+exporter-only library and against FUKA 2.4.5. The frontier study’s coarse
 run (<code>studies/frontier-bns</code>) starts from FUKA 3.0 data at resolution 11 with a nuclear table; that run missed two of
-its five criteria (see <a href="validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>).</em></p>
+its five criteria (see <a href="validation.html#known-limitations-of-release-010">The magnetised merger</a>).</em></p>
 <p><a href="https://github.com/FUKA-ID/fuka">FUKA</a> (Frankfurt University/KADATH; Papenfort, Tootle, Grandclément, Most and
 Rezzolla 2021, <a href="https://arxiv.org/abs/2103.09911">arXiv:2103.09911</a>) computes initial data for binaries of neutron
 stars and black holes. It solves the extended conformal thin-sandwich equations with the KADATH spectral library.
 Unlike LORENE’s published binaries, FUKA makes the data you ask for: any masses, spins, separation, and an
-equation of state from a polytrope up to a stellarcollapse.org table. The 0.10 frontier study (Wen et al. 2026,
+equation of state from a polytrope up to a stellarcollapse.org table. The frontier study (Wen et al. 2026,
 model 0000: 1.35 + 1.35 M☉, 45 km, the APRLDP table at T = 0.01 MeV in β-equilibrium) starts from FUKA data.</p>
 <p>The import works exactly like <a href="lorene.html">LORENE’s</a>, with FUKA’s exporter in LORENE’s place.</p>
 <h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
@@ -238,9 +238,9 @@ exporter (<code>fuka::tests::reads_a_synthetic_fuka_binary</code>). A binary off
 <code>comy</code> = 0.7, <code>com</code> = 0.4) is found at the run file’s centres, its centres map onto Kadath’s x axis and its origin
 onto Kadath’s (−com, comy); the same header stated as 2.x is refused, and a 2.4.5-format file with 2.x’s centres is
 read (<code>fuka::tests::fuka_origin_follows_the_exporter_version</code>). On the GPU (emulated without a card) the same binary with
-chains that follow the stars equals the processor bit for bit, straight and resumed (GR32). The import was first
-written with a synthetic stellarcollapse table: there the comparison found 10⁻¹⁴ in the pressure and nothing in ε
-and Y_e, a <code>T_beta</code> different from the cold slice was refused, and the run matched <code>kind = "stars"</code> with the table
+chains that follow the stars equals the processor bit for bit, straight and resumed (GR32). With a synthetic
+stellarcollapse table the comparison finds 10⁻¹⁴ in the pressure and nothing in ε
+and Y_e, a <code>T_beta</code> different from the cold slice is refused, and the run matches <code>kind = "stars"</code> with the table
 to 2 × 10⁻¹⁴.</p>
 <p>The first real FUKA data (16 December 2026): our own FUKA Γ = 2 binary (the benchmark’s, resolution 9), exported to
 the coarse benchmark grid’s 7.8 M points and compared at t = 0 with LORENE’s binary on the same grid: rest mass

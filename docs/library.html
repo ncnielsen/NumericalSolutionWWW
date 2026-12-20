@@ -69,7 +69,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
     Ok(())
 }</code></pre>
 <h2 id="where-things-are"><a class="header" href="#where-things-are">Where things are</a></h2>
-<p>Since 0.10 the library is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
+<p>The library is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
 <code>eos::Eos</code>, <code>runfile::parse</code>) are relative to their group:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -77,7 +77,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 <tr><th>Module</th><th>What is in it</th></tr>
 </thead>
 <tbody>
-<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code>; since 0.11 <code>gh</code> (generalized harmonic, excision), <code>sgb</code> (scalar–Gauss–Bonnet), <code>cosmology</code></td></tr>
+<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code>, <code>gh</code> (generalized harmonic, excision), <code>sgb</code> (scalar–Gauss–Bonnet), <code>cosmology</code></td></tr>
 <tr><td><code>mesh</code></td><td><code>refinement_tree</code> (boxes, moving boxes, <code>adaptive</code> regridding), <code>refinement</code></td></tr>
 <tr><td><code>hydro</code></td><td><code>fluid3d</code>, <code>fluid_cells</code>, <code>fluid_tree</code>, <code>fluid_options</code>, <code>fluid_scheme</code>, <code>eos</code>, <code>mhd</code>, <code>neutrinos</code>, <code>m1</code>, <code>tracers</code>, <code>fluid_budget</code>, <code>failure</code>, <code>fluid</code></td></tr>
 <tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code></td></tr>
@@ -93,12 +93,6 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 let params = Z4cParams::default().with_gauge(Gauge { lapse: Lapse::Harmonic, shift: Shift::Frozen });
 let grid = Z4cGrid::new(17, 0.5, Z4cBoundary::Sommerfeld);
 </code></pre>
-<p>The paths of 0.9 (<code>numerical_relativity::z4c_grid::Z4cGrid</code>, <code>numerical_relativity::runfile::parse</code>) are gone since
-0.11: put the module’s group in front. Six names that clashed were renamed in 0.10, and the old ones are gone too: the
-refinement criterion is <code>refinement_tree::RefineCriterion</code>, the tracers’ <code>UnboundCriterion</code> and <code>TracerSample</code>,
-a point of imported LORENE or FUKA data <code>lorene::ImportedPoint</code>, a box’s move <code>refinement_tree::BoxMove</code> (the
-gauge’s <code>z4c::Shift</code> keeps its name), and a free-data function of XCTS <code>xcts::ScalarFn</code> (the matter
-<code>matter::ScalarField</code> keeps its name).</p>
 <h2 id="parameters-of-the-einstein-evolution"><a class="header" href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></h2>
 <p><code>z4c::Z4cParams</code> holds what the right-hand side needs besides the state: the <strong>formulation</strong> (<code>Formulation::Z4c</code>,
 the default, <code>Ccz4</code>, <code>Z4cc</code> or <code>Bssn</code>), the constraint <strong>damping</strong> (<code>Damping { kappa1, kappa2 }</code>, default 0.02 and
@@ -113,17 +107,17 @@ let ccz4 = Z4cParams::default().with_formulation(Formulation::Ccz4).with_damping
 let gauge_wave = Z4cParams::default().with_gauge(Gauge { lapse: Lapse::Harmonic, shift: Shift::Frozen });
 let slow_driver = Z4cParams::default().with_shift(Shift::gamma_driver(0.5));
 </code></pre>
-<p>Until 0.9 the gauge was five booleans (<code>evolve_lapse</code>, <code>harmonic</code>, <code>evolve_shift</code>, <code>harmonic_shift</code>,
-<code>driver_unit</code>) beside <code>kappa1</code>, <code>kappa2</code>, <code>eta</code> and <code>scheme</code>; <code>z4c::Scheme</code> is still there as a deprecated
-name of <code>Formulation</code>. Run files keep their meaning (format 3: <code>[gauge] lapse</code>, <code>shift</code>, <code>eta</code>; <code>[evolution] formulation</code>; <code>[evolution.damping] kappa1</code>, <code>kappa2</code>).</p>
+<p>In a run file these are <code>[gauge] lapse</code>, <code>shift</code>, <code>eta</code>, <code>[evolution] formulation</code> and <code>[evolution.damping] kappa1</code>,
+<code>kappa2</code>. <code>z4c::Scheme</code> is deprecated: use <code>Formulation</code>.</p>
 <h2 id="fluids"><a class="header" href="#fluids">Fluids</a></h2>
 <p>Every fluid is set up from one <code>fluid_options::FluidOptions</code>: the <strong>equation of state</strong> (<code>eos::Eos</code>: the Γ-law
 <code>eos::GammaLaw</code>, a piecewise polytrope with a thermal part <code>eos::Hybrid</code>, or a table <code>eos::Tabulated</code>), the
 <strong>atmosphere’s density</strong> ρ_atm and its <strong>treatment</strong> (<code>fluid3d::Atmosphere</code>: the reset threshold, the failed
 recovery’s fallbacks and <code>FailedRecovery</code>, a radial profile, the pressure floor), and the <strong>scheme</strong> at the faces
 (<code>fluid_scheme::FluidScheme</code>: reconstruction, Riemann solver, positivity limiter). <code>FluidOptions::new(eos, rho_atm)</code>
-leaves the atmosphere and the scheme at their defaults (those of the releases before 0.9: MC, HLLE, a failed
-recovery reset to the atmosphere), and the <code>with_*</code> methods change one part. The same options set up the point
+leaves the rest at the library’s defaults (MC, HLLE, a failed recovery reset to the atmosphere, the minmod
+prolongation on refined grids; a run file’s defaults differ in the last two: <code>"keep_density"</code> and <code>"mc"</code>), and the
+<code>with_*</code> methods change one part. The same options set up the point
 fluid of one level (<code>fluid3d::Fluid3d</code>), the cell fluid of a box (<code>fluid_cells::CellFluid</code>) and the refined fluid
 (<code>fluid_tree::FluidTree</code>, which also takes the spacetime’s parameters and whether it stays fixed):</p>
 <pre><code class="language-rust">use numerical_relativity::hydro::eos::GammaLaw;
@@ -158,11 +152,10 @@ assert_eq!(refined.options(), opts);
 </code></pre>
 <p>The magnetic field, the neutrino leakage and M1 radiation are switched on afterwards (<code>FluidTree::enable_mhd</code>,
 <code>enable_leakage</code>, <code>enable_m1</code>): they need the fluid already set up. In a run file the options are <code>[fluid]</code>
-(<code>eos</code>, <code>reconstruction</code>, <code>riemann</code>, <code>positivity</code>) and <code>[fluid.atmosphere]</code>, with ρ_atm in <code>[initial_data]</code>;
+(<code>eos</code>, <code>reconstruction</code>, <code>riemann</code>, <code>positivity</code>, <code>prolongation</code>) and <code>[fluid.atmosphere]</code> (<code>rho_atm</code> and the treatment);
 <code>runfile::EvolutionSpec::fluid_options(eos, rho_atm)</code> gives a run file’s.</p>
-<p>Until 0.9 the fluids had constructor ladders (<code>new</code>, <code>with_scheme</code>, <code>with_atmosphere</code>, up to nine positional
-arguments) and the Γ-law was <code>fluid::GammaLaw</code>; the <code>with_*</code> constructors and <code>fluid::GammaLaw</code> are still there
-as deprecated names.</p>
+<p>The constructors <code>with_scheme</code> and <code>with_atmosphere</code> of the fluids and <code>fluid::GammaLaw</code> are deprecated: use <code>new</code> with
+<code>FluidOptions</code>, and <code>eos::GammaLaw</code>.</p>
 <h2 id="evolvers"><a class="header" href="#evolvers">Evolvers</a></h2>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -211,12 +204,12 @@ numerical_relativity::run::simulation::remove_checkpoint(std::path::Path::new("r
 <p>A checkpoint is written atomically, and the previous one is kept as <code>.prev</code>. A state that
 has blown up (NaN or infinity) is never written. The one thing to get right is the order: remove the
 checkpoint only after your results are on disk. Then a kill at any moment loses nothing.</p>
-<p>Since 0.10, <code>Simulation</code> steps through the same run loop as the run-file runners (<code>numerical_relativity::run</code>: one
+<p><code>Simulation</code> steps through the same run loop as the run-file runners (<code>numerical_relativity::run</code>: one
 loop for every system, with observers and controllers), and its checkpoints are the same container: a short text
 header (your <code>config</code> text as the identity, the step reached, the lineage) and named sections (<code>grid.data</code>,
 <code>simulation.meta</code> with your <code>meta</code> numbers, one per observer), each with a checksum. A damaged checkpoint falls back
-to <code>.prev</code>. A checkpoint written by 0.9 still resumes; at that first resume it is copied to <code>&lt;path&gt;.v09</code>, because 0.9
-cannot read the new format.</p>
+to <code>.prev</code>. Checkpoints written by 0.9 resume too; at the first resume such a file is copied to
+<code>&lt;path&gt;.v09</code>.</p>
 <h3 id="run-files-from-rust"><a class="header" href="#run-files-from-rust">Run files from Rust</a></h3>
 <p><code>numerical_relativity::run::runner::run_with</code> runs a parsed run file as <code>roemer run</code> does. Its options are built from
 <code>RunOptions::default()</code> with setters (<code>checkpoint_minutes</code>, <code>stop_after_steps</code>, <code>branch_from</code>, <code>tagger</code>, <code>backend</code>, <code>registry</code>);
@@ -230,7 +223,7 @@ and the runner’s functions without one know the built-in pieces. See
 <a href="extensions.html#pieces-of-run-files-the-registry">Extending the software</a>.</p>
 <h2 id="errors"><a class="header" href="#errors">Errors</a></h2>
 <p>The public functions return <code>numerical_relativity::Result&lt;T&gt;</code>, whose error is one type, <code>numerical_relativity::Error</code>,
-with a variant for each kind of problem (since 0.10; before, most returned <code>Result&lt;_, String&gt;</code>):</p>
+with a variant for each kind of problem:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -245,15 +238,15 @@ with a variant for each kind of problem (since 0.10; before, most returned <code
 <tr><td><code>Output</code>, <code>Waveform</code></td><td>an output that cannot be read or written; a <code>waves</code> series that cannot be analysed</td></tr>
 <tr><td><code>Numerics</code></td><td>a run that failed while evolving (a failed recovery, a state that is not finite), with the box <code>(level, index)</code> where it failed when known (<code>offending_box()</code>)</td></tr>
 <tr><td><code>Extension</code></td><td>an extension that cannot be registered (a kind registered twice)</td></tr>
-<tr><td><code>Io</code>, <code>Config</code>, <code>Unsupported</code>, <code>Other</code></td><td>the operating system; a library <code>Simulation</code>’s configuration; a system a backend cannot run; code that still returns <code>String</code></td></tr>
+<tr><td><code>Io</code>, <code>Config</code>, <code>Unsupported</code>, <code>Other</code></td><td>the operating system; a library <code>Simulation</code>’s configuration; a system a backend cannot run; code that returns <code>String</code></td></tr>
 </tbody>
 </table></div>
 </div>
-<p>The enum is <code>#[non_exhaustive]</code>: match it with a <code>_</code> arm. <code>Display</code> gives the message, the same text as before 0.10
+<p>The enum is <code>#[non_exhaustive]</code>: match it with a <code>_</code> arm. <code>Display</code> gives the message
 (<code>e.to_string()</code>, also <code>e.message()</code>); <code>e.prefixed("name")</code> puts <code>name: </code> before it and keeps the kind. <code>From</code>
-conversions go both ways with <code>String</code>, so code that still uses <code>Result&lt;_, String&gt;</code> can call the functions with <code>?</code>
+conversions go both ways with <code>String</code>, so code that uses <code>Result&lt;_, String&gt;</code> can call the functions with <code>?</code>
 (an <code>Error</code> that passes through a <code>String</code> loses its kind; a <code>String</code> becomes <code>Error::Other</code>). <code>roemer run</code> prints the
-message, and its exit codes are as before; the Python package maps each kind to an exception class.</p>
+message; the Python package maps each kind to an exception class.</p>
 <pre><code class="language-rust no_run">use numerical_relativity::Error;
 match numerical_relativity::run::runfile::parse("format = 3\n[grid]\npoints = \"many\"\n") {
     Err(Error::RunFile { message }) =&gt; eprintln!("fix the run file: {message}"),

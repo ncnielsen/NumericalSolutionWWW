@@ -40,11 +40,6 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
-<blockquote>
-<p>Punctures, horizons and mesh refinement are released since 0.2; refinement on the GPU, boxes that follow
-the black holes and the common horizon since 0.5. What comes next is on the
-<a href="https://numericalsolution.com/roadmap.html">Roadmap</a>.</p>
-</blockquote>
 <p>A black-hole simulation has four parts, and this chapter takes them in order: initial data that put the
 black holes on the grid, an evolution with a gauge that copes with them, mesh refinement so the grid is fine
 near the holes and coarse far away, and a horizon finder that tells you where the black holes are and how
@@ -62,8 +57,7 @@ extrinsic curvature is the Bowen–York solution. The conformal factor is ψ = 1
 with u from the puncture equation, solved by fixed-point iteration of the 4th-order Poisson
 solver. On refined grids (run files), the coarsest box is solved with far-field boundary values and every
 finer box with boundary values interpolated from its parent’s solution (<code>BowenYorkData::solve_with_boundary</code>),
-so the data do not depend on the boxes’ sizes. (Before 0.6 every box used the far-field values of its own
-source, which changed the data near a black hole with the box size; see the CHANGELOG.)</li>
+so the data do not depend on the boxes’ sizes.</li>
 </ul>
 <p>Here’s a single spinning black hole, solved and loaded onto a grid:</p>
 <pre><code class="language-rust no_run">use numerical_relativity::initial_data::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
@@ -84,9 +78,6 @@ the grid.</li>
 away from the punctures, and the Komar angular momentum equals S.</li>
 </ul>
 <h3 id="spectral-puncture-data-two_punctures"><a class="header" href="#spectral-puncture-data-two_punctures">Spectral puncture data (<code>two_punctures</code>)</a></h3>
-<blockquote>
-<p>On the 0.7 branch; not yet released.</p>
-</blockquote>
 <p><code>numerical_relativity::initial_data::two_punctures::TwoPunctures</code> solves the same puncture equation for one or
 two Bowen–York punctures (any masses, momenta and spins) once, on all of space, to round-off,
 independently of the evolution grid. It follows Ansorg, Brügmann &amp; Tichy 2004 (the “TwoPunctures”
@@ -120,7 +111,7 @@ tree.fill_from_adm(data.adm(InitialLapse::PreCollapsed)); // any grid or Refined
 the optional keys <code>n_a</code>, <code>n_b</code>, <code>n_phi</code> set the resolution (4–64 each; the preconditioner needs
 8 (n_a n_b)² (n_phi/2 + 1) bytes, 180 MB at the default). The default stays <code>"finite-difference"</code>.</p>
 <h3 id="thin-sandwich-data-xcts"><a class="header" href="#thin-sandwich-data-xcts">Thin-sandwich data (<code>xcts</code>)</a></h3>
-<p><code>numerical_relativity::initial_data::xcts</code> (since release 0.8) solves the extended conformal thin-sandwich equations for the
+<p><code>numerical_relativity::initial_data::xcts</code> solves the extended conformal thin-sandwich equations for the
 same punctures, or for general free data and matter. It returns the lapse and shift of a quasi-equilibrium
 slice together with the constraint-satisfying data. See <a href="initial-data.html">Initial data</a>.</p>
 <h2 id="evolution-the-moving-puncture-gauge"><a class="header" href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></h2>
@@ -141,11 +132,11 @@ that our upwinded advection already carries an equal amount of the same kind of 
 <h2 id="bssn"><a class="header" href="#bssn">BSSN</a></h2>
 <p>Our black holes are evolved with Z4c, but much of the published work on binaries used BSSN, and when you compare
 with such a paper it can help to run its own formulation. So BSSN is there as an option: put
-<code>scheme = "bssn"</code> under <code>[gauge]</code> (in code, <code>Z4cParams::default().with_formulation(Formulation::Bssn)</code>). It is the moving-puncture
+<code>formulation = "bssn"</code> under <code>[evolution]</code> (in code, <code>Z4cParams::default().with_formulation(Formulation::Bssn)</code>). It is the moving-puncture
 BSSN with the conformal factor χ = ψ⁻⁴ of Brügmann et al. 2008 (Phys. Rev. D 77, 024027, Sec. II.B–C):</p>
 <ul>
 <li>Θ is not evolved. It stays zero in the state, so K̂ is K, and initial data, output, checkpoints and the GPU work
-as before.</li>
+as with Z4c.</li>
 <li>There’s no constraint damping, so a BSSN run file can’t set <code>kappa1</code> or <code>kappa2</code>.</li>
 <li>As in their code, where Γ̃ⁱ appears undifferentiated, the one computed from γ̃ is used. In our equations that
 touches a single term of the Ricci tensor; the Γ̃ⁱ equation already takes the computed Γ̃ⁱ in its shift terms.</li>
@@ -193,7 +184,7 @@ that shifts is moved in GPU memory, with only the new layer filled from its pare
 boxes merge copy the state to the processor and back. A pulse through
 two fine boxes converges to a uniform fine grid at third order.</p>
 <p><strong>Adaptive refinement.</strong> <code>RefinedTree::regrid</code> rebuilds the boxes of the finer levels from an error indicator and
-from tags (<code>[grid] adaptive = true</code> in run files, see “Run files”):</p>
+from tags (the table <code>[grid.adaptive]</code> in run files, see <a href="run-files.html#format-3">Run files</a>):</p>
 <ul>
 <li><strong>Indicator:</strong> the undivided centred difference of χ or the lapse (first, h|∂u|, or second, h²|∂²u|, the
 largest over the axes) on every box of level l − 1; a point above <code>threshold</code> needs level l. χ marks black holes

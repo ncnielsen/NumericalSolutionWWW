@@ -40,13 +40,13 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html" aria-current="page">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#building-lorene">Building LORENE</a></li><li><a href="#the-data-sets">The data sets</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#boxes-that-follow-the-stars">Boxes that follow the stars</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></aside>
 		<div class="content prose guide">
-<p><em>Since release 0.9 (roadmap 5g). On one grid level and on refined grids (5f), with fixed boxes or with boxes that
+<p><em>On one grid level and on refined grids, with fixed boxes or with boxes that
 follow the stars, on the processor and the GPU.</em></p>
 <p>The standard starting point for a binary-neutron-star merger is a quasi-equilibrium solution of the constraint
 equations computed by a dedicated spectral solver. The software imports such solutions from
 <a href="https://lorene.obspm.fr">LORENE</a>, the Meudon group’s library, which also publishes a set of ready-made binaries.
 This chapter shows how to bring one of them onto your grid: building LORENE, evaluating the data set at the grid’s
-points, and running it. It also gives the checks we made on the 0.9 benchmark, so you know what to expect.</p>
+points, and running it. It also gives the checks we made on a benchmark binary, so you know what to expect.</p>
 <h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
 <p>LORENE stores a solution as spectral coefficients on its own grids (several spherical domains around each star).
 Its <code>Bin_NS</code> export class evaluates the solution at any list of Cartesian points and returns the lapse, the
@@ -146,8 +146,7 @@ p = (Γ − 1)ρε (the <code>GammaLaw</code> case of the software’s equation 
 data sets whose two stars have different equations of state, whose equation of state is not a single polytrope,
 or whose values depart from the stated polytrope (the pressure (Γ − 1)ρε against Kρ^Γ, by more than 10⁻⁴ of the
 central pressure: a thermal part, or another equation of state than the header says). A run file’s <code>[fluid] eos</code> is
-refused for imported data. Piecewise-polytropic LORENE data sets would map onto the piecewise polytropes of
-5e; they are not imported yet.</p>
+refused for imported data. Piecewise-polytropic LORENE data sets are not imported.</p>
 <p>Then:</p>
 <pre><code class="language-sh">roemer lorene-points bns.toml                      # writes bns.points
 lorene-export -j 6 resu.d bns.points bns.values    # six processes; a few minutes for a million points
@@ -199,13 +198,13 @@ kind = "track"
 every = 6.0
 </code></pre>
 <p><code>roemer lorene-points</code> then lays the chains out about those centres and writes every box’s points and cell
-centres; <code>lorene-export</code> evaluates them as before. From then on it all works as for any other stars: each star is
+centres; <code>lorene-export</code> evaluates them in the same way. From then on it all works as for any other stars: each star is
 tracked by its centre of rest mass (the matter above 10⁻³ of its central density within its radius of the last
 centre), its chain follows it after every coarse step, and the chains merge into one box when they meet, inside
 the common region. The <code>track</code> observer writes the centres.</p>
-<p>When the run starts, it checks your centres against the data. Since 0.9 <code>lorene-export</code> writes the stars’ centres
+<p>When the run starts, it checks your centres against the data. <code>lorene-export</code> writes the stars’ centres
 into the values file too; each centre in the run file must lie within one cell of the finest level of one of them,
-or the run stops and says by how much it missed. (Values files written before that have no centres; then the
+or the run stops and says by how much it missed. (For a values file without centres, from an early <code>lorene-export</code>, the
 check uses the largest density evaluated near each centre instead.) For tracking, each star’s radius is its largest
 coordinate radius in the data set, and its central density the largest value evaluated within that radius.</p>
 <p>Without centres in the run file, boxes that follow the stars and the <code>track</code> observer are refused, with a pointer
@@ -270,7 +269,7 @@ central lapse stays at 0.81–0.82, the largest density falls from 9.55 × 10⁻
 largest density stays within 1.5% and the constraint at 8 × 10⁻⁶; the rest mass falls by the same 1.2% by t = 60
 as on the small grid, so the loss is not matter leaving through the outer boundary but the stars’ surfaces at
 this coarse spacing (and the atmosphere’s resets around them). These runs show the import works end to end; a
-merger needs the finer grids that refinement with fluids (5f) will bring.</p>
+merger needs finer grids: refined boxes that follow the stars (above).</p>
 <p><strong>Atmosphere.</strong> With the default treatment use <code>rho_atm = 1e-10</code> or more (the default): the recovery’s fallbacks
 for the moving stars’ surface layer sit at 10⁴ and 10⁶ ρ_atm, and with <code>rho_atm = 1e-11</code> a surface cell at
 D ≈ 10⁻⁵ failed after t = 1.5. For lower floors give the fallbacks as densities of their own (<code>reset_below</code>,
@@ -283,8 +282,8 @@ evaluate again after changing the boxes; a values file made for one level lacks 
 says so). Adaptive refinement isn’t available with imported data. A synthetic data set (a TOV star in
 lorene-export’s format) runs on two fixed levels on the processor and, bit for bit the same, on the GPU (tests
 <code>lorene::tests::a_refined_run_from_imported_data</code> and GR15); a synthetic binary with chains likewise (GR16).</li>
-<li>Piecewise-polytropic and tabulated equations of state (5d, 5e) for LORENE’s data. FUKA’s data, with a
-piecewise polytrope or a Γ-law, are imported since 0.10: see <a href="fuka.html">Importing FUKA data</a>.</li>
+<li>Piecewise-polytropic and tabulated equations of state for LORENE’s data. FUKA’s data are imported with a
+piecewise polytrope, a Γ-law or a nuclear table: see <a href="fuka.html">Importing FUKA data</a>.</li>
 <li><code>[device] kind = "gpu"</code>: refined runs from imported data are checked against the processor bit for bit (GR15, run
 without a card through the GPU crate’s <code>emulate</code> feature); one-level runs set up the same objects as on the
 processor and haven’t been tried on a card with imported data yet.</li>

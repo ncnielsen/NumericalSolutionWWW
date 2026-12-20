@@ -40,10 +40,10 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html" aria-current="page">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#excision">Excision</a></li><li><a href="#run-files">Run files</a></li><li><a href="#gpu">GPU</a></li><li><a href="#what-the-tests-show">What the tests show</a></li><li><a href="#other-systems-on-these-grids">Other systems on these grids</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
-<p><em>Since release 0.11, for black holes at rest (see the
+<p><em>For black holes at rest (see the
 <a href="validation.html#known-limitations-of-release-011">known limitations</a>).</em> Next to Z4c, CCZ4, Z4cc and BSSN, Roemer evolves the Einstein
 equations in the generalized harmonic (GH) formulation, with black holes excised instead of punctured. It is the
-form the scalar–Gauss–Bonnet theory of 0.11 builds on (modified harmonic gauge).</p>
+form <a href="scalar-gauss-bonnet.html">scalar–Gauss–Bonnet gravity</a> builds on (modified harmonic gauge).</p>
 <h2 id="the-equations"><a class="header" href="#the-equations">The equations</a></h2>
 <p>The second-order GH system with constraint damping (Lindblom et al. 2006, CQG 23, S447, gr-qc/0512093, Eq. 18; the
 system of Gundlach et al. 2005 and Pretorius 2005):</p>
@@ -163,7 +163,7 @@ excision mask is made on the processor and uploaded.</p>
 <tr><td>Gauge wave, A = 0.1, ρ = 1, 2, 4, two crossing times</td><td>error 5.6·10⁻⁶, 3.5·10⁻⁷, 2.2·10⁻⁸: order 4.00, 4.00; the constraints stay at round-off (10⁻¹³), as Babiuc et al. 2008 (CQG 25, 125012, Fig. 5) report for harmonic codes</td></tr>
 <tr><td>Linear wave, ρ = 1, 2</td><td>order 3.7 (at ρ = 4 the error, 10⁻¹⁴, is round-off)</td></tr>
 <tr><td>Robust stability, ρ = 1, 2, 20 crossing times</td><td>no growth (‖C‖ 6·10⁻⁹ → 1·10⁻⁹; with γ₀ = 1 → 6·10⁻¹⁴)</td></tr>
-<tr><td><strong>Paper reproduction</strong> (decision D33): constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767, Sec. III, matrix 19, Eqs. 20–21), ω = 2π, γ₀ = 20</td><td>C_y: 2.22044 (paper 2.22044); C_x: 2.22069 (2.22044); C_t: 1.01252 (1.01259)</td></tr>
+<tr><td><strong>Paper reproduction</strong>: constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767, Sec. III, matrix 19, Eqs. 20–21), ω = 2π, γ₀ = 20</td><td>C_y: 2.22044 (paper 2.22044); C_x: 2.22069 (2.22044); C_t: 1.01252 (1.01259)</td></tr>
 <tr><td>Excised Schwarzschild (Kerr–Schild, r_ex = 1.5M, simple excision), h = 0.4M, 0.2M, t = 5M</td><td>error 8.5·10⁻⁵ → 9.6·10⁻⁶ (order 3.2), ‖C‖ 1.4·10⁻³ → 1.2·10⁻⁴ (3.5); at t = 35M ‖C‖ 1.38·10⁻³ / 1.13·10⁻⁴ (3.6)</td></tr>
 <tr><td>The same to t = 100M (h = 0.4M)</td><td>‖C‖ 1.374·10⁻³ at 5M, 1.385·10⁻³ at 100M: no growth</td></tr>
 <tr><td>Boosted Schwarzschild, v = 0.1, moving excision, one-sided differences, t = 5M</td><td>error 2.0·10⁻⁴ → 1.1·10⁻⁵ (order 4.2), ‖C‖ order 4.2</td></tr>
@@ -225,7 +225,7 @@ such kernel with the same stencils, excision, refinement and RK4. Scalar–Gauss
 (so the constraint, ADM and horizon measurements apply) and adds its own; its kernel builds the GH terms from
 <code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. The GPU kernels are the GH system’s.</p>
 <h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
-<p>Moving excision for moving black holes (above), merging boxes (binary black holes need it), constraint-preserving outer boundaries (roadmap 7c), adaptive
+<p>Moving excision for moving black holes (above), merging boxes (binary black holes need it), constraint-preserving outer boundaries, adaptive
 refinement, initial data other than the built-in kinds, Ψ₄ extraction from GH runs, and the coalesced (structure of
 arrays) layout on the GPU.</p>
 		</div>

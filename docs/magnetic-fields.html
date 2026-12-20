@@ -40,14 +40,14 @@
 	<div class="layout">
 		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html" aria-current="page">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-these-methods">Why these methods</a></li><li><a href="#variables-and-equations">Variables and equations</a></li><li><a href="#the-staggered-grid">The staggered grid</a></li><li><a href="#primitive-recovery">Primitive recovery</a></li><li><a href="#refined-boxes">Refined boxes</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#on-the-gpu">On the GPU</a></li><li><a href="#checks">Checks</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
-<p>Since 0.10 the cell-centred fluid of <a href="fluids.html#stars-on-refined-grids">refined runs</a> can carry a magnetic field:
+<p>The cell-centred fluid of <a href="fluids.html#stars-on-refined-grids">refined runs</a> can carry a magnetic field:
 ideal general-relativistic magnetohydrodynamics (GRMHD), with the field kept divergence-free to round-off on every
 box of the refinement tree. It is turned on in the run file with <code>[fluid] mhd = true</code>.</p>
 <p><strong>Read this first:</strong> in the one full comparison with a published magnetised merger, the growth and the size of the
-magnetic energy did <strong>not</strong> agree with the paper. See <a href="validation.html#known-limitations-of-release-010">Known limitations of release
-0.10</a>.</p>
+magnetic energy did <strong>not</strong> agree with the paper. See <a href="validation.html#known-limitations-of-release-010">The magnetised
+merger</a>.</p>
 <h2 id="why-these-methods"><a class="header" href="#why-these-methods">Why these methods</a></h2>
-<p>The frontier study of 0.10 reproduces the magnetised binary neutron star of Wen, Kalinani, Chabanov, Campanelli,
+<p>The frontier study sets out to reproduce the magnetised binary neutron star of Wen, Kalinani, Chabanov, Campanelli,
 Ciolfi &amp; Zlochower 2026 (<a href="https://arxiv.org/abs/2605.30548">arXiv:2605.30548</a>, model 0000). They evolve the matter
 with IllinoisGRMHD (Etienne, Paschalidis, Haas, Mösta &amp; Shapiro 2015, Class. Quantum Grav. 32, 175009,
 <a href="https://arxiv.org/abs/1501.07276">arXiv:1501.07276</a>), and their section II names its methods: PPM reconstruction,
@@ -163,8 +163,8 @@ parent’s edges and vertices under its active region take the child’s: A_k th
 parent edge, Φ̃ by injection. Because the child’s boundary edges were moved by the fine electric fields, this
 restriction is the refluxing of the induction equation (the parent’s boundary edges get the time integral of the
 fine electric fields, as the corrected EMFs of constrained-transport refinement do), and B̃ on both sides of the
-interface agrees to round-off (test below). D, S_i and τ are refluxed with Berger &amp; Colella’s registers as before,
-now with the magnetised fluxes. Boxes that move (<code>follow</code>, <code>[grid.chains]</code>) keep the magnetic state of the cells they
+interface agrees to round-off (test below). D, S_i and τ are refluxed with Berger &amp; Colella’s registers as without the field,
+with the magnetised fluxes. Boxes that move (<code>follow</code>, <code>[grid.chains]</code>) keep the magnetic state of the cells they
 held and prolong the rest from the new parent.</p>
 <p>On level 0 the ghost layers of A_i and Φ̃ are extrapolated linearly from the active region after every stage, as
 IllinoisGRMHD does (Etienne et al. 2015, sec. 3.5, eqs. 39–40: E_{i+1} = 2E_i − E_{i−1}, the innermost ghost layer
@@ -186,7 +186,7 @@ p_cut = 0.4         # P_cut as a fraction of each star's central pressure (Wen e
 kind = "magnetic"   # t, E_mag, divB_max, divB_L2, B_max
 every = 1.0
 </code></pre>
-<p>The field is laid out about each star’s centre (TOV stars: their positions; LORENE data: the
+<p>The field is laid out about each star’s centre (TOV stars: their positions; LORENE and FUKA data: the
 <code>[[initial_data.star_centre]]</code> entries, which are then required), the potential of the nearest star, P the pressure
 at the edge (the mean of its four cells) and P_cut a fraction of the pressure at the star’s centre. Without <code>a_b</code>,
 <code>b_max</code> or <code>e_mag</code> the field is zero.</p>
@@ -197,7 +197,7 @@ code units, M☉c² = 1.787 × 10⁵⁴ erg (<code>mhd::ENERGY_UNIT_ERG</code>);
 as the star is resolved.</p>
 <p>The <code>fields</code> observer writes the field as <code>B</code> (B^i), <code>b2</code> (b², twice the magnetic pressure) and <code>divB</code> (the cells’
 ∇·B̃), averaged to the points as the fluid’s fields (<a href="outputs.html#3d-output-and-films-the-fields-observer">Output reference</a>);
-asking for them without <code>mhd = true</code> is refused. <code>mhd = true</code> needs stars (<code>tov</code>, <code>stars</code>, <code>lorene</code>) and the HLLE Riemann solver (HLLC
+asking for them without <code>mhd = true</code> is refused. <code>mhd = true</code> needs stars (<code>tov</code>, <code>stars</code>, <code>lorene</code>, <code>fuka</code>) and the HLLE Riemann solver (HLLC
 remains for hydrodynamics); it runs on the processor and, with <code>[device] kind = "gpu"</code>, on the card. A one-level <code>tov</code> run with <code>mhd = true</code> runs on
 the cell-centred fluid (one box) instead of the vertex-centred one, so its hydrodynamics differs from the one-level
 run without the field at truncation level.</p>
@@ -259,8 +259,7 @@ those are checked as well.</p>
 <p><strong>Why the table star is not the Γ-law star to round-off.</strong> Pointwise the magnetised physics of the ideal-gas table
 equals the Γ-law’s to round-off (above), except the characteristic speeds, whose c_s² the table takes from χ and κ
 interpolated on its own grid (a few 10⁻³ here). The evolution differs more, at the level of the truncation error: a
-table’s face states carry their own temperature, reconstructed as the density is (as the hydrodynamic table runs
-do since the tabulated EOS was added), so ε at a face is ε(ρ_f, T_f, Y_e,f), while the Γ-law’s is
+table’s face states carry their own temperature, reconstructed as the density is (as in the hydrodynamic table runs), so ε at a face is ε(ρ_f, T_f, Y_e,f), while the Γ-law’s is
 p_f/((Γ − 1)ρ_f) from the reconstructed pressure; and the speeds change the HLLE dissipation. The density, pressure
 and E_mag differences fall with the grid spacing; the velocity difference (2 × 10⁻⁴) stays, set by the table’s
 resolution.</p>

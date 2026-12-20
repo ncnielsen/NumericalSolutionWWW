@@ -43,7 +43,7 @@
 <p>The software can be used from Python and from notebooks: check and run run files, read their results as NumPy
 arrays, and analyse gravitational waveforms. The simulations run in the same compiled code as with <code>roemer</code>, on
 the processor or on a GPU, and give the same results bit for bit. Setting up a simulation in Python itself (an
-evolver, its grid and observers as Python objects) is planned for a later release; today a simulation is
+evolver, its grid and observers as Python objects) is not available: a simulation is
 described by a <a href="run-files.html">run file</a> (format 3; format 2 is read too).</p>
 <h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
 <p>The Python module installs with pip (Linux, Python 3.9 or newer; one wheel for every Python
@@ -81,9 +81,10 @@ the processor.</p>
 </div>
 <p><strong>Run files.</strong> A run file is given as a path (a <code>str</code> or a <code>pathlib.Path</code>) or as its text with <code>text=</code>; the run’s
 name is the file name without extension, <code>"run"</code> for text, or <code>name=</code>. The module reads run files as <code>roemer</code>
-does, with every built-in kind and table: black holes, stars, LORENE and FUKA data, boson and Proca stars, tabulated
-equations of state, <code>[neutrinos]</code>. A string that holds the text itself is refused as the first argument
-(0.10 still took it).</p>
+does, with the built-in kinds and tables: black holes, stars, LORENE and FUKA data, boson and Proca stars, tabulated
+equations of state, <code>[neutrinos]</code>. The exception: it cannot check or run generalized harmonic and scalar–Gauss–Bonnet
+files; run those with the program <code>roemer</code> (<code>nr.load</code> reads their output). A string that holds the text itself is
+refused as the first argument.</p>
 <p><strong>What <code>check</code> returns.</strong> A <code>Check</code> with</p>
 <ul>
 <li><code>kind</code>: the initial data’s kind (<code>"tov"</code>, <code>"punctures"</code>, <code>"boson_star"</code>, …); <code>format</code>: <code>"format 3"</code>, <code>"format 2"</code> or the
@@ -93,10 +94,9 @@ adaptive or hold chains;</li>
 <li><code>memory_gb</code>: the processor memory the run needs, and <code>available_gb</code>, what this machine has;</li>
 <li><code>device</code>, <code>observers</code> (their kinds in order), <code>sections</code> (tables such as <code>neutrinos</code>);</li>
 <li><code>warnings</code>: problems that do not stop the check (more memory than the machine has, then the boxes are not laid
-out; a GPU file on a machine without a GPU, which <code>nr.run</code> then runs on the processor); <code>notes</code>: older key names
-read as the newer ones;</li>
-<li><code>description</code>: what <code>roemer check</code> prints; <code>str(c)</code> is <code>"format 3: "</code> (or <code>"format 2: "</code>) and the description (the string <code>check</code>
-returned before 0.10; since 0.11 the <code>Check</code> itself no longer answers to a string’s methods). <code>c.as_dict()</code> gives every field as a <code>dict</code>.</li>
+out; a GPU file on a machine without a GPU, which <code>nr.run</code> then runs on the processor); <code>notes</code>: what the
+reader says about the file (that it is format 2, for example);</li>
+<li><code>description</code>: what <code>roemer check</code> prints; <code>str(c)</code> is <code>"format 3: "</code> (or <code>"format 2: "</code>) and the description. <code>c.as_dict()</code> gives every field as a <code>dict</code>.</li>
 </ul>
 <p><strong>Errors.</strong> A wrong run file raises <code>RunFileError</code> with the parser’s or the checks’ message. The errors of the
 software are subclasses of <code>RoemerError</code>:</p>
@@ -120,7 +120,7 @@ software are subclasses of <code>RoemerError</code>:</p>
 <a href="library.html#errors">Using the library</a>), not read from its message: <code>RunFile</code> (and <code>Eos</code>) is <code>RunFileError</code>,
 <code>InitialData</code> <code>InitialDataError</code>, <code>Checkpoint</code> <code>CheckpointError</code>, <code>Device</code> <code>DeviceError</code>, <code>Output</code> <code>OutputError</code>,
 <code>Waveform</code> <code>WaveformError</code>; a failure while evolving (<code>Numerics</code>) and anything else is a <code>RunError</code>.</p>
-<p><strong>Devices.</strong> With <code>device=None</code> a run uses the run file’s <code>[evolution] device</code>. A run file that asks for the GPU
+<p><strong>Devices.</strong> With <code>device=None</code> a run uses the run file’s <code>[device] kind</code>. A run file that asks for the GPU
 runs on the processor when no GPU is present (a progress line says so; the results are the same, only slower).
 <code>device="cpu"</code> or <code>device="gpu"</code> overrides the file; <code>"gpu"</code> without a GPU is an error.</p>
 <p><strong>Progress.</strong> The run’s progress lines (one per output time, and the summary at the end) go to the logger

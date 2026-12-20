@@ -68,12 +68,12 @@ in slabs of x-planes:</p>
 computation.</li>
 </ul>
 <p>The results equal the in-core results bit for bit.</p>
-<p>Now the limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
+<p>Out-of-core the limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
 million points. The price is speed, which is set by the PCIe link. On PCIe Gen 3 the transfers reach about
 18.5 GB/s, and a step takes about 2.7 times the in-core time (measured at n = 201).</p>
 <h3 id="refinement-trees-larger-than-the-card"><a class="header" href="#refinement-trees-larger-than-the-card">Refinement trees larger than the card</a></h3>
 <p>Stars on refinement trees (two neutron stars with their chains of boxes, a star on refined grids) can go out-of-core
-too, since 0.10. Add one key to <code>[device]</code>:</p>
+too. Add one key to <code>[device]</code>:</p>
 <pre><code class="language-toml">[device]
 kind = "gpu"
 out_of_core = "auto"
@@ -175,17 +175,16 @@ that only real parallel threads show, so the tests on a card still decide. As a 
 the tests then fail at the first step.</p>
 <h2 id="initial-data-on-the-gpu"><a class="header" href="#initial-data-on-the-gpu">Initial data on the GPU</a></h2>
 <p>On the processor that takes 30–60 minutes on production grids. When the run evolves on the GPU
-(<code>gpu = true</code>), it now solves its initial data there too, and that takes minutes instead.</p>
+(<code>gpu = true</code>), it solves its initial data there too, and that takes minutes.</p>
 <p>You don’t need to change anything in your run files, and the results don’t change either: the GPU solve
 gives the same numbers as the processor’s, bit for bit. The card does the iterations with the same
 operations in the same order, and the dot products are added up in one fixed order that both follow. The
-setting up around the iterations (sources, boundary values, the extrinsic curvature) stays on the processor,
-in the same code as before.</p>
+setting up around the iterations (sources, boundary values, the extrinsic curvature) stays on the processor.</p>
 <p>A few things worth knowing:</p>
 <ul>
 <li>The log says <code>initial data solved on the GPU</code> when it happened there.</li>
 <li>If you’d rather keep the GPU out of it, set the environment variable <code>NR_CTT_ON_CPU</code> (any value) and the
-run solves its initial data on the processor, as before:
+run solves its initial data on the processor:
 <pre><code class="language-sh">NR_CTT_ON_CPU=1 roemer run --out results a.toml
 </code></pre>
 </li>

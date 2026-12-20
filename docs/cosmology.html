@@ -38,9 +38,9 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#convergence-decision-d26">Convergence (decision D26)</a></li><li><a href="#validation-against-the-papers">Validation against the papers</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#convergence">Convergence</a></li><li><a href="#validation-against-the-papers">Validation against the papers</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
-<p><em>Since release 0.11 (roadmap 7g), on the processor and on the GPU (kernels for NVIDIA and AMD), equal bit for bit (the FLRW
+<p><em>Runs on the processor and on the GPU (kernels for NVIDIA and AMD), equal bit for bit (the FLRW
 exterior on the processor only). Not yet run on an AMD card. See the <a href="validation.html#known-limitations-of-release-011">known limitations</a>.</em></p>
 <p>Large primordial curvature perturbations make gravitational waves when they re-enter the Hubble horizon during
 radiation domination: the <em>scalar-induced</em> gravitational waves. The standard calculation treats the perturbations
@@ -229,7 +229,7 @@ then reads across the box. It is a Dirichlet condition: the solution is that of 
 perturbation’s signals reach the layers (the coordinate light speed is 1 in conformal time; the lapse’s gauge
 speed √(μ_L a α) is about 2 at the start), after which they reflect, so a run must end before that. The kind
 <code>curvature_bump</code> (ζ = A exp(−r²/2w²) about the box’s centre, in the same long-wavelength geometry with the fluid
-from the constraints) is the initial data it is meant for. It runs on the processor (the GPU refuses it for now).
+from the constraints) is the initial data it is meant for. It runs on the processor (the GPU refuses it).
 It is experimental: test K3 below measures it, and its error is set by how far the true solution at the layers
 is from the background, so the box must be large enough that the perturbation’s influence there stays negligible
 over the run; that has not yet been shown at a useful size.</p>
@@ -237,7 +237,7 @@ over the run; that has not yet been shown at a useful size.</p>
 condition is about flat space) or a matched exterior (an FLRW region joined to a refined interior) needs an outgoing
 condition for the fluid and for the spacetime about a time-dependent background; that waits for a study that needs
 long runs of an isolated perturbation.</p>
-<h2 id="convergence-decision-d26"><a class="header" href="#convergence-decision-d26">Convergence (decision D26)</a></h2>
+<h2 id="convergence"><a class="header" href="#convergence">Convergence</a></h2>
 <p>Each module is checked on cheap problems with known answers (tests in <code>cosmology::convergence</code> and
 <code>cosmology::tests</code>, the measured orders printed):</p>
 <div class="table-wrapper">
@@ -254,7 +254,7 @@ long runs of an isolated perturbation.</p>
 </tbody>
 </table></div>
 </div>
-<p><strong>K4 found the fluid–gravity coupling converging at second order; corrected in 0.11.</strong> K1, K2, C2 and C3 never perturb the metric
+<p><strong>K4 found the fluid–gravity coupling converging at second order; it has been corrected.</strong> K1, K2, C2 and C3 never perturb the metric
 inside the fluid’s flux; K4 does, and the error, though it converges to the closed form, falls at second order. The
 fluid’s flux difference is in the conservative (Shu–Osher) form: WENO reconstructs (ρ, v^i) at the faces as if the
 point values were cell averages, but χ, γ̃_ij, α, β^i are interpolated to the faces as point values,
@@ -262,7 +262,7 @@ point values were cell averages, but χ, γ̃_ij, α, β^i are interpolated to t
 second-order error in every term where the metric’s perturbation enters the flux (p̄ ∂_i δ(α√γ) and the like). With
 the Shu–Osher-consistent face value (−u₋₁ + 7u₀ + 7u₁ − u₂)/12, whose flux difference is the fourth-order centred
 derivative, K4 converges at fourth order: orders 4.13, 4.13 (N = 12, 16, 24)
-and 4.11, 4.00 (N = 24, 32, 48: 1.50e-4, 4.60e-5, 9.09e-6). Version 0.11 uses these face values, on the processor and the GPU; the errors in the table’s row are those before the change.
+and 4.11, 4.00 (N = 24, 32, 48: 1.50e-4, 4.60e-5, 9.09e-6). The software uses these face values, on the processor and the GPU; the errors in the table’s row are those before the change.
 The papers interpolate the metric to the faces “at fourth order” (SM Eqs. S12–S13, as read for this module), which does not say in which sense. The 22 % excess of the reduced-size
 SIGW test over second order, which falls at about second order in Δx (<code>sigw_excess_is_truncation</code>), may be the same
 error; not checked.</p>
@@ -299,9 +299,9 @@ N = 256 carry an error of the grid that the corrected code no longer shares. The
 10⁻⁶ and 2.316 within 7.5 % at 10⁻³, in the paper’s shell; the tolerances are unchanged. It is judged by new
 runs at N = 256 with another random field (<code>sigw_n256_a1e-6_seed2.toml</code> and <code>sigw_n256_a1e-3_seed2.toml</code>), the seed chosen beforehand and tried
 once. The runs in the table don’t count for it, and their miss stays. The result is in the
-<a href="validation.html#known-limitations-of-release-011">known limitations of release 0.11</a>.</p>
+<a href="validation.html#known-limitations-of-release-011">known limitations</a>.</p>
 <h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
-<p>Pictures: a cosmological run takes the observers <code>gw_spectrum</code>, <code>flrw</code> and <code>constraints</code> only, not <code>fields</code> (planned for 0.12). Refined grids for cosmology; dust and other equations of state (the fluid, its analytic recovery, the reference
+<p>Pictures: a cosmological run takes the observers <code>gw_spectrum</code>, <code>flrw</code> and <code>constraints</code> only, not <code>fields</code>. Refined grids for cosmology; dust and other equations of state (the fluid, its analytic recovery, the reference
 a_ref = H₀τ and the GPU kernels are those of p = ρ/3, so a ∝ t^{2/3} cannot be tested yet); branching from a
 checkpoint; the papers’ other gauges (cosmic-time lapse, Gamma-driver shift) and the PBH
 abundance estimate. The peak structure at k/k⋆ = n/√3 and the suppression at A_ζ ≳ 10⁻² need the production

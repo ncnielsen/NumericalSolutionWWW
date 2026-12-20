@@ -89,18 +89,18 @@ cut-off frequency ω₀ and radius:</p>
 <h2 id="nametoml-and-nameprovenancetxt"><a class="header" href="#nametoml-and-nameprovenancetxt"><code>&lt;name&gt;.toml</code> and <code>&lt;name&gt;.provenance.txt</code></a></h2>
 <p>These two files let you tell, long afterwards, exactly what produced a result.</p>
 <ul>
-<li><code>&lt;name&gt;.toml</code> is the run file as read, with every value explicit (format 1). Result folders written before
-0.10 have <code>&lt;name&gt;.run</code> instead, the same in the older <code>key = value</code> form.</li>
+<li><code>&lt;name&gt;.toml</code> is the run file as read, with every value explicit (format 1). The study’s result folders in
+the repository hold <code>&lt;name&gt;.run</code> instead, the same in a <code>key = value</code> form.</li>
 <li><code>&lt;name&gt;.provenance.txt</code> records the program version, the git commit it was built from
 (<code>-modified</code> if the source had uncommitted changes) and the run file.
 The HDF5 outputs of format-3 (and format-2) runs keep the same in their attributes <code>version</code> and <code>git_commit</code>. A program built
 from a copy without git (a rented machine) does not know its commit: build it with <code>ROEMER_GIT_COMMIT=&lt;commit&gt;</code>
-set (since 0.9.1), else <code>git_commit</code> is “unknown” and <code>roemer run</code> warns when the run starts.</li>
+set, else <code>git_commit</code> is “unknown” and <code>roemer run</code> warns when the run starts.</li>
 </ul>
 <p>Every file is written atomically: it is complete or absent, never half-written, so a run that’s interrupted
 never leaves you a truncated file.</p>
 <h2 id="the-rest-mass-budget-the-fluid_interventions-series"><a class="header" href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the <code>fluid_interventions</code> series</a></h2>
-<p><em>Since release 0.9.1.</em> A star run on refined levels with a <code>fluid</code> observer writes, at each of that observer’s
+<p>A star run on refined levels with a <code>fluid</code> observer writes, at each of that observer’s
 outputs, one row of the series <code>fluid_interventions</code> in its HDF5 file: what changed the rest mass in the interval
 since the row before (the first row: zeros). The terms are explained in <a href="fluids.html">Neutron stars</a>, “Interventions”.</p>
 <div class="table-wrapper">
@@ -152,7 +152,7 @@ just a curvature component;</li>
 <li>in star runs, <code>rho</code>, <code>press</code> (the pressure) and <code>vel</code> (v^i, a vector);</li>
 <li>with the M1 neutrino transport, <code>nu_E</code> (the radiation’s energy density E of ν_e, ν̄_e, ν_x, code units, three
 components) and <code>nu_flux_factor</code> (|F|/E of each: 0 for trapped radiation at rest, 1 for free streaming).</li>
-<li>in magnetised runs (<code>[fluid] mhd = true</code>, since 0.10), <code>B</code> (B^i, a vector, code units of 8.35 × 10¹⁹ G), <code>b2</code>
+<li>in magnetised runs (<code>[fluid] mhd = true</code>), <code>B</code> (B^i, a vector, code units of 8.35 × 10¹⁹ G), <code>b2</code>
 (b² = b^μ b_μ of the comoving field, twice the magnetic pressure) and <code>divB</code> (the discrete ∇·B̃ of the cells, to
 check that it stays at round-off), each the mean of the eight cells about a point.</li>
 </ul>
@@ -242,7 +242,7 @@ t, x, unbound = (f["tracers_0007"][c][...] for c in ("t", "x", "unbound"))
 <p>The tracers’ state travels in the checkpoints, so a resumed run writes the same histories, bit for bit, as one
 that ran straight through, and a GPU run the same as the processor’s.</p>
 <h2 id="when-a-run-fails-the-failure-snapshot"><a class="header" href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></h2>
-<p><em>Since release 0.9, for stars on refined grids, on the processor and the GPU.</em></p>
+<p><em>For stars on refined grids, on the processor and the GPU.</em></p>
 <p>When a refined star run stops, on a failed primitive recovery or because a value is no longer finite, it writes
 what it was doing before it exits:</p>
 <ul>
