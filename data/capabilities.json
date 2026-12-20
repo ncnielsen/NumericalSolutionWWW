@@ -1,21 +1,21 @@
 [
  {
   "area": "Spacetime",
-  "since": "0.1; CCZ4 0.2; BSSN 0.8.1",
-  "now": "Z4c, CCZ4 and Z4cc with constraint damping, and BSSN for comparisons with BSSN codes (since 0.8.1); 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearised gravity) isolates what is nonlinear.",
-  "next": "The generalized harmonic formulation with excision for holes at rest (0.11), constraint-preserving boundaries, hyperboloidal slices.",
-  "short": "Z4c, CCZ4 and Z4cc, finite differences; BSSN (0.8.1)",
+  "since": "0.1; CCZ4 0.2; BSSN 0.8.1; generalized harmonic 0.11",
+  "now": "Z4c, CCZ4 and Z4cc with constraint damping, and BSSN for comparisons with BSSN codes (since 0.8.1); the generalized harmonic formulation with constraint damping (since 0.11); 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearised gravity) isolates what is nonlinear.",
+  "next": "Constraint-preserving boundaries, hyperboloidal slices.",
+  "short": "Z4c, CCZ4 and Z4cc, finite differences; BSSN (0.8.1); generalized harmonic (0.11)",
   "card": {
    "title": "Einstein&rsquo;s equations",
-   "text": "Solves Einstein&rsquo;s equations in four standard forms: Z4c, CCZ4, Z4cc and BSSN, with the standard gauges. Checked with all the community &ldquo;Apples with Apples&rdquo; tests; a linear partner isolates what is nonlinear."
+   "text": "Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are checked with all the community &ldquo;Apples with Apples&rdquo; tests; a linear partner isolates what is nonlinear."
   }
  },
  {
   "area": "Black holes",
-  "since": "0.2; on the GPU 0.5; orbiting binaries 0.6; spectral data 0.7",
-  "now": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their mass, spin (approximate Killing vector) and multipoles; head-on collisions and orbiting binaries through merger and ringdown: the R1 binary of Brügmann et al. 2008 leaves a black hole of mass {{study3_mass}} and spin {{study3_spin}} (catalogue: {{study3_mass_sxs}} and {{study3_spin_sxs}}); Bowen&ndash;York data also to spectral accuracy (as in the two-punctures method).",
-  "next": "Unequal masses and spins with recoil kicks.",
-  "short": "Punctures, horizons with spin and multipoles, head-on collisions, orbiting binaries through merger",
+  "since": "0.2; on the GPU 0.5; orbiting binaries 0.6; spectral data 0.7; excision 0.11",
+  "now": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their mass, spin (approximate Killing vector) and multipoles; head-on collisions and orbiting binaries through merger and ringdown: the R1 binary of Brügmann et al. 2008 leaves a black hole of mass {{study3_mass}} and spin {{study3_spin}} (catalogue: {{study3_mass_sxs}} and {{study3_spin_sxs}}); Bowen&ndash;York data also to spectral accuracy (as in the two-punctures method). Excision, the inside of a hole cut out of the grid, in the generalized harmonic formulation and <strong>for holes at rest only</strong>: with a moving hole, runs on fine grids fail, so binaries use punctures (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.11</a>).",
+  "next": "Unequal masses and spins with recoil kicks; a way to cut out moving holes (<a href=\"studies/moving-excision/index.html\">Study 8</a>).",
+  "short": "Punctures, horizons with spin and multipoles, head-on collisions, orbiting binaries through merger; excision for holes at rest (0.11)",
   "card": {
    "title": "Black holes and mesh refinement",
    "text": "Punctures with momenta and spins, refinement boxes that follow each black hole and merge with it, horizons with spin and multipoles, and binaries through merger and ringdown."
@@ -40,6 +40,20 @@
   }
  },
  {
+  "area": "Beyond general relativity",
+  "since": "0.11",
+  "now": "Scalar&ndash;Gauss&ndash;Bonnet gravity (shift-symmetric), the full equations in the modified harmonic gauge, on the processor and the GPU: one black hole at rest, spinning or not, with a weak coupling. The scalar field on the horizon agrees with East &amp; Ripley 2021 to 0.7%, but without an error bar (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.11</a>).",
+  "next": "No date: other couplings, moving and binary black holes.",
+  "short": ""
+ },
+ {
+  "area": "Cosmology",
+  "since": "0.11",
+  "now": "A periodic box of an expanding universe filled with radiation, with random density waves and the spectrum of the gravitational waves they make, in full general relativity, on the processor and the GPU. <strong>One of two comparisons with Ning et al. 2026 missed its criterion</strong>; two new runs passed a new one (<a href=\"studies/scalar-induced-gw/index.html\">Study 6</a>). No pictures yet, no refined grids, no matter other than radiation.",
+  "next": "Pictures of the density and of the waves (0.12).",
+  "short": ""
+ },
+ {
   "area": "Waves and measurements",
   "since": "0.1; all modes and extrapolation 0.6; &Psi;<sub>4</sub> as a field 0.7",
   "now": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity, the strain, radiated energy and angular momentum; ADM and Komar integrals; horizon mass, spin and multipoles; the constraints. The R1 binary's &Psi;<sub>4</sub> (2,2) mode converges to the SXS catalogue's waveform (mismatch {{study3_mismatch}} at the finest resolution).",
@@ -52,15 +66,15 @@
  },
  {
   "area": "Initial data",
-  "since": "0.1; multigrid and spectral punctures 0.7; XCTS 0.8; LORENE 0.9; FUKA 0.10",
-  "now": "Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures, solved with multigrid level by level or to spectral accuracy; TOV stars; a general elliptic solver in the extended conformal thin-sandwich formulation (XCTS) for black holes and stars; the conformal thin-sandwich solve also on the GPU; binary neutron stars imported from LORENE and FUKA, FUKA&rsquo;s also with a nuclear table; boson and Proca stars, at rest or boosted; analytic data.",
-  "next": "Cosmological initial data (0.11).",
+  "since": "0.1; multigrid and spectral punctures 0.7; XCTS 0.8; LORENE 0.9; FUKA 0.10; cosmological 0.11",
+  "now": "Einstein&rsquo;s constraints solved (conformal thin sandwich) for given electromagnetic fields; Bowen&ndash;York punctures, solved with multigrid level by level or to spectral accuracy; TOV stars; a general elliptic solver in the extended conformal thin-sandwich formulation (XCTS) for black holes and stars; the conformal thin-sandwich solve also on the GPU; binary neutron stars imported from LORENE and FUKA, FUKA&rsquo;s also with a nuclear table; boson and Proca stars, at rest or boosted; random density waves in an expanding universe (since 0.11); analytic data.",
+  "next": "Further kinds after 1.0.",
   "short": ""
  },
  {
   "area": "GPUs",
   "since": "NVIDIA 0.1; AMD 0.3",
-  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result equal to the processor&rsquo;s bit for bit; {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"gpus.html\">supported GPUs</a>).",
+  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result equal to the processor&rsquo;s bit for bit (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"gpus.html\">supported GPUs</a>). The kernels new in 0.11 have not yet run on an AMD card.",
   "next": "Several GPUs in one machine, then several machines.",
   "short": "The whole evolution on one NVIDIA or AMD card, bit for bit, also beyond its memory",
   "card": {
@@ -71,7 +85,7 @@
  {
   "area": "Running",
   "since": "0.1; HDF5 0.2; several machines 0.5; 3D output 0.7; Python 0.8; the program roemer 0.9; run-file format 3 0.10",
-  "now": "TOML run files (format 3 since 0.10; format 2 is still read, and <code>roemer upgrade</code> rewrites it) and the <code>roemer</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; <code>roemer cluster</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into films; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results; farm runs verified by duplicates on different machines.",
+  "now": "TOML run files (format 3 since 0.10; format 2 is still read, and <code>roemer upgrade</code> rewrites it) and the <code>roemer</code> program; checkpoints, and a resumed run equals an uninterrupted one bit for bit; one HDF5 file per run with the code version and run file; <code>roemer cluster</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into films; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results (it cannot yet check or run generalized harmonic and scalar&ndash;Gauss&ndash;Bonnet files); farm runs verified by duplicates on different machines.",
   "next": "Building simulations from Python.",
   "short": "",
   "card": {

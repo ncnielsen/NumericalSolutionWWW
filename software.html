@@ -66,8 +66,8 @@
 <table class="data">
 <thead><tr><th>Crate</th><th>Contents</th></tr></thead>
 <tbody>
-<tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, mesh refinement, black holes, fluids, initial data, measurements, run files</td></tr>
-<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>The GPU backend, CUDA and HIP: evolution, mesh refinement and fluids on NVIDIA and AMD cards</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, mesh refinement, black holes, fluids, cosmology, initial data, measurements, run files</td></tr>
+<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>The GPU backend, CUDA and HIP: evolution, mesh refinement, fluids and cosmology on NVIDIA and AMD cards</td></tr>
 <tr><td><a href="https://crates.io/crates/roemer">roemer</a></td><td>The program <code>roemer</code> (run files, checks, testbeds, extensions, <code>roemer cluster</code>) and the facade for the library</td></tr>
 <tr><td><a href="https://crates.io/crates/numerical-relativity-cluster">numerical-relativity-cluster</a></td><td>Independent runs on several machines over SSH, as <code>roemer cluster</code></td></tr>
 </tbody>
@@ -102,7 +102,8 @@
 <li><strong>0.10.0, 2026-12-20:</strong> Magnetic fields, neutrinos, tabulated nuclear equations of state, FUKA initial data, boson and Proca stars. Inside, one run loop, one checkpoint format, a registry of run-file pieces, one error type and a library grouped into modules. The new physics modules have convergence tests on problems with known answers (guide, <em>What the tests guarantee</em>).</li>
 </ul>
 <!-- /gen:releases_latest -->
-<p><strong>Release 0.10 failed two of the five criteria of its own reproduction test</strong>, a published magnetised neutron-star merger: the merger comes 1.25 ms too late and the magnetic energy is far too low. A new run with a corrected starting field is under way. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
+<p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="studies/scalar-induced-gw/index.html">Study 6</a>). Black holes can be cut out of the grid only when they are at rest. Read the <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a> before you use it for science.</p>
+<p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. Release 0.11 changes nothing here; a new run with a corrected starting field is under way. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
 
 <h2 id="more">More</h2>
 <ul>
