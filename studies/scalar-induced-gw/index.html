@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Scalar-induced gravitational waves, overview — Numerical Solution</title>
+	<meta name="description" content="Study 6: the gravitational waves that density waves of the early universe induce, in full general relativity, compared with a published calculation. One of two comparisons missed its mark; new runs are pending.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc1c2829c0">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../studies.html" aria-current="page">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Scalar-induced gravitational waves study</div>
+		<h1>Gravitational waves from the waves of the early universe</h1>
+		<p class="lead">Strong density waves in the early universe shake spacetime and make gravitational waves. Does <a href="../../software.html">Roemer</a> find the same ones as the first published calculation in full general relativity? <strong>One of two comparisons missed its mark</strong>; new runs will decide, and they are pending. For release 0.11, in progress; last updated 20 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Scalar-induced gravitational waves study">
+	<div class="wrap">
+		<a class="back" href="../../studies.html">&larr; All studies</a>
+		<span class="label">Scalar-induced waves</span>
+		<a href="index.html" aria-current="page"><span class="num">1</span>Overview</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#setup">The calculation</a></li><li><a href="#results">The comparison</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<div class="content prose">
+<div class="callout">
+<p><strong>One of the two comparisons with the paper missed.</strong> For the stronger waves the peak of our spectrum lies 10.1&nbsp;% below the paper&rsquo;s curve on the same grid, where 7.5&nbsp;% was allowed. For the
+weaker waves it lies 9.9&nbsp;% below, where 10.1&nbsp;% was allowed.</p>
+<p>Two new runs, with another random starting field, will be judged against the paper&rsquo;s finest curves: pending.</p>
+</div>
+
+<h2 id="question">The question</h2>
+<p>In its first moments the universe was filled with hot radiation, and its density varied slightly from place to place. Where those variations were strong, they behaved like
+sound waves, and the moving energy made gravitational waves. These are called <strong>scalar-induced</strong> gravitational waves, because the density waves are of
+the kind physicists call scalar.</p>
+<p>The usual calculation treats the density waves as small and the gravitational waves as a second-order effect. Ning, Zeng, Cai and Wang computed them for the first time in full general relativity
+(<a href="https://arxiv.org/abs/2612.13329">arXiv:2612.13329</a>, with the companion paper <a href="https://arxiv.org/abs/2612.13345">arXiv:2612.13345</a>). Does Roemer reproduce
+their spectrum? This is a <strong>frontier</strong> study.</p>
+
+<h2 id="setup">The calculation</h2>
+<p>A box with periodic sides is a small piece of the expanding universe. It starts with a random field of density waves, most of them close to one wavelength (wave number k<sub>&#8902;</sub>). Their
+strength is a single number, A<sub>&zeta;</sub>: 10<sup>&minus;6</sup> for weak waves and 10<sup>&minus;3</sup> for stronger ones. Roemer evolves the radiation and spacetime together until
+the waves have passed through many cycles.</p>
+<p>What comes out is a spectrum: the energy in gravitational waves at each wave number, as a fraction &Omega;<sub>GW</sub> of all energy. We compare the height of its main
+peak, divided by A<sub>&zeta;</sub><sup>2</sup>, because the second-order theory predicts that this ratio does not depend on the strength.</p>
+<p>Our grid has N&nbsp;=&nbsp;256 points along each side, and a run takes about an hour on an RTX&nbsp;4090, a consumer graphics card. The paper shows spectra for 256, 512 and 1024 points.</p>
+
+<h2 id="results">The comparison</h2>
+<p>The criterion was fixed before the runs: the peak lies at the paper&rsquo;s wave number, and its height agrees with the paper&rsquo;s curve for the same grid. The allowed difference is the paper&rsquo;s own
+spread between its coarsest and its finest grid.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Strength A<sub>&zeta;</sub></th><th>Our peak</th><th>Paper, N&nbsp;=&nbsp;256</th><th>Difference</th><th>Allowed</th><th>Result</th><th>Paper, N&nbsp;=&nbsp;1024</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>10<sup>&minus;6</sup></td><td>2.572</td><td>2.853</td><td>&minus;9.9&nbsp;%</td><td>10.1&nbsp;%</td><td><span class="v-good">passed</span></td><td>2.591</td><td>&minus;0.7&nbsp;%</td></tr>
+<tr><td>10<sup>&minus;3</sup></td><td>2.239</td><td>2.490</td><td>&minus;10.1&nbsp;%</td><td>7.5&nbsp;%</td><td><span class="v-bad">missed</span></td><td>2.316</td><td>&minus;3.3&nbsp;%</td></tr>
+</tbody></table></div>
+<p>The peak lies at 1.15 k<sub>&#8902;</sub>, as in the paper, for both strengths. The two right-hand columns, against the paper&rsquo;s finest grid, were not the criterion. The paper&rsquo;s random field is not published, so part
+of any difference is chance.</p>
+
+<h2 id="learned">What we learned, and how the software changed</h2>
+<p><strong>The first runs agreed better, for the wrong reason.</strong> On 19 December the peaks were 2.863 and 2.471, within 0.33&nbsp;% and 0.75&nbsp;% of the paper&rsquo;s curves for the same grid, and both passed.</p>
+<p>Then a test with a known answer, a single weak density wave, showed that one part of the method was less accurate than it should be: the error fell at second order instead of fourth. (At second order, half the
+spacing gives a quarter of the error; at fourth order, a sixteenth.) The cause was the way the metric was interpolated to the faces of the grid cells, which did not match the way the fluid uses those values. With matching values the test
+converges at fourth order, and release 0.11 uses them.</p>
+<p>With the corrected method we repeated both runs; these are the numbers in the table. The peaks moved down, away from the paper&rsquo;s N&nbsp;=&nbsp;256 curves and towards its N&nbsp;=&nbsp;1024 curves. For the weak waves there is an independent check: second-order theory, for the same random
+field, gives 2.613. Our peak was 9.6&nbsp;% above that before the correction and is 1.6&nbsp;% below it now.</p>
+<p>So for the weak waves the earlier agreement was largely an error of the grid that both calculations shared. For the stronger waves there is no such independent value.</p>
+
+<h2 id="pending">What is still to come</h2>
+<p><strong>A new criterion, and new runs: pending.</strong> A coarse curve that carries a grid error is a poor yardstick. The Author therefore set a new criterion before any new run:</p>
+<ul>
+<li>the peak is compared with the paper&rsquo;s N&nbsp;=&nbsp;1024 curves, 2.591 and 2.316;</li>
+<li>the allowed differences stay as they were, 10.1&nbsp;% and 7.5&nbsp;%;</li>
+<li>the two runs above don&rsquo;t count, because their results were known. Two new runs with another random field decide, with no second try.</li>
+</ul>
+<p>The miss stays on record, whatever the new runs give. We have not computed a finer grid ourselves.</p>
+
+<h2 id="reproduce">Reproducing it</h2>
+<p>The <a href="https://github.com/ncnielsen/roemer/tree/main/studies/scalar-induced-gw/runs">run files</a> and the paper&rsquo;s curves, read from its figure, are in the repository; the study&rsquo;s
+<a href="https://github.com/ncnielsen/roemer/blob/main/studies/scalar-induced-gw/README.md">README</a> has every comparison. From release 0.11:</p>
+<pre><code>roemer check studies/scalar-induced-gw/runs/sigw_n256_a1e-6.toml
+roemer run --out results studies/scalar-induced-gw/runs/sigw_n256_a1e-6.toml</code></pre>
+<p>The run needs 15.7&nbsp;GB of memory on the graphics card.</p>
+
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../../studies.html"><small>&larr; Previous</small>All studies</a>
+	
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>
