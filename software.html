@@ -35,7 +35,7 @@
 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
 		<div class="kicker">The software</div>
 		<h1>Roemer</h1>
-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.10.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
+		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.11.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
 	</div>
 </section>
 <nav class="study-tabs" aria-label="The software">
@@ -78,18 +78,18 @@
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
-<p>Release 0.10.0: 637 test cases, and for every 100 lines of program code there are 54 lines of test code.</p>
+<p>Release 0.11.0: 691 test cases, and for every 100 lines of program code there are 51 lines of test code.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th><th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>
 <tbody>
-<tr><td>numerical-relativity</td><td class="r">465</td><td class="r">32,741</td><td class="r">19,225</td><td class="r">7,821</td></tr>
-<tr><td>numerical-relativity-gpu</td><td class="r">105</td><td class="r">12,352</td><td class="r">5,342</td><td class="r">1,741</td></tr>
-<tr><td>roemer</td><td class="r">13</td><td class="r">603</td><td class="r">1,190</td><td class="r">127</td></tr>
+<tr><td>numerical-relativity</td><td class="r">510</td><td class="r">38,571</td><td class="r">20,910</td><td class="r">8,947</td></tr>
+<tr><td>numerical-relativity-gpu</td><td class="r">114</td><td class="r">14,151</td><td class="r">5,708</td><td class="r">1,915</td></tr>
+<tr><td>roemer</td><td class="r">13</td><td class="r">648</td><td class="r">1,190</td><td class="r">131</td></tr>
 <tr><td>numerical-relativity-cluster</td><td class="r">4</td><td class="r">974</td><td class="r">64</td><td class="r">172</td></tr>
 <tr><td>numerical-relativity-light</td><td class="r">18</td><td class="r">1,478</td><td class="r">665</td><td class="r">228</td></tr>
-<tr><td>The guide</td><td></td><td></td><td></td><td class="r">4,733</td></tr>
-<tr><th>Total</th><th class="r">637</th><th class="r">50,615</th><th class="r">27,431</th><th class="r">15,414</th></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">5,323</td></tr>
+<tr><th>Total</th><th class="r">691</th><th class="r">58,289</th><th class="r">29,482</th><th class="r">17,308</th></tr>
 </tbody>
 </table>
 </div>
@@ -99,7 +99,7 @@
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
 <ul>
-<li><strong>0.10.0, 2026-12-20:</strong> Magnetic fields, neutrinos, tabulated nuclear equations of state, FUKA initial data, boson and Proca stars. Inside, one run loop, one checkpoint format, a registry of run-file pieces, one error type and a library grouped into modules. The new physics modules have convergence tests on problems with known answers (guide, <em>What the tests guarantee</em>).</li>
+<li><strong>0.11.0, 2026-12-21:</strong> Einstein's equations in the generalized harmonic formulation with excised black holes, a theory beyond general relativity (scalar–Gauss–Bonnet gravity), and an expanding radiation-filled universe with its gravitational waves. Each runs from a run file, on the processor and on the graphics card, and each has been compared with a published result.</li>
 </ul>
 <!-- /gen:releases_latest -->
 <p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="studies/scalar-induced-gw/index.html">Study 6</a>). Black holes can be cut out of the grid only when they are at rest. Read the <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a> before you use the release for science.</p>

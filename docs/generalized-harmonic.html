@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The generalized harmonic formulation and excision — numerical-relativity user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="numerical-relativity user guide: The generalized harmonic formulation and excision.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=bc1c2829c0">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.11.0, chapter 15 of 27</div>
+		<h1>The generalized harmonic formulation and excision</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html" aria-current="page">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#excision">Excision</a></li><li><a href="#run-files">Run files</a></li><li><a href="#gpu">GPU</a></li><li><a href="#what-the-tests-show">What the tests show</a></li><li><a href="#other-systems-on-these-grids">Other systems on these grids</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<div class="content prose guide">
+<p><em>Since release 0.11, for black holes at rest (see the
+<a href="validation.html#known-limitations-of-release-011">known limitations</a>).</em> Next to Z4c, CCZ4, Z4cc and BSSN, Roemer evolves the Einstein
+equations in the generalized harmonic (GH) formulation, with black holes excised instead of punctured. It is the
+form the scalar–Gauss–Bonnet theory of 0.11 builds on (modified harmonic gauge).</p>
+<h2 id="the-equations"><a class="header" href="#the-equations">The equations</a></h2>
+<p>The second-order GH system with constraint damping (Lindblom et al. 2006, CQG 23, S447, gr-qc/0512093, Eq. 18; the
+system of Gundlach et al. 2005 and Pretorius 2005):</p>
+<pre><code class="language-text">g^cd ∂_c∂_d g_ab = −2∇_(a H_b) + 2 g^cd g^ef (∂_e g_ca ∂_f g_db − Γ_ace Γ_bdf) + γ₀ [2δ^c_(a t_b) − g_ab t^c] C_c
+C_a = H_a + Γ_a,   Γ_a = g^bc Γ_abc
+</code></pre>
+<p>evolving g_ab and Q_ab = ∂_t g_ab (24 fields per point with the stored gauge source H_a) with fourth-order finite
+differences, RK4 and Kreiss–Oliger dissipation, as East &amp; Ripley 2021 (PRD 103, 044040, arXiv:2011.03547) evolve
+{g_ab, ∂_0 g_ab}. Their modified harmonic equations reduce to this system when the two auxiliary metrics equal the
+spacetime metric (their Appendix C, κ = −γ₀).</p>
+<p><strong>Why the second-order form and not the first-order one</strong> (ψ_ab, Π_ab, Φ_iab of Lindblom et al.): scalar–Gauss–Bonnet
+gravity in modified harmonic gauge (Kovács &amp; Reall 2020, arXiv:2003.08398) is evolved in exactly this form by East &amp;
+Ripley: their equations are A^cd_ab ∂_0² g_cd + … = F_ab (their Eq. 11), solved for ∂_0² g at each point, and contain
+second derivatives of the metric in the Gauss–Bonnet terms. Extending this code to sGB replaces the division by g^tt
+with that linear solve and adds F_ab; the fields, stencils, excision and refinement stay. A first-order version
+“would require introducing a new evolution variable constrained to be equal to ∂_α g_ab” (East &amp; Ripley, Sec. IV A).</p>
+<p>The <strong>gauge source</strong> is H_a = stored H_a + F_a(g): the stored part is the data’s own (−Γ_a of the initial slice, so
+that Kerr–Schild coordinates stay Kerr–Schild), frozen or advected with the black hole’s velocity, or zero (harmonic
+coordinates); F_a is the damped-wave gauge of Lindblom &amp; Szilágyi 2009 (PRD 80, 084019, Eq. A15),
+F_a = μ_L log(γ^p/N) t_a − μ_S N⁻¹ g_ai N^i, off unless μ_L or μ_S is set.</p>
+<h2 id="excision"><a class="header" href="#excision">Excision</a></h2>
+<p>The points inside a sphere within the apparent horizon are not evolved. The evolved points next to it take
+their time derivatives from the first point inward of full (centred) stencils along their outward diagonal: the
+“simple excision” of Alcubierre &amp; Brügmann 2001 (PRD 63, 104006, Sec. III), which they found long-term stable for
+Schwarzschild. One-sided fourth-order differences at the surface are available (<code>scheme = "one_sided"</code>) but are not
+stable on Kerr–Schild slices: a one-sided stencil along a grid axis needs both characteristic speeds along that axis,
+−β^x ± N√γ^xx, to leave the evolved region, and at points of the jagged surface whose normal is far from the axis
+that holds only for r &lt; 2M/3 (with r_ex = 1.5M the constraint grows e-fold in about 3M and the run stops near 10M;
+with simple excision it stays constant to t = 100M). Dissipation acts only along axes with three evolved points
+on both sides. The
+excised shell next to the surface (4√3 h deep) is refilled after every step by cubic extrapolation along the grid line
+pointing away from the centre: nothing evolved reads it, the measurements see smooth values, and a point the sphere
+moves off starts from them. On refined grids the same sphere is excised on every box; the boxes follow the black hole
+by whole parent cells, and with <code>from_horizon = true</code> the sphere follows the horizon the <code>horizon</code> observer finds
+(radius = <code>buffer</code> × its mean radius).</p>
+<p><strong>The shift term</strong> (<code>shift_term</code>, on by default with <code>scheme = "copy"</code>) is needed at h = 0.1M and finer. Inside the horizon the shift of Kerr–Schild coordinates exceeds the
+speed of light. Calabrese 2004 (arXiv:gr-qc/0410062) showed that the usual centred differences of a second-order system
+are then unstable for any time integrator: the second difference that multiplies β^iβ^i is larger at short wavelengths
+than the square of the first difference in 2β^i∂_i∂_t, and the shortest waves grow at a rate ∝ 1/h. At h = 0.4M
+dissipation hides it. The term adds (β^i)² δ_i⁶u/(12h²) to ∂_t²g_ab, which vanishes like h⁴ and makes that second
+difference never larger than the square of the first; Calabrese’s own cure (his Method 3) uses the first difference applied twice there,
+on a wider stencil. With it a point needs three evolved points on every side, not two, to be evolved and not copied.
+<code>shift_term = false</code> switches it off; in the library (<code>GhGrid</code>) it is off unless set.</p>
+<p>The wider layer is part of the cure. In a 1D model (the shifted wave equation with constant shift w, light speed 1, an excised
+region at an outflow surface; <code>cargo run --release -p numerical-relativity --example excision_1d</code>), the growth per step
+with dissipation 0.1 on 256 points is</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>w</th><th>no shift term</th><th>shift term, two evolved points needed</th><th>shift term, three needed (the run files’ choice)</th></tr>
+</thead>
+<tbody>
+<tr><td>−1.05</td><td>1.10</td><td>1.02</td><td>1.0000</td></tr>
+<tr><td>−1.5</td><td>1.43</td><td>1.19</td><td>1.0000</td></tr>
+<tr><td>−2</td><td>1.73</td><td>1.35</td><td>1.0000</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Without dissipation the last column still grows slowly. In Kerr–Schild coordinates of a hole without spin the shift is 2M/r times the radial light
+speed, 1.33 at r = 1.5M and 2 at r = M. <code>scheme = "one_sided"</code> is refused with the shift term:
+the two have not been tested together, and one-sided differences grow in the 3D runs without it (above).</p>
+<h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
+<pre><code class="language-toml">format = 3
+[grid]
+spacing = 0.4
+points = 41
+levels = 3
+boundary = "radiative"   # or "fixed": level 0's band keeps its values (stationary data)
+follow = true
+[initial_data]
+kind = "kerr_schild"     # also "flat", "gauge_wave", "linear_wave" (amplitude)
+mass = 1.0
+spin = 0.0
+velocity = [0.0, 0.0, 0.0] # excision is supported for holes at rest; a moving one gives a warning (below)
+[evolution]
+formulation = "gh"
+t_end = 50.0
+courant = 0.25
+dissipation = 0.1
+[evolution.gh]
+gamma0 = 1.0             # constraint damping, about 1/M
+gauge_source = "initial" # or "harmonic"
+mu_l = 0.0               # damped-wave gauge
+mu_s = 0.0
+shift_term = true        # the default with scheme = "copy"; needed at h = 0.1M and finer
+[excision]
+radius = 1.5
+from_horizon = true
+buffer = 0.75
+scheme = "copy"          # simple excision; or "one_sided"
+[device]
+kind = "cpu"             # or "gpu"
+[[observe]]
+kind = "constraints"     # RMS of |C_a|, Hamiltonian and momentum constraints outside the horizon
+every = 1.0
+[[observe]]
+kind = "horizon"
+every = 2.0
+</code></pre>
+<p><code>roemer run</code> and <code>roemer check</code> read these files (<code>formulation = "gh"</code> sends them to the GH reader); runs write
+<code>&lt;name&gt;.h5</code> and resume from <code>checkpoints/&lt;name&gt;.ckpt</code>. The Hamiltonian and momentum constraints and the horizon are
+measured by the Z4c code’s own measurements on the same spacetime (the GH state converted to ADM data).</p>
+<h2 id="gpu"><a class="header" href="#gpu">GPU</a></h2>
+<p><code>[device] kind = "gpu"</code> runs every step on the card (kernels <code>gh.cu</code>): right-hand side with the excision stencils,
+the radiative band, RK4, the refill, the band of refined boxes and their restriction. The results equal the
+processor’s bit for bit (tests GH1–GH4, checked without a card with <code>--features emulate</code>). A box move or a new
+excision mask is made on the processor and uploaded.</p>
+<h2 id="what-the-tests-show"><a class="header" href="#what-the-tests-show">What the tests show</a></h2>
+<p>Tests in <code>solver/src/spacetime/gh/tests.rs</code> (run with <code>cargo test --release -p numerical-relativity gh::</code>):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Test</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>The equations against exact solutions: Schwarzschild, Kerr (a = 0.6), boosted Schwarzschild in Kerr–Schild coordinates, the gauge wave, with constraint damping and the damped-wave gauge</td><td>∂_t Q equals ∂_t² g of the solution to 10⁻⁷</td></tr>
+<tr><td>Gauge wave, A = 0.1, ρ = 1, 2, 4, two crossing times</td><td>error 5.6·10⁻⁶, 3.5·10⁻⁷, 2.2·10⁻⁸: order 4.00, 4.00; the constraints stay at round-off (10⁻¹³), as Babiuc et al. 2008 (CQG 25, 125012, Fig. 5) report for harmonic codes</td></tr>
+<tr><td>Linear wave, ρ = 1, 2</td><td>order 3.7 (at ρ = 4 the error, 10⁻¹⁴, is round-off)</td></tr>
+<tr><td>Robust stability, ρ = 1, 2, 20 crossing times</td><td>no growth (‖C‖ 6·10⁻⁹ → 1·10⁻⁹; with γ₀ = 1 → 6·10⁻¹⁴)</td></tr>
+<tr><td><strong>Paper reproduction</strong> (decision D33): constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767, Sec. III, matrix 19, Eqs. 20–21), ω = 2π, γ₀ = 20</td><td>C_y: 2.22044 (paper 2.22044); C_x: 2.22069 (2.22044); C_t: 1.01252 (1.01259)</td></tr>
+<tr><td>Excised Schwarzschild (Kerr–Schild, r_ex = 1.5M, simple excision), h = 0.4M, 0.2M, t = 5M</td><td>error 8.5·10⁻⁵ → 9.6·10⁻⁶ (order 3.2), ‖C‖ 1.4·10⁻³ → 1.2·10⁻⁴ (3.5); at t = 35M ‖C‖ 1.38·10⁻³ / 1.13·10⁻⁴ (3.6)</td></tr>
+<tr><td>The same to t = 100M (h = 0.4M)</td><td>‖C‖ 1.374·10⁻³ at 5M, 1.385·10⁻³ at 100M: no growth</td></tr>
+<tr><td>Boosted Schwarzschild, v = 0.1, moving excision, one-sided differences, t = 5M</td><td>error 2.0·10⁻⁴ → 1.1·10⁻⁵ (order 4.2), ‖C‖ order 4.2</td></tr>
+<tr><td>A run file end to end (two levels, excision following the horizon)</td><td>horizon found, M_irr = 1 to 1%</td></tr>
+<tr><td>Another kernel (scalar wave) on the same grids</td><td>order 4</td></tr>
+<tr><td>The shift term, h = 0.4M, 0.2M, 0.1M, dissipation 0.5, t = 5M</td><td>error 4.3·10⁻⁵ → 8.3·10⁻⁶ → 5.8·10⁻⁷ (order 2.4, 3.8), ‖C‖ 1.5·10⁻³ → 7.5·10⁻⁵ → 4.4·10⁻⁶ (4.3, 4.1)</td></tr>
+<tr><td>The same at rest on a cube of half-width 3.2M, h = 0.2M, 0.1M, 0.05M</td><td>error 1.2·10⁻⁵ → 9.7·10⁻⁷ → 6.4·10⁻⁸ (order 3.6, 3.9), ‖C‖ 1.6·10⁻⁴ → 9.1·10⁻⁶ → 5.1·10⁻⁷ (4.2, 4.1)</td></tr>
+<tr><td>The same for a hole moving with v = 0.1 (simple excision, shift term, dissipation 0.5)</td><td>error 8.8·10⁻³ → 1.6·10⁻³ → 2.6·10⁻⁴ (order 2.5, 2.6), ‖C‖ 3.9·10⁻² → 2.5·10⁻² → 6.9·10⁻³ (0.6, 1.8); on a smaller cube at h = 0.05M not finite at t = 4.25M</td></tr>
+<tr><td>GPU (GH1–GH4, <code>--features emulate</code>): channel, excised boosted Kerr (both excision schemes, damped-wave gauge), three-level tree with a box move</td><td>bit for bit</td></tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>Long runs at fine spacing</strong> (GPU run files, three levels of 65³ points with h on the finest, four of 97³ at 0.05M;
+γ₀ = 1/M; ‖C‖ is the RMS of C_a outside the horizon):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Hole</th><th>h</th><th>r_ex</th><th>shift term</th><th>dissipation</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>Schwarzschild</td><td>0.1M</td><td>1.5M</td><td>no</td><td>0.1</td><td>not finite at t = 8M</td></tr>
+<tr><td>Schwarzschild</td><td>0.1M</td><td>1.5M</td><td>no</td><td>0.5</td><td>not finite at t = 14M</td></tr>
+<tr><td>Schwarzschild</td><td>0.1M</td><td>1.5M</td><td>yes</td><td>0.1, 0.3, 0.5</td><td>to 100M: ‖C‖ at most 1.6·10⁻⁵, 1.4·10⁻⁵ at the end; M_irr = 0.99997, 0.99997, 0.99996</td></tr>
+<tr><td>Schwarzschild</td><td>0.1M</td><td>1.2M</td><td>yes</td><td>0.5</td><td>to 100M: ‖C‖ at most 1.5·10⁻⁵, 1.4·10⁻⁵ at the end; M_irr = 0.99996</td></tr>
+<tr><td>Schwarzschild</td><td>0.05M</td><td>1.5M</td><td>yes</td><td>0.5</td><td>to 100M: ‖C‖ 3.2·10⁻⁶ at 10M, 3.3·10⁻⁶ at the end; M_irr = 0.999997</td></tr>
+<tr><td>Kerr, a = 0.7M</td><td>0.1M</td><td>1.3M</td><td>yes</td><td>0.5</td><td>to 300M: ‖C‖ 1.8·10⁻⁵, 2.0·10⁻⁵, 2.3·10⁻⁵, 2.6·10⁻⁵ at 20M, 100M, 200M, 300M; M_irr = 0.92593 (0.92580 at the start)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The spinning hole is not stationary: its constraint drifts upwards about linearly in time, a little more slowly towards the
+end, and the Hamiltonian constraint grows from 5.7·10⁻⁵ at 20M to 2.7·10⁻⁴ at 300M. It is not the fast growth of the shortest waves.
+Its cause has not been found (the outer boundary, held fixed at 12.8M, is one candidate).</p>
+<p><strong>Moving black holes are open: excision is supported for holes at rest only.</strong> A run file with an excised hole and a velocity runs with a warning. Simple excision copies time derivatives, which for a moving hole are wrong by
+O(h v ∂²g): the boosted hole then converges at first to second order only. It is also <strong>unstable at fine spacing, with the shift term too</strong>.
+Runs to 50M on the card (three levels, h on the finest, r_ex = 1.5M following the horizon, the term with dissipation 0.5):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>v</th><th>h</th><th>shift term</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>0.1</td><td>0.4M</td><td>yes; no (dissipation 0.1)</td><td>both complete 50M</td></tr>
+<tr><td>0.1</td><td>0.2M</td><td>yes; no (dissipation 0.1)</td><td>not finite at t = 39M; 13M</td></tr>
+<tr><td>0.1</td><td>0.1M</td><td>yes; no (dissipation 0.5)</td><td>not finite at t = 15M; 4M</td></tr>
+<tr><td>0.05</td><td>0.1M</td><td>yes</td><td>not finite at t = 33M</td></tr>
+<tr><td>0.02</td><td>0.1M</td><td>yes</td><td>not finite at t = 49M</td></tr>
+<tr><td>0</td><td>0.1M</td><td>yes</td><td>completes 50M</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>One-sided differences converge at
+fourth order but grow on Kerr–Schild slices after ~10M (above). A treatment for moving holes (extrapolation along the
+surface normal, or coordinates in which the shift makes every axis an outflow direction at the surface, as in the
+harmonic-type gauges East &amp; Ripley use) is the next step.</p>
+<h2 id="other-systems-on-these-grids"><a class="header" href="#other-systems-on-these-grids">Other systems on these grids</a></h2>
+<p><code>gh::grid::PointKernel</code> is the right-hand side at a point (field count, the leading fields with second derivatives,
+the dissipated fields); <code>GhGrid::with_fields</code>, <code>GhTree::nested_with</code>, <code>fill_with</code> and <code>step_kernel_with</code> evolve any
+such kernel with the same stencils, excision, refinement and RK4. Scalar–Gauss–Bonnet keeps the 24 GH fields first
+(so the constraint, ADM and horizon measurements apply) and adds its own; its kernel builds the GH terms from
+<code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. The GPU kernels are the GH system’s.</p>
+<h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
+<p>Moving excision for moving black holes (above), merging boxes (binary black holes need it), constraint-preserving outer boundaries (roadmap 7c), adaptive
+refinement, initial data other than the built-in kinds, Ψ₄ extraction from GH runs, and the coalesced (structure of
+arrays) layout on the GPU.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="black-holes.html"><small>&larr; Previous</small>Black holes and mesh refinement</a>
+	<a class="next" href="scalar-gauss-bonnet.html"><small>Next &rarr;</small>Scalar–Gauss–Bonnet gravity</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
