@@ -258,7 +258,7 @@ def render(name, prefix, facts):
         v = next((v for v in load("versions.json") if v["status"] == "In progress"), None)
         if v is None:
             return "<p>Nothing is under way between releases at the moment.</p>"
-        return (f'<p><strong>{v["version"]}, {v["theme"].lower()}</strong> (in progress on the main branch, not yet on crates.io): '
+        return (f'<p><strong>{v["version"]}, {v["theme"].lower()}</strong> (in progress on development branches, not yet on crates.io): '
                 f'{v["adds"][0].lower() + v["adds"][1:]} The guide describes the latest release; the details of every change are in the '
                 '<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
     if name == "study_cards":
