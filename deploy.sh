@@ -10,6 +10,7 @@ cd "$(dirname "$0")"
 SITE=$PWD
 python3 -I build/facts.py ${TESTS:+--tests}
 python3 -I build/build.py
+python3 -I build/sitemap.py
 # The guide describes the latest release: it is built from a worktree of the code repository's branch
 # guide-release (the release tag plus documentation fixes, which are merged into main as well). At a release:
 #   git -C ../tensor branch -f guide-release vX.Y.Z   (after merging any fixes on it into main)
@@ -23,6 +24,6 @@ python3 -I build/check_links.py
 [ "${1:-}" = "--dry-run" ] && { echo "dry run: nothing uploaded"; exit 0; }
 aws s3 sync . s3://numericalsolution.com --region eu-north-1 --only-show-errors \
   --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
-  --include "docs/*" --include "studies/*" --include "key/*"
+  --include "docs/*" --include "studies/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
 aws s3 sync docs s3://numericalsolution.com/docs --region eu-north-1 --only-show-errors --delete
 aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths "/*" --query 'Invalidation.Status' --output text
