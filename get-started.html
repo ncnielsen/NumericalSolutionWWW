@@ -68,7 +68,7 @@
 
 <h2 id="first">A first run</h2>
 <p>A neutron star coupled to Einstein&rsquo;s equations, about two and a half minutes on a laptop. Save as <code>first.toml</code>:</p>
-<pre><code>format = 2
+<pre><code>format = 3
 [grid]
 spacing = 0.5
 points = 41
@@ -83,7 +83,7 @@ every = 1.0</code></pre>
 <p>Then</p>
 <pre><code>roemer check first.toml
 roemer run --out results first.toml</code></pre>
-<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add <code>device = "gpu"</code> under <code>[evolution]</code> to run on the graphics card, with the same results to the last bit. The guide walks through this run and its output: <a href="docs/first-run.html">Your first run</a>.</p>
+<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add a table <code>[device]</code> with <code>kind = "gpu"</code> to run on the graphics card, with the same results to the last bit. The guide walks through this run and its output: <a href="docs/first-run.html">Your first run</a>.</p>
 
 <h2 id="library">As a library</h2>
 <pre><code>[dependencies]

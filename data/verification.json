@@ -118,6 +118,48 @@
      "title": "An unstable star: collapse or migration",
      "result": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. The knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href=\"studies/unstable-star-collapse/\">Study 2</a>.",
      "expected": "Both outcomes, as in Font et al. 2002 and Baiotti et al. 2005"
+    },
+    {
+     "since": "0.10",
+     "title": "A published magnetised merger: failed",
+     "result": "The coarse run (finest spacing 369 m; the paper&rsquo;s are 223 m and 177 m) of two neutron stars of 1.35 solar masses with a nuclear table, magnetic fields and neutrinos, judged up to 14.6 ms after the merger. <strong>Two of the five criteria, fixed before the run, failed.</strong> G1, stable, no horizon, constraints bounded: pass. <strong>G2, time of the merger: 18.85 ms after 6.8 orbits, FAILED.</strong> G3, the remnant&rsquo;s frequency f<sub>2</sub>: 2.820 kHz, pass. <strong>G4, magnetic energy: grows 2.8 times, to 1.2&times;10<sup>49</sup> erg at 4 ms, FAILED.</strong> G5, neutrino luminosity: 3.5&times;10<sup>53</sup> erg/s at 10 ms, passes so far; 25 ms and the order of the species are not reached. The run continues to 30 ms after the merger; those results are pending. It was made with a development build, not with the released code. <a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>.",
+     "expected": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>. G2: 17.6 &plusmn; 0.5 ms, after 5&ndash;6 orbits. G3: 2.84 &plusmn; 0.10 kHz. G4: at least 4 times within 3 ms of the merger, to 0.7&ndash;6&times;10<sup>50</sup> erg at 4 ms. G5: within a factor 2 of the paper&rsquo;s 3&ndash;4&times;10<sup>53</sup> erg/s at 10 ms"
+    },
+    {
+     "since": "0.10",
+     "title": "A single magnetised star at rest: failed",
+     "result": "At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>. By the rule fixed before the runs this means &ldquo;suspect the code&rdquo;; the diagnosis made since finds two causes for most of the loss, an initial field not in balance with the star and numerical diffusion at the start, which does converge. With a lower cut-off of the initial field (0.04 of the largest pressure instead of 0.4) the loss is 6.5% and 7.1%: smaller, but it does not shrink with resolution either.",
+     "expected": "A loss that shrinks with resolution at an order of at least 1.5"
+    },
+    {
+     "since": "0.10",
+     "title": "Magnetic fields: an exact wave",
+     "result": "A circularly polarised Alfv&eacute;n wave oblique to the grid converges at order 2.19 in two dimensions and 2.35 on the refinement tree in three.",
+     "expected": "The exact solution, at order 2"
+    },
+    {
+     "since": "0.10",
+     "title": "Tabulated equations of state",
+     "result": "Pressure, energy, temperature and sound speed from a table that interpolation does not reproduce exactly converge at orders 1.96&ndash;2.01.",
+     "expected": "The exact functions, at order 2"
+    },
+    {
+     "since": "0.10",
+     "title": "Neutrino transport (M1)",
+     "result": "Inside a homogeneous sphere the error falls at order 1.12. Free-streaming pulses converge at 1.55 to 1.84 as the pulse is better resolved.",
+     "expected": "The exact transport solutions; order 1 for the sphere, whose source jumps at its surface, and 2 asymptotically for the pulses"
+    },
+    {
+     "since": "0.10",
+     "title": "Fluid on refined grids and near a black hole",
+     "result": "An oblique density wave through a refined box converges at order 2.2. Accretion onto a black hole, with the spacetime fixed, converges at 2.04.",
+     "expected": "The exact solutions, at order 2"
+    },
+    {
+     "since": "0.10",
+     "title": "Boson and Proca stars",
+     "result": "Boson stars: a mini star of mass 0.39536 and frequency 0.97072, a solitonic one of mass 0.71306 and frequency 0.43916. Proca stars: masses 0.84923, 1.03537 and 1.03858 for three models. These are equilibrium stars; a collision of two has not been validated.",
+     "expected": "Published: 0.395 and 0.971, 0.7134 and 0.4392 (Helfer et al.; Evstafyeva et al. 2023); 0.849, 1.036 and 1.039 (Sanchis-Gual et al. 2017)"
     }
    ]
   },

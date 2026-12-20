@@ -79,8 +79,14 @@
  {
   "step": "Release 0.9",
   "what": "Neutron-star mergers: fluids on refined grids (on the processor and the GPU), higher-order fluid numerics, piecewise-polytropic equations of state with a thermal part, imported binary-neutron-star initial data (LORENE), tracer particles; a benchmark merger against published runs.",
-  "pill": "wip",
-  "status": "In progress"
+  "pill": "done",
+  "status": "Released 16 Dec 2026"
+ },
+ {
+  "step": "Release 0.10",
+  "what": "Magnetic fields, tabulated nuclear equations of state, neutrinos, FUKA initial data, boson and Proca stars, out-of-core refinement trees, one run loop and checkpoint format, run-file format 3 and the extension registry. The release failed two of the five criteria of its reproduction test, a published magnetised neutron-star merger (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>).",
+  "pill": "done",
+  "status": "Released 20 Dec 2026"
  },
  {
   "step": "AMD GPUs",
@@ -157,8 +163,8 @@
  {
   "step": "Binary initial data",
   "what": "Spectral-accuracy initial data for black-hole binaries with momenta and spins; import of binary neutron-star data from standard solvers.",
-  "pill": "wip",
-  "status": "Spectral data (0.7), LORENE (0.9); FUKA in 0.10 (merged)",
+  "pill": "done",
+  "status": "Done: spectral data (0.7), LORENE (0.9), FUKA (0.10)",
   "versions": [
    "0.10"
   ]
@@ -166,17 +172,17 @@
  {
   "step": "Fluid numerics",
   "what": "Higher-order reconstruction (PPM, WENO), the HLLC Riemann solver, piecewise-polytropic and tabulated nuclear equations of state, fluids on refined grids.",
-  "pill": "wip",
-  "status": "Done for 0.9; tabulated EOS in 0.10 (merged)",
+  "pill": "done",
+  "status": "Done (0.9; tabulated equations of state 0.10)",
   "versions": [
    "0.10"
   ]
  },
  {
   "step": "Magnetohydrodynamics",
-  "what": "Ideal general-relativistic magnetohydrodynamics with the standard tests.",
-  "pill": "wip",
-  "status": "Merged for 0.10",
+  "what": "Ideal general-relativistic magnetohydrodynamics with the standard tests. Its one full comparison with a published magnetised merger failed (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>).",
+  "pill": "done",
+  "status": "Done (0.10); not validated against a published merger",
   "versions": [
    "0.10"
   ]
@@ -184,8 +190,8 @@
  {
   "step": "Neutrino transport",
   "what": "A leakage scheme, then a two-moment (M1) scheme, for neutron-star mergers.",
-  "pill": "wip",
-  "status": "Leakage and M1 merged for 0.10",
+  "pill": "done",
+  "status": "Done (0.10): leakage and M1",
   "versions": [
    "0.10"
   ]
@@ -203,8 +209,9 @@
   "step": "Formulations and boundaries",
   "what": "The generalized harmonic formulation next to Z4c and CCZ4; constraint-preserving, absorbing outer boundaries; black-hole excision; characteristic matching to null infinity; hyperboloidal slices that reach null infinity directly, with moving excision for long evolutions around black holes.",
   "pill": "wip",
-  "status": "BSSN done (0.8.1); the rest later",
+  "status": "BSSN done (0.8.1); generalized harmonic with excision in progress (0.11); the rest later",
   "versions": [
+   "0.11",
    "1.0"
   ]
  },
@@ -220,18 +227,17 @@
  {
   "step": "Fundamental fields",
   "what": "Complex scalar fields (boson stars, self-interaction) and massive vector fields as built-in matter, on the processor and the GPU.",
-  "pill": "wip",
-  "status": "Boson and Proca stars merged for 0.10; more in 0.11",
+  "pill": "done",
+  "status": "Done (0.10): boson and Proca stars",
   "versions": [
-   "0.10",
-   "0.11"
+   "0.10"
   ]
  },
  {
   "step": "Modified gravity",
   "what": "Scalar&ndash;Gauss&ndash;Bonnet type theories in a well-posed formulation, to test general relativity with mergers.",
-  "pill": "todo",
-  "status": "Planned",
+  "pill": "wip",
+  "status": "In progress (0.11)",
   "versions": [
    "0.11"
   ]
@@ -239,8 +245,8 @@
  {
   "step": "Cosmology",
   "what": "Expanding backgrounds and cosmological initial data, beyond the periodic box.",
-  "pill": "todo",
-  "status": "Planned",
+  "pill": "wip",
+  "status": "In progress (0.11)",
   "versions": [
    "0.11"
   ]
@@ -258,7 +264,7 @@
   "step": "Extensions",
   "what": "Each study's own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a study without changing Roemer. Since 0.10 a registry lets extensions add initial data, sources and observers to the general run files.",
   "pill": "done",
-  "status": "Done (0.6); registry in 0.10",
+  "status": "Done (0.6); registry (0.10)",
   "versions": [
    "0.10",
    "1.0"
