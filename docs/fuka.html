@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Binary neutron stars: importing FUKA data — numerical-relativity user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="numerical-relativity user guide: Binary neutron stars: importing FUKA data.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=bc1c2829c0">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.10.0, chapter 20 of 24</div>
+		<h1>Binary neutron stars: importing FUKA data</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html" aria-current="page">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-origin">The origin</a></li><li><a href="#the-equation-of-state">The equation of state</a></li><li><a href="#building-fuka">Building FUKA</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></aside>
+		<div class="content prose guide">
+<p><em>Since release 0.10, on the processor and the GPU. The exporter, <code>tools/fuka-export</code>, builds against FUKA 3.0’s
+exporter-only library (a release candidate when 0.10 was made) and against FUKA 2.4.5. The frontier study’s coarse
+run (<code>studies/frontier-bns</code>) starts from FUKA 3.0 data at resolution 11 with a nuclear table; that run missed two of
+its five criteria (see <a href="validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>).</em></p>
+<p><a href="https://github.com/FUKA-ID/fuka">FUKA</a> (Frankfurt University/KADATH; Papenfort, Tootle, Grandclément, Most and
+Rezzolla 2021, <a href="https://arxiv.org/abs/2103.09911">arXiv:2103.09911</a>) computes initial data for binaries of neutron
+stars and black holes. It solves the extended conformal thin-sandwich equations with the KADATH spectral library.
+Unlike LORENE’s published binaries, FUKA makes the data you ask for: any masses, spins, separation, and an
+equation of state from a polytrope up to a stellarcollapse.org table. The 0.10 frontier study (Wen et al. 2026,
+model 0000: 1.35 + 1.35 M☉, 45 km, the APRLDP table at T = 0.01 MeV in β-equilibrium) starts from FUKA data.</p>
+<p>The import works exactly like <a href="lorene.html">LORENE’s</a>, with FUKA’s exporter in LORENE’s place.</p>
+<h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
+<p>FUKA stores a solution as two files: <code>ID.info</code>, a text configuration with every parameter, and <code>ID.dat</code>, the
+spectral fields (conformal factor ψ, lapse N, shift β^i, log-enthalpy H, velocity potential φ). FUKA’s exporter
+class for binaries, <code>CFMS_BNS_Exporter</code> (in <code>include/FUKA_Solvers/BNS_XCTS/utilities/BNS_XCTS_exporter.hpp</code> since
+FUKA 3.0, <code>include/Solvers/bns_xcts/bns_exporter.hpp</code> in 2.4.5; the code behind the Einstein Toolkit’s
+<code>KadathImporter</code> thorn and FUKA’s Python tools), evaluates them at any point and returns:</p>
+<ul>
+<li>the lapse α and the shift β^i (the usual sign);</li>
+<li>the 3-metric γ_ij = ψ⁴δ_ij (FUKA’s data are conformally flat) and the extrinsic curvature K_ij = ψ⁴Ã_ij with
+Ã_ij = (Lβ)_ij/2N (maximal slicing, K = 0);</li>
+<li>the rest-mass density ρ, the specific internal energy ε and the pressure p, from the enthalpy h = e^H through
+FUKA’s equation of state (zero where h = 1, outside the stars);</li>
+<li>the fluid’s velocity relative to the Eulerian observer, v^i (the Valencia v^i).</li>
+</ul>
+<p>All in FUKA’s units, G = c = M☉ = 1 with the Cactus constants (<code>include/EOS/standalone/margherita.hh</code>), at points
+in the evolution’s coordinates, whose origin FUKA’s exporter fixes (see <a href="#the-origin">The origin</a>). FUKA’s exporter
+doesn’t give Y_e or T. With a stellarcollapse table FUKA uses GRHayL’s β-equilibrium at a fixed temperature <code>T_beta</code>, so <code>fuka-export</code>
+adds Y_e from that (GRHayL’s <code>ghl_tabulated_compute_Ye_from_rho</code>).</p>
+<p>The three steps:</p>
+<ol>
+<li><code>roemer fuka-points run.toml</code> writes the grid points of the run’s boxes (on refined grids also the cells’
+centres), in km;</li>
+<li><code>fuka-export ID.info run.points run.values</code> evaluates the data set there and writes the values with FUKA’s
+units, its masses, the stars’ centres and radii and the name of its equation of state;</li>
+<li><code>roemer run run.toml</code> reads them, converts them, and sets up the Z4c variables and the fluid, exactly as for
+LORENE’s data (boxes that follow the stars, the tracking and the mass checks are the same code).</li>
+</ol>
+<h2 id="the-origin"><a class="header" href="#the-origin">The origin</a></h2>
+<p>FUKA solves in its own (Kadath’s) frame, with the two stars on the x axis; <code>com</code> and <code>comy</code> in <code>ID.info</code> place the
+binary’s centre of mass at Kadath’s (−com, comy). The exporter takes points in evolution coordinates and shifts them
+into Kadath’s frame:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>FUKA</th><th>evolution point (x, y, z) is Kadath’s</th><th>evolution origin</th><th>star at Kadath’s (x_s, 0, 0) is at</th></tr>
+</thead>
+<tbody>
+<tr><td>3.0</td><td>(x − com, y + comy, z)</td><td>the centre of mass</td><td>(x_s + com, −comy, 0)</td></tr>
+<tr><td>2.4.5</td><td>(x − com, y − comy, z)</td><td>Kadath’s (−com, −comy)</td><td>(x_s + com, comy, 0)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>FUKA 3.0 puts every binary exporter’s origin at the centre of mass; its release notes (“Exporter origin”) call the
+sign of 2.4.5’s y shift wrong. The software takes the exporter’s origin as its own: the run’s points are evolution
+points, and <code>fuka-export</code> writes the stars’ centres (in the values file and from <code>--centres</code>) by the same rule, so
+the points, the values and the run file’s <code>[[initial_data.star_centre]]</code> agree with either version. FUKA’s <code>comy</code> is
+non-zero after its eccentricity reduction (the <code>ECC_RED</code> stage), so the same model’s stars lie 2 comy apart in y
+between a 3.0 and a 2.4.5 export: take the centres from the <code>fuka-export</code> that wrote the values. The values file
+states FUKA’s version; the import checks that the stars’ centres in its header lie on Kadath’s x axis under that
+version’s rule, and names the version and the origin when it describes the data set (<code>roemer check</code>). Values files
+of the first exporter (format <code>NRFVAL01</code>, without the version) are read as 2.4.5’s.</p>
+<h2 id="the-equation-of-state"><a class="header" href="#the-equation-of-state">The equation of state</a></h2>
+<p>FUKA names its equation of state but doesn’t send it along. The run file gives the evolution’s, and the import
+checks that FUKA’s data agree with it. The choices, matching FUKA’s <code>eostype</code>:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>FUKA’s <code>eostype</code></th><th>the run file</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Cold_PWPoly</code> (a piecewise polytrope)</td><td><code>[fluid] eos = "…"</code> (a built-in fit) or <code>[fluid.eos] kind = "piecewise"</code> with <code>k0</code>, <code>gammas</code>, <code>densities</code>; <code>[fluid] gamma_th</code></td></tr>
+<tr><td><code>Cold_PWPoly</code> with one piece</td><td><code>gamma</code> in <code>[initial_data]</code> (a Γ-law gas)</td></tr>
+<tr><td><code>grhayl_eos_tabulated</code> (a stellarcollapse table, FUKA built with GRHayL)</td><td><code>[fluid.eos] kind = "tabulated"</code> with the same table, <code>cold_temperature</code> = FUKA’s <code>T_beta</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>FUKA’s <code>Cold_Table</code> (a cold, one-dimensional table in LORENE’s format, e.g. <code>togashi.lorene</code>) has no counterpart
+here. Use the 3D table it was cut from instead, through GRHayL; FUKA’s <code>eos/README.md</code> reports “excellent agreement”
+between <code>dd2.lorene</code> and <code>dd2.stellarcollapse</code> data.</p>
+<p>When the run starts (and in <code>roemer check</code>), the import compares the data with the evolution’s equation of state
+at every point above 10⁻³ of the largest density: the pressure, ε, and Y_e where FUKA states it. It refuses a
+relative difference of the pressure above <code>eos_tolerance</code> (default 10⁻²), and (with a table) a cold slice that
+isn’t at FUKA’s <code>T_beta</code>. It reports the differences in the run’s log and attributes. The fluid then starts on the
+evolution’s own cold pressure at FUKA’s density: a piecewise polytrope’s cold part (a Γ-law keeps FUKA’s pressure);
+with a table, its cold, β-equilibrated slice, so each cell starts with Y_e of the β-equilibrium and T from that
+pressure (T_cold), as the TOV stars of a table do. Starting from FUKA’s pressure instead would put the stars
+slightly off the evolution’s equilibrium by the interpolation differences between FUKA and the software.</p>
+<p>In the run file <code>kind = "fuka"</code> is a piece of the extension registry (see <a href="extensions.html">Extensions</a>): a built-in
+entry whose build function reads the keys and gives the stars’ centres as the positions that chains of boxes are
+laid out about. The evolution’s equation of state from <code>[fluid]</code> is kept with the data’s keys, so it is part of the
+checkpoint’s identity; the values file is too, with its size and SHA-256, so a run doesn’t resume after the data
+set changed at the same path.</p>
+<h2 id="building-fuka"><a class="header" href="#building-fuka">Building FUKA</a></h2>
+<p><code>fuka-export</code> needs only FUKA’s exporters. FUKA 3.0 builds a library for exactly that, without MPI, ScaLAPACK or
+MUMPS: the exporter-only library. It needs a C++17 compiler, CMake 3.16 or newer, Boost headers, FFTW 3, GSL and
+LAPACK/BLAS. On Debian or Ubuntu:</p>
+<pre><code class="language-sh">sudo apt install g++ cmake make git libboost-dev libfftw3-dev libgsl-dev liblapack-dev libblas-dev
+# for stellarcollapse tables (GRHayL):  sudo apt install libhdf5-dev
+</code></pre>
+<p>The source (FUKA 3.0’s release candidate, FUKA-ID/fuka pull request #19, branch <code>release/v3.0.0</code>; we read commit
+<code>c428d62</code> of 10 December 2026):</p>
+<pre><code class="language-sh">git clone https://github.com/FUKA-ID/fuka fuka3-export &amp;&amp; cd fuka3-export
+git fetch origin pull/19/head:rc3 &amp;&amp; git checkout c428d62
+export HOME_KADATH=$PWD
+cd build_release &amp;&amp; . compile -DKADATH_EXPORTER_ONLY=ON   # with tables: -DGRHAYL_EOS=ON as well, GRHAYL_ROOT set
+</code></pre>
+<p>This writes <code>lib/libkadath.a</code> and the library’s build record, <code>lib/cmake/Kadath</code>, which <code>fuka-export</code> (like FUKA’s
+own codes) loads with <code>find_package(Kadath)</code>: the dependencies, GRHayL and the compile definitions follow the
+library. Libraries the search doesn’t find go on the <code>compile</code> line (<code>-DLAPACK_LIBRARIES=…</code>, <code>-DFFTW_LIBRARIES=…</code>
+with <code>-DFFTW_INCLUDES=…</code>, <code>-DGSL_LIBRARIES=…</code> with <code>-DGSL_INCLUDE_DIR=…</code>). FUKA’s solvers need its normal library
+(MPI, ScaLAPACK, and optionally MUMPS for the sparse Newton–Krylov solves; see FUKA’s <code>installation.md</code>), whose
+memory pools the exporter-only library leaves out, so keep the two in separate trees (a <code>git worktree</code> at the same
+commit). The binary solver is in <code>codes/FUKA/BNS</code> (<code>./compile</code>, then <code>mpirun -np 4 ./bin/Release/solve</code> writes a
+first configuration, which you edit and solve).</p>
+<p>For tables, FUKA uses GRHayL from S. Tootle’s fork, branch <code>additional_eos_tools</code>
+(<a href="https://github.com/samueltootle/GRHayL">https://github.com/samueltootle/GRHayL</a>), built first with HDF5 and installed where <code>GRHAYL_ROOT</code> points. The fork
+installs <code>include/grhayl/</code> and <code>libgrhayl.so</code>, while FUKA looks for <code>include/ghl.h</code>, includes <code>&lt;ghl/ghl.h&gt;</code> and links
+<code>libghl</code>: links <code>include/ghl -&gt; grhayl</code>, <code>include/ghl.h -&gt; ghl/ghl.h</code> and <code>lib/libghl.so -&gt; libgrhayl.so</code>, and
+<code>-DGRHAYL_INCLUDE_DIR=$GRHAYL_ROOT/include</code>, satisfy all three (the frontier study’s
+<code>data_recipe/03_build_grhayl_fuka.sh</code> does this).</p>
+<p>Then build <code>fuka-export</code>:</p>
+<pre><code class="language-sh">cd tools/fuka-export &amp;&amp; mkdir build &amp;&amp; cd build
+cmake ..        # HOME_KADATH as above; says "FUKA 3.0, exporter-only library"
+make            # ./fuka-export
+</code></pre>
+<p>A normal 3.0 library works too. With FUKA 2.4.5 (<a href="https://bitbucket.org/fukaws/fuka">https://bitbucket.org/fukaws/fuka</a>, commit <code>34513e8</code>, which has no
+<code>lib/cmake/Kadath</code>), the same <code>CMakeLists.txt</code> uses FUKA’s <code>Cmake/CMakeExec.cmake</code>, as FUKA’s readers do:
+<code>cmake -DCMAKE_BUILD_TYPE=Release -DPAR_VERSION=ON ..</code> (with <code>-DGRHAYL_EOS=ON</code> for tables); the source picks the
+version from FUKA’s headers and writes it into the values.</p>
+<p><code>fuka-export</code> links FUKA (GPL); the software itself stays independent of it.</p>
+<h2 id="a-run-file"><a class="header" href="#a-run-file">A run file</a></h2>
+<pre><code class="language-toml">format = 3
+[grid]
+spacing = 6.0
+points = 49
+levels = 5
+[grid.chains]
+from = 4
+common_points = 81
+points = 57
+[initial_data]
+kind = "fuka"
+file = "bns.values"        # what fuka-export writes (relative to where roemer runs)
+eos_tolerance = 0.01       # the largest relative difference of FUKA's pressure from the evolution's
+# the stars' centres, as `fuka-export --centres ID.info` prints them
+[[initial_data.star_centre]]
+position = [-15.2, 0.0, 0.0]
+[[initial_data.star_centre]]
+position = [15.2, 0.0, 0.0]
+[gauge]
+initial = "from-data"      # the default: lapse and shift from the data set; "one" or "pre-collapsed": that lapse, zero shift
+eta = 0.25                 # η·Δt ≤ 2 on the coarsest level (roemer check refuses the default 2 at this spacing)
+[fluid]
+eos = "sly"                # FUKA's Cold_PWPoly with the same pieces
+gamma_th = 1.8
+[fluid.atmosphere]
+rho_atm = 1e-11
+[evolution]
+t_end = 5000.0
+</code></pre>
+<p>With FUKA’s <code>grhayl_eos_tabulated</code> data (the frontier study’s), <code>[fluid]</code> names the table instead:</p>
+<pre><code class="language-toml">[fluid.eos]
+kind = "tabulated"
+table = "APRLDP.h5"        # the table FUKA used
+cold_temperature = 0.01    # FUKA's T_beta
+</code></pre>
+<p>Then:</p>
+<pre><code class="language-sh">fuka-export --centres ID.info                    # the [[initial_data.star_centre]] lines
+roemer fuka-points bns.toml                      # writes bns.points
+fuka-export -j 4 ID.info bns.points bns.values   # ID.dat next to ID.info
+roemer check bns.toml                            # describes the data set and the EOS comparison
+roemer run bns.toml
+</code></pre>
+<p>The log reports FUKA’s baryon masses and the binary’s ADM mass (<code>fuka-export</code> computes it as FUKA’s reader does,
+the surface integral of ∂_rψ at infinity) next to those on your grid, and FUKA’s isolated ADM masses (their sum is
+FUKA’s “total mass” M_inf).</p>
+<h2 id="units-and-conventions"><a class="header" href="#units-and-conventions">Units and conventions</a></h2>
+<p>FUKA’s unit of length is the Cactus value of G M☉/c², 1.4765177 km; the software’s is G M☉/c² with the IAU’s
+G M☉ = 1.3271244 × 10²⁶ cm³/s² (the unit of the tabulated equation of state), 1.4766250 km. They differ by
+7 × 10⁻⁵, and FUKA’s unit of density differs from the software’s by 2 × 10⁻⁴. So <code>roemer fuka-points</code> writes the
+points in km with the software’s unit (stated in the file), <code>fuka-export</code> converts them to FUKA’s units and
+echoes them back in km, and the import converts lengths, densities, pressures, the curvature, the angular velocity
+and the masses with the ratios of the units (the log lists them). The shift has the usual sign (unlike LORENE’s).
+FUKA’s centres and radii are in the frame of the points, the exporter’s evolution coordinates (with FUKA 3.0 the
+centre of mass at the origin, see <a href="#the-origin">The origin</a>).</p>
+<h2 id="how-well-it-works"><a class="header" href="#how-well-it-works">How well it works</a></h2>
+<p>With synthetic data in <code>fuka-export</code>’s format (two TOV stars of SLy at x = ∓9, moving at ±0.3, boosted and
+superposed, written in FUKA’s units), the reader gives every field back to round-off, the comparison with the
+evolution’s SLy finds the data on its cold part, and a run with a chain of boxes per star on two levels, coupled to
+Z4c, to t = 1, matches <code>kind = "stars"</code> with the same equation of state and stars to round-off; stopped and resumed
+it is the same bit for bit, and a resume after the values file changed is refused
+(<code>fuka::tests::a_fuka_run_equals_superposed_stars</code>). Data 3 % off SLy’s pressure are refused (and run with
+<code>eos_tolerance = 0.05</code>, starting on SLy’s pressure), as are points written in LORENE’s unit and values of the other
+exporter (<code>fuka::tests::reads_a_synthetic_fuka_binary</code>). A binary off the x axis (both stars at y = −0.7, FUKA 3.0’s
+<code>comy</code> = 0.7, <code>com</code> = 0.4) is found at the run file’s centres, its centres map onto Kadath’s x axis and its origin
+onto Kadath’s (−com, comy); the same header stated as 2.x is refused, and a 2.4.5-format file with 2.x’s centres is
+read (<code>fuka::tests::fuka_origin_follows_the_exporter_version</code>). On the GPU (emulated without a card) the same binary with
+chains that follow the stars equals the processor bit for bit, straight and resumed (GR32). The import was first
+written with a synthetic stellarcollapse table: there the comparison found 10⁻¹⁴ in the pressure and nothing in ε
+and Y_e, a <code>T_beta</code> different from the cold slice was refused, and the run matched <code>kind = "stars"</code> with the table
+to 2 × 10⁻¹⁴.</p>
+<p>The first real FUKA data (16 December 2026): our own FUKA Γ = 2 binary (the benchmark’s, resolution 9), exported to
+the coarse benchmark grid’s 7.8 M points and compared at t = 0 with LORENE’s binary on the same grid: rest mass
+3.24840 against 3.24801, ρ_max 9.5512 × 10⁻⁴ against 9.5466 × 10⁻⁴, FUKA’s EOS equal to the evolution’s to
+4 × 10⁻¹⁶. The constraints at t = 0 were larger than LORENE’s (H_rms 5.6 × 10⁻⁴ against 9.9 × 10⁻⁵ on the common
+level): FUKA’s solution was at its starting resolution; a comparison of the constraints at resolution 11 is
+still to be made.</p>
+<h2 id="what-is-not-there-yet"><a class="header" href="#what-is-not-there-yet">What is not there yet</a></h2>
+<ul>
+<li>The data set of Wen et al. 2026 (model 0000) and its APRLDP table (SROEOS with the Timmes electrons): we make
+both (the frontier study’s <code>data_recipe</code>).</li>
+<li>FUKA’s <code>Cold_Table</code> (one-dimensional tables in LORENE’s format) and the hybrid <code>grhayl_eos_hybrid</code>.</li>
+<li>Black-hole–neutron-star and binary-black-hole data from FUKA.</li>
+</ul>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="lorene.html"><small>&larr; Previous</small>Binary neutron stars: importing LORENE data</a>
+	<a class="next" href="boson-stars.html"><small>Next &rarr;</small>Boson stars: the complex scalar field</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

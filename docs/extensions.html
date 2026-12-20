@@ -32,21 +32,23 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.3, chapter 8 of 19</div>
+		<div class="kicker">User guide for 0.10.0, chapter 8 of 24</div>
 		<h1>Extending the software: extensions</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></aside>
 		<div class="content prose guide">
 <p>Sooner or later a study outgrows what a run file can say. When that happens, you shouldn’t have to fork the
 software to carry on: it’s built to be extended without changing it. Two extension points cover most needs:</p>
 <ul>
 <li><strong>Your own matter</strong> plugs into the evolution through the <code>Matter</code> trait, on the processor and the GPU
 (<a href="matter.html">Your own matter</a>).</li>
-<li><strong>Your own code</strong> plugs into the <code>roemer</code> program as an <em>extension</em>: its own run-file format, its own runner
-and measurements, its own conversion of old files. This chapter describes extensions.</li>
+<li><strong>Your own code</strong> plugs into the <code>roemer</code> program as an <em>extension</em>. Since 0.10 an extension can add <strong>pieces
+to ordinary format-3 run files</strong> (an initial-data kind, a top-level table that puts matter on the boxes, an
+observer) through the <em>registry</em>, and it can still bring <strong>whole run files</strong> of its own (its own format, runner
+and measurements). This chapter describes both.</li>
 </ul>
 <p>An extension adds to Roemer without changing Roemer: a study’s experiment, new physics, an importer of initial
 data, observers, or private research code. It lives in its own crate. The software never depends on it, and the
@@ -60,15 +62,16 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 <tr><th>Your runs need</th><th>Use</th></tr>
 </thead>
 <tbody>
-<tr><td>Grids, black holes, stars, the built-in observers</td><td>a format-2 run file; no extension</td></tr>
-<tr><td>A new kind of matter</td><td>the <code>Matter</code> trait, from your own code (the library or an extension’s runner); a format-2 run file has no key that selects it</td></tr>
-<tr><td>Their own run files, runner or measurements, run by <code>roemer</code> like any other file</td><td>an extension</td></tr>
+<tr><td>Grids, black holes, stars, the built-in observers</td><td>a format-3 run file; no extension</td></tr>
+<tr><td>Your own initial data, matter on the boxes, or measurements, in otherwise ordinary runs</td><td>an extension that registers pieces of format-3 files (<a href="#pieces-of-run-files-the-registry">below</a>)</td></tr>
+<tr><td>A new kind of matter in your own program</td><td>the <code>Matter</code> trait (<a href="matter.html">Your own matter</a>)</td></tr>
+<tr><td>Their own run files, runner or measurements, run by <code>roemer</code> like any other file</td><td>an extension that claims its files</td></tr>
 <tr><td>Full control in your own program</td><td>the library directly (<a href="library.html">Using the library</a>)</td></tr>
 </tbody>
 </table></div>
 </div>
 <h2 id="the-interface"><a class="header" href="#the-interface">The interface</a></h2>
-<p>The whole interface is one trait. An extension implements <code>numerical_relativity::extension::Extension</code>:</p>
+<p>The whole interface is one trait. An extension implements <code>numerical_relativity::run::extension::Extension</code>:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -77,7 +80,8 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 <tbody>
 <tr><td><code>name()</code></td><td>a short name, the same as the cargo feature that enables it</td></tr>
 <tr><td><code>about()</code></td><td>one line for <code>roemer extensions</code></td></tr>
-<tr><td><code>claims(text)</code></td><td>whether the extension reads a run file with this text; asked only for files that are not format 2, and the first extension that claims a file handles it</td></tr>
+<tr><td><code>register(registry)</code></td><td>optional: add pieces of format-3 run files (<a href="#pieces-of-run-files-the-registry">the registry</a>)</td></tr>
+<tr><td><code>claims(text)</code></td><td>optional: whether the extension reads a whole run file with this text; asked only for files that are not format 3 or 2. Two extensions that claim the same file are an error</td></tr>
 <tr><td><code>check(name, text)</code></td><td>parse and check the file: a one-line description, or what is wrong</td></tr>
 <tr><td><code>run(name, text, out, log)</code></td><td>run the file, write the results into the folder <code>out</code>, report progress through <code>log</code></td></tr>
 <tr><td><code>convert(text)</code></td><td>optional: the file rewritten in the extension’s current format, for <code>roemer convert</code></td></tr>
@@ -87,7 +91,8 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 </tbody>
 </table></div>
 </div>
-<p>Only the first five are required. The last three are there for speed: they let <code>roemer</code> solve the next
+<p>Only <code>name</code> and <code>about</code> are required. An extension that reads its own files implements <code>claims</code>, <code>check</code> and
+<code>run</code>; one that adds pieces of format-3 files implements <code>register</code>. The last three are there for speed: they let <code>roemer</code> solve the next
 file’s initial data on the processor while the GPU evolves the current one
 (<a href="gpu.html#several-runs-in-a-row-initial-data-prepared-ahead">GPU: several runs in a row</a>). <code>prepare</code> must compute
 exactly what <code>run</code> would compute itself, so the results do not change.</p>
@@ -97,7 +102,7 @@ itself.</p>
 <h2 id="writing-one"><a class="header" href="#writing-one">Writing one</a></h2>
 <p>Here’s the skeleton of an extension. Most of the work is in your own parser and runner; the extension just
 connects them to <code>roemer</code>:</p>
-<pre><code class="language-rust">use numerical_relativity::extension::Extension;
+<pre><code class="language-rust">use numerical_relativity::run::extension::Extension;
 use std::path::Path;
 
 pub struct MyStudy;
@@ -146,10 +151,219 @@ change in the software could break it unnoticed. Two tests prevent that for the 
 <p>Both run with <code>cargo test --workspace</code>. If you’re adding a new extension to the repository, it adds its feature to
 <code>roemer/Cargo.toml</code> (the feature, the <code>extensions</code> list) and one line in <code>builtin_extensions()</code>, and brings a test
 of its own.</p>
-<h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
-<p>One limit to be aware of: today an extension handles whole run files. Extensions that add pieces to format-2 run
-files instead (an initial-data kind, a source, an observer) are planned for 1.0, with the stable interface (see the
-<a href="https://numericalsolution.com/roadmap.html">roadmap</a>).</p>
+<h2 id="pieces-of-run-files-the-registry"><a class="header" href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></h2>
+<p>Often a study needs only one new piece in otherwise ordinary runs: its own initial data, matter on the boxes, or a
+measurement. Since 0.10 an extension adds such pieces to format-3 run files, which then check, run, checkpoint,
+resume and branch like any other: there is one run loop, and the pieces plug into it.</p>
+<p>The pieces a program knows are held in a <strong>registry</strong> (<code>numerical_relativity::run::registry::Registry</code>). The built-in
+ones (the tables <code>[grid]</code>, <code>[gauge]</code>, …, the initial-data kinds <code>flat</code>, <code>punctures</code>, <code>tov</code>, …, the observers
+<code>constraints</code>, <code>horizon</code>, …) are entries in it too. An extension adds its own in <code>register</code>; a name that the
+package or another extension already registered stops the program at start with both owners named:</p>
+<pre><code class="language-text">roemer: extension clash: initial data kind 'light_pulse' is registered twice: by light and by clash
+</code></pre>
+<p>Three kinds of entry:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Entry</th><th>Names</th><th>Built into</th><th>Does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>InitialDataEntry</code></td><td><code>[initial_data] kind = "…"</code></td><td><code>InitialData</code></td><td>fills the boxes (<code>fill_tree</code>), may say which matter they carry (<code>matter</code>) and where its objects are (<code>positions</code>, for chains of boxes), describes itself for <code>roemer check</code></td></tr>
+<tr><td><code>SectionEntry</code></td><td>a top-level table <code>[…]</code></td><td><code>Physics</code></td><td>supplies the boxes’ matter (<code>matter</code>), adjusts the tree after the initial data (<code>setup_tree</code>, its note stored in the output); checks the whole file (<code>check</code>), adds to the memory estimate (<code>memory_doubles_per_point</code>); for stars on refinement boxes switches its physics on in the fluid tree (<code>setup_fluid</code>) and keeps its state in named checkpoint sections (<code>save_fluid</code>, <code>restore_fluid</code>, <code>note_fluid</code>, <code>fields</code>)</td></tr>
+<tr><td><code>ObserverEntry</code></td><td><code>[[observe]] kind = "…"</code></td><td><code>BuiltObserver</code></td><td>the columns of its series and an <code>Observer</code> of the run loop; its state goes into checkpoints (<code>save</code>, <code>restore</code>)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Every entry lists its keys with their types (<code>KeySpec</code>, <code>KeyType</code>), so a misspelt or mistyped key is refused when
+the file is read, with the nearest name suggested. The entry’s build function then checks the values; it runs when
+the file is read, so it must only check, not solve: solving belongs in <code>fill_tree</code>. An observer entry names the
+systems it observes and, if it needs them, the initial-data kinds it requires (<code>requires</code>; a top-level table it
+needs is written there as <code>"[name]"</code>, as the built-in <code>neutrinos</code> observer requires <code>"[neutrinos]"</code>).</p>
+<p>Here is a complete extension that registers a table, an initial-data kind and an observer:</p>
+<pre><code class="language-rust no_run">use numerical_relativity::run::extension::Extension;
+use numerical_relativity::spacetime::matter::{Matter, Maxwell};
+use numerical_relativity::mesh::refinement_tree::RefinedTree;
+use numerical_relativity::run::registry::*;
+use numerical_relativity::run::{ObserveCx, Observer, SystemView};
+use std::sync::Arc;
+
+/// `[light]`: electromagnetic fields on every box.
+struct Light;
+impl Physics for Light {
+    fn describe(&amp;self) -&gt; String { "Maxwell's equations on every box".into() }
+    fn matter(&amp;self) -&gt; Option&lt;Arc&lt;dyn Matter&gt;&gt; { Some(Arc::new(Maxwell)) }
+}
+
+/// `kind = "toroidal_pulse"`: a divergence-free electric field in flat space.
+struct Pulse { amplitude: f64 }
+impl InitialData for Pulse {
+    fn describe(&amp;self) -&gt; String { format!("a toroidal electric field, A = {}", self.amplitude) }
+    fn fill_tree(&amp;self, r: &amp;mut RefinedTree, _cx: &amp;FillCx) -&gt; Result&lt;(), String&gt; {
+        r.fill_from_adm(|_| ([1.0, 0.0, 0.0, 1.0, 0.0, 1.0], [0.0; 6], 1.0, [0.0; 3]));
+        let a = self.amplitude;
+        r.fill_em(|x| {
+            let f = a * (-(x[0] * x[0] + x[1] * x[1] + x[2] * x[2])).exp();
+            ([-x[1] * f, x[0] * f, 0.0], [0.0; 3])
+        });
+        Ok(())
+    }
+}
+
+/// `kind = "div_e"`: the divergence of E inside a ball, on the coarsest box.
+struct DivE { radius: f64 }
+impl Observer for DivE {
+    fn observe(&amp;mut self, cx: &amp;mut ObserveCx) -&gt; Result&lt;Option&lt;Vec&lt;f64&gt;&gt;, String&gt; {
+        let SystemView::Tree(v) = cx.view else { return Err("div_e observes refinement boxes".into()) };
+        let c = numerical_relativity::fields::maxwell::em_constraints(&amp;v.r.levels[0][0].grid, [0.0; 3], self.radius);
+        Ok(Some(vec![cx.t, c.div_e_rms, c.div_e_max]))
+    }
+}
+
+const VACUUM: &amp;[SystemKind] = &amp;[SystemKind::VacuumTree];
+
+pub struct MyLight;
+impl Extension for MyLight {
+    fn name(&amp;self) -&gt; &amp;'static str { "my-light" }
+    fn about(&amp;self) -&gt; &amp;'static str { "light on the boxes of format-3 runs" }
+    fn register(&amp;self, r: &amp;mut Registry) -&gt; numerical_relativity::Result&lt;()&gt; {
+        r.section(SectionEntry { table: "light", keys: &amp;[], systems: VACUUM, gpu: true, doc: "Maxwell on every box",
+                                 build: Some(|_t| Ok(Box::new(Light))) })?;
+        r.initial_data(InitialDataEntry {
+            kind: "toroidal_pulse",
+            keys: &amp;[KeySpec { name: "amplitude", ty: KeyType::Number, doc: "A" }],
+            systems: VACUUM,
+            gpu: false,
+            doc: "a toroidal electric field",
+            build: Some(|t| {
+                let amplitude = t.get("amplitude").and_then(|v| v.as_float()).unwrap_or(1e-3);
+                if amplitude &lt; 0.0 { return Err(format!("amplitude = {amplitude}: use A ≥ 0")); }
+                Ok(Box::new(Pulse { amplitude }))
+            }),
+        })?;
+        r.observer(ObserverEntry {
+            kind: "div_e",
+            keys: &amp;[KeySpec { name: "radius", ty: KeyType::Number, doc: "the ball" }],
+            systems: VACUUM,
+            requires: &amp;[],
+            doc: "div E inside a ball",
+            build: Some(|a| Ok(BuiltObserver {
+                columns: vec!["t".into(), "div_e_rms".into(), "div_e_max".into()],
+                observer: Box::new(DivE { radius: a.spec.number("radius").unwrap_or(4.0) }),
+            })),
+        })
+    }
+}
+
+fn main() -&gt; std::process::ExitCode {
+    roemer::cli::main_with(std::env::args().skip(1).collect(), &amp;[&amp;MyLight])
+}</code></pre>
+<p>A run file of this program then reads:</p>
+<pre><code class="language-toml">format = 3
+[grid]
+spacing = 0.5
+points = 49
+levels = 3
+[initial_data]
+kind = "toroidal_pulse"
+amplitude = 1e-3
+[light]
+[evolution]
+t_end = 10.0
+[[observe]]
+kind = "div_e"
+every = 0.5
+radius = 4.0
+</code></pre>
+<p><code>roemer extensions</code> lists each extension’s pieces with their keys, <code>roemer check</code> describes and checks the file
+(the memory counts the matter’s fields), and <code>roemer run</code> runs, checkpoints and resumes it. The extension’s table
+and initial-data keys are part of the checkpoint’s identity, so a resume with other values is refused.</p>
+<p><strong>Observers that work at every step, or end a run.</strong> An <code>Observer</code> of the run loop can do more than push rows at
+its times:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Method</th><th>Does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>has_every_step</code>, <code>every_step</code></td><td>work at every step (before the observations), for example a flux accumulated in time</td></tr>
+<tr><td><code>needs</code></td><td>what a GPU run copies back on steps without observations, for that work (<code>Need::Level(l)</code>, or <code>Need::All</code>)</td></tr>
+<tr><td><code>save</code>, <code>restore</code></td><td>the observer’s state (what it accumulated) in the checkpoint, so that a resumed run gives the same rows bit for bit</td></tr>
+<tr><td><code>stop_request</code></td><td>asked after the observations at every step: a reason ends the run cleanly, with <code>result</code> = “stopped at t = …: reason”, the output written and the checkpoint removed</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>A stop condition (a lapse below zero outside every horizon, a constraint over its limit) is an observer whose
+<code>stop_request</code> returns its reason; an error returned from <code>observe</code> instead fails the run, without a <code>result</code>.</p>
+<p>Its tests show the pattern
+for an extension of your own: the pieces’ checks, the observers against exact solutions, resume and GPU equal bit
+for bit.</p>
+<p>From your own Rust code, parse with the program’s registry and pass it to the runner:</p>
+<pre><code class="language-rust no_run">use numerical_relativity::run::registry::Registry;
+use numerical_relativity::run::runner::{run_with, RunOptions};
+let reg = std::sync::Arc::new(Registry::with(exts)?);
+let rf = numerical_relativity::run::runfile::parse_with(text, &amp;reg)?;
+println!("{}", reg.describe(&amp;rf));
+run_with(&amp;rf, "run", std::path::Path::new("results"), &amp;[], &amp;RunOptions::default().registry(reg.clone()), |l| println!("{l}"))?;
+</code></pre>
+<p><code>runfile::parse</code> and the runner’s functions without a registry know the built-in pieces only, and so do the Python
+module and <code>roemer cluster</code>.</p>
+<h3 id="built-in-pieces-with-build-functions-boson-and-proca-stars"><a class="header" href="#built-in-pieces-with-build-functions-boson-and-proca-stars">Built-in pieces with build functions: boson and Proca stars</a></h3>
+<p>The registry’s built-in entries are of two sorts. The older pieces (<code>flat</code>, <code>punctures</code>, <code>tov</code>, …, and the observers
+<code>constraints</code> to <code>tracers</code>) are read by the parser and made by the systems themselves; their entries list keys and
+documentation only. The fundamental fields (0.10) are built-in entries <em>with</em> build functions, written exactly as
+an extension writes its own: <code>kind = "boson_star"</code> and <code>kind = "proca_star"</code> are <code>InitialDataEntry</code>s whose
+<code>InitialData</code> (<code>boson_star::BosonStarSpec</code>, <code>proca::star::ProcaStarSpec</code>) gives the boxes’ matter
+(<code>ComplexScalarField</code>, <code>ProcaField</code>), the stars’ positions (for <code>[grid.chains]</code>), the description and <code>fill_tree</code>;
+<code>noether</code> is one <code>ObserverEntry</code> that <code>requires</code> either kind. They are built in rather than an extension because
+their matter lives in the core crates, where the GPU crate knows its device functions (so the entries say
+<code>gpu: true</code>), and because every program, the Python module and <code>roemer cluster</code> should read these files without a
+list of extensions. Their code (<code>solver/src/run/registry/builtin.rs</code>, <code>fields</code>) is a good second example after the one
+above.</p>
+<p>FUKA’s binary-neutron-star data (<code>kind = "fuka"</code>, 0.10) are the one built-in entry with a build function that is
+not vacuum: <code>fuka::FukaImport</code> parses the table (with the evolution’s equation of state, which the parser copies
+from <code>[fluid]</code> into it), describes the data set and gives the stars’ centres as its <code>positions</code>, so that chains of
+boxes are laid out about them; the fluid systems (<code>point_star</code>, <code>fluid_tree</code>) fill the boxes from the data on
+LORENE’s import path (<code>runfile::InitialDataSpec::imported</code>), and the values file is hashed into the checkpoint’s
+<code>[inputs]</code> as LORENE’s is. Extensions can’t register fluid initial data yet (below).</p>
+<h3 id="a-built-in-table-with-state-neutrinos"><a class="header" href="#a-built-in-table-with-state-neutrinos">A built-in table with state: <code>[neutrinos]</code></a></h3>
+<p>The neutrino physics of 0.10 (leakage and the M1 transport, <a href="neutrinos.html">Neutrinos</a>) is the first table moved
+onto the registry (design of 0.10, section 4): <code>[neutrinos]</code> is a built-in <code>SectionEntry</code> with a build function
+and <code>neutrinos</code> a built-in <code>ObserverEntry</code> with one (<code>solver/src/hydro/neutrinos/piece.rs</code>), and the run loop, the runner
+and the run-file reader contain no neutrino code. Its <code>Physics</code>:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Hook</th><th><code>[neutrinos]</code></th></tr>
+</thead>
+<tbody>
+<tr><td><code>check</code></td><td>refuses the table without a tabulated equation of state</td></tr>
+<tr><td><code>memory_doubles_per_point</code></td><td>the optical depths (leakage) or the radiation (M1)</td></tr>
+<tr><td><code>setup_fluid</code></td><td>switches the scheme on in the fluid tree after the initial data (the leakage’s first sweeps); its note becomes the output’s attribute <code>neutrinos</code></td></tr>
+<tr><td><code>save_fluid</code>, <code>restore_fluid</code></td><td>the checkpoint sections <code>leakage.tau</code>, or <code>m1.rad</code>, <code>m1.chi</code>, <code>m1.boundary</code> and <code>m1.counters</code></td></tr>
+<tr><td><code>note_fluid</code></td><td>M1’s counters <code>m1_fallbacks</code>, <code>m1_failures</code> in the output’s attributes</td></tr>
+<tr><td><code>fields</code></td><td><code>nu_E</code>, <code>nu_flux_factor</code> for the <code>fields</code> observer (M1)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The operator-split sources still act inside the core crates’ fluid tree and the GPU’s fluid-tree stepper, which is
+why the entries are built in (with <code>gpu: true</code>): a plug-in with processor and GPU halves comes with the C interface.</p>
+<p><strong>Limits in 0.10.</strong></p>
+<ul>
+<li>An extension’s initial data and tables run on refinement boxes of vacuum spacetime (the <code>vacuum_tree</code> system:
+any matter, no fluid). Observers may also be registered for the fluid systems (<code>point_star</code>, <code>fluid_tree</code>).</li>
+<li>On the GPU, an extension’s initial data and tables run only if their entries say <code>gpu: true</code>, which is right when
+the GPU crate knows the matter they put on the boxes (vacuum, <code>Maxwell</code>, <code>MaxwellCleaning</code>, and the built-in
+<code>ComplexScalarField</code> and <code>ProcaField</code>). New matter on the GPU needs
+its device functions in the GPU crate.</li>
+<li>Boxes that follow objects (<code>[grid] follow</code>) follow punctures and stars; an extension’s objects get chains of
+boxes (<code>[grid.chains]</code>) at their <code>positions</code>, which stay where they started.</li>
+<li>An extension’s <code>Physics</code> on vacuum boxes keeps no state of its own in checkpoints (the matter’s fields are part of
+the boxes’ state). The hooks for stars on refinement boxes (<code>setup_fluid</code>, <code>save_fluid</code>, <code>restore_fluid</code>,
+<code>note_fluid</code>) are used by the built-in <code>[neutrinos]</code> (below); sources that act inside a step stay in the core
+crates’ fluid tree and GPU stepper until the C interface (1.0).</li>
+<li>The entries are plain data and function pointers, and the traits are object-safe, so that a C interface for
+extensions loaded at run time can wrap them in 1.0 without changing them.</li>
+</ul>
 		</div>
 	</div>
 </div>

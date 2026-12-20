@@ -35,7 +35,7 @@
 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
 		<div class="kicker">The software</div>
 		<h1>Roemer</h1>
-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.9.3<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
+		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.10.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
 	</div>
 </section>
 <nav class="study-tabs" aria-label="The software">
@@ -78,17 +78,18 @@
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
-<p>Release 0.9.3: 358 test cases, and for every 100 lines of program code there are 52 lines of test code.</p>
+<p>Release 0.10.0: 632 test cases, and for every 100 lines of program code there are 54 lines of test code.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th><th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>
 <tbody>
-<tr><td>numerical-relativity</td><td class="r">260</td><td class="r">18,068</td><td class="r">10,190</td><td class="r">4,297</td></tr>
-<tr><td>numerical-relativity-gpu</td><td class="r">56</td><td class="r">7,296</td><td class="r">3,264</td><td class="r">1,065</td></tr>
-<tr><td>roemer</td><td class="r">11</td><td class="r">522</td><td class="r">878</td><td class="r">109</td></tr>
+<tr><td>numerical-relativity</td><td class="r">461</td><td class="r">32,608</td><td class="r">19,082</td><td class="r">7,785</td></tr>
+<tr><td>numerical-relativity-gpu</td><td class="r">104</td><td class="r">12,239</td><td class="r">5,302</td><td class="r">1,723</td></tr>
+<tr><td>roemer</td><td class="r">13</td><td class="r">603</td><td class="r">1,190</td><td class="r">127</td></tr>
 <tr><td>numerical-relativity-cluster</td><td class="r">4</td><td class="r">974</td><td class="r">64</td><td class="r">172</td></tr>
-<tr><td>The guide</td><td></td><td></td><td></td><td class="r">2,929</td></tr>
-<tr><th>Total</th><th class="r">358</th><th class="r">29,285</th><th class="r">15,237</th><th class="r">9,142</th></tr>
+<tr><td>numerical-relativity-light</td><td class="r">18</td><td class="r">1,478</td><td class="r">665</td><td class="r">228</td></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">4,717</td></tr>
+<tr><th>Total</th><th class="r">632</th><th class="r">50,369</th><th class="r">27,248</th><th class="r">15,344</th></tr>
 </tbody>
 </table>
 </div>
@@ -98,7 +99,7 @@
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
 <ul>
-<li><strong>0.9.3, 2026-12-17:</strong> A failed recovery at a star's surface no longer has to delete rest mass. The new behaviour is opt-in and off by default. Every existing run is the same bit for bit, and so is the checkpoint identity of every run file that does not set the new key.</li>
+<li><strong>0.10.0, 2026-12-20:</strong> Magnetic fields, neutrinos, tabulated nuclear equations of state, FUKA initial data, boson and Proca stars. Inside, one run loop, one checkpoint format, a registry of run-file pieces, one error type and a library grouped into modules. The new physics modules have convergence tests on problems with known answers (guide, <em>What the tests guarantee</em>).</li>
 </ul>
 <!-- /gen:releases_latest -->
 <p><strong>Release 0.10 failed two of the five criteria of its own reproduction test</strong>, a published magnetised neutron-star merger. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>

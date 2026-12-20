@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.3, chapter 18 of 19</div>
+		<div class="kicker">User guide for 0.10.0, chapter 23 of 24</div>
 		<h1>What the tests guarantee</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#before-each-release-the-integration-test">Before each release: the integration test</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#known-limitations-of-release-010">Known limitations of release 0.10</a></li><li><a href="#convergence-on-problems-with-known-answers">Convergence on problems with known answers</a></li><li><a href="#before-each-release-the-integration-test">Before each release: the integration test</a></li></ol></aside>
 		<div class="content prose guide">
 <p>Before you build on a simulation, you’ll want to know why you should believe it. The evidence that the code
 is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
@@ -53,6 +53,171 @@ cargo test --release -- --ignored          # also the longer tests
 <p>The longer benchmarks (1000 crossing times) are not part of the test suite; they’re run with
 <code>roemer testbed</code>. See
 <a href="benchmarks.html">Standard benchmarks</a>.</p>
+<h2 id="known-limitations-of-release-010"><a class="header" href="#known-limitations-of-release-010">Known limitations of release 0.10</a></h2>
+<p>Release 0.10 was published although it <strong>failed two of the five criteria of its own reproduction test</strong>, and a
+follow-up test after that. This section says what failed and what is known about it.</p>
+<p>The release’s reproduction test is the coarse run (finest spacing 369 m; the paper’s are 223 m and 177 m) of model
+0000 of Wen et al. 2026, <a href="https://arxiv.org/abs/2605.30548">arXiv:2605.30548</a>: two neutron stars of 1.35 M☉ with a nuclear table, magnetic fields and
+neutrinos. The five criteria were fixed before the run. They are judged on the run up to 14.6 ms after the merger,
+not the 30 ms planned at first. The run was made with a development build (git 381255d), not with the released code;
+that build still used the <code>minmod</code> prolongation on refined grids.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th></th><th>Criterion</th><th>Found</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>G1</td><td>stable, no horizon, constraints bounded</td><td>so to the end of the window</td><td>pass</td></tr>
+<tr><td>G2</td><td>merger at 17.6 ± 0.5 ms, after 5–6 orbits</td><td>18.85 ms, 6.8 orbits</td><td><strong>FAILED</strong></td></tr>
+<tr><td>G3</td><td>f₂ = 2.84 ± 0.10 kHz</td><td>2.820 kHz</td><td>pass</td></tr>
+<tr><td>G4</td><td>magnetic energy grows at least ×4 within 3 ms of the merger, to 0.7–6 × 10⁵⁰ erg at 4 ms</td><td>×2.8; 1.2 × 10⁴⁹ erg</td><td><strong>FAILED</strong></td></tr>
+<tr><td>G5</td><td>neutrino luminosity within a factor 2 of the paper’s at 10 and 25 ms; the species in the paper’s order at the end</td><td>3.5 × 10⁵³ erg/s at 10 ms (paper 3–4 × 10⁵³)</td><td>passes so far; 25 ms and the order not reached</td></tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><strong>G2, the merger is late. The cause is not established.</strong> In the paper, too, the lower of its two resolutions merges
+later, so the sign of our difference is what low resolution would give. Nothing more than the sign has been shown:
+no finer run of ours has been made.</li>
+<li><strong>G4, the magnetic energy is wrong in growth and in size.</strong> It falls 6.6 times during the inspiral, where the paper’s
+stays nearly constant, and at 4 ms after the merger it is about 6 times below the lower end of the accepted range.
+No error has been found in the code; that is not proof that there is none.</li>
+<li><strong>The follow-up test failed as well.</strong> A single magnetised star at rest, on two grids, was to show that the loss
+shrinks with resolution at an order of at least 1.5. At 2.5 ms it lost 24.2 % (369 m) and 21.5 % (221 m): order 0.22.
+By the rule fixed before the runs this means “suspect the code”. The diagnosis made since
+(<a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/results/emag_diagnosis/README.md">its report</a>) finds two causes for most of this loss: work, because the
+initial field is not in balance with the star and its force sets the matter in motion, and numerical diffusion at
+the start, which does converge. The rule had assumed there would be no such work.</li>
+<li><strong>Our initial field is not the paper’s.</strong> With the cut-off in the paper’s text (0.4 of the largest pressure) and its
+stated energy, our field peaks at 5.2 × 10¹⁶ G; the paper states 3.6 × 10¹⁶ G. In our set-up a cut-off of 0.04
+gives 3.6 × 10¹⁶ G. It has <strong>not</strong> been shown that this cut-off makes G4 pass: the binary has not been run with it.</li>
+<li><strong>The single star with the cut-off 0.04</strong> (the same two grids, 369 m and 221 m; peak field at t = 0: 3.6 × 10¹⁶ G on
+both) lost 6.5 % and 7.1 % of its magnetic energy by 2.5 ms, where 0.4 gave 24.2 % and 21.5 %. That meets the
+condition set before the runs for this release (at most 12 % and 11 %, and the paper’s peak field within 5 %). The
+loss does <strong>not</strong> shrink with resolution here either: the finer grid loses slightly more. It is smaller, not gone,
+and it says nothing yet about the binary (<code>studies/frontier-bns/results/emag_pcut004/</code>).</li>
+</ul>
+<p>What this means for you: the magnetic-field module passes its tests against exact solutions, but its one full
+comparison with a published magnetised merger failed. Do not rely on the magnetic energy of a merger computed with
+this release. Details: <a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/README.md">the study</a>.</p>
+<h2 id="convergence-on-problems-with-known-answers"><a class="header" href="#convergence-on-problems-with-known-answers">Convergence on problems with known answers</a></h2>
+<p>The first line of evidence is convergence: on a problem whose answer is known (an exact solution, or a
+high-precision reference), the error must fall at the order the scheme promises as the grid is refined. Every
+physics module has such a test, and convergence tests of a version’s new modules are part of its release gate.
+These were added in 0.10 (orders are log₂ of the error ratio per halving of the spacing, measured on the laptop,
+4 threads, release build):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>module</th><th>test</th><th>problem</th><th>measured</th><th>expected</th></tr>
+</thead>
+<tbody>
+<tr><td>Z4c, CCZ4, Z4cc, BSSN</td><td><code>convergence_formulations</code></td><td>gauge wave A = 0.1 (also with damping κ₁ = 0.1), shifted gauge wave, T = 1</td><td>3.99 for all four</td><td>4</td></tr>
+<tr><td></td><td></td><td>polarised Gowdy, expanding / collapsing</td><td>3.94–3.96 / 3.99</td><td>4</td></tr>
+<tr><td></td><td></td><td>Teukolsky wave, Sommerfeld box, n = 30/60</td><td>3.89 for all four</td><td>4</td></tr>
+<tr><td></td><td></td><td>linear wave A = 10⁻⁸ (error at round-off at the finer grid)</td><td>3.11–3.48</td><td>4, flattened by round-off</td></tr>
+<tr><td></td><td></td><td>robust stability (noise on flat space, T = 10)</td><td>no growth (×1.6–3.1 from t = 1 to 10)</td><td>bounded</td></tr>
+<tr><td>complex scalar field</td><td><code>convergence_boson_star</code></td><td>right-hand side on the exact stationary boson star, ∂ₜφ = iωφ, n = 41/61</td><td>3.81</td><td>4</td></tr>
+<tr><td></td><td></td><td>massive Klein–Gordon plane wave, ω² = k² + 1</td><td>3.98</td><td>4</td></tr>
+<tr><td>M1 neutrino transport</td><td><code>m1::convergence_tests</code></td><td>homogeneous sphere (Smit et al. 2000), error against the exact transport solution inside the sphere, Δx = 0.2/0.1</td><td>1.12</td><td>1 (the source jumps at the surface)</td></tr>
+<tr><td></td><td></td><td>free-streaming pulse along an axis, 6–51 cells per width</td><td>1.55, 1.60, 1.84</td><td>2 asymptotically (see below)</td></tr>
+<tr><td></td><td></td><td>oblique free-streaming pulse, n = (1, 1, 0)/√2, 2D</td><td>1.53</td><td>as along an axis: 1.55</td></tr>
+<tr><td>mesh refinement</td><td><code>convergence_refinement</code></td><td>exact moving feature crossing a refined box, error on both levels, h0 = 0.4/0.2</td><td>2.60–3.68 (pre-asymptotic)</td><td>2–4</td></tr>
+<tr><td></td><td></td><td>the same, h0 = 0.2/0.1 (ignored, ~20 min)</td><td>3.39–3.66</td><td>2–4</td></tr>
+<tr><td>GPU path</td><td><code>numerical-relativity-gpu</code>, <code>convergence_tests</code></td><td>Teukolsky wave on one box, n = 25/49</td><td>3.91, and equal to the processor bit for bit</td><td>4</td></tr>
+<tr><td></td><td></td><td>Teukolsky wave through a refinement interface</td><td>5.00 (coarse grid pre-asymptotic), bit for bit</td><td>2–4</td></tr>
+<tr><td></td><td></td><td>oblique free-streaming M1 pulse through a fluid box</td><td>1.48, bit for bit</td><td>as on the processor</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>What the numbers say, beyond “it converges”:</p>
+<ul>
+<li><strong>CCZ4 and Z4cc</strong> give the same errors as Z4c to the printed digits on the gauge waves, Gowdy and the Teukolsky
+wave: their extra terms act only where the Z4 constraints are violated, which on these exact solutions is at
+truncation level and does not change the leading error.</li>
+<li><strong>M1 free streaming</strong> converges at second order only asymptotically. The scheme blends the central flux with the
+dissipative one through a minmod-type limiter, which takes the first-order flux at an extremum; at the
+resolutions of a production run (a few cells across a feature) the order is about 1.5.</li>
+<li><strong>The homogeneous sphere</strong>’s exact solution is that of the transport equation, not of the M1 closure: outside the
+sphere the M1 solution differs from it by the closure’s own error. Inside, the error falls at first order. The
+test gives each cell the fraction of its volume inside the sphere; counting a cell as inside when its centre is
+makes the discrete sphere’s volume jump from grid to grid and the measured order erratic (0.97, then 2.77).</li>
+<li><strong>The GPU</strong> runs these problems and equals the processor bit for bit on the coarser grid, so every processor
+convergence result on the same code path holds on the card.</li>
+</ul>
+<p>The tests are regular (<code>cargo test</code> runs them, each under about two minutes on 4 threads); the longer versions
+(three resolutions) are <code>#[ignore]</code>d:</p>
+<pre><code class="language-sh">cargo test --release -p numerical-relativity --test convergence_formulations --test convergence_boson_star --test convergence_refinement
+cargo test --release -p numerical-relativity --lib m1::convergence_tests
+cargo test --release -p numerical-relativity --test convergence_puncture -- --ignored   # single black hole, hours on 4 threads
+cargo test --release -p numerical-relativity-gpu --lib convergence_tests                 # on a card (or --features emulate)
+</code></pre>
+<p>Since release 0.10, every new physics module has a convergence test on a problem with a known answer, and these
+tests are part of the release gate (decisions D26 and D30). Each runs the module at three resolutions, measures the
+error against the exact solution, and asserts the order the scheme should give. Where the GPU has the code path,
+the same problem runs on the GPU too: on the coarsest grid every value must equal the processor’s bit for bit, and
+the GPU’s own errors must show the same order. Measured on 19 December 2026 (laptop, release build):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>module</th><th>problem with a known answer</th><th>resolutions</th><th>measured order</th><th>expected</th><th>test</th></tr>
+</thead>
+<tbody>
+<tr><td>single-grid fluid (<code>Fluid3d</code>), MC</td><td>oblique density wave, ρ = 1 + 0.2 sin(π(x + y − 0.5t)), v = (0.3, 0.2, 0.1)</td><td>17, 33, 65 points per side</td><td>1.71, 2.10</td><td>2</td><td><code>solver/tests/convergence_fluid_wave.rs</code></td></tr>
+<tr><td>single-grid fluid, WENO-Z</td><td>the same, Δt ∝ h^5/3</td><td>17, 33, 65</td><td>8.21, 5.33</td><td>5</td><td>the same</td></tr>
+<tr><td>refinement-tree fluid (<code>FluidTree</code>), one level, MC / WENO-Z</td><td>the same, from the cell means and against them</td><td>17, 33, 65</td><td>1.46, 2.10 / 10.2, 5.92</td><td>2 / 5</td><td>the same</td></tr>
+<tr><td>refinement-tree fluid through a refined box, MC</td><td>the same, the wave crossing the box’s faces (MC prolongation)</td><td>17, 33, 65</td><td>1.70, 2.19</td><td>2</td><td>the same</td></tr>
+<tr><td>refinement-tree fluid through a refined box, WENO-Z</td><td>the same</td><td>17, 33, 65</td><td>6.05, 2.21 (minmod prolongation: <strong>1.45</strong>)</td><td>2 (the interface)</td><td>the same</td></tr>
+<tr><td>curved-spacetime fluxes and sources</td><td>Michel accretion onto a Schwarzschild black hole (Kerr–Schild, spacetime fixed, excision inside 1.5 M), ρ in 2.2 M ≤ r ≤ 3.6 M</td><td>h = M/2, M/4, M/8</td><td>2.26, 2.04</td><td>2</td><td><code>solver/tests/convergence_michel.rs</code></td></tr>
+<tr><td>GRMHD, constrained transport</td><td>circularly polarised Alfvén wave (Del Zanna et al. 2007) along (1, 2, 0)/√5, periodic, half a period</td><td>24×12, 48×24, 96×48 cells</td><td>2.61, 2.19</td><td>2</td><td><code>mhd::tests::oblique</code></td></tr>
+<tr><td>GRMHD on the refinement tree</td><td>the same wave in 3D, to t = 0.2</td><td>17, 33, 65</td><td>2.65, 2.35</td><td>2</td><td><code>solver/tests/convergence_alfven_tree.rs</code></td></tr>
+<tr><td>tabulated EOS</td><td>a table of a polytrope plus a thermal part (not exact under trilinear interpolation): p, ε, T(ρ, p), T(ρ, ε), c_s²</td><td>Δ ln ρ = 0.144, 0.072, 0.036</td><td>2.01–1.96 (all five)</td><td>2</td><td><code>solver/tests/convergence_tabulated_eos.rs</code></td></tr>
+<tr><td>shock tubes, MC + HLLE</td><td>Mignone–Bodo 1, 2, Martí–Müller blast waves 1, 2 (exact Riemann solution), L1 of ρ</td><td>100, 200, 400, 800 cells</td><td>0.71, 0.88, 0.86, 0.45 (blast wave 2: 0.58 from 400 to 800)</td><td>2/3 to 1</td><td><code>fluid_scheme::tests::rates</code></td></tr>
+<tr><td>shock tubes, WENO-Z + HLLC</td><td>the same</td><td>100 … 800</td><td><strong>0.51</strong>, 0.94, 0.90, 0.65 (0.77)</td><td>5/6 to 1</td><td>the same</td></tr>
+<tr><td>stable TOV star, F-mode, spacetime fixed</td><td>K = 100, Γ = 2, M = 1.4: 2.686 kHz (the linear equation of its radial modes, <code>benchmarks/tools/tov_cowling_modes.py</code>)</td><td>finest h = 1, 0.5, 0.25</td><td>2.360, 2.617, 2.671 kHz (−12.1, −2.6, −0.56 %): 2.24, 2.20</td><td>1 to 2 (the surface)</td><td><code>solver/tests/convergence_tov_fmode.rs</code></td></tr>
+<tr><td>horizon finder</td><td>Schwarzschild M_irr = 1; Kerr a = 0.6 multipoles</td><td>n = 41, 81; h = 0.108, 0.072</td><td>3.96; J₃ 3.50, M₄ 4.10</td><td>4</td><td><code>horizon::tests</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>On the GPU (emulated, <code>--features emulate</code>; <code>gpu/src/convergence_tests.rs</code>, <code>gpu/src/eos/tests/convergence.rs</code>): the
+oblique wave through <code>GpuFluid</code> (MC) and <code>GpuFluidTree</code> (refined box, MC; one level, WENO-Z), Michel accretion, the
+Alfvén wave on the tree, the tabulated EOS at three table spacings and the TOV star’s F-mode at the coarse grid:
+every value equal to the processor’s on the coarsest grid, and the same errors and orders on the GPU as in the
+table (the tabulated EOS: ε and c_s² at second order, 2.01 and 2.00). On a card these take seconds; emulated, about
+nine minutes together.</p>
+<p>What the table shows that was not known before (findings of these tests):</p>
+<ul>
+<li><strong>Through a refined box, WENO-Z converged at 1.5, not 2</strong> (fixed in 0.10). Once the grids resolve the wave the
+error is the coarse–fine interface’s (at 65 points 6.7 × 10⁻⁶, against 4.1 × 10⁻⁹ on one level). Two causes,
+found by replacing one operator at a time with the exact solution. First, the minmod prolongation into the box’s
+ghost cells: its slopes are one-sided wherever the two differences differ, which leaves an O(h²) error with a
+large, non-smooth coefficient (with the cells started from their means: 1.45). The MC prolongation with AMReX’s
+range limiter, the run files’ default since 0.10 (<code>[fluid] prolongation</code>, see <a href="fluids.html">Fluids</a>), gives 2.21
+and an error five times smaller (L1 at 65 points 9.9 × 10⁻⁷, against 5.0 × 10⁻⁶ with minmod). Second, the test itself: it started the
+cells from the wave’s value at their centres, and for centre values the restriction (the mean of eight children)
+is itself an O(h²) step, which held the order at 1.7–1.8 whatever the prolongation; the tree’s cells hold cell
+means, and the test now starts and measures them so. With MC the interior error, ten times larger at these
+resolutions, hid the interface.
+Nothing got worse elsewhere: the shock tube into a refined box (<code>a_shock_tube_crosses_a_refined_box</code>) has half
+the error in the box with MC (mean |ρ − ρ_1D| 0.038 against 0.073), the shock where the fine 1D solution has it
+(one fine cell ahead with minmod), and a reflection upstream at 3 % of the coarse run’s own error (1 % with
+minmod); the static TOV star on two levels to t = 5 keeps its central density and rest mass the same to four
+digits with either prolongation (<code>a_tov_star_on_refined_levels_with_the_mc_prolongation</code>).</li>
+<li><strong>Mignone–Bodo problem 1 with WENO-Z converges at 0.5 in L1</strong>, below the 5/6 of a contact: the fifth-order
+reconstruction oscillates behind the two strong shocks, and the start-up error where the flows collide decays
+slowly. MC converges at 0.71.</li>
+<li><strong>Martí–Müller blast wave 2</strong> is not yet in its asymptotic range at 800 cells: the shell is 0.004 wide, 3 cells.</li>
+<li><strong>The F-mode’s stall at −1.3 % was the test’s, not the solver’s</strong> (corrected in 0.10). The test fitted one sinusoid over two periods, which the
+overtones pull 0.55 % low, and compared with 2.701 kHz, a nonlinear code’s value (Font et al. 2002, Table I), 0.55 % above the star’s
+linear mode. Fitting F and H1 together over five periods against the linear mode, the error falls at orders 2.24 and 2.20, and the
+extrapolated frequency is 2.685 kHz (−0.03 %). On the exact modes’ signal the new fit itself is 0.06 % low, 0.3 % if the overtones are damped.</li>
+<li>The Hamiltonian-constraint residual of the puncture data with matter converges at 3.28 between n = 25 and 49
+because the coarse grid samples the source with two points per width: from 49 to 97 the order is 3.72, rising
+towards 4.</li>
+</ul>
+<p>The tests assert these orders with a margin (and the findings at what they show, so that a further loss fails).
+The longer versions (Michel accretion to 20 M, the F-mode at finer grids and coupled to Einstein’s equations) are
+<code>#[ignore]</code>d.</p>
 <h2 id="before-each-release-the-integration-test"><a class="header" href="#before-each-release-the-integration-test">Before each release: the integration test</a></h2>
 <p>Unit tests check the parts; before every release a few real simulations are also run end to end — run file,
 initial data, evolution on the GPU, refinement boxes moving and merging, horizon finder, wave extraction,
@@ -84,14 +249,14 @@ quantity it cannot measure, and on a quantity without a reference. After an inte
 the new values with <code>NR_REGRESSION_RECORD=1</code> (the file keeps its comments), check them, and run once more
 without recording: the second run shows the run-to-run variation the tolerances must cover. With
 <code>NR_REGRESSION_OUTPUTS=dir1:dir2</code> the test measures existing outputs (<code>&lt;run file name&gt;.h5</code>) instead of running.
-The quantities are computed with the code of the tools (<code>numerical_relativity::waveforms::analyse</code> is <code>roemer waves</code>).</p>
+The quantities are computed with the code of the tools (<code>numerical_relativity::analysis::waveforms::analyse</code> is <code>roemer waves</code>).</p>
 		</div>
 	</div>
 </div>
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="lorene.html"><small>&larr; Previous</small>Binary neutron stars: importing LORENE data</a>
+	<a class="prev" href="proca-stars.html"><small>&larr; Previous</small>Proca stars: the complex massive vector field</a>
 	<a class="next" href="reproducing.html"><small>Next &rarr;</small>Reproducing the study</a>
 </nav>
 

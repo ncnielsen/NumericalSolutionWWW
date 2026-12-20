@@ -32,26 +32,30 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.3, chapter 7 of 19</div>
+		<div class="kicker">User guide for 0.10.0, chapter 7 of 24</div>
 		<h1>Your own matter</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
 		<div class="content prose guide">
 <p>If you want to put a kind of matter into spacetime that the software doesn’t have yet, you can write it
 yourself. Gravity sees matter only through its stress-energy in
 the 3+1 split: ρ, S_i, S_ij and S. So a matter model provides that, plus its own evolution equations on the
 curved slice.</p>
-<p>A massless scalar field is built in: <code>numerical_relativity::matter::ScalarField</code> (CPU) with
-its CUDA in <code>numerical_relativity_gpu::SCALAR_FIELD_CUDA</code> (GPU, bit for bit). The rest of this
+<p>A massless scalar field is built in: <code>numerical_relativity::spacetime::matter::ScalarField</code> (CPU) with
+its CUDA in <code>numerical_relativity_gpu::SCALAR_FIELD_CUDA</code> (GPU, bit for bit), and so is a complex scalar field with
+a potential, the matter of boson stars (<code>numerical_relativity::fields::complex_scalar</code>, see <a href="boson-stars.html">Boson stars</a>),
+and a complex massive vector field, the matter of Proca stars (<code>numerical_relativity::fields::proca</code>, see
+<a href="proca-stars.html">Proca stars</a>).
+The rest of this
 chapter shows how to write your own model, first for the processor and then for the graphics card, using
 that scalar field as the running example.</p>
 <h2 id="on-the-cpu-the-matter-trait"><a class="header" href="#on-the-cpu-the-matter-trait">On the CPU: the <code>Matter</code> trait</a></h2>
 <p>On the processor, a matter model is a Rust type that implements <code>Matter</code>. You name it, name its fields, and
 write two functions: its stress-energy at a point, and the right-hand side of its evolution equations.</p>
-<pre><code class="language-rust">use numerical_relativity::matter::{Matter, MatterDerivs, MatterPoint, StressEnergy};
+<pre><code class="language-rust">use numerical_relativity::spacetime::matter::{Matter, MatterDerivs, MatterPoint, StressEnergy};
 
 struct ScalarField; // fields: φ, Π, Ψ_x, Ψ_y, Ψ_z
 

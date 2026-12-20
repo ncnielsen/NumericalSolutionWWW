@@ -55,13 +55,14 @@
 		<div class="content prose">
 <h2 id="next">Coming next</h2>
 <!-- gen:release_next -->
-<p><strong>0.10, magnetic fields and neutrinos</strong> (in progress on the main branch, not yet on crates.io): one run loop and one checkpoint format for every kind of run, and a registry through which extensions add initial data, matter and observers to run files. Magnetohydrodynamics with constrained transport, tabulated nuclear equations of state, neutrino leakage and M1 transport, initial data imported from FUKA, boson and Proca stars, out-of-core refinement trees so large merger runs fit one graphics card and an ordinary PC&rsquo;s memory; failed recoveries keep their rest mass by default. The guide describes the latest release; the details of every change are in the <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>
+<p><strong>0.11, the generalized harmonic formulation and beyond general relativity</strong> (in progress on the main branch, not yet on crates.io): the generalized harmonic formulation with black-hole excision, for holes at rest; scalar&ndash;Gauss&ndash;Bonnet gravity in the full theory (modified harmonic gauge); expanding cosmological backgrounds. The guide describes the latest release; the details of every change are in the <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>
 <!-- /gen:release_next -->
 
 <h2 id="releases">Released</h2>
 <p><strong>Release 0.10 failed two of the five criteria of its own reproduction test</strong>, a published magnetised neutron-star merger. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
 <!-- gen:releases_all -->
 <ul>
+<li><strong>0.10.0, 2026-12-20:</strong> Magnetic fields, neutrinos, tabulated nuclear equations of state, FUKA initial data, boson and Proca stars. Inside, one run loop, one checkpoint format, a registry of run-file pieces, one error type and a library grouped into modules. The new physics modules have convergence tests on problems with known answers (guide, <em>What the tests guarantee</em>).</li>
 <li><strong>0.9.3, 2026-12-17:</strong> A failed recovery at a star's surface no longer has to delete rest mass. The new behaviour is opt-in and off by default. Every existing run is the same bit for bit, and so is the checkpoint identity of every run file that does not set the new key.</li>
 <li><strong>0.9.2, 2026-12-17:</strong> The rest-mass budget: list B of the review of 16 Dec 2026. Where the benchmark merger's matter goes is now measured; the numerics are unchanged (runs without a horizon are the same bit for bit; with a horizon and moving boxes, the boxes now follow the hole).</li>
 <li><strong>0.9.1, 2026-12-16:</strong> Documentation and packaging only; the code is 0.9.0's, every result the same bit for bit.</li>

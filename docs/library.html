@@ -32,22 +32,22 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.3, chapter 5 of 19</div>
+		<div class="kicker">User guide for 0.10.0, chapter 5 of 24</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#where-things-are">Where things are</a></li><li><a href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></li><li><a href="#fluids">Fluids</a></li><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#errors">Errors</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
 		<div class="content prose guide">
 <p><code>roemer</code> covers a lot, but sometimes you’ll want more control: your own initial data, your own
 measurements, or a simulation embedded in a larger program. For that, you use the software as a Rust
 library. The idea is simple: a simulation is an <strong>evolver</strong> (a system on a backend), advanced in time, with
 <strong>observers</strong> measuring it. Here’s a complete program that sets one up and runs it:</p>
-<pre><code class="language-rust no_run">use numerical_relativity::simulation::{ConstraintNorms, CpuZ4c, Gauge, Integrator, Simulation};
-use numerical_relativity::z4c_grid::{Z4cBoundary, Z4cGrid};
+<pre><code class="language-rust no_run">use numerical_relativity::run::simulation::{ConstraintNorms, CpuZ4c, Gauge, Integrator, Simulation};
+use numerical_relativity::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
 
-fn main() -&gt; Result&lt;(), numerical_relativity::simulation::Error&gt; {
+fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
     // 1. The grid and its initial data: here a small lapse perturbation of flat space.
     let mut grid = Z4cGrid::new(65, 0.2, Z4cBoundary::Sommerfeld);
     grid.set_radpower(Some(4.0)); // NewRad outer boundary
@@ -60,6 +60,7 @@ fn main() -&gt; Result&lt;(), numerical_relativity::simulation::Error&gt; {
 
     // 2. The evolver: Z4c on the CPU, 1+log slicing, Gamma driver, RK4, KO dissipation 0.1.
     let evolver = CpuZ4c::new(grid, Gauge::default(), Integrator::Rk4, 0.1);
+    // (Every parameter: CpuZ4c::from_params(grid, Z4cParams::default().with_damping(0.05, 0.0), …); see below.)
 
     // 3. The simulation: to t = 4 with dt = 0.25 h; measure the constraints inside r = 4.
     let mut sim = Simulation::new(Box::new(evolver), 4.0, 0.25);
@@ -67,6 +68,101 @@ fn main() -&gt; Result&lt;(), numerical_relativity::simulation::Error&gt; {
     sim.run(|line| println!("{line}"))?;
     Ok(())
 }</code></pre>
+<h2 id="where-things-are"><a class="header" href="#where-things-are">Where things are</a></h2>
+<p>Since 0.10 the library is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
+<code>eos::Eos</code>, <code>runfile::parse</code>) are relative to their group:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Module</th><th>What is in it</th></tr>
+</thead>
+<tbody>
+<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code></td></tr>
+<tr><td><code>mesh</code></td><td><code>refinement_tree</code> (boxes, moving boxes, <code>adaptive</code> regridding), <code>refinement</code></td></tr>
+<tr><td><code>hydro</code></td><td><code>fluid3d</code>, <code>fluid_cells</code>, <code>fluid_tree</code>, <code>fluid_options</code>, <code>fluid_scheme</code>, <code>eos</code>, <code>mhd</code>, <code>neutrinos</code>, <code>m1</code>, <code>tracers</code>, <code>fluid_budget</code>, <code>failure</code>, <code>fluid</code></td></tr>
+<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code></td></tr>
+<tr><td><code>initial_data</code></td><td><code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, <code>boson_star</code>, <code>lorene</code>, <code>fuka</code>, <code>einstein_maxwell</code>, <code>poisson</code>, <code>multigrid</code></td></tr>
+<tr><td><code>analysis</code></td><td><code>horizon</code>, <code>psi4</code>, <code>sphere</code>, <code>waveforms</code>, <code>flux</code>, <code>radiation</code>, <code>fields_output</code></td></tr>
+<tr><td><code>run</code></td><td>the run loop, <code>runfile</code>, <code>runner</code>, <code>registry</code>, <code>extension</code>, <code>checkpoint</code>, <code>output</code>, <code>simulation</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The common types come in one import, the prelude:</p>
+<pre><code class="language-rust">use numerical_relativity::prelude::*;
+
+let params = Z4cParams::default().with_gauge(Gauge { lapse: Lapse::Harmonic, shift: Shift::Frozen });
+let grid = Z4cGrid::new(17, 0.5, Z4cBoundary::Sommerfeld);
+</code></pre>
+<p>The paths of 0.9 (<code>numerical_relativity::z4c_grid::Z4cGrid</code>, <code>numerical_relativity::runfile::parse</code>) still work in
+0.10 and go in 0.11. Four names that clashed were renamed, the old ones kept as deprecated aliases for a release:
+the refinement criterion is <code>refinement_tree::RefineCriterion</code>, the tracers’ <code>UnboundCriterion</code> and <code>TracerSample</code>,
+a point of imported LORENE or FUKA data <code>lorene::ImportedPoint</code>, a box’s move <code>refinement_tree::BoxMove</code> (the
+gauge’s <code>z4c::Shift</code> keeps its name), and a free-data function of XCTS <code>xcts::ScalarFn</code> (the matter
+<code>matter::ScalarField</code> keeps its name).</p>
+<h2 id="parameters-of-the-einstein-evolution"><a class="header" href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></h2>
+<p><code>z4c::Z4cParams</code> holds what the right-hand side needs besides the state: the <strong>formulation</strong> (<code>Formulation::Z4c</code>,
+the default, <code>Ccz4</code>, <code>Z4cc</code> or <code>Bssn</code>), the constraint <strong>damping</strong> (<code>Damping { kappa1, kappa2 }</code>, default 0.02 and
+0; BSSN has none), the <strong>gauge</strong> (<code>Gauge { lapse, shift }</code>), and the shift weight of the dissipation. The lapse is
+<code>Lapse::OnePlusLog</code> (the default), <code>Harmonic</code> or <code>Frozen</code>; the shift is <code>Shift::GammaDriver { eta, coefficient }</code>
+(the default: η = 2 and the coefficient ¾, <code>Shift::gamma_driver(eta)</code>; <code>DriverCoefficient::One</code> gives
+∂ₜβⁱ = Γ̃ⁱ − ηβⁱ), <code>Harmonic</code> or <code>Frozen</code>. The <code>with_*</code> methods change one part:</p>
+<pre><code class="language-rust">use numerical_relativity::spacetime::z4c::{Formulation, Gauge, Lapse, Shift, Z4cParams};
+
+let moving_puncture = Z4cParams::default();
+let ccz4 = Z4cParams::default().with_formulation(Formulation::Ccz4).with_damping(0.1, 0.0);
+let gauge_wave = Z4cParams::default().with_gauge(Gauge { lapse: Lapse::Harmonic, shift: Shift::Frozen });
+let slow_driver = Z4cParams::default().with_shift(Shift::gamma_driver(0.5));
+</code></pre>
+<p>Until 0.9 the gauge was five booleans (<code>evolve_lapse</code>, <code>harmonic</code>, <code>evolve_shift</code>, <code>harmonic_shift</code>,
+<code>driver_unit</code>) beside <code>kappa1</code>, <code>kappa2</code>, <code>eta</code> and <code>scheme</code>; <code>z4c::Scheme</code> remains for one release as a deprecated
+name of <code>Formulation</code>. Run files keep their meaning (format 3: <code>[gauge] lapse</code>, <code>shift</code>, <code>eta</code>; <code>[evolution] formulation</code>; <code>[evolution.damping] kappa1</code>, <code>kappa2</code>).</p>
+<h2 id="fluids"><a class="header" href="#fluids">Fluids</a></h2>
+<p>Every fluid is set up from one <code>fluid_options::FluidOptions</code>: the <strong>equation of state</strong> (<code>eos::Eos</code>: the Γ-law
+<code>eos::GammaLaw</code>, a piecewise polytrope with a thermal part <code>eos::Hybrid</code>, or a table <code>eos::Tabulated</code>), the
+<strong>atmosphere’s density</strong> ρ_atm and its <strong>treatment</strong> (<code>fluid3d::Atmosphere</code>: the reset threshold, the failed
+recovery’s fallbacks and <code>FailedRecovery</code>, a radial profile, the pressure floor), and the <strong>scheme</strong> at the faces
+(<code>fluid_scheme::FluidScheme</code>: reconstruction, Riemann solver, positivity limiter). <code>FluidOptions::new(eos, rho_atm)</code>
+leaves the atmosphere and the scheme at their defaults (those of the releases before 0.9: MC, HLLE, a failed
+recovery reset to the atmosphere), and the <code>with_*</code> methods change one part. The same options set up the point
+fluid of one level (<code>fluid3d::Fluid3d</code>), the cell fluid of a box (<code>fluid_cells::CellFluid</code>) and the refined fluid
+(<code>fluid_tree::FluidTree</code>, which also takes the spacetime’s parameters and whether it stays fixed):</p>
+<pre><code class="language-rust">use numerical_relativity::hydro::eos::GammaLaw;
+use numerical_relativity::hydro::fluid3d::{FailedRecovery, Fluid3d, Tov};
+use numerical_relativity::hydro::fluid_options::FluidOptions;
+use numerical_relativity::hydro::fluid_scheme::{Reconstruction, Riemann};
+use numerical_relativity::hydro::fluid_tree::FluidTree;
+use numerical_relativity::mesh::refinement_tree::RefinedTree;
+use numerical_relativity::spacetime::z4c::Z4cParams;
+use numerical_relativity::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
+
+let tov = Tov::solve(100.0, 2.0, 1.28e-3);
+let opts = FluidOptions::new(GammaLaw::new(2.0), 1e-10)
+    .with_reconstruction(Reconstruction::WenoZ)
+    .with_riemann(Riemann::Hllc)
+    .with_failed_recovery(FailedRecovery::KeepDensity);
+
+// one level
+let mut grid = Z4cGrid::new(25, 0.8, Z4cBoundary::Sommerfeld);
+grid.fill_from_adm(|x| tov.at(x).0);
+let mut star = Fluid3d::new(&amp;grid, opts, |x| tov.at(x).1);
+star.step(0.2)?;
+
+// two levels, the spacetime evolved with Z4c (dissipation 0.1)
+let mut tree = RefinedTree::new(vec![
+    vec![(Z4cGrid::new(25, 1.0, Z4cBoundary::Sommerfeld), [0.0; 3])],
+    vec![(Z4cGrid::new(25, 0.5, Z4cBoundary::Sommerfeld), [0.0; 3])],
+])?;
+tree.fill_from_adm(|x| tov.at(x).0);
+let refined = FluidTree::new(tree, opts, |x| tov.at(x).1, Z4cParams::default(), 0.1, false)?;
+assert_eq!(refined.options(), opts);
+</code></pre>
+<p>The magnetic field, the neutrino leakage and M1 radiation are switched on afterwards (<code>FluidTree::enable_mhd</code>,
+<code>enable_leakage</code>, <code>enable_m1</code>): they need the fluid already set up. In a run file the options are <code>[fluid]</code>
+(<code>eos</code>, <code>reconstruction</code>, <code>riemann</code>, <code>positivity</code>) and <code>[fluid.atmosphere]</code>, with ρ_atm in <code>[initial_data]</code>;
+<code>runfile::EvolutionSpec::fluid_options(eos, rho_atm)</code> gives a run file’s.</p>
+<p>Until 0.9 the fluids had constructor ladders (<code>new</code>, <code>with_scheme</code>, <code>with_atmosphere</code>, up to nine positional
+arguments) and the Γ-law was <code>fluid::GammaLaw</code>; the <code>with_*</code> constructors and <code>fluid::GammaLaw</code> remain for one release
+as deprecated names.</p>
 <h2 id="evolvers"><a class="header" href="#evolvers">Evolvers</a></h2>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -101,7 +197,7 @@ that returns Ψ₄ on any sphere listed by <code>spheres()</code>. On the GPU, �
 <h2 id="checkpoints"><a class="header" href="#checkpoints">Checkpoints</a></h2>
 <p>Long runs get interrupted, so it’s worth turning checkpoints on. A checkpoint lets a run resume where it
 stopped:</p>
-<pre><code class="language-rust">use numerical_relativity::simulation::CheckpointConfig;
+<pre><code class="language-rust">use numerical_relativity::run::simulation::CheckpointConfig;
 sim.checkpoint(CheckpointConfig {
     path: "run.ckpt".into(),
     minutes: 15.0,
@@ -110,13 +206,61 @@ sim.checkpoint(CheckpointConfig {
 }, &amp;mut |l| println!("{l}"))?;
 sim.run(|l| println!("{l}"))?;
 // write your results, then:
-numerical_relativity::simulation::remove_checkpoint(std::path::Path::new("run.ckpt"));
+numerical_relativity::run::simulation::remove_checkpoint(std::path::Path::new("run.ckpt"));
 </code></pre>
 <p>A checkpoint is written atomically, and the previous one is kept as <code>.prev</code>. A state that
-has blown up (NaN or infinity) is never written. (The same holds for the run-file runners <code>roemer</code> uses, vacuum, star
-on one level and stars on refined levels, since release 0.9: each checks its whole state before writing a checkpoint
-and keeps the one before as <code>.ckpt.prev</code>.) The one thing to get right is the order: remove the
+has blown up (NaN or infinity) is never written. The one thing to get right is the order: remove the
 checkpoint only after your results are on disk. Then a kill at any moment loses nothing.</p>
+<p>Since 0.10, <code>Simulation</code> steps through the same run loop as the run-file runners (<code>numerical_relativity::run</code>: one
+loop for every system, with observers and controllers), and its checkpoints are the same container: a short text
+header (your <code>config</code> text as the identity, the step reached, the lineage) and named sections (<code>grid.data</code>,
+<code>simulation.meta</code> with your <code>meta</code> numbers, one per observer), each with a checksum. A damaged checkpoint falls back
+to <code>.prev</code>. A checkpoint written by 0.9 still resumes; at that first resume it is copied to <code>&lt;path&gt;.v09</code>, because 0.9
+cannot read the new format.</p>
+<h3 id="run-files-from-rust"><a class="header" href="#run-files-from-rust">Run files from Rust</a></h3>
+<p><code>numerical_relativity::run::runner::run_with</code> runs a parsed run file as <code>roemer run</code> does. Its options are built from
+<code>RunOptions::default()</code> with setters (<code>checkpoint_minutes</code>, <code>stop_after_steps</code>, <code>branch_from</code>, <code>tagger</code>, <code>backend</code>, <code>registry</code>);
+for <code>[device] kind = "gpu"</code> pass a GPU backend, <code>numerical_relativity_gpu::GpuBackend</code> (or
+<code>numerical_relativity_gpu::gpu_options()</code>, which is <code>RunOptions::default()</code> with it). The backend is one trait,
+<code>runner::Backend</code>, that makes the GPU stepper of each system from the processor objects and the run file.</p>
+<p>A run file that uses an extension’s pieces (its initial data, tables or observers) is read against the program’s
+registry, <code>runfile::parse_with(text, &amp;registry)</code>, and run with <code>RunOptions::default().registry(registry)</code>; the
+registry also checks and describes the file (<code>registry.validate(&amp;rf)</code>, <code>registry.describe(&amp;rf)</code>). <code>runfile::parse</code>
+and the runner’s functions without one know the built-in pieces. See
+<a href="extensions.html#pieces-of-run-files-the-registry">Extending the software</a>.</p>
+<h2 id="errors"><a class="header" href="#errors">Errors</a></h2>
+<p>The public functions return <code>numerical_relativity::Result&lt;T&gt;</code>, whose error is one type, <code>numerical_relativity::Error</code>,
+with a variant for each kind of problem (since 0.10; before, most returned <code>Result&lt;_, String&gt;</code>):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Variant</th><th>When</th></tr>
+</thead>
+<tbody>
+<tr><td><code>RunFile</code></td><td>a run file that cannot be read or fails its checks (<code>runfile::parse</code>, <code>runner::validate</code>, <code>check_layout</code>, the registry’s checks)</td></tr>
+<tr><td><code>InitialData</code></td><td>initial data that cannot be set up (<code>runner::build</code>, <code>registry.build</code>, the solvers <code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, boson and Proca stars, LORENE and FUKA data)</td></tr>
+<tr><td><code>Eos</code></td><td>an equation of state that cannot be built or read (a table, piecewise-polytropic parameters)</td></tr>
+<tr><td><code>Checkpoint</code></td><td>a checkpoint that cannot be read, resumed, branched from or written</td></tr>
+<tr><td><code>Device</code></td><td>a GPU that cannot be used (none, the driver, memory, the backend’s steppers)</td></tr>
+<tr><td><code>Output</code>, <code>Waveform</code></td><td>an output that cannot be read or written; a <code>waves</code> series that cannot be analysed</td></tr>
+<tr><td><code>Numerics</code></td><td>a run that failed while evolving (a failed recovery, a state that is not finite), with the box <code>(level, index)</code> where it failed when known (<code>offending_box()</code>)</td></tr>
+<tr><td><code>Extension</code></td><td>an extension that cannot be registered (a kind registered twice)</td></tr>
+<tr><td><code>Io</code>, <code>Config</code>, <code>Unsupported</code>, <code>Other</code></td><td>the operating system; a library <code>Simulation</code>’s configuration; a system a backend cannot run; code that still returns <code>String</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The enum is <code>#[non_exhaustive]</code>: match it with a <code>_</code> arm. <code>Display</code> gives the message, the same text as before 0.10
+(<code>e.to_string()</code>, also <code>e.message()</code>); <code>e.prefixed("name")</code> puts <code>name: </code> before it and keeps the kind. <code>From</code>
+conversions go both ways with <code>String</code>, so code that still uses <code>Result&lt;_, String&gt;</code> can call the functions with <code>?</code>
+(an <code>Error</code> that passes through a <code>String</code> loses its kind; a <code>String</code> becomes <code>Error::Other</code>). <code>roemer run</code> prints the
+message, and its exit codes are as before; the Python package maps each kind to an exception class.</p>
+<pre><code class="language-rust no_run">use numerical_relativity::Error;
+match numerical_relativity::run::runfile::parse("format = 3\n[grid]\npoints = \"many\"\n") {
+    Err(Error::RunFile { message }) =&gt; eprintln!("fix the run file: {message}"),
+    Err(e) =&gt; eprintln!("{e}"),
+    Ok(_) =&gt; {}
+}
+</code></pre>
 <h2 id="measurements-on-a-grid"><a class="header" href="#measurements-on-a-grid">Measurements on a grid</a></h2>
 <p>When you write an observer, you’ll often want these ready-made measurements. They’re <code>Z4cGrid</code> methods:</p>
 <div class="table-wrapper">
@@ -138,8 +282,9 @@ checkpoint only after your results are on disk. Then a kill at any moment loses 
 radiated energy and angular momentum. The full API is on
 <a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
 <h2 id="extensions"><a class="header" href="#extensions">Extensions</a></h2>
-<p>If your study has grown its own run files, you can add it to <code>roemer</code> as an extension rather than writing a
-separate program: see <a href="extensions.html">Extending the software</a>.</p>
+<p>If your study needs its own initial data, matter or measurements in ordinary run files, or has grown run files of
+its own, you can add it to <code>roemer</code> as an extension rather than writing a separate program: see
+<a href="extensions.html">Extending the software</a>.</p>
 		</div>
 	</div>
 </div>

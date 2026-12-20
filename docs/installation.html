@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.9.3, chapter 1 of 19</div>
+		<div class="kicker">User guide for 0.10.0, chapter 1 of 24</div>
 		<h1>Installation</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-program">The program</a></li><li><a href="#the-libraries">The libraries</a></li><li><a href="#gpu-requirements">GPU requirements</a></li><li><a href="#from-source">From source</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-program">The program</a></li><li><a href="#the-libraries">The libraries</a></li><li><a href="#gpu-requirements">GPU requirements</a></li><li><a href="#from-source">From source</a></li></ol></aside>
 		<div class="content prose guide">
 <p>There are two ways in: the <code>roemer</code> program, if you want to run simulations from run files, and the
 libraries, if you want to call the software from your own Rust code. If you’re not sure, start with the program.
@@ -54,20 +54,20 @@ have the old programs installed, <code>cargo uninstall nr-run nr-farm</code> rem
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <p>To use the software from your own program, add it to your <code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-numerical-relativity = "0.8"
-numerical-relativity-gpu = "0.8"     # optional: GPU backend (CUDA and HIP)
+numerical-relativity = "0.10"
+numerical-relativity-gpu = "0.10"     # optional: GPU backend (CUDA and HIP)
 </code></pre>
 <p>The core crate is also available under the software’s name, <strong>Roemer</strong>: the crate <code>roemer</code> (the program’s
 crate) is a facade that re-exports <code>numerical-relativity</code> unchanged, with the same version. Without its default
 feature <code>cli</code> it is the bare library, without the program and the GPU crate:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { version = "0.8", default-features = false }
+roemer = { version = "0.10", default-features = false }
 </code></pre>
 <p>With the feature (the default), <code>roemer::cli::main_with</code> is the whole program, for building your own copy with
 extensions (see <a href="extensions.html">Extensions</a>). To write <code>roemer::…</code> in your code while depending on the core crate
 itself, let Cargo rename it:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { package = "numerical-relativity", version = "0.8" }
+roemer = { package = "numerical-relativity", version = "0.10" }
 </code></pre>
 <h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
 <p>You don’t need a graphics card, but if you want to use one, here’s what it takes:</p>
