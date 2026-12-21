@@ -8,7 +8,7 @@ Single sources:
   data/facts.json      version and test counts (written by build/facts.py from the code repository), and the headline
                        results quoted on several pages (study3_*: kept by hand; facts.py leaves them alone);
                        used as {{key}} in data entries and <!-- gen:fact:key --> in pages
-  data/verification.json   the Verification page's sections by area
+  data/verification.json   the Verification page's sections by area and the Overview's table by physics area
   data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
@@ -225,7 +225,7 @@ def devices():
     return "\n".join(out)
 
 PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
-        "Failed": "fail", "Partially passed": "plaus", "Not tested": "todo", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
+        "Failed": "fail", "Partially passed": "plaus", "Not tested": "todo", "Planned": "planned", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
 
 
 def on_main(since, facts):
@@ -312,44 +312,65 @@ def pill(word, facts=None, since=None):
 
 
 def area_status(n):
-    """An area's overall word: Passed only when every check passed; a mix of passed and failed is Partially passed."""
+    """A row's word: Passed only when every check passed; passed mixed with failed or not tested is Partially passed;
+    Failed when some failed and none passed; Not tested when none was tested."""
     p, f, u = n["pass"], n["fail"], n["untested"]
-    if p and not f and not u:
-        return "Passed"
-    if f and p:
-        return "Partially passed"
-    if f:
-        return "Failed"
-    return "Passed" if p else "Not tested"
+    if p:
+        return "Passed" if not f and not u else "Partially passed"
+    return "Failed" if f else "Not tested"
 
 
-def verification_counts(facts):
-    """Overview: per area, the number of checks: passed, failed, not tested (from the same verdicts as the area tables)."""
+def counts_line(n):
+    """'9 checks: 7 passed, 1 failed, 1 not tested' from buckets()."""
+    t = n["pass"] + n["fail"] + n["untested"]
+    return f'{t} {"check" if t == 1 else "checks"}: {n["pass"]} passed, {n["fail"]} failed, {n["untested"]} not tested'
+
+
+def planned_when(s):
+    """'Planned for 0.13: the question …' from a planned entry of data/studies.json."""
+    when = "Planned for a later version" if s["version"] == "later" else f'Planned for {s["version"]}'
+    return f'{when}: {s["question"][0].lower()}{s["question"][1:]}'
+
+
+def verification_overview(facts):
+    """Overview, Verification by physics area: one row per piece of physics (data/verification.json "physics"); its status and
+    counts derived from the area items tagged with its key ('piece'); planned comparisons (data/studies.json "planned", not
+    original research) join their row's comment, or are rows of their own with the status Planned."""
     d = load("verification.json")
-    rows, tot = "", {"all": 0, "pass": 0, "fail": 0, "untested": 0}
+    rows_data = d["physics"]
+    keys = [r["key"] for r in rows_data]
+    assert len(set(keys)) == len(keys), "physics: duplicate key"
+    items = [it for a in d["areas"] for it in a["items"]]
     for a in d["areas"]:
-        n = buckets(a["items"])
-        total = n["pass"] + n["fail"] + n["untested"]
-        rows += (f'<tr><td><a href="{a.get("page", "verification.html")}">{a["title"]}</a></td><td>{total}</td><td>{n["pass"]}</td>'
-                 f'<td>{n["fail"]}</td><td>{n["untested"]}</td><td>{pill(area_status(n))}</td><td>{a.get("comment", "")}</td><td><a href="{a.get("page", "verification.html")}">Details&nbsp;&rarr;</a></td></tr>\n')
-        tot["all"] += total
-        for k in ("pass", "fail", "untested"):
+        for it in a["items"]:
+            assert it.get("piece") in keys, f'{a["id"]}: {it["title"]}: piece {it.get("piece")!r} is not a key of "physics"'
+    planned = [s for s in load("studies.json")["planned"] if s["purpose"] != "Original research"]
+    for s in planned:
+        assert s.get("piece") in (None, *keys), f'studies.json planned {s["title"]}: piece {s.get("piece")!r}'
+    def details(href):
+        return f'<a href="{href}">Details&nbsp;&rarr;</a>'
+    body, tot = "", {"pass": 0, "fail": 0, "untested": 0}
+    for r in rows_data:
+        n = buckets([it for it in items if it["piece"] == r["key"]])
+        assert n["pass"] + n["fail"] + n["untested"], f'physics {r["key"]}: no items'
+        for k in tot:
             tot[k] += n[k]
-    rows += (f'<tr><td><strong>All areas</strong></td><td><strong>{tot["all"]}</strong></td><td><strong>{tot["pass"]}</strong></td>'
-             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["untested"]}</strong></td><td></td><td></td><td></td></tr>\n')
-    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
-            '<th style="width:80px">Failed</th><th style="width:100px">Not tested</th><th style="width:140px">Overall</th><th>Comment</th><th style="width:90px">Page</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
-            '<p class="small">Overall: <em>Passed</em> only when every check passed; <em>Partially passed</em> when some passed and some failed or are not yet tested; '
-            '<em>Failed</em> when none passed. A check that passed only after a fix or a change of criterion says so in the comment; the replaced criterion stays on its page. Checks that agree with a published result without a pass mark '
-            'fixed beforehand count as passed and say so in their row.</p>')
-
-
-def verification_status(facts):
-    """data/verification.json "physics": each piece of physics, the paper(s) that verify it, and its status."""
-    rows = "".join(f'<tr><td><a href="{r["page"]}"><strong>{r["piece"]}</strong></a></td><td>{r["papers"]}</td>'
-                   f'<td>{pill(r["status"], facts, r.get("since"))}</td><td>{r["note"]}</td></tr>\n' for r in load("verification.json")["physics"])
-    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:190px">Physics</th><th style="width:260px">Paper(s)</th>'
-            '<th style="width:120px">Status</th><th>In short</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+        comment = r["comment"] + "".join(f' {planned_when(s)}' for s in planned if s.get("piece") == r["key"])
+        body += (f'<tr><td><a href="{r["page"]}"><strong>{r["piece"]}</strong></a></td><td>{r["papers"]}</td>'
+                 f'<td>{pill(area_status(n), facts, r.get("since"))}<br><small>{counts_line(n)}</small></td><td>{comment}</td><td>{details(r["page"])}</td></tr>\n')
+    for s in planned:
+        if s.get("piece"):
+            continue
+        page = s.get("page", "roadmap.html#versions")
+        body += (f'<tr><td><a href="{page}"><strong>{s["title"]}</strong></a></td><td>{s.get("papers", "To be chosen")}</td>'
+                 f'<td>{pill("Planned")}</td><td>{planned_when(s)}</td><td>{details(page)}</td></tr>\n')
+    assert tot == buckets(items), f"per-piece counts {tot} differ from the area totals {buckets(items)}"
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:170px">Physics</th><th style="width:220px">Paper(s)</th>'
+            '<th style="width:150px">Status</th><th>Comment</th><th style="width:90px">Details</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
+            f'<p><strong>All areas: {counts_line(tot)}.</strong></p>\n'
+            '<p class="small">Each check counts once: a check that agrees with a published result without a pass mark fixed beforehand, or a plausibility check, '
+            'counts as passed and its comment says so; an experimental part that misses its mark counts as failed; a check under way counts as not tested. '
+            'A criterion replaced by a new one on record is not counted; the replaced criterion and its result stay on the area&rsquo;s page.</p>')
 
 
 def render(name, prefix, facts):
@@ -403,10 +424,8 @@ def render(name, prefix, facts):
     if name.startswith("verification_area:"):
         # data/verification.json: one area's table; items newer than the release are marked as on the main branch
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
-    if name == "verification_counts":
-        return verification_counts(facts)
-    if name == "verification_status":
-        return verification_status(facts)
+    if name == "verification_overview":
+        return verification_overview(facts)
     if name.startswith("verification_comparisons:"):
         # the same area's items that are compared with a paper
         return verification_comparisons(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
@@ -442,14 +461,13 @@ def render(name, prefix, facts):
                 '<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): test cases are the <code>#[test]</code> functions; '
                 'program code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside the tests; test code is the lines in test '
                 'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>')
-    if name in ("planned_studies", "planned_comparisons"):
+    if name == "planned_studies":
         # data/studies.json "planned": open questions are studies (Studies page); comparisons with a published answer belong
-        # to Independent Verification (D48)
-        own = name == "planned_studies"
+        # to Independent Verification's table (D48, verification_overview)
         rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["version"]}</td></tr>\n'
-                       for s in load("studies.json")["planned"] if (s["purpose"] == "Original research") == own)
-        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>' + ("Study" if own else "Comparison") + '</th><th>'
-                + ("The question" if own else "What is compared") + '</th><th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+                       for s in load("studies.json")["planned"] if s["purpose"] == "Original research")
+        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Study</th><th>The question</th>'
+                '<th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "capabilities":
         return capabilities()
     if name == "comparison":
