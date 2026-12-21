@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Many runs on many machines — Scalability and performance — Numerical Solution</title>
-	<meta name="description" content="roemer cluster sends the independent runs of a parameter scan or a convergence test to the machines at hand over SSH, builds each job from a named commit, and can check a result on a second machine bit for bit.">
+	<meta name="description" content="roemer cluster sends the independent runs of a parameter scan or a convergence test to the machines at hand over SSH, builds each job from a named commit, and can check that a result on a second machine is computationally equivalent.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -67,7 +67,7 @@ roemer cluster run 120             # dispatch and collect every 120 s until noth
 roemer cluster status</code></pre>
 
 <h2 id="verify">Checking a result on a second machine</h2>
-<p>A job can be run twice, on two different workers, and the two results compared value by value. On one platform Roemer&rsquo;s results are identical bit for bit, so a duplicate that differs points at a faulty machine, a broken installation or a bug. Between operating systems the maths library can differ in the last bits, and the comparison says &ldquo;round-off&rdquo; instead of calling it an error. A long run can be checked piece by piece, from its checkpoints.</p>
+<p>A job can be run twice, on two different workers, and the two results compared value by value. On one platform Roemer&rsquo;s results are computationally equivalent (identical to the last bit), so a duplicate that differs points at a faulty machine, a broken installation or a bug. Between operating systems the maths library can differ in the last bits, and the comparison says &ldquo;round-off&rdquo; instead of calling it an error. A long run can be checked piece by piece, from its checkpoints.</p>
 
 <h2 id="network">Machines in different places</h2>
 <p>The workers only need to be reachable by SSH. For machines in different places the repository has scripts for a self-hosted WireGuard network with SSH keys only. Everything else: the guide&rsquo;s <a href="../docs/cluster.html">Running on several machines</a>.</p>

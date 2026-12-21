@@ -161,10 +161,10 @@
      "since": "0.5",
      "title": "On the GPU",
      "piece": "blackholes",
-     "result": "Mesh refinement, boxes that follow the black holes and every observer: bit for bit.",
+     "result": "Mesh refinement, boxes that follow the black holes and every observer: computationally equivalent (identical to the last bit).",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
-     "mark": "bit for bit"
+     "mark": "computationally equivalent"
     },
     {
      "since": "0.6",
@@ -210,19 +210,19 @@
      "since": "0.8",
      "title": "Adaptive refinement",
      "piece": "blackholes",
-     "result": "A run that regrids itself and is stopped and resumed equals the straight run bit for bit, on the processor and on the GPU.",
+     "result": "A run that regrids itself and is stopped and resumed is computationally equivalent to the straight run, on the processor and on the GPU.",
      "expected": "The straight run",
      "verdict": "pass",
-     "mark": "bit for bit"
+     "mark": "computationally equivalent"
     },
     {
      "since": "0.8.1",
      "title": "BSSN beside Z4c",
      "piece": "blackholes",
-     "result": "The BSSN right-hand side is checked against the ADM equations, and the GPU gives the processor's values bit for bit. With BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c. Two resolutions are too few to show convergence.",
+     "result": "The BSSN right-hand side is checked against the ADM equations, and the GPU's values are computationally equivalent to the processor's. With BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c. Two resolutions are too few to show convergence.",
      "expected": "The ADM equations; the processor&rsquo;s values; the merger time found with Z4c",
      "verdict": "pass",
-     "mark": "the ADM equations and bit for bit, in the tests; the binary&rsquo;s merger time not judged"
+     "mark": "the ADM equations and computational equivalence, in the tests; the binary&rsquo;s merger time not judged"
     }
    ],
    "page": "verification/black-holes.html"
@@ -262,10 +262,10 @@
      "since": "0.4",
      "title": "On the GPU",
      "piece": "fluid",
-     "result": "The fluid, alone or coupled to Z4c: bit for bit on NVIDIA and AMD cards.",
+     "result": "The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit) on NVIDIA and AMD cards.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
-     "mark": "bit for bit"
+     "mark": "computationally equivalent"
     },
     {
      "since": "0.1",
@@ -437,10 +437,10 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "harmonic",
-     "result": "Excised, boosted and refined runs: bit for bit. Not yet run on an AMD card.",
+     "result": "Excised, boosted and refined runs: computationally equivalent (identical to the last bit). Not yet run on an AMD card.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
-     "mark": "bit for bit"
+     "mark": "computationally equivalent"
     }
    ],
    "page": "verification/harmonic-excision.html"
@@ -521,10 +521,10 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "sgb",
-     "result": "A spinning hole cut out of the grid, also on three levels of refinement: bit for bit. Not yet run on an AMD card.",
+     "result": "A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit). Not yet run on an AMD card.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
-     "mark": "bit for bit"
+     "mark": "computationally equivalent"
     }
    ],
    "page": "verification/beyond-gr.html"
@@ -572,10 +572,10 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "cosmology",
-     "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: bit for bit. Not yet run on an AMD card.",
+     "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). Not yet run on an AMD card.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
-     "mark": "bit for bit"
+     "mark": "computationally equivalent"
     },
     {
      "since": "0.12",
@@ -681,21 +681,21 @@
    "page": "verification/checkpoints.html",
    "items": [
     {
-     "title": "A stopped run resumes bit for bit",
+     "title": "Resuming is computationally equivalent",
      "piece": "checkpoints",
      "result": "A run stopped at a checkpoint and resumed gives the straight run&rsquo;s output to the last bit: vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.",
-     "expected": "The straight run, bit for bit",
+     "expected": "The straight run, computationally equivalent",
      "verdict": "pass",
-     "mark": "bit for bit",
+     "mark": "computationally equivalent",
      "since": "0.2"
     },
     {
      "title": "Across devices",
      "piece": "checkpoints",
-     "result": "Started on the GPU and resumed on the processor, and the other way round: the straight run&rsquo;s results bit for bit. A checkpoint does not record the device, so the same file resumes on either.",
-     "expected": "The straight run, bit for bit",
+     "result": "Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run&rsquo;s. A checkpoint does not record the device, so the same file resumes on either.",
+     "expected": "The straight run, computationally equivalent",
      "verdict": "pass",
-     "mark": "bit for bit",
+     "mark": "computationally equivalent",
      "since": "0.9"
     },
     {
@@ -704,7 +704,7 @@
      "result": "Every fixture checkpoint of the golden corpus resumes to the straight run&rsquo;s recorded digest; every checkpoint written on the processor resumes on the GPU to the same digest.",
      "expected": "The recorded digests",
      "verdict": "pass",
-     "mark": "bit for bit",
+     "mark": "computationally equivalent",
      "since": "0.10"
     },
     {
@@ -713,7 +713,7 @@
      "result": "<code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on.",
      "expected": "The straight run&rsquo;s rows from the branch point",
      "verdict": "pass",
-     "mark": "bit for bit",
+     "mark": "computationally equivalent",
      "since": "0.9"
     },
     {

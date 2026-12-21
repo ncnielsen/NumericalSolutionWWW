@@ -51,7 +51,7 @@
 		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
 		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
 		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
-		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/computational-equivalence.html"><span class="num">10</span>Computational equivalence</a>
 		<a href="../verification/checkpoints.html"><span class="num">11</span>Checkpoints</a>
 		<a href="../verification/release-test.html"><span class="num">12</span>Releases</a>
 		<a href="../verification/open-problems.html"><span class="num">13</span>Open problems</a>
@@ -75,7 +75,7 @@
 <tr id="harmonic-2"><td><strong>Constraint damping, against a paper</strong></td><td>With damping the constraints decay at the rates 2.22044, 2.22069 and 1.01252.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.22044, 2.22044 and 1.01259</td><td><span class="pill done">Passed</span><br><small>the published rates, agreed before the comparison; no tolerance written down</small></td><td>0.11</td></tr>
 <tr id="harmonic-3"><td><strong>A black hole at rest, cut out of the grid</strong></td><td>Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9. Runs to 100M at 0.1M and 0.05M keep the horizon&rsquo;s mass to 4&times;10<sup>&minus;5</sup>. With spin 0.7M, to 300M, the constraint error <strong>grows slowly the whole time</strong>, from 1.8 to 2.6&times;10<sup>&minus;5</sup>; the cause is not known.</td><td>A hole that does not change, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4 at rest (above 3.5 asserted); the spinning hole&rsquo;s slow growth is open</small></td><td>0.11</td></tr>
 <tr id="harmonic-4"><td><strong>A moving black hole, cut out of the grid: fails</strong></td><td>At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href="../studies/moving-excision/index.html">Moving excision</a>.</td><td>A stable run on every grid</td><td><span class="pill fail">Failed</span><br><small>a stable run on every grid</small></td><td>0.11</td></tr>
-<tr id="harmonic-5"><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>bit for bit</small></td><td>0.11</td></tr>
+<tr id="harmonic-5"><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: computationally equivalent (identical to the last bit). Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
 </tbody>
 </table>
 </div>

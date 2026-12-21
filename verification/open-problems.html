@@ -51,7 +51,7 @@
 		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
 		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
 		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
-		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/computational-equivalence.html"><span class="num">10</span>Computational equivalence</a>
 		<a href="../verification/checkpoints.html"><span class="num">11</span>Checkpoints</a>
 		<a href="../verification/release-test.html"><span class="num">12</span>Releases</a>
 		<a href="../verification/open-problems.html" aria-current="page"><span class="num">13</span>Open problems</a>
@@ -81,7 +81,7 @@
 <li>A fast, compact star that crosses the edge of a refinement box can still stop a run. The rest of what 0.11 cannot do or has not tested: <a href="../docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a>.</li>
 <li><strong>Release 0.10 failed two of the five criteria of its own reproduction test</strong>, the coarse run (369 m) of a published magnetised neutron-star merger (<a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a>), judged on the whole run, to 29.4 ms after the merger. <strong>G2:</strong> the stars merge at 18.85 ms, where 17.6 &plusmn; 0.5 ms was required; the cause is not established. <strong>G4:</strong> the magnetic energy grows 2.8 times where at least 4 was required, to 1.2&times;10<sup>49</sup> erg at 4 ms where 0.7&ndash;6&times;10<sup>50</sup> was required; no error has been found in the code, which is not proof that there is none. The magnetic-field module passes its tests against exact solutions, but do not rely on the magnetic energy of a merger computed with 0.10 or 0.11, which changes nothing here. The other three criteria pass. A rerun with the paper&rsquo;s peak field failed G2 and G4 as well (<a href="../verification/neutron-stars.html#frontier">details</a>). Details: <a href="../docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>.</li>
 <li>A single magnetised star at rest, the follow-up test, failed its rule as well: its loss of magnetic energy does not shrink with resolution as required (order 0.22, where at least 1.5 was required).</li>
-<li>The strong gauge wave in harmonic slicing needs strong dissipation: with the testbeds&rsquo; minimal settings it fails with Z4c, as for other Z4c codes; with the comparison paper&rsquo;s settings it passes with CCZ4 and, at the two finer resolutions, with Z4c (CPU and GPU, bit for bit).</li>
+<li>The strong gauge wave in harmonic slicing needs strong dissipation: with the testbeds&rsquo; minimal settings it fails with Z4c, as for other Z4c codes; with the comparison paper&rsquo;s settings it passes with CCZ4 and, at the two finer resolutions, with Z4c (CPU and GPU computationally equivalent: identical to the last bit).</li>
 <li>The expanding Gowdy test crashes at t = 20, as it does for every scheme in the literature (at about t = 30).</li>
 <li>Black holes on nested boxes lose horizon mass slowly after t &asymp; 20M (0.5% by t = 60M in the head-on collision); the outer boundary is the suspected cause, and a larger-box test is open.</li>
 </ul>

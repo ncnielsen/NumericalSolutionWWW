@@ -26,7 +26,7 @@
  },
  {
   "step": "Mesh refinement",
-  "what": "Fixed and moving nested boxes, on the processor and the GPU (bit for bit), boxes that follow the black holes (0.5), one chain of boxes per black hole merged as they meet (0.6), moved on the GPU itself (0.7), and adaptive refinement by an error criterion and by tags from users and matter models (0.8). Later, without a date: adaptive refinement with fluids.",
+  "what": "Fixed and moving nested boxes, on the processor and the GPU (computationally equivalent), boxes that follow the black holes (0.5), one chain of boxes per black hole merged as they meet (0.6), moved on the GPU itself (0.7), and adaptive refinement by an error criterion and by tags from users and matter models (0.8). Later, without a date: adaptive refinement with fluids.",
   "pill": "done",
   "status": "Adaptive done (0.8)",
   "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>",
@@ -48,13 +48,13 @@
  },
  {
   "step": "Release 0.4",
-  "what": "Neutron stars on the GPU: the fluid kernels in CUDA and HIP, alone or coupled to Z4c, bit for bit against the processor on NVIDIA and AMD (RTX 4090, MI300X), about 40 times faster than eight processor threads; <code>device = \"gpu\"</code> for stars in run files (<a href=\"https://crates.io/crates/numerical-relativity\">crates.io</a>).",
+  "what": "Neutron stars on the GPU: the fluid kernels in CUDA and HIP, alone or coupled to Z4c, computationally equivalent to the processor on NVIDIA and AMD (RTX 4090, MI300X), about 40 times faster than eight processor threads; <code>device = \"gpu\"</code> for stars in run files (<a href=\"https://crates.io/crates/numerical-relativity\">crates.io</a>).",
   "pill": "done",
   "status": "Released 12 Dec 2026"
  },
  {
   "step": "Release 0.5",
-  "what": "Black holes on the GPU: mesh refinement in GPU kernels (bit for bit against the processor), refinement boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Also the run farm <code>nr-farm</code>, which sends independent runs to several machines over a private network. Star runs gain perturbations and a horizon search (neutron-star collapse) (<a href=\"https://crates.io/crates/numerical-relativity\">crates.io</a>).",
+  "what": "Black holes on the GPU: mesh refinement in GPU kernels (computationally equivalent to the processor), refinement boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Also the run farm <code>nr-farm</code>, which sends independent runs to several machines over a private network. Star runs gain perturbations and a horizon search (neutron-star collapse) (<a href=\"https://crates.io/crates/numerical-relativity\">crates.io</a>).",
   "pill": "done",
   "status": "Released 13 Dec 2026"
  },
@@ -96,7 +96,7 @@
  },
  {
   "step": "AMD GPUs",
-  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same bit-for-bit tests against the processor. First test on a Radeon RX 9070 XT under Linux.",
+  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux.",
   "pill": "done",
   "status": "Tested (RX 9070 XT)",
   "versions": [
@@ -105,7 +105,7 @@
  },
  {
   "step": "Data-centre GPUs",
-  "what": "The GPU code tested on data-centre cards (NVIDIA A100, H100 and others, AMD Instinct MI300X) rented by the hour from a cloud provider: the bit-for-bit tests against the processor and speed measurements, listed on the <a href=\"scalability/gpus.html\">supported GPUs</a> page.",
+  "what": "The GPU code tested on data-centre cards (NVIDIA A100, H100 and others, AMD Instinct MI300X) rented by the hour from a cloud provider: the tests of computational equivalence with the processor and speed measurements, listed on the <a href=\"scalability/gpus.html\">supported GPUs</a> page.",
   "pill": "done",
   "status": "Tested (A100, H100, MI300X …)",
   "versions": [
@@ -123,7 +123,7 @@
  },
  {
   "step": "Performance",
-  "what": "Where the time goes, measured per phase and with a profiler; a multigrid solver for the initial data; fewer kernel launches for the refinement boxes and fewer memory passes per time step. Without fast-math or lower precision: the GPU keeps equalling the processor bit for bit.",
+  "what": "Where the time goes, measured per phase and with a profiler; a multigrid solver for the initial data; fewer kernel launches for the refinement boxes and fewer memory passes per time step. Without fast-math or lower precision: the GPU stays computationally equivalent to the processor.",
   "pill": "done",
   "status": "Done for now (0.7)",
   "versions": [

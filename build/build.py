@@ -40,7 +40,7 @@ SUBNAV = {
         ("verification/black-holes.html", "Black holes and mesh refinement"), ("verification/neutron-stars.html", "Neutron stars and matter"),
         ("verification/harmonic-excision.html", "Generalized harmonic and excision"), ("verification/fundamental-fields.html", "Fundamental fields"),
         ("verification/beyond-gr.html", "Beyond general relativity"), ("verification/cosmology.html", "Cosmology"),
-        ("verification/waves.html", "Waves and null infinity"), ("verification/bit-for-bit.html", "GPUs bit for bit"), ("verification/checkpoints.html", "Checkpoints"),
+        ("verification/waves.html", "Waves and null infinity"), ("verification/computational-equivalence.html", "Computational equivalence"), ("verification/checkpoints.html", "Checkpoints"),
         ("verification/release-test.html", "Releases"), ("verification/open-problems.html", "Open problems")]),
     "scalability": ("Scalability and performance", [
         ("scalability.html", "Overview"), ("scalability/gpus.html", "GPUs"), ("scalability/cluster.html", "Many runs on many machines"),
@@ -203,7 +203,7 @@ def comparison():
 def devices():
     """From gpu/devices.json in the code repository: the GPU support tables, one per category."""
     rows = json.load(open(os.path.join(CODE, "gpu", "devices.json"), encoding="utf-8"))["devices"]
-    pill = {"tested": ("done", "Tested, bit for bit"), "expected": ("wip", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
+    pill = {"tested": ("done", "Tested, computationally equivalent"), "expected": ("wip", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
     cats = [("consumer", "Consumer cards"), ("workstation", "Workstation cards"), ("datacentre", "Data-centre cards"), ("unsupported", "Not supported")]
     out = []
     for key, title in cats:
@@ -218,7 +218,7 @@ def devices():
         out.append(f'<h3>{title}</h3>\n<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th>'
                    '<th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>")
     n_tested = sum(1 for d in rows if d["status"] == "tested")
-    out.append(f'<p>{n_tested} models tested: every GPU result equal to the processor&rsquo;s bit for bit. &ldquo;Z4c, ns per point&rdquo; is the '
+    out.append(f'<p>{n_tested} models tested: every GPU result computationally equivalent to the processor&rsquo;s. &ldquo;Z4c, ns per point&rdquo; is the '
                'Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision '
                'throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
                'Per-card results: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>')

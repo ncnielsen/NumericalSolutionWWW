@@ -35,7 +35,7 @@
 	<div class="wrap">
 		<div class="kicker">Independent Verification</div>
 		<h1>Checkpoints</h1>
-		<p class="lead">A checkpoint lets a run stop and continue later, on the same machine, on another device or on another machine. The tests require that a continued run is the same run, to the last bit, and that a checkpoint that cannot be trusted is refused rather than resumed.</p>
+		<p class="lead">A checkpoint lets a run stop and continue later, on the same machine, on another device or on another machine. The tests require that a continued run is computationally equivalent to the straight run, identical to the last bit, and that a checkpoint that cannot be trusted is refused rather than resumed.</p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -51,7 +51,7 @@
 		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
 		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
 		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
-		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/computational-equivalence.html"><span class="num">10</span>Computational equivalence</a>
 		<a href="../verification/checkpoints.html" aria-current="page"><span class="num">11</span>Checkpoints</a>
 		<a href="../verification/release-test.html"><span class="num">12</span>Releases</a>
 		<a href="../verification/open-problems.html"><span class="num">13</span>Open problems</a>
@@ -69,10 +69,10 @@
 <table class="data verify">
 <thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr id="checkpoints-1"><td><strong>A stopped run resumes bit for bit</strong></td><td>A run stopped at a checkpoint and resumed gives the straight run&rsquo;s output to the last bit: vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.</td><td>The straight run, bit for bit</td><td><span class="pill done">Passed</span><br><small>bit for bit</small></td><td>0.2</td></tr>
-<tr id="checkpoints-2"><td><strong>Across devices</strong></td><td>Started on the GPU and resumed on the processor, and the other way round: the straight run&rsquo;s results bit for bit. A checkpoint does not record the device, so the same file resumes on either.</td><td>The straight run, bit for bit</td><td><span class="pill done">Passed</span><br><small>bit for bit</small></td><td>0.9</td></tr>
-<tr id="checkpoints-3"><td><strong>Golden checkpoints</strong></td><td>Every fixture checkpoint of the golden corpus resumes to the straight run&rsquo;s recorded digest; every checkpoint written on the processor resumes on the GPU to the same digest.</td><td>The recorded digests</td><td><span class="pill done">Passed</span><br><small>bit for bit</small></td><td>0.10</td></tr>
-<tr id="checkpoints-4"><td><strong>A branch from a checkpoint</strong></td><td><code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on.</td><td>The straight run&rsquo;s rows from the branch point</td><td><span class="pill done">Passed</span><br><small>bit for bit</small></td><td>0.9</td></tr>
+<tr id="checkpoints-1"><td><strong>Resuming is computationally equivalent</strong></td><td>A run stopped at a checkpoint and resumed gives the straight run&rsquo;s output to the last bit: vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.2</td></tr>
+<tr id="checkpoints-2"><td><strong>Across devices</strong></td><td>Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run&rsquo;s. A checkpoint does not record the device, so the same file resumes on either.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>
+<tr id="checkpoints-3"><td><strong>Golden checkpoints</strong></td><td>Every fixture checkpoint of the golden corpus resumes to the straight run&rsquo;s recorded digest; every checkpoint written on the processor resumes on the GPU to the same digest.</td><td>The recorded digests</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
+<tr id="checkpoints-4"><td><strong>A branch from a checkpoint</strong></td><td><code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on.</td><td>The straight run&rsquo;s rows from the branch point</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>
 <tr id="checkpoints-5"><td><strong>Damaged files are refused</strong></td><td>Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason.</td><td>Refused, never resumed</td><td><span class="pill done">Passed</span><br><small>every byte, every truncation</small></td><td>0.10</td></tr>
 <tr id="checkpoints-6"><td><strong>A different configuration is refused</strong></td><td>A checkpoint written under another run file or configuration is refused with the difference named, rather than resumed into a different run.</td><td>Refused</td><td><span class="pill done">Passed</span><br><small>refused</small></td><td>0.1</td></tr>
 <tr id="checkpoints-7"><td><strong>Checkpoints of roemer 0.9</strong></td><td>Checkpoints in roemer 0.9&rsquo;s format resume, converted as they are read, for vacuum runs and stars on one level and on refinement boxes; a copy is kept for roemer 0.9, which cannot read the current format.</td><td>Resumed as started, with a copy kept</td><td><span class="pill done">Passed</span><br><small>resumes as started</small></td><td>0.10</td></tr>
@@ -89,7 +89,7 @@
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="../verification/bit-for-bit.html"><small>&larr; Previous</small>GPUs bit for bit</a>
+	<a class="prev" href="../verification/computational-equivalence.html"><small>&larr; Previous</small>Computational equivalence</a>
 	<a class="next" href="../verification/release-test.html"><small>Next &rarr;</small>Releases</a>
 </nav>
 <div class="wrap page-body"><!-- gen:comments -->

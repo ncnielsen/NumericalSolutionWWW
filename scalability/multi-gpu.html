@@ -55,7 +55,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">Domain decomposition</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">Domain decomposition</h2>
-<p>Each GPU owns one block of the grid and evolves it as it evolves a whole grid today. The stencils near a block&rsquo;s edge need a few points of the neighbouring block: these borders (the halo) are exchanged every step, between cards in one machine or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give the single card&rsquo;s results bit for bit.</p>
+<p>Each GPU owns one block of the grid and evolves it as it evolves a whole grid today. The stencils near a block&rsquo;s edge need a few points of the neighbouring block: these borders (the halo) are exchanged every step, between cards in one machine or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give results computationally equivalent to the single card&rsquo;s: identical to the last bit.</p>
 
 <h2 id="status">Status</h2>
 <div class="table-responsive">
