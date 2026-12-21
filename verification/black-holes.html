@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Black holes and mesh refinement — Independent Verification — Numerical Solution</title>
+	<meta name="description" content="Roemer's black holes, horizons and mesh refinement verified: exact solutions, a head-on collision, and the R1 orbiting binary against Bruegmann et al. 2008 and the SXS catalogue.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Independent Verification</div>
+		<h1>Black holes and mesh refinement</h1>
+		<p class="lead">Puncture black holes, the horizon finder and refinement boxes that follow the holes, from exact solutions to a binary that orbits, merges and rings down, compared with the paper it comes from and with a catalogue waveform.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="study-tabs" aria-label="Independent Verification">
+	<div class="wrap">
+		<span class="label">Independent Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
+		<a href="../verification/black-holes.html" aria-current="page"><span class="num">3</span>Black holes and mesh refinement</a>
+		<a href="../verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
+		<a href="../verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
+		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
+		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
+		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
+		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
+		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/release-test.html"><span class="num">11</span>Releases</a>
+		<a href="../verification/open-problems.html"><span class="num">12</span>Open problems</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#orbiting-binary">The orbiting binary</a></li><li><a href="#orbiting-binary-learned">What we learned</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li>Br&uuml;gmann et al. 2008 (Phys. Rev. D 77, 024027): the R1 binary, its merger time and orbits.</li><li>The catalogue simulation SXS:BBH:1132 (Scheel et al. 2025, <a href="https://doi.org/10.26138/SXS:BBH:1132v3.0">doi:10.26138/SXS:BBH:1132v3.0</a>): the final black hole and the waveform.</li><li>Anninos et al. 1995: the head-on collision&rsquo;s radiated energy, as a plausibility check (their start differs).</li></ul></div>
+<h2 id="tests">Tests and results</h2>
+<!-- gen:verification_area:blackholes -->
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr><td><strong>Initial data</strong></td><td>Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures. The Komar angular momentum of a spinning puncture equals its spin to five digits.</td><td>Both constraints at 4th order; the puncture&rsquo;s spin</td><td>0.2</td></tr>
+<tr><td><strong>Horizon finder</strong></td><td>Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order.</td><td>The exact mass</td><td>0.2</td></tr>
+<tr><td><strong>Mesh refinement</strong></td><td>A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order.</td><td>A uniform fine grid</td><td>0.2</td></tr>
+<tr><td><strong>Single black hole</strong></td><td>Stable with the moving-puncture gauge on nested boxes. The error of the horizon mass up to t = 14M falls from 6.7&times;10<sup>&minus;4</sup> at M/8 to 6&times;10<sup>&minus;5</sup> at M/16: order 3.5. Later the mass drifts slowly (see the limits below).</td><td>The exact mass</td><td>0.2</td></tr>
+<tr><td><strong>Head-on collision</strong></td><td>Two equal black holes from rest. The common horizon appears at t = 6M and settles to an irreducible mass of 0.9987. The radiated energy, extrapolated to infinity, is 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, which gives 1 &minus; E<sub>rad</sub> = 0.9994.</td><td>5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation (Anninos et al. 1995). Close, but a plausibility check rather than a validation, because the starts differ.</td><td>0.2</td></tr>
+<tr><td><strong>On the GPU</strong></td><td>Mesh refinement, boxes that follow the black holes and every observer: bit for bit.</td><td>The processor&rsquo;s results</td><td>0.5</td></tr>
+<tr><td><strong>Two chains of boxes against one grid</strong></td><td>One chain of refinement boxes per black hole, merged when they meet. The solution converges to a uniform fine grid at order 3.2.</td><td>A uniform fine grid</td><td>0.6</td></tr>
+<tr><td><strong>An orbiting binary</strong></td><td>The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. The final black hole&rsquo;s mass is 0.9515 and its spin 0.6875, converging. The mass balance closes to 0.1%. The merger time agrees with the paper to 0.4 M when both are measured at the same radius (r = 30; the paper&rsquo;s text gives the radius as 40, but its figures show 30). See <a href="../verification/orbiting-binary/results.html">The orbiting binary</a>.</td><td>Mass 0.9516 and spin 0.6864 in the SXS catalogue; the paper&rsquo;s merger time</td><td>0.6</td></tr>
+<tr><td><strong>Initial data on refinement boxes</strong></td><td>Bowen&ndash;York data no longer depend on the boxes' sizes: the difference between two box sizes is 7&middot;10<sup>&minus;6</sup>, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6.</td><td>No dependence on the boxes</td><td>0.6</td></tr>
+<tr><td><strong>Initial data that solve the constraints</strong></td><td>The XCTS solver reproduces Schwarzschild in isotropic and in Kerr&ndash;Schild coordinates at 4th order (Kerr&ndash;Schild: orders 4.2&ndash;4.6). It reproduces a TOV star&rsquo;s conformal factor and lapse at order 3.1, limited by the kink of the density at the surface. The spectral solver converges exponentially (the R1 binary: 10<sup>&minus;10</sup> at its default resolution).</td><td>The exact solutions</td><td>0.8</td></tr>
+<tr><td><strong>Adaptive refinement</strong></td><td>A run that regrids itself and is stopped and resumed equals the straight run bit for bit, on the processor and on the GPU.</td><td>The straight run</td><td>0.8</td></tr>
+<tr><td><strong>BSSN beside Z4c</strong></td><td>The BSSN right-hand side is checked against the ADM equations, and the GPU gives the processor's values bit for bit. With BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c. Two resolutions are too few to show convergence.</td><td>The ADM equations; the processor&rsquo;s values; the merger time found with Z4c</td><td>0.8.1</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_area:blackholes -->
+
+<h2 id="orbiting-binary">The orbiting binary</h2>
+<p>Two equal black holes without spin, the <em>R1</em> configuration of Br&uuml;gmann et al. 2008, spiral together, merge and ring down: the test every code for black holes is measured against. Run on graphics cards at three resolutions (finest spacing M/32, M/38 and M/48) and compared with the paper and with the catalogue simulation SXS:BBH:1132. No pass marks were written down before these runs.</p>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="../img/r1/r1_closeup.webp" aria-label="Two black holes orbit and merge"><source src="../img/r1/r1_closeup.mp4" type="video/mp4"><source src="../img/r1/r1_closeup.webm" type="video/webm"></video>
+<figcaption><strong>The black holes, close up</strong> (t = 0&ndash;200&nbsp;M). The dark spheres are the black holes&rsquo; horizons, at the positions and sizes the simulation measured; the fading lines are their recent paths. They circle each other about twice and at t = 162&nbsp;M one larger horizon encloses both. More films: <a href="../verification/orbiting-binary/index.html#seeing">the reproduction&rsquo;s overview</a>.</figcaption></figure>
+<ul>
+<li><strong>The final black hole agrees with the catalogue:</strong> mass <!-- gen:fact:study3_mass -->0.9515<!-- /gen:fact:study3_mass --> against <!-- gen:fact:study3_mass_sxs -->0.9516<!-- /gen:fact:study3_mass_sxs -->, spin <!-- gen:fact:study3_spin -->0.6875<!-- /gen:fact:study3_spin --> against <!-- gen:fact:study3_spin_sxs -->0.6864<!-- /gen:fact:study3_spin_sxs -->, converging with resolution.</li>
+<li><strong>The waveform converges to the catalogue:</strong> the &Psi;<sub>4</sub> (2,2) mismatch halves with each refinement, to <!-- gen:fact:study3_mismatch -->8.5&middot;10<sup>&minus;4</sup><!-- /gen:fact:study3_mismatch --> at the finest resolution; the peak amplitude agrees to 0.5&nbsp;% and the ringdown frequency to 0.1&nbsp;%.</li>
+<li><strong>The merger time agrees with the paper</strong> to <!-- gen:fact:study3_merger_agreement -->0.4 M<!-- /gen:fact:study3_merger_agreement --> when both are measured at the same radius (r = 30); the orbits agree to 0.5&ndash;0.7 M.</li>
+<li><strong>Still open:</strong> the angular-momentum balance is 2.8&nbsp;% over, and the strain from integrating &Psi;<sub>4</sub> twice does not converge.</li>
+</ul>
+<p>The binary is a case of the <a href="../verification/release-test.html">release integration test</a>. Its waveform at null infinity is compared with the catalogue on <a href="../verification/waves.html#cce">Waves and null infinity</a>. The full record: <a href="../verification/orbiting-binary/index.html">overview</a>, <a href="../verification/orbiting-binary/results.html">results</a>, <a href="../verification/orbiting-binary/progress.html">log</a>.</p>
+
+<h2 id="orbiting-binary-learned">What we learned</h2>
+<ul>
+<li><strong>Check the reference before the code.</strong> A merger 7 M later than in the paper led to seven tests on our side and to BSSN as a fourth formulation; none moved the result, because the paper&rsquo;s time had been measured at a different radius (30) from the one its text gives (40). Before a third test of our own, we now recompute the reference from the paper&rsquo;s figures.</li>
+<li><strong>Initial data on refinement boxes were wrong</strong> before 0.6: each box solved for the initial data with boundary values of its own source only, so the data depended on the box size and the first runs merged about 50 M too early. Every box now takes its boundary values from its parent, and a test requires the same data for different box sizes.</li>
+<li><strong>Uneven samples in the waveform analysis</strong> overestimated the radiated energy (twice the value in one run); the samples are now resampled evenly first.</li>
+<li><strong>Measure where the time goes.</strong> Moving the refinement boxes took 28&nbsp;% of a run and the horizon diagnostics up to 46&nbsp;%; moving the boxes is now done on the GPU.</li>
+</ul>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../verification/spacetime-benchmarks.html"><small>&larr; Previous</small>Spacetime benchmarks</a>
+	<a class="next" href="../verification/neutron-stars.html"><small>Next &rarr;</small>Neutron stars and matter</a>
+</nav>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

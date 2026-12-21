@@ -3,14 +3,14 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Verification — Numerical Solution</title>
-	<meta name="description" content="How the numerical-relativity software is checked: 179 automated tests, GPU equal to CPU bit for bit, the community Apples-with-Apples benchmarks compared with published Z4c results, black-hole tests, reviews, and the known failures.">
+	<title>Independent Verification — Numerical Solution</title>
+	<meta name="description" content="How Roemer is verified: published papers reproduced with pass marks fixed before the run, every result published, passed comparisons kept as automated tests, GPU and processor equal bit for bit.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=bc1c2829c0">
+	<link rel="stylesheet" href="assets/site.css?v=3f79cfff77">
 <!-- /gen:head -->
 </head>
 <body>
@@ -21,7 +21,8 @@
 			<a href="index.html">Home</a>
 			<a href="software.html">Software</a>
 			<a href="docs/index.html">Docs</a>
-			<a href="verification.html" aria-current="page">Verification</a>
+			<a href="verification.html" aria-current="page">Independent Verification</a>
+			<a href="scalability.html">Scalability and performance</a>
 			<a href="studies.html">Studies</a>
 			<a href="roadmap.html">Roadmap</a>
 			<a href="community.html">Community</a>
@@ -32,168 +33,145 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Verification</div>
-		<h1>How the code is checked</h1>
-		<p class="lead">A new numerical-relativity code is worth using only if its results can be trusted. This page collects the evidence, area by area as on the <a href="features.html">Features</a> tab. What the software does is listed there; here is how we know it works: automated tests, the community benchmarks compared with published results, black holes, neutron stars, gravity beyond general relativity, cosmology, waves, the test before every release, bit-for-bit agreement between processor and GPU, reviews, and what does not work.</p>
+		<div class="kicker">Independent Verification</div>
+		<h1>How we know the code is right</h1>
+		<p class="lead">A numerical-relativity code is worth using only if its results can be trusted. Here is the evidence: for each piece of physics, the published papers it has been compared with, the marks it had to meet, fixed before the run, and the result, passed or failed. This page is the overview; each piece of physics has its own page.</p>
 	</div>
 </section>
+<!-- gen:subnav:verification -->
+<nav class="study-tabs" aria-label="Independent Verification">
+	<div class="wrap">
+		<span class="label">Independent Verification</span>
+		<a href="verification.html" aria-current="page"><span class="num">1</span>Overview</a>
+		<a href="verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
+		<a href="verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
+		<a href="verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
+		<a href="verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
+		<a href="verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
+		<a href="verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
+		<a href="verification/cosmology.html"><span class="num">8</span>Cosmology</a>
+		<a href="verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
+		<a href="verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="verification/release-test.html"><span class="num">11</span>Releases</a>
+		<a href="verification/open-problems.html"><span class="num">12</span>Open problems</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Automated tests</a></li><li><a href="#benchmarks">Spacetime: the standard benchmarks</a></li><li><a href="#blackholes">Black holes and mesh refinement</a></li><li><a href="#stars">Neutron stars and matter</a></li><li><a href="#harmonic">Generalized harmonic formulation and excision</a></li><li><a href="#beyond-gr">Beyond general relativity</a></li><li><a href="#cosmology">Cosmology</a></li><li><a href="#waves">Waves and measurements</a></li><li><a href="#release-test">Before every release</a></li><li><a href="#gpu">GPUs: bit for bit</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#limits">Known failures and limits</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Status by piece of physics</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#bit">Bit for bit</a></li><li><a href="#register">The register of comparisons</a></li><li><a href="#planned">Planned comparisons</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="tests">Automated tests</h2>
+<h2 id="how">How we verify</h2>
+<p><strong>We reproduce published papers.</strong> For each piece of physics we take a paper with results to compare against, and we write down beforehand what counts as agreement. The pass marks come from the paper&rsquo;s own text: its numbers, its error bars, its spread between resolutions. They are committed to the repository <em>before</em> the run, so the commit shows that they were not chosen after the result was known. The register below gives, for every comparison, the commit that fixed its mark.</p>
+<p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed. Such changes so far: the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>.</p>
+<p><strong>We verify the code, not the papers.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
+<p><strong>One paper per piece of physics, for now.</strong> Each piece of physics is verified against the paper(s) named in the table below. Reproducing several papers for each piece is planned for later, after January 2027.</p>
+<p>The status words mean: <span class="pill done">Validated</span> agrees with the paper(s) on the compared quantities; <span class="pill wip">Tested</span> passes tests with exact solutions and convergence, but no paper comparison decides it; <span class="pill wip">Experimental</span> in the software, but failed or without its comparison, and marked as experimental in the guide; <span class="pill fail">Failed</span> the comparison with the paper failed; <span class="pill todo">Not run</span> the comparison has not been run.</p>
+
+<h2 id="status">Status by piece of physics</h2>
+<p>Items marked &ldquo;on the main branch&rdquo; are in the development version for 0.12, not yet in the released <!-- gen:fact:version -->0.11.0<!-- /gen:fact:version -->.</p>
+<!-- gen:verification_status -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th style="width:190px">Physics</th><th style="width:260px">Paper(s)</th><th style="width:120px">Status</th><th>In short</th></tr></thead>
+<tbody>
+<tr><td><a href="verification/spacetime-benchmarks.html"><strong>Spacetime: Z4c and CCZ4</strong></a></td><td><a href="https://arxiv.org/abs/gr-qc/0305023">Alcubierre et al. 2004</a>; <a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou 2018</a></td><td><span class="pill done">Validated</span></td><td>Every gauge-wave test passes in both formulations at 4th order; the expanding Gowdy test fails, as for every scheme in the literature.</td></tr>
+<tr><td><a href="verification/black-holes.html"><strong>Black holes, horizons and mesh refinement</strong></a></td><td>Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; Anninos et al. 1995 (head-on, a plausibility check)</td><td><span class="pill done">Validated</span></td><td>The final black hole agrees with the catalogue (mass 0.9515 against 0.9516); the merger time with the paper to 0.4 M.</td></tr>
+<tr><td><a href="verification/neutron-stars.html"><strong>Perfect fluid and neutron stars</strong></a></td><td>Font et al. 2002; Baiotti et al. 2005; <a href="https://arxiv.org/abs/2311.04989">Cook et al. 2023</a>; <a href="https://arxiv.org/abs/1311.4443">Bernuzzi et al. 2014</a></td><td><span class="pill wip">Tested</span></td><td>The unstable star collapses or migrates as published; the merger agrees to a few per cent, but our three resolutions do not converge.</td></tr>
+<tr><td><a href="verification/neutron-stars.html#frontier"><strong>Magnetic fields, nuclear tables and neutrinos</strong></a></td><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a></td><td><span class="pill fail">Failed</span></td><td>Two of five criteria failed (merger time, magnetic energy), also in the rerun; a finer grid moves the merger towards the paper&rsquo;s.</td></tr>
+<tr><td><a href="verification/harmonic-excision.html"><strong>Generalized harmonic formulation</strong></a></td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a></td><td><span class="pill done">Validated</span></td><td>The constraint-damping rates agree to four digits or better.</td></tr>
+<tr><td><a href="verification/harmonic-excision.html"><strong>Excision (cutting black holes out of the grid)</strong></a></td><td>None: exact solutions only</td><td><span class="pill wip">Tested</span></td><td>Holes at rest only; a moving hole fails (an open study).</td></tr>
+<tr><td><a href="verification/fundamental-fields.html"><strong>Boson and Proca stars</strong></a></td><td>Helfer et al.; Evstafyeva et al. 2023; Sanchis-Gual et al. 2017</td><td><span class="pill done">Validated</span></td><td>The equilibrium stars&rsquo; masses and frequencies agree.</td></tr>
+<tr><td><a href="verification/fundamental-fields.html"><strong>Two boson stars colliding</strong></a></td><td><a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a></td><td><span class="pill todo">Not run</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td>The refinement boxes do not yet follow boson stars.</td></tr>
+<tr><td><a href="verification/fundamental-fields.html"><strong>Superradiance</strong></a></td><td><a href="https://arxiv.org/abs/1806.01604">Dolan 2018</a></td><td><span class="pill wip">Experimental</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td>Growth rate 7.3&nbsp;% low, 5&nbsp;% allowed; the frequency agrees.</td></tr>
+<tr><td><a href="verification/beyond-gr.html"><strong>Scalar&ndash;Gauss&ndash;Bonnet gravity</strong></a></td><td><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a></td><td><span class="pill done">Validated</span></td><td>Within 0.7&nbsp;% (2&nbsp;% allowed), but without an error bar.</td></tr>
+<tr><td><a href="verification/cosmology.html"><strong>Cosmology</strong></a></td><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a></td><td><span class="pill done">Validated</span></td><td>By a changed criterion, on record; by the first one, one of two comparisons missed.</td></tr>
+<tr><td><a href="verification/waves.html"><strong>Gravitational waves (&Psi;<sub>4</sub>)</strong></a></td><td>Exact waves; the catalogue waveform SXS:BBH:1132</td><td><span class="pill done">Validated</span></td><td>The binary&rsquo;s &Psi;<sub>4</sub> converges to the catalogue&rsquo;s: mismatch 8.5&middot;10<sup>&minus;4</sup> at the finest resolution.</td></tr>
+<tr><td><a href="verification/waves.html#cce"><strong>Waveforms at null infinity (CCE)</strong></a></td><td>SXS:BBH_ExtCCE:0001; <a href="https://arxiv.org/abs/1910.09677">Barkett et al. 2019</a></td><td><span class="pill done">Validated</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td>Every mark passes, by a measure chosen after the first comparison (on record).</td></tr>
+<tr><td><a href="verification/waves.html#memory"><strong>Gravitational-wave memory</strong></a></td><td><a href="https://arxiv.org/abs/2011.01309">Mitman et al. 2021</a></td><td><span class="pill wip">Experimental</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td>Failed one mark at each worldtube.</td></tr>
+<tr><td><a href="verification/waves.html"><strong>Hyperboloidal slices</strong></a></td><td>None: an exact wave</td><td><span class="pill wip">Experimental</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td>Flat spacetime only, not coupled to Einstein&rsquo;s equations.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_status -->
+
+<h2 id="tests">From comparison to automated test</h2>
+<p>Every comparison with a paper that passes leaves an automated test behind: either a case in the <a href="verification/release-test.html">release integration test</a>, which reruns whole simulations before every release, or a short test with a known answer that keeps the comparison&rsquo;s essence. So a passed comparison cannot be lost silently by a later change.</p>
+<ul>
+<li><strong>Covered today:</strong> the R1 black-hole binary, a case of the release integration test (<code>benchmarks/regression/reference.toml</code>), with the unstable star&rsquo;s collapse and the head-on collision of two black holes. Waveforms at null infinity in part: the known-answer tests of the characteristic evolution, among them a bouncing black hole that must radiate no news and an off-centre black hole that must settle <span class="pill wip">on the main branch, for 0.12</span>.</li>
+<li><strong>Not yet covered:</strong> scalar&ndash;Gauss&ndash;Bonnet gravity (East &amp; Ripley), cosmology (Ning et al.), and the comparison of waveforms at null infinity with the catalogue.</li>
+</ul>
+
+<h2 id="bit">Bit for bit</h2>
+<p>Some results must agree not approximately but to the last bit, and the tests require exactly that: every GPU result equals the processor&rsquo;s, on every tested card; a run stopped at a checkpoint and resumed equals the straight run; and a corpus of recorded runs (the golden runs) must give the same digests on the processor and on the GPU. The limits: different operating systems&rsquo; maths libraries can round the last bit of a sine or an exponential differently, and with several processor threads parallel sums change the last digits of a few measurements. Details: <a href="verification/bit-for-bit.html">GPUs bit for bit</a>.</p>
+
+<h2 id="register">The register of comparisons</h2>
+<p>Every comparison with a published paper: what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), the result and the verdict. &ldquo;Not on record&rdquo;: the comparison was made before marks were committed ahead of each run (from 19 December 2026 on).</p>
+<!-- gen:verification_register -->
+<div class="table-responsive">
+<table class="data register">
+<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th><th style="width:150px">Mark fixed</th><th>Result</th><th style="width:110px">Verdict</th><th></th></tr></thead>
+<tbody>
+<tr><td><a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou 2018</a> (the testbeds of <a href="https://arxiv.org/abs/gr-qc/0305023">Alcubierre et al. 2004</a>)</td><td>The error against the exact solution over 1000 crossing times</td><td>Convergence at the scheme&rsquo;s order; the published survivals and crashes</td><td>not on record</td><td>Every gauge wave passes in both formulations; the collapsing Gowdy test passes; the expanding one crashes, as for every scheme</td><td><span class="pill done">Pass</span></td><td><a href="verification/spacetime-benchmarks.html">details</a></td></tr>
+<tr><td>Anninos et al. 1995</td><td>Radiated energy of a head-on collision</td><td>None: a plausibility check (the starts differ)</td><td>not on record</td><td>5.6&ndash;5.9&times;10<sup>&minus;4</sup> M against 5.56&times;10<sup>&minus;4</sup> M</td><td><span class="pill todo">Not judged</span></td><td><a href="verification/black-holes.html">details</a></td></tr>
+<tr><td>Br&uuml;gmann et al. 2008; SXS:BBH:1132</td><td>The R1 binary: final mass and spin, merger time, &Psi;<sub>4</sub></td><td>None set beforehand</td><td>not on record</td><td>Mass 0.9515 against 0.9516, spin 0.6875 against 0.6864; merger time within 0.4 M; mismatch 8.5&middot;10<sup>&minus;4</sup></td><td><span class="pill done">Agrees</span></td><td><a href="verification/black-holes.html#orbiting-binary">details</a></td></tr>
+<tr><td>Font et al. 2002; Baiotti et al. 2005</td><td>An unstable star: collapse or migration</td><td>None set beforehand</td><td>not on record</td><td>Both outcomes; the horizon&rsquo;s mass 0.6&nbsp;% above the star&rsquo;s at one resolution</td><td><span class="pill done">Agrees</span></td><td><a href="verification/neutron-stars.html#unstable-star">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2311.04989">Cook et al. 2023</a>; <a href="https://arxiv.org/abs/1311.4443">Bernuzzi et al. 2014</a></td><td>A binary neutron-star merger: merger time, frequency, amplitude</td><td>None set beforehand</td><td>not on record</td><td>Within 0.1&ndash;0.2 ms and 0.1&ndash;2&nbsp;%; three resolutions that do not converge; no collapse time yet</td><td><span class="pill todo">Not judged</span></td><td><a href="verification/neutron-stars.html#merger">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a></td><td>Magnetised merger, coarse run to 29.4 ms after the merger: G1&ndash;G5</td><td>G2: 17.6 &plusmn; 0.5 ms; G4: &times;4 within 3 ms, 0.7&ndash;6&times;10<sup>50</sup> erg at 4 ms; G1, G3, G5</td><td><a href="https://github.com/ncnielsen/roemer/commit/5ca96d3"><code>5ca96d3</code></a>, 18 Dec 2026</td><td>G2 18.85 ms, G4 &times;2.8 and 1.2&times;10<sup>49</sup> erg failed; G1, G3, G5 pass</td><td><span class="pill fail">Failed</span></td><td><a href="verification/neutron-stars.html#frontier">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a></td><td>The rerun with the paper&rsquo;s peak field, to 4.75 ms after the merger: G2, G4</td><td>Unchanged (the same marks)</td><td><a href="https://github.com/ncnielsen/roemer/commit/5ca96d3"><code>5ca96d3</code></a>, 18 Dec 2026</td><td>G2 18.89 ms after 6.76 orbits; G4 &times;3.3 and 5.6&times;10<sup>49</sup> erg, 20&nbsp;% below the range</td><td><span class="pill fail">Failed</span></td><td><a href="verification/neutron-stars.html#frontier">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a></td><td>Finer grid (295 m), stage A: the stars&rsquo; separation at 11.8 ms against the coarse grid</td><td>A difference above 0.15 means the grid matters: go on to stage B</td><td><a href="https://github.com/ncnielsen/roemer/commit/54f5b31"><code>54f5b31</code></a>, 20 Dec 2026; the reference run changed to one of the same build before stage A</td><td>0.857, the finer grid&rsquo;s stars closer</td><td><span class="pill wip">Stage B</span></td><td><a href="verification/neutron-stars.html#frontier">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a></td><td>Constraint-damping rates</td><td>The published rates</td><td>not on record</td><td>2.22044, 2.22069, 1.01252 against 2.22044, 2.22044, 1.01259</td><td><span class="pill done">Agrees</span></td><td><a href="verification/harmonic-excision.html">details</a></td></tr>
+<tr><td>Helfer et al.; Evstafyeva et al. 2023; Sanchis-Gual et al. 2017</td><td>Masses and frequencies of equilibrium boson and Proca stars</td><td>The published values</td><td>not on record</td><td>Agree to the published digits</td><td><span class="pill done">Agrees</span></td><td><a href="verification/fundamental-fields.html">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a></td><td>Two boson stars head-on: radiated energy, the horizon at the merger</td><td>5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9; boson number within 1&nbsp;% until the merger</td><td><a href="https://github.com/ncnielsen/roemer/commit/83bfcfc"><code>83bfcfc</code></a>, 21 Dec 2026, completed in <a href="https://github.com/ncnielsen/roemer/commit/3266463"><code>3266463</code></a>, 21 Dec 2026</td><td>Not run: the boxes do not follow boson stars; the step at M/11.5 stopped at t = 158</td><td><span class="pill todo">Not run</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td><a href="verification/fundamental-fields.html">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1806.01604">Dolan 2018</a></td><td>Superradiant growth rate and frequency (spin 0.99M, M&mu; = 0.4)</td><td>&omega;<sub>I</sub> within 5&nbsp;%, &omega;<sub>R</sub> within 0.5&nbsp;%</td><td><a href="https://github.com/ncnielsen/roemer/commit/8a37a94"><code>8a37a94</code></a>, 19 Dec 2026 (the 5&nbsp;% mark)</td><td>&omega;<sub>I</sub> &minus;7.3&nbsp;%; &omega;<sub>R</sub> +0.002&nbsp;%</td><td><span class="pill fail">Failed</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td><a href="verification/fundamental-fields.html">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a></td><td>The scalar field on the horizon at 100M, without and with spin</td><td>Within 2&nbsp;%</td><td><a href="https://github.com/ncnielsen/roemer/commit/dc11e61"><code>dc11e61</code></a>, 19 Dec 2026</td><td>Largest difference 0.7&nbsp;%; no error bar</td><td><span class="pill done">Pass</span></td><td><a href="verification/beyond-gr.html">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a></td><td>Peak of the wave spectrum against the paper&rsquo;s curves for the same grid (256 points)</td><td>10.1&nbsp;% (A = 10<sup>&minus;6</sup>), 7.5&nbsp;% (A = 10<sup>&minus;3</sup>)</td><td><a href="https://github.com/ncnielsen/roemer/commit/7d49d55"><code>7d49d55</code></a>, 19 Dec 2026</td><td>&minus;9.9&nbsp;% passed; &minus;10.1&nbsp;% missed</td><td><span class="pill fail">Failed</span></td><td><a href="verification/cosmology.html">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a></td><td>The same against the paper&rsquo;s finest curves (1024 points), two new runs</td><td>Unchanged: 10.1&nbsp;% and 7.5&nbsp;%</td><td><a href="https://github.com/ncnielsen/roemer/commit/9d2813f"><code>9d2813f</code></a>, 20 Dec 2026, with the first results known</td><td>&minus;2.0&nbsp;% and &minus;4.6&nbsp;%</td><td><span class="pill done">Pass</span></td><td><a href="verification/cosmology.html">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1910.09677">Barkett et al. 2019</a>, Sec. VI</td><td>Known answers of the characteristic evolution</td><td>The exact solutions, at their published accuracy</td><td>In the tests</td><td>All pass (automated tests)</td><td><span class="pill done">Pass</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td><a href="verification/waves.html#cce">details</a></td></tr>
+<tr><td>SXS:BBH_ExtCCE:0001 (<a href="https://arxiv.org/abs/2007.01339">Moxon et al. 2020</a>)</td><td>The R1 binary at null infinity: strain, ringdown, memory growth (first criterion)</td><td>Strain mismatch &le; 10<sup>&minus;2</sup>; &omega; 2&nbsp;%, &gamma; 10&nbsp;%; memory growth 0.8&ndash;1.2</td><td><a href="https://github.com/ncnielsen/roemer/commit/f9f1deb"><code>f9f1deb</code></a>, 20 Dec 2026</td><td>Strain mismatch 0.30 and 0.25 on a record too short to decide (provisional)</td><td><span class="pill fail">Failed</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td><a href="verification/waves.html#cce">details</a></td></tr>
+<tr><td>SXS:BBH_ExtCCE:0001</td><td>The same, full window, with the strain rebuilt from the news</td><td>Unchanged thresholds; the measure changed after the first comparison was seen</td><td><a href="https://github.com/ncnielsen/roemer/commit/9df6c09"><code>9df6c09</code></a>, 21 Dec 2026</td><td>News 8.9&times;10<sup>&minus;5</sup>, 1.4&times;10<sup>&minus;4</sup>; strain 6.5&times;10<sup>&minus;4</sup>, 2.0&times;10<sup>&minus;4</sup>; ringdown and memory within their marks</td><td><span class="pill done">Passed</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td><a href="verification/waves.html#cce">details</a></td></tr>
+<tr><td><a href="https://arxiv.org/abs/2011.01309">Mitman et al. 2021</a>; SXS:BBH_ExtCCE:0001</td><td>Gravitational-wave memory: strain against news, balance law, energy-flux memory, its growth</td><td>&le; 1&nbsp;%; &le; 5&nbsp;%; 0.95&ndash;1.05; 0.8&ndash;1.2</td><td><a href="https://github.com/ncnielsen/roemer/commit/568abf3"><code>568abf3</code></a>, 21 Dec 2026, before the code</td><td>r = 30: balance law 17.3&nbsp;%; r = 50: memory 0.9498</td><td><span class="pill fail">Failed</span><br><span class="pill wip">on the main branch, for 0.12</span></td><td><a href="verification/waves.html#memory">details</a></td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_register -->
+
+<h2 id="planned">Planned comparisons</h2>
+<p>Comparisons with a published answer that the coming versions make possible (preliminary, as the <a href="roadmap.html#versions">version plan</a>):</p>
+<!-- gen:planned_comparisons -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Comparison</th><th>What is compared</th><th style="width:90px">Version</th></tr></thead>
+<tbody>
+<tr><td>Two boson stars colliding head-on</td><td>What two stars made of a complex scalar field do when they collide head-on, against a published run at that run's own resolution. Not run for 0.12: the refinement boxes must first follow boson stars (<a href="verification/fundamental-fields.html">Fundamental fields</a>).</td><td>0.13</td></tr>
+<tr><td>Superradiance</td><td>The growth rate of an ultralight field round a spinning black hole against Dolan 2018 again, once the growth near the excision surface is fixed (<a href="verification/fundamental-fields.html">Fundamental fields</a>).</td><td>0.13</td></tr>
+<tr><td>Gravitational-wave memory</td><td>The memory judged again by its marks, once the drift of the m = 0 modes is found (<a href="verification/waves.html#memory">Waves and null infinity</a>).</td><td>0.13</td></tr>
+<tr><td>Long ringdowns and tails</td><td>How the ringing of the final black hole fades into a late power-law tail.</td><td>0.12</td></tr>
+<tr><td>Long binary waveforms</td><td>Accurate waveforms of black-hole binaries over many orbits.</td><td>1.0</td></tr>
+<tr><td>Neutrino-driven winds</td><td>How neutrinos drive winds from a merger remnant and set the composition of the ejected matter.</td><td>later</td></tr>
+<tr><td>A binary black hole in the generalized harmonic formulation</td><td>The equal-mass orbiting binary in the generalized harmonic formulation, against Z4c and the catalogue waveform SXS:BBH:1132. It waits for a way to cut moving black holes out of the grid (<a href="studies/moving-excision/index.html">Moving excision</a>).</td><td>later</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:planned_comparisons -->
+
+<h2 id="automated">Automated tests</h2>
 <p><!-- gen:fact:tests_total -->307<!-- /gen:fact:tests_total --> tests (ignored slow tests included) are listed by <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the cluster tool and the studies&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
 <ul>
-<li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the sections below list them by area.</li>
+<li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the pages of each piece of physics list them.</li>
+<li><strong>Bit for bit.</strong> A run stopped at a checkpoint and resumed equals the straight run; the GPU equals the processor; a one-point-wide benchmark channel equals the line of a full cube.</li>
 <li><strong>Robustness.</strong> Damaged or mismatched checkpoints are refused, run files round-trip and convert losslessly.</li>
 </ul>
 <p>The tests are listed in the guide, <a href="docs/validation.html">What the tests guarantee</a>.</p>
 
-<h2 id="benchmarks">Spacetime: the standard benchmarks</h2>
-<p>The community &ldquo;Apples with Apples&rdquo; testbeds (<a href="https://arxiv.org/abs/gr-qc/0305023">Alcubierre et al. 2004</a>): a periodic channel of 50&rho; points at &rho; = 1, 2, 4, run for 1000 crossing times, with Z4c and with CCZ4. Settings as in the comparison paper of <a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou (2018)</a>: dissipation &sigma; = 1 for the gauge waves and 0.05 for Gowdy, constraint damping &kappa; = 1, Courant factor 0.25. &ldquo;Error&rdquo; is the error against the exact solution at t = 100 and t = 1000, for &rho; = 1 / 2 / 4.</p>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Test</th><th>Z4c</th><th>CCZ4</th><th>Published (Daverio et al.)</th></tr></thead>
-<tbody>
-<tr><td>Robust stability</td><td><span class="pill done">Pass</span> no growth at any &rho;; with the puncture gauge the constraints fall to 10<sup>&minus;10</sup></td><td>&mdash;</td><td>No growth (Cao &amp; Hilditch 2012, Fig. 2)</td></tr>
-<tr><td>Linear wave, A = 10<sup>&minus;8</sup></td><td><span class="pill done">Pass</span> error 1.1&times;10<sup>&minus;10</sup> at t = 1000 (1% of A)</td><td>&mdash;</td><td>The error &ldquo;never seems to converge&rdquo; for any scheme (round-off at this amplitude); ours the same</td></tr>
-<tr><td>Gauge wave, A = 0.01</td><td><span class="pill done">Pass</span> 4th order: error at t = 100: 1.6&times;10<sup>&minus;4</sup> / 9.8&times;10<sup>&minus;6</sup> / 6.1&times;10<sup>&minus;7</sup>; at t = 1000: 1.7&times;10<sup>&minus;2</sup> / 4.8&times;10<sup>&minus;3</sup> / 3.1&times;10<sup>&minus;4</sup></td><td><span class="pill done">Pass</span> the same to two digits</td><td>A = 0.1 only</td></tr>
-<tr><td>Gauge wave, A = 0.1</td><td><span class="pill done">Pass</span> at &rho; &ge; 2 (lapse drifts at &rho; = 1); t = 100: 4th order; t = 1000: 1.3 / 0.10 / 0.040</td><td><span class="pill done">Pass</span> t = 100: 4th order; t = 1000: 1.9 / 0.17 / 0.11</td><td>Only damped CCZ4 survives; damped Z4c crashes</td></tr>
-<tr><td>Shifted gauge wave, A = 0.01</td><td><span class="pill done">Pass</span> 4th order to the end: t = 1000: 2.8&times;10<sup>&minus;2</sup> / 1.7&times;10<sup>&minus;3</sup> / 1.1&times;10<sup>&minus;4</sup></td><td><span class="pill done">Pass</span> the same</td><td>A = 0.1 only</td></tr>
-<tr><td>Shifted gauge wave, A = 0.1</td><td><span class="pill done">Pass</span> at &rho; &ge; 2; t = 100: 4th order; t = 1000: 22 / 0.24 / 0.089</td><td><span class="pill done">Pass</span> at &rho; &ge; 2; t = 100: 4th order; t = 1000: 12 / 0.20 / 0.050</td><td>&ldquo;The same comments as in the gauge wave test&rdquo;</td></tr>
-<tr><td>Gowdy, expanding</td><td><span class="pill todo">Fails</span> crash at t = 20, every &rho;</td><td><span class="pill todo">Fails</span> crash at t = 20, every &rho;</td><td>All schemes crash at about t = 30</td></tr>
-<tr><td>Gowdy, collapsing</td><td><span class="pill done">Pass</span> 4th order: error at t = 1000: 4.8&times;10<sup>&minus;3</sup> / 3.4&times;10<sup>&minus;4</sup> / 2.2&times;10<sup>&minus;5</sup></td><td><span class="pill done">Pass</span> the same to two digits</td><td>Runs for all schemes</td></tr>
-</tbody>
-</table>
-</div>
-<p><strong>Reading.</strong> Every gauge-wave test passes in both formulations and converges at 4th order. The weak waves keep 4th order over all 1000 crossing times. In the strong waves, a slowly growing part of the error shrinks less than 16-fold between &rho; = 2 and 4 at late times. It is a growing mode of the equations themselves in harmonic slicing (<a href="https://arxiv.org/abs/gr-qc/0511154">Babiuc, Szil&aacute;gyi &amp; Winicour 2006</a>), seeded below the truncation error. Unlike in the comparison paper, damped Z4c also passes the strong gauge wave at &rho; &ge; 2. The dissipation decides it: with weak dissipation (&sigma; = 0.02) the strong gauge wave fails with Z4c, as for other Z4c codes. The collapsing Gowdy test converges at 4th order to the end; the expanding one fails, as it does for every scheme in the literature. With the puncture gauge (1+log slicing) the gauge waves keep small constraints, but the lapse collapses uniformly: a property of that slicing on this spacetime. CCZ4 is checked two ways. Where the constraints of the underlying Z4 system hold, it gives the Z4c right-hand side to 10<sup>&minus;17</sup>. And it damps those constraints at exactly the rates of the damped Z4 equations. Runs: <code>benchmarks/runs/testbeds/</code>; how to run them: <a href="docs/benchmarks.html">guide</a>.</p>
-
-<!-- gen:verification_areas -->
-<h2 id="blackholes">Black holes and mesh refinement</h2>
-<div class="table-responsive">
-<table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
-<tbody>
-<tr><td><strong>Initial data</strong></td><td>Brill&ndash;Lindquist and Bowen&ndash;York puncture data satisfy both constraints at 4th order away from the punctures. The Komar angular momentum of a spinning puncture equals its spin to five digits.</td><td>Both constraints at 4th order; the puncture&rsquo;s spin</td><td>0.2</td></tr>
-<tr><td><strong>Horizon finder</strong></td><td>Recovers the mass of a Schwarzschild black hole to 3&times;10<sup>&minus;5</sup>, converging at 4th order.</td><td>The exact mass</td><td>0.2</td></tr>
-<tr><td><strong>Mesh refinement</strong></td><td>A pulse crossing a refinement interface agrees with a uniform fine grid at 4th order.</td><td>A uniform fine grid</td><td>0.2</td></tr>
-<tr><td><strong>Single black hole</strong></td><td>Stable with the moving-puncture gauge on nested boxes. The error of the horizon mass up to t = 14M falls from 6.7&times;10<sup>&minus;4</sup> at M/8 to 6&times;10<sup>&minus;5</sup> at M/16: order 3.5. Later the mass drifts slowly (see the limits below).</td><td>The exact mass</td><td>0.2</td></tr>
-<tr><td><strong>Head-on collision</strong></td><td>Two equal black holes from rest. The common horizon appears at t = 6M and settles to an irreducible mass of 0.9987. The radiated energy, extrapolated to infinity, is 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, which gives 1 &minus; E<sub>rad</sub> = 0.9994.</td><td>5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation (Anninos et al. 1995). Close, but a plausibility check rather than a validation, because the starts differ.</td><td>0.2</td></tr>
-<tr><td><strong>On the GPU</strong></td><td>Mesh refinement, boxes that follow the black holes and every observer: bit for bit.</td><td>The processor&rsquo;s results</td><td>0.5</td></tr>
-<tr><td><strong>Two chains of boxes against one grid</strong></td><td>One chain of refinement boxes per black hole, merged when they meet. The solution converges to a uniform fine grid at order 3.2.</td><td>A uniform fine grid</td><td>0.6</td></tr>
-<tr><td><strong>An orbiting binary</strong></td><td>The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. The final black hole&rsquo;s mass is 0.9515 and its spin 0.6875, converging. The mass balance closes to 0.1%. The merger time agrees with the paper to 0.4 M when both are measured at the same radius (r = 30; the paper&rsquo;s text gives the radius as 40, but its figures show 30). See <a href="studies/orbiting-binary/results.html">Study 3</a>.</td><td>Mass 0.9516 and spin 0.6864 in the SXS catalogue; the paper&rsquo;s merger time</td><td>0.6</td></tr>
-<tr><td><strong>Initial data on refinement boxes</strong></td><td>Bowen&ndash;York data no longer depend on the boxes' sizes: the difference between two box sizes is 7&middot;10<sup>&minus;6</sup>, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6.</td><td>No dependence on the boxes</td><td>0.6</td></tr>
-<tr><td><strong>Initial data that solve the constraints</strong></td><td>The XCTS solver reproduces Schwarzschild in isotropic and in Kerr&ndash;Schild coordinates at 4th order (Kerr&ndash;Schild: orders 4.2&ndash;4.6). It reproduces a TOV star&rsquo;s conformal factor and lapse at order 3.1, limited by the kink of the density at the surface. The spectral solver converges exponentially (the R1 binary: 10<sup>&minus;10</sup> at its default resolution).</td><td>The exact solutions</td><td>0.8</td></tr>
-<tr><td><strong>Adaptive refinement</strong></td><td>A run that regrids itself and is stopped and resumed equals the straight run bit for bit, on the processor and on the GPU.</td><td>The straight run</td><td>0.8</td></tr>
-<tr><td><strong>BSSN beside Z4c</strong></td><td>The BSSN right-hand side is checked against the ADM equations, and the GPU gives the processor's values bit for bit. With BSSN the R1 binary's &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c. Two resolutions are too few to show convergence.</td><td>The ADM equations; the processor&rsquo;s values; the merger time found with Z4c</td><td>0.8.1</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="stars">Neutron stars and matter</h2>
-<div class="table-responsive">
-<table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
-<tbody>
-<tr><td><strong>Shock tube</strong></td><td>The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller: shell velocity 0.719 on a coarse grid. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>.</td><td>The exact solution: 0.7139903</td><td>0.3</td></tr>
-<tr><td><strong>A star in equilibrium</strong></td><td>With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>. Coupled to Einstein&rsquo;s equations, its drift to t = 20 falls from 3.2% to 1.8% and 1.24% as the grid is refined: below first order, because the star&rsquo;s surface limits it.</td><td>A star at rest</td><td>0.3</td></tr>
-<tr><td><strong>Oscillation frequencies</strong></td><td>The radial F-mode, with the spacetime fixed and coupled, is within 1% at the finest grids. CCZ4 agrees with Z4c.</td><td>The published mode calculations</td><td>0.3</td></tr>
-<tr><td><strong>On the GPU</strong></td><td>The fluid, alone or coupled to Z4c: bit for bit on NVIDIA and AMD cards.</td><td>The processor&rsquo;s results</td><td>0.4</td></tr>
-<tr><td><strong>Exact matter waves</strong></td><td>A scalar field written by a user through the <code>Matter</code> trait reproduces the exact spherical wave. Maxwell&rsquo;s plane waves converge at 4th order.</td><td>The exact solutions</td><td>0.1</td></tr>
-<tr><td><strong>An unstable star: collapse or migration</strong></td><td>The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. The knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href="studies/unstable-star-collapse/">Study 2</a>.</td><td>Both outcomes, as in Font et al. 2002 and Baiotti et al. 2005</td><td>0.8</td></tr>
-<tr><td><strong>A published magnetised merger: failed</strong></td><td>The coarse run (finest spacing 369 m; the paper&rsquo;s are 223 m and 177 m) of two neutron stars of 1.35 solar masses with a nuclear table, magnetic fields and neutrinos, judged on the whole run, to 29.4 ms after the merger. <strong>Two of the five criteria, fixed before the run, failed.</strong> G1, stable, no horizon, constraints bounded: pass. <strong>G2, time of the merger: 18.85 ms after 6.8 orbits, FAILED.</strong> G3, the remnant&rsquo;s frequency f<sub>2</sub>: 2.828 kHz, pass. <strong>G4, magnetic energy: grows 2.8 times, to 1.2&times;10<sup>49</sup> erg at 4 ms, FAILED.</strong> G5, neutrino luminosity: 3.5&times;10<sup>53</sup> erg/s at 10 ms and 2.25&times;10<sup>53</sup> at 25 ms, the species in the paper&rsquo;s order: pass. A new run with a corrected starting field is under way. This one was made with a development build, not with the released code. <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>.</td><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a>. G2: 17.6 &plusmn; 0.5 ms, after 5&ndash;6 orbits. G3: 2.84 &plusmn; 0.10 kHz. G4: at least 4 times within 3 ms of the merger, to 0.7&ndash;6&times;10<sup>50</sup> erg at 4 ms. G5: within a factor 2 of the paper&rsquo;s 3&ndash;4&times;10<sup>53</sup> erg/s at 10 ms and 2.5&times;10<sup>53</sup> at 25 ms, the species in the paper&rsquo;s order</td><td>0.10</td></tr>
-<tr><td><strong>A single magnetised star at rest: failed</strong></td><td>At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>. By the rule fixed before the runs this means &ldquo;suspect the code&rdquo;; the diagnosis made since finds two causes for most of the loss, an initial field not in balance with the star and numerical diffusion at the start, which does converge. With a lower cut-off of the initial field (0.04 of the largest pressure instead of 0.4) the loss is 6.5% and 7.1%: smaller, but it does not shrink with resolution either.</td><td>A loss that shrinks with resolution at an order of at least 1.5</td><td>0.10</td></tr>
-<tr><td><strong>Magnetic fields: an exact wave</strong></td><td>A circularly polarised Alfv&eacute;n wave oblique to the grid converges at order 2.19 in two dimensions and 2.35 on the refinement tree in three.</td><td>The exact solution, at order 2</td><td>0.10</td></tr>
-<tr><td><strong>Tabulated equations of state</strong></td><td>Pressure, energy, temperature and sound speed from a table that interpolation does not reproduce exactly converge at orders 1.96&ndash;2.01.</td><td>The exact functions, at order 2</td><td>0.10</td></tr>
-<tr><td><strong>Neutrino transport (M1)</strong></td><td>Inside a homogeneous sphere the error falls at order 1.12. Free-streaming pulses converge at 1.55 to 1.84 as the pulse is better resolved.</td><td>The exact transport solutions; order 1 for the sphere, whose source jumps at its surface, and 2 asymptotically for the pulses</td><td>0.10</td></tr>
-<tr><td><strong>Fluid on refined grids and near a black hole</strong></td><td>An oblique density wave through a refined box converges at order 2.2. Accretion onto a black hole, with the spacetime fixed, converges at 2.04.</td><td>The exact solutions, at order 2</td><td>0.10</td></tr>
-<tr><td><strong>Boson and Proca stars</strong></td><td>Boson stars: a mini star of mass 0.39536 and frequency 0.97072, a solitonic one of mass 0.71306 and frequency 0.43916. Proca stars: masses 0.84923, 1.03537 and 1.03858 for three models. These are equilibrium stars; a collision of two has not been validated: a coarse head-on of two boson stars failed on 20 December 2026, each star losing its boson number on its own. The cause is the grid, which was too coarse: at a spacing of 0.233 a single star loses 0.12&nbsp;% of its boson number by t = 42, against about 3&nbsp;% at 0.35. A comparison at the published run&rsquo;s own resolution is planned for release 0.12.</td><td>Published: 0.395 and 0.971, 0.7134 and 0.4392 (Helfer et al.; Evstafyeva et al. 2023); 0.849, 1.036 and 1.039 (Sanchis-Gual et al. 2017)</td><td>0.10</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="harmonic">The generalized harmonic formulation and excision</h2>
-<div class="table-responsive">
-<table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
-<tbody>
-<tr><td><strong>Exact solutions</strong></td><td>Schwarzschild, spinning and boosted black holes and the gauge wave satisfy the equations to 10<sup>&minus;7</sup>. The gauge wave converges at order 4.00; noise on flat space does not grow.</td><td>The exact solutions, at order 4</td><td>0.11</td></tr>
-<tr><td><strong>Constraint damping, against a paper</strong></td><td>With damping the constraints decay at the rates 2.22044, 2.22069 and 1.01252.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.22044, 2.22044 and 1.01259</td><td>0.11</td></tr>
-<tr><td><strong>A black hole at rest, cut out of the grid</strong></td><td>Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9. Runs to 100M at 0.1M and 0.05M keep the horizon&rsquo;s mass to 4&times;10<sup>&minus;5</sup>. With spin 0.7M, to 300M, the constraint error <strong>grows slowly the whole time</strong>, from 1.8 to 2.6&times;10<sup>&minus;5</sup>; the cause is not known.</td><td>A hole that does not change, at order 4</td><td>0.11</td></tr>
-<tr><td><strong>A moving black hole, cut out of the grid: fails</strong></td><td>At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href="studies/moving-excision/index.html">Study 8</a>.</td><td>A stable run on every grid</td><td>0.11</td></tr>
-<tr><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="beyond-gr">Beyond general relativity</h2>
-<div class="table-responsive">
-<table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
-<tbody>
-<tr><td><strong>Scalar&ndash;Gauss&ndash;Bonnet gravity: the equations</strong></td><td>The full coupled system converges at order 3.78 against itself on three grids. With the coupling off it gives the generalized harmonic equations to 2&times;10<sup>&minus;15</sup>.</td><td>Order 4; general relativity without the coupling</td><td>0.11</td></tr>
-<tr><td><strong>A black hole with a scalar field, against a paper</strong></td><td>The scalar field averaged over the horizon at 100M, at a coupling of 0.07M&sup2;: 0.1299 and 0.1304 without spin (spacings 0.1M and 0.067M), 0.1162 with spin 0.7M (0.05M). The largest difference is 0.7% (2% allowed). <strong>There is no error bar:</strong> with spin, the values on three grids do not approach a limit in order.</td><td><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a>, Fig. 2: 0.1308 without spin, 0.1166 with spin</td><td>0.11</td></tr>
-<tr><td><strong>On the GPU</strong></td><td>A spinning hole cut out of the grid, also on three levels of refinement: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="cosmology">Cosmology</h2>
-<div class="table-responsive">
-<table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
-<tbody>
-<tr><td><strong>A universe filled with radiation</strong></td><td>The expansion and the density converge at orders 3.98&ndash;4.00. A weak gravitational wave on it converges at 3.91 and 3.98, a weak density wave at 4.00 to 4.13.</td><td>The exact solutions, at order 4</td><td>0.11</td></tr>
-<tr><td><strong>Gravitational waves from density waves: one of two comparisons missed</strong></td><td>The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s curves on the same grid. Weak waves (A = 10<sup>&minus;6</sup>): 2.572, 9.9% low, pass. <strong>Stronger waves (A = 10<sup>&minus;3</sup>): 2.239, 10.1% low, FAILED.</strong> Both had passed before an error of our own was corrected. See <a href="studies/scalar-induced-gw/index.html">Study 6</a>.</td><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%</td><td>0.11</td></tr>
-<tr><td><strong>The same, by a new criterion</strong></td><td>Two new runs with another random field, against the paper&rsquo;s finest curves: 2.539, 2.0% low, and 2.209, 4.6% low; <strong>both pass</strong>. The criterion was fixed before these runs, with the first results known. By the old one they would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build.</td><td>Ning et al. 2026, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%</td><td>0.11</td></tr>
-<tr><td><strong>On the GPU</strong></td><td>A cosmological run, also one stopped on the GPU and resumed on the processor: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="waves">Waves and measurements</h2>
-<div class="table-responsive">
-<table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
-<tbody>
-<tr><td><strong>Exact waves</strong></td><td>Gravitational plane waves and the Teukolsky quadrupole wave converge at the scheme&rsquo;s 4th order. The constraint monitors converge at 4th order on exact data and detect real violations. The Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>.</td><td>The exact solutions</td><td>0.1</td></tr>
-<tr><td><strong>Waveforms at infinity</strong></td><td>Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity. The head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M.</td><td>5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation</td><td>0.6</td></tr>
-</tbody>
-</table>
-</div>
-<!-- /gen:verification_areas -->
-
-<h2 id="release-test">Before every release</h2>
-<p>Before a version is published, a <strong>release integration test</strong> runs three complete simulations on the RTX 4090. It compares 17 measured quantities with recorded references: the R1 binary through merger (the final black hole's mass and spin, the radiated energy and angular momentum, the time of the waveform's peak), the unstable star's collapse to a black hole (central densities, the horizon's mass, the matter left outside) and the head-on collision. The star and the head-on collision must agree to the last bit. The binary agrees to about 10<sup>&minus;10</sup>, the last digits moved by parallel sums on the processor. A deviation stops the release until it is explained. The table of each release's test is in the repository (<code>benchmarks/regression/logs/</code>); releases 0.7, 0.8, 0.8.1, 0.9, 0.9.2, 0.9.3, 0.10 and 0.11 passed it (0.8.2 and 0.9.1 changed no code). It covers no magnetic fields, no neutrinos, and none of what 0.11 added.</p>
-
-<h2 id="gpu">GPUs: bit for bit</h2>
-<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: in-core, with the low-storage integrator, and out-of-core beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card; these have not yet run on an AMD card. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
-<p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models: see <a href="gpus.html">Supported GPUs</a>.</p>
-
 <h2 id="reviews">Reviews</h2>
 <p>The findings, and what was done about each, are in the repository: <a href="https://github.com/ncnielsen/roemer/blob/main/REVIEW_analysis_2026-12-10.md">analysis review</a>, <a href="https://github.com/ncnielsen/roemer/blob/main/REVIEW_project_2026-12-10.md">project review</a>. Among them: a sign error in the spin-weighted harmonics (fixed and tested), a constraint monitor that was missing (added), and checkpoints that could resume under a different configuration (now refused). A review by human experts is welcome; see <a href="about.html#contact">contact</a>.</p>
-
-<h2 id="limits">Known failures and limits</h2>
-<ul>
-<li><strong>Release 0.11 missed one of its two cosmology comparisons</strong> with a published calculation (<a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>). Against the paper&rsquo;s curves on the same grid the peak of the gravitational-wave spectrum is 9.9&nbsp;% low for weak waves (10.1&nbsp;% allowed, pass) and <strong>10.1&nbsp;% low for stronger ones (7.5&nbsp;% allowed, failed)</strong>. A new criterion replaced this one: the paper&rsquo;s finest curves, with the same tolerances. It was fixed before its runs, but with the first results known. Both new runs passed it, 2.0&nbsp;% and 4.6&nbsp;% low; by the old criterion they would have missed as well. The miss stays on record (<a href="studies/scalar-induced-gw/index.html">Study 6</a>).</li>
-<li><strong>Black holes can be cut out of the grid (excision) only at rest.</strong> With a moving hole, runs on fine grids stop with non-finite values. Binaries cannot use it; punctures are the way for them.</li>
-<li>A spinning black hole cut out of the grid: its constraint error grows slowly and about linearly the whole time, to 300M; the cause is not known. Spins above 0.7M are untested.</li>
-<li>Scalar&ndash;Gauss&ndash;Bonnet gravity agrees with the published run, but without an error bar, and only for one hole at rest with a weak coupling.</li>
-<li>A fast, compact star that crosses the edge of a refinement box can still stop a run. The rest of what 0.11 cannot do or has not tested: <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a>.</li>
-<li><strong>Release 0.10 failed two of the five criteria of its own reproduction test</strong>, the coarse run (369 m) of a published magnetised neutron-star merger (<a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a>), judged on the whole run, to 29.4 ms after the merger. <strong>G2:</strong> the stars merge at 18.85 ms, where 17.6 &plusmn; 0.5 ms was required; the cause is not established. <strong>G4:</strong> the magnetic energy grows 2.8 times where at least 4 was required, to 1.2&times;10<sup>49</sup> erg at 4 ms where 0.7&ndash;6&times;10<sup>50</sup> was required; no error has been found in the code, which is not proof that there is none. The magnetic-field module passes its tests against exact solutions, but do not rely on the magnetic energy of a merger computed with 0.10 or 0.11, which changes nothing here. The other three criteria pass. A new run with a corrected starting field is under way. Details: <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>.</li>
-<li>A single magnetised star at rest, the follow-up test, failed its rule as well: its loss of magnetic energy does not shrink with resolution as required (order 0.22, where at least 1.5 was required).</li>
-<li>The strong gauge wave in harmonic slicing needs strong dissipation: with the testbeds&rsquo; minimal settings it fails with Z4c, as for other Z4c codes; with the comparison paper&rsquo;s settings it passes with CCZ4 and, at the two finer resolutions, with Z4c (CPU and GPU, bit for bit).</li>
-<li>The expanding Gowdy test crashes at t = 20, as it does for every scheme in the literature (at about t = 30).</li>
-<li>Black holes on nested boxes lose horizon mass slowly after t &asymp; 20M (0.5% by t = 60M in the head-on collision); the outer boundary is the suspected cause, and a larger-box test is open.</li>
-<li>On different operating systems results agree to round-off, not bit for bit: the system&rsquo;s maths library (sin, exp, &hellip; in the initial data) can round the last bit differently, so Linux and Windows can differ in the 16th&ndash;17th significant digit. On one platform, and between CPU and GPU, results are identical bit for bit.</li>
-<li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. GPU results do not depend on the thread count.</li>
-</ul>
 		</div>
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="docs/index.html"><small>&larr; Previous</small>Docs</a>
-	<a class="next" href="studies.html"><small>Next &rarr;</small>Studies</a>
+	<a class="next" href="verification/spacetime-benchmarks.html"><small>Next &rarr;</small>Spacetime benchmarks</a>
 </nav>
 <div class="wrap page-body"><!-- gen:comments -->
 <section class="comments" aria-label="Discussion">
@@ -203,7 +181,6 @@
 </section>
 <!-- /gen:comments --></div>
 </main>
-
 
 <footer class="site-footer">
 	<div class="wrap">

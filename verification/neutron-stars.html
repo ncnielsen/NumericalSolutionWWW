@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Neutron stars and matter — Independent Verification — Numerical Solution</title>
+	<meta name="description" content="Roemer's fluid, magnetic fields, nuclear tables and neutrinos verified: exact solutions, an unstable star, a binary neutron-star merger against Cook et al. 2023, and a magnetised merger against Wen et al. 2026 that failed two of five criteria.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Independent Verification</div>
+		<h1>Neutron stars and matter</h1>
+		<p class="lead">The perfect fluid coupled to Einstein&rsquo;s equations, magnetic fields, nuclear equations of state and neutrinos: exact solutions first, then three reproductions of published runs, one of which failed.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="study-tabs" aria-label="Independent Verification">
+	<div class="wrap">
+		<span class="label">Independent Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
+		<a href="../verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
+		<a href="../verification/neutron-stars.html" aria-current="page"><span class="num">4</span>Neutron stars and matter</a>
+		<a href="../verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
+		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
+		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
+		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
+		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
+		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/release-test.html"><span class="num">11</span>Releases</a>
+		<a href="../verification/open-problems.html"><span class="num">12</span>Open problems</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#unstable-star">An unstable star</a></li><li><a href="#merger">A binary neutron-star merger</a></li><li><a href="#frontier">A magnetised merger with neutrinos</a></li><li><a href="#learned">What we learned</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li>Font et al. 2002 (Phys. Rev. D 65, 084024) and Baiotti et al. 2005 (Phys. Rev. D 71, 024035): an unstable star&rsquo;s collapse and migration.</li><li><a href="https://arxiv.org/abs/2311.04989">Cook et al. 2023</a> (GR-Athena++, section 6.1), <a href="https://arxiv.org/abs/1311.4443">Bernuzzi et al. 2014</a> and <a href="https://arxiv.org/abs/2202.08839">Doulis et al. 2022</a> (BAM), and the CoRe database entry BAM:0027: a binary neutron-star merger.</li><li><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a>: a magnetised merger with a nuclear table and neutrinos.</li><li>Mart&iacute; &amp; M&uuml;ller (the relativistic shock tube); the published mode calculations of a star&rsquo;s radial oscillation.</li></ul></div>
+<h2 id="tests">Tests and results</h2>
+<!-- gen:verification_area:stars -->
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr><td><strong>Shock tube</strong></td><td>The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller: shell velocity 0.719 on a coarse grid. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>.</td><td>The exact solution: 0.7139903</td><td>0.3</td></tr>
+<tr><td><strong>A star in equilibrium</strong></td><td>With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>. Coupled to Einstein&rsquo;s equations, its drift to t = 20 falls from 3.2% to 1.8% and 1.24% as the grid is refined: below first order, because the star&rsquo;s surface limits it.</td><td>A star at rest</td><td>0.3</td></tr>
+<tr><td><strong>Oscillation frequencies</strong></td><td>The radial F-mode, with the spacetime fixed and coupled, is within 1% at the finest grids. CCZ4 agrees with Z4c.</td><td>The published mode calculations</td><td>0.3</td></tr>
+<tr><td><strong>On the GPU</strong></td><td>The fluid, alone or coupled to Z4c: bit for bit on NVIDIA and AMD cards.</td><td>The processor&rsquo;s results</td><td>0.4</td></tr>
+<tr><td><strong>Exact matter waves</strong></td><td>A scalar field written by a user through the <code>Matter</code> trait reproduces the exact spherical wave. Maxwell&rsquo;s plane waves converge at 4th order.</td><td>The exact solutions</td><td>0.1</td></tr>
+<tr><td><strong>An unstable star: collapse or migration</strong></td><td>The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. The knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href="../verification/unstable-star-collapse/">The unstable star</a>.</td><td>Both outcomes, as in Font et al. 2002 and Baiotti et al. 2005</td><td>0.8</td></tr>
+<tr><td><strong>A published magnetised merger: failed</strong></td><td>The coarse run (finest spacing 369 m; the paper&rsquo;s are 223 m and 177 m) of two neutron stars of 1.35 solar masses with a nuclear table, magnetic fields and neutrinos, judged on the whole run, to 29.4 ms after the merger. <strong>Two of the five criteria, fixed before the run, failed.</strong> G1, stable, no horizon, constraints bounded: pass. <strong>G2, time of the merger: 18.85 ms after 6.8 orbits, FAILED.</strong> G3, the remnant&rsquo;s frequency f<sub>2</sub>: 2.828 kHz, pass. <strong>G4, magnetic energy: grows 2.8 times, to 1.2&times;10<sup>49</sup> erg at 4 ms, FAILED.</strong> G5, neutrino luminosity: 3.5&times;10<sup>53</sup> erg/s at 10 ms and 2.25&times;10<sup>53</sup> at 25 ms, the species in the paper&rsquo;s order: pass. A new run with a corrected starting field is under way. This one was made with a development build, not with the released code. <a href="../docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>.</td><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a>. G2: 17.6 &plusmn; 0.5 ms, after 5&ndash;6 orbits. G3: 2.84 &plusmn; 0.10 kHz. G4: at least 4 times within 3 ms of the merger, to 0.7&ndash;6&times;10<sup>50</sup> erg at 4 ms. G5: within a factor 2 of the paper&rsquo;s 3&ndash;4&times;10<sup>53</sup> erg/s at 10 ms and 2.5&times;10<sup>53</sup> at 25 ms, the species in the paper&rsquo;s order</td><td>0.10</td></tr>
+<tr><td><strong>A single magnetised star at rest: failed</strong></td><td>At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>. By the rule fixed before the runs this means &ldquo;suspect the code&rdquo;; the diagnosis made since finds two causes for most of the loss, an initial field not in balance with the star and numerical diffusion at the start, which does converge. With a lower cut-off of the initial field (0.04 of the largest pressure instead of 0.4) the loss is 6.5% and 7.1%: smaller, but it does not shrink with resolution either.</td><td>A loss that shrinks with resolution at an order of at least 1.5</td><td>0.10</td></tr>
+<tr><td><strong>Magnetic fields: an exact wave</strong></td><td>A circularly polarised Alfv&eacute;n wave oblique to the grid converges at order 2.19 in two dimensions and 2.35 on the refinement tree in three.</td><td>The exact solution, at order 2</td><td>0.10</td></tr>
+<tr><td><strong>Tabulated equations of state</strong></td><td>Pressure, energy, temperature and sound speed from a table that interpolation does not reproduce exactly converge at orders 1.96&ndash;2.01.</td><td>The exact functions, at order 2</td><td>0.10</td></tr>
+<tr><td><strong>Neutrino transport (M1)</strong></td><td>Inside a homogeneous sphere the error falls at order 1.12. Free-streaming pulses converge at 1.55 to 1.84 as the pulse is better resolved.</td><td>The exact transport solutions; order 1 for the sphere, whose source jumps at its surface, and 2 asymptotically for the pulses</td><td>0.10</td></tr>
+<tr><td><strong>Fluid on refined grids and near a black hole</strong></td><td>An oblique density wave through a refined box converges at order 2.2. Accretion onto a black hole, with the spacetime fixed, converges at 2.04.</td><td>The exact solutions, at order 2</td><td>0.10</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_area:stars -->
+
+<h2 id="unstable-star">An unstable star: collapse or migration</h2>
+<p>A neutron star past the maximum mass (1.448 solar masses, a polytrope with K = 100 and &Gamma; = 2) either migrates to the stable star with the same matter or collapses to a black hole; a small push decides. Both are classic tests of codes that couple a fluid to Einstein&rsquo;s equations (Font et al. 2002; Baiotti et al. 2005). Run on the GPU with Z4c at one resolution (spacing 0.25).</p>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="../verification/unstable-star-collapse/img/collapse_film_poster.webp" aria-label="An unstable neutron star collapses to a black hole"><source src="../verification/unstable-star-collapse/img/collapse_film.mp4" type="video/mp4"><source src="../verification/unstable-star-collapse/img/collapse_film.webm" type="video/webm"></video>
+<figcaption><strong>The collapse</strong> (t = 0&ndash;80, about 30 km across). Left: the density, logarithmic; right: the lapse. At t = 55 the software finds an apparent horizon (the white circle). More films, among them the migration beside the collapse: <a href="../verification/unstable-star-collapse/index.html#versus">the reproduction&rsquo;s overview</a>.</figcaption></figure>
+
+<ul>
+<li><strong>Both outcomes, as published.</strong> Left alone, the star leaves its equilibrium at t &asymp; 30, expands to a central density 25 times lower and oscillates about the stable branch with a period of about 130. Pushed inward, it collapses: with a push of 0.010&middot;r/R a horizon appears at t = 55, and its final mass is 0.6&nbsp;% above the star&rsquo;s.</li>
+<li><strong>The knife-edge</strong> lies between inward pushes of 0.003 and 0.006&middot;r/R at this resolution.</li>
+<li><strong>Not yet done:</strong> the comparison of collapse times, horizon masses and migration frequencies with the papers, and the resolution study. No pass marks were written down before these runs.</li>
+</ul>
+<p>The collapse is a case of the <a href="../verification/release-test.html">release integration test</a>. The full record: <a href="../verification/unstable-star-collapse/index.html">overview</a>, <a href="../verification/unstable-star-collapse/results.html">results</a>, <a href="../verification/unstable-star-collapse/progress.html">log</a>.</p>
+
+<h2 id="merger">A binary neutron-star merger</h2>
+<p>Two equal stars (the LORENE data set G2_I14vs14_D4R33_45km: a polytrope with &Gamma; = 2, each star 1.515 solar masses, 45 km apart) orbit about three times, merge and form a remnant that collapses to a black hole. Three resolutions (finest spacing 554, 369 and 277 m, as Cook et al.&rsquo;s N = 64, 96 and 128). No pass marks were written down before these runs.</p>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="../verification/neutron-star-merger/img/merger_film_poster.webp" aria-label="Two neutron stars orbit, merge and collapse to a black hole"><source src="../verification/neutron-star-merger/img/merger_film.mp4" type="video/mp4"><source src="../verification/neutron-star-merger/img/merger_film.webm" type="video/webm"></video>
+<figcaption><strong>The merger</strong> at the medium resolution (about 77 km across). Left: the density, logarithmic; right: the lapse. The stars touch at about 8 ms; at 16.9 ms the remnant collapses to a black hole (the white circle). One resolution only: the collapse time does not yet converge.</figcaption></figure>
+
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th></th><th>N = 64</th><th>N = 96</th><th>N = 128</th><th>Published</th></tr></thead>
+<tbody>
+<tr><td>Merger time</td><td>8.01 ms</td><td>8.08 ms</td><td>7.92 ms</td><td>7.28 / 7.64 / 7.73 ms (GR-Athena++, N = 64 / 96 / 128; continuum estimate 7.80); 7.83 ms (BAM)</td></tr>
+<tr><td>Frequency at the merger</td><td>1.309 kHz</td><td>1.311 kHz</td><td>1.338 kHz</td><td>about 1.34 kHz</td></tr>
+<tr><td>Peak strain amplitude R|h<sub>22</sub>|/M</td><td>0.230</td><td>0.231</td><td>0.233</td><td>0.221&ndash;0.236</td></tr>
+<tr><td>Orbits to the merger</td><td>2.9</td><td>2.9</td><td>2.9</td><td>about three</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Reading.</strong> The inspiral and the merger agree with the published runs to a few per cent, but the three resolutions do not converge: the medium run is the outlier. The collapse times do not converge either, so no collapse time is claimed. About 10<sup>&minus;3</sup> of the stars&rsquo; matter is lost by the merger, of the order of BAM&rsquo;s; the budget closes: 99&nbsp;% of it is cells at the stars&rsquo; surfaces reset to near-vacuum. The full record: <a href="../verification/neutron-star-merger/index.html">the reproduction&rsquo;s page</a>.</p>
+
+<h2 id="frontier">A magnetised merger with neutrinos</h2>
+<p>Two non-spinning stars of 1.35 solar masses with a nuclear table (APRLDP), magnetic fields confined to the stars and neutrinos transported with the M1 method, initial data from FUKA, against Wen et al. 2026. Our finest spacing is 369 m; the paper&rsquo;s are 223 and 177 m. Five criteria were fixed from the paper before the first run (<a href="https://github.com/ncnielsen/roemer/commit/5ca96d3">5ca96d3</a>, 18 December 2026). <strong>Two failed, and they still fail.</strong></p>
+<figure class="film"><video autoplay muted loop controls width="960" height="1132" style="aspect-ratio:960/1132;max-width:640px" playsinline preload="metadata" poster="../verification/frontier-bns/img/frontier_film_poster.webp" aria-label="Two magnetised neutron stars orbit and merge into a single remnant; density on the left, magnetic field strength on the right"><source src="../verification/frontier-bns/img/frontier_film.mp4" type="video/mp4"><source src="../verification/frontier-bns/img/frontier_film.webm" type="video/webm"></video>
+<figcaption><strong>The first run</strong>, from 18.9 ms before the merger to 29.4 ms after it. Left: the density; right: the strength of the magnetic field; top: the plane of the orbit; bottom: an upright slice. The run failed two of its five checks: the magnetic energy is far too low, so the right-hand side shows how the field is stretched and wound, not its true strength.</figcaption></figure>
+
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th></th><th>Required, after the paper</th><th>First run (to 29.4 ms after the merger)</th><th>Rerun with the paper&rsquo;s peak field (20 December 2026, to 4.75 ms after the merger)</th></tr></thead>
+<tbody>
+<tr><td>G1 stability</td><td>no failure, no black hole, constraints bounded</td><td><span class="pill done">pass</span></td><td><span class="pill done">pass</span></td></tr>
+<tr><td>G2 merger</td><td>17.6 &plusmn; 0.5 ms, after 5&ndash;6 orbits</td><td><span class="pill fail">failed</span> 18.85 ms, 6.8 orbits</td><td><span class="pill fail">failed</span> 18.89 ms, 6.76 orbits</td></tr>
+<tr><td>G3 the remnant&rsquo;s frequency f<sub>2</sub></td><td>2.84 &plusmn; 0.10 kHz</td><td><span class="pill done">pass</span> 2.828 kHz</td><td>not judged: 2.95 kHz from 3.7 ms of data, which resolves only 0.27 kHz</td></tr>
+<tr><td>G4 magnetic energy</td><td>grows at least 4 times within 3 ms of the merger; 0.7&ndash;6&times;10<sup>50</sup> erg at 4 ms</td><td><span class="pill fail">failed</span> &times;2.8; 1.2&times;10<sup>49</sup> erg</td><td><span class="pill fail">failed</span> &times;3.3; 5.6&times;10<sup>49</sup> erg, 20&nbsp;% below the range</td></tr>
+<tr><td>G5 neutrinos</td><td>within a factor 2 of the paper&rsquo;s at 10 and 25 ms; the species in the paper&rsquo;s order</td><td><span class="pill done">pass</span> 3.5&times;10<sup>53</sup> and 2.25&times;10<sup>53</sup> erg/s</td><td>not yet in the window</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>The rerun</strong> (20 December 2026, the released 0.10.0 code) cut the initial field off at 0.04 of the largest pressure instead of the 0.4 in the paper&rsquo;s text, which gives the paper&rsquo;s stated peak field of 3.6&times;10<sup>16</sup> G. G2 does not depend on the field or on the prolongation: the merger moved by 0.04 ms. G4 is much closer, 4.7 times the first run&rsquo;s magnetic energy at 4 ms, but still below the accepted range.</p>
+<p><strong>Is the late merger the coarse grid&rsquo;s doing?</strong> A finer grid (295 m) was run to t = 2400 (11.8 ms) with field and neutrinos off, beside a coarse run of the same build. The rule, fixed before the runs (<a href="https://github.com/ncnielsen/roemer/commit/54f5b31">54f5b31</a>): if the stars&rsquo; separations differ by more than 0.15, the grid matters, and the next stage runs. The reference was changed to a run of the same build before stage A; that change is on record. Result (21 December 2026): <strong>0.857, the finer grid&rsquo;s stars closer</strong> (24.656 against 25.513). The finer grid&rsquo;s inspiral is faster, towards the paper&rsquo;s earlier merger: the late merger is at least partly an effect of resolution. Stage B, the finer grid through the merger, follows.</p>
+<p><strong>A follow-up test failed as well:</strong> a single magnetised star at rest was to lose magnetic energy at a rate that shrinks with resolution at an order of at least 1.5 (rule <a href="https://github.com/ncnielsen/roemer/commit/a831923">a831923</a>). It lost 24.2&nbsp;% (369 m) and 21.5&nbsp;% (221 m) by 2.5 ms: order 0.22. Most of the loss is work, because the initial field is not in balance with the star, and numerical diffusion at the start. With the cut-off 0.04 the loss is 6.5&nbsp;% and 7.1&nbsp;%: smaller, but it does not shrink with resolution either. No error has been found in the code; that is not proof that there is none. Do not rely on the magnetic energy of a merger computed with Roemer. The full record: <a href="../verification/frontier-bns/index.html">the reproduction&rsquo;s page</a>.</p>
+
+<h2 id="learned">What we learned</h2>
+<ul>
+<li><strong>The box must be large</strong> (the unstable star): in a box only 1.7 beyond the star&rsquo;s surface the outer boundary pushed the star outward so strongly that even a 5&nbsp;% pressure cut migrated. A pressure cut is not a clean trigger for so compact a star; a radial velocity kick is.</li>
+<li><strong>Use the published dissipation</strong> (the merger): with Roemer&rsquo;s default strength the remnant&rsquo;s lapse jittered and the run broke off; the codes we compare with use a five times stronger dissipation. Testing that quickly made a new ability: a run can branch from a checkpoint with changed numerical settings.</li>
+<li><strong>A young black hole drifts</strong> (the merger): the horizon search and the removal of matter inside it stayed at the grid&rsquo;s centre while the hole moved; with three faults in the fluid next to the hole this stopped the runs. Fixed in 0.9.</li>
+<li><strong>Count every intervention of the fluid</strong> (the merger): since 0.9.2 every reset is counted and the rest-mass budget closes.</li>
+<li><strong>A check that compares like with like</strong> (the magnetised merger): Roemer first refused FUKA&rsquo;s initial data, whose pressure differed from our table by up to 4.3&nbsp;% in a thin layer, because FUKA&rsquo;s library reads the table from the nearest point. The check now computes what FUKA computes.</li>
+<li><strong>A test rule must know the physics</strong> (the magnetised star): ours assumed that a resting star keeps its magnetic energy on a perfect grid. It does not, because the initial field is not in balance with the star.</li>
+</ul>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../verification/black-holes.html"><small>&larr; Previous</small>Black holes and mesh refinement</a>
+	<a class="next" href="../verification/harmonic-excision.html"><small>Next &rarr;</small>Generalized harmonic and excision</a>
+</nav>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

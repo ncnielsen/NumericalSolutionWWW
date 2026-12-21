@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Waves and null infinity — Independent Verification — Numerical Solution</title>
+	<meta name="description" content="Roemer's gravitational waves verified: exact waves, extrapolated waveforms, Cauchy-characteristic extraction against SXS:BBH_ExtCCE:0001 (passed), the memory against Mitman et al. 2021 (failed, experimental), hyperboloidal slices (experimental).">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Independent Verification</div>
+		<h1>Waves and null infinity</h1>
+		<p class="lead">Gravitational waves as the simulation measures them, extrapolated to infinity, and since the development version for 0.12 computed at null infinity itself by Cauchy-characteristic extraction, with the memory a passing wave leaves behind.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="study-tabs" aria-label="Independent Verification">
+	<div class="wrap">
+		<span class="label">Independent Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
+		<a href="../verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
+		<a href="../verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
+		<a href="../verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
+		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
+		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
+		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
+		<a href="../verification/waves.html" aria-current="page"><span class="num">9</span>Waves and null infinity</a>
+		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/release-test.html"><span class="num">11</span>Releases</a>
+		<a href="../verification/open-problems.html"><span class="num">12</span>Open problems</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#cce">Waveforms at null infinity</a></li><li><a href="#memory">The memory</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li>The catalogue simulation SXS:BBH:1132: the binary&rsquo;s &Psi;<sub>4</sub> (see <a href="../verification/black-holes.html#orbiting-binary">Black holes</a>).</li><li>SXS:BBH_ExtCCE:0001, the catalogue&rsquo;s waveform at null infinity for the same kind of binary (Lev5, worldtube R = 292; <a href="https://doi.org/10.5281/zenodo.4734835">doi:10.5281/zenodo.4734835</a>), computed with the scheme of <a href="https://arxiv.org/abs/2007.01339">Moxon, Scheel &amp; Teukolsky 2020</a>, which Roemer follows.</li><li><a href="https://arxiv.org/abs/1910.09677">Barkett et al. 2019</a>, Sec. VI: the published tests of the characteristic evolution.</li><li><a href="https://arxiv.org/abs/2011.01309">Mitman et al. 2021</a>: the memory from the balance laws.</li></ul></div>
+<h2 id="tests">Tests and results</h2>
+<!-- gen:verification_area:waves -->
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr><td><strong>Exact waves</strong></td><td>Gravitational plane waves and the Teukolsky quadrupole wave converge at the scheme&rsquo;s 4th order. The constraint monitors converge at 4th order on exact data and detect real violations. The Schwarzschild Kretschmann scalar is reproduced to 3&times;10<sup>&minus;8</sup>.</td><td>The exact solutions</td><td>0.1</td></tr>
+<tr><td><strong>Waveforms at infinity</strong></td><td>Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity. The head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M.</td><td>5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation</td><td>0.6</td></tr>
+<tr><td><strong>Waveforms at null infinity (CCE), known answers</strong></td><td>The published tests of the characteristic evolution: a Teukolsky wave whose error falls as the square of its amplitude (1.64&times;10<sup>&minus;5</sup>, 1.64&times;10<sup>&minus;7</sup> of the news), the linearized Bondi&ndash;Sachs solutions, a rotating Schwarzschild black hole at order 3.99. Two tests with known answers that the binary needed: a bouncing black hole radiates no news (2.7&times;10<sup>&minus;6</sup>, mark 10<sup>&minus;5</sup>) and an off-centre black hole settles (0.09&nbsp;% per 20M). The Teukolsky wave evolved by the Z4c code and extracted converges at orders 3.48 (strain) and 3.92 (&Psi;<sub>4</sub>).</td><td><a href="https://arxiv.org/abs/1910.09677">Barkett et al. 2019</a>, Sec. VI; the analytic worldtubes of the SpECTRE code</td><td><span class="pill wip">on the main branch, for 0.12</span></td></tr>
+<tr><td><strong>Waveforms at null infinity against a catalogue</strong></td><td>The R1 binary at M/32 with worldtubes at r = 30 and 50, over [&minus;50, +80] M about the peak. The (2,2) news agrees to a mismatch of 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>, the strain rebuilt from the news to 6.5&times;10<sup>&minus;4</sup> and 2.0&times;10<sup>&minus;4</sup>; the ringdown frequency within 0.22&nbsp;%, its damping within 4.8&nbsp;%; the memory&rsquo;s growth is 0.93 and 0.97 of the reference&rsquo;s. <strong>All marks pass.</strong> The first comparison failed by the criterion as first written; the measure was changed after it had been seen (<a href="../verification/waves.html#cce">on record</a>).</td><td>SXS:BBH_ExtCCE:0001 (<a href="https://arxiv.org/abs/2007.01339">Moxon et al. 2020</a>): mismatch &le; 10<sup>&minus;2</sup>; &omega; within 2&nbsp;%, &gamma; within 10&nbsp;%; memory growth 0.8&ndash;1.2</td><td><span class="pill wip">on the main branch, for 0.12</span></td></tr>
+<tr><td><strong>Gravitational-wave memory: experimental, failed</strong></td><td>On the same binary, judged by marks fixed before the code was written. r = 30: the energy-flux balance law closes to 17.3&nbsp;%, <strong>failed</strong> (5&nbsp;% allowed). r = 50: the energy-flux memory is 0.9498 of the reference&rsquo;s, <strong>failed</strong> (0.95&ndash;1.05). Neither worldtube passes every mark, so there is no validated memory claim; the output ships as experimental. Known and unexplained: a slow drift of the even-l, m = 0 modes, ten times larger at r = 30 than at r = 50.</td><td><a href="https://arxiv.org/abs/2011.01309">Mitman et al. 2021</a>, against SXS:BBH_ExtCCE:0001: strain against news &le; 1&nbsp;%, balance law &le; 5&nbsp;%, memory 0.95&ndash;1.05, its growth 0.8&ndash;1.2</td><td><span class="pill wip">on the main branch, for 0.12</span></td></tr>
+<tr><td><strong>Hyperboloidal slices: experimental</strong></td><td>The spherical wave equation in flat spacetime on slices that reach null infinity: errors 1.15&times;10<sup>&minus;4</sup>, 7.29&times;10<sup>&minus;6</sup> and 4.57&times;10<sup>&minus;7</sup> at 100, 200 and 400 points (orders 3.98, 4.00); nothing grows to &tau; = 60. Not coupled to Einstein&rsquo;s equations.</td><td>The exact wave at null infinity, order 4 (the slices of <a href="https://arxiv.org/abs/0712.4333">Zengino&#287;lu 2008</a>)</td><td><span class="pill wip">on the main branch, for 0.12</span></td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_area:waves -->
+
+<h2 id="cce">Waveforms at null infinity <span class="pill wip">on the main branch, for 0.12</span></h2>
+<p>The R1 binary at M/32 records the metric on two spheres (worldtubes, r = 30 and 50); the characteristic evolution carries it to null infinity. The comparison with SXS:BBH_ExtCCE:0001 went through four steps, all on record in the repository (<code>studies/orbiting-binary/results/cce/</code>):</p>
+<ol>
+<li><strong>The first criterion</strong> (<a href="https://github.com/ncnielsen/roemer/commit/f9f1deb">f9f1deb</a>, 20 December 2026, before the comparison): the raw (2,2) strain&rsquo;s mismatch at most 10<sup>&minus;2</sup>, the two worldtubes against each other, the ringdown, the memory&rsquo;s growth. On a record too short to decide (provisional): mismatch 0.30 and 0.25, <strong>failed</strong>; the news agreed to 1.1&times;10<sup>&minus;4</sup> at r = 30.</li>
+<li><strong>Two defects found and fixed</strong>, each with a test that failed before: the angular filter left part of the evolved state frozen (the error grew without bound on a binary&rsquo;s data), and angular derivatives were taken at constant compactified radius instead of constant Bondi radius (wrong whenever the worldtube is not centred on the mass). A bouncing black hole&rsquo;s news fell from 4.5&times;10<sup>&minus;2</sup> to 2.0&times;10<sup>&minus;6</sup>.</li>
+<li><strong>The criterion&rsquo;s measure changed</strong> after the first comparison had been seen: the strains are compared as rebuilt from the news, because both strains carry a slowly varying offset set by their frames (the catalogue&rsquo;s own does not decay to zero). The thresholds stayed. This change is the caveat of the result.</li>
+<li><strong>Stage A</strong> (<a href="https://github.com/ncnielsen/roemer/commit/9df6c09">9df6c09</a>, 21 December 2026, before the run): the full window [&minus;50, +80] M about the peak. <strong>Every mark passed</strong>:</li>
+</ol>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Test</th><th>r = 30</th><th>r = 50</th><th>Mark</th></tr></thead>
+<tbody>
+<tr><td>(2,2) strain rebuilt from the news, mismatch</td><td>6.5&times;10<sup>&minus;4</sup></td><td>2.0&times;10<sup>&minus;4</sup></td><td>&le; 10<sup>&minus;2</sup></td></tr>
+<tr><td>(2,2) news, mismatch</td><td>8.9&times;10<sup>&minus;5</sup></td><td>1.4&times;10<sup>&minus;4</sup></td><td>&le; 10<sup>&minus;2</sup></td></tr>
+<tr><td>r = 30 against r = 50</td><td colspan="2">strain 2.1&times;10<sup>&minus;4</sup>, news 1.1&times;10<sup>&minus;4</sup></td><td>below the smaller mismatch or &le; 1.8&times;10<sup>&minus;3</sup></td></tr>
+<tr><td>Ringdown frequency &omega;</td><td>+0.01&nbsp;%</td><td>&minus;0.22&nbsp;%</td><td>within 2&nbsp;%</td></tr>
+<tr><td>Ringdown damping &gamma;</td><td>&minus;4.8&nbsp;%</td><td>&minus;3.8&nbsp;%</td><td>within 10&nbsp;%</td></tr>
+<tr><td>Memory growth, ours &divide; reference</td><td>0.93</td><td>0.97</td><td>0.8&ndash;1.2</td></tr>
+</tbody>
+</table>
+</div>
+<p>Reported, not judged: the raw strain&rsquo;s late constant level, set by the BMS frame, which this extraction does not fix. Stage A&rsquo;s full window and the memory test were blind. What is automated so far: the known-answer tests; the comparison with the catalogue is not yet a test.</p>
+
+<h2 id="memory">The memory <span class="pill wip">on the main branch, for 0.12</span></h2>
+<p>A passing gravitational wave leaves space permanently changed. Roemer computes this memory from the news through the energy-flux balance law of Mitman et al. 2021. Its marks were fixed before the code was written (<a href="https://github.com/ncnielsen/roemer/commit/568abf3">568abf3</a>, 21 December 2026) and judged on the same binary:</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Mark</th><th>r = 30</th><th>r = 50</th><th>Required</th></tr></thead>
+<tbody>
+<tr><td>Our strain against our news</td><td><span class="pill done">pass</span> 7.9&times;10<sup>&minus;6</sup></td><td><span class="pill done">pass</span> 1.8&times;10<sup>&minus;6</sup></td><td>&le; 1&nbsp;%</td></tr>
+<tr><td>Energy-flux balance law</td><td><span class="pill fail">failed</span> 17.3&nbsp;%</td><td><span class="pill done">pass</span> 4.1&nbsp;%</td><td>&le; 5&nbsp;%</td></tr>
+<tr><td>Energy-flux memory against the catalogue</td><td><span class="pill done">pass</span> 0.994</td><td><span class="pill fail">failed</span> 0.9498</td><td>0.95&ndash;1.05</td></tr>
+<tr><td>Memory growth against the catalogue</td><td><span class="pill done">pass</span> 0.89</td><td><span class="pill done">pass</span> 0.98</td><td>0.8&ndash;1.2</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Neither worldtube passes every mark, so there is no validated memory claim:</strong> the memory output ships as experimental, with this result. Known and unexplained: a slow drift of the even-l, m = 0 modes, ten times larger at r = 30 than at r = 50, which no known-answer test shows; at r = 50 the news of l = 7 and 8 is noisy. On the way, the strain and the news at null infinity were made to agree to 10<sup>&minus;8</sup>; the waveform comparison above still passes on the new outputs.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../verification/cosmology.html"><small>&larr; Previous</small>Cosmology</a>
+	<a class="next" href="../verification/bit-for-bit.html"><small>Next &rarr;</small>GPUs bit for bit</a>
+</nav>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

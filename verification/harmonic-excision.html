@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Generalized harmonic and excision — Independent Verification — Numerical Solution</title>
+	<meta name="description" content="Roemer's generalized harmonic formulation and excision verified: exact solutions, the constraint-damping rates of Gundlach et al. 2005, black holes at rest cut out of the grid; moving holes fail.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Independent Verification</div>
+		<h1>Generalized harmonic formulation and excision</h1>
+		<p class="lead">A second formulation of Einstein&rsquo;s equations, and black holes whose inside is cut out of the grid. Excision works for holes at rest; for moving holes it fails, and finding a way is an open study.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="study-tabs" aria-label="Independent Verification">
+	<div class="wrap">
+		<span class="label">Independent Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
+		<a href="../verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
+		<a href="../verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
+		<a href="../verification/harmonic-excision.html" aria-current="page"><span class="num">5</span>Generalized harmonic and excision</a>
+		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
+		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
+		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
+		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
+		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/release-test.html"><span class="num">11</span>Releases</a>
+		<a href="../verification/open-problems.html"><span class="num">12</span>Open problems</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: the rates at which damping removes constraint violations.</li><li>Exact solutions: Schwarzschild, spinning and boosted black holes, the gauge wave. No paper decides excision; for moving holes see the study <a href="../studies/moving-excision/index.html">Moving excision</a>.</li></ul></div>
+<h2 id="tests">Tests and results</h2>
+<!-- gen:verification_area:harmonic -->
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr><td><strong>Exact solutions</strong></td><td>Schwarzschild, spinning and boosted black holes and the gauge wave satisfy the equations to 10<sup>&minus;7</sup>. The gauge wave converges at order 4.00; noise on flat space does not grow.</td><td>The exact solutions, at order 4</td><td>0.11</td></tr>
+<tr><td><strong>Constraint damping, against a paper</strong></td><td>With damping the constraints decay at the rates 2.22044, 2.22069 and 1.01252.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.22044, 2.22044 and 1.01259</td><td>0.11</td></tr>
+<tr><td><strong>A black hole at rest, cut out of the grid</strong></td><td>Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9. Runs to 100M at 0.1M and 0.05M keep the horizon&rsquo;s mass to 4&times;10<sup>&minus;5</sup>. With spin 0.7M, to 300M, the constraint error <strong>grows slowly the whole time</strong>, from 1.8 to 2.6&times;10<sup>&minus;5</sup>; the cause is not known.</td><td>A hole that does not change, at order 4</td><td>0.11</td></tr>
+<tr><td><strong>A moving black hole, cut out of the grid: fails</strong></td><td>At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href="../studies/moving-excision/index.html">Moving excision</a>.</td><td>A stable run on every grid</td><td>0.11</td></tr>
+<tr><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_area:harmonic -->
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../verification/neutron-stars.html"><small>&larr; Previous</small>Neutron stars and matter</a>
+	<a class="next" href="../verification/fundamental-fields.html"><small>Next &rarr;</small>Fundamental fields</a>
+</nav>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

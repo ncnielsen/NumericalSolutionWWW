@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cosmology — Independent Verification — Numerical Solution</title>
+	<meta name="description" content="Roemer's cosmology verified: exact solutions of a radiation universe, and scalar-induced gravitational waves against Ning et al. 2026, with one missed comparison and a changed criterion on record.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Independent Verification</div>
+		<h1>Cosmology</h1>
+		<p class="lead">An expanding universe filled with radiation, and the gravitational waves its density waves make, against the first calculation in full general relativity. One of the two first comparisons missed its mark; the criterion was changed, on record.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="study-tabs" aria-label="Independent Verification">
+	<div class="wrap">
+		<span class="label">Independent Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
+		<a href="../verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
+		<a href="../verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
+		<a href="../verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
+		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
+		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
+		<a href="../verification/cosmology.html" aria-current="page"><span class="num">8</span>Cosmology</a>
+		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
+		<a href="../verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
+		<a href="../verification/release-test.html"><span class="num">11</span>Releases</a>
+		<a href="../verification/open-problems.html"><span class="num">12</span>Open problems</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#sigw">Scalar-induced waves</a></li><li><a href="#learned">What we learned</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a> (with the companion paper <a href="https://arxiv.org/abs/2612.13345">arXiv:2612.13345</a>): the spectrum of scalar-induced gravitational waves in full general relativity.</li><li>Exact solutions: the radiation-filled universe, and weak waves on it.</li></ul></div>
+<h2 id="tests">Tests and results</h2>
+<!-- gen:verification_area:cosmology -->
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr><td><strong>A universe filled with radiation</strong></td><td>The expansion and the density converge at orders 3.98&ndash;4.00. A weak gravitational wave on it converges at 3.91 and 3.98, a weak density wave at 4.00 to 4.13.</td><td>The exact solutions, at order 4</td><td>0.11</td></tr>
+<tr><td><strong>Gravitational waves from density waves: one of two comparisons missed</strong></td><td>The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s curves on the same grid. Weak waves (A = 10<sup>&minus;6</sup>): 2.572, 9.9% low, pass. <strong>Stronger waves (A = 10<sup>&minus;3</sup>): 2.239, 10.1% low, FAILED.</strong> Both had passed before an error of our own was corrected. See <a href="../verification/scalar-induced-gw/index.html">Scalar-induced waves</a>.</td><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%</td><td>0.11</td></tr>
+<tr><td><strong>The same, by a new criterion</strong></td><td>Two new runs with another random field, against the paper&rsquo;s finest curves: 2.539, 2.0% low, and 2.209, 4.6% low; <strong>both pass</strong>. The criterion was fixed before these runs, with the first results known. By the old one they would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build.</td><td>Ning et al. 2026, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%</td><td>0.11</td></tr>
+<tr><td><strong>On the GPU</strong></td><td>A cosmological run, also one stopped on the GPU and resumed on the processor: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
+<tr><td><strong>Pictures of a cosmological run</strong></td><td>The observer <code>fields</code> writes the density contrast and the gravitational waves on a plane or in the volume. Processor and GPU write the same files byte for byte, and no other output changes.</td><td>The processor&rsquo;s files; the outputs without the observer</td><td><span class="pill wip">on the main branch, for 0.12</span></td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_area:cosmology -->
+<figure class="film"><video autoplay muted loop controls width="960" height="1036" style="aspect-ratio:960/1036;max-width:640px" playsinline preload="metadata" poster="../verification/scalar-induced-gw/img/sigw_film_poster.webp" aria-label="A slice through a box of the early universe: rippling density on the left, the gravitational waves it makes on the right, and below them the spectrum of the waves as it grows"><source src="../verification/scalar-induced-gw/img/sigw_film.mp4" type="video/mp4"><source src="../verification/scalar-induced-gw/img/sigw_film.webm" type="video/webm"></video>
+<figcaption><strong>The judged run for the stronger waves</strong> (A<sub>&zeta;</sub> = 10<sup>&minus;3</sup>, 256&sup3; points). Left: the density contrast; right: one component of the gravitational waves; below: their spectrum, ten times during the run. Its final peak, 2.21, lies 4.6&nbsp;% below the paper&rsquo;s finest curve, where 7.5&nbsp;% was allowed. The film is a repeat with a development build that saves pictures; its spectra equal the judged run&rsquo;s bit for bit.</figcaption></figure>
+
+<h2 id="sigw">Scalar-induced waves</h2>
+<p>A periodic box of the expanding universe starts with a random field of density waves of strength A<sub>&zeta;</sub>; we compare the height of the main peak of the gravitational-wave spectrum, divided by A<sub>&zeta;</sub><sup>2</sup>, with the paper&rsquo;s.</p>
+<p><strong>The first criterion</strong> (<a href="https://github.com/ncnielsen/roemer/commit/7d49d55">7d49d55</a>, 19 December 2026, before the runs): the peak agrees with the paper&rsquo;s curve for the same grid (256 points a side) within the paper&rsquo;s own spread between its coarsest and finest grid. Weak waves (10<sup>&minus;6</sup>): 2.572 against 2.853, &minus;9.9&nbsp;%, 10.1&nbsp;% allowed, <strong>passed</strong>. Stronger waves (10<sup>&minus;3</sup>): 2.239 against 2.490, &minus;10.1&nbsp;%, 7.5&nbsp;% allowed, <strong>missed</strong>.</p>
+<p><strong>The new criterion</strong> (<a href="https://github.com/ncnielsen/roemer/commit/9d2813f">9d2813f</a>, 20 December 2026): the paper&rsquo;s finest curves (1024 points a side), the same tolerances, two new runs with another random field, chosen beforehand, with no second try. Why: for the weak waves second-order theory indicates that the paper&rsquo;s 256-point curves carry a grid error our corrected method no longer shares. <strong>The first results were known</strong> when it was chosen (0.7&nbsp;% and 3.3&nbsp;% below the finest curves), so it was not chosen blindly. Both new runs <strong>passed</strong>: 2.539 against 2.591 (&minus;2.0&nbsp;%) and 2.209 against 2.316 (&minus;4.6&nbsp;%). By the old criterion they would have missed as well (&minus;11.0&nbsp;% and &minus;11.3&nbsp;%). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. The full record: <a href="../verification/scalar-induced-gw/index.html">the reproduction&rsquo;s page</a>.</p>
+
+<h2 id="learned">What we learned</h2>
+<ul>
+<li><strong>The first runs agreed better, for the wrong reason.</strong> On 19 December the peaks were within 0.33&nbsp;% and 0.75&nbsp;% of the paper&rsquo;s same-grid curves. Then a test with a known answer, a single weak density wave, converged at second order instead of fourth: the metric was interpolated to the cell faces differently from how the fluid uses it. With matching values the test converges at fourth order, and the peaks moved away from the paper&rsquo;s 256-point curves towards its 1024-point ones.</li>
+<li><strong>An independent check decides.</strong> For the weak waves, second-order theory for the same random field gives 2.613: our peak was 9.6&nbsp;% above it before the correction and is 1.6&nbsp;% below it now. So the earlier agreement was largely a grid error both calculations shared.</li>
+</ul>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../verification/beyond-gr.html"><small>&larr; Previous</small>Beyond general relativity</a>
+	<a class="next" href="../verification/waves.html"><small>Next &rarr;</small>Waves and null infinity</a>
+</nav>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

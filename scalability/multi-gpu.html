@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>One run on many GPUs — Scalability and performance — Numerical Solution</title>
+	<meta name="description" content="Domain decomposition in Roemer: one run across several GPUs, the grid cut into blocks with their borders exchanged every step. Planned: several GPUs in one machine for 1.0, several machines with a fast network after.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html">Independent Verification</a>
+			<a href="../scalability.html" aria-current="page">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Scalability and performance</div>
+		<h1>One run on many GPUs</h1>
+		<p class="lead">A run too large or too slow for one card is shared between several by domain decomposition, the standard method: the grid is cut into blocks, one per GPU, and the blocks exchange their borders every step.</p>
+	</div>
+</section>
+<!-- gen:subnav:scalability -->
+<nav class="study-tabs" aria-label="Scalability and performance">
+	<div class="wrap">
+		<span class="label">Scalability and performance</span>
+		<a href="../scalability.html"><span class="num">1</span>Overview</a>
+		<a href="../scalability/gpus.html"><span class="num">2</span>GPUs</a>
+		<a href="../scalability/cluster.html"><span class="num">3</span>Many runs on many machines</a>
+		<a href="../scalability/multi-gpu.html" aria-current="page"><span class="num">4</span>One run on many GPUs</a>
+		<a href="../scalability/measurements.html"><span class="num">5</span>Measurements</a>
+	</div>
+</nav>
+<!-- /gen:subnav:scalability -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">Domain decomposition</a></li><li><a href="#status">Status</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="how">Domain decomposition</h2>
+<p>Each GPU owns one block of the grid and evolves it as it evolves a whole grid today. The stencils near a block&rsquo;s edge need a few points of the neighbouring block: these borders (the halo) are exchanged every step, between cards in one machine or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give the single card&rsquo;s results bit for bit.</p>
+
+<h2 id="status">Status</h2>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Step</th><th style="width:160px">Status</th></tr></thead>
+<tbody>
+<tr><td>Several GPUs in one machine</td><td><span class="pill todo">Planned for 1.0</span></td></tr>
+<tr><td>Several machines with a fast network between them</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
+<tr><td>Across the internet</td><td>Not planned: the borders are exchanged every step, which needs a fast network</td></tr>
+</tbody>
+</table>
+</div>
+<p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../scalability/cluster.html"><small>&larr; Previous</small>Many runs on many machines</a>
+	<a class="next" href="../scalability/measurements.html"><small>Next &rarr;</small>Measurements</a>
+</nav>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
