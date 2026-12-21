@@ -342,11 +342,34 @@ def counts_box(n):
             f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not tested</span><span class="cc-n">{n["untested"]}</span></li>'
             '</ul>')
 
-def verification_status():
-    """Overview, Roemer verification status: every check of every area (data/verification.json), as one status box like the
-    rows' status cells of Verification by physics area, its word derived the same way (area_status)."""
-    n = buckets([it for a in load("verification.json")["areas"] for it in a["items"]])
-    return f'<div class="statusbox">{pill(area_status(n))}{counts_box(n)}</div>'
+def verification_status(facts):
+    """Overview, Roemer verification status: one formal summary table of every check of every area (data/verification.json),
+    as wide as the table of the physics areas; the overall word derived as for the rows (area_status), and the areas counted
+    by their own status (planned comparisons apart)."""
+    d = load("verification.json")
+    items = [it for a in d["areas"] for it in a["items"]]
+    n = buckets(items)
+    total = n["pass"] + n["fail"] + n["untested"]
+    pct = lambda k: f'{100 * n[k] / total:.0f}&nbsp;%' if total else "&ndash;"
+    by_piece = {}
+    for it in items:
+        by_piece.setdefault(it["piece"], []).append(it)
+    words = [area_status(buckets(v)) for v in by_piece.values()]
+    areas = ", ".join(f"{words.count(w)} {w.lower()}" for w in ("Passed", "Partially passed", "Failed", "Not tested") if words.count(w))
+    released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
+    return ('<div class="table-responsive">\n<table class="data status-summary">\n'
+            f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
+            '<thead><tr><th scope="col">Overall status</th><th scope="col" class="num">Checks</th>'
+            '<th scope="col" class="num"><span class="cc-pass"><span class="cc-icon" aria-hidden="true">&#10004;</span></span> Passed</th>'
+            '<th scope="col" class="num"><span class="cc-fail"><span class="cc-icon" aria-hidden="true">&#10008;</span></span> Failed</th>'
+            '<th scope="col" class="num"><span class="cc-untested"><span class="cc-icon" aria-hidden="true">&#8987;</span></span> Not tested</th>'
+            '<th scope="col">Physics areas</th></tr></thead>\n<tbody>\n'
+            f'<tr><td>{pill(area_status(n))}</td><td class="num"><strong>{total}</strong></td>'
+            f'<td class="num"><strong>{n["pass"]}</strong><br><small>{pct("pass")}</small></td>'
+            f'<td class="num"><strong>{n["fail"]}</strong><br><small>{pct("fail")}</small></td>'
+            f'<td class="num"><strong>{n["untested"]}</strong><br><small>{pct("untested")}</small></td>'
+            f'<td>{len(words)} areas: {areas}</td></tr>\n'
+            '</tbody>\n</table>\n</div>')
 
 
 def verification_overview(facts):
@@ -441,7 +464,7 @@ def render(name, prefix, facts):
         # data/verification.json: one area's table; items newer than the release are marked as on the main branch
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
     if name == "verification_status":
-        return verification_status()
+        return verification_status(facts)
     if name == "verification_overview":
         return verification_overview(facts)
     if name.startswith("verification_comparisons:"):
