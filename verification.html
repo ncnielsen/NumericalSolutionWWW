@@ -59,14 +59,14 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Status by piece of physics</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#bit">Bit for bit</a></li><li><a href="#register">The register of comparisons</a></li><li><a href="#planned">Planned comparisons</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Status by piece of physics</a></li><li><a href="#counts">Checks by area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#bit">Bit for bit</a></li><li><a href="#register">The register of comparisons</a></li><li><a href="#planned">Planned comparisons</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">How we verify</h2>
 <p><strong>We reproduce published papers.</strong> For each piece of physics we take a paper with results to compare against, and we write down beforehand what counts as agreement. The pass marks come from the paper&rsquo;s own text: its numbers, its error bars, its spread between resolutions. They are committed to the repository <em>before</em> the run, so the commit shows that they were not chosen after the result was known. The register below gives, for every comparison, the commit that fixed its mark.</p>
 <p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed. Such changes so far: the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>.</p>
 <p><strong>We verify the code, not the papers.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
 <p><strong>One paper per piece of physics, for now.</strong> Each piece of physics is verified against the paper(s) named in the table below. Reproducing several papers for each piece is planned for later, after January 2027.</p>
-<p>The status words mean: <span class="pill done">Validated</span> agrees with the paper(s) on the compared quantities; <span class="pill wip">Tested</span> passes tests with exact solutions and convergence, but no paper comparison decides it; <span class="pill wip">Experimental</span> in the software, but failed or without its comparison, and marked as experimental in the guide; <span class="pill fail">Failed</span> the comparison with the paper failed; <span class="pill todo">Not run</span> the comparison has not been run.</p>
+<p>The status words mean: <span class="pill done">Validated</span> agrees with the paper(s) on the compared quantities; <span class="pill wip">Tested</span> passes tests with exact solutions and convergence, but no paper comparison decides it; <span class="pill wip">Experimental</span> in the software, but failed or without its comparison, and marked as experimental in the guide; <span class="pill plaus">Partially</span> some of the comparison's checks passed and some failed; <span class="pill fail">Failed</span> the comparison with the paper failed; <span class="pill todo">Not run</span> the comparison has not been run.</p>
 
 <h2 id="status">Status by piece of physics</h2>
 <p>Items marked &ldquo;on the main branch&rdquo; are in the development version for 0.12, not yet in the released <!-- gen:fact:version -->0.11.0<!-- /gen:fact:version -->.</p>
@@ -78,7 +78,7 @@
 <tr><td><a href="verification/spacetime-benchmarks.html"><strong>Spacetime: Z4c and CCZ4</strong></a></td><td><a href="https://arxiv.org/abs/gr-qc/0305023">Alcubierre et al. 2004</a>; <a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou 2018</a></td><td><span class="pill done">Validated</span></td><td>Every gauge-wave test passes in both formulations at 4th order; the expanding Gowdy test fails, as for every scheme in the literature.</td></tr>
 <tr><td><a href="verification/black-holes.html"><strong>Black holes, horizons and mesh refinement</strong></a></td><td>Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; Anninos et al. 1995 (head-on, a plausibility check)</td><td><span class="pill done">Validated</span></td><td>The final black hole agrees with the catalogue (mass 0.9515 against 0.9516); the merger time with the paper to 0.4 M. No pass mark was fixed before these runs.</td></tr>
 <tr><td><a href="verification/neutron-stars.html"><strong>Perfect fluid and neutron stars</strong></a></td><td>Font et al. 2002; Baiotti et al. 2005; <a href="https://arxiv.org/abs/2311.04989">Cook et al. 2023</a>; <a href="https://arxiv.org/abs/1311.4443">Bernuzzi et al. 2014</a></td><td><span class="pill wip">Tested</span></td><td>The unstable star collapses or migrates as published; the merger agrees to a few per cent, but our three resolutions do not converge.</td></tr>
-<tr><td><a href="verification/neutron-stars.html#frontier"><strong>Magnetic fields, nuclear tables and neutrinos</strong></a></td><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a></td><td><span class="pill fail">Failed</span></td><td>Two of five criteria failed (merger time, magnetic energy), also in the rerun; a finer grid moves the merger towards the paper&rsquo;s.</td></tr>
+<tr><td><a href="verification/neutron-stars.html#frontier"><strong>Magnetic fields, nuclear tables and neutrinos</strong></a></td><td><a href="https://arxiv.org/abs/2605.30548">Wen et al. 2026</a></td><td><span class="pill plaus">Partially</span></td><td>Two of five criteria failed (merger time, magnetic energy), also in the rerun; a finer grid moves the merger towards the paper&rsquo;s.</td></tr>
 <tr><td><a href="verification/harmonic-excision.html"><strong>Generalized harmonic formulation</strong></a></td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a></td><td><span class="pill done">Validated</span></td><td>The constraint-damping rates agree to four digits or better.</td></tr>
 <tr><td><a href="verification/harmonic-excision.html"><strong>Excision (cutting black holes out of the grid)</strong></a></td><td>None: exact solutions only</td><td><span class="pill wip">Tested</span></td><td>Holes at rest only; a moving hole fails (an open study).</td></tr>
 <tr><td><a href="verification/fundamental-fields.html"><strong>Boson and Proca stars</strong></a></td><td>Helfer et al.; Evstafyeva et al. 2023; Sanchis-Gual et al. 2017</td><td><span class="pill done">Validated</span></td><td>The equilibrium stars&rsquo; masses and frequencies agree.</td></tr>
@@ -94,6 +94,27 @@
 </table>
 </div>
 <!-- /gen:verification_status -->
+
+<h2 id="counts">Checks by area</h2>
+<!-- gen:verification_counts -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th><th style="width:80px">Failed</th><th>Other</th><th style="width:120px">Overall</th></tr></thead>
+<tbody>
+<tr><td><a href="verification/spacetime-benchmarks.html">Spacetime benchmarks</a></td><td>8</td><td>7</td><td>1</td><td>0</td><td><span class="pill plaus">Partially</span></td></tr>
+<tr><td><a href="verification/black-holes.html">Black holes and mesh refinement</a></td><td>12</td><td>10</td><td>0</td><td>2 <small>(1 plausibility check, 1 tested without a pass mark)</small></td><td><span class="pill done">Passed</span></td></tr>
+<tr><td><a href="verification/neutron-stars.html">Neutron stars and matter</a></td><td>12</td><td>7</td><td>2</td><td>3 <small>(1 plausibility check, 2 tested without a pass mark)</small></td><td><span class="pill plaus">Partially</span></td></tr>
+<tr><td><a href="verification/harmonic-excision.html">The generalized harmonic formulation and excision</a></td><td>5</td><td>4</td><td>1</td><td>0</td><td><span class="pill plaus">Partially</span></td></tr>
+<tr><td><a href="verification/fundamental-fields.html">Fundamental fields</a></td><td>3</td><td>1</td><td>1</td><td>1 <small>(1 not run)</small></td><td><span class="pill plaus">Partially</span></td></tr>
+<tr><td><a href="verification/beyond-gr.html">Beyond general relativity</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td><a href="verification/cosmology.html">Cosmology</a></td><td>5</td><td>4</td><td>1</td><td>0</td><td><span class="pill plaus">Partially</span></td></tr>
+<tr><td><a href="verification/waves.html">Waves and null infinity</a></td><td>6</td><td>4</td><td>1</td><td>1 <small>(1 plausibility check)</small></td><td><span class="pill plaus">Partially</span></td></tr>
+<tr><td><strong>All areas</strong></td><td><strong>54</strong></td><td><strong>40</strong></td><td><strong>7</strong></td><td><strong>7</strong></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Overall: <em>Passed</em> when every judged check passed, <em>Partially</em> when some passed and some failed, <em>Failed</em> when none passed. Other: plausibility checks, checks tested without a pass mark fixed beforehand, and checks not run.</p>
+<!-- /gen:verification_counts -->
 
 <h2 id="tests">From comparison to automated test</h2>
 <p>Every comparison with a paper that passes leaves an automated test behind: either a case in the <a href="verification/release-test.html">release integration test</a>, which reruns whole simulations before every release, or a short test with a known answer that keeps the comparison&rsquo;s essence. So a passed comparison cannot be lost silently by a later change.</p>

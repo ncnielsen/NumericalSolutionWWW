@@ -225,7 +225,7 @@ def devices():
     return "\n".join(out)
 
 PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
-        "Failed": "fail", "Not run": "todo", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
+        "Failed": "fail", "Partially": "plaus", "Not run": "todo", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
 
 
 def on_main(since, facts):
@@ -273,6 +273,43 @@ def verification_table(a, facts):
 def pill(word, facts=None, since=None):
     extra = f'<br><span class="pill wip">on the main branch, for {since}</span>' if since and facts and on_main(since, facts) else ""
     return f'<span class="pill {PILL.get(word, "todo")}">{word}</span>{extra}'
+
+
+def area_status(n):
+    """An area's overall word from its verdict counts: all passed; a mix of passed and failed is 'Partially'."""
+    p, f = n.get("pass", 0), n.get("fail", 0)
+    if f and p:
+        return "Partially"
+    if f:
+        return "Failed"
+    return "Passed" if p else "Not judged"
+
+
+def verification_counts(facts):
+    """Overview: per area, the number of checks and how they came out (from the same verdicts as the area tables)."""
+    d = load("verification.json")
+    pages = {"blackholes": "verification/black-holes.html", "stars": "verification/neutron-stars.html",
+             "harmonic": "verification/harmonic-excision.html", "fields": "verification/fundamental-fields.html",
+             "beyond-gr": "verification/beyond-gr.html", "cosmology": "verification/cosmology.html", "waves": "verification/waves.html"}
+    areas = [(e["title"], e["page"], e["counts"]) for e in d.get("extra_counts", [])]
+    for a in d["areas"]:
+        n = {}
+        for it in a["items"]:
+            n[it["verdict"]] = n.get(it["verdict"], 0) + 1
+        areas.append((a["title"], pages.get(a["id"], "verification.html"), n))
+    rows, tot = "", {"all": 0, "pass": 0, "fail": 0, "other": 0}
+    for title, page, n in areas:
+        total = sum(n.values()); other = total - n.get("pass", 0) - n.get("fail", 0)
+        others = ", ".join(f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check')}" for v in VERDICT if v in n and v not in ("pass", "fail"))
+        rows += (f'<tr><td><a href="{page}">{title}</a></td><td>{total}</td><td>{n.get("pass", 0)}</td><td>{n.get("fail", 0)}</td>'
+                 f'<td>{other}{(" <small>(" + others + ")</small>") if others else ""}</td><td>{pill(area_status(n))}</td></tr>\n')
+        tot["all"] += total; tot["pass"] += n.get("pass", 0); tot["fail"] += n.get("fail", 0); tot["other"] += other
+    rows += (f'<tr><td><strong>All areas</strong></td><td><strong>{tot["all"]}</strong></td><td><strong>{tot["pass"]}</strong></td>'
+             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["other"]}</strong></td><td></td></tr>\n')
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
+            '<th style="width:80px">Failed</th><th>Other</th><th style="width:120px">Overall</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
+            '<p class="small">Overall: <em>Passed</em> when every judged check passed, <em>Partially</em> when some passed and some failed, '
+            '<em>Failed</em> when none passed. Other: plausibility checks, checks tested without a pass mark fixed beforehand, and checks not run.</p>')
 
 
 def verification_status(facts):
@@ -344,6 +381,8 @@ def render(name, prefix, facts):
     if name.startswith("verification_area:"):
         # data/verification.json: one area's table; items newer than the release are marked as on the main branch
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
+    if name == "verification_counts":
+        return verification_counts(facts)
     if name == "verification_status":
         return verification_status(facts)
     if name == "verification_register":
