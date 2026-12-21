@@ -63,11 +63,16 @@
 </div>
 
 <h2 id="now">Where it stands</h2>
-<ul>
-<li><strong>Released:</strong> one run on one card, in-core or out-of-core; many runs on many machines with <code>roemer cluster</code>.</li>
-<li><strong>Planned for 1.0:</strong> one run on several GPUs in one machine.</li>
-<li><strong>After 1.0:</strong> one run on several machines joined by a fast network. Not across the internet: each step exchanges the blocks&rsquo; borders, which needs a fast connection.</li>
-</ul>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th style="width:260px">Level</th><th>What works today, and what comes</th><th style="width:150px">Status</th></tr></thead>
+<tbody>
+<tr><td><a href="scalability/gpus.html"><strong>Hardware acceleration</strong></a></td><td>One run on one GPU, in-core or out-of-core.</td><td><span class="pill done">Released</span></td></tr>
+<tr><td><a href="scalability/cluster.html"><strong>Distributed cluster</strong></a></td><td>Many runs on many machines with <code>roemer cluster</code>.</td><td><span class="pill done">Released</span></td></tr>
+<tr><td><a href="scalability/multi-gpu.html"><strong>Distributed domain decomposition</strong></a></td><td>One run on several GPUs in one machine (1.0); then on several machines joined by a fast network (after 1.0). Not across the internet: every step exchanges the blocks&rsquo; borders, which needs a fast connection.</td><td><span class="pill todo">Planned for 1.0</span></td></tr>
+</tbody>
+</table>
+</div>
 <p>What has been measured, and what is still to be measured: <a href="scalability/measurements.html">Measurements</a>.</p>
 		</div>
 	</div>
