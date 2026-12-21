@@ -241,7 +241,7 @@ def since_cell(since, facts):
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
 VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
            "not run": ("todo", "Not run", "not run"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
-           "tested": ("tested", "Tested, no mark", "tested without a pass mark")}
+           "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way")}
 
 
 def verdict_summary(items):
@@ -261,13 +261,37 @@ def verification_table(a, facts):
         cls, label, _ = VERDICT[it["verdict"]]
         mark = f'<br><small>{it["mark"]}</small>' if it.get("mark") else ""
         return f'<span class="pill {cls}">{label}</span>{mark}'
-    rows = "".join(f'<tr><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
-                   for it in a["items"])
+    rows = "".join(f'<tr id="{a["id"]}-{i}"><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
+                   for i, it in enumerate(a["items"], 1))
     return (verdict_summary(a["items"]) + '<div class="table-responsive">\n<table class="data verify">\n'
             '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
             f'<th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
             '<p class="verdict-key"><small><strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand. '
-            '<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.</small></p>')
+            '<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.'
+            + (' <strong>Under way:</strong> a comparison in stages whose next stage runs.' if any(it["verdict"] == "under way" for it in a["items"]) else "")
+            + '</small></p>')
+
+
+def verification_comparisons(a, facts):
+    """One area's items that are compared with a published paper, from the same items as its table (data/verification.json)."""
+    its = [(i, it) for i, it in enumerate(a["items"], 1) if it.get("paper")]
+    head = '<h2 id="comparisons">Comparisons with papers</h2>\n'
+    if not its:
+        return head + "<p>None on this page: its checks are against exact solutions and the processor&rsquo;s results.</p>"
+    for _, it in its:
+        assert it.get("quantity") and it.get("fixed") and it.get("outcome"), f'{a["id"]}: {it["title"]}: paper without quantity, fixed or outcome'
+    def verdict(it):
+        cls, label, _ = VERDICT[it["verdict"]]
+        return f'<span class="pill {cls}">{label}</span>' + (f'<br><span class="pill wip">on the main branch, for {it["since"]}</span>' if on_main(it["since"], facts) else "")
+    rows = "".join(f'<tr><td>{it["paper"]}</td><td><a href="#{a["id"]}-{i}">{it["quantity"]}</a></td><td>{it["mark"]}</td><td>{it["fixed"]}</td>'
+                   f'<td>{it["outcome"]}</td><td>{verdict(it)}</td></tr>\n' for i, it in its)
+    n = len(its)
+    return (head + f'<p>{n} {"comparison" if n == 1 else "comparisons"} with published papers on this page, each a row of the table above (the quantity links to it): '
+            'what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), the result and the verdict. '
+            '&ldquo;Not on record&rdquo;: the comparison was made before pass marks were committed ahead of each run (from 19 December 2026 on).</p>\n'
+            '<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th>'
+            '<th style="width:150px">Mark fixed</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>\n<tbody>\n'
+            + rows + "</tbody>\n</table>\n</div>")
 
 
 def pill(word, facts=None, since=None):
@@ -288,10 +312,10 @@ def area_status(n):
 def verification_counts(facts):
     """Overview: per area, the number of checks and how they came out (from the same verdicts as the area tables)."""
     d = load("verification.json")
-    pages = {"blackholes": "verification/black-holes.html", "stars": "verification/neutron-stars.html",
+    pages = {"benchmarks": "verification/spacetime-benchmarks.html", "blackholes": "verification/black-holes.html", "stars": "verification/neutron-stars.html",
              "harmonic": "verification/harmonic-excision.html", "fields": "verification/fundamental-fields.html",
              "beyond-gr": "verification/beyond-gr.html", "cosmology": "verification/cosmology.html", "waves": "verification/waves.html"}
-    areas = [(e["title"], e["page"], e["counts"]) for e in d.get("extra_counts", [])]
+    areas = []
     for a in d["areas"]:
         n = {}
         for it in a["items"]:
@@ -309,7 +333,7 @@ def verification_counts(facts):
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
             '<th style="width:80px">Failed</th><th>Other</th><th style="width:120px">Overall</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
             '<p class="small">Overall: <em>Passed</em> when every judged check passed, <em>Partially</em> when some passed and some failed, '
-            '<em>Failed</em> when none passed. Other: plausibility checks, checks tested without a pass mark fixed beforehand, and checks not run.</p>')
+            '<em>Failed</em> when none passed. Other: plausibility checks, checks tested without a pass mark fixed beforehand, checks not run, and comparisons in stages still under way.</p>')
 
 
 def verification_status(facts):
@@ -318,16 +342,6 @@ def verification_status(facts):
                    f'<td>{pill(r["status"], facts, r.get("since"))}</td><td>{r["note"]}</td></tr>\n' for r in load("verification.json")["physics"])
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:190px">Physics</th><th style="width:260px">Paper(s)</th>'
             '<th style="width:120px">Status</th><th>In short</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
-
-
-def verification_register(facts):
-    """data/verification.json "register": every comparison with a paper, its pass mark and when the mark was fixed."""
-    rows = "".join(f'<tr><td>{r["paper"]}</td><td>{r["quantity"]}</td><td>{r["mark"]}</td><td>{r["fixed"]}</td><td>{r["result"]}</td>'
-                   f'<td>{pill(r["verdict"], facts, r.get("since"))}</td><td><a href="{r["link"]}">details</a></td></tr>\n'
-                   for r in load("verification.json")["register"])
-    return ('<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th>'
-            '<th style="width:150px">Mark fixed</th><th>Result</th><th style="width:110px">Verdict</th><th></th></tr></thead>\n<tbody>\n'
-            + rows + "</tbody>\n</table>\n</div>")
 
 
 def render(name, prefix, facts):
@@ -385,8 +399,9 @@ def render(name, prefix, facts):
         return verification_counts(facts)
     if name == "verification_status":
         return verification_status(facts)
-    if name == "verification_register":
-        return verification_register(facts)
+    if name.startswith("verification_comparisons:"):
+        # the same area's items that are compared with a paper
+        return verification_comparisons(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
     if name.startswith("subnav:"):
         label, tabs = SUBNAV[name[7:]]
         links = "".join(f'\t\t<a href="{h}"{" aria-current=\"page\"" if h == CURRENT["page"] else ""}><span class="num">{i}</span>{t}</a>\n'
@@ -465,7 +480,7 @@ def build(check=False):
     words = "zero one two three four five six seven eight nine ten eleven twelve".split()
     n = len(load("studies.json")["studies"])  # the research studies (open questions); reproductions are under Verification
     facts["studies_count"] = words[n] if n < len(words) else str(n)
-    n = len(load("verification.json")["register"])  # comparisons with published papers, in the register
+    n = sum(1 for a in load("verification.json")["areas"] for it in a["items"] if it.get("paper"))  # comparisons with published papers
     facts["comparisons_count"] = words[n] if n < len(words) else str(n)
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
