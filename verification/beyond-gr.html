@@ -64,7 +64,18 @@
 <h2 id="papers">Papers used</h2>
 <div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a>, Fig. 2: the scalar field averaged over the horizon of a black hole with and without spin. The paper gives no error bar; the 2&nbsp;% tolerance was agreed before the runs (<a href="https://github.com/ncnielsen/roemer/commit/dc11e61">dc11e61</a>).</li></ul></div>
 <h2 id="tests">Tests and results</h2>
-<!-- gen:verification_area:beyond-gr --><!-- /gen:verification_area:beyond-gr -->
+<!-- gen:verification_area:beyond-gr -->
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr><td><strong>Scalar&ndash;Gauss&ndash;Bonnet gravity: the equations</strong></td><td>The full coupled system converges at order 3.78 against itself on three grids. With the coupling off it gives the generalized harmonic equations to 2&times;10<sup>&minus;15</sup>.</td><td>Order 4; general relativity without the coupling</td><td>0.11</td></tr>
+<tr><td><strong>A black hole with a scalar field, against a paper</strong></td><td>The scalar field averaged over the horizon at 100M, at a coupling of 0.07M&sup2;: 0.1299 and 0.1304 without spin (spacings 0.1M and 0.067M), 0.1162 with spin 0.7M (0.05M). The largest difference is 0.7% (2% allowed). <strong>There is no error bar:</strong> with spin, the values on three grids do not approach a limit in order.</td><td><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a>, Fig. 2: 0.1308 without spin, 0.1166 with spin</td><td>0.11</td></tr>
+<tr><td><strong>On the GPU</strong></td><td>A spinning hole cut out of the grid, also on three levels of refinement: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:verification_area:beyond-gr -->
 		</div>
 	</div>
 </div>

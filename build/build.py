@@ -429,7 +429,7 @@ def build(check=False):
                 body = re.sub(r'href="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda x: f'href="{prefix}{x.group(1)}"', body)
             inline = m.group(1).startswith(("fact:", "cap:"))
             return f"<!-- gen:{m.group(1)} -->" + (body if inline else "\n" + body + "\n") + f"<!-- /gen:{m.group(1)} -->"
-        s = re.sub(r"<!-- gen:([\w: ]+) -->.*?<!-- /gen:\1 -->", gen, s, flags=re.S)
+        s = re.sub(r"<!-- gen:([\w: -]+) -->.*?<!-- /gen:\1 -->", gen, s, flags=re.S)
         if s != old:
             stale.append(p)
             if not check:
