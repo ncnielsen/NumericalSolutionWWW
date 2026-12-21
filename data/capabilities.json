@@ -1,9 +1,9 @@
 [
  {
   "area": "Spacetime",
-  "since": "0.1; CCZ4 0.2; BSSN 0.8.1; generalized harmonic 0.11",
-  "now": "Z4c, CCZ4 and Z4cc with constraint damping, and BSSN for comparisons with BSSN codes (since 0.8.1); the generalized harmonic formulation with constraint damping (since 0.11); 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearized gravity) isolates what is nonlinear.",
-  "next": "Constraint-preserving boundaries, hyperboloidal slices.",
+  "since": "0.1; CCZ4 0.2; BSSN 0.8.1; generalized harmonic 0.11; hyperboloidal slices 0.12 (experimental)",
+  "now": "Z4c, CCZ4 and Z4cc with constraint damping, and BSSN for comparisons with BSSN codes (since 0.8.1); the generalized harmonic formulation with constraint damping (since 0.11); 1+log or harmonic slicing and the Gamma-driver shift; 4th-order finite differences, Kreiss&ndash;Oliger dissipation, RK4 or a low-storage integrator; radiative (NewRad) or periodic boundaries; all &ldquo;Apples with Apples&rdquo; tests. A linear partner (Maxwell plus linearized gravity) isolates what is nonlinear. Hyperboloidal slices, experimental (since 0.12): the spherical wave equation in flat spacetime on slices that reach null infinity; not coupled to Einstein&rsquo;s equations.",
+  "next": "Constraint-preserving boundaries; hyperboloidal slices for Einstein&rsquo;s equations.",
   "short": "Z4c, CCZ4 and Z4cc, finite differences; BSSN (0.8.1); generalized harmonic (0.11)",
   "card": {
    "title": "Einstein&rsquo;s equations",
@@ -12,8 +12,8 @@
  },
  {
   "area": "Black holes",
-  "since": "0.2; on the GPU 0.5; orbiting binaries 0.6; spectral data 0.7; excision 0.11",
-  "now": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their mass, spin (approximate Killing vector) and multipoles; head-on collisions and orbiting binaries through merger and ringdown: the R1 binary of Brügmann et al. 2008 leaves a black hole of mass {{study3_mass}} and spin {{study3_spin}} (catalogue: {{study3_mass_sxs}} and {{study3_spin_sxs}}); Bowen&ndash;York data also to spectral accuracy (as in the two-punctures method). Excision, the inside of a hole cut out of the grid, in the generalized harmonic formulation and <strong>for holes at rest only</strong>: with a moving hole, runs on fine grids fail, so binaries use punctures (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.11</a>).",
+  "since": "0.2; on the GPU 0.5; orbiting binaries 0.6; spectral data 0.7; excision 0.11; spinning excision 0.12",
+  "now": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York with momenta and spins), the moving-puncture gauge, apparent horizons and the common horizon from the moment it forms, with their mass, spin (approximate Killing vector) and multipoles; head-on collisions and orbiting binaries through merger and ringdown: the R1 binary of Brügmann et al. 2008 leaves a black hole of mass {{study3_mass}} and spin {{study3_spin}} (catalogue: {{study3_mass_sxs}} and {{study3_spin_sxs}}); Bowen&ndash;York data also to spectral accuracy (as in the two-punctures method). Excision, the inside of a hole cut out of the grid, in the generalized harmonic formulation (for a spinning hole as a spheroid, since 0.12) and <strong>for holes at rest only</strong>: with a moving hole, runs on fine grids fail, so binaries use punctures (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.12</a>).",
   "next": "Unequal masses and spins with recoil kicks; a way to cut out moving holes (<a href=\"studies/moving-excision/index.html\">Moving excision</a>).",
   "short": "Punctures, horizons with spin and multipoles, head-on collisions, orbiting binaries through merger; excision for holes at rest (0.11)",
   "card": {
@@ -30,9 +30,9 @@
  },
  {
   "area": "Neutron stars and matter",
-  "since": "Maxwell 0.1; fluid 0.3; on the GPU 0.4; collapse to a black hole 0.7; binary neutron stars 0.9; magnetic fields, nuclear tables, neutrinos, boson and Proca stars 0.10",
-  "now": "A relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations; TOV stars, their oscillation, migration and collapse from run files, continued after the black hole forms (the fluid deep inside the horizon is held at the atmosphere). Higher-order fluid numerics and piecewise-polytropic equations of state; tabulated nuclear equations of state; ideal magnetohydrodynamics with constrained transport; neutrinos by leakage or two-moment (M1) transport. <strong>Magnetic fields are not validated against a published merger:</strong> the one full comparison failed two of its five criteria (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>). Boson and Proca stars: complex scalar and massive vector fields. Maxwell is built in; your own matter plugs in through the <code>Matter</code> trait, on the processor and the GPU.",
-  "next": "The magnetised merger again, with the corrected initial field (under way).",
+  "since": "Maxwell 0.1; fluid 0.3; on the GPU 0.4; collapse to a black hole 0.7; binary neutron stars 0.9; magnetic fields, nuclear tables, neutrinos, boson and Proca stars 0.10; superradiance 0.12 (experimental)",
+  "now": "A relativistic perfect fluid (Valencia formulation, shock capturing) coupled to Einstein&rsquo;s equations; TOV stars, their oscillation, migration and collapse from run files, continued after the black hole forms (the fluid deep inside the horizon is held at the atmosphere). Higher-order fluid numerics and piecewise-polytropic equations of state; tabulated nuclear equations of state; ideal magnetohydrodynamics with constrained transport; neutrinos by leakage or two-moment (M1) transport. <strong>Magnetic fields are not validated against a published merger:</strong> the one full comparison failed two of its five criteria (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>). Boson and Proca stars: complex scalar and massive vector fields; refinement boxes do not yet follow boson stars. Superradiance round a spinning black hole, experimental (since 0.12): a Proca test field on a fixed Kerr background, whose growth rate is 7.3% below Dolan 2018, where 5% is allowed. Maxwell is built in; your own matter plugs in through the <code>Matter</code> trait, on the processor and the GPU.",
+  "next": "Refinement boxes that follow boson stars, and superradiance near the excision surface (0.13); the magnetised merger on a finer grid (under way).",
   "short": "Perfect fluid, magnetic fields (0.10; not validated against a published merger), nuclear tables, neutrinos, boson and Proca stars, Maxwell, your own matter",
   "card": {
    "title": "Neutron stars and matter",
@@ -48,16 +48,16 @@
  },
  {
   "area": "Cosmology",
-  "since": "0.11",
-  "now": "A periodic box of an expanding universe filled with radiation, with random density waves and the spectrum of the gravitational waves they make, in full general relativity, on the processor and the GPU. <strong>One of two comparisons with Ning et al. 2026 missed its criterion</strong>; two new runs passed a new one (<a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>). No pictures yet, no refined grids, no matter other than radiation.",
-  "next": "Pictures of the density and of the waves (0.12).",
+  "since": "0.11; films 0.12",
+  "now": "A periodic box of an expanding universe filled with radiation, with random density waves and the spectrum of the gravitational waves they make, in full general relativity, on the processor and the GPU. <strong>One of two comparisons with Ning et al. 2026 missed its criterion</strong>; two new runs passed a new one (<a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>). Films of the density contrast and the gravitational waves (since 0.12). No refined grids, no matter other than radiation.",
+  "next": "No date: refined grids, matter other than radiation.",
   "short": ""
  },
  {
   "area": "Waves and measurements",
-  "since": "0.1; all modes and extrapolation 0.6; &Psi;<sub>4</sub> as a field 0.7",
-  "now": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity, the strain, radiated energy and angular momentum; ADM and Komar integrals; horizon mass, spin and multipoles; the constraints. The R1 binary's &Psi;<sub>4</sub> (2,2) mode converges to the SXS catalogue's waveform (mismatch {{study3_mismatch}} at the finest resolution).",
-  "next": "Cauchy-characteristic extraction: waveforms at null infinity.",
+  "since": "0.1; all modes and extrapolation 0.6; &Psi;<sub>4</sub> as a field 0.7; null infinity 0.12",
+  "now": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity, the strain, radiated energy and angular momentum; ADM and Komar integrals; horizon mass, spin and multipoles; the constraints. The R1 binary's &Psi;<sub>4</sub> (2,2) mode converges to the SXS catalogue's waveform (mismatch {{study3_mismatch}} at the finest resolution). Waveforms at null infinity by Cauchy-characteristic extraction (since 0.12): the strain, the news and &Psi;<sub>4</sub>, compared with SXS:BBH_ExtCCE:0001 and passing every mark, by a measure chosen after the first comparison (<a href=\"verification/waves.html#cce\">Waves and null infinity</a>). The gravitational-wave memory from the news is experimental: <strong>its validation failed</strong>.",
+  "next": "The memory judged again (0.13); fixing the BMS frame of the strain.",
   "short": "&Psi;<sub>4</sub>, radiated energy and momentum",
   "card": {
    "title": "Waves and measurements",
@@ -74,7 +74,7 @@
  {
   "area": "GPUs",
   "since": "NVIDIA 0.1; AMD 0.3",
-  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). The kernels new in 0.11 have not yet run on an AMD card.",
+  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). The kernels new in 0.11 and 0.12 (generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, cosmology, superradiance) have not yet run on an AMD card.",
   "next": "Several GPUs in one machine, then several machines.",
   "short": "The whole evolution on one NVIDIA or AMD card, computationally equivalent to the processor (identical to the last bit), also beyond its memory",
   "card": {

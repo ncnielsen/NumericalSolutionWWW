@@ -10,7 +10,7 @@
 	<meta name="description" content="numerical-relativity user guide: Cosmology: curvature perturbations and their gravitational waves.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=9f90a3f012">
+	<link rel="stylesheet" href="../assets/site.css?v=de2e58dd01">
 <!-- /gen:head -->
 </head>
 <body>
@@ -33,13 +33,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.11.0, chapter 25 of 27</div>
+		<div class="kicker">User guide for 0.12.0, chapter 25 of 29</div>
 		<h1>Cosmology: curvature perturbations and their gravitational waves</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#convergence">Convergence</a></li><li><a href="#validation-against-the-papers">Validation against the papers</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#convergence">Convergence</a></li><li><a href="#validation-against-the-papers">Validation against the papers</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>Runs on the processor and on the GPU (kernels for NVIDIA and AMD), equal bit for bit (the FLRW
 exterior on the processor only). Not yet run on an AMD card. See the <a href="validation.html#known-limitations-of-release-011">known limitations</a>.</em></p>
@@ -133,7 +133,7 @@ every = 0.1
 </code></pre>
 <p>The pieces are entries of the registry like any other (<code>roemer extensions</code> lists them under <code>roemer</code>): the
 initial-data kinds <code>curvature_perturbation</code>, <code>curvature_bump</code> and <code>flrw</code>, the table <code>[cosmology]</code> and the observers
-<code>gw_spectrum</code> and <code>flrw</code>; the built-in observer <code>constraints</code> is measured on the periodic box. They run on the system
+<code>gw_spectrum</code> and <code>flrw</code>; the built-in observers <code>constraints</code> and <code>fields</code> are measured on the periodic box. They run on the system
 <code>cosmology</code> of the one run loop, with its checkpoints (resumed on either device) and output. The lapse and the shift
 are the cosmological ones, so <code>[gauge]</code> takes no <code>lapse</code>, <code>shift</code> or <code>eta</code>; there is no <code>[fluid]</code> table.
 <code>[evolution] dissipation</code> defaults to 0.1 as in every run file: the papers use none, so write 0.
@@ -145,6 +145,14 @@ steps and the memory. The observers write:</p>
 <li><code>flrw</code>: <code>t</code>, <code>a_V</code>, <code>H_V</code>, <code>alpha_V</code>, <code>rho_V</code> (the volume average of ρ), and the reference’s <code>a_ref</code>, <code>H_ref</code>,
 <code>rho_ref</code>.</li>
 <li><code>constraints</code>: <code>t</code>, <code>H_l2</code>, <code>M_l2</code>, the norms of SM Eq. S32 (‖M‖ with δ^ij).</li>
+<li><code>fields</code> (<em>since 0.12</em>): 3D data or a plane for films, with the keys and files of the
+<a href="outputs.html#3d-output-and-films-the-fields-observer"><code>fields</code> observer</a> and fields of its own: <code>delta</code>, the density
+contrast ρ/⟨ρ⟩_V − 1; <code>hTT_xx</code>, <code>hTT_xy</code>, <code>hTT_xz</code>, <code>hTT_yy</code>, <code>hTT_yz</code>, <code>hTT_zz</code>, the transverse-traceless part of
+γ_ij/a_V² − δ_ij, projected as the spectrum’s rate is (SM Eqs. S27 and S28); <code>rho</code>, <code>alpha</code>, <code>chi</code> and <code>K</code>. The default
+is <code>["delta", "hTT_xy"]</code>. The plane passes through the box’s centre unless <code>plane_at</code> is given. The wave’s projection
+takes six Fourier transforms of the whole box per output, also for a plane. At second order the tensor part depends
+on the slicing, so the picture shows the waves in the run’s gauge. The run
+file <code>studies/scalar-induced-gw/runs/sigw_n256_a1e-3_film.toml</code> writes 200 planes.</li>
 </ul>
 <p><strong>Cost.</strong> One RK4 step updates 26 values per point. On the GPU the box is padded with three ghost layers (the
 periodic boundary) and needs 872 bytes per padded point: 256³ takes 15.7 GB (an RTX 4090 holds it), the papers’
@@ -314,7 +322,7 @@ resolution (256³ to 512³), on a GPU.</p>
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="proca-stars.html"><small>&larr; Previous</small>Proca stars: the complex massive vector field</a>
-	<a class="next" href="validation.html"><small>Next &rarr;</small>What the tests guarantee</a>
+	<a class="next" href="null-infinity.html"><small>Next &rarr;</small>Waveforms at null infinity: Cauchy-characteristic extraction</a>
 </nav>
 
 <footer class="site-footer">

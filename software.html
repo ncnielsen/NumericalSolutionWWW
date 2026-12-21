@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=9f90a3f012">
+	<link rel="stylesheet" href="assets/site.css?v=de2e58dd01">
 <!-- /gen:head -->
 </head>
 <body>
@@ -36,7 +36,7 @@
 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
 		<div class="kicker">The software</div>
 		<h1>Roemer</h1>
-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.11.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
+		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.12.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
 	</div>
 </section>
 <nav class="study-tabs" aria-label="The software">
@@ -78,18 +78,18 @@
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
-<p>Release 0.11.0: 691 test cases, and for every 100 lines of program code there are 51 lines of test code.</p>
+<p>Release 0.12.0: 736 test cases, and for every 100 lines of program code there are 50 lines of test code.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th><th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>
 <tbody>
-<tr><td>numerical-relativity</td><td class="r">510</td><td class="r">38,571</td><td class="r">20,910</td><td class="r">8,911</td></tr>
-<tr><td>numerical-relativity-gpu</td><td class="r">114</td><td class="r">14,151</td><td class="r">5,708</td><td class="r">1,915</td></tr>
-<tr><td>roemer</td><td class="r">13</td><td class="r">648</td><td class="r">1,190</td><td class="r">131</td></tr>
+<tr><td>numerical-relativity</td><td class="r">553</td><td class="r">42,164</td><td class="r">22,206</td><td class="r">9,462</td></tr>
+<tr><td>numerical-relativity-gpu</td><td class="r">116</td><td class="r">14,451</td><td class="r">5,793</td><td class="r">1,964</td></tr>
+<tr><td>roemer</td><td class="r">13</td><td class="r">657</td><td class="r">1,190</td><td class="r">138</td></tr>
 <tr><td>numerical-relativity-cluster</td><td class="r">4</td><td class="r">974</td><td class="r">64</td><td class="r">172</td></tr>
 <tr><td>numerical-relativity-light</td><td class="r">18</td><td class="r">1,478</td><td class="r">665</td><td class="r">228</td></tr>
-<tr><td>The guide</td><td></td><td></td><td></td><td class="r">5,249</td></tr>
-<tr><th>Total</th><th class="r">691</th><th class="r">58,289</th><th class="r">29,482</th><th class="r">17,198</th></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">5,510</td></tr>
+<tr><th>Total</th><th class="r">736</th><th class="r">62,191</th><th class="r">30,863</th><th class="r">18,066</th></tr>
 </tbody>
 </table>
 </div>
@@ -99,11 +99,12 @@
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
 <ul>
-<li><strong>0.11.0, 2026-12-20:</strong> Einstein's equations in the generalized harmonic formulation with excised black holes, a theory beyond general relativity (scalar–Gauss–Bonnet gravity), and an expanding radiation-filled universe with its gravitational waves. Each runs from a run file, on the processor and on the graphics card, and each has been compared with a published result.</li>
+<li><strong>0.12.0, 2026-12-21:</strong> Gravitational waveforms at future null infinity by Cauchy-characteristic extraction (CCE), compared with a published simulation and passing every test of a criterion fixed before the run; films of the expanding universe's density and waves; and three experimental parts that are shipped with their results but are not validated: the gravitational-wave memory from the news, superradiance round a spinning black hole, and hyperboloidal slices.</li>
 </ul>
 <!-- /gen:releases_latest -->
-<p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>). Black holes can be cut out of the grid only when they are at rest. Read the <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a> before you use the release for science.</p>
-<p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. Release 0.11 changes nothing here; a new run with a corrected starting field is under way. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
+<p><strong>Release 0.12: the gravitational-wave memory failed its validation, and superradiance missed its mark.</strong> Both ship as experimental, as do hyperboloidal slices. The memory misses one mark at each worldtube (the energy-flux balance law closes to 17.3&nbsp;% at r = 30, where 5&nbsp;% is allowed); the growth rate of superradiance is 7.3&nbsp;% below the published value, where 5&nbsp;% is allowed. Waveforms at null infinity pass every mark against a published simulation, by a measure chosen after the first comparison had been seen (<a href="verification/waves.html#cce">Waves and null infinity</a>). Black holes can be cut out of the grid only when they are at rest, and refinement boxes do not yet follow boson stars. Read the <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.12</a> before you use the release for science.</p>
+<p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>).</p>
+<p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. Releases 0.11 and 0.12 change nothing here; a new run with a corrected starting field is under way. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
 
 <h2 id="more">More</h2>
 <ul>

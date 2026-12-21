@@ -10,7 +10,7 @@
 	<meta name="description" content="numerical-relativity user guide: Using the library.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=9f90a3f012">
+	<link rel="stylesheet" href="../assets/site.css?v=de2e58dd01">
 <!-- /gen:head -->
 </head>
 <body>
@@ -33,13 +33,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.11.0, chapter 5 of 27</div>
+		<div class="kicker">User guide for 0.12.0, chapter 5 of 29</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#where-things-are">Where things are</a></li><li><a href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></li><li><a href="#fluids">Fluids</a></li><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#errors">Errors</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-crates">The crates</a></li><li><a href="#where-things-are">Where things are</a></li><li><a href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></li><li><a href="#fluids">Fluids</a></li><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#errors">Errors</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
 		<div class="content prose guide">
 <p><code>roemer</code> covers a lot, but sometimes you’ll want more control: your own initial data, your own
 measurements, or a simulation embedded in a larger program. For that, you use the software as a Rust
@@ -69,22 +69,64 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
     sim.run(|line| println!("{line}"))?;
     Ok(())
 }</code></pre>
+<h2 id="the-crates"><a class="header" href="#the-crates">The crates</a></h2>
+<p>The software is six crates. Most programs need only the core, or <code>roemer</code>, which re-exports it:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Crate</th><th>What it is</th><th>Main entry points</th><th>API</th></tr>
+</thead>
+<tbody>
+<tr><td><code>numerical-relativity</code></td><td>the core: every system, the mesh, initial data, measurements, run files, the CPU code</td><td><code>prelude</code>, <code>run::simulation::Simulation</code>, <code>run::runfile::parse</code> and <code>run::runner::run</code>, <code>Error</code></td><td><a href="https://docs.rs/numerical-relativity">docs.rs</a></td></tr>
+<tr><td><code>numerical-relativity-gpu</code></td><td>the NVIDIA (CUDA) and AMD (HIP, <code>--features hip</code>) backends, bit for bit the processor’s results</td><td><code>GpuBackend</code> and <code>gpu_options()</code> for run files, <code>evolvers</code> for a <code>Simulation</code>, <code>GpuMatter</code> for your own matter, <code>gpu_available()</code></td><td><a href="https://docs.rs/numerical-relativity-gpu">docs.rs</a></td></tr>
+<tr><td><code>numerical-relativity-cluster</code></td><td><code>roemer cluster</code>: independent runs on several machines over SSH</td><td><code>main_with</code></td><td><a href="https://docs.rs/numerical-relativity-cluster">docs.rs</a></td></tr>
+<tr><td><code>roemer</code></td><td>the program <code>roemer</code>; as a library it re-exports the core unchanged (<code>roemer::run</code> is <code>numerical_relativity::run</code>)</td><td><code>cli::main_with</code>, <code>cli::builtin_extensions</code></td><td><a href="https://docs.rs/roemer">docs.rs</a></td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The program’s commands (<code>roemer</code> with no arguments shows their options, as does the documentation of <code>roemer::cli</code>):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>roemer run FILE...</code></td><td>run each run file; resumable (finished runs are skipped, interrupted ones continue from their checkpoint); <code>--from CHECKPOINT</code> branches from another run</td></tr>
+<tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it</td></tr>
+<tr><td><code>roemer testbed TEST</code></td><td>a standard “Apples with Apples” testbed</td></tr>
+<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum, extrapolation to infinity, the strain</td></tr>
+<tr><td><code>roemer cce RUN.h5</code></td><td>Cauchy-characteristic extraction: the strain, news and Ψ₄ at null infinity from a <code>cce_worldtube</code> record</td></tr>
+<tr><td><code>roemer cce memory CCE.h5</code></td><td>the displacement memory and the balance-law report of a <code>roemer cce</code> output (experimental)</td></tr>
+<tr><td><code>roemer fuka-points FILE.toml</code>, <code>roemer lorene-points FILE.toml</code></td><td>the grid points at which FUKA’s or LORENE’s exporter evaluates a binary-neutron-star data set</td></tr>
+<tr><td><code>roemer convert FILE...</code></td><td>write a format-3 run file for each file an extension converts</td></tr>
+<tr><td><code>roemer upgrade FILE...</code></td><td>rewrite format-2 run files in format 3, comments kept</td></tr>
+<tr><td><code>roemer extensions</code></td><td>list the extensions built in and the run-file pieces they add</td></tr>
+<tr><td><code>roemer cluster COMMAND</code></td><td>runs on several machines (<a href="cluster.html">Running on several machines</a>)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>From Python, the same compiled code runs run files and reads their results: see <a href="python.html">Python</a>.</p>
 <h2 id="where-things-are"><a class="header" href="#where-things-are">Where things are</a></h2>
-<p>The library is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
-<code>eos::Eos</code>, <code>runfile::parse</code>) are relative to their group:</p>
+<p>The core crate is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
+<code>eos::Eos</code>, <code>runfile::parse</code>) are relative to their group. Parts marked <em>experimental</em> run but are not yet
+validated against their published references:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
 <tr><th>Module</th><th>What is in it</th></tr>
 </thead>
 <tbody>
-<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code>, <code>gh</code> (generalized harmonic, excision), <code>sgb</code> (scalar–Gauss–Bonnet), <code>cosmology</code></td></tr>
+<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code>, <code>gh</code> (generalized harmonic, excision), <code>sgb</code> (scalar–Gauss–Bonnet), <code>cosmology</code> (its FLRW exterior, <code>FlrwShell</code>, <em>experimental</em>), <code>hyperboloidal</code> (hyperboloidal slices, <em>experimental</em>)</td></tr>
 <tr><td><code>mesh</code></td><td><code>refinement_tree</code> (boxes, moving boxes, <code>adaptive</code> regridding), <code>refinement</code></td></tr>
 <tr><td><code>hydro</code></td><td><code>fluid3d</code>, <code>fluid_cells</code>, <code>fluid_tree</code>, <code>fluid_options</code>, <code>fluid_scheme</code>, <code>eos</code>, <code>mhd</code>, <code>neutrinos</code>, <code>m1</code>, <code>tracers</code>, <code>fluid_budget</code>, <code>failure</code>, <code>fluid</code></td></tr>
-<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code></td></tr>
+<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code>, <code>superradiance</code> (a Proca field round a Kerr hole, <em>experimental</em>)</td></tr>
 <tr><td><code>initial_data</code></td><td><code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, <code>boson_star</code>, <code>lorene</code>, <code>fuka</code>, <code>einstein_maxwell</code>, <code>poisson</code>, <code>multigrid</code></td></tr>
 <tr><td><code>analysis</code></td><td><code>horizon</code>, <code>psi4</code>, <code>sphere</code>, <code>waveforms</code>, <code>flux</code>, <code>radiation</code>, <code>fields_output</code></td></tr>
-<tr><td><code>run</code></td><td>the run loop, <code>runfile</code>, <code>runner</code>, <code>registry</code>, <code>extension</code>, <code>checkpoint</code>, <code>output</code>, <code>simulation</code></td></tr>
+<tr><td><code>cce</code></td><td>Cauchy-characteristic extraction to null infinity: <code>observer</code> (the <code>cce_worldtube</code> observer), <code>worldtube</code>, <code>boundary</code>, <code>equations</code>, <code>radial</code>, <code>swsh</code>, <code>evolve</code>, <code>analytic</code> (test spacetimes), <code>cli</code> (<code>roemer cce</code>), <code>memory</code> (the memory output, <em>experimental</em>), <code>complex</code></td></tr>
+<tr><td><code>convergence</code></td><td>problems with known answers for the convergence tests (<code>EntropyWave</code>, <code>Michel</code>, <code>AlfvenWave</code>), shared by the processor’s and the GPU’s tests</td></tr>
+<tr><td><code>run</code></td><td>the run loop (<code>drive</code>, <code>system</code>, <code>systems</code>, <code>observer</code>, <code>controller</code>, <code>clock</code>), <code>runfile</code>, <code>runner</code>, <code>registry</code>, <code>extension</code>, <code>checkpoint</code>, <code>resume</code>, <code>residency</code>, <code>output</code>, <code>simulation</code></td></tr>
+<tr><td><code>error</code></td><td>the crate’s <code>Error</code> and <code>Result</code> (also at the crate’s root)</td></tr>
+<tr><td><code>prelude</code></td><td>the common types in one import</td></tr>
 </tbody>
 </table></div>
 </div>

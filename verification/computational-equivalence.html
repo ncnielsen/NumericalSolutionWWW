@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=9f90a3f012">
+	<link rel="stylesheet" href="../assets/site.css?v=de2e58dd01">
 <!-- /gen:head -->
 </head>
 <body>
@@ -63,14 +63,14 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The golden runs</a></li><li><a href="#limits">The limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="gpu">The GPU equals the processor</h2>
-<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: in-core, with the low-storage integrator, and out-of-core beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card; these have not yet run on an AMD card. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
+<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: in-core, with the low-storage integrator, and out-of-core beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card; these have not yet run on an AMD card. Since 0.12 it also covers the fields written for cosmology films and the superradiance field, likewise on an NVIDIA card only. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
 <p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models: see <a href="../scalability/gpus.html">Supported GPUs</a>.</p>
 
 <h2 id="restart">A resumed run equals the straight run</h2>
 <p>A run stopped at a checkpoint and resumed, on either device, gives results computationally equivalent to the straight run&rsquo;s. The tests of checkpoints have their own page: <a href="../verification/checkpoints.html">Checkpoints</a>.</p>
 
 <h2 id="golden">The golden runs</h2>
-<p>A corpus of short recorded runs keeps a digest of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Release 0.11 passed all 19 golden runs on an RTX 4090.</p>
+<p>A corpus of short recorded runs keeps a digest of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Release 0.12 passed all 19 golden runs on an RTX 4090.</p>
 
 <h2 id="limits">The limits</h2>
 <ul>

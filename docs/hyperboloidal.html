@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Hyperboloidal slices (experimental) — numerical-relativity user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="numerical-relativity user guide: Hyperboloidal slices (experimental).">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=de2e58dd01">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Independent Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../studies.html">Studies</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../community.html">Community</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.12.0, chapter 27 of 29</div>
+		<h1>Hyperboloidal slices (experimental)</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html" aria-current="page">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
+		<div class="content prose guide">
+<blockquote>
+<p><strong>Experimental.</strong> A minimal piece: a test field in flat spacetime, in spherical symmetry,
+on the processor only. It is not coupled to Einstein’s equations, has no run file and no observer, and may change
+without notice. The standard route to waves at null infinity is <a href="null-infinity.html">Cauchy-characteristic extraction</a>.</p>
+</blockquote>
+<p>Hyperboloidal slices are spacelike but reach future null infinity 𝓘⁺, so a wave can be read off there directly,
+with no extraction radius and no extrapolation. <code>numerical_relativity::spacetime::hyperboloidal</code> evolves the
+spherically symmetric wave equation for ψ = rφ (l = 0) on such slices, with the compactification and scri-fixing of
+Zenginoğlu 2008 (arXiv:0712.4333) for Minkowski spacetime:</p>
+<p>r = 2ρ/(1 − ρ²),  t = τ + (1 + ρ²)/(1 − ρ²),  0 ≤ ρ ≤ 1.</p>
+<p>ρ = 1 is 𝓘⁺, and there τ is retarded time t − r. With π = ∂_τψ and c = (1 − ρ²)²/(2(1 + ρ²)):</p>
+<p>∂_τψ = π,  ∂_τπ = ½(1 + ρ²) ∂_ρ(c ∂_ρψ) − (1 − ρ²)/(1 + ρ²) π − 2ρ ∂_ρπ.</p>
+<p>The equation is regular up to and including 𝓘⁺, where it reduces to ∂_τπ = −2∂_ρπ: everything leaves the grid there,
+so no boundary condition is needed. Fourth-order differences and the fourth-order Runge–Kutta step.</p>
+<pre><code class="language-rust">use numerical_relativity::spacetime::hyperboloidal::HyperboloidalWave;
+let f = |x: f64| (-(x - 2.0) * (x - 2.0) / 0.25).exp();
+let df = |x: f64| -2.0 * (x - 2.0) / 0.25 * f(x);
+let mut w = HyperboloidalWave::from_exact(200, 0.0, &amp;f, &amp;df);   // ψ = f(t − r) − f(t + r) at τ = 0
+for _ in 0..2000 { w.step(1e-3); }       // to τ = 2, when the pulse crosses 𝓘⁺
+println!("ψ at scri at τ = {}: {} (exact {})", w.tau, w.at_scri(), f(w.tau));
+</code></pre>
+<p><strong>Tested</strong> (<code>spacetime::hyperboloidal::tests</code>): every ψ = f(t − r) − f(t + r) solves the equation, and at 𝓘⁺
+ψ = f(τ). An ingoing Gaussian runs through the centre and out to 𝓘⁺. The largest error at 𝓘⁺ over τ in [0, 6] is
+1.15·10⁻⁴, 7.29·10⁻⁶ and 4.57·10⁻⁷ with 100, 200 and 400 intervals: orders 3.98 and 4.00. After the wave has left,
+nothing remains or grows, to τ = 60.</p>
+<p><strong>Not done:</strong> l &gt; 0, black-hole backgrounds, three dimensions, the GPU, and coupling to the Einstein equations, which
+need hyperboloidal slices with moving excision.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="null-infinity.html"><small>&larr; Previous</small>Waveforms at null infinity: Cauchy-characteristic extraction</a>
+	<a class="next" href="validation.html"><small>Next &rarr;</small>What the tests guarantee</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

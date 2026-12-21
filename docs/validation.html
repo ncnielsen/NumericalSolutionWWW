@@ -10,7 +10,7 @@
 	<meta name="description" content="numerical-relativity user guide: What the tests guarantee.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=9f90a3f012">
+	<link rel="stylesheet" href="../assets/site.css?v=de2e58dd01">
 <!-- /gen:head -->
 </head>
 <body>
@@ -33,13 +33,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.11.0, chapter 26 of 27</div>
+		<div class="kicker">User guide for 0.12.0, chapter 28 of 29</div>
 		<h1>What the tests guarantee</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#known-limitations">Known limitations</a></li><li><a href="#the-magnetised-merger-a-failed-reproduction-test">The magnetised merger: a failed reproduction test</a></li><li><a href="#convergence-on-problems-with-known-answers">Convergence on problems with known answers</a></li><li><a href="#before-each-release-the-integration-test">Before each release: the integration test</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#known-limitations">Known limitations</a></li><li><a href="#the-magnetised-merger-a-failed-reproduction-test">The magnetised merger: a failed reproduction test</a></li><li><a href="#convergence-on-problems-with-known-answers">Convergence on problems with known answers</a></li><li><a href="#before-each-release-the-integration-test">Before each release: the integration test</a></li></ol></aside>
 		<div class="content prose guide">
 <p>Before you build on a simulation, you’ll want to know why you should believe it. The evidence that the code
 is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
@@ -58,6 +58,19 @@ cargo test --release -- --ignored          # also the longer tests
 <h2 id="known-limitations"><a class="header" href="#known-limitations">Known limitations</a></h2>
 <p>This section says what does not work, what failed, and what has not been tested.</p>
 <ul>
+<li><strong>The gravitational-wave memory from the news is experimental: its validation failed.</strong> On the R1 binary, by marks fixed
+before its code was written: the energy-flux balance law is off by <strong>17.3 % at r = 30 (5 % allowed)</strong>, and the energy-flux memory is
+<strong>0.9498 of the reference’s at r = 50 (0.95–1.05 allowed)</strong>; the other marks pass. No validated claim is made for the series <code>memory</code>,
+the balance-law report or <code>roemer cce memory</code> (<a href="null-infinity.html">Waveforms at null infinity</a>;
+<code>studies/orbiting-binary/results/memory/README.md</code>).</li>
+<li><strong>CCE is compared with one published simulation</strong>, SXS:BBH_ExtCCE:0001, on one binary; every test of that comparison passes
+(<a href="null-infinity.html">Waveforms at null infinity</a>). The strain’s late constant level is set by the BMS frame, which this CCE does not
+fix. The even-l, m = 0 modes drift slowly, about ten times more at a worldtube of r = 30 than at r = 50; the cause is not known.</li>
+<li><strong>Superradiance is experimental and not validated.</strong> For spin 0.99M, Mμ = 0.4 the growth rate is 7.3 % below Dolan 2018 (5 % allowed);
+the frequency agrees to 0.002 %. On a finer grid the constraint grows near the excision surface. It runs from a program, not a run file
+(<a href="proca-stars.html">Proca stars</a>).</li>
+<li><strong>Hyperboloidal slices are experimental:</strong> the spherically symmetric wave equation in flat spacetime, on the processor, without a
+run file, not coupled to Einstein’s equations (<a href="hyperboloidal.html">Hyperboloidal slices</a>).</li>
 <li><strong>Black-hole excision works for holes at rest only.</strong> Simple excision makes time derivatives wrong for a moving hole, and
 such runs blow up on fine grids: at v = 0.1 a run stops with non-finite values at t = 39M on a spacing of 0.2M and at
 15M on 0.1M; at v = 0.02 it stops at 49M on 0.1M. Only on the coarse grid of 0.4M did it complete 50M. <code>roemer run</code> and <code>roemer check</code>
@@ -82,23 +95,23 @@ the new criterion was chosen with that knowledge. The miss above stays. <strong>
 RTX 4090, git 52fe2fb): the peak is 2.539 at 10⁻⁶, 2.0 % below the curve, and 2.209 at 10⁻³, 4.6 % below it, both in the right shell. Against
 the N = 256 curves, the old criterion, these runs would have missed as well (11.0 % and 11.3 % lower). All four runs, of both
 seeds, lie below the finest curves.</li>
-<li><strong>Cosmology writes no pictures.</strong> The observer <code>fields</code> is refused; a run gives the spectrum, the background and the constraints. Also missing: refined grids, dust, branching from a checkpoint.
-The FLRW exterior is experimental, on the processor only, and not yet shown to isolate anything.</li>
+<li><strong>Cosmology has no refined grids, no dust and no branching from a checkpoint.</strong> The FLRW exterior is experimental, on the processor
+only, and not yet shown to isolate anything.</li>
 <li><strong>A fast, compact star crossing a box’s edge can still stop the run</strong>, also with the last step of the <code>mc</code> prolongation’s
 fall-back (<a href="fluids.html">Fluids</a>). What falls back is not counted in the log or the diagnostics. Two cases have no test: the parent’s value kept with a
 table, and with a magnetic field. If a run ends with “con2prim did not converge” at a box’s edge, try <code>[fluid] prolongation = "minmod"</code>.</li>
-<li><strong>What ran on a real card, and what did not.</strong> On an RTX 4090 a development build (git 52fe2fb) passed the generalized harmonic and
-cosmology tests (GH1–GH4, GF31–GF33). The release’s whole GPU suite, with the new fall-back (GF34): passed, 111 of 111 tests, the golden
-runs 19 of 19 (20 December 2026, git b9208f8; only texts and comments have changed since). None of the new kernels (<code>gh.cu</code>, <code>sgb.cu</code>,
-<code>cosmology.cu</code>) has run on an AMD card. The fall-back’s last step has no test on AMD either.</li>
-<li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files.</strong> Use the program <code>roemer</code>; <code>nr.load</code>
-reads its output.</li>
+<li><strong>What ran on a real card, and what did not.</strong> On an RTX 4090, on git 62452c1, 21 December 2026: the GPU suite with the ignored tests, 113 of 113 passed (among them SR1 and GF36), the golden runs 19 of 19, and the release integration test, all 17 quantities within tolerance (log <code>benchmarks/regression/logs/release_0.12.0.log</code>). None of the kernels <code>gh.cu</code>, <code>sgb.cu</code>, <code>cosmology.cu</code> and <code>superradiance.cu</code>
+has run on an AMD card. The fall-back’s last step has no test on AMD either.</li>
+<li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files, and has no CCE.</strong> Use the program
+<code>roemer</code>; <code>nr.load</code> reads its output.</li>
 <li><strong>The magnetised merger fails two of its five criteria</strong> (<a href="#known-limitations-of-release-010">below</a>). The coarse run of Wen et al. 2026’s model 0000
 (arXiv:2605.30548) merges too late (G2: 18.85 ms, 17.6 ± 0.5 ms allowed), and its magnetic energy is too small (G4: it grows by ×2.8, at least ×4
-asked; 1.2 × 10⁴⁹ erg at 4 ms, 0.7–6 × 10⁵⁰ asked). The cause is not established. A rerun with a cut-off of the initial field that
-gives the paper’s peak field started on 20 December 2026 and has no result yet. Do not rely on the magnetic energy of a merger.</li>
-<li><strong>Collisions of boson stars are not validated</strong>, and the coarse run file fails because its grid is too coarse
-(<a href="boson-stars.html">Boson stars</a>). No comparison at the published run’s resolution has been made.</li>
+asked; 1.2 × 10⁴⁹ erg at 4 ms, 0.7–6 × 10⁵⁰ asked). A rerun with the initial field’s cut-off that gives the paper’s peak field fails both
+again, G4 more narrowly. Do not rely on the magnetic energy or the merger time of a merger.</li>
+<li><strong>Refinement boxes do not follow boson stars, and collisions of boson stars are not validated.</strong> Moving boxes (<code>[grid] follow</code>,
+<code>[grid.chains]</code>) follow punctures and the centres of rest mass of neutron stars (<code>tov</code>, <code>stars</code>, LORENE and FUKA data); boson-star
+data has neither, so a moving boson star leaves its finest boxes. A head-on collision at a finest spacing of M/11.5 stopped at
+t = 158 for this reason (<a href="boson-stars.html">Boson stars</a>).</li>
 </ul>
 <p><a id="known-limitations-of-release-010"></a></p>
 <h2 id="the-magnetised-merger-a-failed-reproduction-test"><a class="header" href="#the-magnetised-merger-a-failed-reproduction-test">The magnetised merger: a failed reproduction test</a></h2>
@@ -139,8 +152,13 @@ initial field is not in balance with the star and its force sets the matter in m
 the start, which does converge. The rule had assumed there would be no such work.</li>
 <li><strong>Our initial field is not the paper’s.</strong> With the cut-off in the paper’s text (0.4 of the largest pressure) and its
 stated energy, our field peaks at 5.2 × 10¹⁶ G; the paper states 3.6 × 10¹⁶ G. In our set-up a cut-off of 0.04
-gives 3.6 × 10¹⁶ G. It has <strong>not</strong> been shown that this cut-off makes G4 pass: that run was
-started on 20 December 2026 and has no result yet.</li>
+gives 3.6 × 10¹⁶ G. The binary with this cut-off (<code>studies/frontier-bns/results/gate_pcut004_t4800/</code>)
+<strong>fails G2 and G4 again</strong>: the merger at 18.89 ms (6.76 orbits), the same to 0.04 ms, so neither the field nor the
+prolongation moves it; the magnetic energy grows ×3.3 within 3 ms (×4 asked) to 5.6 × 10⁴⁹ erg at 4 ms, 20 % below
+the lower end of the accepted range.</li>
+<li><strong>The grid matters for G2.</strong> Two grids compared at t = 11.8 ms, before the merger: the stars’ separation differs by
+0.857 (0.15 allowed for “the grid does not matter”), the finer grid’s stars closer. The finer runs that follow are in
+progress.</li>
 <li><strong>The single star with the cut-off 0.04</strong> (the same two grids, 369 m and 221 m; peak field at t = 0: 3.6 × 10¹⁶ G on
 both) lost 6.5 % and 7.1 % of its magnetic energy by 2.5 ms, where 0.4 gave 24.2 % and 21.5 %. That meets the
 condition set before the runs for release 0.10 (at most 12 % and 11 %, and the paper’s peak field within 5 %). The
@@ -305,7 +323,7 @@ The quantities are computed with the code of the tools (<code>numerical_relativi
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="cosmology.html"><small>&larr; Previous</small>Cosmology: curvature perturbations and their gravitational waves</a>
+	<a class="prev" href="hyperboloidal.html"><small>&larr; Previous</small>Hyperboloidal slices (experimental)</a>
 	<a class="next" href="reproducing.html"><small>Next &rarr;</small>Reproducing the study</a>
 </nav>
 
