@@ -132,7 +132,7 @@
  },
  {
   "step": "Several GPUs",
-  "what": "Domain decomposition: the grid cut into blocks, one per GPU, which exchange their boundary layers at every step. First across the GPUs of one machine, then across machines with a fast network; never across the internet (see <a href=\"scalability/multi-gpu.html\">Distributed domain decomposition</a>).",
+  "what": "Domain decomposition: the grid cut into many blocks, far more than there are GPUs, distributed over the GPUs in a queue for each card; neighbouring blocks exchange their boundary layers at every step. First across the GPUs of one machine, then across machines with a fast network; never across the internet (see <a href=\"scalability/multi-gpu.html\">Distributed domain decomposition</a>).",
   "pill": "todo",
   "status": "Planned: one machine for 1.0 (January 2027); several machines after",
   "versions": [

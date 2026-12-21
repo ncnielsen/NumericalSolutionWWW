@@ -35,7 +35,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>Distributed domain decomposition</h1>
-		<p class="lead">A run too large or too slow for one card is shared between several by domain decomposition, the standard method: the grid is cut into blocks, one per GPU, and the blocks exchange their borders every step.</p>
+		<p class="lead">A run too large or too slow for one card is shared between several by domain decomposition: the grid is cut into many blocks, far more than there are GPUs, and each GPU works through its own queue of blocks, exchanging their borders every step.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -55,7 +55,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">Domain decomposition</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">Domain decomposition</h2>
-<p>Each GPU owns one block of the grid and evolves it as it evolves a whole grid today. The stencils near a block&rsquo;s edge need a few points of the neighbouring block: these borders (the halo) are exchanged every step, between cards in one machine or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give results computationally equivalent to the single card&rsquo;s: identical to the last bit.</p>
+<p>The grid is cut into N blocks, many more than there are GPUs. The blocks are distributed over the GPUs, and each GPU keeps a queue of blocks that it evolves one after another, as it evolves a whole grid today. Because there are many blocks per card, the work can be balanced: a card that finishes its queue early, or a faster card, takes more blocks, and refinement boxes and stars that move simply change which blocks are busy. The stencils near a block&rsquo;s edge need a few points of the neighbouring blocks: these borders (the halo) are exchanged every step, on the same card, between cards in one machine, or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give results computationally equivalent to the single card&rsquo;s: identical to the last bit, however the blocks are distributed.</p>
 
 <h2 id="status">Status</h2>
 <div class="table-responsive">
