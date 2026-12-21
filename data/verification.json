@@ -179,14 +179,14 @@
      "since": "0.6",
      "title": "An orbiting binary",
      "piece": "blackholes",
-     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. The final black hole&rsquo;s mass is {{study3_mass}} and its spin {{study3_spin}}, converging. Its &Psi;<sub>4</sub> agrees with the catalogue&rsquo;s to a mismatch of {{study3_mismatch}} at the finest resolution. The mass balance closes to 0.1%. The merger time agrees with the paper to {{study3_merger_agreement}} when both are measured at the same radius (r = 30; the paper&rsquo;s text gives the radius as 40, but its figures show 30). See <a href=\"verification/orbiting-binary/results.html\">The orbiting binary</a>.",
-     "expected": "Mass {{study3_mass_sxs}} and spin {{study3_spin_sxs}} and the waveform of the catalogue simulation SXS:BBH:1132; the paper&rsquo;s merger time",
+     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. The final black hole&rsquo;s mass is {{binary_mass}} and its spin {{binary_spin}}, converging. Its &Psi;<sub>4</sub> agrees with the catalogue&rsquo;s to a mismatch of {{binary_mismatch}} at the finest resolution. The mass balance closes to 0.1%. The merger time agrees with the paper to {{binary_merger_agreement}} when both are measured at the same radius (r = 30; the paper&rsquo;s text gives the radius as 40, but its figures show 30). See <a href=\"verification/orbiting-binary/results.html\">The orbiting binary</a>.",
+     "expected": "Mass {{binary_mass_sxs}} and spin {{binary_spin_sxs}} and the waveform of the catalogue simulation SXS:BBH:1132; the paper&rsquo;s merger time",
      "verdict": "tested",
      "mark": "no pass mark fixed before the runs",
      "paper": "Br&uuml;gmann et al. 2008; SXS:BBH:1132",
      "quantity": "The R1 binary: final mass and spin, merger time, &Psi;<sub>4</sub>",
      "fixed": "not on record",
-     "outcome": "Mass {{study3_mass}} against {{study3_mass_sxs}}, spin {{study3_spin}} against {{study3_spin_sxs}}; merger time within {{study3_merger_agreement}}; mismatch {{study3_mismatch}}"
+     "outcome": "Mass {{binary_mass}} against {{binary_mass_sxs}}, spin {{binary_spin}} against {{binary_spin_sxs}}; merger time within {{binary_merger_agreement}}; mismatch {{binary_mismatch}}"
     },
     {
      "since": "0.6",
@@ -428,7 +428,7 @@
      "since": "0.11",
      "title": "A moving black hole, cut out of the grid: fails",
      "piece": "excision",
-     "result": "At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href=\"studies/moving-excision/index.html\">Moving excision</a>.",
+     "result": "At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href=\"research/moving-excision/index.html\">Moving excision</a>.",
      "expected": "A stable run on every grid",
      "verdict": "fail",
      "mark": "a stable run on every grid"
@@ -768,7 +768,7 @@
    "piece": "Black holes, horizons and mesh refinement",
    "page": "verification/black-holes.html",
    "papers": "Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; Anninos et al. 1995 (head-on, a plausibility check)",
-   "comment": "The final black hole of the R1 binary agrees with the catalogue (mass {{study3_mass}} against {{study3_mass_sxs}}), and its merger time with the paper to {{study3_merger_agreement}}; no pass mark was fixed before these runs. The head-on collision is a plausibility check: the published run starts farther apart."
+   "comment": "The final black hole of the R1 binary agrees with the catalogue (mass {{binary_mass}} against {{binary_mass_sxs}}), and its merger time with the paper to {{binary_merger_agreement}}; no pass mark was fixed before these runs. The head-on collision is a plausibility check: the published run starts farther apart."
   },
   {
    "key": "fluid",
@@ -796,7 +796,7 @@
    "piece": "Excision (cutting black holes out of the grid)",
    "page": "verification/harmonic-excision.html",
    "papers": "None: exact solutions only",
-   "comment": "Holes at rest pass; a moving hole fails (an open study)."
+   "comment": "Holes at rest pass; a moving hole fails (an open research project)."
   },
   {
    "key": "bosonstars",
@@ -840,7 +840,7 @@
    "piece": "Gravitational waves (&Psi;<sub>4</sub>)",
    "page": "verification/waves.html",
    "papers": "Exact waves; the catalogue waveform SXS:BBH:1132",
-   "comment": "The binary&rsquo;s &Psi;<sub>4</sub> converges to the catalogue&rsquo;s: mismatch {{study3_mismatch}} at the finest resolution; no pass mark was fixed before these runs. The waveforms extrapolated to infinity are a plausibility check."
+   "comment": "The binary&rsquo;s &Psi;<sub>4</sub> converges to the catalogue&rsquo;s: mismatch {{binary_mismatch}} at the finest resolution; no pass mark was fixed before these runs. The waveforms extrapolated to infinity are a plausibility check."
   },
   {
    "key": "cce",

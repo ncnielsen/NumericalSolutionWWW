@@ -24,6 +24,6 @@ python3 -I build/check_links.py
 [ "${1:-}" = "--dry-run" ] && { echo "dry run: nothing uploaded"; exit 0; }
 aws s3 sync . s3://numericalsolution.com --region eu-north-1 --only-show-errors \
   --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
-  --include "docs/*" --include "studies/*" --include "verification/*" --include "scalability/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
+  --include "docs/*" --include "studies/*" --include "research/*" --include "verification/*" --include "scalability/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
 aws s3 sync docs s3://numericalsolution.com/docs --region eu-north-1 --only-show-errors --delete
 aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths "/*" --query 'Invalidation.Status' --output text

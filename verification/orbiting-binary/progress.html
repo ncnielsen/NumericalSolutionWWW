@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=316e4b2bcb">
+	<link rel="stylesheet" href="../../assets/site.css?v=793ef799a9">
 <!-- /gen:head -->
 </head>
 <body>
@@ -23,7 +23,7 @@
 			<a href="../../docs/index.html">Docs</a>
 			<a href="../../verification.html" aria-current="page">Independent Verification</a>
 			<a href="../../scalability.html">Scalability and performance</a>
-			<a href="../../studies.html">Studies</a>
+			<a href="../../research.html">Research</a>
 			<a href="../../roadmap.html">Roadmap</a>
 			<a href="../../about.html">About</a>
 		</nav>
@@ -34,10 +34,10 @@
 	<div class="wrap">
 		<div class="kicker">Orbiting binary reproduction, part 3 of 3</div>
 		<h1>Log</h1>
-		<p class="lead">The study's history, newest first.</p>
+		<p class="lead">The reproduction&rsquo;s history, newest first.</p>
 	</div>
 </section>
-<nav class="study-tabs" aria-label="Orbiting binary reproduction">
+<nav class="page-tabs" aria-label="Orbiting binary reproduction">
 	<div class="wrap">
 		<a class="back" href="../black-holes.html#orbiting-binary">&larr; Black holes and mesh refinement</a>
 		<span class="label">Orbiting binary</span>
@@ -52,8 +52,8 @@
 		<div class="content prose">
 <h2 id="log">Log</h2>
 <ul class="log">
-<li><strong>The merger time explained (17 December).</strong> There is no 7 M delay. The paper&rsquo;s merger time, 203.9 M &ldquo;extracted at 40M&rdquo; according to its text, was measured at r = 30: its figure of the same result is named for r = 30 and shows 201.05 M. Compared at r = 30, ours is 200.3&ndash;200.7 M at every resolution and box size (199.6 M with BSSN): agreement to <!-- gen:fact:study3_merger_agreement -->0.4 M<!-- /gen:fact:study3_merger_agreement -->. The orbits agree with the paper&rsquo;s to 0.5&ndash;0.7 M without any waves. Found in a review by the author with the assistance of an AI (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/reviews/review_study3_2026-12-17.md">the review</a>), and checked again before publishing. Still open: the angular-momentum balance (2.8% over) and the strain from double integration (see <a href="results.html#merger">the merger time</a>).</li>
-<li><strong>The corrected series (13 December, night).</strong> Three resolutions with the corrected initial data: the final black hole agrees with the catalogue (mass <!-- gen:fact:study3_mass -->0.9515<!-- /gen:fact:study3_mass --> against <!-- gen:fact:study3_mass_sxs -->0.9516<!-- /gen:fact:study3_mass_sxs -->, spin <!-- gen:fact:study3_spin -->0.6875<!-- /gen:fact:study3_spin --> against <!-- gen:fact:study3_spin_sxs -->0.6864<!-- /gen:fact:study3_spin_sxs -->) and converges; the merger comes about 7 M later than in the paper at every resolution (open; see <a href="results.html#merger">the merger time</a>; corrected 17 December, above: the comparison was at the wrong radius). Released with version 0.6.</li>
+<li><strong>The merger time explained (17 December).</strong> There is no 7 M delay. The paper&rsquo;s merger time, 203.9 M &ldquo;extracted at 40M&rdquo; according to its text, was measured at r = 30: its figure of the same result is named for r = 30 and shows 201.05 M. Compared at r = 30, ours is 200.3&ndash;200.7 M at every resolution and box size (199.6 M with BSSN): agreement to <!-- gen:fact:binary_merger_agreement -->0.4 M<!-- /gen:fact:binary_merger_agreement -->. The orbits agree with the paper&rsquo;s to 0.5&ndash;0.7 M without any waves. Found in a review by the author with the assistance of an AI (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/reviews/review_binary_2026-12-17.md">the review</a>), and checked again before publishing. Still open: the angular-momentum balance (2.8% over) and the strain from double integration (see <a href="results.html#merger">the merger time</a>).</li>
+<li><strong>The corrected series (13 December, night).</strong> Three resolutions with the corrected initial data: the final black hole agrees with the catalogue (mass <!-- gen:fact:binary_mass -->0.9515<!-- /gen:fact:binary_mass --> against <!-- gen:fact:binary_mass_sxs -->0.9516<!-- /gen:fact:binary_mass_sxs -->, spin <!-- gen:fact:binary_spin -->0.6875<!-- /gen:fact:binary_spin --> against <!-- gen:fact:binary_spin_sxs -->0.6864<!-- /gen:fact:binary_spin_sxs -->) and converges; the merger comes about 7 M later than in the paper at every resolution (open; see <a href="results.html#merger">the merger time</a>; corrected 17 December, above: the comparison was at the wrong radius). Released with version 0.6.</li>
 <li><strong>The error found (13 December, evening).</strong> The first two resolutions merged at the same, too early time; a run with larger refinement boxes merged even earlier, from the start. The initial data on each box were solved with the wrong boundary values. Fixed and tested the same evening; the series was rerun.</li>
 <li><strong>The series started (13 December, afternoon).</strong> Three resolutions of R1 with the paper's parameters. The waveform tool got an even-resampling step after it doubled the energy of a run with uneven samples.</li>
 <li><strong>The first binary (13 December, morning).</strong> Two black holes through merger and ringdown on the RTX 4090 for the first time, with refinement boxes following each black hole and merging with it.</li>
@@ -73,7 +73,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

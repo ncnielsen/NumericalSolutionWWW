@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=316e4b2bcb">
+	<link rel="stylesheet" href="../../assets/site.css?v=793ef799a9">
 <!-- /gen:head -->
 </head>
 <body>
@@ -23,7 +23,7 @@
 			<a href="../../docs/index.html">Docs</a>
 			<a href="../../verification.html" aria-current="page">Independent Verification</a>
 			<a href="../../scalability.html">Scalability and performance</a>
-			<a href="../../studies.html">Studies</a>
+			<a href="../../research.html">Research</a>
 			<a href="../../roadmap.html">Roadmap</a>
 			<a href="../../about.html">About</a>
 		</nav>
@@ -37,7 +37,7 @@
 		<p class="lead">Two equal black holes on a close orbit spiral together, merge and ring down: a standard test that any code for black holes must pass, compared with published results and a catalogue waveform. The question, the configuration and the plan. Last updated 13 December 2026.</p>
 	</div>
 </section>
-<nav class="study-tabs" aria-label="Orbiting binary reproduction">
+<nav class="page-tabs" aria-label="Orbiting binary reproduction">
 	<div class="wrap">
 		<a class="back" href="../black-holes.html#orbiting-binary">&larr; Black holes and mesh refinement</a>
 		<span class="label">Orbiting binary</span>
@@ -52,7 +52,7 @@
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>Two black holes of equal mass, without spin, orbit each other, lose energy and angular momentum to gravitational waves, merge, and leave one spinning black hole that rings down. Simulating this from first principles was the breakthrough of numerical relativity in 2005; since then it is the test every code for black holes is measured against. Does this software reproduce it: the final black hole's mass and spin, the radiated energy, and the shape of the gravitational wave?</p>
-<p>It is also the first study whose purpose is to test <a href="../../software.html">Roemer</a> against established results rather than to ask a new physical question, and it exercises nearly everything at once: initial data for moving black holes, the moving-puncture gauge, refinement boxes that follow each black hole and merge with it, the horizon finder with spin and multipoles, and the extraction of gravitational waves.</p>
+<p>It is also the first reproduction whose purpose is to test <a href="../../software.html">Roemer</a> against established results rather than to ask a new physical question, and it exercises nearly everything at once: initial data for moving black holes, the moving-puncture gauge, refinement boxes that follow each black hole and merge with it, the horizon finder with spin and multipoles, and the extraction of gravitational waves.</p>
 
 <h2 id="configuration">The configuration</h2>
 <p>The <em>R1</em> configuration of Brügmann et al. 2008 (Phys. Rev. D 77, 024027), originally from Baker et al.: Bowen&ndash;York punctures with mass parameters m = 0.483 at a separation of 6.514, with momenta &plusmn;0.133 perpendicular to the line joining them (each black hole's mass 0.505, total ADM mass 0.996). The paper reports about 1.8 orbits and a merger near t &asymp; 160 M. The reference for the final black hole and the waveform is the SXS catalogue's equal-mass, non-spinning binary SXS:BBH:1132 (a long, quasi-circular inspiral; final mass 0.9516, spin 0.6864).</p>
@@ -70,10 +70,10 @@
 <figcaption><strong>The gravitational waves, from above</strong> (t = 120&ndash;250&nbsp;M). The same signal in the plane of the orbit seen from above: red and blue are crests and troughs moving outward; the grey ring marks the centre left out. The inset (12&nbsp;M across) shows the black holes themselves through the conformal factor &chi;, which is small (dark) where space is strongly curved: two dark spots that orbit and merge into one. The display is smoothed over 0.8&nbsp;M; the remaining grain inside about 40&nbsp;M is numerical noise of the coarse run.</figcaption></figure>
 
 <h2 id="plan">The plan</h2>
-<ol><li>Check the configuration against the paper (done).</li><li>Three resolutions and their convergence (done).</li><li>Compare the final black hole, the radiated energy and the waveform with the paper and the catalogue (done).</li><li>Understand the remaining difference in the merger time (done 17 December: there is none; the paper&rsquo;s merger time was measured at r = 30, and there the two agree to 0.4 M).</li><li>Unequal masses and spins, and the recoil kicks: the next study (0.7).</li></ol>
+<ol><li>Check the configuration against the paper (done).</li><li>Three resolutions and their convergence (done).</li><li>Compare the final black hole, the radiated energy and the waveform with the paper and the catalogue (done).</li><li>Understand the remaining difference in the merger time (done 17 December: there is none; the paper&rsquo;s merger time was measured at r = 30, and there the two agree to 0.4 M).</li><li>Unequal masses and spins, and the recoil kicks: the next reproduction (0.7).</li></ol>
 
 <h2 id="reproduce">Reproducing it</h2>
-<p>The run files are in the <a href="https://github.com/ncnielsen/roemer/tree/main/studies/orbiting-binary/runs">repository</a> (<code>binary_r1.toml</code>, <code>binary_r1m.toml</code>, <code>binary_r1f.toml</code>): <code>roemer run binary_r1.toml</code> (version 0.9 or later; <code>nr-run run</code> from 0.6 to 0.8), then <code>roemer waves binary_r1.h5 --mass 1.01</code> for the waveform and <code>benchmarks/tools/compare_catalogue.py</code> for the comparison. The coarsest needs about 4 GB of GPU memory, the 1.2&times; finer one about 8.5 GB.</p>
+<p>The run files are in the <a href="https://github.com/ncnielsen/roemer/tree/main/verification/orbiting-binary/runs">repository</a> (<code>binary_r1.toml</code>, <code>binary_r1m.toml</code>, <code>binary_r1f.toml</code>): <code>roemer run binary_r1.toml</code> (version 0.9 or later; <code>nr-run run</code> from 0.6 to 0.8), then <code>roemer waves binary_r1.h5 --mass 1.01</code> for the waveform and <code>benchmarks/tools/compare_catalogue.py</code> for the comparison. The coarsest needs about 4 GB of GPU memory, the 1.2&times; finer one about 8.5 GB.</p>
 		</div>
 	</div>
 </div>
@@ -89,7 +89,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

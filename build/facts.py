@@ -37,6 +37,8 @@ if "--tests" in sys.argv:
 # are not counted.
 STAT_CRATES = [("solver", "numerical-relativity"), ("gpu", "numerical-relativity-gpu"),
                ("roemer", "roemer"), ("cluster", "numerical-relativity-cluster")]
+# releases before the research projects moved from studies/ to research/ keep them under the old folder
+OLD_FOLDER = {}
 
 
 def line_counts(text, is_test_file):
@@ -80,6 +82,8 @@ def release_stats(tag):
     crates, total = [], {"tests": 0, "source": 0, "test_lines": 0, "docs": 0}
     for folder, name in STAT_CRATES:
         c = {"crate": name, "tests": 0, "source": 0, "test_lines": 0, "docs": 0}
+        if not any(f.startswith(folder + "/") for f in files) and folder in OLD_FOLDER:
+            folder = OLD_FOLDER[folder]
         for f in files:
             if not f.startswith(folder + "/") or not f.endswith((".rs", ".cu")):
                 continue

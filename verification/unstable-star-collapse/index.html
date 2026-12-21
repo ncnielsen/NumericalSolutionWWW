@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=316e4b2bcb">
+	<link rel="stylesheet" href="../../assets/site.css?v=793ef799a9">
 <!-- /gen:head -->
 </head>
 <body>
@@ -23,7 +23,7 @@
 			<a href="../../docs/index.html">Docs</a>
 			<a href="../../verification.html" aria-current="page">Independent Verification</a>
 			<a href="../../scalability.html">Scalability and performance</a>
-			<a href="../../studies.html">Studies</a>
+			<a href="../../research.html">Research</a>
 			<a href="../../roadmap.html">Roadmap</a>
 			<a href="../../about.html">About</a>
 		</nav>
@@ -37,7 +37,7 @@
 		<p class="lead">A neutron star past the maximum mass either settles on a stable configuration or collapses to a black hole. The question, the stars, a film of the collapse and the plan. Last updated 15 December 2026.</p>
 	</div>
 </section>
-<nav class="study-tabs" aria-label="Unstable neutron star reproduction">
+<nav class="page-tabs" aria-label="Unstable neutron star reproduction">
 	<div class="wrap">
 		<a class="back" href="../neutron-stars.html#unstable-star">&larr; Neutron stars and matter</a>
 		<span class="label">Unstable neutron star</span>
@@ -58,7 +58,7 @@ violently to the stable star with the same amount of matter and oscillating abou
 black hole. How does each happen, how fast, and what black hole forms?</p>
 <p>Both are standard tests of codes that couple a fluid to Einstein's equations, with published results to compare
 against (Font et al. 2002, Phys. Rev. D 65, 084024; Baiotti et al. 2005, Phys. Rev. D 71, 024035). Here they run
-with <a href="../../software.html">Roemer</a>'s fluid coupled to the Z4c equations on a GPU, every result reproducible to the last bit. The study
+with <a href="../../software.html">Roemer</a>'s fluid coupled to the Z4c equations on a GPU, every result reproducible to the last bit. The reproduction
 also tests Roemer: the star exercises the fluid, its surface, the coupling to the spacetime, the horizon finder
 and the GPU together.</p>
 
@@ -112,11 +112,11 @@ and mass, the matter left outside. First results done, including the threshold b
 dated log, including the problems found and fixed on the way.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
-<p>Every run is a run file in the repository (<a href="https://github.com/ncnielsen/roemer/tree/main/studies/unstable-star-collapse/runs">runs/</a>), run with <code>roemer run</code> (<code>nr-run</code> before 0.9); the outputs and
-their analysis are in <a href="https://github.com/ncnielsen/roemer/tree/main/studies/unstable-star-collapse/results">results/</a>, the figures come from
-<a href="https://github.com/ncnielsen/roemer/blob/main/studies/unstable-star-collapse/tools/figures.py">tools/figures.py</a>. A migration run in the larger box takes 6.5 hours on one
+<p>Every run is a run file in the repository (<a href="https://github.com/ncnielsen/roemer/tree/main/verification/unstable-star-collapse/runs">runs/</a>), run with <code>roemer run</code> (<code>nr-run</code> before 0.9); the outputs and
+their analysis are in <a href="https://github.com/ncnielsen/roemer/tree/main/verification/unstable-star-collapse/results">results/</a>, the figures come from
+<a href="https://github.com/ncnielsen/roemer/blob/main/verification/unstable-star-collapse/tools/figures.py">tools/figures.py</a>. A migration run in the larger box takes 6.5 hours on one
 RTX 4090; a collapse run about 20 minutes.</p>
-<pre><code>roemer run studies/unstable-star-collapse/runs/collapse_vm001_h025_box12.toml</code></pre>
+<pre><code>roemer run verification/unstable-star-collapse/runs/collapse_vm001_h025_box12.toml</code></pre>
 
 		</div>
 	</div>
@@ -133,7 +133,7 @@ RTX 4090; a collapse run about 20 minutes.</p>
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=316e4b2bcb">
+	<link rel="stylesheet" href="assets/site.css?v=793ef799a9">
 <!-- /gen:head -->
 </head>
 <body>
@@ -23,7 +23,7 @@
 			<a href="docs/index.html">Docs</a>
 			<a href="verification.html">Independent Verification</a>
 			<a href="scalability.html">Scalability and performance</a>
-			<a href="studies.html">Studies</a>
+			<a href="research.html">Research</a>
 			<a href="roadmap.html" aria-current="page">Roadmap</a>
 			<a href="about.html">About</a>
 		</nav>
@@ -42,11 +42,11 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#versions">Coming next</a></li><li><a href="#released">Released</a></li><li><a href="#history">History</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="versions">Coming next</h2>
-<p>The version under way and those planned: what each adds, the milestones it reaches (a milestone that spans several versions is listed with each), and the studies that show what it can do. The planned versions are preliminary, not a promise. Their content and order stay open until they are released, and the studies may change as results come in. The released versions are <a href="#released">below</a>. The item numbers refer to the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">work log</a>, which has the steps behind this table one by one.</p>
+<p>The version under way and those planned: what each adds, the milestones it reaches (a milestone that spans several versions is listed with each), and the research projects and reproductions that show what it can do. The planned versions are preliminary, not a promise. Their content and order stay open until they are released, and the research projects and reproductions may change as results come in. The released versions are <a href="#released">below</a>. The item numbers refer to the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">work log</a>, which has the steps behind this table one by one.</p>
 <!-- gen:versions_plan -->
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>
+<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>
 <tbody>
 <tr><td><strong>0.13</strong><br>Following boson stars, and the memory again</td><td>Refinement boxes that follow boson stars, so that the head-on collision can run; the gravitational-wave memory judged again with a finer characteristic evolution (at r = 30 it passed every mark in its second judgement); superradiance near the excision surface; a run&rsquo;s last checkpoint kept; matter fields in the fields observer, for films. The root of the GPU crate is tidied, a breaking change for Rust code. The memory and superradiance stay experimental until their validations pass.</td><td>Fundamental fields</td><td>Two boson stars colliding head-on, against <a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a>; superradiance against <a href="https://arxiv.org/abs/1806.01604">Dolan 2018</a> again.</td><td><span class="pill wip">In progress</span></td></tr>
 <tr><td><strong>1.0</strong><br>Scale and new methods</td><td>Several GPUs and machines in one run, task-based parallelism with load balancing, a discontinuous Galerkin discretisation, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries. <small>(items 4a, 4b, 4c, 3y-6, 7e, 7a, 7c, 6x-g)</small></td><td>Several GPUs, High-order methods, Formulations and boundaries, Scaling, Extensions</td><td>Long binary waveforms; a survey across volunteer machines</td><td><span class="pill todo">Planned</span></td></tr>
@@ -61,13 +61,13 @@
 <!-- gen:versions_released -->
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>
+<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>
 <tbody>
 <tr><td><strong>0.2</strong><br>Benchmarks and black holes</td><td>The &ldquo;Apples with Apples&rdquo; testbeds, puncture black holes with an apparent-horizon finder, fixed mesh refinement, CCZ4 and Z4cc beside Z4c, a built-in scalar field, run-file format 2. Patch releases 0.2.1 (newer GPUs) and 0.2.2 (links).</td><td>Standard benchmarks</td><td>The standard benchmarks; a single black hole and a head-on collision on refined grids.</td><td><span class="pill done">Released 12 Dec 2026</span></td></tr>
 <tr><td><strong>0.3</strong><br>Neutron stars and AMD GPUs</td><td>A relativistic perfect fluid coupled to Einstein&rsquo;s equations (Valencia formulation), TOV stars in run files, the HIP backend for AMD cards; tested for computational equivalence (identical to the last bit) on rented data-centre GPUs.</td><td>AMD GPUs, Data-centre GPUs</td><td>The shock tube against the exact solution; a TOV star in equilibrium.</td><td><span class="pill done">Released 12 Dec 2026</span></td></tr>
 <tr><td><strong>0.4</strong><br>The fluid on the GPU</td><td>The perfect fluid on the GPU (CUDA and HIP), on a fixed spacetime and coupled to Z4c; stars evolved on the GPU from run files.</td><td></td><td>Stars on the GPU, computationally equivalent to the processor, on an AMD Instinct MI300X as well.</td><td><span class="pill done">Released 12 Dec 2026</span></td></tr>
 <tr><td><strong>0.5</strong><br>Black holes on the GPU</td><td>Mesh refinement on the GPU, boxes that follow the black holes, every run file on the GPU, the common-horizon search, the run farm <code>nr-farm</code>. <small>(items 6d)</small></td><td>Distributed computing</td><td>Collapse and migration of an unstable neutron star; head-on collision of two black holes on the GPU.</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
-<tr><td><strong>0.6</strong><br>Orbiting binaries</td><td>One moving chain of boxes per black hole, an equal-mass binary through merger and ringdown, all &Psi;<sub>4</sub> modes with extrapolation and the strain, horizon spin and multipoles; tags to filter the studies by. <small>(items 2g, 2i, 2j, 2k, 3w-a, 3v-a, 6x-f, 6x-g, 7k, 7l)</small></td><td>Black holes, Waveforms, Horizon diagnostics</td><td>An orbiting black-hole binary against the catalogue.</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
+<tr><td><strong>0.6</strong><br>Orbiting binaries</td><td>One moving chain of boxes per black hole, an equal-mass binary through merger and ringdown, all &Psi;<sub>4</sub> modes with extrapolation and the strain, horizon spin and multipoles; tags to filter the research projects by. <small>(items 2g, 2i, 2j, 2k, 3w-a, 3v-a, 6x-f, 6x-g, 7k, 7l)</small></td><td>Black holes, Waveforms, Horizon diagnostics</td><td>An orbiting black-hole binary against the catalogue.</td><td><span class="pill done">Released 13 Dec 2026</span></td></tr>
 <tr><td><strong>0.7</strong><br>Precise initial data and speed</td><td>Spectral-accuracy binary initial data with momenta and spins, multigrid for the initial-data solves, refinement boxes moved on the GPU, cheaper horizon diagnostics, fused time steps, an integration test before each release, 3D and orbital-plane output with films. <small>(items 2l, 3v-b, 3v-e, 3v-f, 3v-d, 2g-b, 2g-c, 7h, 6r)</small></td><td>Performance</td><td>The waveform of the orbiting binary converges to the catalogue.</td><td><span class="pill done">Released 14 Dec 2026</span></td></tr>
 <tr><td><strong>0.8</strong><br>Adaptive refinement and tools</td><td>Refinement by an error criterion and by tags set by users and matter models, a Python interface, duplicate-run verification across machines; a general elliptic solver for initial data (also on the GPU). <small>(items 3d, 7f, 7i, 3y-5, 7d, 3w-b, 3v-c)</small></td><td>Mesh refinement, Initial data solver</td><td>&ndash;</td><td><span class="pill done">Released 14 Dec 2026</span></td></tr>
 <tr><td><strong>0.8.1</strong><br>BSSN</td><td>BSSN as a fourth formulation, for comparisons with published runs that used it. <small>(items 2g-b)</small></td><td></td><td>&ndash;</td><td><span class="pill done">Released 15 Dec 2026</span></td></tr>
@@ -107,14 +107,14 @@
 	<li><span class="when">12 December 2026 &mdash; software.</span> Version 0.3 released: neutron stars and AMD GPUs.</li>
 	<li><span class="when">12 December 2026 &mdash; software.</span> Version 0.4 released: neutron stars on the GPU (NVIDIA and AMD).</li>
 	<li><span class="when">13 December 2026 &mdash; software.</span> Version 0.5 released: black holes on the GPU, and the run farm.</li>
-	<li><span class="when">13 December 2026 &mdash; studies.</span> The unstable-star reproduction published: collapse and migration of an unstable neutron star.</li>
+	<li><span class="when">13 December 2026 &mdash; reproductions.</span> The unstable-star reproduction published: collapse and migration of an unstable neutron star.</li>
 	<li><span class="when">13 December 2026 &mdash; software.</span> First black-hole binary through merger and ringdown, on one GPU.</li>
 	<li><span class="when">13 December 2026 &mdash; software.</span> Version 0.6 released: orbiting black-hole binaries, waveforms at infinity, horizon spin and multipoles, study plugins; an equal-mass binary against the catalogue.</li>
 	<li><span class="when">13 December 2026 &mdash; software.</span> Python interface, early alpha 0.8.0a1 on PyPI: run files, results as NumPy arrays, waveform analysis.</li>
 	<li><span class="when">14 December 2026 &mdash; software.</span> Version 0.7 released: spectral initial data, multigrid, faster GPU and horizon diagnostics, 3D output and films; R1's waveform converges to the catalogue.</li>
 	<li><span class="when">14 December 2026 &mdash; software.</span> Version 0.8 released: adaptive refinement, XCTS initial data, the Python interface on PyPI.</li>
 	<li><span class="when">15 December 2026 &mdash; software.</span> Version 0.8.1 released: BSSN as a fourth formulation.</li>
-	<li><span class="when">15 December 2026 &mdash; study.</span> A binary neutron-star merger begun; a post-merger instability found and fixed.</li>
+	<li><span class="when">15 December 2026 &mdash; reproduction.</span> A binary neutron-star merger begun; a post-merger instability found and fixed.</li>
 	<li><span class="when">15 December 2026 &mdash; software.</span> The software is named Roemer, after Ole Rømer.</li>
 	<li><span class="when">15 December 2026 &mdash; software.</span> Version 0.8.2 released: the name Roemer on crates.io and PyPI.</li>
 	<li><span class="when">16 December 2026 &mdash; software.</span> Version 0.9 released: neutron-star mergers, and the program roemer.</li>
@@ -130,7 +130,7 @@
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="studies.html"><small>&larr; Previous</small>Studies</a>
+	<a class="prev" href="research.html"><small>&larr; Previous</small>Research</a>
 	<a class="next" href="about.html"><small>Next &rarr;</small>About</a>
 </nav>
 
@@ -139,7 +139,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

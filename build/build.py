@@ -6,7 +6,7 @@
 Single sources:
   partials/head.html, header.html, footer.html   the shared <head> links, navigation and footer
   data/facts.json      version and test counts (written by build/facts.py from the code repository), and the headline
-                       results quoted on several pages (study3_*: kept by hand; facts.py leaves them alone);
+                       results quoted on several pages (binary_*: kept by hand; facts.py leaves them alone);
                        used as {{key}} in data entries and <!-- gen:fact:key --> in pages
   data/verification.json   the Verification page's sections by area and the Overview's table by physics area
   data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
@@ -32,8 +32,8 @@ CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
 NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
        "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
-       "studies.html": "Studies", "roadmap.html": "Roadmap", "about.html": "About"}
-LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Studies", "Roadmap", "About"]
+       "research.html": "Research", "roadmap.html": "Roadmap", "about.html": "About"}
+LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Research", "Roadmap", "About"]
 
 # the sub-navigation of the Independent Verification and the Scalability and performance sections (like the Software tab's)
 SUBNAV = {
@@ -49,7 +49,7 @@ SUBNAV = {
         ("scalability/multi-gpu.html", "Distributed domain decomposition"), ("scalability/measurements.html", "Measurements")]),
 }
 
-# studies have names, not numbers (D48): wherever an old text still says "Study N", the build names it
+# research projects and reproductions have names, not numbers (D48): wherever an old text still says "Study N", the build names it
 STUDY_NAMES = {2: "the unstable-star collapse", 3: "the orbiting black-hole binary", 4: "the binary neutron-star merger",
                5: "the magnetised merger", 6: "the scalar-induced waves", 8: "moving excision"}
 CURRENT = {"page": ""}
@@ -59,7 +59,7 @@ def section(p):
     """The top menu item a page belongs to."""
     if p in NAV:
         return NAV[p]
-    for prefix, label in (("verification", "Verification"), ("scalability", "Scalability"), ("studies", "Studies")):
+    for prefix, label in (("verification", "Verification"), ("scalability", "Scalability"), ("research", "Research")):
         if p.startswith(prefix):
             return label
     return None
@@ -122,10 +122,10 @@ def gpu_models_tested():
     return sum(1 for d in rows if d["status"] == "tested")
 
 
-def study_cards():
-    """From data/studies.json: one card per study with its tags, and filter buttons per tag group (a small script
-    shows the studies carrying every selected tag; without JavaScript all cards show). The filter, its explanation
-    and its script appear only from FILTER_FROM studies on: with a handful of studies the tags on the cards suffice."""
+def research_cards():
+    """From data/studies.json: one card per research project with its tags, and filter buttons per tag group (a small script
+    shows the projects carrying every selected tag; without JavaScript all cards show). The filter, its explanation
+    and its script appear only from FILTER_FROM projects on: with a handful of projects the tags on the cards suffice."""
     FILTER_FROM = 12
     d = load("studies.json")
     used = {t for st in d["studies"] for t in st["tags"]}
@@ -136,8 +136,8 @@ def study_cards():
         if tags:
             groups += f'<div class="tag-group" data-group="{slug(g["group"])}"><span class="tag-group-name">{g["group"]}</span>' + "".join(
                 f'<button type="button" class="tag" data-tag="{slug(t)}" aria-pressed="false">{t}</button>' for t in tags) + "</div>\n"
-    filt = ('<p class="section-intro">Each study carries tags for its field, matter, methods, hardware and status. Choose tags to narrow the list: '
-            'several tags in one group show studies with any of them, tags in different groups those with all.</p>\n'
+    filt = ('<p class="section-intro">Each research project carries tags for its field, matter, methods, hardware and status. Choose tags to narrow the list: '
+            'several tags in one group show projects with any of them, tags in different groups those with all.</p>\n'
             '<div class="tag-filter" hidden>\n<div class="tag-filter-head"><strong>Filter by tag</strong>'
             '<button type="button" class="tag-clear" hidden>Clear</button><span id="tag-count"></span></div>\n' + groups + '</div>\n')
     cards = ""
@@ -146,11 +146,11 @@ def study_cards():
         chips = '<span class="chips-label">Tags</span>' + "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
         cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">{st["field"][0].upper() + st["field"][1:]}</span>'
                   f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>{"Answer" if "Completed" in st["tags"] else "So far"}:</strong> {st["so_far"]}</p>'
-                  f'<p class="chips">{chips}</p><span class="more">Read the study &rarr;</span></a>\n')
+                  f'<p class="chips">{chips}</p><span class="more">Read about the project &rarr;</span></a>\n')
     script = """<script>
 (function () {
   var box = document.querySelector('.tag-filter'); if (!box) return; box.hidden = false;
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards.studies a.card'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards.research a.card'));
   var count = document.getElementById('tag-count');
   var clear = box.querySelector('.tag-clear');
   // within a group any selected tag matches (OR), across groups every group must match (AND)
@@ -164,7 +164,7 @@ def study_cards():
       var ok = groups.every(function (sel) { return sel.some(function (t) { return tags.indexOf(t) >= 0; }); });
       c.hidden = !ok; if (ok) shown++;
     });
-    count.textContent = groups.length ? shown + ' of ' + cards.length + ' studies' : '';
+    count.textContent = groups.length ? shown + ' of ' + cards.length + ' research projects' : '';
     clear.hidden = !groups.length;
   }
   box.addEventListener('click', function (e) {
@@ -178,8 +178,8 @@ def study_cards():
 })();
 </script>"""
     if len(d["studies"]) < FILTER_FROM:
-        return '<div class="cards two studies">\n' + cards + "</div>"
-    return filt + '<div class="cards two studies">\n' + cards + "</div>\n" + script
+        return '<div class="cards two research">\n' + cards + "</div>"
+    return filt + '<div class="cards two research">\n' + cards + "</div>\n" + script
 
 
 def capabilities():
@@ -573,14 +573,14 @@ def render(name, prefix, facts):
         planned = load("studies.json")["planned"]
         def ms(ver):
             return ", ".join(st["step"] for st in steps if ver in st.get("versions", []))
-        def studies(v):
-            if v.get("studies"):
-                return v["studies"]
+        def evidence(v):
+            if v.get("evidence"):
+                return v["evidence"]
             return "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in planned if s["version"] == v["version"]))
-        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{studies(v)}</td>'
+        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{evidence(v)}</td>'
                        f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th>'
-                '<th>Studies that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+                '<th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "roadmap_status":
         now = [s for s in steps if s["pill"] == "wip"]
         later = [s for s in steps if s["pill"] == "todo"]
@@ -614,7 +614,7 @@ def render(name, prefix, facts):
         label, tabs = SUBNAV[name[7:]]
         links = "".join(f'\t\t<a href="{h}"{" aria-current=\"page\"" if h == CURRENT["page"] else ""}><span class="num">{i}</span>{t}</a>\n'
                         for i, (h, t) in enumerate(tabs, 1))
-        return (f'<nav class="study-tabs" aria-label="{label}">\n\t<div class="wrap">\n\t\t<span class="label">{label}</span>\n'
+        return (f'<nav class="page-tabs" aria-label="{label}">\n\t<div class="wrap">\n\t\t<span class="label">{label}</span>\n'
                 + links + "\t</div>\n</nav>")
     if name == "release_next":
         # the version under way (data/versions.json): what the main branch adds before its release
@@ -624,8 +624,8 @@ def render(name, prefix, facts):
         return (f'<p><strong>{v["version"]}, {v["theme"].lower()}</strong> (in progress on development branches, not yet on crates.io): '
                 f'{v["adds"][0].lower() + v["adds"][1:]} The guide describes the latest release; the details of every change are in the '
                 '<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
-    if name == "study_cards":
-        return study_cards()
+    if name == "research_cards":
+        return research_cards()
     if name == "software_stats":
         # data/facts.json "stats" (build/facts.py): per crate of the latest release, tests and lines by category
         st = load("facts.json")["stats"]
@@ -642,12 +642,12 @@ def render(name, prefix, facts):
                 '<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): test cases are the <code>#[test]</code> functions; '
                 'program code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside the tests; test code is the lines in test '
                 'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>')
-    if name == "planned_studies":
-        # data/studies.json "planned": open questions are studies (Studies page); comparisons with a published answer belong
+    if name == "planned_research":
+        # data/studies.json "planned": open questions are research projects (Research page); comparisons with a published answer belong
         # to Independent Verification's table (D48, verification_overview)
         rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["version"]}</td></tr>\n'
                        for s in load("studies.json")["planned"] if s["purpose"] == "Original research")
-        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Study</th><th>The question</th>'
+        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Research project</th><th>The question</th>'
                 '<th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "capabilities":
         return capabilities()
@@ -678,8 +678,8 @@ def build(check=False):
     facts["gpu_models_tested"] = gpu_models_tested()
     facts["version_short"] = facts["version"].rsplit(".", 1)[0]
     words = "zero one two three four five six seven eight nine ten eleven twelve".split()
-    n = len(load("studies.json")["studies"])  # the research studies (open questions); reproductions are under Verification
-    facts["studies_count"] = words[n] if n < len(words) else str(n)
+    n = len(load("studies.json")["studies"])  # the research projects (open questions); reproductions are under Verification
+    facts["research_count"] = words[n] if n < len(words) else str(n)
     n = sum(1 for a in load("verification.json")["areas"] for it in a["items"] if it.get("paper"))  # comparisons with published papers
     facts["comparisons_count"] = words[n] if n < len(words) else str(n)
     header, footer = partial("header.html"), partial("footer.html")

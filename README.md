@@ -1,7 +1,7 @@
 # NumericalSolutionWWW
 
 The website numericalsolution.com: the numerical-relativity software, its docs, verification,
-studies and roadmap.
+research and roadmap.
 
 ## One source for every piece of information
 
@@ -19,17 +19,17 @@ inside those markers):
 | Releases (Releases tab) | `CHANGELOG.md` in the code repository |
 | The version under way (Releases tab, Roadmap versions) | `data/versions.json` (status "In progress") |
 | The user guide (`docs/`) | `docs/guide/` of the latest release: branch `guide-release` of the code repository, in the worktree `../tensor-guide`, built by main's `site_build.py` (documentation fixes go on that branch and are merged into main) |
-| Study results and log | the study's own `results.html` / `progress.html` (`studies/<name>/`); other pages link to them |
+| Results and log of a research project or a reproduction | its own `results.html` / `progress.html` (`research/<name>/` or `verification/<name>/`); other pages link to them |
 
 Everything else on a page is written once, on that page; other pages link to it.
 
-## A new study
+## A new research project
 
-Each study lives in `studies/<name>/` with its own pages (at least an overview, Results and Log) and a card in
-`data/studies.json`. Its Results page ends with a section **"What we learned, and how the software changed"**
-(see `studies/unstable-star-collapse/results.html`) when, and only when, the study led to changes in the
-software: the lessons, and the fixes and features it brought. A study that changed nothing in the software
-leaves the section out.
+Each research project lives in `research/<name>/` with its own pages (at least an overview, Results and Log) and a card in
+`data/studies.json`; a reproduction of a published paper lives in `verification/<name>/`. Its Results page ends with a section **"What we learned, and how the software changed"**
+(see `verification/unstable-star-collapse/results.html`) when, and only when, the work led to changes in the
+software: the lessons, and the fixes and features it brought. Work that changed nothing in the software
+leaves the section out. `studies/` holds only redirect stubs for the old addresses.
 
 ## Deploying
 
