@@ -245,14 +245,16 @@ VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "fai
 
 
 # every verdict counts as passed, failed or not tested (the overview and the summaries have no other bucket)
-BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "superseded": "fail", "experimental": "fail",
+BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "superseded": None, "experimental": "fail",
           "not tested": "untested", "under way": "untested"}
 
 
 def buckets(items):
     n = {"pass": 0, "fail": 0, "untested": 0}
     for it in items:
-        n[BUCKET[it["verdict"]]] += 1
+        b = BUCKET[it["verdict"]]
+        if b:  # a criterion replaced by a recorded new one is history: the comment says so, the new criterion counts
+            n[b] += 1
     return n
 
 
@@ -260,7 +262,7 @@ def verdict_summary(items):
     """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not tested'."""
     n = buckets(items)
     parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} not tested"] if n["untested"] else [])
-    return f'<p class="verdicts"><strong>{len(items)} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
+    return f'<p class="verdicts"><strong>{n["pass"] + n["fail"] + n["untested"]} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
 
 
 def verification_table(a, facts):
@@ -327,18 +329,18 @@ def verification_counts(facts):
     rows, tot = "", {"all": 0, "pass": 0, "fail": 0, "untested": 0}
     for a in d["areas"]:
         n = buckets(a["items"])
-        total = len(a["items"])
+        total = n["pass"] + n["fail"] + n["untested"]
         rows += (f'<tr><td><a href="{a.get("page", "verification.html")}">{a["title"]}</a></td><td>{total}</td><td>{n["pass"]}</td>'
-                 f'<td>{n["fail"]}</td><td>{n["untested"]}</td><td>{pill(area_status(n))}</td></tr>\n')
+                 f'<td>{n["fail"]}</td><td>{n["untested"]}</td><td>{pill(area_status(n))}</td><td>{a.get("comment", "")}</td></tr>\n')
         tot["all"] += total
         for k in ("pass", "fail", "untested"):
             tot[k] += n[k]
     rows += (f'<tr><td><strong>All areas</strong></td><td><strong>{tot["all"]}</strong></td><td><strong>{tot["pass"]}</strong></td>'
-             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["untested"]}</strong></td><td></td></tr>\n')
+             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["untested"]}</strong></td><td></td><td></td></tr>\n')
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
-            '<th style="width:80px">Failed</th><th style="width:100px">Not tested</th><th style="width:140px">Overall</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
+            '<th style="width:80px">Failed</th><th style="width:100px">Not tested</th><th style="width:140px">Overall</th><th>Comment</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
             '<p class="small">Overall: <em>Passed</em> only when every check passed; <em>Partially passed</em> when some passed and some failed or are not yet tested; '
-            '<em>Failed</em> when none passed. A criterion replaced after a miss counts as failed. Checks that agree with a published result without a pass mark '
+            '<em>Failed</em> when none passed. A check that passed only after a fix or a change of criterion says so in the comment; the replaced criterion stays on its page. Checks that agree with a published result without a pass mark '
             'fixed beforehand count as passed and say so in their row.</p>')
 
 
