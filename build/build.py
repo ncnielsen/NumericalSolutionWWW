@@ -332,6 +332,16 @@ def planned_when(s):
     return f'{when}: {s["question"][0].lower()}{s["question"][1:]}'
 
 
+
+def counts_box(n):
+    """The status cell's counts, one per row: checks, passed (green tick), failed (red cross), not tested (hourglass)."""
+    return ('<ul class="checkcounts">'
+            f'<li><span class="cc-label">Checks</span><span class="cc-n">{n["pass"] + n["fail"] + n["untested"]}</span></li>'
+            f'<li class="cc-pass"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#10004;</span> Passed</span><span class="cc-n">{n["pass"]}</span></li>'
+            f'<li class="cc-fail"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#10008;</span> Failed</span><span class="cc-n">{n["fail"]}</span></li>'
+            f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not tested</span><span class="cc-n">{n["untested"]}</span></li>'
+            '</ul>')
+
 def verification_overview(facts):
     """Overview, Verification by physics area: one row per piece of physics (data/verification.json "physics"); its status and
     counts derived from the area items tagged with its key ('piece'); planned comparisons (data/studies.json "planned", not
@@ -357,7 +367,7 @@ def verification_overview(facts):
             tot[k] += n[k]
         comment = r["comment"] + "".join(f' {planned_when(s)}' for s in planned if s.get("piece") == r["key"])
         body += (f'<tr><td><a href="{r["page"]}"><strong>{r["piece"]}</strong></a></td><td>{r["papers"]}</td>'
-                 f'<td>{pill(area_status(n), facts, r.get("since"))}<br><small>{counts_line(n)}</small></td><td>{comment}</td><td>{details(r["page"])}</td></tr>\n')
+                 f'<td>{pill(area_status(n), facts, r.get("since"))}{counts_box(n)}</td><td>{comment}</td><td>{details(r["page"])}</td></tr>\n')
     for s in planned:
         if s.get("piece"):
             continue
