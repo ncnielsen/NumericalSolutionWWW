@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>A magnetised neutron-star merger with neutrinos, overview — Numerical Solution</title>
+	<meta name="description" content="A reproduction of a published magnetised neutron-star merger with neutrinos, the release test of Roemer 0.10. Two of its five criteria failed: the merger is late, the magnetic energy too small.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../../scalability.html">Scalability and performance</a>
+			<a href="../../studies.html">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Magnetised neutron-star merger reproduction</div>
+		<h1>A magnetised neutron-star merger with neutrinos</h1>
+		<p class="lead">Two neutron stars threaded by a strong magnetic field merge into a hot remnant that shines in neutrinos. Does <a href="../../software.html">Roemer</a> find what a recent paper found? On a coarse grid, only in part: <strong>two of the five criteria failed</strong>. In progress; last updated 20 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Magnetised neutron-star merger reproduction">
+	<div class="wrap">
+		<a class="back" href="../neutron-stars.html#frontier">&larr; Neutron stars and matter</a>
+		<span class="label">Magnetised merger</span>
+		<a href="index.html" aria-current="page"><span class="num">1</span>Overview</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#film">The film</a></li><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#results">Five criteria, two failed</a></li><li><a href="#diagnosis">Why the magnetic energy is wrong</a></li><li><a href="#differences">What else differs from the paper</a></li><li><a href="#rerun">The rerun and the finer grid</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<div class="content prose">
+<div class="callout">
+<p><strong>This reproduction failed two of its five criteria.</strong> They were fixed before the run. The stars merge too late (G2), and the magnetic energy is wrong in growth and in size (G4). Why the merger is late is not established. Do not rely on the magnetic energy of a merger computed with release 0.10.</p>
+<p>The run is complete and judged on all of it, to 29.4&nbsp;ms after the merger. The other three criteria pass. A rerun with a corrected starting field failed G2 and G4 as well (<a href="#rerun">below</a>).</p>
+</div>
+
+<h2 id="film">The merger, visualised from the simulation</h2>
+<figure class="film"><video autoplay muted loop controls playsinline preload="metadata" width="960" height="1132" style="aspect-ratio:960/1132;max-width:640px" poster="img/frontier_film_poster.webp" aria-label="Two magnetised neutron stars orbit and merge into a single remnant; density on the left, magnetic field strength on the right"><source src="img/frontier_film.mp4" type="video/mp4"><source src="img/frontier_film.webm" type="video/webm"></video>
+<figcaption><strong>Two magnetised neutron stars merge into one hot, spinning remnant.</strong> <em>Left:</em> the density of the matter. <em>Right:</em> the strength of the magnetic field. <em>Top:</em> a slice through the plane of the orbit, seen from above. <em>Bottom:</em> an upright slice through the centre, seen from the side; before the merger the stars only pass through it now and then, so it is often empty. Each of the four views is 89&nbsp;km wide, and both colour scales are logarithmic and stay the same throughout.<br>
+The stars circle each other, stretch and touch. At the merger they throw out spiral arms. What remains is a dense core inside a thick disc of thinner matter, with a nearly empty funnel above and below. The field starts as a small knot deep inside each star; after the merger the rotation stretches it and winds it into rings.<br>
+<strong>This run failed two of its five checks.</strong> The merger is 1.25&nbsp;ms late, and the magnetic energy is far too low. So the right-hand side shows how the field is stretched and wound, not its true strength.<br>
+The film runs from 18.9&nbsp;ms before the merger to 29.4&nbsp;ms after it, slowed down around the merger. There is one picture every 0.24&nbsp;ms, too few to follow the spin of the remnant: the speed and direction in which it seems to turn mean nothing. The grid is coarse (369&nbsp;m at its finest). Made with <code>tools/render_film.py</code> from the run&rsquo;s own output.</figcaption></figure>
+
+<h2 id="question">The question</h2>
+<p>When two neutron stars merge, the matter heats up, shines in neutrinos and winds up its magnetic field. In long
+simulations that field later drives an outflow along the axis. Computing it needs everything at once: gravity, a fluid with a
+nuclear equation of state, magnetic fields and neutrino transport.</p>
+<p>Wen, Kalinani, Chabanov, Campanelli, Ciolfi and Zlochower published such simulations in 2026
+(<a href="https://arxiv.org/abs/2605.30548">arXiv:2605.30548</a>). Does Roemer reproduce their non-spinning binary: the
+time of the merger, the tone of the remnant&rsquo;s gravitational waves, the growth of the magnetic field, the neutrino
+light? This is a <strong>frontier</strong> study, and it was the reproduction test of release 0.10.</p>
+
+<h2 id="binary">The binary</h2>
+<p>Two non-spinning neutron stars of 1.35 solar masses each start 45&nbsp;km apart. Their matter follows a tabulated nuclear
+equation of state (APRLDP). Each star carries a magnetic field confined to its inside, with 2.5&nbsp;&times;&nbsp;10<sup>49</sup>&nbsp;erg
+in both stars together. Neutrinos of three kinds are transported with the &ldquo;M1&rdquo; method, which follows their energy and
+their flux. The initial data come from the FUKA solver.</p>
+<p>The finest grid spacing is 369&nbsp;m. The paper&rsquo;s two grids have 223&nbsp;m and 177&nbsp;m, so ours is much coarser. The run started on an
+RTX&nbsp;4090, a consumer graphics card, and was finished on an H100, a data-centre card.</p>
+
+<h2 id="results">Five criteria, two failed</h2>
+<p>Times are measured from the start of the run, or from the merger where it says so. The merger is the moment when the
+gravitational wave is strongest.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th></th><th>Required, after the paper</th><th>Found</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><strong>G1</strong> Stability</td><td>no failure, no black hole, the constraint errors bounded</td><td>so to the end, 29.4&nbsp;ms after the merger</td><td><span class="v-good">pass</span></td></tr>
+<tr><td><strong>G2</strong> Time of the merger</td><td>17.6&nbsp;&plusmn;&nbsp;0.5&nbsp;ms, after 5&ndash;6 orbits</td><td>18.85&nbsp;ms, after 6.8 orbits</td><td><span class="v-bad">FAILED</span></td></tr>
+<tr><td><strong>G3</strong> Main frequency of the remnant&rsquo;s waves, f<sub>2</sub></td><td>2.84&nbsp;&plusmn;&nbsp;0.10&nbsp;kHz</td><td>2.828&nbsp;kHz</td><td><span class="v-good">pass</span></td></tr>
+<tr><td><strong>G4</strong> Magnetic energy</td><td>grows at least 4 times within 3&nbsp;ms of the merger; 0.7&ndash;6&nbsp;&times;&nbsp;10<sup>50</sup>&nbsp;erg at 4&nbsp;ms</td><td>grows 2.8 times; 1.2&nbsp;&times;&nbsp;10<sup>49</sup>&nbsp;erg</td><td><span class="v-bad">FAILED</span></td></tr>
+<tr><td><strong>G5</strong> Neutrino luminosity</td><td>within a factor 2 of the paper&rsquo;s (3&ndash;4&nbsp;&times;&nbsp;10<sup>53</sup>&nbsp;erg/s at 10&nbsp;ms after the merger, 2.5&nbsp;&times;&nbsp;10<sup>53</sup> at 25&nbsp;ms); the kinds of neutrino in the paper&rsquo;s order at the end</td><td>3.5&nbsp;&times;&nbsp;10<sup>53</sup>&nbsp;erg/s at 10&nbsp;ms, 2.25&nbsp;&times;&nbsp;10<sup>53</sup> at 25&nbsp;ms; the kinds in the paper&rsquo;s order</td><td><span class="v-good">pass</span></td></tr>
+</tbody></table></div>
+<p>The constraints are the part of Einstein&rsquo;s equations that a solution must satisfy at every moment; their errors measure the
+quality of a run. This run was made with a development build, not with the released program.</p>
+
+<h3>The merger is late (G2)</h3>
+<figure class="diagram"><img src="img/merger_time.webp" alt="The strength of the gravitational wave against time, peaking at 18.85 ms, right of the accepted band around 17.6 ms; below, the distance between the stars" width="770" height="660" loading="lazy" style="width:100%;max-width:770px;height:auto">
+<figcaption><strong>The stars merge 1.25&nbsp;ms too late.</strong> <em>Top:</em> the strength of the main gravitational wave at four distances from the stars (coloured) and extrapolated to infinity (black). It peaks at the dotted line, 18.85&nbsp;ms. The green band is where the peak had to lie. The jumps at both ends of the curves are artefacts of the analysis, not waves. <em>Bottom:</em> the distance between the two stars, in units of 1.48&nbsp;km. They spiral together slowly and then plunge.</figcaption></figure>
+<p>The cause is not established. In the paper, too, the coarser grid merges later (by 0.13&nbsp;ms), so the sign is what a coarse grid would
+give. Nothing more than the sign has been shown: we have not made a finer run.</p>
+
+<h3>The magnetic energy is too small (G4)</h3>
+<figure class="diagram"><img src="img/magnetic_energy.webp" alt="The magnetic energy against time: it falls before the merger, then grows, but stays below the accepted band" width="770" height="495" loading="lazy" style="width:100%;max-width:770px;height:auto">
+<figcaption><strong>The field fades before the merger and recovers too little afterwards.</strong> The magnetic energy on a logarithmic scale; the merger is at time zero. Up to the merger it falls 6.6 times, where the paper&rsquo;s stays nearly constant. Afterwards it grows, but at 4&nbsp;ms it lies about 6 times below the lower end of the green bar, the accepted range. It keeps growing to the end of the run, but stays far too low: at 15&nbsp;ms it is 3.9&nbsp;&times;&nbsp;10<sup>49</sup>&nbsp;erg, and the paper&rsquo;s (the triangle) is about 10<sup>51</sup>.</figcaption></figure>
+
+<h2 id="diagnosis">Why the magnetic energy is wrong</h2>
+<p>To find the cause we put a single magnetised star at rest on two grids. If the loss came from the coarse grid, it should
+shrink on the finer one, with an order of at least 1.5. (The order says how fast an error falls: at order 2, half the spacing
+gives a quarter of the error.) By the rule fixed beforehand, anything else means &ldquo;suspect the code&rdquo;.</p>
+<p><strong>This test failed as well.</strong> The loss hardly shrank: order 0.22. A closer look then found two causes for most of it:</p>
+<ul>
+<li><strong>Work.</strong> The initial field is laid over a star that is in balance without it. The field&rsquo;s force sets the matter
+in motion, and that costs magnetic energy. This is in the equations, so a finer grid does not remove it. The rule had assumed there would be no such
+work.</li>
+<li><strong>Numerical diffusion at the start.</strong> It smooths the sharpest parts of the field. It does shrink quickly on finer grids.</li>
+</ul>
+<p>We have found no error in the code; that is not proof that there is none.</p>
+<h3>Our initial field is probably not the paper&rsquo;s</h3>
+<p>The field fills the part of the star where the pressure is above a cut-off. The paper&rsquo;s text gives the cut-off as 0.4 of the largest
+pressure. With that and the paper&rsquo;s energy, our field peaks at 5.2&nbsp;&times;&nbsp;10<sup>16</sup>&nbsp;gauss; the paper states 3.6&nbsp;&times;&nbsp;10<sup>16</sup>. In our set-up a
+cut-off of 0.04 gives 3.6&nbsp;&times;&nbsp;10<sup>16</sup>. The single star keeps that field much better:</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Single star at rest, magnetic energy lost by 2.5&nbsp;ms</th><th>Grid of 369&nbsp;m</th><th>Grid of 221&nbsp;m</th></tr></thead>
+<tbody>
+<tr><td>Cut-off 0.4, as in the merger run</td><td>24.2&nbsp;%</td><td>21.5&nbsp;%</td></tr>
+<tr><td>Cut-off 0.04</td><td>6.5&nbsp;%</td><td>7.1&nbsp;%</td></tr>
+</tbody></table></div>
+<p>The smaller loss met the condition set before these runs (at most 12&nbsp;% and 11&nbsp;%). But it does not shrink on the finer grid either, and
+<strong>it has not been shown that the new cut-off makes G4 pass</strong>: the rerun with it fails G4 as well (<a href="#rerun">below</a>). Only the paper&rsquo;s authors
+can say which cut-off they used.</p>
+
+<h2 id="differences">What else differs from the paper</h2>
+<ul>
+<li>The grid is coarser, and its outer edge is closer: about 1,500&nbsp;km against 51,500&nbsp;km.</li>
+<li>We evolve all of space; the paper computes one half and mirrors it.</li>
+<li>The paper limited the electron fraction of the matter (the number of electrons per nucleon) to 0.5 by mistake, as it states itself. Ours has no such limit.</li>
+<li>We measure the waves closer in, at 148&ndash;443&nbsp;km, and extrapolate; the paper measures at 740&nbsp;km.</li>
+</ul>
+
+<h2 id="rerun">The rerun and the finer grid</h2>
+<p><strong>The rerun with the cut-off 0.04</strong> (20 December 2026, the released 0.10.0 code; judged to 4.75&nbsp;ms after the merger by the marks fixed before the first run): <strong>G2 failed again</strong>, the merger at 18.89&nbsp;ms after 6.76 orbits, so the late merger does not depend on the field or on the prolongation (it moved by 0.04&nbsp;ms). <strong>G4 failed again, but much closer:</strong> the magnetic energy grows 3.3 times within 3&nbsp;ms of the merger (at least 4 required) and reaches 5.6&nbsp;&times;&nbsp;10<sup>49</sup>&nbsp;erg at 4&nbsp;ms, 4.7 times the first run&rsquo;s but 20&nbsp;% below the lower end of the accepted range. G1 passes; G3 cannot be judged from 3.7&nbsp;ms of data, and G5 lies beyond the window.</p>
+<p><strong>A finer grid, stage A</strong> (21 December 2026): the binary on a grid of 295&nbsp;m, with the field and the neutrinos off, to t = 2400 (11.8&nbsp;ms), beside a coarse run of the same build. The rule, fixed before the runs: a difference in the stars&rsquo; separation above 0.15 means the grid matters. The reference was changed to the same-build coarse run before stage A; that change is on record. Result: <strong>0.857, the finer grid&rsquo;s stars closer</strong> (24.656 against 25.513). The finer grid&rsquo;s inspiral is faster, towards the paper&rsquo;s earlier merger: the late merger is at least partly an effect of resolution. Stage B runs the finer grid on towards the merger.</p>
+
+<h2 id="pending">What is still to come</h2>
+<ul>
+<li><strong>The finer grid through the merger</strong> (stage B), to judge G2 at 295&nbsp;m.</li>
+</ul>
+
+<h2 id="learned">What we learned, and how the software changed</h2>
+<ul>
+<li><strong>Neutrinos with imported stars.</strong> Writing the run files showed that neutrinos could not yet be combined with FUKA&rsquo;s initial data, and that the thin gas around the stars could not follow the paper&rsquo;s. Both work since 0.10.</li>
+<li><strong>A check that compares like with like.</strong> Roemer first refused the initial data: their pressure differed from our table by up to 4.3&nbsp;% in a thin layer. The library that FUKA uses reads the table from the nearest point instead of the one to the left, which matters at a kink in the table. The layer is 40&nbsp;m thick, and the run itself uses our own reading of the table. Roemer&rsquo;s check now computes what FUKA computes, and reports the difference from our own reading beside it.</li>
+<li><strong>A test rule must know the physics.</strong> Ours assumed that a resting star keeps its magnetic energy on a perfect grid. It does not, because the initial field is not in balance with the star, so the rule could not tell work from error.</li>
+</ul>
+
+<h2 id="reproduce">Reproducing it</h2>
+<p>The study is in the repository: the <a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/README.md">README</a> with the criteria and every
+deviation from the paper, the <a href="https://github.com/ncnielsen/roemer/tree/main/studies/frontier-bns/runs">run files</a>, the recipe for the table and the
+initial data, the <a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/results/gate_t9800/README.md">check of the criteria</a> and the
+<a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/results/emag_diagnosis/README.md">diagnosis of the magnetic energy</a>. The failures are also
+in the guide, under <a href="../../docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>.</p>
+
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../neutron-stars.html#frontier"><small>&larr; Previous</small>Neutron stars and matter</a>
+	
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+<script>
+/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+   a muted video that is off screen at load and never retry); respects reduced motion */
+(function () {
+  var vids = document.querySelectorAll('video[autoplay]');
+  if (!vids.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (still) { v.removeAttribute('autoplay'); v.controls = true; v.pause(); }
+  });
+  if (still || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+</body>
+</html>

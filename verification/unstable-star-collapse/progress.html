@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Unstable neutron star, log — Numerical Solution</title>
+	<meta name="description" content="Dated log of study 2, the unstable neutron star: runs, findings and the fixes they led to.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../../scalability.html">Scalability and performance</a>
+			<a href="../../studies.html">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Unstable neutron star reproduction, part 3 of 3</div>
+		<h1>Log</h1>
+		<p class="lead">The dated log: what each run showed at the time, and what changed. Last updated 13 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Unstable neutron star reproduction">
+	<div class="wrap">
+		<a class="back" href="../neutron-stars.html#unstable-star">&larr; Neutron stars and matter</a>
+		<span class="label">Unstable neutron star</span>
+		<a href="index.html"><span class="num">1</span>Overview</a>
+		<a href="results.html"><span class="num">2</span>Results</a>
+		<a href="progress.html" aria-current="page"><span class="num">3</span>Log</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#log">Log</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="log">Log</h2>
+<ul class="log">
+<li><strong>13 December 2026.</strong> Migration in a box of half-width 24 (6.5 hours on one RTX 4090): the star
+oscillates about the stable branch with a period of about 130; 11% of the matter leaves the box. Collapse: an
+inward velocity kick of 0.006 or more makes a black hole whose horizon mass comes out 0.6% above the star's; 0.003 and
+less migrate.</li>
+<li><strong>13 December 2026.</strong> Why the first collapse attempts expanded instead: the outer boundary of the small
+test box (half-width 6). With the box doubled, a kick of 0.01 collapses. Pressure cuts migrate even then, for a
+physical reason (the star's compactness). On the way: the initial data's error at the centre fixed; the constraint
+monitor of star runs includes the fluid; diagnostics ruled out the gauge, constraint damping and dissipation.</li>
+<li><strong>13 December 2026.</strong> Star run files gain a pressure factor, a velocity kick and a horizon search
+that also reports the matter outside the horizon. Failures to recover the fluid deep inside a collapse no longer
+stop the run.</li>
+<li><strong>12 December 2026.</strong> First migration run, box of half-width 12: the star migrates and oscillates
+(period about 190 while still far from equilibrium), but 27% of the matter leaves the box. Fixes for the star's
+surface, where the fluid failed at t = 52: the momentum cap and the cold recovery.</li>
+<li><strong>12 December 2026.</strong> The study starts: the equilibrium sequence (maximum mass 1.637), the unstable
+star and its stable partner.</li>
+</ul>
+
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="results.html"><small>&larr; Previous</small>2. Results</a>
+	<a class="next" href="../neutron-stars.html#unstable-star"><small>Next &rarr;</small>Neutron stars and matter</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>

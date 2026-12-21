@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Unstable neutron star, overview — Numerical Solution</title>
+	<meta name="description" content="An unstable neutron star migrates to the stable branch or collapses to a black hole. The question, the stars and the plan.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../../scalability.html">Scalability and performance</a>
+			<a href="../../studies.html">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Unstable neutron star reproduction, part 1 of 3</div>
+		<h1>Collapse and migration of an unstable neutron star</h1>
+		<p class="lead">A neutron star past the maximum mass either settles on a stable configuration or collapses to a black hole. The question, the stars, a film of the collapse and the plan. Last updated 15 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Unstable neutron star reproduction">
+	<div class="wrap">
+		<a class="back" href="../neutron-stars.html#unstable-star">&larr; Neutron stars and matter</a>
+		<span class="label">Unstable neutron star</span>
+		<a href="index.html" aria-current="page"><span class="num">1</span>Overview</a>
+		<a href="results.html"><span class="num">2</span>Results</a>
+		<a href="progress.html"><span class="num">3</span>Log</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#stars">The stars</a></li><li><a href="#versus">Collapse or migration</a></li><li><a href="#plan">The plan</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="question">The question</h2>
+<p>A neutron star holds itself up against its own gravity with the pressure of its matter. Along the sequence of
+equilibrium stars, heavier stars are denser, up to a <em>maximum mass</em>; past it, the denser stars are
+<strong>unstable</strong>. A small disturbance decides their fate: the star either <em>migrates</em>, expanding
+violently to the stable star with the same amount of matter and oscillating about it, or <em>collapses</em> to a
+black hole. How does each happen, how fast, and what black hole forms?</p>
+<p>Both are standard tests of codes that couple a fluid to Einstein's equations, with published results to compare
+against (Font et al. 2002, Phys. Rev. D 65, 084024; Baiotti et al. 2005, Phys. Rev. D 71, 024035). Here they run
+with <a href="../../software.html">Roemer</a>'s fluid coupled to the Z4c equations on a GPU, every result reproducible to the last bit. The study
+also tests Roemer: the star exercises the fluid, its surface, the coupling to the spacetime, the horizon finder
+and the GPU together.</p>
+
+<h2 id="stars">The stars</h2>
+<p>A polytrope, pressure p = K&rho;<sup>&Gamma;</sup> with K = 100 and &Gamma; = 2, in units where G = c = M&#8857; = 1
+(one unit of time is about 5 microseconds).</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th></th><th>central density</th><th>mass M</th><th>rest mass</th><th>radius (areal)</th></tr></thead>
+<tbody>
+<tr><td>Maximum mass</td><td>3.182&middot;10<sup>&minus;3</sup></td><td>1.6373</td><td>1.7986</td><td></td></tr>
+<tr><td>Unstable star (the test's)</td><td>7.993&middot;10<sup>&minus;3</sup></td><td>1.4476</td><td>1.5354</td><td>5.84</td></tr>
+<tr><td>Stable star, same rest mass</td><td>1.347&middot;10<sup>&minus;3</sup></td><td>1.4247</td><td>1.5354</td><td>9.48</td></tr>
+</tbody></table></div>
+<p>A migration can release at most the difference in mass, 0.023, as motion, heat and radiation.</p>
+
+<h2 id="film">Seeing the collapse</h2>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/collapse_film_poster.webp" aria-label="An unstable neutron star collapses to a black hole"><source src="img/collapse_film.mp4" type="video/mp4"><source src="img/collapse_film.webm" type="video/webm"></video>
+<figcaption><strong>The unstable star collapses to a black hole</strong> (t = 0&ndash;80, the plane through the star&rsquo;s centre, 20 units or about 30&nbsp;km across; one unit of time is about 5 microseconds). The star is given a small inward push (a velocity of 0.01&middot;r/R) and Roemer evolves the fluid together with Einstein&rsquo;s equations.
+<em>Left:</em> the density of the star&rsquo;s matter on a logarithmic scale; black is the near-vacuum around it. The star contracts and its centre grows denser.
+<em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all, as seen from far away). It falls towards zero at the centre as gravity there grows stronger.
+At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451, the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The film is <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
+
+<h2 id="versus">Collapse or migration: one star, two fates</h2>
+<p>Both films below start from the <strong>same unstable star</strong>, 1.448 solar masses and so compact that it lies past the top of the stable sequence. It cannot stay as it is, and a small push decides which way it goes.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th></th><th>Collapse</th><th>Migration</th></tr></thead>
+<tbody>
+<tr><td>The push</td><td>inward (a velocity of 0.01&middot;r/R)</td><td>none: only the numerical error</td></tr>
+<tr><td>What happens</td><td>gravity wins: the star contracts faster and faster</td><td>pressure wins: the star expands</td></tr>
+<tr><td>Result</td><td>a <strong>black hole</strong> (horizon at t = 55, mass 1.451)</td><td>a <strong>stable neutron star</strong> with the same amount of matter, but larger (radius 5.8 &rarr; 9.5) and less dense (central density about 6&times; lower)</td></tr>
+<tr><td>Course</td><td>fast and one-way, about 0.3&nbsp;ms</td><td>the star overshoots, oscillates (period about 130, 0.6&nbsp;ms) and settles slowly as shocks at its surface damp the oscillation</td></tr>
+<tr><td>Energy</td><td>almost all of it ends up in the black hole</td><td>at most 0.023 solar masses released as motion, heat and radiation</td></tr>
+</tbody></table></div>
+<p>Both are classic tests of relativistic fluid codes (Font et al. 2002; Baiotti et al. 2005). Together they test whether the software gets right on which side of the knife-edge the star falls: at this resolution an inward push of 0.006&middot;r/R or more gives a collapse, 0.003 or less a migration.</p>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/pair_film_poster.webp" aria-label="The same unstable star collapsing on the left and migrating on the right"><source src="img/pair_film.mp4" type="video/mp4"><source src="img/pair_film.webm" type="video/webm"></video>
+<figcaption><strong>Side by side, on one clock</strong> (t = 0&ndash;400, the plane through the star&rsquo;s centre, 36 units or about 53&nbsp;km across, the same scales in both columns). <em>Top:</em> the density, logarithmic. <em>Bottom:</em> the lapse, how fast time runs compared with far away (1: at the same rate; 0: not at all). <em>Left:</em> the star pushed inward collapses; at t = 55 the horizon appears (the white circle), and the column then holds the black hole (its run ends at t = 80 and covers a smaller box, half-width 12). <em>Right:</em> the same star left alone swells beyond the size it will settle at, falls back, and rings, its lapse returning close to 1 as gravity at its centre weakens. The small bumps along the axes of the migrating star are an imprint of the Cartesian grid; the box&rsquo;s outer boundary at half-width 24 lets about 6&nbsp;% of the matter flow out by t = 400.</figcaption></figure>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/migration_film_poster.webp" aria-label="An unstable neutron star migrating to a stable one"><source src="img/migration_film.mp4" type="video/mp4"><source src="img/migration_film.webm" type="video/webm"></video>
+<figcaption><strong>The migration on its own</strong> (t = 0&ndash;400, 28 units across): the density (left, logarithmic) and the lapse (right). The central density falls from 8&middot;10<sup>&minus;3</sup> to 3&middot;10<sup>&minus;4</sup> by t = 120, rises again to 2.4&middot;10<sup>&minus;3</sup> at t = 240, and keeps oscillating about the stable star&rsquo;s 1.3&middot;10<sup>&minus;3</sup>. The run is <code>runs/migration_h025_box24_movie.toml</code>.</figcaption></figure>
+
+<h2 id="plan">The plan</h2>
+<ol>
+<li><strong>Equilibrium sequence</strong> &mdash; done: the maximum mass 1.637 agrees with the literature.</li>
+<li><strong>Migration</strong> &mdash; the unstable star disturbed only by the numerical error, in a box large enough for
+the expanded star: the central density against time and the oscillation about the stable star. Done at one
+resolution; the resolution study needs fluids with mesh refinement.</li>
+<li><strong>Collapse</strong> &mdash; the star pushed inward: the collapse of the lapse, the apparent horizon's appearance
+and mass, the matter left outside. First results done, including the threshold between collapse and migration.</li>
+<li><strong>Comparison and convergence</strong> with the published results.</li>
+</ol>
+<p>The <a href="results.html">results</a> page has what the runs show; <a href="progress.html">progress</a> has the
+dated log, including the problems found and fixed on the way.</p>
+
+<h2 id="reproduce">Reproducing it</h2>
+<p>Every run is a run file in the repository (<a href="https://github.com/ncnielsen/roemer/tree/main/studies/unstable-star-collapse/runs">runs/</a>), run with <code>roemer run</code> (<code>nr-run</code> before 0.9); the outputs and
+their analysis are in <a href="https://github.com/ncnielsen/roemer/tree/main/studies/unstable-star-collapse/results">results/</a>, the figures come from
+<a href="https://github.com/ncnielsen/roemer/blob/main/studies/unstable-star-collapse/tools/figures.py">tools/figures.py</a>. A migration run in the larger box takes 6.5 hours on one
+RTX 4090; a collapse run about 20 minutes.</p>
+<pre><code>roemer run studies/unstable-star-collapse/runs/collapse_vm001_h025_box12.toml</code></pre>
+
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../neutron-stars.html#unstable-star"><small>&larr; Previous</small>Neutron stars and matter</a>
+	<a class="next" href="results.html"><small>Next &rarr;</small>2. Results</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+<script>
+/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+   a muted video that is off screen at load and never retry); respects reduced motion */
+(function () {
+  var vids = document.querySelectorAll('video[autoplay]');
+  if (!vids.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function (v) {
+    v.muted = true;
+    if (still) { v.removeAttribute('autoplay'); v.controls = true; v.pause(); }
+  });
+  if (still || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+</body>
+</html>

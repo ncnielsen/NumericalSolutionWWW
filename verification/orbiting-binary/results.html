@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Results — Orbiting binary reproduction — Numerical Solution</title>
+	<meta name="description" content="Results: an equal-mass binary's final mass and spin, radiated energy and waveform against published results.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=3f79cfff77">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html" aria-current="page">Independent Verification</a>
+			<a href="../../scalability.html">Scalability and performance</a>
+			<a href="../../studies.html">Studies</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../community.html">Community</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Orbiting binary reproduction, part 2 of 3</div>
+		<h1>Results</h1>
+		<p class="lead">The final black hole, the radiation and the waveform at three resolutions, against the paper and the catalogue; and what the study changed in the software. Last updated 13 December 2026.</p>
+	</div>
+</section>
+<nav class="study-tabs" aria-label="Orbiting binary reproduction">
+	<div class="wrap">
+		<a class="back" href="../black-holes.html#orbiting-binary">&larr; Black holes and mesh refinement</a>
+		<span class="label">Orbiting binary</span>
+		<a href="index.html"><span class="num">1</span>Overview</a>
+		<a href="results.html" aria-current="page"><span class="num">2</span>Results</a>
+		<a href="progress.html"><span class="num">3</span>Log</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#summary">The findings</a></li><li><a href="#remnant">The final black hole</a></li><li><a href="#radiation">Radiation and balance</a></li><li><a href="#waveform">The waveform</a></li><li><a href="#merger">The merger time</a></li><li><a href="#lessons">What we learned</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="summary">The findings</h2>
+<ul><li><strong>The final black hole agrees with the catalogue:</strong> mass <!-- gen:fact:study3_mass -->0.9515<!-- /gen:fact:study3_mass --> against <!-- gen:fact:study3_mass_sxs -->0.9516<!-- /gen:fact:study3_mass_sxs -->, spin <!-- gen:fact:study3_spin -->0.6875<!-- /gen:fact:study3_spin --> against <!-- gen:fact:study3_spin_sxs -->0.6864<!-- /gen:fact:study3_spin_sxs --> (0.16%).</li><li><strong>The results converge</strong> with resolution, at a high order where they can be measured.</li><li><strong>The waveform converges to the catalogue:</strong> over the last orbits, the merger and the ringdown, the &Psi;<sub>4</sub> (2,2) mode&rsquo;s mismatch with SXS:BBH:1132 halves with each refinement, to <!-- gen:fact:study3_mismatch -->8.5&middot;10<sup>&minus;4</sup><!-- /gen:fact:study3_mismatch --> at the finest resolution; the peak amplitude agrees to 0.5% and the ringdown frequency to 0.1%.</li><li><strong>The merger time agrees with the paper:</strong> to <!-- gen:fact:study3_merger_agreement -->0.4 M<!-- /gen:fact:study3_merger_agreement --> when both are measured at the same radius (r = 30), and the orbits agree to 0.5&ndash;0.7 M. The paper&rsquo;s text gives the radius as 40, but its figures show 30; until 17 December we compared at 40 and reported a 7 M delay (<a href="#merger">the merger time</a>). Resolution, box size, constraint damping and the initial data leave it within 0.5 M; BSSN, the paper&rsquo;s formulation, within about 1 M.</li><li><strong>Known limitations of the analysis:</strong> the angular-momentum balance is 2.8% over (the radiated part, extrapolated from r = 30<li><strong>Still open:</strong> the angular-momentum balance is 2.8% over, and the strain from integrating &Psi;<sub>4</sub> twice does not converge (both below).</li>ndash;50, is suspect), and the strain from integrating &Psi;<sub>4</sub> twice does not converge; the waveform comparison rests on &Psi;<sub>4</sub>, which does (both below). The study<li><strong>Still open:</strong> the angular-momentum balance is 2.8% over, and the strain from integrating &Psi;<sub>4</sub> twice does not converge (both below).</li>rsquo;s question is answered.</li></ul>
+
+<h2 id="remnant">The final black hole</h2>
+<div class="table-responsive"><table class="data"><thead><tr><th></th><th>M/32</th><th>M/38</th><th>M/48</th><th>converged</th><th>reference</th></tr></thead><tbody>
+<tr><td>spin &chi;</td><td>0.68744</td><td>0.68759</td><td>0.68751</td><td>0.6875 &plusmn; 0.0001</td><td>0.6864 (SXS); 0.688 (paper)</td></tr>
+<tr><td>mass M<sub>H</sub>/M</td><td>0.95058</td><td>0.95107</td><td>0.95128</td><td>0.9515</td><td>0.9516 (SXS)</td></tr>
+</tbody></table></div>
+<p>M is the sum of the initial black holes' masses (1.01). The mass converges at an order of about five; its extrapolation agrees with the catalogue to 10<sup>&minus;4</sup>. The spin is measured on the common horizon with an approximate Killing vector; its mass quadrupole M<sub>2</sub> (Ashtekar et al. 2004) is &minus;0.380.</p>
+
+<h2 id="radiation">Radiation and balance</h2>
+<p>Radiated energy (all modes up to l = 4, extrapolated to infinity): 3.38%, 3.53% and 3.59% of M at the three resolutions, converging to about 3.62%; the paper reports about 3.5%. The final mass and the radiated energy add up to the initial ADM mass to 0.1%. The angular momentum does not balance as well: the final black hole's 0.635 plus the radiated 0.255 exceeds the initial 0.866 by 2.8%, which points at the radiated angular momentum, extrapolated from radii of only 30&ndash;50 M (to be checked with larger radii).</p>
+
+<h2 id="waveform">The waveform</h2>
+<p>The (2,2) mode against the SXS catalogue&rsquo;s simulation SXS:BBH:1132 (equal masses, no spin; Scheel et al. 2025, doi:10.26138/SXS:BBH:1132v3.0, CC BY 4.0), in units of the total black-hole mass M = 1.010, each aligned at its peak with the best time shift and phase, over the last 150 M before the peak and up to 26&ndash;30 M after it.</p>
+<figure><img src="../../img/r1/r1_vs_sxs1132.png" alt="R1's (2,2) strain and Psi4 against SXS:BBH:1132" style="width:100%;height:auto"><figcaption>Top: the strain r h<sub>22</sub>/M; bottom: &Psi;<sub>4</sub>, the quantity the simulation measures. Blue: our finest run; grey: the catalogue.</figcaption></figure>
+<div class="table-responsive"><table class="data"><thead><tr><th></th><th class="r">coarse (M/32)</th><th class="r">1.2&times; (M/38)</th><th class="r">1.5&times; (M/48)</th><th class="r">SXS:BBH:1132</th></tr></thead><tbody>
+<tr><td>mismatch of &Psi;<sub>4</sub> (2,2)</td><td class="r">3.5&middot;10<sup>&minus;3</sup></td><td class="r">1.7&middot;10<sup>&minus;3</sup></td><td class="r">8.5&middot;10<sup>&minus;4</sup></td><td></td></tr>
+<tr><td>peak |r M &Psi;<sub>4</sub>|</td><td class="r">0.0671</td><td class="r">0.0724</td><td class="r">0.0736</td><td class="r">0.0732</td></tr>
+<tr><td>ringdown frequency &omega; M</td><td class="r">0.549</td><td class="r">0.547</td><td class="r">0.550</td><td class="r">0.551</td></tr>
+<tr><td>ringdown damping rate</td><td class="r">0.077</td><td class="r">0.077</td><td class="r">0.079</td><td class="r">0.081</td></tr>
+<tr><td>peak r|h<sub>22</sub>|/M</td><td class="r">0.3875</td><td class="r">0.3882</td><td class="r">0.3943</td><td class="r">0.3934</td></tr>
+</tbody></table></div>
+<figure><img src="../../img/r1/r1_vs_sxs1132_convergence.png" alt="Convergence of the R1 waveform toward SXS:BBH:1132" style="width:100%;height:auto"><figcaption>Convergence over the three resolutions.</figcaption></figure>
+<p>The mismatch of &Psi;<sub>4</sub> halves with each refinement, as expected for an error that falls with the square of the grid spacing; the phase stays within 0.1 rad of the catalogue over the last 100 M at the two finer resolutions. A small phase bump 60 M before the peak is the same at every resolution, so it is a difference between the two binaries (R1&rsquo;s short, slightly eccentric start from Bowen&ndash;York data against the catalogue&rsquo;s long quasi-circular inspiral), not a numerical error. The strain, obtained from &Psi;<sub>4</sub> by integrating twice in time, is limited to a mismatch of about 2% by our short record (it begins with the initial burst of junk radiation and ends 26 M after the peak), not by resolution; its peak agrees to 0.2%, but changing the integration&rsquo;s cut-off moves that by 1&ndash;2%.</p>
+
+<h2 id="merger">The merger time</h2>
+<p><strong>The merger time agrees with the paper to <!-- gen:fact:study3_merger_agreement -->0.4 M<!-- /gen:fact:study3_merger_agreement --> when both are measured at the same radius (r = 30). The paper&rsquo;s text gives the radius as 40, but its figures show 30.</strong> This was found on 17 December 2026 in a review by the author with the assistance of an AI, whose measurements are the source of this section (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/reviews/review_study3_2026-12-17.md">the review</a>); its two main pieces of evidence were checked again before publishing.</p>
+<p>Brügmann et al. 2008 write t<sub>max</sub> = 203.9 &plusmn; 0.2 M, &ldquo;the time of the maximum amplitude in rΨ4 (extracted at 40M)&rdquo;. Their Fig. 7, which shows the same result, has it at 201.05 M, and in the paper&rsquo;s source files that figure is named for r = 30 (<code>tMaxRad_BAMchi2_r30</code>). The text&rsquo;s number is most likely the same time in a different unit (the total energy 0.996 instead of the sum of the masses 1.010: 201.05 &times; 1.010 / 0.996 = 203.9); the paper does not say so. We had compared our peak at r = 40 with a time measured at r = 30.</p>
+<p>The peak of the &Psi;<sub>4</sub> (2,2) mode at r = 30, in units of M = 1.010:</p>
+<div class="table-responsive"><table class="data"><thead><tr><th></th><th class="r">peak at r = 30</th></tr></thead><tbody>
+<tr><td>Brügmann et al. 2008, Fig. 7</td><td class="r">201.05</td></tr>
+<tr><td>ours: three resolutions (coarse, 1.2&times;, 1.5&times;) and wider boxes</td><td class="r">200.7, 200.3, 200.7, 200.6</td></tr>
+<tr><td>ours with BSSN, the paper&rsquo;s formulation (1.5&times;)</td><td class="r">199.6</td></tr>
+</tbody></table></div>
+<p>The orbits agree too, without any waves or extraction radius. The time at which the black holes are a distance r from the centre, the paper&rsquo;s run (its Fig. 15) against ours (1.5&times;), in M:</p>
+<div class="table-responsive"><table class="data"><thead><tr><th class="r">r / M</th><th class="r">paper</th><th class="r">ours</th><th class="r">difference</th></tr></thead><tbody>
+<tr><td class="r">2.75</td><td class="r">82.3</td><td class="r">81.8</td><td class="r">&minus;0.5</td></tr>
+<tr><td class="r">2.50</td><td class="r">100.3</td><td class="r">99.7</td><td class="r">&minus;0.6</td></tr>
+<tr><td class="r">2.25</td><td class="r">115.8</td><td class="r">115.3</td><td class="r">&minus;0.5</td></tr>
+<tr><td class="r">2.00</td><td class="r">127.7</td><td class="r">127.2</td><td class="r">&minus;0.5</td></tr>
+<tr><td class="r">1.75</td><td class="r">137.5</td><td class="r">136.9</td><td class="r">&minus;0.6</td></tr>
+<tr><td class="r">1.50</td><td class="r">144.9</td><td class="r">144.2</td><td class="r">&minus;0.7</td></tr>
+</tbody></table></div>
+<p>If anything, ours is slightly earlier. The radiated angular momentum at r = 30 also falls fastest at nearly the same time (195.0 M in the paper&rsquo;s figure, 195.4 M in ours), and the highs and lows of the wave around the merger agree within about 2 M with two other published runs of the same binary (Baker et al. 2006; Sperhake 2007).</p>
+<h3>What we tried before</h3>
+<p>Until 17 December this page said the merger came about 7 M later than in the paper. Every test we made changed something on our side, and none moved the peak at r = 40 (t = 213.1&ndash;213.6 in our units):</p>
+<div class="table-responsive"><table class="data"><thead><tr><th>R1 variant</th><th class="r">peak at r = 40</th></tr></thead><tbody>
+<tr><td>three resolutions (coarse, 1.2&times;, 1.5&times;)</td><td class="r">213.6, 213.1, 213.6</td></tr>
+<tr><td>refinement boxes 1.5&times; wider, outer boundary at 96</td><td class="r">213.2</td></tr>
+<tr><td>without constraint damping (&kappa;<sub>1</sub> = 0)</td><td class="r">213.6</td></tr>
+<tr><td>spectral initial data, as in the paper</td><td class="r">213.3</td></tr>
+<tr><td>BSSN, the paper&rsquo;s formulation (coarse, 1.5&times;)</td><td class="r">210.3, 212.2</td></tr>
+</tbody></table></div>
+<p>The form of the shift condition was excluded too (for these initial data the paper&rsquo;s form equals ours to rounding). That nothing moved the peak was itself the clue: when a wave arrives far away does not depend on the coordinates or the formulation, so the number to check was the one we compared with. The BSSN runs are not lost: they confirm the merger time with a second formulation. The lesson for later comparisons: before a third test of our own, recompute the reference from the paper&rsquo;s figures.</p>
+
+<h2 id="lessons">What we learned, and how the software changed</h2>
+<ul><li><strong>Check the reference before the code.</strong> A merger 7 M later than in the paper led to seven tests on our side, and to BSSN as a fourth formulation (0.8.1); none moved the result, because the paper&rsquo;s time had been measured at a different radius from the one its text gives. BSSN stays: it confirms the merger time with a second formulation. Before a third test of our own, we now recompute the reference from the paper&rsquo;s figures.</li><li><strong>Initial data on refinement boxes were wrong.</strong> Each box solved the equation for the black holes' initial data on its own, with far-field boundary values of only its own source, so near a black hole the data depended on the box size. The first runs merged about 50 M too early, at every resolution &ndash; the clue was that larger boxes changed the result while finer grids did not. Fixed in 0.6: every box is solved with boundary values from its parent; a test now requires the same data for different box sizes (difference 7&middot;10<sup>&minus;6</sup>, before 6&middot;10<sup>&minus;4</sup>). This error was in the earlier releases.</li><li><strong>Uneven samples in the waveform analysis.</strong> When the time step does not divide the output interval, the samples are uneven, and <code>nr-run waves</code> overestimated the radiated energy (twice the value in one run). Fixed in 0.6: the samples are first resampled evenly.</li><li><strong>Measure where the time goes.</strong> A new time-per-phase report showed that moving the refinement boxes took 28% of a run and the horizon diagnostics up to 46%. Moving the boxes on the GPU is done for 0.7; cheaper horizon diagnostics are under way.</li></ul>
+		</div>
+	</div>
+</div>
+<div class="wrap page-body"><!-- gen:comments -->
+<section class="comments" aria-label="Discussion">
+<h2 id="discussion">Discussion</h2>
+<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer (a GitHub account is needed to write; see the <a href="../../privacy.html#comments">privacy policy</a>).</p>
+<script src="https://giscus.app/client.js" data-repo="ncnielsen/roemer" data-repo-id="R_kgDORg5-dw" data-category="Website comments" data-category-id="DIC_kwDORg5-d84DNTrJ" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+<!-- /gen:comments --></div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="index.html"><small>&larr; Previous</small>Overview</a>
+	<a class="next" href="progress.html"><small>Next &rarr;</small>Log</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and studies of concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>
