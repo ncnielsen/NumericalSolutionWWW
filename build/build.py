@@ -342,6 +342,13 @@ def counts_box(n):
             f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not tested</span><span class="cc-n">{n["untested"]}</span></li>'
             '</ul>')
 
+def verification_status():
+    """Overview, Roemer verification status: every check of every area (data/verification.json), as one status box like the
+    rows' status cells of Verification by physics area, its word derived the same way (area_status)."""
+    n = buckets([it for a in load("verification.json")["areas"] for it in a["items"]])
+    return f'<div class="statusbox">{pill(area_status(n))}{counts_box(n)}</div>'
+
+
 def verification_overview(facts):
     """Overview, Verification by physics area: one row per piece of physics (data/verification.json "physics"); its status and
     counts derived from the area items tagged with its key ('piece'); planned comparisons (data/studies.json "planned", not
@@ -377,7 +384,6 @@ def verification_overview(facts):
     assert tot == buckets(items), f"per-piece counts {tot} differ from the area totals {buckets(items)}"
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:170px">Physics</th><th style="width:220px">Paper(s)</th>'
             '<th style="width:150px">Status</th><th>Comment</th><th style="width:90px">Details</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
-            f'<p><strong>All areas: {counts_line(tot)}.</strong></p>\n'
             '<p class="small">Each check counts once: a check that agrees with a published result without a pass mark fixed beforehand, or a plausibility check, '
             'counts as passed and its comment says so; an experimental part that misses its mark counts as failed; a check under way counts as not tested. '
             'A criterion replaced by a new one on record is not counted; the replaced criterion and its result stay on the area&rsquo;s page.</p>')
@@ -434,6 +440,8 @@ def render(name, prefix, facts):
     if name.startswith("verification_area:"):
         # data/verification.json: one area's table; items newer than the release are marked as on the main branch
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
+    if name == "verification_status":
+        return verification_status()
     if name == "verification_overview":
         return verification_overview(facts)
     if name.startswith("verification_comparisons:"):
