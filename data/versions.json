@@ -37,7 +37,7 @@
   "status": "Released 13 Dec 2026",
   "ids": "6d",
   "adds": "Mesh refinement on the GPU, boxes that follow the black holes, every run file on the GPU, the common-horizon search, the run farm <code>nr-farm</code>.",
-  "studies": "Collapse and migration of an unstable neutron star (Study 2); head-on collision of two black holes on the GPU."
+  "studies": "Collapse and migration of an unstable neutron star; head-on collision of two black holes on the GPU."
  },
  {
   "version": "0.6",
@@ -45,7 +45,7 @@
   "status": "Released 13 Dec 2026",
   "ids": "2g, 2i, 2j, 2k, 3w-a, 3v-a, 6x-f, 6x-g, 7k, 7l",
   "adds": "One moving chain of boxes per black hole, an equal-mass binary through merger and ringdown, all &Psi;<sub>4</sub> modes with extrapolation and the strain, horizon spin and multipoles; tags to filter the studies by.",
-  "studies": "An orbiting black-hole binary against the catalogue (Study 3)."
+  "studies": "An orbiting black-hole binary against the catalogue."
  },
  {
   "version": "0.7",
@@ -53,7 +53,7 @@
   "status": "Released 14 Dec 2026",
   "ids": "2l, 3v-b, 3v-e, 3v-f, 3v-d, 2g-b, 2g-c, 7h, 6r",
   "adds": "Spectral-accuracy binary initial data with momenta and spins, multigrid for the initial-data solves, refinement boxes moved on the GPU, cheaper horizon diagnostics, fused time steps, an integration test before each release, 3D and orbital-plane output with films.",
-  "studies": "The waveform of Study 3&rsquo;s binary converges to the catalogue."
+  "studies": "The waveform of the orbiting binary converges to the catalogue."
  },
  {
   "version": "0.8",
@@ -85,7 +85,7 @@
   "status": "Released 16 Dec 2026",
   "ids": "5d, 5e, 5f, 5g, 5l",
   "adds": "Higher-order fluid numerics, piecewise-polytropic and tabulated equations of state, fluids on refined grids, binary neutron-star initial data from standard solvers, tracer particles.",
-  "studies": "A binary neutron-star merger (Study 4, in progress)."
+  "studies": "A binary neutron-star merger (in progress)."
  },
  {
   "version": "0.9.1",
@@ -117,7 +117,7 @@
   "status": "Released 20 Dec 2026",
   "ids": "5c, 5h, 5i, 5j, tabulated EOS, FUKA import, out-of-core refinement",
   "adds": "<strong>This release failed two of the five criteria of its own reproduction test</strong>, the coarse run of a published magnetised neutron-star merger: the merger comes too late, and the magnetic energy is wrong in growth and in size (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>). What it adds: ideal magnetohydrodynamics with constrained transport, tabulated nuclear equations of state, neutrino leakage and M1 transport, initial data imported from FUKA, boson and Proca stars, and out-of-core refinement trees, so that large merger runs fit one graphics card and an ordinary PC&rsquo;s memory. One run loop and one checkpoint format for every kind of run, run-file format 3, and a registry through which extensions add initial data, matter and observers to run files. Two defaults of the fluid&rsquo;s numerics changed, so some fluid runs give different numbers from 0.9.",
-  "studies": "A published magnetised neutron-star merger (<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>), coarse grid: failed two of five criteria, judged to 29.4 ms after the merger; a new run with a corrected starting field is under way (<a href=\"studies/frontier-bns/index.html\">Study 5</a>)."
+  "studies": "A published magnetised neutron-star merger (<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>), coarse grid: failed two of five criteria, judged to 29.4 ms after the merger; a new run with a corrected starting field is under way (<a href=\"verification/frontier-bns/index.html\">The magnetised merger</a>)."
  },
  {
   "version": "0.11",
@@ -125,14 +125,15 @@
   "status": "Released 20 Dec 2026",
   "ids": "5k, 7g, 7b, 2n",
   "adds": "The generalized harmonic formulation with black-hole excision, <strong>for holes at rest only</strong>; scalar&ndash;Gauss&ndash;Bonnet gravity in the full theory (modified harmonic gauge), for one hole at rest and a weak coupling; an expanding universe filled with radiation, with the gravitational waves its density waves make. Each has been compared with a published result. <strong>One of the two cosmology comparisons missed its criterion</strong>; two new runs passed a new criterion, fixed before they ran (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.11</a>). The two criteria that the magnetised merger of 0.10 failed are still open. The old names that 0.10 kept as aliases are gone, so Rust code that still uses them no longer compiles; run files and checkpoints need no change.",
-  "studies": "<a href=\"studies/scalar-induced-gw/index.html\">Scalar-induced gravitational waves</a> (Study 6): one of two comparisons missed; two new runs passed a new criterion."
+  "studies": "<a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced gravitational waves</a>: one of two comparisons missed; two new runs passed a new criterion."
  },
  {
   "version": "0.12",
   "theme": "Waveforms at null infinity",
   "status": "In progress",
   "ids": "2m, 7j, 5j",
-  "adds": "Gravitational waves measured at null infinity by Cauchy-characteristic extraction; hyperboloidal slices with moving excision, as an experiment that the release does not wait for; superradiance of scalar and vector fields around rotating black holes; the gravitational-wave memory, first for a burst of light; pictures from cosmology runs. Cutting moving black holes out of the grid in general stays open (<a href=\"studies/moving-excision/index.html\">Study 8</a>)."
+  "adds": "Gravitational waves measured at null infinity by Cauchy-characteristic extraction; hyperboloidal slices with moving excision, as an experiment that the release does not wait for; superradiance of scalar and vector fields around rotating black holes; the gravitational-wave memory, first for a burst of light; pictures from cosmology runs. Cutting moving black holes out of the grid in general stays open (<a href=\"studies/moving-excision/index.html\">Moving excision</a>).",
+  "studies": "Waveforms at null infinity against the catalogue (passed); the memory (failed its marks, experimental); superradiance (experimental); two boson stars head-on (not run)."
  },
  {
   "version": "1.0",

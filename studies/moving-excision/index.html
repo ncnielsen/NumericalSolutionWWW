@@ -4,13 +4,13 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Cutting moving black holes out of the grid, overview — Numerical Solution</title>
-	<meta name="description" content="Study 8: can moving black holes be cut out of a Cartesian grid stably and accurately? No method we tried reached order 3 with a moving hole; by the rule fixed beforehand the study turns to spherical shells that move with each hole.">
+	<meta name="description" content="Can moving black holes be cut out of a Cartesian grid stably and accurately? No method we tried reached order 3 with a moving hole; by the rule fixed beforehand the study turns to spherical shells that move with each hole.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=bc1c2829c0">
+	<link rel="stylesheet" href="../../assets/site.css?v=3f79cfff77">
 <!-- /gen:head -->
 </head>
 <body>
@@ -21,7 +21,8 @@
 			<a href="../../index.html">Home</a>
 			<a href="../../software.html">Software</a>
 			<a href="../../docs/index.html">Docs</a>
-			<a href="../../verification.html">Verification</a>
+			<a href="../../verification.html">Independent Verification</a>
+			<a href="../../scalability.html">Scalability and performance</a>
 			<a href="../../studies.html" aria-current="page">Studies</a>
 			<a href="../../roadmap.html">Roadmap</a>
 			<a href="../../community.html">Community</a>
@@ -57,7 +58,7 @@ grid. Nothing inside the horizon can influence the outside, so in principle noth
 <li><strong>Points come back.</strong> As the hole moves on, grid points behind it are uncovered and need values from somewhere.</li>
 <li><strong>Holes merge.</strong> Two cut-out regions must become one.</li>
 </ul>
-<p>Roemer&rsquo;s black-hole binaries (<a href="../orbiting-binary/index.html">Study 3</a>) use another way, &ldquo;punctures&rdquo;, which needs no cut. But the generalized harmonic form of
+<p>Roemer&rsquo;s black-hole binaries (<a href="../../verification/orbiting-binary/index.html">The orbiting binary</a>) use another way, &ldquo;punctures&rdquo;, which needs no cut. But the generalized harmonic form of
 Einstein&rsquo;s equations, part of Roemer since release 0.11, does need one. Release 0.11 ships excision <strong>for holes at rest only</strong>: with a moving hole, its runs on fine grids fail. This study asks what it takes for moving ones, through a merger.</p>
 
 <h2 id="answer">The answer so far</h2>

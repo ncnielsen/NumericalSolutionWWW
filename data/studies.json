@@ -55,97 +55,7 @@
  ],
  "studies": [
   {
-   "number": 2,
-   "title": "Collapse and migration of an unstable neutron star",
-   "href": "studies/unstable-star-collapse/index.html",
-   "field": "neutron stars and black holes",
-   "question": "A star past the maximum mass settles on a stable configuration or collapses to a black hole: how, how fast, and what black hole forms?",
-   "so_far": "left alone it migrates and oscillates; a small inward kick makes a black hole of the star's mass; the convergence study follows after 1.0.",
-   "tags": [
-    "Benchmark",
-    "Neutron stars",
-    "Black holes",
-    "Perfect fluid",
-    "Z4c",
-    "Horizons",
-    "GPU",
-    "Coarse results completed"
-   ]
-  },
-  {
-   "number": 3,
-   "title": "An orbiting black-hole binary",
-   "href": "studies/orbiting-binary/index.html",
-   "field": "black holes and gravitational waves",
-   "question": "Two equal black holes spiral together, merge and ring down: does Roemer reproduce the final black hole, the radiated energy and the waveform of the established results?",
-   "so_far": "the final black hole agrees with the catalogue (mass {{study3_mass}} against {{study3_mass_sxs}}, spin {{study3_spin}} against {{study3_spin_sxs}}), converging with resolution; the merger time agrees with the paper to {{study3_merger_agreement}} when both are measured at the same radius (r = 30; the paper's text gives the radius as 40, but its figures show 30). Known limitations of the analysis: the angular-momentum balance (2.8% over) and the strain from double integration, which does not converge.",
-   "tags": [
-    "Benchmark",
-    "Black holes",
-    "Gravitational waves",
-    "Mesh refinement",
-    "Z4c",
-    "Horizons",
-    "GPU",
-    "Completed"
-   ]
-  },
-  {
-   "number": 4,
-   "title": "A binary neutron-star merger",
-   "href": "studies/neutron-star-merger/index.html",
-   "field": "neutron stars and black holes",
-   "question": "Does Roemer reproduce what established codes find for a standard binary: the merger, the waves, the remnant's collapse to a black hole?",
-   "so_far": "the inspiral and the merger agree with the published runs to a few per cent (merger time within 0.1–0.2 ms, frequency within 2 %), but the three resolutions don't yet converge; the remnant collapsed in two of the three runs.",
-   "tags": [
-    "Benchmark",
-    "Neutron stars",
-    "Black holes",
-    "Perfect fluid",
-    "Z4c",
-    "Mesh refinement",
-    "Horizons",
-    "GPU",
-    "In progress"
-   ]
-  },
-  {
-   "number": 5,
-   "title": "A magnetised neutron-star merger with neutrinos",
-   "href": "studies/frontier-bns/index.html",
-   "field": "neutron stars, magnetic fields and neutrinos",
-   "question": "Does Roemer reproduce a recent simulation of two magnetised neutron stars (Wen et al. 2026): the time of the merger, the remnant's waves, the growth of the magnetic field and the neutrino light?",
-   "so_far": "only in part: two of the five criteria fixed beforehand failed. The stars merge at 18.85 ms instead of 17.6 ± 0.5 ms, and the magnetic energy grows 2.8 times instead of at least 4 and stays about 6 times too small. The remnant's frequency and the neutrino light agree with the paper. This is a coarse grid, judged on the whole run, to 29.4 ms after the merger. A new run with a corrected starting field is under way.",
-   "tags": [
-    "Frontier",
-    "Neutron stars",
-    "Gravitational waves",
-    "Electromagnetism",
-    "Perfect fluid",
-    "Z4c",
-    "Mesh refinement",
-    "GPU",
-    "In progress"
-   ]
-  },
-  {
-   "number": 6,
-   "title": "Scalar-induced gravitational waves",
-   "href": "studies/scalar-induced-gw/index.html",
-   "field": "cosmology and gravitational waves",
-   "question": "Strong density waves in the early universe make gravitational waves. Does Roemer find the same spectrum as the first published calculation in full general relativity (Ning et al. 2026)?",
-   "so_far": "one of two comparisons missed its mark. Against the paper's curves on the same grid the peak is 9.9 % low for weak waves (10.1 % allowed) and 10.1 % low for stronger ones (7.5 % allowed). Those curves probably carry a grid error, so a new criterion, fixed before its runs, uses the paper's finest curves. Two new runs with another random field passed it: 2.0 % and 4.6 % low. By the old criterion they would have missed too.",
-   "tags": [
-    "Frontier",
-    "Gravitational waves",
-    "Perfect fluid",
-    "GPU",
-    "Coarse results completed"
-   ]
-  },
-  {
-   "number": 8,
-   "title": "Cutting moving black holes out of the grid",
+   "title": "Moving excision",
    "href": "studies/moving-excision/index.html",
    "field": "numerical methods for black holes",
    "question": "Can the inside of a moving black hole be left out of a simulation on a Cartesian grid, stably and accurately enough to follow a merger?",
@@ -160,21 +70,21 @@
  ],
  "planned": [
   {
-   "version": "0.12",
+   "version": "0.13",
    "title": "Two boson stars colliding head-on",
-   "question": "What two stars made of a complex scalar field do when they collide head-on, against a published run at that run's own resolution. A first run on a coarser grid failed (<a href=\"verification.html\">Verification</a>).",
+   "question": "What two stars made of a complex scalar field do when they collide head-on, against a published run at that run's own resolution. Not run for 0.12: the refinement boxes must first follow boson stars (<a href=\"verification/fundamental-fields.html\">Fundamental fields</a>).",
    "purpose": "Benchmark"
   },
   {
-   "version": "0.12",
+   "version": "0.13",
    "title": "Superradiance",
-   "question": "How an ultralight field grows around a spinning black hole by taking energy from its rotation.",
+   "question": "The growth rate of an ultralight field round a spinning black hole against Dolan 2018 again, once the growth near the excision surface is fixed (<a href=\"verification/fundamental-fields.html\">Fundamental fields</a>).",
    "purpose": "Frontier"
   },
   {
-   "version": "0.12",
+   "version": "0.13",
    "title": "Gravitational-wave memory",
-   "question": "The permanent change a passing gravitational wave leaves behind, measured at null infinity.",
+   "question": "The memory judged again by its marks, once the drift of the m = 0 modes is found (<a href=\"verification/waves.html#memory\">Waves and null infinity</a>).",
    "purpose": "Frontier"
   },
   {
@@ -204,7 +114,7 @@
   {
    "version": "later",
    "title": "A binary black hole in the generalized harmonic formulation",
-   "question": "The equal-mass binary of Study 3 in the generalized harmonic formulation, against Z4c and the catalogue waveform SXS:BBH:1132. It waits for a way to cut moving black holes out of the grid (<a href=\"studies/moving-excision/index.html\">Study 8</a>).",
+   "question": "The equal-mass orbiting binary in the generalized harmonic formulation, against Z4c and the catalogue waveform SXS:BBH:1132. It waits for a way to cut moving black holes out of the grid (<a href=\"studies/moving-excision/index.html\">Moving excision</a>).",
    "purpose": "Benchmark"
   }
  ]

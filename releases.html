@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=bc1c2829c0">
+	<link rel="stylesheet" href="assets/site.css?v=3f79cfff77">
 <!-- /gen:head -->
 </head>
 <body>
@@ -21,7 +21,8 @@
 			<a href="index.html">Home</a>
 			<a href="software.html" aria-current="page">Software</a>
 			<a href="docs/index.html">Docs</a>
-			<a href="verification.html">Verification</a>
+			<a href="verification.html">Independent Verification</a>
+			<a href="scalability.html">Scalability and performance</a>
 			<a href="studies.html">Studies</a>
 			<a href="roadmap.html">Roadmap</a>
 			<a href="community.html">Community</a>
@@ -44,9 +45,8 @@
 		<a href="get-started.html"><span class="num">2</span>Get started</a>
 		<a href="features.html"><span class="num">3</span>Features</a>
 		<a href="comparison.html"><span class="num">4</span>Comparison</a>
-		<a href="gpus.html"><span class="num">5</span>Supported GPUs</a>
-		<a href="releases.html" aria-current="page"><span class="num">6</span>Releases</a>
-		<a href="licence.html"><span class="num">7</span>Licence and citing</a>
+		<a href="releases.html" aria-current="page"><span class="num">5</span>Releases</a>
+		<a href="licence.html"><span class="num">6</span>Licence and citing</a>
 	</div>
 </nav>
 <div class="wrap page-body">
@@ -55,11 +55,11 @@
 		<div class="content prose">
 <h2 id="next">Coming next</h2>
 <!-- gen:release_next -->
-<p><strong>0.12, waveforms at null infinity</strong> (in progress on development branches, not yet on crates.io): gravitational waves measured at null infinity by Cauchy-characteristic extraction; hyperboloidal slices with moving excision, as an experiment that the release does not wait for; superradiance of scalar and vector fields around rotating black holes; the gravitational-wave memory, first for a burst of light; pictures from cosmology runs. Cutting moving black holes out of the grid in general stays open (<a href="studies/moving-excision/index.html">Study 8</a>). The guide describes the latest release; the details of every change are in the <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>
+<p><strong>0.12, waveforms at null infinity</strong> (in progress on development branches, not yet on crates.io): gravitational waves measured at null infinity by Cauchy-characteristic extraction; hyperboloidal slices with moving excision, as an experiment that the release does not wait for; superradiance of scalar and vector fields around rotating black holes; the gravitational-wave memory, first for a burst of light; pictures from cosmology runs. Cutting moving black holes out of the grid in general stays open (<a href="studies/moving-excision/index.html">Moving excision</a>). The guide describes the latest release; the details of every change are in the <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>
 <!-- /gen:release_next -->
 
 <h2 id="releases">Released</h2>
-<p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="studies/scalar-induced-gw/index.html">Study 6</a>). Black holes can be cut out of the grid only when they are at rest. Read the <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a> before you use the release for science.</p>
+<p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>). Black holes can be cut out of the grid only when they are at rest. Read the <a href="docs/validation.html#known-limitations-of-release-011">Known limitations of release 0.11</a> before you use the release for science.</p>
 <p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. Release 0.11 changes nothing here; a new run with a corrected starting field is under way. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
 <!-- gen:releases_all -->
 <ul>
@@ -68,7 +68,7 @@
 <li><strong>0.9.3, 2026-12-17:</strong> A failed recovery at a star's surface no longer has to delete rest mass. The new behaviour is opt-in and off by default. Every existing run is the same bit for bit, and so is the checkpoint identity of every run file that does not set the new key.</li>
 <li><strong>0.9.2, 2026-12-17:</strong> The rest-mass budget: list B of the review of 16 Dec 2026. Where the benchmark merger's matter goes is now measured; the numerics are unchanged (runs without a horizon are the same bit for bit; with a horizon and moving boxes, the boxes now follow the hole).</li>
 <li><strong>0.9.1, 2026-12-16:</strong> Documentation and packaging only; the code is 0.9.0's, every result the same bit for bit.</li>
-<li><strong>0.9.0, 2026-12-16:</strong> Neutron-star mergers: fluids on refined grids on the processor and the GPU, higher-order fluid numerics, piecewise-polytropic equations of state with a thermal part, imported LORENE initial data with boxes that follow the stars, tracer particles, and the handling of a remnant's collapse to a black hole. The software has a name, <strong>Roemer</strong>: the program is <code>roemer</code> (<code>cargo install roemer</code>; <code>nr-run</code> and <code>nr-farm</code> are retired), the run farm is <code>roemer cluster</code>, study plugins are extensions. The benchmark merger (Study 4) has run through the inspiral and the merger at three resolutions, and the remnant collapsed to a black hole at two of them: horizon found at t = 4806 (coarse) and 3424 (medium); the fine run was stopped at t = 3534 before any collapse (its last horizon search, at t = 3528, found none). The collapse times do not converge (the published runs at N = 64 give about 3860), and after the coarse run's collapse its horizon's irreducible mass first rises and then falls, which a horizon cannot do: numerical error, so no black-hole mass is quoted from these runs. The study's page says what is known; the comparison with the published runs is still to come.</li>
+<li><strong>0.9.0, 2026-12-16:</strong> Neutron-star mergers: fluids on refined grids on the processor and the GPU, higher-order fluid numerics, piecewise-polytropic equations of state with a thermal part, imported LORENE initial data with boxes that follow the stars, tracer particles, and the handling of a remnant's collapse to a black hole. The software has a name, <strong>Roemer</strong>: the program is <code>roemer</code> (<code>cargo install roemer</code>; <code>nr-run</code> and <code>nr-farm</code> are retired), the run farm is <code>roemer cluster</code>, study plugins are extensions. The benchmark merger has run through the inspiral and the merger at three resolutions, and the remnant collapsed to a black hole at two of them: horizon found at t = 4806 (coarse) and 3424 (medium); the fine run was stopped at t = 3534 before any collapse (its last horizon search, at t = 3528, found none). The collapse times do not converge (the published runs at N = 64 give about 3860), and after the coarse run's collapse its horizon's irreducible mass first rises and then falls, which a horizon cannot do: numerical error, so no black-hole mass is quoted from these runs. The study's page says what is known; the comparison with the published runs is still to come.</li>
 <li><strong>0.8.2, 2026-12-15:</strong> The software is named <strong>Roemer</strong> (Rømer in Danish), after Ole Rømer, who showed in 1676, from the eclipses of Jupiter's moon Io, that light takes time to travel. No change to the code: every result is bit for bit 0.8.1's.</li>
 <li><strong>0.8.1, 2026-12-15:</strong> BSSN as a fourth formulation, for comparisons with published runs that used it: the moving-puncture BSSN with the conformal factor χ of Brügmann et al. 2008, on the processor and the GPU with the same results bit for bit. With it the R1 binary's Ψ₄ peak at r = 40 comes at t = 210.3 (coarse) and 212.2 (1.5× resolution), converging towards Z4c's 213.6: the formulation does not explain the ~7 M to the paper (roadmap 2g-b stays open).</li>
 <li>The copyright holder is now named as Numerical Solution ApS.</li>
@@ -90,7 +90,7 @@
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="gpus.html"><small>&larr; Previous</small>Supported GPUs</a>
+	<a class="prev" href="comparison.html"><small>&larr; Previous</small>Comparison</a>
 	<a class="next" href="licence.html"><small>Next &rarr;</small>Licence and citing</a>
 </nav>
 
