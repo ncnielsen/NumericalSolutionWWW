@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=1863c9db41">
+	<link rel="stylesheet" href="assets/site.css?v=316e4b2bcb">
 <!-- /gen:head -->
 </head>
 <body>
@@ -52,7 +52,7 @@
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Three levels of scaling</a></li><li><a href="#now">Where it stands</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Three levels of scaling</a></li><li><a href="#now">Where it stands</a></li><li><a href="#measured">Measured</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="levels">Three levels of scaling</h2>
 <p>The levels are not alternatives: they combine. A cluster can run many runs, each of them on its GPU, and later each of them across several GPUs.</p>
@@ -73,7 +73,75 @@
 </tbody>
 </table>
 </div>
-<p>What has been measured, and what is still to be measured: <a href="scalability/measurements.html">Measurements</a>.</p>
+
+<h2 id="measured">Measured</h2>
+<h3>The verification problems</h3>
+<!-- gen:measurements_overview_problems -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Problem</th><th>Run shown</th><th>Hardware</th><th class="r">Wall time</th></tr></thead>
+<tbody>
+<tr><td><a href="scalability/measurements.html#run-benchmarks">Spacetime benchmarks</a><br><small>Daverio, Dirian &amp; Mitsou 2018; Cao &amp; Hilditch 2012</small></td><td>Gowdy, collapsing: Z4c, specified gauge, &rho; = 4 (the paper's settings)</td><td>CPU, 2 threads (machine not recorded)</td><td class="r">809&nbsp;s</td></tr>
+<tr><td><a href="scalability/measurements.html#run-headon">Head-on collision of two black holes</a><br><small>Anninos et al. 1995</small></td><td>head_on_waves_far.toml (the energy quoted)</td><td>GPU, card not named</td><td class="r">15&nbsp;min</td></tr>
+<tr><td><a href="scalability/measurements.html#run-r1">The R1 binary through merger</a><br><small>Br&uuml;gmann et al. 2008; SXS:BBH:1132</small></td><td>binary_r1f.toml, M/48</td><td>GPU, H100 (rented)</td><td class="r">10&#8239;124&nbsp;s <small>(2.8&nbsp;h)</small></td></tr>
+<tr><td><a href="scalability/measurements.html#run-star">An unstable star: collapse or migration</a><br><small>Font et al. 2002; Baiotti et al. 2005</small></td><td>migration_h025_box24.toml</td><td>GPU, RTX 4090 (own)</td><td class="r">23&#8239;432&nbsp;s <small>(6.5&nbsp;h)</small></td></tr>
+<tr><td><a href="scalability/measurements.html#run-bns">A binary neutron-star merger</a><br><small>Cook et al. 2023</small></td><td>bns_g2_45km_n64, N = 64, rerun with release 0.9.0</td><td>GPU, RTX 4090 (own)</td><td class="r">7.1&nbsp;h</td></tr>
+<tr><td><a href="scalability/measurements.html#run-magnetised">The magnetised merger</a><br><small>Wen et al. 2026</small></td><td>bns_apr_0000_g2_0p20.toml, stage A finer grid (field and M1 off)</td><td>GPU, RTX 4090 (own)</td><td class="r">28&#8239;334&nbsp;s <small>(7.9&nbsp;h)</small></td></tr>
+<tr><td><a href="scalability/measurements.html#run-boson">Two boson stars head-on (not run to the end)</a><br><small>Helfer et al. 2021</small></td><td>head_on_soli_adjusted_m11.toml (M/11.5)</td><td>GPU, RTX 4090 (own)</td><td class="r">39&nbsp;min</td></tr>
+<tr><td><a href="scalability/measurements.html#run-superradiance">Superradiance round a spinning black hole</a><br><small>Dolan 2018</small></td><td>h1_f_h05 (the growth rate quoted)</td><td>GPU, RTX 4090 (own)</td><td class="r">5173&nbsp;s</td></tr>
+<tr><td><a href="scalability/measurements.html#run-sgb">A black hole with a scalar field (scalar&ndash;Gauss&ndash;Bonnet)</a><br><small>East &amp; Ripley 2021</small></td><td>spin 0.7, h = 0.1M (g10_a7)</td><td>GPU, RTX 4090 (own)</td><td class="r">713&nbsp;s</td></tr>
+<tr><td><a href="scalability/measurements.html#run-sigw">Gravitational waves from density waves (cosmology)</a><br><small>Ning et al. 2026</small></td><td>sigw_n256_a1e-6_seed2.toml (judged run 1)</td><td>GPU, RTX 4090 (own)</td><td class="r">3&#8239;871&nbsp;s <small>(1.1&nbsp;h)</small></td></tr>
+<tr><td><a href="scalability/measurements.html#run-cce">Waveforms at null infinity (CCE)</a><br><small>Moxon et al. 2020; SXS:BBH_ExtCCE:0001</small></td><td>binary_r1_cce_long.toml (stage A)</td><td>GPU, RTX 4090 (own)</td><td class="r">5&#8239;278&nbsp;s <small>(1.5&nbsp;h)</small></td></tr>
+<tr><td><a href="scalability/measurements.html#run-release">The release integration test (three cases)</a><br><small>the references recorded on 13&ndash;14 Dec 2026</small></td><td>0.12.0: R1 binary, binary_r1.toml (M/32)</td><td>GPU, RTX 4090 (own)</td><td class="r">3&#8239;423&nbsp;s</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">One run per problem: its finest or main timed run. Every run, with its grid, simulated time, cost and record: <a href="scalability/measurements.html#runs">Measurements</a> (117 runs).</p>
+<!-- /gen:measurements_overview_problems -->
+<h3>The graphics cards</h3>
+<!-- gen:measurements_overview_gpus -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Card</th><th class="r">Z4c, ns per point</th></tr></thead>
+<tbody>
+<tr><td>NVIDIA B200</td><td class="r">3.4</td></tr>
+<tr><td>NVIDIA H200</td><td class="r">4.2</td></tr>
+<tr><td>NVIDIA H100 SXM</td><td class="r">4.6</td></tr>
+<tr><td>NVIDIA H100 NVL</td><td class="r">4.8</td></tr>
+<tr><td>AMD Instinct MI350X</td><td class="r">5.0</td></tr>
+<tr><td>AMD Instinct MI300X</td><td class="r">6.3</td></tr>
+<tr><td>NVIDIA A100 80 GB PCIe</td><td class="r">8.2</td></tr>
+<tr><td>NVIDIA A100 80 GB SXM</td><td class="r">8.8</td></tr>
+<tr><td>NVIDIA GeForce RTX 5090</td><td class="r">9.4</td></tr>
+<tr><td>NVIDIA RTX PRO 6000 Blackwell</td><td class="r">10.9</td></tr>
+<tr><td>NVIDIA RTX 6000 Ada</td><td class="r">12.5</td></tr>
+<tr><td>NVIDIA GeForce RTX 4090</td><td class="r">13.3</td></tr>
+<tr><td>NVIDIA L40S</td><td class="r">13.4</td></tr>
+<tr><td>NVIDIA L40</td><td class="r">13.6</td></tr>
+<tr><td>NVIDIA Tesla V100</td><td class="r">15.2</td></tr>
+<tr><td>NVIDIA B300</td><td class="r">16.0</td></tr>
+<tr><td>NVIDIA RTX 5000 Ada</td><td class="r">17.5</td></tr>
+<tr><td>NVIDIA GeForce RTX 5080</td><td class="r">19.3</td></tr>
+<tr><td>NVIDIA RTX PRO 4500 Blackwell</td><td class="r">20.7</td></tr>
+<tr><td>NVIDIA GeForce RTX 4080 SUPER</td><td class="r">21.6</td></tr>
+<tr><td>AMD Radeon RX 9070 XT</td><td class="r">22.2</td></tr>
+<tr><td>NVIDIA RTX PRO 4000 Blackwell</td><td class="r">27.7</td></tr>
+<tr><td>NVIDIA RTX A6000</td><td class="r">30.3</td></tr>
+<tr><td>NVIDIA GeForce RTX 3090</td><td class="r">30.8</td></tr>
+<tr><td>NVIDIA A40</td><td class="r">32.9</td></tr>
+<tr><td>NVIDIA GeForce RTX 3080</td><td class="r">36.2</td></tr>
+<tr><td>NVIDIA RTX A5000</td><td class="r">39.0</td></tr>
+<tr><td>NVIDIA RTX 4000 Ada</td><td class="r">41.8</td></tr>
+<tr><td>NVIDIA L4</td><td class="r">43.0</td></tr>
+<tr><td>NVIDIA RTX A4500</td><td class="r">46.0</td></tr>
+<tr><td>NVIDIA GeForce RTX 3070</td><td class="r">52.4</td></tr>
+<tr><td>NVIDIA RTX A4000</td><td class="r">56.4</td></tr>
+<tr><td>NVIDIA RTX A2000</td><td class="r">104.6</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">The Einstein right-hand side on a 149&sup3; grid, nanoseconds per grid point, lower is faster. Every card&rsquo;s other numbers and records: <a href="scalability/measurements.html#gpus">Measurements</a>.</p>
+<!-- /gen:measurements_overview_gpus -->
 		</div>
 	</div>
 </div>

@@ -13,7 +13,9 @@ Single sources:
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
   ../tensor/CHANGELOG.md   releases (Software pages)
-  ../tensor/gpu/devices.json   supported and tested GPUs (Software pages)
+  ../tensor/gpu/devices.json   supported and tested GPUs (Software pages; every card's Z4c ns per point)
+  data/measurements.json   the Measurements pages: per-card numbers beyond devices.json, and one entry per run of the
+                       problems Roemer was verified against (the overview's two tables are drawn from the same data)
 
 In the pages, generated parts sit between <!-- gen:NAME --> and <!-- /gen:NAME --> and are
 rewritten on every build; everything else is hand-written. --check rewrites nothing and exits 1
@@ -221,8 +223,142 @@ def devices():
     out.append(f'<p>{n_tested} models tested: every GPU result computationally equivalent to the processor&rsquo;s. &ldquo;Z4c, ns per point&rdquo; is the '
                'Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision '
                'throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
-               'Per-card results: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>')
+               'Per-card results: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>; '
+               'every card&rsquo;s measurements with their records, from the same data: <a href="scalability/measurements.html#gpus">Measurements</a>.</p>')
     return "\n".join(out)
+
+GH = "https://github.com/ncnielsen/roemer/blob/main/"
+DEVICE = {"gpu": "GPU", "cpu": "CPU", "both": "CPU and GPU"}
+
+
+def measured_cards():
+    """The tested cards of gpu/devices.json joined with data/measurements.json "gpus" (keyed by the same names; a key
+    that names no tested card is an error, so the two sources cannot drift apart unnoticed)."""
+    rows = [d for d in json.load(open(os.path.join(CODE, "gpu", "devices.json"), encoding="utf-8"))["devices"] if d["status"] == "tested"]
+    extra = load("measurements.json")["gpus"]
+    names = {d["devices"] for d in rows}
+    assert set(extra) <= names, f"measurements.json gpus: not a tested card in gpu/devices.json: {sorted(set(extra) - names)}"
+    out = []
+    for d in rows:
+        note = d["note"]
+        m = re.match(r"(\d+ \w+ \d{4})[,;]?\s*(.*)", note)
+        date, rest = (m.group(1), m.group(2)) if m else ("not recorded", note)
+        rented = rest.startswith("rented")
+        rest = re.sub(r"^rented( \(RunPod\))?[;,]?\s*", "", rest)
+        out.append(dict(d, date=date, rented=rented, rest=rest, x=extra.get(d["devices"], {})))
+    return out
+
+
+def src_link(path, label=None):
+    return f'<a href="{GH}{path}">{label or path.rsplit("/", 1)[-1]}</a>'
+
+
+def seconds(s):
+    """A wall time in seconds as written in the records, with hours beside it from an hour on."""
+    n = f"{round(s):,}".replace(",", "&#8239;") + "&nbsp;s"
+    return n + (f' <small>({s / 3600:.1f}&nbsp;h)</small>' if s >= 3600 else "")
+
+
+def run_cells(r):
+    """Simulated time, wall time and seconds per unit of simulated time of one run of data/measurements.json."""
+    unit = f'&nbsp;{r["t_unit"]}' if r.get("t_unit") else ""
+    sim = r.get("sim_text") or (f't = {r["t_sim"]:g}{unit}' if r.get("t_sim") is not None else "not recorded")
+    if r.get("wall_text"):
+        wall = r["wall_text"] if "under way" in r["wall_text"] else r["wall_text"].replace(" ", "&nbsp;")
+    else:
+        wall = seconds(r["wall_s"]) if r.get("wall_s") is not None else "not recorded"
+    per = (f'{r["wall_s"] / r["t_sim"]:.3g}&nbsp;s' if r.get("wall_s") and r.get("t_sim") and "under way" not in r.get("wall_text", "")
+           else "&mdash;")
+    return sim, wall, per
+
+
+def measurements_gpus():
+    """Measurements page: every tested card with its measured numbers, by category (gpu/devices.json + data/measurements.json)."""
+    cats = [("consumer", "Consumer cards"), ("workstation", "Workstation cards"), ("datacentre", "Data-centre cards")]
+    cards = measured_cards()
+    body = ""
+    for key, title in cats:
+        rs = sorted((c for c in cards if c["category"] == key), key=lambda c: c["z4c_ns"])
+        if not rs:
+            continue
+        body += f'<tr class="group"><td colspan="10">{title}</td></tr>\n'
+        for c in rs:
+            x = c["x"]
+            own = "Rented" if c["rented"] else "Own"
+            if x.get("price"):
+                own += f'<br><small>{x["price"]}</small>'
+            other = "".join(f'<li>{o["text"]} ({src_link(o["source"], "source")})</li>' for o in x.get("other", []))
+            notes = (c["rest"][0].upper() + c["rest"][1:] + "." if c["rest"] else "") + (f'<ul class="small">{other}</ul>' if other else "")
+            body += (f'<tr><td><strong>{c["vendor"]} {c["devices"]}</strong></td><td>{c["arch"]}</td><td>{c["backend"]}</td>'
+                     f'<td class="r">{c["z4c_ns"]:.1f}</td><td class="r">{x["gp2_ns"]:.2f}</td>'
+                     f'<td class="r">{x.get("memory", "not recorded")}</td><td>{c["date"]}</td><td>{own}</td>'
+                     f'<td class="r">{x.get("suite", "not recorded")}</td><td>{notes} <small>{src_link(x["source"], "Record")}</small></td></tr>\n'
+                     if "gp2_ns" in x else
+                     f'<tr><td><strong>{c["vendor"]} {c["devices"]}</strong></td><td>{c["arch"]}</td><td>{c["backend"]}</td>'
+                     f'<td class="r">{c["z4c_ns"]:.1f}</td><td class="r">not recorded</td><td class="r">not recorded</td><td>{c["date"]}</td>'
+                     f'<td>{own}</td><td class="r">not recorded</td><td>{notes}</td></tr>\n')
+    return ('<div class="table-responsive">\n<table class="data compact">\n<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th>'
+            '<th class="r">Z4c, ns per point</th><th class="r">Wave equation, ns per point</th><th class="r">Memory</th><th>Tested</th>'
+            '<th>Own or rented</th><th class="r">GPU tests, time</th><th>Notes and other measurements</th></tr></thead>\n<tbody>\n'
+            + body + "</tbody>\n</table>\n</div>\n"
+            f'<p class="small">{len(cards)} card models. Z4c: the Einstein right-hand side on a 149&sup3; grid (test GP4); wave equation: the '
+            'scalar wave equation on a 256&sup3; grid (GP2); both in nanoseconds per grid point and right-hand side, lower is faster, '
+            'sorted fastest first within each category. GPU tests, time: the whole GPU test suite of that day (the number of tests in brackets). '
+            'Architecture, backend, date and the Z4c figure come from the code repository&rsquo;s '
+            f'{src_link("gpu/devices.json", "gpu/devices.json")}, the same source as the table of supported GPUs; the rest from the record linked in each row.</p>')
+
+
+def measurements_runs():
+    """Measurements page: one row per run of the problems Roemer was verified against (data/measurements.json)."""
+    d = load("measurements.json")
+    body = ""
+    for p in d["problems"]:
+        rs = [r for r in d["runs"] if r["problem"] == p["id"]]
+        assert rs, p["id"]
+        body += (f'<tr class="group" id="run-{p["id"]}"><td colspan="10">{p["name"]} <span style="font-weight:400">&mdash; {p["paper"]} &middot; '
+                 f'<a href="{p["page"]}">the comparison</a></span></td></tr>\n')
+        for r in rs:
+            sim, wall, per = run_cells(r)
+            note = f'<br><small>{r["note"]}</small>' if r.get("note") else ""
+            body += (f'<tr><td>{r["run"]}{note}</td><td><strong>{DEVICE[r["device"]]}:</strong> {r["hardware"]}</td><td>{r["level"]}</td>'
+                     f'<td>{r.get("grid") or "not recorded"}</td><td>{sim}</td><td class="r">{wall}</td><td class="r">{per}</td>'
+                     f'<td>{r["cost"]}</td><td>{r["date"]}</td><td>{src_link(r["source"], r.get("where"))}</td></tr>\n')
+    n = len(d["runs"])
+    return ('<div class="table-responsive">\n<table class="data compact">\n<thead><tr><th>Run</th><th>Hardware</th><th>Scaling level</th>'
+            '<th>Grid</th><th>Simulated time</th><th class="r">Wall time</th><th class="r">Seconds per unit of simulated time</th>'
+            '<th>Cost</th><th>Date</th><th>Source</th></tr></thead>\n<tbody>\n' + body
+            + "</tbody>\n</table>\n</div>\n"
+            f'<p class="small">{n} runs. Every number is copied from the record in the Source column (in the code repository on GitHub); '
+            'nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The seconds per unit of simulated '
+            'time are the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; '
+            'M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. '
+            'Scaling level: the three levels of the <a href="scalability.html">overview</a>; a run on the processor alone uses none of them.</p>')
+
+
+def measurements_overview_problems():
+    """Overview: one row per problem, its main run (data/measurements.json, "main": true)."""
+    d = load("measurements.json")
+    body = ""
+    for p in d["problems"]:
+        r = next(r for r in d["runs"] if r["problem"] == p["id"] and r.get("main"))
+        _, wall, _ = run_cells(r)
+        body += (f'<tr><td><a href="scalability/measurements.html#run-{p["id"]}">{p["name"]}</a><br><small>{p["paper"]}</small></td>'
+                 f'<td>{r["run"]}</td><td>{DEVICE[r["device"]]}, {r["hardware"]}</td><td class="r">{wall}</td></tr>\n')
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Problem</th><th>Run shown</th><th>Hardware</th>'
+            '<th class="r">Wall time</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
+            f'<p class="small">One run per problem: its finest or main timed run. Every run, with its grid, simulated time, cost and record: '
+            f'<a href="scalability/measurements.html#runs">Measurements</a> ({len(d["runs"])} runs).</p>')
+
+
+def measurements_overview_gpus():
+    """Overview: the tested cards by Z4c speed, fastest first (gpu/devices.json)."""
+    cards = sorted(measured_cards(), key=lambda c: c["z4c_ns"])
+    body = "".join(f'<tr><td>{c["vendor"]} {c["devices"]}</td><td class="r">{c["z4c_ns"]:.1f}</td></tr>\n' for c in cards)
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Card</th><th class="r">Z4c, ns per point</th></tr></thead>\n<tbody>\n'
+            + body + "</tbody>\n</table>\n</div>\n"
+            '<p class="small">The Einstein right-hand side on a 149&sup3; grid, nanoseconds per grid point, lower is faster. Every card&rsquo;s '
+            'other numbers and records: <a href="scalability/measurements.html#gpus">Measurements</a>.</p>')
+
 
 PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
         "Failed": "fail", "Partially passed": "plaus", "Not tested": "todo", "Planned": "planned", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
@@ -515,6 +651,14 @@ def render(name, prefix, facts):
         return comparison()
     if name == "devices":
         return devices()
+    if name == "measurements_gpus":
+        return measurements_gpus()
+    if name == "measurements_runs":
+        return measurements_runs()
+    if name == "measurements_overview_problems":
+        return measurements_overview_problems()
+    if name == "measurements_overview_gpus":
+        return measurements_overview_gpus()
     if name.startswith("cap:"):
         step = next(s for s in steps if s["step"] == name[4:])
         if "cap" in step:
