@@ -331,14 +331,14 @@ def verification_counts(facts):
         n = buckets(a["items"])
         total = n["pass"] + n["fail"] + n["untested"]
         rows += (f'<tr><td><a href="{a.get("page", "verification.html")}">{a["title"]}</a></td><td>{total}</td><td>{n["pass"]}</td>'
-                 f'<td>{n["fail"]}</td><td>{n["untested"]}</td><td>{pill(area_status(n))}</td><td>{a.get("comment", "")}</td></tr>\n')
+                 f'<td>{n["fail"]}</td><td>{n["untested"]}</td><td>{pill(area_status(n))}</td><td>{a.get("comment", "")}</td><td><a href="{a.get("page", "verification.html")}">Details&nbsp;&rarr;</a></td></tr>\n')
         tot["all"] += total
         for k in ("pass", "fail", "untested"):
             tot[k] += n[k]
     rows += (f'<tr><td><strong>All areas</strong></td><td><strong>{tot["all"]}</strong></td><td><strong>{tot["pass"]}</strong></td>'
-             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["untested"]}</strong></td><td></td><td></td></tr>\n')
+             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["untested"]}</strong></td><td></td><td></td><td></td></tr>\n')
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
-            '<th style="width:80px">Failed</th><th style="width:100px">Not tested</th><th style="width:140px">Overall</th><th>Comment</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
+            '<th style="width:80px">Failed</th><th style="width:100px">Not tested</th><th style="width:140px">Overall</th><th>Comment</th><th style="width:90px">Page</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
             '<p class="small">Overall: <em>Passed</em> only when every check passed; <em>Partially passed</em> when some passed and some failed or are not yet tested; '
             '<em>Failed</em> when none passed. A check that passed only after a fix or a change of criterion says so in the comment; the replaced criterion stays on its page. Checks that agree with a published result without a pass mark '
             'fixed beforehand count as passed and say so in their row.</p>')
