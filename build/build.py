@@ -32,8 +32,8 @@ CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
 NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
        "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
-       "studies.html": "Studies", "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
-LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Studies", "Roadmap", "Community", "About"]
+       "studies.html": "Studies", "roadmap.html": "Roadmap", "about.html": "About"}
+LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Studies", "Roadmap", "About"]
 
 # the sub-navigation of the Independent Verification and the Scalability and performance sections (like the Software tab's)
 SUBNAV = {
@@ -668,21 +668,6 @@ def render(name, prefix, facts):
         if "cap" in step:
             return step["cap"].replace("{{prefix}}", prefix)
         return {"done": "Yes", "wip": f'Not yet released (<a href="{prefix}roadmap.html">in development</a>)'}.get(step["pill"], f'Not yet (<a href="{prefix}roadmap.html">roadmap</a>)')
-    if name == "comments":
-        # Giscus: GitHub Discussions threads under the page (data/giscus.json; nothing until configured)
-        path = os.path.join(ROOT, "data", "giscus.json")
-        if not os.path.exists(path):
-            return ""
-        g = json.load(open(path, encoding="utf-8"))
-        if not g.get("category_id"):
-            return ""
-        return ('<section class="comments" aria-label="Discussion">\n<h2 id="discussion">Discussion</h2>\n'
-                '<p>Comments are threads in the <a href="https://github.com/ncnielsen/roemer/discussions">GitHub Discussions</a> of Roemer '
-                '(a GitHub account is needed to write; see the <a href="' + prefix + 'privacy.html#comments">privacy policy</a>).</p>\n'
-                f'<script src="https://giscus.app/client.js" data-repo="{g["repo"]}" data-repo-id="{g["repo_id"]}" '
-                f'data-category="{g["category"]}" data-category-id="{g["category_id"]}" data-mapping="pathname" data-strict="1" '
-                'data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" '
-                'data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>\n</section>')
     if name.startswith("fact:"):
         return str(facts[name[5:]])
     raise KeyError(name)
