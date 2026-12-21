@@ -225,7 +225,7 @@ def devices():
     return "\n".join(out)
 
 PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
-        "Failed": "fail", "Not run": "todo", "Stage B": "wip"}
+        "Failed": "fail", "Not run": "todo", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
 
 
 def on_main(since, facts):
@@ -238,13 +238,36 @@ def since_cell(since, facts):
     return f'<span class="pill wip">on the main branch, for {since}</span>' if on_main(since, facts) else since
 
 
+# data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
+VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
+           "not run": ("todo", "Not run", "not run"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
+           "tested": ("tested", "Tested, no mark", "tested without a pass mark")}
+
+
+def verdict_summary(items):
+    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not run'."""
+    n = {}
+    for it in items:
+        n[it["verdict"]] = n.get(it["verdict"], 0) + 1
+    parts = [f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check')}" for v in VERDICT if v in n]
+    return f'<p class="verdicts"><strong>{len(items)} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
+
+
 def verification_table(a, facts):
-    """One area of data/verification.json: test | our result | expected or published | since."""
-    rows = "".join(f'<tr><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
+    """One area of data/verification.json: test | our result | expected or published | verdict and pass mark | since."""
+    for it in a["items"]:
+        assert it.get("verdict") in VERDICT, f'{a["id"]}: {it["title"]}: verdict {it.get("verdict")!r}'
+    def verdict(it):
+        cls, label, _ = VERDICT[it["verdict"]]
+        mark = f'<br><small>{it["mark"]}</small>' if it.get("mark") else ""
+        return f'<span class="pill {cls}">{label}</span>{mark}'
+    rows = "".join(f'<tr><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
                    for it in a["items"])
-    return ('<div class="table-responsive">\n<table class="data verify">\n'
-            '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th>'
-            f'<th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>')
+    return (verdict_summary(a["items"]) + '<div class="table-responsive">\n<table class="data verify">\n'
+            '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
+            f'<th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
+            '<p class="verdict-key"><small><strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand. '
+            '<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.</small></p>')
 
 
 def pill(word, facts=None, since=None):

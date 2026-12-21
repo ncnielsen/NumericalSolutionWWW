@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=3f79cfff77">
+	<link rel="stylesheet" href="../assets/site.css?v=265339e25a">
 <!-- /gen:head -->
 </head>
 <body>
@@ -65,18 +65,20 @@
 <div class="callout"><strong>Papers used for this piece of physics.</strong><ul><li><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: the rates at which damping removes constraint violations.</li><li>Exact solutions: Schwarzschild, spinning and boosted black holes, the gauge wave. No paper decides excision; for moving holes see the study <a href="../studies/moving-excision/index.html">Moving excision</a>.</li></ul></div>
 <h2 id="tests">Tests and results</h2>
 <!-- gen:verification_area:harmonic -->
+<p class="verdicts"><strong>5 checks:</strong> 4 passed, 1 failed.</p>
 <div class="table-responsive">
 <table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th><th style="width:70px">Since</th></tr></thead>
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr><td><strong>Exact solutions</strong></td><td>Schwarzschild, spinning and boosted black holes and the gauge wave satisfy the equations to 10<sup>&minus;7</sup>. The gauge wave converges at order 4.00; noise on flat space does not grow.</td><td>The exact solutions, at order 4</td><td>0.11</td></tr>
-<tr><td><strong>Constraint damping, against a paper</strong></td><td>With damping the constraints decay at the rates 2.22044, 2.22069 and 1.01252.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.22044, 2.22044 and 1.01259</td><td>0.11</td></tr>
-<tr><td><strong>A black hole at rest, cut out of the grid</strong></td><td>Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9. Runs to 100M at 0.1M and 0.05M keep the horizon&rsquo;s mass to 4&times;10<sup>&minus;5</sup>. With spin 0.7M, to 300M, the constraint error <strong>grows slowly the whole time</strong>, from 1.8 to 2.6&times;10<sup>&minus;5</sup>; the cause is not known.</td><td>A hole that does not change, at order 4</td><td>0.11</td></tr>
-<tr><td><strong>A moving black hole, cut out of the grid: fails</strong></td><td>At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href="../studies/moving-excision/index.html">Moving excision</a>.</td><td>A stable run on every grid</td><td>0.11</td></tr>
-<tr><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td>0.11</td></tr>
+<tr><td><strong>Exact solutions</strong></td><td>Schwarzschild, spinning and boosted black holes and the gauge wave satisfy the equations to 10<sup>&minus;7</sup>. The gauge wave converges at order 4.00; noise on flat space does not grow.</td><td>The exact solutions, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4 (3.5&ndash;4.6 asserted in the tests)</small></td><td>0.11</td></tr>
+<tr><td><strong>Constraint damping, against a paper</strong></td><td>With damping the constraints decay at the rates 2.22044, 2.22069 and 1.01252.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.22044, 2.22044 and 1.01259</td><td><span class="pill done">Passed</span><br><small>the published rates, agreed before the comparison; no tolerance written down</small></td><td>0.11</td></tr>
+<tr><td><strong>A black hole at rest, cut out of the grid</strong></td><td>Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9. Runs to 100M at 0.1M and 0.05M keep the horizon&rsquo;s mass to 4&times;10<sup>&minus;5</sup>. With spin 0.7M, to 300M, the constraint error <strong>grows slowly the whole time</strong>, from 1.8 to 2.6&times;10<sup>&minus;5</sup>; the cause is not known.</td><td>A hole that does not change, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4 at rest (above 3.5 asserted); the spinning hole&rsquo;s slow growth is open</small></td><td>0.11</td></tr>
+<tr><td><strong>A moving black hole, cut out of the grid: fails</strong></td><td>At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href="../studies/moving-excision/index.html">Moving excision</a>.</td><td>A stable run on every grid</td><td><span class="pill fail">Failed</span><br><small>a stable run on every grid</small></td><td>0.11</td></tr>
+<tr><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: bit for bit. Not yet run on an AMD card.</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>bit for bit</small></td><td>0.11</td></tr>
 </tbody>
 </table>
 </div>
+<p class="verdict-key"><small><strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand. <strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.</small></p>
 <!-- /gen:verification_area:harmonic -->
 		</div>
 	</div>
