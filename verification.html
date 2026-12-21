@@ -52,14 +52,15 @@
 		<a href="verification/cosmology.html"><span class="num">8</span>Cosmology</a>
 		<a href="verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
 		<a href="verification/bit-for-bit.html"><span class="num">10</span>GPUs bit for bit</a>
-		<a href="verification/release-test.html"><span class="num">11</span>Releases</a>
-		<a href="verification/open-problems.html"><span class="num">12</span>Open problems</a>
+		<a href="verification/checkpoints.html"><span class="num">11</span>Checkpoints</a>
+		<a href="verification/release-test.html"><span class="num">12</span>Releases</a>
+		<a href="verification/open-problems.html"><span class="num">13</span>Open problems</a>
 	</div>
 </nav>
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Status by piece of physics</a></li><li><a href="#counts">Checks by area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#bit">Bit for bit</a></li><li><a href="#planned">Planned comparisons</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Status by piece of physics</a></li><li><a href="#counts">Checks by area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#bit">Bit for bit</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#planned">Planned comparisons</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">How we verify</h2>
 <p><strong>We reproduce published papers.</strong> For each piece of physics we take a paper with results to compare against, and we write down beforehand what counts as agreement. The pass marks come from the paper&rsquo;s own text: its numbers, its error bars, its spread between resolutions. They are committed to the repository <em>before</em> the run, so the commit shows that they were not chosen after the result was known. The page of each piece of physics lists its comparisons with papers, each with the commit that fixed its mark.</p>
@@ -109,7 +110,8 @@
 <tr><td><a href="verification/beyond-gr.html">Beyond general relativity</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td><span class="pill done">Passed</span></td><td></td><td><a href="verification/beyond-gr.html">Details&nbsp;&rarr;</a></td></tr>
 <tr><td><a href="verification/cosmology.html">Cosmology</a></td><td>4</td><td>4</td><td>0</td><td>0</td><td><span class="pill done">Passed</span></td><td>Passed after a change of criterion: the first criterion missed one of two comparisons; the new one (the paper's finer curves, the same tolerances) was fixed before its runs but with the first results known. On record.</td><td><a href="verification/cosmology.html">Details&nbsp;&rarr;</a></td></tr>
 <tr><td><a href="verification/waves.html">Waves and null infinity</a></td><td>6</td><td>5</td><td>1</td><td>0</td><td><span class="pill plaus">Partially passed</span></td><td>CCE passed after three defects in the code were found and fixed, and with a measure chosen after the first comparison (strains rebuilt from the news); the first criterion failed. Memory fails one mark at each worldtube (for 0.12).</td><td><a href="verification/waves.html">Details&nbsp;&rarr;</a></td></tr>
-<tr><td><strong>All areas</strong></td><td><strong>56</strong></td><td><strong>48</strong></td><td><strong>6</strong></td><td><strong>2</strong></td><td></td><td></td><td></td></tr>
+<tr><td><a href="verification/checkpoints.html">Checkpoints</a></td><td>8</td><td>8</td><td>0</td><td>0</td><td><span class="pill done">Passed</span></td><td>Every check is an automated test run before each release; none compares with a paper.</td><td><a href="verification/checkpoints.html">Details&nbsp;&rarr;</a></td></tr>
+<tr><td><strong>All areas</strong></td><td><strong>64</strong></td><td><strong>56</strong></td><td><strong>6</strong></td><td><strong>2</strong></td><td></td><td></td><td></td></tr>
 </tbody>
 </table>
 </div>
@@ -125,6 +127,9 @@
 
 <h2 id="bit">Bit for bit</h2>
 <p>Some results must agree not approximately but to the last bit, and the tests require exactly that: every GPU result equals the processor&rsquo;s, on every tested card; a run stopped at a checkpoint and resumed equals the straight run; and a corpus of recorded runs (the golden runs) must give the same digests on the processor and on the GPU. The limits: different operating systems&rsquo; maths libraries can round the last bit of a sine or an exponential differently, and with several processor threads parallel sums change the last digits of a few measurements. Details: <a href="verification/bit-for-bit.html">GPUs bit for bit</a>.</p>
+
+<h2 id="checkpoints">Checkpoints</h2>
+<p>A run can stop at a checkpoint and continue later, on another device or another machine. The tests require that the continued run equals the straight run to the last bit, and that a damaged checkpoint, or one written by a different run, is refused rather than resumed. The tests and their results: <a href="verification/checkpoints.html">Checkpoints</a>.</p>
 
 <h2 id="planned">Planned comparisons</h2>
 <p>Comparisons with a published answer that the coming versions make possible (preliminary, as the <a href="roadmap.html#versions">version plan</a>):</p>

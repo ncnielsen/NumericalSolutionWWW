@@ -624,6 +624,78 @@
    ],
    "page": "verification/waves.html",
    "comment": "CCE passed after three defects in the code were found and fixed, and with a measure chosen after the first comparison (strains rebuilt from the news); the first criterion failed. Memory fails one mark at each worldtube (for 0.12)."
+  },
+  {
+   "id": "checkpoints",
+   "title": "Checkpoints",
+   "page": "verification/checkpoints.html",
+   "items": [
+    {
+     "title": "A stopped run resumes bit for bit",
+     "result": "A run stopped at a checkpoint and resumed gives the straight run&rsquo;s output to the last bit: vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.",
+     "expected": "The straight run, bit for bit",
+     "verdict": "pass",
+     "mark": "bit for bit",
+     "since": "0.2"
+    },
+    {
+     "title": "Across devices",
+     "result": "Started on the GPU and resumed on the processor, and the other way round: the straight run&rsquo;s results bit for bit. A checkpoint does not record the device, so the same file resumes on either.",
+     "expected": "The straight run, bit for bit",
+     "verdict": "pass",
+     "mark": "bit for bit",
+     "since": "0.9"
+    },
+    {
+     "title": "Golden checkpoints",
+     "result": "Every fixture checkpoint of the golden corpus resumes to the straight run&rsquo;s recorded digest; every checkpoint written on the processor resumes on the GPU to the same digest.",
+     "expected": "The recorded digests",
+     "verdict": "pass",
+     "mark": "bit for bit",
+     "since": "0.10"
+    },
+    {
+     "title": "A branch from a checkpoint",
+     "result": "<code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on.",
+     "expected": "The straight run&rsquo;s rows from the branch point",
+     "verdict": "pass",
+     "mark": "bit for bit",
+     "since": "0.9"
+    },
+    {
+     "title": "Damaged files are refused",
+     "result": "Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason.",
+     "expected": "Refused, never resumed",
+     "verdict": "pass",
+     "mark": "every byte, every truncation",
+     "since": "0.10"
+    },
+    {
+     "title": "A different configuration is refused",
+     "result": "A checkpoint written under another run file or configuration is refused with the difference named, rather than resumed into a different run.",
+     "expected": "Refused",
+     "verdict": "pass",
+     "mark": "refused",
+     "since": "0.1"
+    },
+    {
+     "title": "Checkpoints of roemer 0.9",
+     "result": "Checkpoints in roemer 0.9&rsquo;s format resume, converted as they are read, for vacuum runs and stars on one level and on refinement boxes; a copy is kept for roemer 0.9, which cannot read the current format.",
+     "expected": "Resumed as started, with a copy kept",
+     "verdict": "pass",
+     "mark": "resumes as started",
+     "since": "0.10"
+    },
+    {
+     "title": "Moving a run to another machine",
+     "result": "<code>roemer cluster</code> stops a job, fetches its folder with the checkpoints and resumes it on another worker.",
+     "expected": "The run continues where it stopped",
+     "verdict": "pass",
+     "mark": "resumes where it stopped",
+     "since": "0.2"
+    }
+   ],
+   "comment": "Every check is an automated test run before each release; none compares with a paper."
   }
  ],
  "physics": [

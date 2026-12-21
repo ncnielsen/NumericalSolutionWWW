@@ -52,8 +52,9 @@
 		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
 		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
 		<a href="../verification/bit-for-bit.html" aria-current="page"><span class="num">10</span>GPUs bit for bit</a>
-		<a href="../verification/release-test.html"><span class="num">11</span>Releases</a>
-		<a href="../verification/open-problems.html"><span class="num">12</span>Open problems</a>
+		<a href="../verification/checkpoints.html"><span class="num">11</span>Checkpoints</a>
+		<a href="../verification/release-test.html"><span class="num">12</span>Releases</a>
+		<a href="../verification/open-problems.html"><span class="num">13</span>Open problems</a>
 	</div>
 </nav>
 <!-- /gen:subnav:verification -->
@@ -66,7 +67,7 @@
 <p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models: see <a href="../scalability/gpus.html">Supported GPUs</a>.</p>
 
 <h2 id="restart">A resumed run equals the straight run</h2>
-<p>A run stopped at a checkpoint and resumed, on the same device or on the other one (started on the GPU, resumed on the processor, and back), gives the straight run&rsquo;s results bit for bit; so does a run that regrids itself. Checkpoints that are damaged or written under a different configuration are refused rather than resumed.</p>
+<p>A run stopped at a checkpoint and resumed, on either device, gives the straight run&rsquo;s results bit for bit. The tests of checkpoints have their own page: <a href="../verification/checkpoints.html">Checkpoints</a>.</p>
 
 <h2 id="golden">The golden runs</h2>
 <p>A corpus of short recorded runs keeps a digest of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Release 0.11 passed all 19 golden runs on an RTX 4090.</p>
@@ -81,7 +82,7 @@
 </div>
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="../verification/waves.html"><small>&larr; Previous</small>Waves and null infinity</a>
-	<a class="next" href="../verification/release-test.html"><small>Next &rarr;</small>Releases</a>
+	<a class="next" href="../verification/checkpoints.html"><small>Next &rarr;</small>Checkpoints</a>
 </nav>
 <div class="wrap page-body"><!-- gen:comments -->
 <section class="comments" aria-label="Discussion">

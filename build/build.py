@@ -40,7 +40,7 @@ SUBNAV = {
         ("verification/black-holes.html", "Black holes and mesh refinement"), ("verification/neutron-stars.html", "Neutron stars and matter"),
         ("verification/harmonic-excision.html", "Generalized harmonic and excision"), ("verification/fundamental-fields.html", "Fundamental fields"),
         ("verification/beyond-gr.html", "Beyond general relativity"), ("verification/cosmology.html", "Cosmology"),
-        ("verification/waves.html", "Waves and null infinity"), ("verification/bit-for-bit.html", "GPUs bit for bit"),
+        ("verification/waves.html", "Waves and null infinity"), ("verification/bit-for-bit.html", "GPUs bit for bit"), ("verification/checkpoints.html", "Checkpoints"),
         ("verification/release-test.html", "Releases"), ("verification/open-problems.html", "Open problems")]),
     "scalability": ("Scalability and performance", [
         ("scalability.html", "Overview"), ("scalability/gpus.html", "GPUs"), ("scalability/cluster.html", "Many runs on many machines"),
