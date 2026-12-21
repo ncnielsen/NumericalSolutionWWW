@@ -43,8 +43,8 @@ SUBNAV = {
         ("verification/waves.html", "Waves and null infinity"), ("verification/computational-equivalence.html", "Computational equivalence"), ("verification/checkpoints.html", "Checkpoints"),
         ("verification/release-test.html", "Releases"), ("verification/open-problems.html", "Open problems")]),
     "scalability": ("Scalability and performance", [
-        ("scalability.html", "Overview"), ("scalability/gpus.html", "GPUs"), ("scalability/cluster.html", "Many runs on many machines"),
-        ("scalability/multi-gpu.html", "One run on many GPUs"), ("scalability/measurements.html", "Measurements")]),
+        ("scalability.html", "Overview"), ("scalability/gpus.html", "Hardware acceleration"), ("scalability/cluster.html", "Distributed cluster"),
+        ("scalability/multi-gpu.html", "Distributed domain decomposition"), ("scalability/measurements.html", "Measurements")]),
 }
 
 # studies have names, not numbers (D48): wherever an old text still says "Study N", the build names it

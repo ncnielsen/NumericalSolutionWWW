@@ -43,9 +43,9 @@
 	<div class="wrap">
 		<span class="label">Scalability and performance</span>
 		<a href="scalability.html" aria-current="page"><span class="num">1</span>Overview</a>
-		<a href="scalability/gpus.html"><span class="num">2</span>GPUs</a>
-		<a href="scalability/cluster.html"><span class="num">3</span>Many runs on many machines</a>
-		<a href="scalability/multi-gpu.html"><span class="num">4</span>One run on many GPUs</a>
+		<a href="scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
+		<a href="scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
+		<a href="scalability/multi-gpu.html"><span class="num">4</span>Distributed domain decomposition</a>
 		<a href="scalability/measurements.html"><span class="num">5</span>Measurements</a>
 	</div>
 </nav>
@@ -56,9 +56,9 @@
 		<div class="content prose">
 <h2 id="levels">Three ways to scale</h2>
 <div class="cards three">
-	<a class="card" href="scalability/gpus.html"><h3>One run on one GPU</h3><p>The whole evolution on one NVIDIA or AMD card, in double precision, one GPU thread per grid point; out-of-core when the grid is larger than the card. <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> card models tested.</p><span class="more">GPUs &rarr;</span></a>
-	<a class="card" href="scalability/cluster.html"><h3>Many runs on many machines</h3><p><code>roemer cluster</code> sends the independent runs of a parameter scan or a convergence test to the machines that are free, over SSH, and can check a result on a second machine.</p><span class="more">roemer cluster &rarr;</span></a>
-	<a class="card" href="scalability/multi-gpu.html"><h3>One run on many GPUs</h3><p>Domain decomposition: the grid cut into blocks, one per GPU, with their borders exchanged every step. Planned: several GPUs in one machine for 1.0, several machines after.</p><span class="more">Domain decomposition &rarr;</span></a>
+	<a class="card" href="scalability/gpus.html"><h3>Hardware acceleration</h3><p>One run on one GPU: the whole evolution on one NVIDIA or AMD card, in double precision, one GPU thread per grid point; out-of-core when the grid is larger than the card. <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> card models tested.</p><span class="more">Hardware acceleration &rarr;</span></a>
+	<a class="card" href="scalability/cluster.html"><h3>Distributed cluster</h3><p>Many runs on many machines: <code>roemer cluster</code> sends the independent runs of a parameter scan or a convergence test to the machines that are free, over SSH, and can check a result on a second machine.</p><span class="more">Distributed cluster &rarr;</span></a>
+	<a class="card" href="scalability/multi-gpu.html"><h3>Distributed domain decomposition</h3><p>One run on many GPUs: the grid cut into blocks, one per GPU, with their borders exchanged every step. Planned: several GPUs in one machine for 1.0, several machines after.</p><span class="more">Distributed domain decomposition &rarr;</span></a>
 </div>
 
 <h2 id="now">Where it stands</h2>
@@ -73,7 +73,7 @@
 </div>
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="verification/open-problems.html"><small>&larr; Previous</small>Open problems</a>
-	<a class="next" href="scalability/gpus.html"><small>Next &rarr;</small>GPUs</a>
+	<a class="next" href="scalability/gpus.html"><small>Next &rarr;</small>Hardware acceleration</a>
 </nav>
 <div class="wrap page-body"><!-- gen:comments -->
 <section class="comments" aria-label="Discussion">
