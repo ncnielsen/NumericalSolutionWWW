@@ -35,7 +35,7 @@
 	<div class="wrap">
 		<div class="kicker">Independent Verification</div>
 		<h1>How the code is verified</h1>
-		<p class="lead">A numerical-relativity code is worth using only if its results can be trusted. Here is the evidence: for each piece of physics, the published papers it has been compared with, the marks it had to meet, fixed before the run, and the result, passed or failed. This page is the overview; each piece of physics has its own page.</p>
+		<p class="lead">A numerical-relativity code is worth using only if its results can be trusted. Here is the evidence: for each area of physics, the published papers it has been compared with, the marks it had to meet, fixed before the run, and the result, passed or failed. This page is the overview; each area of physics has its own page.</p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -63,10 +63,10 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">How we verify</h2>
-<p><strong>We reproduce published papers.</strong> For each piece of physics we take a paper with results to compare against, and we write down beforehand what counts as agreement. The pass marks come from the paper&rsquo;s own text: its numbers, its error bars, its spread between resolutions. They are committed to the repository <em>before</em> the run, so the commit shows that they were not chosen after the result was known. The page of each piece of physics lists its comparisons with papers, each with the commit that fixed its mark.</p>
+<p><strong>We reproduce published papers.</strong> For each area of physics we take a paper with results to compare against, and we write down beforehand what counts as agreement. The pass marks come from the paper&rsquo;s own text: its numbers, its error bars, its spread between resolutions. They are committed to the repository <em>before</em> the run, so the commit shows that they were not chosen after the result was known. The page of each area of physics lists its comparisons with papers, each with the commit that fixed its mark.</p>
 <p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed. Such changes so far: the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>.</p>
 <p><strong>We verify the code, not the papers.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
-<p><strong>One paper per piece of physics, for now.</strong> Each piece of physics is verified against the paper(s) named in the table below. Reproducing several papers for each piece is planned for later, after January 2027.</p>
+<p><strong>One paper per area of physics, for now.</strong> Each area of physics is verified against the paper(s) named in the table below. Reproducing several papers for each area is planned for later, after January 2027.</p>
 <p>The status words mean: <span class="pill done">Passed</span> every check passed; <span class="pill plaus">Partially passed</span> some checks passed and some failed or are not yet tested; <span class="pill fail">Failed</span> none passed; <span class="pill todo">Not tested</span> not yet compared; <span class="pill planned">Planned</span> a comparison planned for a coming version (preliminary, as the <a href="roadmap.html#versions">version plan</a>). Each status is derived from the checks counted under it. Experimental parts of the software are marked in the comment.</p>
 
 <h2 id="status">Roemer verification status</h2>
@@ -131,7 +131,7 @@
 <h2 id="automated">Automated tests</h2>
 <p><!-- gen:fact:tests_total -->758<!-- /gen:fact:tests_total --> tests (ignored slow tests included) are listed by <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the cluster tool and the studies&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
 <ul>
-<li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the pages of each piece of physics list them.</li>
+<li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the pages of each area of physics list them.</li>
 <li><strong>Computational equivalence.</strong> A run stopped at a checkpoint and resumed equals the straight run; the GPU equals the processor; a one-point-wide benchmark channel equals the line of a full cube.</li>
 <li><strong>Robustness.</strong> Damaged or mismatched checkpoints are refused, run files round-trip and convert losslessly.</li>
 </ul>

@@ -513,7 +513,7 @@ def verification_status(facts):
 
 
 def verification_overview(facts):
-    """Overview, Verification by physics area: one row per piece of physics (data/verification.json "physics"); its status and
+    """Overview, Verification by physics area: one row per area of physics (data/verification.json "physics"); its status and
     counts derived from the area items tagged with its key ('piece'); planned comparisons (data/studies.json "planned", not
     original research) join their row's comment, or are rows of their own with the status Planned."""
     d = load("verification.json")
