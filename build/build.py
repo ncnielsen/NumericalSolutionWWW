@@ -225,7 +225,7 @@ def devices():
     return "\n".join(out)
 
 PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
-        "Failed": "fail", "Partially": "plaus", "Not run": "todo", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
+        "Failed": "fail", "Partially passed": "plaus", "Not tested": "todo", "Stage B": "wip", "Plausibility check": "plaus", "Tested, no mark": "tested"}
 
 
 def on_main(since, facts):
@@ -240,7 +240,7 @@ def since_cell(since, facts):
 
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
 VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
-           "not run": ("todo", "Not run", "not run"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
+           "not tested": ("todo", "Not tested", "not tested"), "superseded": ("tested", "Superseded criterion", "superseded criteria"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
            "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way")}
 
 
@@ -249,7 +249,7 @@ def verdict_summary(items):
     n = {}
     for it in items:
         n[it["verdict"]] = n.get(it["verdict"], 0) + 1
-    parts = [f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check')}" for v in VERDICT if v in n]
+    parts = [f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check').replace('criteria', 'criterion')}" for v in VERDICT if v in n]
     return f'<p class="verdicts"><strong>{len(items)} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
 
 
@@ -303,10 +303,10 @@ def area_status(n):
     """An area's overall word from its verdict counts: all passed; a mix of passed and failed is 'Partially'."""
     p, f = n.get("pass", 0), n.get("fail", 0)
     if f and p:
-        return "Partially"
+        return "Partially passed"
     if f:
         return "Failed"
-    return "Passed" if p else "Not judged"
+    return "Passed" if p else "Not tested"
 
 
 def verification_counts(facts):
@@ -324,7 +324,7 @@ def verification_counts(facts):
     rows, tot = "", {"all": 0, "pass": 0, "fail": 0, "other": 0}
     for title, page, n in areas:
         total = sum(n.values()); other = total - n.get("pass", 0) - n.get("fail", 0)
-        others = ", ".join(f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check')}" for v in VERDICT if v in n and v not in ("pass", "fail"))
+        others = ", ".join(f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check').replace('criteria', 'criterion')}" for v in VERDICT if v in n and v not in ("pass", "fail"))
         rows += (f'<tr><td><a href="{page}">{title}</a></td><td>{total}</td><td>{n.get("pass", 0)}</td><td>{n.get("fail", 0)}</td>'
                  f'<td>{other}{(" <small>(" + others + ")</small>") if others else ""}</td><td>{pill(area_status(n))}</td></tr>\n')
         tot["all"] += total; tot["pass"] += n.get("pass", 0); tot["fail"] += n.get("fail", 0); tot["other"] += other
@@ -332,8 +332,8 @@ def verification_counts(facts):
              f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["other"]}</strong></td><td></td></tr>\n')
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
             '<th style="width:80px">Failed</th><th>Other</th><th style="width:120px">Overall</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
-            '<p class="small">Overall: <em>Passed</em> when every judged check passed, <em>Partially</em> when some passed and some failed, '
-            '<em>Failed</em> when none passed. Other: plausibility checks, checks tested without a pass mark fixed beforehand, checks not run, and comparisons in stages still under way.</p>')
+            '<p class="small">Overall: <em>Passed</em> when every judged check passed, <em>Partially passed</em> when some passed and some failed, '
+            '<em>Failed</em> when none passed. Other: plausibility checks, checks without a pass mark fixed beforehand, criteria replaced by a recorded new one, checks not yet tested, and comparisons in stages still under way.</p>')
 
 
 def verification_status(facts):

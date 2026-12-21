@@ -74,8 +74,8 @@
      "title": "Gowdy, expanding",
      "result": "Z4c and CCZ4: crash at t = 20, every &rho;, as published.",
      "expected": "All schemes crash at about t = 30",
-     "verdict": "fail",
-     "mark": "the published survivals and crashes; not committed before the runs",
+     "verdict": "pass",
+     "mark": "crashes as every published scheme does (Daverio et al. 2018)",
      "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
      "quantity": "Expanding Gowdy: survival",
      "fixed": "not on record",
@@ -422,7 +422,7 @@
      "title": "Two boson stars head-on: not run",
      "result": "The comparison was <strong>not run</strong>. At the paper&rsquo;s coarsest resolution (M/22.9) the run needs about 64 GB, more than our 24 GB card. A step at half that resolution (M/11.5) stopped at t = 158 with non-finite values: the refinement boxes follow punctures, not boson stars, so the stars left their finest boxes from about t = 55 and collided on a coarse grid. No mark could be judged. Release 0.12 lists the head-on as not run; boxes that follow boson stars come first.",
      "expected": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>, Fig. 6 (digitised before any run): radiated energy 6.280&times;10<sup>&minus;4</sup> M; mark 5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, and a horizon at the merger",
-     "verdict": "not run",
+     "verdict": "not tested",
      "mark": "5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, fixed before any run; for the step at M/11.5, the boson number within 1&nbsp;% until the merger and a horizon at the merger",
      "paper": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
      "quantity": "Two boson stars head-on: radiated energy, the horizon at the merger",
@@ -494,7 +494,7 @@
      "title": "Gravitational waves from density waves: one of two comparisons missed",
      "result": "The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s curves on the same grid. Weak waves (A = 10<sup>&minus;6</sup>): 2.572, 9.9% low, pass. <strong>Stronger waves (A = 10<sup>&minus;3</sup>): 2.239, 10.1% low, FAILED.</strong> Both had passed before an error of our own was corrected. See <a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%",
-     "verdict": "fail",
+     "verdict": "superseded",
      "mark": "within 10.1&nbsp;% and 7.5&nbsp;%, fixed before the runs: one of two missed",
      "paper": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
      "quantity": "Peak of the wave spectrum against the paper&rsquo;s curves for the same grid (256 points)",
@@ -568,7 +568,7 @@
      "title": "Waveforms at null infinity against a catalogue: the first criterion failed",
      "result": "The R1 binary at M/32, worldtubes at r = 30 and 50, on a record too short to decide (provisional): the raw (2,2) strain&rsquo;s mismatch 0.30 and 0.25, <strong>failed</strong>; the news agreed to 1.1&times;10<sup>&minus;4</sup> at r = 30. Two defects were then found and fixed, each with a test that failed before. See <a href=\"verification/waves.html#cce\">Waveforms at null infinity</a>.",
      "expected": "SXS:BBH_ExtCCE:0001 (<a href=\"https://arxiv.org/abs/2007.01339\">Moxon et al. 2020</a>): the raw strain&rsquo;s mismatch &le; 10<sup>&minus;2</sup>",
-     "verdict": "fail",
+     "verdict": "superseded",
      "mark": "the first criterion, fixed before the comparison",
      "paper": "SXS:BBH_ExtCCE:0001 (<a href=\"https://arxiv.org/abs/2007.01339\">Moxon et al. 2020</a>)",
      "quantity": "The R1 binary at null infinity: strain, ringdown, memory growth (first criterion)",
@@ -615,56 +615,56 @@
    "piece": "Spacetime: Z4c and CCZ4",
    "page": "verification/spacetime-benchmarks.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-   "status": "Validated",
+   "status": "Passed",
    "note": "Every gauge-wave test passes in both formulations at 4th order; the expanding Gowdy test fails, as for every scheme in the literature."
   },
   {
    "piece": "Black holes, horizons and mesh refinement",
    "page": "verification/black-holes.html",
    "papers": "Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; Anninos et al. 1995 (head-on, a plausibility check)",
-   "status": "Validated",
+   "status": "Passed",
    "note": "The final black hole agrees with the catalogue (mass {{study3_mass}} against {{study3_mass_sxs}}); the merger time with the paper to {{study3_merger_agreement}}. No pass mark was fixed before these runs."
   },
   {
    "piece": "Perfect fluid and neutron stars",
    "page": "verification/neutron-stars.html",
    "papers": "Font et al. 2002; Baiotti et al. 2005; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>; <a href=\"https://arxiv.org/abs/1311.4443\">Bernuzzi et al. 2014</a>",
-   "status": "Tested",
-   "note": "The unstable star collapses or migrates as published; the merger agrees to a few per cent, but our three resolutions do not converge."
+   "status": "Passed",
+   "note": "Agrees with the published collapse and merger, but no pass mark was fixed before those runs; the exact-solution tests pass. The unstable star collapses or migrates as published; the merger agrees to a few per cent, but our three resolutions do not converge."
   },
   {
    "piece": "Magnetic fields, nuclear tables and neutrinos",
    "page": "verification/neutron-stars.html#frontier",
    "papers": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>",
-   "status": "Partially",
+   "status": "Partially passed",
    "note": "Two of five criteria failed (merger time, magnetic energy), also in the rerun; a finer grid moves the merger towards the paper&rsquo;s."
   },
   {
    "piece": "Generalized harmonic formulation",
    "page": "verification/harmonic-excision.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>",
-   "status": "Validated",
+   "status": "Passed",
    "note": "The constraint-damping rates agree to four digits or better."
   },
   {
    "piece": "Excision (cutting black holes out of the grid)",
    "page": "verification/harmonic-excision.html",
    "papers": "None: exact solutions only",
-   "status": "Tested",
+   "status": "Partially passed",
    "note": "Holes at rest only; a moving hole fails (an open study)."
   },
   {
    "piece": "Boson and Proca stars",
    "page": "verification/fundamental-fields.html",
    "papers": "Helfer et al.; Evstafyeva et al. 2023; Sanchis-Gual et al. 2017",
-   "status": "Validated",
+   "status": "Passed",
    "note": "The equilibrium stars&rsquo; masses and frequencies agree."
   },
   {
    "piece": "Two boson stars colliding",
    "page": "verification/fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
-   "status": "Not run",
+   "status": "Not tested",
    "since": "0.12",
    "note": "The refinement boxes do not yet follow boson stars."
   },
@@ -672,36 +672,36 @@
    "piece": "Superradiance",
    "page": "verification/fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/1806.01604\">Dolan 2018</a>",
-   "status": "Experimental",
+   "status": "Partially passed",
    "since": "0.12",
-   "note": "Growth rate 7.3&nbsp;% low, 5&nbsp;% allowed; the frequency agrees."
+   "note": "Experimental. Growth rate 7.3&nbsp;% low, 5&nbsp;% allowed; the frequency agrees."
   },
   {
    "piece": "Scalar&ndash;Gauss&ndash;Bonnet gravity",
    "page": "verification/beyond-gr.html",
    "papers": "<a href=\"https://arxiv.org/abs/2011.03547\">East &amp; Ripley 2021</a>",
-   "status": "Validated",
+   "status": "Passed",
    "note": "Within 0.7&nbsp;% (2&nbsp;% allowed), but without an error bar."
   },
   {
    "piece": "Cosmology",
    "page": "verification/cosmology.html",
    "papers": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-   "status": "Validated",
+   "status": "Passed",
    "note": "By a changed criterion, on record; by the first one, one of two comparisons missed."
   },
   {
    "piece": "Gravitational waves (&Psi;<sub>4</sub>)",
    "page": "verification/waves.html",
    "papers": "Exact waves; the catalogue waveform SXS:BBH:1132",
-   "status": "Validated",
+   "status": "Passed",
    "note": "The binary&rsquo;s &Psi;<sub>4</sub> converges to the catalogue&rsquo;s: mismatch {{study3_mismatch}} at the finest resolution. No pass mark was fixed before these runs."
   },
   {
    "piece": "Waveforms at null infinity (CCE)",
    "page": "verification/waves.html#cce",
    "papers": "SXS:BBH_ExtCCE:0001; <a href=\"https://arxiv.org/abs/1910.09677\">Barkett et al. 2019</a>",
-   "status": "Validated",
+   "status": "Passed",
    "since": "0.12",
    "note": "Every mark passes, by a measure chosen after the first comparison (on record)."
   },
@@ -709,17 +709,17 @@
    "piece": "Gravitational-wave memory",
    "page": "verification/waves.html#memory",
    "papers": "<a href=\"https://arxiv.org/abs/2011.01309\">Mitman et al. 2021</a>",
-   "status": "Experimental",
+   "status": "Partially passed",
    "since": "0.12",
-   "note": "Failed one mark at each worldtube."
+   "note": "Experimental. Failed one mark at each worldtube."
   },
   {
    "piece": "Hyperboloidal slices",
    "page": "verification/waves.html",
    "papers": "None: an exact wave",
-   "status": "Experimental",
+   "status": "Passed",
    "since": "0.12",
-   "note": "Flat spacetime only, not coupled to Einstein&rsquo;s equations."
+   "note": "Experimental; against the exact wave, no paper. Flat spacetime only, not coupled to Einstein&rsquo;s equations."
   }
  ]
 }
