@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write robots.txt and sitemap.xml for every published HTML page (run by deploy.sh before the upload)."""
+"""Write robots.txt and sitemap.xml for every published HTML page, redirect stubs left out (run by deploy.sh before the upload)."""
 import os, datetime, subprocess
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://numericalsolution.com/"
@@ -13,6 +13,9 @@ for root, dirs, files in os.walk(SITE):
     for f in files:
         if f.endswith(".html") and f not in SKIP:
             path = f if rel == "." else os.path.join(rel, f)
+            with open(os.path.join(SITE, path), encoding="utf-8") as fh:
+                if 'http-equiv="refresh"' in fh.read():
+                    continue  # pages that moved: their redirect stubs are not listed (noindex)
             pages.append(path.replace(os.sep, "/"))
 pages.sort(key=lambda p: (p != "index.html", p.count("/"), p))
 def lastmod(p):

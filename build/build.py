@@ -29,8 +29,43 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
 
 NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
-       "gpus.html": "Software", "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "studies.html": "Studies",
-       "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
+       "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
+       "studies.html": "Studies", "roadmap.html": "Roadmap", "community.html": "Community", "about.html": "About"}
+LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Studies", "Roadmap", "Community", "About"]
+
+# the sub-navigation of the Independent Verification and the Scalability and performance sections (like the Software tab's)
+SUBNAV = {
+    "verification": ("Independent Verification", [
+        ("verification.html", "Overview"), ("verification/spacetime-benchmarks.html", "Spacetime benchmarks"),
+        ("verification/black-holes.html", "Black holes and mesh refinement"), ("verification/neutron-stars.html", "Neutron stars and matter"),
+        ("verification/harmonic-excision.html", "Generalized harmonic and excision"), ("verification/fundamental-fields.html", "Fundamental fields"),
+        ("verification/beyond-gr.html", "Beyond general relativity"), ("verification/cosmology.html", "Cosmology"),
+        ("verification/waves.html", "Waves and null infinity"), ("verification/bit-for-bit.html", "GPUs bit for bit"),
+        ("verification/release-test.html", "Releases"), ("verification/open-problems.html", "Open problems")]),
+    "scalability": ("Scalability and performance", [
+        ("scalability.html", "Overview"), ("scalability/gpus.html", "GPUs"), ("scalability/cluster.html", "Many runs on many machines"),
+        ("scalability/multi-gpu.html", "One run on many GPUs"), ("scalability/measurements.html", "Measurements")]),
+}
+
+# studies have names, not numbers (D48): wherever an old text still says "Study N", the build names it
+STUDY_NAMES = {2: "the unstable-star collapse", 3: "the orbiting black-hole binary", 4: "the binary neutron-star merger",
+               5: "the magnetised merger", 6: "the scalar-induced waves", 8: "moving excision"}
+CURRENT = {"page": ""}
+
+
+def section(p):
+    """The top menu item a page belongs to."""
+    if p in NAV:
+        return NAV[p]
+    for prefix, label in (("verification", "Verification"), ("scalability", "Scalability"), ("studies", "Studies")):
+        if p.startswith(prefix):
+            return label
+    return None
+
+
+def unnumber(s):
+    s = re.sub(r" \(Study \d\)", "", s)
+    return re.sub(r"Study (\d)", lambda m: STUDY_NAMES[int(m.group(1))], s)
 
 
 def load(name):
@@ -76,7 +111,7 @@ def releases(limit=3):
         ver, date, para = m.group(1), m.group(2), " ".join(re.split(r"\n\s*[-*] ", m.group(3))[0].split())
         if ver == "Unreleased" or not date or para.startswith("#"):
             continue
-        items.append(f"<li><strong>{ver}, {date}:</strong> {md_inline(para)}</li>")
+        items.append(f"<li><strong>{ver}, {date}:</strong> {unnumber(md_inline(para))}</li>")
     return "<ul>\n" + "\n".join(items if limit is None else items[:limit]) + "\n</ul>"
 
 
@@ -107,7 +142,7 @@ def study_cards():
     for st in d["studies"]:
         tl = " ".join(slug(t) for t in st["tags"])
         chips = '<span class="chips-label">Tags</span>' + "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
-        cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">Study {st["number"]} &middot; {st["field"]}</span>'
+        cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">{st["field"][0].upper() + st["field"][1:]}</span>'
                   f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>{"Answer" if "Completed" in st["tags"] else "So far"}:</strong> {st["so_far"]}</p>'
                   f'<p class="chips">{chips}</p><span class="more">Read the study &rarr;</span></a>\n')
     script = """<script>
@@ -189,6 +224,51 @@ def devices():
                'Per-card results: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>.</p>')
     return "\n".join(out)
 
+PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
+        "Failed": "fail", "Not run": "todo", "Stage B": "wip"}
+
+
+def on_main(since, facts):
+    """True when `since` is a version newer than the released one (data/facts.json)."""
+    released = tuple(int(x) for x in facts["version"].split("."))
+    return tuple(int(x) for x in since.split(".")) > released
+
+
+def since_cell(since, facts):
+    return f'<span class="pill wip">on the main branch, for {since}</span>' if on_main(since, facts) else since
+
+
+def verification_table(a, facts):
+    """One area of data/verification.json: test | our result | expected or published | since."""
+    rows = "".join(f'<tr><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
+                   for it in a["items"])
+    return ('<div class="table-responsive">\n<table class="data verify">\n'
+            '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th>'
+            f'<th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>')
+
+
+def pill(word, facts=None, since=None):
+    extra = f'<br><span class="pill wip">on the main branch, for {since}</span>' if since and facts and on_main(since, facts) else ""
+    return f'<span class="pill {PILL.get(word, "todo")}">{word}</span>{extra}'
+
+
+def verification_status(facts):
+    """data/verification.json "physics": each piece of physics, the paper(s) that verify it, and its status."""
+    rows = "".join(f'<tr><td><a href="{r["page"]}"><strong>{r["piece"]}</strong></a></td><td>{r["papers"]}</td>'
+                   f'<td>{pill(r["status"], facts, r.get("since"))}</td><td>{r["note"]}</td></tr>\n' for r in load("verification.json")["physics"])
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:190px">Physics</th><th style="width:260px">Paper(s)</th>'
+            '<th style="width:120px">Status</th><th>In short</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+
+
+def verification_register(facts):
+    """data/verification.json "register": every comparison with a paper, its pass mark and when the mark was fixed."""
+    rows = "".join(f'<tr><td>{r["paper"]}</td><td>{r["quantity"]}</td><td>{r["mark"]}</td><td>{r["fixed"]}</td><td>{r["result"]}</td>'
+                   f'<td>{pill(r["verdict"], facts, r.get("since"))}</td><td><a href="{r["link"]}">details</a></td></tr>\n'
+                   for r in load("verification.json")["register"])
+    return ('<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th>'
+            '<th style="width:150px">Mark fixed</th><th>Result</th><th style="width:110px">Verdict</th><th></th></tr></thead>\n<tbody>\n'
+            + rows + "</tbody>\n</table>\n</div>")
+
 
 def render(name, prefix, facts):
     steps, news = load("roadmap.json"), load("news.json")
@@ -238,21 +318,19 @@ def render(name, prefix, facts):
         return releases(1)
     if name == "releases_all":
         return releases(None)
-    if name == "verification_areas":
-        # data/verification.json: one section per area; items newer than the release are marked as on main
-        released = tuple(int(x) for x in facts["version"].split("."))
-        out = ""
-        # one table per area: test | our result | expected or published | since
-        for a in load("verification.json")["areas"]:
-            rows = ""
-            for it in a["items"]:
-                v = tuple(int(x) for x in it["since"].split("."))
-                since = (f'<span class="pill wip">on the main branch, for {it["since"]}</span>' if v > released else it["since"])
-                rows += f'<tr><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{since}</td></tr>\n'
-            out += (f'<h2 id="{a["id"]}">{a["title"]}</h2>\n<div class="table-responsive">\n<table class="data verify">\n'
-                    '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:220px">Expected or published</th>'
-                    f'<th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n\n')
-        return out.rstrip("\n")
+    if name.startswith("verification_area:"):
+        # data/verification.json: one area's table; items newer than the release are marked as on the main branch
+        return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
+    if name == "verification_status":
+        return verification_status(facts)
+    if name == "verification_register":
+        return verification_register(facts)
+    if name.startswith("subnav:"):
+        label, tabs = SUBNAV[name[7:]]
+        links = "".join(f'\t\t<a href="{h}"{" aria-current=\"page\"" if h == CURRENT["page"] else ""}><span class="num">{i}</span>{t}</a>\n'
+                        for i, (h, t) in enumerate(tabs, 1))
+        return (f'<nav class="study-tabs" aria-label="{label}">\n\t<div class="wrap">\n\t\t<span class="label">{label}</span>\n'
+                + links + "\t</div>\n</nav>")
     if name == "release_next":
         # the version under way (data/versions.json): what the main branch adds before its release
         v = next((v for v in load("versions.json") if v["status"] == "In progress"), None)
@@ -279,11 +357,14 @@ def render(name, prefix, facts):
                 '<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): test cases are the <code>#[test]</code> functions; '
                 'program code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside the tests; test code is the lines in test '
                 'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>')
-    if name == "planned_studies":
-        # data/studies.json "planned": the studies the version plan pairs with each coming version
-        rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["purpose"]}</td><td>{s["version"]}</td></tr>\n' for s in load("studies.json")["planned"])
-        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Study</th><th>The question</th>'
-                '<th style="width:130px">Purpose</th><th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+    if name in ("planned_studies", "planned_comparisons"):
+        # data/studies.json "planned": open questions are studies (Studies page); comparisons with a published answer belong
+        # to Independent Verification (D48)
+        own = name == "planned_studies"
+        rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["version"]}</td></tr>\n'
+                       for s in load("studies.json")["planned"] if (s["purpose"] == "Original research") == own)
+        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>' + ("Study" if own else "Comparison") + '</th><th>'
+                + ("The question" if own else "What is compared") + '</th><th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name == "capabilities":
         return capabilities()
     if name == "comparison":
@@ -319,9 +400,11 @@ def build(check=False):
     facts = load("facts.json")
     facts["gpu_models_tested"] = gpu_models_tested()
     facts["version_short"] = facts["version"].rsplit(".", 1)[0]
-    n = len(load("studies.json")["studies"])
     words = "zero one two three four five six seven eight nine ten eleven twelve".split()
+    n = len(load("studies.json")["studies"])  # the research studies (open questions); reproductions are under Verification
     facts["studies_count"] = words[n] if n < len(words) else str(n)
+    n = len(load("verification.json")["register"])  # comparisons with published papers, in the register
+    facts["comparisons_count"] = words[n] if n < len(words) else str(n)
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
     for p in pages():
@@ -329,10 +412,11 @@ def build(check=False):
         old = open(path, encoding="utf-8").read()
         depth = p.count(os.sep)
         prefix = "../" * depth
-        cur = NAV.get(p, "Studies" if p.startswith("studies") else None)
+        cur = section(p)
+        CURRENT["page"] = p.replace(os.sep, "/")
         s = old
         h = header.replace("{{prefix}}", prefix)
-        for label in ["Home", "Software", "Docs", "Verification", "Studies", "Roadmap", "Community", "About"]:
+        for label in LABELS:
             h = h.replace(f"{{{{cur:{label}}}}}", ' aria-current="page"' if label == cur else "")
         s = re.sub(r'<header class="site-header">.*?</header>', lambda m: h, s, count=1, flags=re.S)
         s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer.replace("{{prefix}}", prefix), s, count=1, flags=re.S)
