@@ -319,6 +319,9 @@ def build(check=False):
     facts = load("facts.json")
     facts["gpu_models_tested"] = gpu_models_tested()
     facts["version_short"] = facts["version"].rsplit(".", 1)[0]
+    n = len(load("studies.json")["studies"])
+    words = "zero one two three four five six seven eight nine ten eleven twelve".split()
+    facts["studies_count"] = words[n] if n < len(words) else str(n)
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
     for p in pages():
