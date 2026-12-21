@@ -244,12 +244,22 @@ VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "fai
            "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way")}
 
 
-def verdict_summary(items):
-    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not run'."""
-    n = {}
+# every verdict counts as passed, failed or not tested (the overview and the summaries have no other bucket)
+BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "superseded": "fail", "experimental": "fail",
+          "not tested": "untested", "under way": "untested"}
+
+
+def buckets(items):
+    n = {"pass": 0, "fail": 0, "untested": 0}
     for it in items:
-        n[it["verdict"]] = n.get(it["verdict"], 0) + 1
-    parts = [f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check').replace('criteria', 'criterion')}" for v in VERDICT if v in n]
+        n[BUCKET[it["verdict"]]] += 1
+    return n
+
+
+def verdict_summary(items):
+    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not tested'."""
+    n = buckets(items)
+    parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} not tested"] if n["untested"] else [])
     return f'<p class="verdicts"><strong>{len(items)} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
 
 
@@ -300,8 +310,10 @@ def pill(word, facts=None, since=None):
 
 
 def area_status(n):
-    """An area's overall word from its verdict counts: all passed; a mix of passed and failed is 'Partially'."""
-    p, f = n.get("pass", 0), n.get("fail", 0)
+    """An area's overall word: Passed only when every check passed; a mix of passed and failed is Partially passed."""
+    p, f, u = n["pass"], n["fail"], n["untested"]
+    if p and not f and not u:
+        return "Passed"
     if f and p:
         return "Partially passed"
     if f:
@@ -310,30 +322,24 @@ def area_status(n):
 
 
 def verification_counts(facts):
-    """Overview: per area, the number of checks and how they came out (from the same verdicts as the area tables)."""
+    """Overview: per area, the number of checks: passed, failed, not tested (from the same verdicts as the area tables)."""
     d = load("verification.json")
-    pages = {"benchmarks": "verification/spacetime-benchmarks.html", "blackholes": "verification/black-holes.html", "stars": "verification/neutron-stars.html",
-             "harmonic": "verification/harmonic-excision.html", "fields": "verification/fundamental-fields.html",
-             "beyond-gr": "verification/beyond-gr.html", "cosmology": "verification/cosmology.html", "waves": "verification/waves.html"}
-    areas = []
+    rows, tot = "", {"all": 0, "pass": 0, "fail": 0, "untested": 0}
     for a in d["areas"]:
-        n = {}
-        for it in a["items"]:
-            n[it["verdict"]] = n.get(it["verdict"], 0) + 1
-        areas.append((a["title"], pages.get(a["id"], "verification.html"), n))
-    rows, tot = "", {"all": 0, "pass": 0, "fail": 0, "other": 0}
-    for title, page, n in areas:
-        total = sum(n.values()); other = total - n.get("pass", 0) - n.get("fail", 0)
-        others = ", ".join(f"{n[v]} {VERDICT[v][2] if n[v] > 1 else VERDICT[v][2].replace('checks', 'check').replace('criteria', 'criterion')}" for v in VERDICT if v in n and v not in ("pass", "fail"))
-        rows += (f'<tr><td><a href="{page}">{title}</a></td><td>{total}</td><td>{n.get("pass", 0)}</td><td>{n.get("fail", 0)}</td>'
-                 f'<td>{other}{(" <small>(" + others + ")</small>") if others else ""}</td><td>{pill(area_status(n))}</td></tr>\n')
-        tot["all"] += total; tot["pass"] += n.get("pass", 0); tot["fail"] += n.get("fail", 0); tot["other"] += other
+        n = buckets(a["items"])
+        total = len(a["items"])
+        rows += (f'<tr><td><a href="{a.get("page", "verification.html")}">{a["title"]}</a></td><td>{total}</td><td>{n["pass"]}</td>'
+                 f'<td>{n["fail"]}</td><td>{n["untested"]}</td><td>{pill(area_status(n))}</td></tr>\n')
+        tot["all"] += total
+        for k in ("pass", "fail", "untested"):
+            tot[k] += n[k]
     rows += (f'<tr><td><strong>All areas</strong></td><td><strong>{tot["all"]}</strong></td><td><strong>{tot["pass"]}</strong></td>'
-             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["other"]}</strong></td><td></td></tr>\n')
+             f'<td><strong>{tot["fail"]}</strong></td><td><strong>{tot["untested"]}</strong></td><td></td></tr>\n')
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Area</th><th style="width:80px">Checks</th><th style="width:80px">Passed</th>'
-            '<th style="width:80px">Failed</th><th>Other</th><th style="width:120px">Overall</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
-            '<p class="small">Overall: <em>Passed</em> when every judged check passed, <em>Partially passed</em> when some passed and some failed, '
-            '<em>Failed</em> when none passed. Other: plausibility checks, checks without a pass mark fixed beforehand, criteria replaced by a recorded new one, checks not yet tested, and comparisons in stages still under way.</p>')
+            '<th style="width:80px">Failed</th><th style="width:100px">Not tested</th><th style="width:140px">Overall</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>\n"
+            '<p class="small">Overall: <em>Passed</em> only when every check passed; <em>Partially passed</em> when some passed and some failed or are not yet tested; '
+            '<em>Failed</em> when none passed. A criterion replaced after a miss counts as failed. Checks that agree with a published result without a pass mark '
+            'fixed beforehand count as passed and say so in their row.</p>')
 
 
 def verification_status(facts):
