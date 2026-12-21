@@ -253,10 +253,14 @@ def src_link(path, label=None):
     return f'<a href="{GH}{path}">{label or path.rsplit("/", 1)[-1]}</a>'
 
 
-def seconds(s):
-    """A wall time in seconds as written in the records, with hours beside it from an hour on."""
-    n = f"{round(s):,}".replace(",", "&#8239;") + "&nbsp;s"
-    return n + (f' <small>({s / 3600:.1f}&nbsp;h)</small>' if s >= 3600 else "")
+def seconds(s, approx=False):
+    """A wall time as hours, minutes and seconds ('2 h 05 min 03 s'); 'about' when the record gives it only to the minute
+    or the tenth of an hour (then without seconds)."""
+    t = round(s / 60) * 60 if approx else round(s)
+    h, m, sec = t // 3600, t % 3600 // 60, t % 60
+    parts = ([f"{h}&nbsp;h"] if h else []) + ([f"{m:02d}&nbsp;min" if h else f"{m}&nbsp;min"] if h or m else []) + \
+            ([] if approx else [f"{sec:02d}&nbsp;s" if (h or m) else f"{sec}&nbsp;s"])
+    return ("about " if approx else "") + "&nbsp;".join(parts)
 
 
 def run_cells(r):
@@ -266,7 +270,7 @@ def run_cells(r):
     if r.get("wall_text"):
         wall = r["wall_text"] if "under way" in r["wall_text"] else r["wall_text"].replace(" ", "&nbsp;")
     else:
-        wall = seconds(r["wall_s"]) if r.get("wall_s") is not None else "not recorded"
+        wall = seconds(r["wall_s"], r.get("wall_approx", False)) if r.get("wall_s") is not None else "not recorded"
     per = (f'{r["wall_s"] / r["t_sim"]:.3g}&nbsp;s' if r.get("wall_s") and r.get("t_sim") and "under way" not in r.get("wall_text", "")
            else "&mdash;")
     return sim, wall, per
