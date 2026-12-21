@@ -364,7 +364,7 @@ def verification_status(facts):
             '<th scope="col" class="num"><span class="cc-fail"><span class="cc-icon" aria-hidden="true">&#10008;</span></span> Failed</th>'
             '<th scope="col" class="num"><span class="cc-untested"><span class="cc-icon" aria-hidden="true">&#8987;</span></span> Not tested</th>'
             '<th scope="col">Physics areas</th></tr></thead>\n<tbody>\n'
-            f'<tr><td>{pill(area_status(n))}</td><td class="num"><strong>{total}</strong></td>'
+            f'<tr><td>{pill(area_status(n))}</td><td class="num"><strong>{total}</strong><br><small aria-hidden="true">&nbsp;</small></td>'
             f'<td class="num"><strong>{n["pass"]}</strong><br><small>{pct("pass")}</small></td>'
             f'<td class="num"><strong>{n["fail"]}</strong><br><small>{pct("fail")}</small></td>'
             f'<td class="num"><strong>{n["untested"]}</strong><br><small>{pct("untested")}</small></td>'
