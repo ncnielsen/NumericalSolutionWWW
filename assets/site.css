@@ -632,3 +632,27 @@ table.status-summary td.num strong { font-size: 1.5rem; line-height: 1.1; }
 table.status-summary td.num small { opacity: .75; }
 table.status-summary .cc-pass .cc-icon { color: #1a7f37; } table.status-summary .cc-fail .cc-icon { color: #c62828; } table.status-summary .cc-untested .cc-icon { color: #9a6700; }
 table.status-summary td.num strong, table.status-summary td.num small { display: block; }
+
+/* Scalability: evolver x strategy. Wide screens: a table, and the notes folded below it. Narrow ones: only the cards, one line per status */
+.scale-legend { list-style: none; padding: 0; font-size: .92rem; }
+.scale-legend .pill, .scale-line .pill, .scale-wide .pill { white-space: nowrap; }
+table.data.scale-wide { font-size: .78rem; }
+table.data.scale-wide th, table.data.scale-wide td { padding: .4rem .35rem; }
+table.data.scale-wide tbody th { font-weight: 600; background: var(--paper-soft); }
+table.data.scale-wide .pill { font-size: .66rem; padding: .1rem .35rem; letter-spacing: 0; }
+.scale-card { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 .5rem; background: var(--paper-soft); }
+.scale-card > summary { cursor: pointer; padding: .55rem .8rem; }
+.scale-name { font-weight: 700; color: var(--navy-800); }
+.scale-card > ul { margin: 0; padding: .2rem 1rem .7rem 2rem; font-size: .92rem; }
+.scale-line, .scale-more { display: none; }
+@media (max-width: 1100px) {
+  table.data.scale-wide, .scale-wide-only { display: none; }
+  .scale-card > summary { list-style: none; }
+  .scale-card > summary::-webkit-details-marker { display: none; }
+  .scale-name { display: block; margin-bottom: .25rem; }
+  .scale-line { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: .5rem; align-items: baseline; font-size: .88rem; line-height: 1.45; margin-bottom: .2rem; }
+  .scale-line .pill { justify-self: start; }
+  .scale-more { display: block; font-size: .85rem; color: var(--orange-600); }
+  .scale-more::before { content: "\25B8  "; }
+  .scale-card[open] .scale-more::before { content: "\25BE  "; }
+}

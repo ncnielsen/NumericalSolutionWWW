@@ -14,6 +14,9 @@ Single sources:
   data/news.json       news and history (Home: latest three; Roadmap: the history)
   ../tensor/CHANGELOG.md   releases (Software pages)
   ../tensor/gpu/devices.json   supported and tested GPUs (Software pages; every card's Z4c ns per point)
+  ../tensor/context_ai_assisted_development/08_documentation/scaling_matrix.json   which evolver runs at which level of scaling
+                       (Scalability overview) and the work items by version (Roadmap). Another file: SCALING_MATRIX=/path/to/file.
+                       Without the file both stay as they are.
   data/measurements.json   the Measurements pages: per-card numbers beyond devices.json, and one entry per run of the
                        problems Roemer was verified against (the overview's two tables are drawn from the same data)
 
@@ -29,6 +32,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
+
+MATRIX = os.environ.get("SCALING_MATRIX") or os.path.join(CODE, "context_ai_assisted_development", "08_documentation", "scaling_matrix.json")
 
 NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
        "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
@@ -212,29 +217,49 @@ def comparison():
 
 
 def devices():
-    """From gpu/devices.json in the code repository: the GPU support tables, one per category."""
+    """From gpu/devices.json in the code repository: the GPU support tables, one per category; which version's tests each
+    tested card ran, and when, from data/measurements.json ("tested")."""
     rows = json.load(open(os.path.join(CODE, "gpu", "devices.json"), encoding="utf-8"))["devices"]
-    pill = {"tested": ("done", "Tested, computationally equivalent"), "expected": ("wip", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
+    cards = {c["devices"]: c for c in measured_cards()}
+    pill = {"expected": ("todo", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
     cats = [("consumer", "Consumer cards"), ("workstation", "Workstation cards"), ("datacentre", "Data-centre cards"), ("unsupported", "Not supported")]
-    out = []
+    current = [c for c in cards.values() if c["x"]["tested"].get("current")]
+    out = ['<div class="callout">\n<p><strong>What &ldquo;tested&rdquo; means.</strong> Every GPU test that existed then ran on the card, and every result was '
+           'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
+           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests ({c["x"]["tested"]["date"]}). '
+                     'The only card that has run a current suite.</li>\n' for c in current)
+           + '<li><strong>Every other card:</strong> 13 to 20 tests of an early version, on 12 or 13 December 2026. They cover the equations on one grid; '
+           'from 15 tests also a star on one grid; from 19 also refined grids for black holes.</li>\n'
+           '<li><strong>AMD cards:</strong> three models, last run on 12 and 13 December 2026. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
+           'generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology have never run on an AMD card. A new run is '
+           '<a href="roadmap.html#scale-a1">planned for 0.14</a>.</li>\n</ul>\n</div>']
     for key, title in cats:
         rs = [d for d in rows if d.get("category") == key]
         if not rs:
             continue
-        body = "".join(
-            f'<tr><td>{d["vendor"]} {d["devices"]}</td><td>{d["arch"]}</td><td>{d["backend"]}</td><td>{d["os"]}</td>'
-            f'<td><span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span></td>'
-            f'<td style="text-align:right">{d["z4c_ns"] if "z4c_ns" in d else "&mdash;"}</td><td>{d["note"]}</td></tr>\n'
-            for d in rs)
-        out.append(f'<h3>{title}</h3>\n<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Card</th><th>Architecture</th><th>Backend</th>'
-                   '<th>Tested on</th><th>Status</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>")
-    n_tested = sum(1 for d in rows if d["status"] == "tested")
-    out.append(f'<p>{n_tested} models tested: every GPU result computationally equivalent to the processor&rsquo;s. &ldquo;Z4c, ns per point&rdquo; is the '
-               'Einstein right-hand side on a 149&sup3; grid (lower is faster); the code is mostly limited by memory speed, so double-precision '
+        body = ""
+        for d in rs:
+            if d["status"] == "tested":
+                c = cards[d["devices"]]
+                t = c["x"]["tested"]
+                status = (f'<span class="pill {"done" if t.get("current") else "wip"}">Tested{"" if t.get("current") else ", early version"}</span><br>'
+                          f'<small>Roemer {t["code"]}, {t["tests"]}&nbsp;tests, {t.get("date", c["date"]).replace(" ", "&nbsp;")}</small>')
+                note = " ".join(x for x in ("Rented." if c["rented"] else "", c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else "") if x)
+                if t.get("current") and "Windows" in d["os"]:
+                    note += " Under Windows 11: the tests of 11 December 2026."
+            else:
+                status, note = f'<span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span>', d["note"]
+            body += (f'<tr><td>{d["vendor"]} {d["devices"]}</td><td>{status}</td><td>{d["arch"]}</td><td>{d["backend"]}</td><td>{d["os"]}</td>'
+                     f'<td style="text-align:right">{d["z4c_ns"] if "z4c_ns" in d else "&mdash;"}</td><td>{note}</td></tr>\n')
+        out.append(f'<h3>{title}</h3>\n<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Card</th><th>Status, and the version tested</th><th>Architecture</th><th>Backend</th>'
+                   '<th>System</th><th>Z4c, ns per point</th><th>Note</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>")
+    out.append(f'<p>{len(cards)} models tested, {len(cards) - len(current)} of them with an early version. &ldquo;Z4c, ns per point&rdquo; is the '
+               'Einstein right-hand side on a 149&sup3; grid (lower is faster), measured on the date of the test; the code is mostly limited by memory speed, so double-precision '
                'throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
                'Per-card results: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a>; '
                'every card&rsquo;s measurements with their records, from the same data: <a href="scalability/measurements.html#gpus">Measurements</a>.</p>')
     return "\n".join(out)
+
 
 GH = "https://github.com/ncnielsen/roemer/blob/main/"
 DEVICE = {"gpu": "GPU", "cpu": "CPU", "both": "CPU and GPU"}
@@ -561,6 +586,79 @@ def verification_overview(facts):
             'A criterion replaced by a new one on record is not counted; the replaced criterion and its result stay on the area&rsquo;s page.</p>')
 
 
+def scaling_matrix():
+    """scaling_matrix.json of the code repository; None when it is not there."""
+    if not os.path.exists(MATRIX):
+        return None
+    with open(MATRIX, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# status in the file: (pill, icon, word); the icon is repeated in words, so it is hidden from screen readers
+SCALE = {"works today": ("done", "&#10004;", "Works today"), "planned": ("wip", "&#9719;", "Planned"),
+         "research": ("exp", "?", "Research"), "not useful": ("todo", "&ndash;", "Not useful")}
+SHORT = {"threads": "Processor threads", "gpu_nvidia": "NVIDIA GPU", "gpu_amd": "AMD GPU", "out_of_core": "Beyond the card&rsquo;s memory",
+         "cluster": "Many runs on a cluster", "multi_gpu": "Several GPUs", "multi_machine": "Several machines"}
+
+
+def scale_id(item):
+    return "scale-" + re.sub(r"[^a-z0-9]+", "-", item.lower())
+
+
+def scaling_table(m):
+    """Scalability overview: a table on wide screens, one foldable card per evolver everywhere. On a phone the card shows
+    one line per status; the notes open on tap (details, no script)."""
+    keys = [s["key"] for s in m["strategies"]]
+    items = {i["item"]: i for i in m["roadmap"]}
+    esc = lambda t: htmlmod.escape(t, quote=False)
+    def badge(st):
+        c, icon, word = SCALE[st]
+        return f'<span class="pill {c}"><span aria-hidden="true">{icon}</span> {word}</span>'
+    def ref(c, text):
+        return f'<a href="roadmap.html#{scale_id(c["item"])}">{text}</a>' if "item" in c else text
+    body, cards = "", ""
+    for r in m["rows"]:
+        for k in keys:
+            c = r[k]
+            assert c["status"] in SCALE, (r["evolver"], k)
+            assert ("test" in c) == (c["status"] == "works today") and ("item" in c) == (c["status"] in ("planned", "research")), (r["evolver"], k)
+            assert "item" not in c or items[c["item"]]["version"] == c["version"], (r["evolver"], k)
+        when = lambda c: "version open" if c["version"] == "open" else c["version"]
+        body += f'<tr><th scope="row">{esc(r["evolver"])}</th>' + "".join(
+            f'<td>{badge(r[k]["status"])}' + ("<br><small>in part</small>" if r[k].get("partly") else "")
+            + (f'<br><small>{ref(r[k], when(r[k]))}</small>' if "item" in r[k] else "") + "</td>" for k in keys) + "</tr>\n"
+        lines = ""
+        for st in SCALE:
+            ks = [k for k in keys if r[k]["status"] == st]
+            if ks:
+                lines += (f'<span class="scale-line">{badge(st)} <span>' + " &middot; ".join(
+                    SHORT[k] + (" (in part)" if r[k].get("partly") else "") + (f'&nbsp;({ref(r[k], when(r[k]).replace(" ", "&nbsp;"))})' if "item" in r[k] else "") for k in ks) + "</span></span>")
+        notes = "".join(f'<li><strong>{SHORT[k]}:</strong> {esc(r[k]["note"])}</li>\n' for k in keys)
+        cards += (f'<details class="scale-card">\n<summary><span class="scale-name">{esc(r["evolver"])}</span>{lines}<span class="scale-more">Notes</span></summary>\n'
+                  f'<ul>\n{notes}</ul>\n</details>\n')
+    head = "".join(f"<th>{SHORT[k]}</th>" for k in keys)
+    legend = ('<ul class="scale-legend">\n'
+              f'<li>{badge("works today")} A test shows it.</li>\n<li>{badge("planned")} Work with a version on the roadmap.</li>\n'
+              f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
+    return (legend + '<table class="data scale-wide">\n<thead><tr><th>What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
+            '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
+            '<p class="small">Versions are preliminary. On AMD cards the software last ran on 12 and 13 December 2026, so '
+            'nearly every row waits for <a href="roadmap.html#scale-a1">a new run</a>.</p>')
+
+
+def scaling_roadmap(m):
+    """Roadmap: the scaling work items by version, each with its anchor."""
+    esc = lambda t: htmlmod.escape(t, quote=False)
+    out, seen = "", []
+    for i in m["roadmap"]:
+        if i["version"] not in seen:
+            seen.append(i["version"])
+    for v in seen:
+        out += f'<h3>{"Version open" if v == "open" else v[0].upper() + v[1:]}</h3>\n<ul>\n' + "".join(
+            f'<li id="{scale_id(i["item"])}"><strong>{esc(i["title"])}.</strong> {esc(i["roadmap"])}</li>\n' for i in m["roadmap"] if i["version"] == v) + "</ul>\n"
+    return out.rstrip("\n")
+
+
 def render(name, prefix, facts):
     steps, news = load("roadmap.json"), load("news.json")
     if name == "head":
@@ -664,6 +762,9 @@ def render(name, prefix, facts):
         return comparison()
     if name == "devices":
         return devices()
+    if name in ("scaling_table", "scaling_roadmap"):
+        m = scaling_matrix()
+        return None if m is None else (scaling_table if name == "scaling_table" else scaling_roadmap)(m)
     if name == "measurements_gpus":
         return measurements_gpus()
     if name == "measurements_runs":
@@ -691,6 +792,8 @@ def build(check=False):
     facts["research_count"] = words[n] if n < len(words) else str(n)
     n = sum(1 for a in load("verification.json")["areas"] for it in a["items"] if it.get("paper"))  # comparisons with published papers
     facts["comparisons_count"] = words[n] if n < len(words) else str(n)
+    if not os.path.exists(MATRIX):
+        print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
     for p in pages():
@@ -709,6 +812,8 @@ def build(check=False):
 
         def gen(m):
             body = render(m.group(1), prefix, facts)
+            if body is None:  # its source is not there: the committed text stays
+                return m.group(0)
             body = re.sub(r"\{\{(\w+)\}\}", lambda x: str(facts[x.group(1)]), body)
             # links inside data entries are written relative to the site root
             if prefix and m.group(1) not in ("head",):

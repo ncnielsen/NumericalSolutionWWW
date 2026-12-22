@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=793ef799a9">
+	<link rel="stylesheet" href="assets/site.css?v=20baaeac2d">
 <!-- /gen:head -->
 </head>
 <body>
@@ -39,7 +39,7 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#versions">Coming next</a></li><li><a href="#released">Released</a></li><li><a href="#history">History</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#versions">Coming next</a></li><li><a href="#scaling">Scaling, step by step</a></li><li><a href="#released">Released</a></li><li><a href="#history">History</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="versions">Coming next</h2>
 <p>The version under way and those planned: what each adds, the milestones it reaches (a milestone that spans several versions is listed with each), and the research projects and reproductions that show what it can do. The planned versions are preliminary, not a promise. Their content and order stay open until they are released, and the research projects and reproductions may change as results come in. The released versions are <a href="#released">below</a>. The item numbers refer to the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">work log</a>, which has the steps behind this table one by one.</p>
@@ -55,6 +55,44 @@
 </table>
 </div>
 <!-- /gen:versions_plan -->
+
+<h2 id="scaling">Scaling, step by step</h2>
+<p>The work that brings each computation to more cards and machines. Which of them does what today: <a href="scalability.html#what">What scales how</a>. The versions are preliminary.</p>
+<!-- gen:scaling_roadmap -->
+<h3>0.14</h3>
+<ul>
+<li id="scale-a1"><strong>AMD cards checked again.</strong> Run every GPU test on an AMD card again, and list per card what passed and when.</li>
+<li id="scale-a2"><strong>Initial data in a fixed order.</strong> Make the general black-hole and star solver give the same last digit on any number of threads.</li>
+<li id="scale-a3"><strong>Missing equality tests.</strong> Compare the remaining run files between processor and card, and between one and many threads.</li>
+<li id="scale-a4"><strong>Your own matter on refined grids on the card.</strong> Let a matter model you wrote run on refined grids on the card, and refuse an unknown one by name.</li>
+</ul>
+<h3>0.15</h3>
+<ul>
+<li id="scale-v1"><strong>Black holes on several GPUs.</strong> Cut one black-hole run into blocks spread over the cards of one machine, with the same results as on one card.</li>
+<li id="scale-v2"><strong>Boson stars, Proca stars and light on several GPUs.</strong> Use the same blocks for black-hole runs that carry extra fields.</li>
+</ul>
+<h3>1.0</h3>
+<ul>
+<li id="scale-f1-f3"><strong>Neutron stars on several GPUs.</strong> Spread stars on refined grids over several cards, with mass conserved exactly as on one card.</li>
+<li id="scale-f4"><strong>Magnetic fields on several GPUs.</strong> Carry the magnetic field across the blocks without creating magnetic charge.</li>
+<li id="scale-f5"><strong>Neutrinos on several GPUs.</strong> Carry neutrino cooling and transport across the blocks.</li>
+<li id="scale-f6"><strong>Balanced work for stars.</strong> Measure how uneven the work inside stars is, and share it out evenly among the cards.</li>
+<li id="scale-c1"><strong>Cosmology on several GPUs.</strong> Spread a periodic universe over several cards, so that the papers' 512³ grid fits ordinary ones.</li>
+<li id="scale-o1"><strong>Grids larger than the card, block by block.</strong> Measure whether streaming blocks through the card costs at most twice the time; if so, offer it for every refined grid.</li>
+</ul>
+<h3>After 1.0</h3>
+<ul>
+<li id="scale-g1"><strong>Excised black holes on several GPUs.</strong> Bring generalized harmonic, scalar–Gauss–Bonnet and superradiance runs to several cards, once moving holes work.</li>
+<li id="scale-m1"><strong>One run on several machines.</strong> Test on a slowed-down link whether a fast network can keep up; build it only if two machines are at least 1.6 times as fast as one.</li>
+</ul>
+<h3>Version open</h3>
+<ul>
+<li id="scale-d1"><strong>Disk as a third level of memory.</strong> Keep the coarsest grids on disk, only if a planned run outgrows the machine's memory.</li>
+<li id="scale-h1"><strong>Horizon search and waves on the card.</strong> Move these measurements to the card if they take more than 15 % of a run on four cards.</li>
+<li id="scale-i1"><strong>General initial data on the card.</strong> Solve black-hole and star data on the card if the solve takes more than 10 % of its run.</li>
+<li id="scale-e1"><strong>Expanding exterior on the card.</strong> Port the experimental expanding-universe boundary once it is shown to be useful.</li>
+</ul>
+<!-- /gen:scaling_roadmap -->
 
 <h2 id="released">Released</h2>
 <details class="fold">
