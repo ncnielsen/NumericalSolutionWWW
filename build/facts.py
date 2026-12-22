@@ -29,6 +29,12 @@ if "--tests" in sys.argv:
         out = subprocess.run(["cargo", "test", "-q", "--release", "-p", crate, "--", "--list"], cwd=CODE, capture_output=True, text=True).stdout
         facts[key] = sum(1 for line in out.splitlines() if line.endswith(": test"))
     facts["tests_total"] = sum(facts[k] for k in CRATES)
+# from 0.13 on the total is the release record's: every test of the processor suite, the ignored ones included (all crates but the Python module)
+record = os.path.join(CODE, "benchmarks", "release_records", facts["version"] + ".json")
+if os.path.exists(record):
+    suite = next((s for s in json.load(open(record, encoding="utf-8"))["suites"] if s["name"] == "Processor suite"), None)
+    if suite:
+        facts["tests_total"] = suite["passed"] + suite["failed"] + suite["ignored"]
 
 # Software statistics of the latest release, read from its tag (no build): per published crate the tests (#[test]
 # functions) and the lines in three categories. Source code: non-blank, non-comment lines of Rust and of the CUDA/HIP

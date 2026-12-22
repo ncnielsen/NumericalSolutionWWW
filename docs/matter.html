@@ -32,20 +32,20 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 7 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 7 of 29</div>
 		<h1>Your own matter</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
 		<div class="content prose guide">
 <p>If you want to put a kind of matter into spacetime that the software doesn’t have yet, you can write it
 yourself. Gravity sees matter only through its stress-energy in
 the 3+1 split: ρ, S_i, S_ij and S. So a matter model provides that, plus its own evolution equations on the
 curved slice.</p>
 <p>A massless scalar field is built in: <code>numerical_relativity::spacetime::matter::ScalarField</code> (CPU) with
-its CUDA in <code>numerical_relativity_gpu::SCALAR_FIELD_CUDA</code> (GPU, bit for bit), and so is a complex scalar field with
+its CUDA through <code>numerical_relativity_gpu::GpuMatter::cuda_source</code> (GPU, computationally equivalent, identical to the last bit), and so is a complex scalar field with
 a potential, the matter of boson stars (<code>numerical_relativity::fields::complex_scalar</code>, see <a href="boson-stars.html">Boson stars</a>),
 and a complex massive vector field, the matter of Proca stars (<code>numerical_relativity::fields::proca</code>, see
 <a href="proca-stars.html">Proca stars</a>).
@@ -109,11 +109,14 @@ let (max_diff, scale) = verify_matter(&amp;ScalarField, &amp;grid, &amp;params, 
 assert!(max_diff &lt;= 1e-12 * scale);
 </code></pre>
 <p>Kernels are compiled without fused multiply-add. That means if your CUDA performs the same operations
-in the same order as your Rust, CPU and GPU agree bit for bit, as they do for the built-in
+in the same order as your Rust, CPU and GPU are computationally equivalent, as they are for the built-in
 Maxwell and for the repository’s scalar-field test (GPU test GP13). So write the physics in
 both languages, and let <code>verify_matter</code> keep them in step.</p>
 <p>The GPU part is optional: a model without <code>GpuMatter</code> runs on the CPU. A GPU evolver refuses it when the
-simulation is built, never mid-run, so you won’t lose a run to it.</p>
+simulation is built, never mid-run, so you won’t lose a run to it. There is one exception: the check counts the fields, so a
+model with exactly six fields is taken for Maxwell and gets Maxwell’s physics without a message. Run such a model on the
+processor, or pass its <code>GpuMatter</code> to the evolver. On refinement trees the GPU knows the built-in models only, so there
+a six-field model belongs on the processor.</p>
 		</div>
 	</div>
 </div>

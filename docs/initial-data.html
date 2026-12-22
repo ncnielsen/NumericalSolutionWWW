@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 17 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 17 of 29</div>
 		<h1>Initial data: the extended conformal thin sandwich</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html" aria-current="page">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#discretisation-and-solver">Discretisation and solver</a></li><li><a href="#black-holes-punctures">Black holes: punctures</a></li><li><a href="#matter">Matter</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#from-the-library">From the library</a></li><li><a href="#checks">Checks</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html" aria-current="page">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#discretisation-and-solver">Discretisation and solver</a></li><li><a href="#black-holes-punctures">Black holes: punctures</a></li><li><a href="#matter">Matter</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#from-the-library">From the library</a></li><li><a href="#checks">Checks</a></li></ol></aside>
 		<div class="content prose guide">
 <p><code>numerical_relativity::initial_data::xcts</code> solves the constraint equations in the extended conformal thin-sandwich (XCTS)
 formulation (Pfeiffer &amp; York 2003). You give the free data and the objects; the solver returns the conformal
@@ -147,32 +147,12 @@ g.fill_from_adm(sol.adm(None)); // None: the XCTS lapse and shift
 </code></pre>
 <p>General free data are functions of position: <code>conformal_metric</code>, <code>conformal_metric_dot</code>, <code>mean_curvature</code>,
 <code>mean_curvature_dot</code> and <code>matter</code>. <code>XctsGrid</code> takes optional boundary values, an initial guess, and points held
-at given values (an excised region with known data, as in the tests below).</p>
+at given values (an excised region with known data).</p>
 <h2 id="checks"><a class="header" href="#checks">Checks</a></h2>
-<p>These tests run with the suite (<code>cargo test -p numerical-relativity xcts</code>). Orders are between the two
-resolutions; errors are maxima over the solved points.</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Test</th><th>Free data</th><th>Result</th></tr>
-</thead>
-<tbody>
-<tr><td>Schwarzschild, isotropic</td><td>flat, K = 0; r &lt; M and the outer layers exact</td><td>ψ: 1.9e-4 → 4.6e-6, α: 1.7e-4 → 4.3e-6 (h = 0.25 → 0.125), order 5.4</td></tr>
-<tr><td>Schwarzschild, Kerr–Schild</td><td>γ̄ = δ + 2H l l, K of Kerr–Schild, ū = 0; r &lt; 2M and the outer layers exact</td><td>ψ, α, β reproduced (ψ = 1, β ≠ 0): 1.4e-5, 2.9e-5, 3.7e-5 → 1.9e-6, 3.4e-6, 5.1e-6 (h = 0.25 → 0.156), orders 4.3, 4.6, 4.2</td></tr>
-<tr><td>TOV star (K = 100, Γ = 2, ρ_c = 1.28e-3)</td><td>flat, K = 0, the star’s ρ and S</td><td>ψ: 5.3e-6 → 6.0e-7, α: 8.2e-6 → 9.3e-7 (h = 0.5 → 0.25), order 3.1. The density has a kink at the surface. With far-field boundary values instead of exact ones: 1.4e-6, 1.8e-6, order 2.7–2.9</td></tr>
-<tr><td>Spinning puncture (m = 1, S = 0.2)</td><td>flat, K = 0</td><td>u equals the Bowen–York solve with the same boundary values to 1e-14. Angular-momentum flux 0.200000 at r = 3 and 6, Komar J_z 0.20000. H: 6.0e-5 → 3.6e-6, M: 1.7e-5 → 1.1e-6 in the shell 2 &lt; r &lt; 5 (h = 1/3 → 1/6), orders 4.0, 4.0. Lapse positive, 0 at the puncture</td></tr>
-<tr><td>Binary, corotating (m = 0.5 at ±2.5, P = ±0.1, one spin 0.05, Ω = 0.05)</td><td>flat, K = 0</td><td>Momentum flux around hole 1 0.100000 (its P); J_z total 0.550000 as input;</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>Two more tests go through run files:</p>
-<ul>
-<li><strong>Black holes on three refined levels:</strong> χ and Ã_ij equal those of <code>kind = "punctures"</code> on every level to the
-difference of the coarsest level’s far-field sums (≤ 4e-5 on a small 25³ grid). The lapse lies between 0.24
-and 0.94, and the shift is Ω × r to 1e-15.</li>
-<li><strong>A star from <code>kind = "xcts"</code>:</strong> χ and α equal the TOV solution’s to 2e-5 at h = 0.5, and the star stays in
-equilibrium over a short run.</li>
-</ul>
+<p>The solver is checked against exact solutions (Schwarzschild in isotropic and Kerr–Schild coordinates, a TOV star) and
+against the Bowen–York solve, and through run files (<code>cargo test --release -p numerical-relativity xcts</code>). In these tests
+the Hamiltonian and momentum constraints fall at fourth order in shells away from the punctures; a star’s surface,
+where the density has a kink, lowers the order (3.1 for the TOV star).</p>
 		</div>
 	</div>
 </div>

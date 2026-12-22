@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 27 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 27 of 29</div>
 		<h1>Hyperboloidal slices (experimental)</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html" aria-current="page">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html" aria-current="page">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></aside>
 		<div class="content prose guide">
 <blockquote>
 <p><strong>Experimental.</strong> A minimal piece: a test field in flat spacetime, in spherical symmetry,
@@ -61,10 +61,8 @@ let mut w = HyperboloidalWave::from_exact(200, 0.0, &amp;f, &amp;df);   // ψ = 
 for _ in 0..2000 { w.step(1e-3); }       // to τ = 2, when the pulse crosses 𝓘⁺
 println!("ψ at scri at τ = {}: {} (exact {})", w.tau, w.at_scri(), f(w.tau));
 </code></pre>
-<p><strong>Tested</strong> (<code>spacetime::hyperboloidal::tests</code>): every ψ = f(t − r) − f(t + r) solves the equation, and at 𝓘⁺
-ψ = f(τ). An ingoing Gaussian runs through the centre and out to 𝓘⁺. The largest error at 𝓘⁺ over τ in [0, 6] is
-1.15·10⁻⁴, 7.29·10⁻⁶ and 4.57·10⁻⁷ with 100, 200 and 400 intervals: orders 3.98 and 4.00. After the wave has left,
-nothing remains or grows, to τ = 60.</p>
+<p><strong>Verification</strong> (<code>spacetime::hyperboloidal::tests</code>): against the exact outgoing wave, no paper; it converges at
+fourth order at 𝓘⁺ (<a href="https://numericalsolution.com/verification/waves.html">Waves and null infinity</a>).</p>
 <p><strong>Not done:</strong> l &gt; 0, black-hole backgrounds, three dimensions, the GPU, and coupling to the Einstein equations, which
 need hyperboloidal slices with moving excision.</p>
 		</div>
@@ -74,7 +72,7 @@ need hyperboloidal slices with moving excision.</p>
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="null-infinity.html"><small>&larr; Previous</small>Waveforms at null infinity: Cauchy-characteristic extraction</a>
-	<a class="next" href="validation.html"><small>Next &rarr;</small>What the tests guarantee</a>
+	<a class="next" href="validation.html"><small>Next &rarr;</small>Running the tests</a>
 </nav>
 
 <footer class="site-footer">

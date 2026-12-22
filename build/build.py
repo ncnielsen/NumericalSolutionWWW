@@ -230,7 +230,7 @@ def devices():
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
     out = ['<div class="callout">\n<p><strong>What &ldquo;tested&rdquo; means.</strong> Every GPU test that existed then ran on the card, and every result was '
            'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
-           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests ({c["x"]["tested"]["date"]}). '
+           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests, and {c["x"]["tested"]["golden"]} golden runs ({c["x"]["tested"]["date"]}). '
                      'The only card that has run a current suite.</li>\n' for c in current)
            + '<li><strong>Every other card:</strong> 13 to 20 tests of an early version, on 12 or 13 December 2026. They cover the equations on one grid; '
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes.</li>\n'
@@ -247,7 +247,7 @@ def devices():
                 c = cards[d["devices"]]
                 t = c["x"]["tested"]
                 status = (f'<span class="pill {"done" if t.get("current") else "wip"}">Tested{"" if t.get("current") else ", early version"}</span><br>'
-                          f'<small>Roemer {t["code"]}, {t["tests"]}&nbsp;tests, {t.get("date", c["date"]).replace(" ", "&nbsp;")}</small>')
+                          f'<small>Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;golden runs" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}</small>')
                 note = " ".join(x for x in ("Rented." if c["rented"] else "", c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else "") if x)
                 if t.get("current") and "Windows" in d["os"]:
                     note += " Under Windows 11: the tests of 11 December 2026."
@@ -350,12 +350,33 @@ def measurements_gpus():
             f'{src_link("gpu/devices.json", "gpu/devices.json")}, the same source as the table of supported GPUs; the rest from the record linked in each row.</p>')
 
 
+def measurement_runs(d):
+    """The runs of data/measurements.json, and after them the release integration test's of every release from 0.13 on, from its test
+    record (the case's time, with its measurements); the newest one's R1 binary is then the run the overview shows."""
+    runs, new = list(d["runs"]), []
+    for v, rec in sorted((release_records() or {}).items(), key=lambda x: [int(n) for n in x[0].split(".")]):
+        if [int(n) for n in v.split(".")] < [0, 13]:
+            continue
+        test = next((s for s in rec["suites"] if s.get("cases")), None)
+        for c in test["cases"] if test else []:
+            name, grid, t, unit = CASE_RUNS[c["name"]]
+            new.append({"problem": "release", "run": f"{v}: {name}", "hardware": test["hardware"].get("card", "card not named in the log").replace("NVIDIA GeForce ", "") + " (own)",
+                        "device": "gpu", "level": "Hardware acceleration", "grid": grid, "t_sim": t, "t_unit": unit, **({"sim_text": "to t = 2&pi;"} if c["name"] == "sigw" else {}),
+                        "wall_s": c["wall_time_s"], "cost": "none (own card)", "date": "release of " + re.sub(r"(\w{3})\w*( \d{4})", r"\1\2", day(rec["released"])),
+                        "source": f"benchmarks/release_records/{v}.json", "where": f"test record {v}", "note": "with the measurements on its output"})
+    if new:
+        runs = [{k: x for k, x in r.items() if k != "main"} if r["problem"] == "release" else r for r in runs]
+        next(r for r in reversed(new) if "R1 binary" in r["run"])["main"] = True
+    return runs + new
+
+
 def measurements_runs():
     """Measurements page: one row per run of the problems Roemer was verified against (data/measurements.json)."""
     d = load("measurements.json")
+    runs = measurement_runs(d)
     body = ""
     for p in d["problems"]:
-        rs = [r for r in d["runs"] if r["problem"] == p["id"]]
+        rs = [r for r in runs if r["problem"] == p["id"]]
         assert rs, p["id"]
         body += (f'<tr class="group" id="run-{p["id"]}"><td colspan="10">{p["name"]} <span style="font-weight:400">&mdash; {p["paper"]} &middot; '
                  f'<a href="{p["page"]}">the comparison</a></span></td></tr>\n')
@@ -365,7 +386,7 @@ def measurements_runs():
             body += (f'<tr><td>{r["run"]}{note}</td><td><strong>{DEVICE[r["device"]]}:</strong> {r["hardware"]}</td><td>{r["level"]}</td>'
                      f'<td>{r.get("grid") or "not recorded"}</td><td>{sim}</td><td class="r">{wall}</td><td class="r">{per}</td>'
                      f'<td>{r["cost"]}</td><td>{r["date"]}</td><td>{src_link(r["source"], r.get("where"))}</td></tr>\n')
-    n = len(d["runs"])
+    n = len(runs)
     return ('<div class="table-responsive">\n<table class="data compact">\n<thead><tr><th>Run</th><th>Hardware</th><th>Scaling level</th>'
             '<th>Grid</th><th>Simulated time</th><th class="r">Wall time</th><th class="r">Seconds per unit of simulated time</th>'
             '<th>Cost</th><th>Date</th><th>Source</th></tr></thead>\n<tbody>\n' + body
@@ -380,16 +401,17 @@ def measurements_runs():
 def measurements_overview_problems():
     """Overview: one row per problem, its main run (data/measurements.json, "main": true)."""
     d = load("measurements.json")
+    runs = measurement_runs(d)
     body = ""
     for p in d["problems"]:
-        r = next(r for r in d["runs"] if r["problem"] == p["id"] and r.get("main"))
+        r = next(r for r in runs if r["problem"] == p["id"] and r.get("main"))
         _, wall, _ = run_cells(r)
         body += (f'<tr><td><a href="scalability/measurements.html#run-{p["id"]}">{p["name"]}</a><br><small>{p["paper"]}</small></td>'
                  f'<td>{r["run"]}</td><td>{DEVICE[r["device"]]}, {r["hardware"]}</td><td class="r">{wall}</td></tr>\n')
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Problem</th><th>Run shown</th><th>Hardware</th>'
             '<th class="r">Wall time</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
             f'<p class="small">One run per problem: its finest or main timed run. Every run, with its grid, simulated time, cost and record: '
-            f'<a href="scalability/measurements.html#runs">Measurements</a> ({len(d["runs"])} runs).</p>')
+            f'<a href="scalability/measurements.html#runs">Measurements</a> ({len(runs)} runs).</p>')
 
 
 def measurements_overview_gpus():
@@ -668,7 +690,13 @@ SUITES = ["Processor suite", "GPU suite, emulated", "GPU suite on the card", "Go
           "Python packages"]
 # the integration test's simulations and quantities in words (benchmarks/regression/reference.toml); a name not listed is shown as it is
 CASES = {"r1": "Black-hole binary R1 through merger", "star": "Collapse of the unstable neutron star", "headon": "Head-on collision of two black holes",
-         "sgb": "Scalar&ndash;Gauss&ndash;Bonnet gravity", "sigw": "Scalar-induced gravitational waves"}
+         "sgb": "A black hole in scalar&ndash;Gauss&ndash;Bonnet gravity", "sigw": "Scalar-induced gravitational waves in an expanding universe"}
+# the integration test's runs for the Measurements page, from 0.13 on taken from the release records (measurement_runs)
+CASE_RUNS = {"r1": ("R1 binary with two worldtubes, binary_r1_cce_long.toml (M/32)", "7 levels, finest M/32; 2.67 M points", 320, "M"),
+             "star": ("unstable star, collapse_vm001_h025_box12.toml", "97&sup3;, spacing 0.25", 80, "M&#8857;"),
+             "headon": ("head-on, head_on_gpu.toml", "4 levels of 65&sup3;", 20, "M"),
+             "sgb": ("scalar&ndash;Gauss&ndash;Bonnet hole, er2021_fig2_a0_h010.toml", "spacing 0.1M near the hole", 100, "M"),
+             "sigw": ("scalar-induced waves, sigw_n256_a1e-3_seed2.toml", "256&sup3;, periodic", 6.283185307179586, "")}
 QUANTITIES = {
     "r1.chi": "Final black hole, dimensionless spin", "r1.M_H": "Final black hole, mass", "r1.J_akv": "Final black hole, angular momentum",
     "r1.psi4_22_peak_r40": "Time of the peak of &Psi;<sub>4</sub> (l = m = 2) at r = 40", "r1.E_rad": "Radiated energy",
@@ -677,7 +705,15 @@ QUANTITIES = {
     "star.rest_mass_outside_t61": "Rest mass outside the horizon at t = 61", "star.rho_c_t20": "Central density at t = 20",
     "star.rho_c_t40": "Central density at t = 40", "star.rho_c_t50": "Central density at t = 50", "star.run_ends_at": "Time at which the run ends",
     "headon.common_horizon_from": "Common horizon found from time", "headon.M_irr_final": "Final black hole, irreducible mass",
-    "headon.E_rad_r10": "Radiated energy at r = 10"}
+    "headon.E_rad_r10": "Radiated energy at r = 10",
+    **{f"r1.cce_r{r}_{k}": f"{t}, worldtube r = {r}" for r in (30, 50) for k, t in (
+         ("news_vs_extcce0001", "News at null infinity: mismatch with the catalogue"), ("memory_vs_extcce0001", "Memory&rsquo;s growth, ours &divide; the catalogue&rsquo;s"),
+         ("news22_peak", "Peak of the news (l = m = 2)"), ("news22_peak_time", "Time of the news&rsquo; peak"), ("dh20", "Growth of the memory mode h<sub>20</sub>"))},
+    "sgb.phi_vs_er2021": "Scalar field on the horizon at t = 100, against the paper", "sgb.phi_t100": "Scalar field on the horizon at t = 100, our recorded value",
+    "sgb.phi_peak": "Largest scalar field on the horizon", "sgb.mass_t100": "Horizon&rsquo;s mass at t = 100", "sgb.run_ends_at": "Last horizon measurement at time",
+    "sigw.peak_shell_vs_ning2026": "Where the spectrum peaks (k/k<sub>&#8902;</sub>), against the paper", "sigw.peak_vs_ning2026": "Peak of the spectrum, against the paper",
+    "sigw.peak": "Peak of the spectrum, our recorded value", "sigw.omega_k10": "Spectrum at long waves (shell 10)", "sigw.omega_k40": "Spectrum at short waves (shell 40)",
+    "sigw.a_V_end": "Scale factor at the end"}
 
 
 def released_versions():

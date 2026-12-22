@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 12 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 12 of 29</div>
 		<h1>Design</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li></ol></aside>
 		<div class="content prose guide">
 <p>You don’t need this chapter to run simulations, but if you want to know how the software is built and why
 it’s built that way, read on. It covers the mathematics at its core, the numerical methods, how the crates
@@ -98,7 +98,8 @@ domain and by fixed-frequency integration;</li>
 numerical-relativity-gpu       GPU backend, CUDA and HIP (kernels compiled at run time), out-of-core
 numerical-relativity-cluster   `roemer cluster`: many run files across machines (a coordinator and workers over SSH)
 numerical-relativity           grids, Z4c, matter, initial data, measurements, Simulation
-studies/&lt;name&gt;                 studies, each its own crate on top of the software (an Extension if it has its own run files)
+research/&lt;name&gt;                research projects, each its own crate on top of the software (an Extension if it has its own run files)
+verification/&lt;name&gt;            reproductions of published papers (run files, results, tools)
 </code></pre>
 <p>Inside, the central idea is that a simulation is an <strong>Evolver</strong> (a system on a backend: CPU or GPU, in-core or out-of-core,
 Z4c or the linear code) advanced in time, with <strong>Observers</strong> measuring it and checkpoints that
@@ -109,13 +110,13 @@ make it resumable. See <a href="library.html">Using the library</a>.</p>
 <li><strong>Language:</strong> Rust and plain 64-bit arithmetic throughout.</li>
 <li><strong>Hot loops:</strong> no memory allocation per grid point. Flat arrays and per-thread scratch buffers,
 parallelised over all cores with Rayon.</li>
-<li><strong>Every GPU path has a processor twin:</strong> the GPU code must equal the CPU code bit for bit, and the tests compare
+<li><strong>Every GPU path has a processor twin:</strong> the GPU code must be computationally equivalent (identical to the last bit) to the CPU code, and the tests compare
 them.</li>
 <li><strong>Test first:</strong> a feature is done when its test passes, including the measured convergence
 order.</li>
 <li><strong>Precision at small amplitudes:</strong> store deviations from flat space where possible.</li>
-<li><strong>Studies never change the software:</strong> changes to the software pass the full test suite and a
-bit-for-bit regression check.</li>
+<li><strong>Research and reproductions never change the software:</strong> changes to the software pass the full test suite and a
+regression check of computational equivalence.</li>
 <li><strong>Openness:</strong> dual-licensed MIT OR Apache-2.0, developed in the open.</li>
 </ul>
 		</div>

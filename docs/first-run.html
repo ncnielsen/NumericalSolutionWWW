@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 2 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 2 of 29</div>
 		<h1>Your first run</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The quickest way to get a feel for the software is to run something real. Here you’ll evolve a neutron
 star, a relativistic fluid coupled to Einstein’s equations, at a coarse resolution on the CPU. It takes
@@ -88,7 +88,7 @@ goes, progress lines report the time and the wall-clock time.</p>
 continues from the last checkpoint (written every 15 minutes by default). A run whose output says it completed,
 made from the same run file, is skipped with a message; <code>roemer run --rerun</code> computes it again and replaces its
 output.
-A resumed run gives the same result as an uninterrupted one, to the last bit.</p>
+A resumed run gives a result computationally equivalent (identical to the last bit) to an uninterrupted one’s.</p>
 <h2 id="4-the-results"><a class="header" href="#4-the-results">4. The results</a></h2>
 <p>Everything ends up in <code>results/first.h5</code>, a single HDF5 file: a group per observer with one dataset per
 column, and the run file, the program version and the git commit as attributes. You can read it with any
@@ -111,7 +111,7 @@ oscillation frequencies against the published ones, and the columns are explaine
 <pre><code class="language-toml">[device]
 kind = "gpu"
 </code></pre>
-<p>The results are the same to the last bit, and the run is about 40 times faster than eight processor
+<p>The results are computationally equivalent, and the run is about 40 times faster than eight processor
 threads on an RTX 4090. The same key runs black holes with mesh refinement on the GPU (see
 <a href="black-holes.html">Black holes and mesh refinement</a>).</p>
 <p>You may come across run files with <code>format = 1</code>.</p>

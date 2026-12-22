@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 3 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 3 of 29</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#run-files-without-a-format-line">Run files without a format line</a></li><li><a href="#format-3">Format 3</a></li><li><a href="#from-format-2">From format 2</a></li><li><a href="#format-versions">Format versions</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#run-files-without-a-format-line">Run files without a format line</a></li><li><a href="#format-3">Format 3</a></li><li><a href="#from-format-2">From format 2</a></li><li><a href="#format-versions">Format versions</a></li></ol></aside>
 		<div class="content prose guide">
 <p>This is the chapter you’ll keep coming back to. A run file is a short TOML file that tells <code>roemer</code> what to
 set up, how to evolve it and what to measure. This chapter lists the keys it can contain, with their defaults.</p>
@@ -47,11 +47,11 @@ set up, how to evolve it and what to measure. This chapter lists the keys it can
 levels, black holes, neutron stars, observers, one HDF5 output file); see <a href="#format-3">Format 3</a>
 below. If you’re starting something new, that’s the one you want. Format-2 files are read too, and
 <code>roemer upgrade</code> rewrites them in format 3 (<a href="#from-format-2">From format 2</a>). Format 1 is <strong>frozen</strong>: it keeps working for reproducing the
-study, but gets no new features; new runs use format 3. See <a href="#format-versions">Format versions</a>.</p>
+research project, but gets no new features; new runs use format 3. See <a href="#format-versions">Format versions</a>.</p>
 </blockquote>
 <p>A format 1 run file is TOML with <code>format = 1</code> and five sections. Units: G = c = 1, so lengths and
 times are in the same unit L (for example, L = 1 m). The defaults are the baseline protocol of
-the study, so a file only needs to say what differs from it.</p>
+the research project, so a file only needs to say what differs from it.</p>
 <h2 id="grid"><a class="header" href="#grid"><code>[grid]</code></a></h2>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -116,7 +116,7 @@ the study, so a file only needs to say what differs from it.</p>
 </table></div>
 </div>
 <h2 id="run-files-without-a-format-line"><a class="header" href="#run-files-without-a-format-line">Run files without a <code>format</code> line</a></h2>
-<p>The study’s <code>key = value</code> files (no <code>format</code> line, usually <code>&lt;name&gt;.run</code>) are not read. Version 0.9.1 of the program
+<p>Version 0.9.1 of the program
 converts them to format 1 without loss; install it in a folder of its own, beside the current one:</p>
 <pre><code class="language-sh">roemer-0.9/bin/roemer convert old.run      # writes old.toml
 </code></pre>
@@ -183,9 +183,12 @@ kappa1 = 0.02
 kappa2 = 0.0
 
 [device]                 # where the run is computed; not part of the run's identity: a checkpoint resumes on either
-kind = "cpu"             # or "gpu": the same results bit for bit, through roemer
+kind = "cpu"             # or "gpu": computationally equivalent results, through roemer
 # out_of_core = "auto"   # gpu, stars on refinement trees: work arrays pooled, coarse boxes in host memory if needed
 # memory_budget_gb = 16  # ... planning the tree for this much of the card instead of its free memory less 1 GB
+
+[checkpoint]             # optional; not part of the run's identity either
+keep_last = false        # true: a completed run keeps a checkpoint at t_end, to continue it later (below)
 
 [[observe]]
 kind = "horizon"
@@ -210,7 +213,7 @@ it (<code>every</code>); the table lists each kind’s own keys with their defau
 <tr><td><code>fluid</code></td><td>— (star runs)</td><td>t, rho_c, rho_max, rest_mass, alpha_c (ρ and α at the grid centre; on refined levels from the finest box there, the rest mass summed over all levels)</td></tr>
 <tr><td><code>tracers</code></td><td>(star runs) one of <code>count</code> (tracers placed by rest mass, among cells with ρ &gt; <code>rho_min</code>, default 100 ρ_atm), <code>points</code> with <code>box_min</code> and <code>box_max</code> (a lattice, optionally only where ρ &gt; <code>rho_min</code>) or <code>positions</code> ([[x, y, z], …]); <code>integrate_every</code> (1: every coarse step), <code>unbound</code> (“bernoulli”: −h u_t &gt; 1, or “geodesic”: −u_t &gt; 1)</td><td>series <code>tracers</code>: t, moving, left, excised, unbound, unbound_mass (the count unbound times each tracer’s rest mass, when placed by mass); and one series per tracer, <code>tracers_0001</code>, …: t, x, y, z, rho, eps, vx, vy, vz, minus_u_t, bernoulli, unbound, status (0 moving, 1 left the grid, 2 excised). <a href="fluids.html#tracer-particles">Neutron stars</a> explains them</td></tr>
 <tr><td><code>magnetic</code></td><td>(star runs with <code>[fluid] mhd = true</code>) none</td><td>series <code>magnetic</code>: t, E_mag (½∫ W b² √γ d³x), divB_max and divB_L2 (the discrete ∇·B̃ over the composite grid), B_max (largest √(B_i B^i)). <a href="magnetic-fields.html">Magnetic fields</a></td></tr>
-<tr><td><code>fields</code></td><td><code>fields</code> ([“alpha”, “chi”, “K”, “H”], star runs also “rho”; also Ψ₄ as <code>psi4_re</code>, <code>psi4_im</code>; with <code>[fluid] mhd = true</code> the field as <code>B</code> (B^i), <code>b2</code> (b², twice the magnetic pressure) and <code>divB</code> (the cells’ ∇·B̃), <code>levels</code> (“all”, or a list such as [1, 3]), <code>stride</code> (1: every point), <code>precision</code> (“double” or “single”), <code>plane</code> (none: the volume; “xy”, “xz” or “yz”), <code>plane_at</code> (the grid centre)</td><td>3D data for ParaView and VisIt, or a plane for films: <code>&lt;name&gt;_fields.xmf</code> (XDMF) and one HDF5 file per output in <code>&lt;name&gt;_fields/</code>, every refinement box a block of its own; in <code>&lt;name&gt;.h5</code> the series t, blocks and <code>fields_blocks</code>. Fields, files, how to open them and how to make a film: <a href="outputs.html#3d-output-and-films-the-fields-observer">Output reference</a>; <code>roemer check</code> reports the disk space</td></tr>
+<tr><td><code>fields</code></td><td><code>fields</code> ([“alpha”, “chi”, “K”, “H”], star runs also “rho”; also Ψ₄ as <code>psi4_re</code>, <code>psi4_im</code>; with <code>[fluid] mhd = true</code> the field as <code>B</code> (B^i), <code>b2</code> (b², twice the magnetic pressure) and <code>divB</code> (the cells’ ∇·B̃); boson and Proca stars <code>phi_re</code>, <code>phi_im</code>, <code>abs_phi</code>; scalar–Gauss–Bonnet runs <code>phi</code> and <code>alpha</code> only), <code>levels</code> (“all”, or a list such as [1, 3]), <code>stride</code> (1: every point), <code>precision</code> (“double” or “single”), <code>plane</code> (none: the volume; “xy”, “xz” or “yz”), <code>plane_at</code> (the grid centre)</td><td>3D data for ParaView and VisIt, or a plane for visualisations: <code>&lt;name&gt;_fields.xmf</code> (XDMF) and one HDF5 file per output in <code>&lt;name&gt;_fields/</code>, every refinement box a block of its own; in <code>&lt;name&gt;.h5</code> the series t, blocks and <code>fields_blocks</code>. Fields, files, how to open them and how to make a visualisation: <a href="outputs.html#3d-output-and-visualisations-the-fields-observer">Output reference</a>; <code>roemer check</code> reports the disk space</td></tr>
 <tr><td><code>noether</code></td><td>— (boson-star and Proca-star runs)</td><td>boson stars: t, N (the boson number, the Noether charge of the complex scalar field, summed over all boxes), max_abs_phi (the largest |φ| on the finest level); Proca stars: t, Q (the Noether charge of the Proca field), max_abs_Phi (the largest |Φ|, the scalar potential, on the finest level)</td></tr>
 </tbody>
 </table></div>
@@ -268,7 +271,7 @@ explains them. With <code>[fluid] mhd = true</code> the default of <code>failed_
 mhd = true               # turn the field on (needs tov, stars, lorene or fuka; riemann = "hlle")
 b_max = 1e-4             # the initial field's largest |B| (code units, 8.35e19 G each); or a_b = 1e3 directly;
                          # or e_mag = 1.399e-5, the initial magnetic energy (code units of M_sun c² = 1.787e54 erg:
-                         # Wen et al. 2026's 2.5e49 erg); none of them: B = 0 (the hydrodynamic run, bit for bit)
+                         # Wen et al. 2026's 2.5e49 erg); none of them: B = 0 (computationally equivalent to the hydrodynamic run)
 n_s = 2                  # A_phi = A_b varpi^2 max(P - P_cut, 0)^n_s about each star (default 2)
 p_cut = 0.4              # P_cut as a fraction of the star's central pressure (default 0.04)
 xi = 6.0                 # the generalized Lorenz gauge's damping, 1/length (default 1.5/Δt of the coarsest level)
@@ -365,8 +368,8 @@ are <code>constraints</code>, <code>adm</code>, <code>fluid</code>, <code>horizo
 the atmosphere wherever the lapse is below <code>[fluid] excision_lapse</code> (default 0.2), and wherever its primitive
 variables can’t be recovered. Without this, the fluid near
 the centre of the young black hole sooner or later produces a state faster than light and the run stops a few M
-after the horizon forms. Nothing outside the horizon is touched, and a run in which no horizon appears is the same
-bit for bit as without the excision. The log says when it first acts (“fluid held at the atmosphere where α &lt; 0.2 inside the
+after the horizon forms. Nothing outside the horizon is touched, and a run in which no horizon appears is
+computationally equivalent (identical to the last bit) to one without the excision. The log says when it first acts (“fluid held at the atmosphere where α &lt; 0.2 inside the
 apparent horizon (r &lt; …; …), from t = …”), and the output keeps that line as the attribute <code>fluid_excision</code>. Without
 a <code>horizon</code> observer it never acts. On refined levels the <code>horizon</code> observer searches more often once a collapse is
 under way: with the lapse at its centre below <code>fast_below_lapse</code> (default 0.3; 0 turns this off) the next search
@@ -519,11 +522,11 @@ values where these cover them and are interpolated from their parent elsewhere; 
 changes nothing. With <code>[grid.chains]</code>, the chains are the initial layout and the levels from the chains’ <code>from</code> on are
 rebuilt (<code>criterion = "none"</code> with <code>puncture_points</code> then gives the chains’ boxes again, regridded instead of
 moved); without it, a binary gets boxes around both black holes from the χ criterion alone, merged when they meet.
-<code>[grid.adaptive]</code> excludes <code>follow</code>. Checkpoints store the layout, so a resumed run equals a straight one bit for bit.
+<code>[grid.adaptive]</code> excludes <code>follow</code>. Checkpoints store the layout, so a resumed run is computationally equivalent to a straight one.
 On the GPU the regrid goes through the processor (the state is copied to the processor at every regrid and back
-when the boxes changed); stepping stays on the GPU and the results equal the processor’s bit for bit.</p>
-<p><strong>GPU.</strong> <code>[device] kind = "gpu"</code> runs flat, puncture, neutron-star, XCTS, boson-star, Proca-star, generalized harmonic, scalar–Gauss–Bonnet and cosmological runs on the graphics card, CUDA or HIP (XCTS data are solved on the processor first; XCTS runs have not yet been tried on a GPU).
-Every observer, checkpoint and resume gives the processor’s results to the last bit. An extension’s initial-data
+when the boxes changed); stepping stays on the GPU and the results are computationally equivalent to the processor’s.</p>
+<p><strong>GPU.</strong> <code>[device] kind = "gpu"</code> runs flat, puncture, neutron-star, XCTS, boson-star, Proca-star, generalized harmonic, scalar–Gauss–Bonnet and cosmological runs on the graphics card, CUDA or HIP (XCTS data are solved on the processor first; the golden runs on the card include XCTS black holes, an XCTS star has no test there).
+Every observer, checkpoint and resume gives results computationally equivalent to the processor’s. An extension’s initial-data
 kinds run on the processor unless their entry declares GPU support. For stars on refinement trees, <code>out_of_core = "auto"</code> pools
 the work arrays and lets a tree that is larger than the card keep its coarse boxes in host memory, with the same
 results; <code>memory_budget_gb</code> sets the card’s memory to plan the tree for (see
@@ -573,12 +576,25 @@ may switch it on or off.</p>
 <p>It is rewritten every five minutes and at the end.</p>
 <p><strong>Checkpoints:</strong> a checkpoint is written every 15 minutes to <code>checkpoints/&lt;name&gt;.ckpt</code> in the output
 folder, with the previous one kept as <code>&lt;name&gt;.ckpt.prev</code>; a state that is not finite is never written. Running the
-same command again resumes from it, and the result equals an uninterrupted run bit for bit. A checkpoint written by
+same command again resumes from it, and the result is computationally equivalent to an uninterrupted run. A checkpoint written by
 a different run file is refused, and so is one whose input files changed (a LORENE or FUKA data set of other contents
 at the same path, say): the checkpoint records each input file’s size and SHA-256. The output keeps the program that
 started the run in <code>version</code> and <code>git_commit</code>; each program that resumed it adds its version, commit, the time and
 the run’s time to <code>resumed_by</code>. Once a run has completed, running the same command again skips it (its output says
 <code>completed</code> and holds the same run file); <code>roemer run --rerun</code> computes it again.</p>
+<p>A completed run removes its checkpoints, unless the run file says <code>[checkpoint] keep_last = true</code>: then it keeps one
+checkpoint, of its last step (at <code>t_end</code>), as <code>checkpoints/&lt;name&gt;.ckpt</code>, and removes the earlier ones. Continue it to a
+later time with a run file whose <code>t_end</code> is later, as a branch (below):</p>
+<pre><code class="language-sh">roemer run --out results bns.toml                          # t_end = 1000, [checkpoint] keep_last = true
+roemer run --out results_2000 --from results/checkpoints/bns.ckpt bns.toml   # the same file with t_end = 2000
+</code></pre>
+<p>The continued run is computationally equivalent to a run straight to the later <code>t_end</code> (its state, and its rows from the first
+run’s <code>t_end</code> on), on the processor and the GPU. Its output starts at the first run’s <code>t_end</code>; the first output keeps
+the part before. Two things count from the continued run’s own start, as in any branch: the rest-mass budget of
+fluids (<code>fluid_interventions</code>) and the numbering of a <code>fields</code> observer’s files. Give it another <code>--out</code> folder or another file name: where the first run’s output and kept checkpoint
+are, <code>roemer run --from</code> refuses, as it would resume that checkpoint instead. <code>roemer run --rerun</code> of a run that kept
+its checkpoint removes the checkpoint first, so the run is computed again from the start. The key is not part of the
+run’s identity: a checkpoint resumes and branches with or without it.</p>
 <p>Every system writes the same checkpoint format: a binary container with a short text header (which
 system, the run file’s identity, the time step and the step reached, the input files, and the run’s lineage: which
 program started it, which resumed it, what it was branched from) and named sections for the state, each observer and
@@ -631,7 +647,7 @@ their sizes and SHA-256, and a file that changed is refused by name.</p>
 </li>
 <li>
 <p><strong>With an unchanged time step,</strong> steps are counted as in the original run. A branch with an identical run file
-writes the original’s rows from the checkpoint’s time on, bit for bit.</p>
+writes rows computationally equivalent to the original’s from the checkpoint’s time on.</p>
 </li>
 <li>
 <p><strong>With another Courant factor,</strong> steps are counted from the checkpoint’s time (kept in the checkpoint’s clock, and

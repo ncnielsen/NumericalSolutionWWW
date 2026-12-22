@@ -32,15 +32,15 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 8 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 8 of 29</div>
 		<h1>Extending the software: extensions</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></aside>
 		<div class="content prose guide">
-<p>Sooner or later a study outgrows what a run file can say. When that happens, you shouldn’t have to fork the
+<p>Sooner or later a research project outgrows what a run file can say. When that happens, you shouldn’t have to fork the
 software to carry on: it’s built to be extended without changing it. Two extension points cover most needs:</p>
 <ul>
 <li><strong>Your own matter</strong> plugs into the evolution through the <code>Matter</code> trait, on the processor and the GPU
@@ -50,7 +50,7 @@ to ordinary format-3 run files</strong> (an initial-data kind, a top-level table
 observer) through the <em>registry</em>, and it can bring <strong>whole run files</strong> of its own (its own format, runner
 and measurements). This chapter describes both.</li>
 </ul>
-<p>An extension adds to Roemer without changing Roemer: a study’s experiment, new physics, an importer of initial
+<p>An extension adds to Roemer without changing Roemer: a research project’s experiment, new physics, an importer of initial
 data, observers, or private research code. It lives in its own crate. The software never depends on it, and the
 general <code>roemer</code> installs without it; a program that needs it is built with it. Extensions are compiled in, not
 loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
@@ -105,30 +105,30 @@ connects them to <code>roemer</code>:</p>
 <pre><code class="language-rust">use numerical_relativity::run::extension::Extension;
 use std::path::Path;
 
-pub struct MyStudy;
+pub struct MyProject;
 
-impl Extension for MyStudy {
-    fn name(&amp;self) -&gt; &amp;'static str { "my-study" }
-    fn about(&amp;self) -&gt; &amp;'static str { "my study: its run files (format my-1)" }
+impl Extension for MyProject {
+    fn name(&amp;self) -&gt; &amp;'static str { "my-project" }
+    fn about(&amp;self) -&gt; &amp;'static str { "my project: its run files (format my-1)" }
     fn claims(&amp;self, text: &amp;str) -&gt; bool { text.contains("format = \"my-1\"") }
     fn check(&amp;self, _name: &amp;str, text: &amp;str) -&gt; Result&lt;String, String&gt; {
-        let spec = my_study::parse(text)?;           // your parser
+        let spec = my_project::parse(text)?;           // your parser
         Ok(format!("{} points, to t = {}", spec.points, spec.t_end))
     }
     fn run(&amp;self, name: &amp;str, text: &amp;str, out: &amp;Path, log: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(), String&gt; {
-        let spec = my_study::parse(text)?;
-        my_study::run(&amp;spec, out, name, |line| log(line)) // your runner, built on the library
+        let spec = my_project::parse(text)?;
+        my_project::run(&amp;spec, out, name, |line| log(line)) // your runner, built on the library
     }
 }
 </code></pre>
 <p>Your runner is built on the library like any other program: the evolvers, matter, observers, checkpoints and the
-GPU backend are all available, and the GPU results stay equal to the processor’s bit for bit.</p>
+GPU backend are all available, and the GPU results stay computationally equivalent (identical to the last bit) to the processor’s.</p>
 <h2 id="building-a-program-with-extensions"><a class="header" href="#building-a-program-with-extensions">Building a program with extensions</a></h2>
 <p>To use your extension, you build your own copy of <code>roemer</code> with it. That’s easier than it sounds, because
 <code>roemer</code> is also a library, and a program with your extension is one function:</p>
 <pre><code class="language-rust no_run">// src/main.rs
 fn main() -&gt; std::process::ExitCode {
-    roemer::cli::main_with(std::env::args().skip(1).collect(), &amp;[&amp;my_study::MyStudy])
+    roemer::cli::main_with(std::env::args().skip(1).collect(), &amp;[&amp;my_project::MyProject])
 }</code></pre>
 <p>It behaves exactly like <code>roemer</code> (<code>run</code>, <code>check</code>, <code>convert</code>, <code>testbed</code>, <code>waves</code>, <code>extensions</code>), with your run
 files added. Several extensions can be listed together.</p>
@@ -140,7 +140,7 @@ files added. Several extensions can be listed together.</p>
 time. The reason is that Rust has no stable binary interface, so a separately compiled extension would have to
 match the program’s compiler and every dependency exactly, and loading it would need unsafe code. Compiled in, an
 extension is checked by the compiler against the version of the software it is built with, costs nothing at run
-time, and keeps the guarantees of the rest of the code: GPU support and results that are identical bit for bit.</p>
+time, and keeps the guarantees of the rest of the code: GPU support and computationally equivalent results.</p>
 <h2 id="keeping-extensions-working"><a class="header" href="#keeping-extensions-working">Keeping extensions working</a></h2>
 <p>There’s a catch with compiled-in extensions: one that is off by default is not compiled by a default build, so a
 change in the software could break it unnoticed. Two tests prevent that for the repository’s extensions:</p>
@@ -152,7 +152,7 @@ change in the software could break it unnoticed. Two tests prevent that for the 
 <code>roemer/Cargo.toml</code> (the feature, the <code>extensions</code> list) and one line in <code>builtin_extensions()</code>, and brings a test
 of its own.</p>
 <h2 id="pieces-of-run-files-the-registry"><a class="header" href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></h2>
-<p>Often a study needs only one new piece in otherwise ordinary runs: its own initial data, matter on the boxes, or a
+<p>Often a research project needs only one new piece in otherwise ordinary runs: its own initial data, matter on the boxes, or a
 measurement. An extension adds such pieces to format-3 run files, which then check, run, checkpoint,
 resume and branch like any other: there is one run loop, and the pieces plug into it.</p>
 <p>The pieces a program knows are held in a <strong>registry</strong> (<code>numerical_relativity::run::registry::Registry</code>). The built-in
@@ -287,7 +287,7 @@ its times:</p>
 <tbody>
 <tr><td><code>has_every_step</code>, <code>every_step</code></td><td>work at every step (before the observations), for example a flux accumulated in time</td></tr>
 <tr><td><code>needs</code></td><td>what a GPU run copies back on steps without observations, for that work (<code>Need::Level(l)</code>, or <code>Need::All</code>)</td></tr>
-<tr><td><code>save</code>, <code>restore</code></td><td>the observer’s state (what it accumulated) in the checkpoint, so that a resumed run gives the same rows bit for bit</td></tr>
+<tr><td><code>save</code>, <code>restore</code></td><td>the observer’s state (what it accumulated) in the checkpoint, so that a resumed run gives computationally equivalent rows</td></tr>
 <tr><td><code>stop_request</code></td><td>asked after the observations at every step: a reason ends the run cleanly, with <code>result</code> = “stopped at t = …: reason”, the output written and the checkpoint removed</td></tr>
 </tbody>
 </table></div>

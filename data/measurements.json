@@ -1,5 +1,5 @@
 {
- "_about": "Single source of the Measurements pages (scalability/measurements.html, the overview's two tables). gpus: measured numbers per tested card beyond gpu/devices.json in the code repository (which stays the source of every card's architecture, backend, date and Z4c ns per point; keys are its 'devices' names, checked by the build). problems: the comparisons of Verification, in page order; runs: one entry per run, every number from its source (a path in the code repository, linked on GitHub); wall_s null = not recorded; main = the run the overview shows. Never estimate: an unknown field is null and shows as 'not recorded'. Each card's \"tested\": the version (or the two releases between which the code lay) and the number of GPU tests of its last complete run, from the records in source; \"current\": true for the card that runs the suite of the latest release (update it with each release, from benchmarks/release_records).",
+ "_about": "Single source of the Measurements pages (scalability/measurements.html, the overview's two tables). gpus: measured numbers per tested card beyond gpu/devices.json in the code repository (which stays the source of every card's architecture, backend, date and Z4c ns per point; keys are its 'devices' names, checked by the build). problems: the comparisons of Verification, in page order; runs: one entry per run, every number from its source (a path in the code repository, linked on GitHub); wall_s null = not recorded; main = the run the overview shows. Never estimate: an unknown field is null and shows as 'not recorded'. Each card's \"tested\": the version (or the two releases between which the code lay) and the number of GPU tests of its last complete run, from the records in source; \"current\": true for the card that runs the suite of the latest release (update it with each release, from benchmarks/release_records; golden: the golden runs that passed beside it). The runs of the release integration test from 0.13 on are not entered here: the build takes them from the release records.",
  "gpus": {
   "GeForce RTX 3090": {
    "gp2_ns": 0.6,
@@ -352,10 +352,11 @@
     }
    ],
    "tested": {
-    "code": "0.12.0",
+    "code": "0.13.0",
     "tests": 113,
-    "date": "21 Dec 2026",
-    "current": true
+    "date": "22 Dec 2026",
+    "current": true,
+    "golden": 22
    }
   }
  },
@@ -434,8 +435,8 @@
   },
   {
    "id": "release",
-   "name": "The release integration test (three cases)",
-   "paper": "the references recorded on 13&ndash;14 Dec 2026",
+   "name": "The release integration test (five cases since 0.13, three before)",
+   "paper": "recorded references; since 0.13 also papers&rsquo; numbers",
    "page": "verification/release-test.html"
   }
  ],
@@ -1802,7 +1803,7 @@
   },
   {
    "problem": "superradiance",
-   "run": "h1_f_h05 (the growth rate quoted)",
+   "run": "h1_f_h05 (0.12: finest box too small, rate 7.3&nbsp;% low)",
    "hardware": "RTX 4090 (own)",
    "device": "gpu",
    "level": "Hardware acceleration",
@@ -1814,7 +1815,6 @@
    "date": "20 Dec 2026",
    "source": "benchmarks/superradiance/h1_f_h05.csv",
    "where": "h1_f_h05.csv, column seconds",
-   "main": true,
    "note": "2629 s of it before t = 0"
   },
   {
@@ -1831,6 +1831,39 @@
    "date": "21 Dec 2026",
    "source": "benchmarks/superradiance/i1_fine_h025.csv",
    "where": "i1_fine_h025.csv, column seconds"
+  },
+  {
+   "problem": "superradiance",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "t_sim": 400,
+   "t_unit": "M",
+   "cost": "none (own card)",
+   "date": "22 Dec 2026",
+   "run": "v1_f_h05_n101 (judged run 1)",
+   "grid": "5 boxes of 101&sup3;, h = 0.05M",
+   "wall_s": 9706.9,
+   "source": "benchmarks/superradiance/v1_f_h05_n101.csv",
+   "where": "v1_f_h05_n101.csv, column seconds",
+   "main": true,
+   "note": "4997 s of it before t = 0"
+  },
+  {
+   "problem": "superradiance",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "t_sim": 400,
+   "t_unit": "M",
+   "cost": "none (own card)",
+   "date": "22 Dec 2026",
+   "run": "v2_f_h05_n121 (judged run 2)",
+   "grid": "5 boxes of 121&sup3;, h = 0.05M",
+   "wall_s": null,
+   "source": "benchmarks/superradiance/README.md",
+   "where": "README",
+   "note": "resumed near the end of its filter phase; 8074 s from t = 0 on"
   },
   {
    "problem": "stars",
@@ -1899,6 +1932,22 @@
    "where": "coordination log, 21 Dec 13:46",
    "main": true,
    "wall_approx": true
+  },
+  {
+   "problem": "boson",
+   "run": "the M/11.5 step with boxes that follow the stars",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "grid": "finest M/11.5",
+   "t_sim": 194,
+   "t_unit": "",
+   "sim_text": "to t = 194 of 400 (stopped: non-finite values from inside the horizon)",
+   "wall_s": null,
+   "cost": "none (own card)",
+   "date": "22 Dec 2026",
+   "source": "context_ai_assisted_development/08_documentation/release_gate_0.13.md",
+   "where": "release gate 0.13"
   },
   {
    "problem": "release",

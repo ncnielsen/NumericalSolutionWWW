@@ -32,22 +32,23 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 9 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 9 of 29</div>
 		<h1>GPU and out-of-core</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#checking-kernels-without-a-card">Checking kernels without a card</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#checking-kernels-without-a-card">Checking kernels without a card</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A graphics card can run a simulation many times faster than the processor, with the same results to the
 last bit. The question is mostly one of memory: does your grid fit on the card? This chapter explains the
 two ways the software uses a GPU, in-core when the grid fits and out-of-core when it doesn’t, and how to
 choose between them.</p>
 <h2 id="in-core"><a class="header" href="#in-core">In-core</a></h2>
-<p>In-core is the simple case: the whole state lives in GPU memory. Only the sample steps copy it back, for the
-measurements that need the full field. The Weyl fields and their values on the extraction
-spheres are computed on the card every step.</p>
+<p>In-core is the simple case: the whole state lives in GPU memory, and it is copied back only for the
+measurements that need it. In format 3 run files the measurements, Ψ₄ included, are made on the processor from that copy.
+</p>
+<p>The figures below are for one uniform grid:</p>
 <ul>
 <li><strong>Classical RK4:</strong> about 1 kB per grid point.</li>
 <li><strong>Low-storage RK</strong> (<code>integrator = "lsrk"</code>): the 5-stage 4th-order scheme of Carpenter and
@@ -55,19 +56,20 @@ Kennedy, using half the memory.</li>
 </ul>
 <p>Each RK stage computes the right-hand side at a point and updates that point’s stage state at
 once, in one pass through memory, with the same operations in the same order as the processor,
-so the results stay equal to the processor’s bit for bit.</p>
+so the results stay computationally equivalent (identical to the last bit) to the processor’s.</p>
 <p>To give you a sense of scale, on an RTX 4090 (24 GB) that is up to about 38 million points (a 335³ grid) with the
 low-storage integrator.</p>
 <h2 id="out-of-core"><a class="header" href="#out-of-core">Out-of-core</a></h2>
-<p>When the grid is too large for the card, out-of-core takes over. <code>out_of_core = "auto"</code> keeps the state in pinned host memory and streams it through the GPU
-in slabs of x-planes:</p>
+<p>When one uniform grid is too large for the card, out-of-core takes over, in the library (<code>OutOfCoreZ4cEvolver</code>) and in format 1 run files.
+Format 3 has it for stars on refinement trees (<a href="#refinement-trees-larger-than-the-card">below</a>) and refuses the key for other runs.
+The state stays in pinned host memory and streams through the GPU in slabs of x-planes:</p>
 <ul>
 <li>each slab carries a halo of 3 planes for the stencils;</li>
 <li>a slab’s new state goes back only after the next slab has read its halo;</li>
-<li>uploads, kernels and downloads run on separate CUDA streams, so copies overlap with
-computation.</li>
+<li>on NVIDIA cards uploads, kernels and downloads run on separate streams, so copies overlap with
+computation; on AMD cards they run one after another.</li>
 </ul>
-<p>The results equal the in-core results bit for bit.</p>
+<p>The results are computationally equivalent to the in-core results.</p>
 <p>Out-of-core the limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
 million points. The price is speed, which is set by the PCIe link. On PCIe Gen 3 the transfers reach about
 18.5 GB/s, and a step takes about 2.7 times the in-core time (measured at n = 201).</p>
@@ -82,7 +84,7 @@ out_of_core = "auto"
 the states before and after its step that its children read for their ghost cells, its flux registers and the
 cells’ metric of its spacetime, for the whole run, although a box needs them only while it and its children step.
 With the key they come from one pool shared by all boxes, so they exist once per level instead of once per box. For
-the frontier study’s coarse run (<code>studies/frontier-bns</code>: the field, the table and M1 neutrinos, eight levels, chains
+the frontier reproduction’s coarse run (<code>verification/frontier-bns</code>: the field, the table and M1 neutrinos, eight levels, chains
 from level 7) the layout after the merger needs about 23.7 GB in-core by <code>roemer check</code>’s count (24.2 GB while the
 merged box is made), close to an RTX 4090’s 24 GiB (25.8 GB), and the run did stop there, out of the card’s memory.
 Pooled it needs about 21.1 GB (20.35 GB of buffers, the table and the driver’s context), with every box on the card
@@ -99,8 +101,8 @@ copied onto the card:</p>
 <li>for its primitives at the end of its step.</li>
 </ul>
 <p>Afterwards only what changed is copied back. The plan is made again whenever boxes move or merge. The kernels are
-the in-core ones in the same order; only where the values wait between uses has changed, so the results equal the
-in-core results, and the processor’s, bit for bit. Checkpoints are the same files too: the key is not part of a
+the in-core ones in the same order; only where the values wait between uses has changed, so the results are
+computationally equivalent to the in-core results and the processor’s. Checkpoints are the same files too: the key is not part of a
 run’s identity, so you can resume a run with or without it.</p>
 <p><code>roemer check</code> tells you what a run would do, at the start and after the chains’ boxes merge (a cube of 2n − 1
 points per chain level). For the frontier coarse file with the key:</p>
@@ -167,7 +169,7 @@ rounding (what <code>fmad = false</code> does for NVRTC), and the rest of the cr
 tests then run on any machine:</p>
 <pre><code class="language-sh">cargo test --release -p numerical-relativity-gpu --features emulate
 </code></pre>
-<p>That checks the kernels’ arithmetic and the order of the host’s launches against the processor’s Rust, bit for bit.
+<p>That checks the kernels’ arithmetic and the order of the host’s launches against the processor’s Rust, for computational equivalence.
 It also behaves like a card where the host can get it wrong: copies to and from pinned host memory are
 asynchronous (a download lands in host memory only when the stream is synchronized), and buffers handed out by the
 out-of-core pool are filled with NaN rather than zeros. It doesn’t check the device compilers themselves, or races
@@ -177,7 +179,7 @@ the tests then fail at the first step.</p>
 <p>On the processor that takes 30–60 minutes on production grids. When the run evolves on the GPU
 (<code>gpu = true</code>), it solves its initial data there too, and that takes minutes.</p>
 <p>You don’t need to change anything in your run files, and the results don’t change either: the GPU solve
-gives the same numbers as the processor’s, bit for bit. The card does the iterations with the same
+gives numbers computationally equivalent to the processor’s. The card does the iterations with the same
 operations in the same order, and the dot products are added up in one fixed order that both follow. The
 setting up around the iterations (sources, boundary values, the extrinsic curvature) stays on the processor.</p>
 <p>A few things worth knowing:</p>
@@ -201,7 +203,7 @@ nothing to overlap, solves its own on the GPU as above):</p>
 <p>The details:</p>
 <ul>
 <li>One file ahead only: memory for one extra state (the next run’s grid) on the host.</li>
-<li>The results are the same as running the files one after another, bit for bit with one processor thread (with
+<li>The results are computationally equivalent to running the files one after another with one processor thread (with
 several, parallel sums can differ in the last digit from run to run anyway). The preparing thread uses as many
 threads as the run would.</li>
 <li>Only beside a run on the GPU; runs on the processor keep the plain order. <code>--prepare-ahead always</code> overlaps also

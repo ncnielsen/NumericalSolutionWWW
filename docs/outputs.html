@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 4 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 4 of 29</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#nametoml-and-nameprovenancetxt">&lt;name&gt;.toml and &lt;name&gt;.provenance.txt</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#3d-output-and-films-the-fields-observer">3D output and films: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#nametoml-and-nameprovenancetxt">&lt;name&gt;.toml and &lt;name&gt;.provenance.txt</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, the summaries of radiated energy and angular momentum, and a record of exactly what ran. This
@@ -89,8 +89,6 @@ cut-off frequency ω₀ and radius:</p>
 <h2 id="nametoml-and-nameprovenancetxt"><a class="header" href="#nametoml-and-nameprovenancetxt"><code>&lt;name&gt;.toml</code> and <code>&lt;name&gt;.provenance.txt</code></a></h2>
 <p>These two files let you tell, long afterwards, exactly what produced a result.</p>
 <ul>
-<li><code>&lt;name&gt;.toml</code> is the run file as read, with every value explicit (format 1). The study’s result folders in
-the repository hold <code>&lt;name&gt;.run</code> instead, the same in a <code>key = value</code> form.</li>
 <li><code>&lt;name&gt;.provenance.txt</code> records the program version, the git commit it was built from
 (<code>-modified</code> if the source had uncommitted changes) and the run file.
 The HDF5 outputs of format-3 (and format-2) runs keep the same in their attributes <code>version</code> and <code>git_commit</code>. A program built
@@ -99,6 +97,10 @@ set, else <code>git_commit</code> is “unknown” and <code>roemer run</code> w
 </ul>
 <p>Every file is written atomically: it is complete or absent, never half-written, so a run that’s interrupted
 never leaves you a truncated file.</p>
+<h2 id="checkpointsnameckpt-after-the-end"><a class="header" href="#checkpointsnameckpt-after-the-end"><code>checkpoints/&lt;name&gt;.ckpt</code> after the end</a></h2>
+<p>A run that completes removes its checkpoints. With <code>[checkpoint] keep_last = true</code> in the run file it keeps one,
+<code>checkpoints/&lt;name&gt;.ckpt</code>, of its last step (at <code>t_end</code>), and its log names it; <code>roemer run --from</code> that file with a
+later <code>t_end</code> continues the run (<a href="run-files.html">Run files</a>, “Checkpoints”).</p>
 <h2 id="the-rest-mass-budget-the-fluid_interventions-series"><a class="header" href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the <code>fluid_interventions</code> series</a></h2>
 <p>A star run on refined levels with a <code>fluid</code> observer writes, at each of that observer’s
 outputs, one row of the series <code>fluid_interventions</code> in its HDF5 file: what changed the rest mass in the interval
@@ -124,7 +126,7 @@ since the row before (the first row: zeros). The terms are explained in <a href=
 <p>At the end the attribute <code>fluid_interventions</code> sums up the whole run (cells and rest mass per path, the outflow, the
 regrids, the zeroed fluxes and where the first one was), and the log has the same line. While the run goes on, the
 attribute <code>fluid_budget_pending</code> holds the counters of the last checkpoint, for a resume.</p>
-<h2 id="3d-output-and-films-the-fields-observer"><a class="header" href="#3d-output-and-films-the-fields-observer">3D output and films: the <code>fields</code> observer</a></h2>
+<h2 id="3d-output-and-visualisations-the-fields-observer"><a class="header" href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the <code>fields</code> observer</a></h2>
 <p>Numbers tell you what happened; pictures let you see it. A <code>fields</code> observer in a
 <a href="run-files.html#format-3">format-3 run file</a> writes chosen fields on the grid, every refinement box, at regular
 times, in a form ParaView and VisIt open directly (XDMF + HDF5). Here is one with every key:</p>
@@ -147,7 +149,7 @@ curvature);</li>
 <li><code>H</code> (the Hamiltonian constraint) and <code>M</code> (|M| = (γ^ij M_i M_j)^½, the momentum constraint);</li>
 <li><code>psi4_re</code>, <code>psi4_im</code> and <code>abs_psi4</code>: the Weyl scalar Ψ₄, computed at each point exactly as the <code>waves</code>
 observer computes it (the same Weyl parts and the same tetrad, centred on <code>[grid] centre</code>), so at a grid
-point the field equals, to the last bit, what the wave extraction finds there. It is radiation only in the wave zone; near the black holes it is
+point the field is computationally equivalent (identical to the last bit) to what the wave extraction finds there. It is radiation only in the wave zone; near the black holes it is
 just a curvature component;</li>
 <li>in star runs, <code>rho</code>, <code>press</code> (the pressure) and <code>vel</code> (v^i, a vector);</li>
 <li>with the M1 neutrino transport, <code>nu_E</code> (the radiation’s energy density E of ν_e, ν̄_e, ν_x, code units, three
@@ -155,13 +157,18 @@ components) and <code>nu_flux_factor</code> (|F|/E of each: 0 for trapped radiat
 <li>in magnetised runs (<code>[fluid] mhd = true</code>), <code>B</code> (B^i, a vector, code units of 8.35 × 10¹⁹ G), <code>b2</code>
 (b² = b^μ b_μ of the comoving field, twice the magnetic pressure) and <code>divB</code> (the discrete ∇·B̃ of the cells, to
 check that it stays at round-off), each the mean of the eight cells about a point.</li>
+<li>in boson-star and Proca-star runs, <code>phi_re</code>, <code>phi_im</code> and <code>abs_phi</code>: the complex field φ of a boson star,
+or the scalar potential Φ of a Proca star (NaN on boxes that carry no matter).</li>
 </ul>
+<p>Scalar–Gauss–Bonnet runs (<code>formulation = "sgb"</code>) have a <code>fields</code> observer of their own, with the same keys and files:
+<code>phi</code> (the scalar) and <code>alpha</code> (the lapse of g_ab), NaN at excised points; several <code>fields</code> observers write
+<code>&lt;name&gt;_fields_1.xmf</code>, <code>&lt;name&gt;_fields_2.xmf</code>, …</p>
 <p><code>H</code> and <code>M</code> are NaN within four points of a box’s faces, and the Ψ₄ fields within five, where their stencils
 would leave the box. The derived fields are computed on the processor when they are written; on the GPU the
 state is copied back for every observer step anyway, so they work the same there.</p>
 <p><strong>A plane instead of the volume.</strong> With <code>plane</code>, only one layer of points is written from each box the plane
 cuts: the layer nearest the plane, whose true coordinate is recorded. That makes the files small enough to
-write often, which is what a film needs: for the R1 binary, the orbital plane of every box of all seven
+write often, which is what a visualisation needs: for the R1 binary, the orbital plane of every box of all seven
 levels is about 0.6 MB per output in single precision, against gigabytes for the volume.</p>
 <p><strong>Levels.</strong> Every box of every chosen level is written as a block of its own, and nothing is resampled, so
 what you see is exactly what the simulation held. The levels overlap: the coarse ones reach far out, where the
@@ -188,13 +195,13 @@ constraints are violated.</li>
 <li><em>Python:</em> the HDF5 files open with h5py (<code>h5py.File("&lt;name&gt;_fields/000000.h5")["level1_box1/alpha"][...]</code>,
 indexed <code>[iz, iy, ix]</code>); the XDMF file is plain XML.</li>
 </ul>
-<p><strong>A film.</strong> For plane output, the script <code>benchmarks/tools/render_fields.py</code> makes a looping film and a still:</p>
+<p><strong>A visualisation.</strong> For plane output, the script <code>benchmarks/tools/render_fields.py</code> makes a looping visualisation and a still:</p>
 <pre><code class="language-text">python3 benchmarks/tools/render_fields.py results/binary_r1_movie_fields.xmf --movie r1.mp4 --still r1.png --at 150
 </code></pre>
 <p>By default it shows two panels: χ near the black holes, and r Re Ψ₄ over the whole plane (multiplied by the
 radius so the waves keep their brightness as they spread out), with the time in M. It writes MP4 when ffmpeg is
 installed, and otherwise an animated GIF or WebP. <code>--help</code> lists the choices (other fields, sizes, colour scale).
-It needs numpy, h5py and matplotlib. The run file <code>studies/orbiting-binary/runs/binary_r1_movie.toml</code> is the R1
+It needs numpy, h5py and matplotlib. The run file <code>verification/orbiting-binary/runs/binary_r1_movie.toml</code> is the R1
 binary with such an observer.</p>
 <p><strong>Disk space.</strong> <code>roemer check</code> tells you the size of one output and of all of them (for the boxes as laid out
 at the start; with <code>[grid.chains]</code>, boxes that merge later make it smaller). Per box it is (points per side /
@@ -239,7 +246,7 @@ unbound.</p>
 f = h5py.File("star.h5")
 t, x, unbound = (f["tracers_0007"][c][...] for c in ("t", "x", "unbound"))
 </code></pre>
-<p>The tracers’ state travels in the checkpoints, so a resumed run writes the same histories, bit for bit, as one
+<p>The tracers’ state travels in the checkpoints, so a resumed run writes histories computationally equivalent to one
 that ran straight through, and a GPU run the same as the processor’s.</p>
 <h2 id="when-a-run-fails-the-failure-snapshot"><a class="header" href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></h2>
 <p><em>For stars on refined grids, on the processor and the GPU.</em></p>

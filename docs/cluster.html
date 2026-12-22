@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 10 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 10 of 29</div>
 		<h1>Running on several machines</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html" aria-current="page">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-machines">The machines</a></li><li><a href="#a-job">A job</a></li><li><a href="#checking-results-on-a-second-machine">Checking results on a second machine</a></li><li><a href="#a-private-network">A private network</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html" aria-current="page">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-machines">The machines</a></li><li><a href="#a-job">A job</a></li><li><a href="#checking-results-on-a-second-machine">Checking results on a second machine</a></li><li><a href="#a-private-network">A private network</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A parameter scan or a convergence test is often many independent runs, and if you have
 more than one computer, there’s no reason to run them one after another on a single machine. <code>roemer cluster</code>
@@ -110,7 +110,7 @@ roemer cluster migrate NAME        # a running job to another worker, resuming f
 was stopped (or moved with <code>migrate</code>) continues where it was, so you can take a machine back at any time.</p>
 <h2 id="checking-results-on-a-second-machine"><a class="header" href="#checking-results-on-a-second-machine">Checking results on a second machine</a></h2>
 <p>A run can be done twice, on two different workers, and the two results compared value by
-value. On one platform the software’s results are identical bit for bit (the GPU equals the processor, a resumed
+value. On one platform the software’s results are computationally equivalent, identical to the last bit (the GPU equals the processor, a resumed
 run equals a straight one), so a duplicate that differs points at a faulty machine, a broken installation or a
 bug. Between operating systems the maths library can differ in the last bits (the initial data of one run
 file on Linux and on Windows differ there), and the comparison says so instead of calling it an error.</p>
@@ -123,13 +123,13 @@ verify_tolerance = 1e-9     # optional: the round-off allowed between platforms 
 <pre><code class="language-sh">roemer cluster verify NAME [MINUTES]          # a duplicate for a job added without `verify`
 roemer cluster verify NAME [MINUTES] --from-checkpoint   # from the running job's latest checkpoint
 roemer cluster compare NAME                   # compare again (after a retry, or by hand)
-roemer cluster compare DIR DIR                # any two result folders, bit for bit
+roemer cluster compare DIR DIR                # any two result folders, for computational equivalence
 </code></pre>
 <p>The duplicate <code>NAME.verify</code> is an ordinary job: it never runs on the worker of its job, and it appears in
 <code>status</code>, can be cancelled and retried (<code>roemer cluster retry NAME.verify</code> checks again, also after it is done). When
 both have finished, <code>roemer cluster</code> compares them and writes the verdict into <code>status</code> (<code>verify: identical</code>), into
 <code>jobs/NAME/verify.txt</code> and into <code>verify-summary.txt</code> (one line per job):</p>
-<pre><code class="language-text">verdict: differs (on one platform the results must be identical bit for bit)
+<pre><code class="language-text">verdict: differs (on one platform the results must be computationally equivalent (identical to the last bit))
 job:       bbh-d10 on gpu-box (linux), exit 0
 duplicate: bbh-d10.verify on laptop (linux), exit 0
 out/bbh_d10.h5 constraints: 412 rows identical
@@ -147,7 +147,7 @@ not the logs, not the HDF5 attributes (they hold the timing). CSV columns with w
 <tr><th>Verdict</th><th>Meaning</th></tr>
 </thead>
 <tbody>
-<tr><td>identical</td><td>every compared value equal bit for bit</td></tr>
+<tr><td>identical</td><td>every compared value computationally equivalent</td></tr>
 <tr><td>round-off</td><td>the workers are on different platforms and every difference is at most <code>verify_tolerance</code> (default 10⁻⁹) times the largest magnitude in its column: the maths library, not the run</td></tr>
 <tr><td>differs</td><td>any difference on one platform; between platforms a larger one; or a missing file or series, other columns, another number of rows, another exit code</td></tr>
 <tr><td>inconclusive</td><td>nothing to compare yet (a segment stopped before its first output)</td></tr>

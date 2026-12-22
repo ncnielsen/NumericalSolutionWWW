@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=793ef799a9">
+	<link rel="stylesheet" href="../../assets/site.css?v=20baaeac2d">
 <!-- /gen:head -->
 </head>
 <body>
@@ -53,8 +53,8 @@
 <table class="data">
 <thead><tr><th scope="col">Suite</th><th scope="col" class="r">Passed</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Ignored</th><th scope="col" class="r">Run time</th><th scope="col">Hardware</th><th scope="col">Verdict</th></tr></thead>
 <tbody>
-<tr><th scope="row">Processor suite</th><td class="r">740</td><td class="r">0</td><td class="r">61</td><td class="r">29&nbsp;min&nbsp;05&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 32 threads</td><td><span class="pill done">Passed</span></td></tr>
-<tr><th scope="row">GPU suite, emulated</th><td class="r">136</td><td class="r">0</td><td class="r">3</td><td class="r">12&nbsp;min&nbsp;05&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 32 threads</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Processor suite</th><td class="r">740</td><td class="r">0</td><td class="r">61</td><td class="r">29&nbsp;min&nbsp;05&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 12 threads</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">GPU suite, emulated</th><td class="r">136</td><td class="r">0</td><td class="r">3</td><td class="r">12&nbsp;min&nbsp;05&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 12 threads</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">GPU suite on the card</th><td class="r">113</td><td class="r">0</td><td class="r">0</td><td class="r">4&nbsp;h&nbsp;10&nbsp;min&nbsp;16&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">Golden runs on the card</th><td class="r">19</td><td class="r">0</td><td class="r">0</td><td class="r">11&nbsp;min&nbsp;12&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">Release integration test</th><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">1&nbsp;h&nbsp;02&nbsp;min&nbsp;36&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
@@ -96,8 +96,8 @@
 
 <h2 id="how">How each suite was run</h2>
 <ul>
-<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python --no-fail-fast</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/9817f1166c4b89cd9969c8d34a3121bb197a0bdb"><code>9817f11</code></a>.</li>
-<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate --no-fail-fast</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/9817f1166c4b89cd9969c8d34a3121bb197a0bdb"><code>9817f11</code></a>.</li>
+<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/9817f11"><code>9817f11</code></a>.</li>
+<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/9817f11"><code>9817f11</code></a>.</li>
 <li><strong>GPU suite on the card:</strong> <code>NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/62452c17ad48df4059d0d84da9be3d1c7a4dae41"><code>62452c1</code></a>.</li>
 <li><strong>Golden runs on the card:</strong> <code>NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/62452c17ad48df4059d0d84da9be3d1c7a4dae41"><code>62452c1</code></a>.</li>
 <li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/62452c17ad48df4059d0d84da9be3d1c7a4dae41"><code>62452c1</code></a>, driver 580.196.07.</li>
@@ -109,6 +109,7 @@
 </div>
 <nav class="pager wrap" aria-label="Test records of other releases">
 	<a class="prev" href="0.11.0.html"><small>&larr; Earlier release</small>0.11.0</a>
+	<a class="next" href="0.13.0.html"><small>Later release &rarr;</small>0.13.0</a>
 </nav>
 </main>
 
@@ -117,7 +118,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

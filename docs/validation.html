@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>What the tests guarantee — numerical-relativity user guide — Numerical Solution</title>
+	<title>Running the tests — numerical-relativity user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: What the tests guarantee.">
+	<meta name="description" content="numerical-relativity user guide: Running the tests.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=20baaeac2d">
@@ -32,272 +32,88 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 28 of 29</div>
-		<h1>What the tests guarantee</h1>
+		<div class="kicker">User guide for 0.13.0, chapter 28 of 29</div>
+		<h1>Running the tests</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html" aria-current="page">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#known-limitations">Known limitations</a></li><li><a href="#the-magnetised-merger-a-failed-reproduction-test">The magnetised merger: a failed reproduction test</a></li><li><a href="#convergence-on-problems-with-known-answers">Convergence on problems with known answers</a></li><li><a href="#before-each-release-the-integration-test">Before each release: the integration test</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html" aria-current="page">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-test-suite">The test suite</a></li><li><a href="#the-gpu-tests">The GPU tests</a></li><li><a href="#the-golden-runs">The golden runs</a></li><li><a href="#the-testbeds">The testbeds</a></li><li><a href="#the-release-integration-test">The release integration test</a></li><li><a href="#known-limitations">Known limitations</a></li></ol></aside>
 		<div class="content prose guide">
-<p>Before you build on a simulation, you’ll want to know why you should believe it. The evidence that the code
-is right (the kinds of tests, CPU and GPU agreeing bit for bit, the
-standard benchmarks compared with published results, the known failures) is collected on the
-website’s <a href="https://numericalsolution.com/verification.html">Verification</a> page.</p>
-<p>You don’t have to take that page’s word for it: the tests are part of the repository, and you can run them
-yourself.</p>
-<pre><code class="language-sh">cargo test --release                       # the whole suite; GPU tests run where a CUDA or HIP device is found
-cargo test --release -p numerical-relativity z4c_grid   # one module
-cargo test --release -- --ignored          # also the longer tests
+<p>The tests are part of the repository, and you can run them yourself: the test suite, the GPU tests, the
+standard testbeds, the release integration test and the golden runs. This chapter says how.</p>
+<p>The evidence that the code is right (the comparisons with published papers, the pass marks fixed before each
+run, the results and the status of each area of physics, failures included) is on the website’s
+<a href="https://numericalsolution.com/verification.html">Verification</a> pages, one page for each area of
+physics.</p>
+<h2 id="the-test-suite"><a class="header" href="#the-test-suite">The test suite</a></h2>
+<pre><code class="language-sh">cargo test --release                                     # the whole suite
+cargo test --release -p numerical-relativity z4c_grid    # one module
+cargo test --release -- --ignored                        # only the longer tests (`--include-ignored`: all)
 </code></pre>
-<p>The longer benchmarks (1000 crossing times) are not part of the test suite; they’re run with
-<code>roemer testbed</code>. See
-<a href="benchmarks.html">Standard benchmarks</a>.</p>
-<p><a id="known-limitations-of-release-011"></a></p>
-<h2 id="known-limitations"><a class="header" href="#known-limitations">Known limitations</a></h2>
-<p>This section says what does not work, what failed, and what has not been tested.</p>
-<ul>
-<li><strong>The gravitational-wave memory from the news is experimental: its validation failed.</strong> On the R1 binary, by marks fixed
-before its code was written: the energy-flux balance law is off by <strong>17.3 % at r = 30 (5 % allowed)</strong>, and the energy-flux memory is
-<strong>0.9498 of the reference’s at r = 50 (0.95–1.05 allowed)</strong>; the other marks pass. No validated claim is made for the series <code>memory</code>,
-the balance-law report or <code>roemer cce memory</code> (<a href="null-infinity.html">Waveforms at null infinity</a>;
-<code>studies/orbiting-binary/results/memory/README.md</code>).</li>
-<li><strong>CCE is compared with one published simulation</strong>, SXS:BBH_ExtCCE:0001, on one binary; every test of that comparison passes
-(<a href="null-infinity.html">Waveforms at null infinity</a>). The strain’s late constant level is set by the BMS frame, which this CCE does not
-fix. The even-l, m = 0 modes drift slowly, about ten times more at a worldtube of r = 30 than at r = 50; the cause is not known.</li>
-<li><strong>Superradiance is experimental and not validated.</strong> For spin 0.99M, Mμ = 0.4 the growth rate is 7.3 % below Dolan 2018 (5 % allowed);
-the frequency agrees to 0.002 %. On a finer grid the constraint grows near the excision surface. It runs from a program, not a run file
-(<a href="proca-stars.html">Proca stars</a>).</li>
-<li><strong>Hyperboloidal slices are experimental:</strong> the spherically symmetric wave equation in flat spacetime, on the processor, without a
-run file, not coupled to Einstein’s equations (<a href="hyperboloidal.html">Hyperboloidal slices</a>).</li>
-<li><strong>Black-hole excision works for holes at rest only.</strong> Simple excision makes time derivatives wrong for a moving hole, and
-such runs blow up on fine grids: at v = 0.1 a run stops with non-finite values at t = 39M on a spacing of 0.2M and at
-15M on 0.1M; at v = 0.02 it stops at 49M on 0.1M. Only on the coarse grid of 0.4M did it complete 50M. <code>roemer run</code> and <code>roemer check</code>
-warn about a hole with a velocity. Binary black holes cannot be excised; use punctures for them.</li>
-<li><strong>Spinning holes are tested only as listed.</strong> In the generalized harmonic formulation: spin a = 0.7M at h = 0.1M, to
-300M. Its constraint grows slowly and about linearly the whole time (1.8 × 10⁻⁵ at 20M, 2.6 × 10⁻⁵ at 300M), and the
-cause is not known. In scalar–Gauss–Bonnet gravity: a = 0 and 0.7M, to 100M, at one coupling (λ = 0.07M²) against the paper.
-Higher spins and longer runs are untested.</li>
-<li><strong>Scalar–Gauss–Bonnet gravity agrees with the published run, but without an error bar.</strong> The scalar on the horizon is within 0.7 %
-of East &amp; Ripley 2021 (2 % allowed). At a = 0.7M the values at three spacings do not approach a limit in order, so no error can be
-derived from them. The coupling must be weak: a run stops where the equations have no solution. One hole at rest is all
-that is supported.</li>
-<li><strong>Cosmology: one comparison with the paper was missed.</strong> The height of the gravitational-wave spectrum’s peak on our 256³ grid was to agree with
-the curve of Ning et al. 2026 on the same grid size. At A_ζ = 10⁻⁶ it is 9.9 % lower (10.1 % allowed: pass). <strong>At A_ζ = 10⁻³ it is 10.1 % lower
-(7.5 % allowed): FAILED.</strong> Both runs had passed before we corrected an error of our own in the fluid’s coupling to the metric. At 10⁻⁶ the old agreement was
-probably for the most part a grid error that both codes had: second-order theory for the same random field now agrees to 1.6 % (9.6 % before). At 10⁻³ we have no
-such independent value.</li>
-<li><strong>A new criterion for cosmology replaces the old one.</strong> It was fixed before its runs: the peak against the paper’s finest curves (N = 1024:
-2.591 at 10⁻⁶ and 2.316 at 10⁻³), the tolerances unchanged (10.1 % and 7.5 %), the peak in the paper’s shell k/k⋆ = 1.15, and new
-runs with another random field (seed 2, chosen beforehand, one try). The old runs do not count; they are known to lie 0.7 % and 3.3 % below those curves, so
-the new criterion was chosen with that knowledge. The miss above stays. <strong>Both new runs passed</strong> (20 December 2026,
-RTX 4090, git 52fe2fb): the peak is 2.539 at 10⁻⁶, 2.0 % below the curve, and 2.209 at 10⁻³, 4.6 % below it, both in the right shell. Against
-the N = 256 curves, the old criterion, these runs would have missed as well (11.0 % and 11.3 % lower). All four runs, of both
-seeds, lie below the finest curves.</li>
-<li><strong>Cosmology has no refined grids, no dust and no branching from a checkpoint.</strong> The FLRW exterior is experimental, on the processor
-only, and not yet shown to isolate anything.</li>
-<li><strong>A fast, compact star crossing a box’s edge can still stop the run</strong>, also with the last step of the <code>mc</code> prolongation’s
-fall-back (<a href="fluids.html">Fluids</a>). What falls back is not counted in the log or the diagnostics. Two cases have no test: the parent’s value kept with a
-table, and with a magnetic field. If a run ends with “con2prim did not converge” at a box’s edge, try <code>[fluid] prolongation = "minmod"</code>.</li>
-<li><strong>What ran on a real card, and what did not.</strong> On an RTX 4090, on git 62452c1, 21 December 2026: the GPU suite with the ignored tests, 113 of 113 passed (among them SR1 and GF36), the golden runs 19 of 19, and the release integration test, all 17 quantities within tolerance (log <code>benchmarks/regression/logs/release_0.12.0.log</code>). None of the kernels <code>gh.cu</code>, <code>sgb.cu</code>, <code>cosmology.cu</code> and <code>superradiance.cu</code>
-has run on an AMD card. The fall-back’s last step has no test on AMD either.</li>
-<li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files, and has no CCE.</strong> Use the program
-<code>roemer</code>; <code>nr.load</code> reads its output.</li>
-<li><strong>The magnetised merger fails two of its five criteria</strong> (<a href="#known-limitations-of-release-010">below</a>). The coarse run of Wen et al. 2026’s model 0000
-(arXiv:2605.30548) merges too late (G2: 18.85 ms, 17.6 ± 0.5 ms allowed), and its magnetic energy is too small (G4: it grows by ×2.8, at least ×4
-asked; 1.2 × 10⁴⁹ erg at 4 ms, 0.7–6 × 10⁵⁰ asked). A rerun with the initial field’s cut-off that gives the paper’s peak field fails both
-again, G4 more narrowly. Do not rely on the magnetic energy or the merger time of a merger.</li>
-<li><strong>Refinement boxes do not follow boson stars, and collisions of boson stars are not validated.</strong> Moving boxes (<code>[grid] follow</code>,
-<code>[grid.chains]</code>) follow punctures and the centres of rest mass of neutron stars (<code>tov</code>, <code>stars</code>, LORENE and FUKA data); boson-star
-data has neither, so a moving boson star leaves its finest boxes. A head-on collision at a finest spacing of M/11.5 stopped at
-t = 158 for this reason (<a href="boson-stars.html">Boson stars</a>).</li>
-</ul>
-<p><a id="known-limitations-of-release-010"></a></p>
-<h2 id="the-magnetised-merger-a-failed-reproduction-test"><a class="header" href="#the-magnetised-merger-a-failed-reproduction-test">The magnetised merger: a failed reproduction test</a></h2>
-<p>The software <strong>failed two of the five criteria of its own reproduction test</strong> of a magnetised merger, and a
-follow-up test after that. It is published with these failures, and they are open. This section says what failed and
-what is known about it.</p>
-<p>The reproduction test is the coarse run (finest spacing 369 m; the paper’s are 223 m and 177 m) of model
-0000 of Wen et al. 2026, <a href="https://arxiv.org/abs/2605.30548">arXiv:2605.30548</a>: two neutron stars of 1.35 M☉ with a nuclear table, magnetic fields and
-neutrinos. The five criteria were fixed before the run. They are judged on the whole run, to 29.4 ms
-after the merger. The run was made with a development build of 0.10 (git 381255d), not with released code;
-that build used the <code>minmod</code> prolongation on refined grids, where the default is <code>mc</code>.</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th></th><th>Criterion</th><th>Found</th><th>Result</th></tr>
-</thead>
-<tbody>
-<tr><td>G1</td><td>stable, no horizon, constraints bounded</td><td>so to the end of the window</td><td>pass</td></tr>
-<tr><td>G2</td><td>merger at 17.6 ± 0.5 ms, after 5–6 orbits</td><td>18.85 ms, 6.8 orbits</td><td><strong>FAILED</strong></td></tr>
-<tr><td>G3</td><td>f₂ = 2.84 ± 0.10 kHz</td><td>2.828 kHz</td><td>pass</td></tr>
-<tr><td>G4</td><td>magnetic energy grows at least ×4 within 3 ms of the merger, to 0.7–6 × 10⁵⁰ erg at 4 ms</td><td>×2.8; 1.2 × 10⁴⁹ erg</td><td><strong>FAILED</strong></td></tr>
-<tr><td>G5</td><td>neutrino luminosity within a factor 2 of the paper’s at 10 and 25 ms; the species in the paper’s order at the end</td><td>3.5 × 10⁵³ erg/s at 10 ms (paper 3–4 × 10⁵³), 2.25 × 10⁵³ at 25 ms (2.5 × 10⁵³); the paper’s order</td><td>pass</td></tr>
-</tbody>
-</table></div>
-</div>
-<ul>
-<li><strong>G2, the merger is late. The cause is not established.</strong> In the paper, too, the lower of its two resolutions merges
-later, so the sign of our difference is what low resolution would give. Nothing more than the sign has been shown:
-no finer run of ours has been made.</li>
-<li><strong>G4, the magnetic energy is wrong in growth and in size.</strong> It falls 6.6 times during the inspiral, where the paper’s
-stays nearly constant, and at 4 ms after the merger it is about 6 times below the lower end of the accepted range.
-No error has been found in the code; that is not proof that there is none.</li>
-<li><strong>The follow-up test failed as well.</strong> A single magnetised star at rest, on two grids, was to show that the loss
-shrinks with resolution at an order of at least 1.5. At 2.5 ms it lost 24.2 % (369 m) and 21.5 % (221 m): order 0.22.
-By the rule fixed before the runs this means “suspect the code”. The diagnosis made since
-(<a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/results/emag_diagnosis/README.md">its report</a>) finds two causes for most of this loss: work, because the
-initial field is not in balance with the star and its force sets the matter in motion, and numerical diffusion at
-the start, which does converge. The rule had assumed there would be no such work.</li>
-<li><strong>Our initial field is not the paper’s.</strong> With the cut-off in the paper’s text (0.4 of the largest pressure) and its
-stated energy, our field peaks at 5.2 × 10¹⁶ G; the paper states 3.6 × 10¹⁶ G. In our set-up a cut-off of 0.04
-gives 3.6 × 10¹⁶ G. The binary with this cut-off (<code>studies/frontier-bns/results/gate_pcut004_t4800/</code>)
-<strong>fails G2 and G4 again</strong>: the merger at 18.89 ms (6.76 orbits), the same to 0.04 ms, so neither the field nor the
-prolongation moves it; the magnetic energy grows ×3.3 within 3 ms (×4 asked) to 5.6 × 10⁴⁹ erg at 4 ms, 20 % below
-the lower end of the accepted range.</li>
-<li><strong>The grid matters for G2.</strong> Two grids compared at t = 11.8 ms, before the merger: the stars’ separation differs by
-0.857 (0.15 allowed for “the grid does not matter”), the finer grid’s stars closer. The finer runs that follow are in
-progress.</li>
-<li><strong>The single star with the cut-off 0.04</strong> (the same two grids, 369 m and 221 m; peak field at t = 0: 3.6 × 10¹⁶ G on
-both) lost 6.5 % and 7.1 % of its magnetic energy by 2.5 ms, where 0.4 gave 24.2 % and 21.5 %. That meets the
-condition set before the runs for release 0.10 (at most 12 % and 11 %, and the paper’s peak field within 5 %). The
-loss does <strong>not</strong> shrink with resolution here either: the finer grid loses slightly more. It is smaller, not gone,
-and it says nothing yet about the binary (<code>studies/frontier-bns/results/emag_pcut004/</code>).</li>
-</ul>
-<p>What this means for you: the magnetic-field module passes its tests against exact solutions, but its one full
-comparison with a published magnetised merger failed. Do not rely on the magnetic energy of a merger computed with
-the software. Details: <a href="https://github.com/ncnielsen/roemer/blob/main/studies/frontier-bns/README.md">the study</a>.</p>
-<h2 id="convergence-on-problems-with-known-answers"><a class="header" href="#convergence-on-problems-with-known-answers">Convergence on problems with known answers</a></h2>
-<p>The first line of evidence is convergence: on a problem whose answer is known (an exact solution, or a
-high-precision reference), the error must fall at the order the scheme promises as the grid is refined. Every
-physics module has such a test, and a release is made only when they pass.
-A first set (orders are log₂ of the error ratio per halving of the spacing, measured on the laptop,
-4 threads, release build):</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>module</th><th>test</th><th>problem</th><th>measured</th><th>expected</th></tr>
-</thead>
-<tbody>
-<tr><td>Z4c, CCZ4, Z4cc, BSSN</td><td><code>convergence_formulations</code></td><td>gauge wave A = 0.1 (also with damping κ₁ = 0.1), shifted gauge wave, T = 1</td><td>3.99 for all four</td><td>4</td></tr>
-<tr><td></td><td></td><td>polarised Gowdy, expanding / collapsing</td><td>3.94–3.96 / 3.99</td><td>4</td></tr>
-<tr><td></td><td></td><td>Teukolsky wave, Sommerfeld box, n = 30/60</td><td>3.89 for all four</td><td>4</td></tr>
-<tr><td></td><td></td><td>linear wave A = 10⁻⁸ (error at round-off at the finer grid)</td><td>3.11–3.48</td><td>4, flattened by round-off</td></tr>
-<tr><td></td><td></td><td>robust stability (noise on flat space, T = 10)</td><td>no growth (×1.6–3.1 from t = 1 to 10)</td><td>bounded</td></tr>
-<tr><td>complex scalar field</td><td><code>convergence_boson_star</code></td><td>right-hand side on the exact stationary boson star, ∂ₜφ = iωφ, n = 41/61</td><td>3.81</td><td>4</td></tr>
-<tr><td></td><td></td><td>massive Klein–Gordon plane wave, ω² = k² + 1</td><td>3.98</td><td>4</td></tr>
-<tr><td>M1 neutrino transport</td><td><code>m1::convergence_tests</code></td><td>homogeneous sphere (Smit et al. 2000), error against the exact transport solution inside the sphere, Δx = 0.2/0.1</td><td>1.12</td><td>1 (the source jumps at the surface)</td></tr>
-<tr><td></td><td></td><td>free-streaming pulse along an axis, 6–51 cells per width</td><td>1.55, 1.60, 1.84</td><td>2 asymptotically (see below)</td></tr>
-<tr><td></td><td></td><td>oblique free-streaming pulse, n = (1, 1, 0)/√2, 2D</td><td>1.53</td><td>as along an axis: 1.55</td></tr>
-<tr><td>mesh refinement</td><td><code>convergence_refinement</code></td><td>exact moving feature crossing a refined box, error on both levels, h0 = 0.4/0.2</td><td>2.60–3.68 (pre-asymptotic)</td><td>2–4</td></tr>
-<tr><td></td><td></td><td>the same, h0 = 0.2/0.1 (ignored, ~20 min)</td><td>3.39–3.66</td><td>2–4</td></tr>
-<tr><td>GPU path</td><td><code>numerical-relativity-gpu</code>, <code>convergence_tests</code></td><td>Teukolsky wave on one box, n = 25/49</td><td>3.91, and equal to the processor bit for bit</td><td>4</td></tr>
-<tr><td></td><td></td><td>Teukolsky wave through a refinement interface</td><td>5.00 (coarse grid pre-asymptotic), bit for bit</td><td>2–4</td></tr>
-<tr><td></td><td></td><td>oblique free-streaming M1 pulse through a fluid box</td><td>1.48, bit for bit</td><td>as on the processor</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>What the numbers say, beyond “it converges”:</p>
-<ul>
-<li><strong>CCZ4 and Z4cc</strong> give the same errors as Z4c to the printed digits on the gauge waves, Gowdy and the Teukolsky
-wave: their extra terms act only where the Z4 constraints are violated, which on these exact solutions is at
-truncation level and does not change the leading error.</li>
-<li><strong>M1 free streaming</strong> converges at second order only asymptotically. The scheme blends the central flux with the
-dissipative one through a minmod-type limiter, which takes the first-order flux at an extremum; at the
-resolutions of a production run (a few cells across a feature) the order is about 1.5.</li>
-<li><strong>The homogeneous sphere</strong>’s exact solution is that of the transport equation, not of the M1 closure: outside the
-sphere the M1 solution differs from it by the closure’s own error. Inside, the error falls at first order. The
-test gives each cell the fraction of its volume inside the sphere; counting a cell as inside when its centre is
-makes the discrete sphere’s volume jump from grid to grid and the measured order erratic (0.97, then 2.77).</li>
-<li><strong>The GPU</strong> runs these problems and equals the processor bit for bit on the coarser grid, so every processor
-convergence result on the same code path holds on the card.</li>
-</ul>
-<p>The tests are regular (<code>cargo test</code> runs them, each under about two minutes on 4 threads); the longer versions
-(three resolutions) are <code>#[ignore]</code>d:</p>
+<p>Most tests take seconds; the longer versions (three resolutions instead of two, long runs) are <code>#[ignore]</code>d.
+Each physics module has tests on problems with known answers (an exact solution, or a high-precision
+reference): the error must fall at the order the scheme promises as the grid is refined, and the tests assert
+that order with a margin. They print the errors and orders they measure (add <code>-- --nocapture</code>). For example:</p>
 <pre><code class="language-sh">cargo test --release -p numerical-relativity --test convergence_formulations --test convergence_boson_star --test convergence_refinement
+cargo test --release -p numerical-relativity --test convergence_fluid_wave --test convergence_michel --test convergence_tabulated_eos
 cargo test --release -p numerical-relativity --lib m1::convergence_tests
 cargo test --release -p numerical-relativity --test convergence_puncture -- --ignored   # single black hole, hours on 4 threads
-cargo test --release -p numerical-relativity-gpu --lib convergence_tests                 # on a card (or --features emulate)
 </code></pre>
-<p>A second set covers the fluids, the magnetic field, the tables and the horizon finder. Each runs the module at three resolutions, measures the
-error against the exact solution, and asserts the order the scheme should give. Where the GPU has the code path,
-the same problem runs on the GPU too: on the coarsest grid every value must equal the processor’s bit for bit, and
-the GPU’s own errors must show the same order. Measured on 19 December 2026 (laptop, release build):</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>module</th><th>problem with a known answer</th><th>resolutions</th><th>measured order</th><th>expected</th><th>test</th></tr>
-</thead>
-<tbody>
-<tr><td>single-grid fluid (<code>Fluid3d</code>), MC</td><td>oblique density wave, ρ = 1 + 0.2 sin(π(x + y − 0.5t)), v = (0.3, 0.2, 0.1)</td><td>17, 33, 65 points per side</td><td>1.71, 2.10</td><td>2</td><td><code>solver/tests/convergence_fluid_wave.rs</code></td></tr>
-<tr><td>single-grid fluid, WENO-Z</td><td>the same, Δt ∝ h^5/3</td><td>17, 33, 65</td><td>8.21, 5.33</td><td>5</td><td>the same</td></tr>
-<tr><td>refinement-tree fluid (<code>FluidTree</code>), one level, MC / WENO-Z</td><td>the same, from the cell means and against them</td><td>17, 33, 65</td><td>1.46, 2.10 / 10.2, 5.92</td><td>2 / 5</td><td>the same</td></tr>
-<tr><td>refinement-tree fluid through a refined box, MC</td><td>the same, the wave crossing the box’s faces (MC prolongation)</td><td>17, 33, 65</td><td>1.70, 2.19</td><td>2</td><td>the same</td></tr>
-<tr><td>refinement-tree fluid through a refined box, WENO-Z</td><td>the same</td><td>17, 33, 65</td><td>6.05, 2.21 (minmod prolongation: <strong>1.45</strong>)</td><td>2 (the interface)</td><td>the same</td></tr>
-<tr><td>curved-spacetime fluxes and sources</td><td>Michel accretion onto a Schwarzschild black hole (Kerr–Schild, spacetime fixed, excision inside 1.5 M), ρ in 2.2 M ≤ r ≤ 3.6 M</td><td>h = M/2, M/4, M/8</td><td>2.26, 2.04</td><td>2</td><td><code>solver/tests/convergence_michel.rs</code></td></tr>
-<tr><td>GRMHD, constrained transport</td><td>circularly polarised Alfvén wave (Del Zanna et al. 2007) along (1, 2, 0)/√5, periodic, half a period</td><td>24×12, 48×24, 96×48 cells</td><td>2.61, 2.19</td><td>2</td><td><code>mhd::tests::oblique</code></td></tr>
-<tr><td>GRMHD on the refinement tree</td><td>the same wave in 3D, to t = 0.2</td><td>17, 33, 65</td><td>2.65, 2.35</td><td>2</td><td><code>solver/tests/convergence_alfven_tree.rs</code></td></tr>
-<tr><td>tabulated EOS</td><td>a table of a polytrope plus a thermal part (not exact under trilinear interpolation): p, ε, T(ρ, p), T(ρ, ε), c_s²</td><td>Δ ln ρ = 0.144, 0.072, 0.036</td><td>2.01–1.96 (all five)</td><td>2</td><td><code>solver/tests/convergence_tabulated_eos.rs</code></td></tr>
-<tr><td>shock tubes, MC + HLLE</td><td>Mignone–Bodo 1, 2, Martí–Müller blast waves 1, 2 (exact Riemann solution), L1 of ρ</td><td>100, 200, 400, 800 cells</td><td>0.71, 0.88, 0.86, 0.45 (blast wave 2: 0.58 from 400 to 800)</td><td>2/3 to 1</td><td><code>fluid_scheme::tests::rates</code></td></tr>
-<tr><td>shock tubes, WENO-Z + HLLC</td><td>the same</td><td>100 … 800</td><td><strong>0.51</strong>, 0.94, 0.90, 0.65 (0.77)</td><td>5/6 to 1</td><td>the same</td></tr>
-<tr><td>stable TOV star, F-mode, spacetime fixed</td><td>K = 100, Γ = 2, M = 1.4: 2.686 kHz (the linear equation of its radial modes, <code>benchmarks/tools/tov_cowling_modes.py</code>)</td><td>finest h = 1, 0.5, 0.25</td><td>2.360, 2.617, 2.671 kHz (−12.1, −2.6, −0.56 %): 2.24, 2.20</td><td>1 to 2 (the surface)</td><td><code>solver/tests/convergence_tov_fmode.rs</code></td></tr>
-<tr><td>horizon finder</td><td>Schwarzschild M_irr = 1; Kerr a = 0.6 multipoles</td><td>n = 41, 81; h = 0.108, 0.072</td><td>3.96; J₃ 3.50, M₄ 4.10</td><td>4</td><td><code>horizon::tests</code></td></tr>
-</tbody>
-</table></div>
-</div>
-<p>On the GPU (emulated, <code>--features emulate</code>; <code>gpu/src/convergence_tests.rs</code>, <code>gpu/src/eos/tests/convergence.rs</code>): the
-oblique wave through <code>GpuFluid</code> (MC) and <code>GpuFluidTree</code> (refined box, MC; one level, WENO-Z), Michel accretion, the
-Alfvén wave on the tree, the tabulated EOS at three table spacings and the TOV star’s F-mode at the coarse grid:
-every value equal to the processor’s on the coarsest grid, and the same errors and orders on the GPU as in the
-table (the tabulated EOS: ε and c_s² at second order, 2.01 and 2.00). On a card these take seconds; emulated, about
-nine minutes together.</p>
-<p>What the table shows that was not known before (findings of these tests):</p>
-<ul>
-<li><strong>Through a refined box, WENO-Z converged at 1.5, not 2</strong> (corrected). Once the grids resolve the wave the
-error is the coarse–fine interface’s (at 65 points 6.7 × 10⁻⁶, against 4.1 × 10⁻⁹ on one level). Two causes,
-found by replacing one operator at a time with the exact solution. First, the minmod prolongation into the box’s
-ghost cells: its slopes are one-sided wherever the two differences differ, which leaves an O(h²) error with a
-large, non-smooth coefficient (with the cells started from their means: 1.45). The MC prolongation with AMReX’s
-range limiter, the run files’ default (<code>[fluid] prolongation</code>, see <a href="fluids.html">Fluids</a>), gives 2.21
-and an error five times smaller (L1 at 65 points 9.9 × 10⁻⁷, against 5.0 × 10⁻⁶ with minmod). Second, the test itself: it started the
-cells from the wave’s value at their centres, and for centre values the restriction (the mean of eight children)
-is itself an O(h²) step, which held the order at 1.7–1.8 whatever the prolongation; the tree’s cells hold cell
-means, and the test now starts and measures them so. With MC the interior error, ten times larger at these
-resolutions, hid the interface.
-Nothing got worse elsewhere: the shock tube into a refined box (<code>a_shock_tube_crosses_a_refined_box</code>) has half
-the error in the box with MC (mean |ρ − ρ_1D| 0.038 against 0.073), the shock where the fine 1D solution has it
-(one fine cell ahead with minmod), and a reflection upstream at 3 % of the coarse run’s own error (1 % with
-minmod); the static TOV star on two levels to t = 5 keeps its central density and rest mass the same to four
-digits with either prolongation (<code>a_tov_star_on_refined_levels_with_the_mc_prolongation</code>).</li>
-<li><strong>Mignone–Bodo problem 1 with WENO-Z converges at 0.5 in L1</strong>, below the 5/6 of a contact: the fifth-order
-reconstruction oscillates behind the two strong shocks, and the start-up error where the flows collide decays
-slowly. MC converges at 0.71.</li>
-<li><strong>Martí–Müller blast wave 2</strong> is not yet in its asymptotic range at 800 cells: the shell is 0.004 wide, 3 cells.</li>
-<li><strong>The F-mode’s stall at −1.3 % was the test’s, not the solver’s</strong> (corrected). The test fitted one sinusoid over two periods, which the
-overtones pull 0.55 % low, and compared with 2.701 kHz, a nonlinear code’s value (Font et al. 2002, Table I), 0.55 % above the star’s
-linear mode. Fitting F and H1 together over five periods against the linear mode, the error falls at orders 2.24 and 2.20, and the
-extrapolated frequency is 2.685 kHz (−0.03 %). On the exact modes’ signal the new fit itself is 0.06 % low, 0.3 % if the overtones are damped.</li>
-<li>The Hamiltonian-constraint residual of the puncture data with matter converges at 3.28 between n = 25 and 49
-because the coarse grid samples the source with two points per width: from 49 to 97 the order is 3.72, rising
-towards 4.</li>
-</ul>
-<p>The tests assert these orders with a margin (and the findings at what they show, so that a further loss fails).
-The longer versions (Michel accretion to 20 M, the F-mode at finer grids and coupled to Einstein’s equations) are
-<code>#[ignore]</code>d.</p>
-<h2 id="before-each-release-the-integration-test"><a class="header" href="#before-each-release-the-integration-test">Before each release: the integration test</a></h2>
-<p>Unit tests check the parts; before every release a few real simulations are also run end to end — run file,
+<p>The chapters name the tests of their module (<code>gh::</code>, <code>sgb::</code>, <code>cce::</code>, <code>cosmology::</code> and so on).</p>
+<p>When a graphics card is in the machine, <code>cargo test</code> also runs the GPU tests on it. To keep the card out of a
+test run (for example while it runs a simulation), hide it: <code>CUDA_VISIBLE_DEVICES= cargo test --release</code>
+(<code>HIP_VISIBLE_DEVICES=</code> for AMD). The tests that need a card then say so and pass.</p>
+<h2 id="the-gpu-tests"><a class="header" href="#the-gpu-tests">The GPU tests</a></h2>
+<p>Every GPU path has a processor twin, and its tests require the GPU’s results to be computationally equivalent
+(identical to the last bit) to the processor’s: every value is compared, and the count of differing values must
+be zero. On a machine with a card:</p>
+<pre><code class="language-sh">NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1
+</code></pre>
+<p><code>NR_REQUIRE_GPU</code> makes a missing device an error instead of a quiet skip, so a run on a GPU machine cannot pass by
+skipping. <code>--test-threads 1</code> keeps the tests from competing for the card’s memory. For an AMD card, build with
+<code>--features hip</code> (<code>gpu/test_on_amd.sh</code> runs the suite there).</p>
+<p>Without a card, the feature <code>emulate</code> runs the GPU code on the processor, with the kernels compiled as C++ by the
+system’s <code>g++</code> (see <a href="gpu.html#checking-kernels-without-a-card">Checking kernels without a card</a>):</p>
+<pre><code class="language-sh">cargo test --release -p numerical-relativity-gpu --features emulate
+</code></pre>
+<h2 id="the-golden-runs"><a class="header" href="#the-golden-runs">The golden runs</a></h2>
+<p>The golden corpus is a set of short runs of every system (observers, refinement, horizons, excision, tracers,
+branching, failure snapshots, checkpoints), each reduced to a digest of its output. The processor must give the
+recorded digests; on the GPU every case must give the processor’s digests, and every checkpoint written on the
+processor must resume on the GPU to the straight run’s digest. A change that moves any bit of these runs shows at
+once.</p>
+<pre><code class="language-sh">cargo test --release -p numerical-relativity --test golden_runs                    # on the processor
+NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1   # on a card
+cargo test --release -p numerical-relativity-gpu --features emulate --test golden_gpu                   # without a card
+</code></pre>
+<p>After an intended change of results, record new digests with <code>ROEMER_GOLDEN_RECORD=1</code> (on the processor test),
+check them, and commit them with the change that explains them. The digests are described in
+<code>solver/tests/golden/mod.rs</code>.</p>
+<h2 id="the-testbeds"><a class="header" href="#the-testbeds">The testbeds</a></h2>
+<p>The community “Apples with Apples” testbeds run for 1000 crossing times, too long for the test suite. They have
+their own command:</p>
+<pre><code class="language-sh">roemer testbed gauge-wave-0.01 --rho 1,2,4 --t-end 1000 --every 10 --out results
+benchmarks/runs/testbeds/run_all.sh              # the whole matrix
+benchmarks/runs/testbeds/run_paper_settings.sh   # the matrix with the comparison paper's dissipation
+</code></pre>
+<p>The tests, their options and the settings that matter are in <a href="benchmarks.html">Standard benchmarks</a>.</p>
+<h2 id="the-release-integration-test"><a class="header" href="#the-release-integration-test">The release integration test</a></h2>
+<p>Unit tests check the parts; before every release a few real simulations are also run end to end (run file,
 initial data, evolution on the GPU, refinement boxes moving and merging, horizon finder, wave extraction,
-analysis — and their results are compared with stored reference values. This catches regressions that only
-show in a whole run. One case per study, at coarse resolution, about 3 hours on an RTX 4090 in total:</p>
+analysis) and their results compared with stored reference values. This catches regressions that only show in a
+whole run. Most cases are reproductions of papers, at coarse resolution; all of them take about 4 hours on an RTX 4090:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
 <tr><th>case</th><th>run file</th><th>quantities</th></tr>
 </thead>
 <tbody>
-<tr><td><code>r1</code></td><td><code>studies/orbiting-binary/runs/binary_r1.toml</code> (orbiting binary, ~2 h)</td><td>final χ, M_H and J_akv of the common horizon (mean over t ≥ 220), time of the peak of |Ψ₄ (2,2)| at r = 40, E_rad and J_z,rad extrapolated to infinity (as <code>roemer waves --mass 1.01 --order 1</code>), time the common horizon is first found</td></tr>
-<tr><td><code>star</code></td><td><code>studies/unstable-star-collapse/runs/collapse_vm001_h025_box12.toml</code> (collapsing neutron star, ~15 min)</td><td>horizon formation time, horizon mass and rest mass outside at t = 61, central density at t = 20, 40, 50, the time the run stops (inside the black hole, expected)</td></tr>
-<tr><td><code>headon</code></td><td><code>benchmarks/runs/black_holes/head_on_gpu.toml</code> (head-on collision, ~30–40 min)</td><td>time the common horizon is first found, final irreducible mass, radiated energy at r = 10</td></tr>
+<tr><td><code>r1</code></td><td><code>verification/orbiting-binary/runs/binary_r1_cce_long.toml</code> (orbiting binary with two worldtubes, about 2 hours)</td><td>final χ, M_H and J_akv of the common horizon (mean over t ≥ 220), time of the peak of |Ψ₄ (2,2)| at r = 40, E_rad and J_z,rad extrapolated to infinity (as <code>roemer waves --mass 1.01 --order 1</code>), time the common horizon is first found; from <code>roemer cce</code> at r = 30 and 50: the (2,2) news against SXS:BBH_ExtCCE:0001 (mismatch at most 0.01), the growth of h₂₀ over the reference’s (0.8 to 1.2), and our own peak of the news and growth of h₂₀</td></tr>
+<tr><td><code>star</code></td><td><code>verification/unstable-star-collapse/runs/collapse_vm001_h025_box12.toml</code> (collapsing neutron star, about 15 minutes)</td><td>horizon formation time, horizon mass and rest mass outside at t = 61, central density at t = 20, 40, 50, the time the run stops (inside the black hole, expected)</td></tr>
+<tr><td><code>headon</code></td><td><code>benchmarks/runs/black_holes/head_on_gpu.toml</code> (head-on collision, 30 to 40 minutes)</td><td>time the common horizon is first found, final irreducible mass, radiated energy at r = 10</td></tr>
+<tr><td><code>sgb</code></td><td><code>benchmarks/runs/sgb/er2021_fig2_a0_h010.toml</code> (scalar–Gauss–Bonnet hair on a black hole, about 12 minutes)</td><td>the scalar on the horizon at t = 100M against East &amp; Ripley 2021 (within 2 %), its peak and its final value, the hole’s mass, the end time</td></tr>
+<tr><td><code>sigw</code></td><td><code>verification/scalar-induced-gw/runs/sigw_n256_a1e-3_seed2.toml</code> (scalar-induced gravitational waves, about an hour)</td><td>the spectrum’s peak against Ning et al. 2026 (within 7.5 %) and its shell, the spectrum in two shells, the final scale factor</td></tr>
 </tbody>
 </table></div>
 </div>
@@ -313,9 +129,66 @@ cargo test --release -p roemer --test release_regression -- --ignored --nocaptur
 <p>It prints a table (quantity, reference, value, difference, tolerance, ok) and fails on any deviation, on a
 quantity it cannot measure, and on a quantity without a reference. After an intended change of results, record
 the new values with <code>NR_REGRESSION_RECORD=1</code> (the file keeps its comments), check them, and run once more
-without recording: the second run shows the run-to-run variation the tolerances must cover. With
+without recording: the second run shows the run-to-run variation the tolerances must cover. A comparison with a paper keeps
+the paper’s number and its pass mark; recording never overwrites them. With
 <code>NR_REGRESSION_OUTPUTS=dir1:dir2</code> the test measures existing outputs (<code>&lt;run file name&gt;.h5</code>) instead of running.
 The quantities are computed with the code of the tools (<code>numerical_relativity::analysis::waveforms::analyse</code> is <code>roemer waves</code>).</p>
+<p>The results of all these suites for a release (counts, times, hardware, and this test’s quantities) are in its test record,
+<code>benchmarks/release_records/&lt;version&gt;.json</code>.</p>
+<p><a id="known-limitations-of-release-011"></a></p>
+<h2 id="known-limitations"><a class="header" href="#known-limitations">Known limitations</a></h2>
+<p>What you need to know before you run: what does not work, and what is experimental. How each area of physics
+fared against its papers is on the <a href="https://numericalsolution.com/verification.html">Verification</a>
+pages.</p>
+<ul>
+<li><strong>The gravitational-wave memory is validated at one worldtube (r = 30) of one binary only:</strong> the series <code>memory</code>, the
+balance-law report and <code>roemer cce memory</code>. Noise of the Cauchy evolution in the recorded modes with l ≥ 4 enters it (at
+r = 50 it misses its pass mark narrowly), and its absolute value is not given (<a href="null-infinity.html">Waveforms at null infinity</a>).</li>
+<li><strong>CCE does not fix the BMS frame</strong>, so the strain’s late constant level is not determined. Below the default
+<code>l_max</code> (24) the even-l, m = 0 modes drift. A worldtube sphere that crosses the edge of a refinement box leaves a
+slow drift with the boxes’ symmetry, and on strongly non-round worldtubes the modes at the filter’s edge still grow,
+late in the run.</li>
+<li><strong>Superradiance is validated at one configuration only</strong> (spin 0.99M, Mμ = 0.4), narrowly and at one grid spacing. The
+finest box must hold the ergoregion; the programs refuse other layouts. It runs from a program, not from a run file (<a href="proca-stars.html">Proca stars</a>).</li>
+<li><strong>Hyperboloidal slices are experimental:</strong> the spherically symmetric wave equation in flat spacetime, on the
+processor, without a run file, not coupled to Einstein’s equations (<a href="hyperboloidal.html">Hyperboloidal slices</a>).</li>
+<li><strong>Black-hole excision works for holes at rest only.</strong> A moving excised hole becomes non-finite on fine grids;
+<code>roemer run</code> and <code>roemer check</code> warn about a hole with a velocity. Binary black holes cannot be excised: use
+punctures for them (<a href="generalized-harmonic.html">The generalized harmonic formulation</a>).</li>
+<li><strong>Spinning holes are tested only up to a = 0.7M</strong>: in the generalized harmonic formulation to 300M, where the
+constraint grows slowly and about linearly for a cause not yet known; in scalar–Gauss–Bonnet gravity to 100M.
+Higher spins and longer runs are untested.</li>
+<li><strong>Scalar–Gauss–Bonnet gravity needs a weak coupling and one hole at rest.</strong> A run stops where the equations have
+no solution (<a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a>).</li>
+<li><strong>Cosmology has no refined grids, no dust and no branching from a checkpoint</strong> (nor continuing a completed run). The FLRW exterior is
+experimental, on the processor only, and not yet shown to isolate anything (<a href="cosmology.html">Cosmology</a>).</li>
+<li><strong>A fast, compact star crossing a box’s edge can stop the run</strong>, also with the last step of the <code>mc</code>
+prolongation’s fall-back. What falls back is not counted in the log or the diagnostics. Two cases have no test:
+the parent’s value kept with a table, and with a magnetic field. If a run ends with “con2prim did not converge”
+at a box’s edge, try <code>[fluid] prolongation = "minmod"</code> (<a href="fluids.html">Fluids</a>).</li>
+<li><a id="amd-cards"></a><strong>AMD cards:</strong> the GPU tests last ran on AMD cards with the code of 13 December 2026 (shortly after 0.5.0), and nearly all
+kernels have changed since; only the linear code’s (<code>linear.cu</code>) are the same. Never run on an AMD card: stars on
+refined grids, piecewise-polytropic and tabulated equations of state, magnetic fields, neutrinos, BSSN, boson and Proca stars,
+generalized harmonic, scalar–Gauss–Bonnet, superradiance and cosmology. Run <code>gpu/test_on_amd.sh</code> on your card first.</li>
+<li><strong>Your own matter with exactly six fields runs on the GPU with Maxwell’s physics, without a message.</strong> The GPU recognises
+Maxwell by its number of fields. Run such a model on the processor, or give the evolver its <code>GpuMatter</code>
+(<a href="matter.html#on-the-gpu-gpumatter">Your own matter</a>).</li>
+<li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files, and has no CCE.</strong>
+Use the program <code>roemer</code>; <code>nr.load</code> reads its output.</li>
+<li><strong><code>[checkpoint] keep_last</code> is not available for generalized harmonic and scalar–Gauss–Bonnet run files.</strong></li>
+<li><a id="known-limitations-of-release-010"></a><strong>Do not rely on the magnetic energy or the merger time of a
+magnetised merger.</strong> The magnetic-field module passes its tests against exact solutions, but its comparison with
+a published magnetised merger (Wen et al. 2026) failed on exactly these two quantities. The late
+merger is mostly the coarse grid: at a finest spacing of 295 m instead of 369 m the time is inside its mark, but the number of
+orbits still misses, narrowly
+(<a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</li>
+<li><strong>Collisions of boson stars are not validated.</strong> With <code>[grid.chains]</code> the boxes follow each boson star (its
+centroid of |φ|²). A head-on collision at half the resolution of the published run forms a horizon, and the run then stops with
+non-finite values: a grid-scale mode of the scalar field grows inside the horizon, which the default dissipation (0.1) does
+not hold. Give a boson-star run that forms a black hole more dissipation: with 0.5 the mode decays over the 20 time units
+tested, but no run has yet been shown to get past the time of the stop. The collision’s radiated energy has not been measured. The published resolution needs
+about 150 GB of memory, because the boxes of two merged stars become one cube that covers both (<a href="boson-stars.html">Boson stars</a>).</li>
+</ul>
 		</div>
 	</div>
 </div>
@@ -323,7 +196,6 @@ The quantities are computed with the code of the tools (<code>numerical_relativi
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="hyperboloidal.html"><small>&larr; Previous</small>Hyperboloidal slices (experimental)</a>
-	<a class="next" href="reproducing.html"><small>Next &rarr;</small>Reproducing the study</a>
 </nav>
 
 <footer class="site-footer">

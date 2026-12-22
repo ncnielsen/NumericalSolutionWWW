@@ -32,17 +32,17 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.12.0, chapter 24 of 29</div>
+		<div class="kicker">User guide for 0.13.0, chapter 24 of 29</div>
 		<h1>Proca stars: the complex massive vector field</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html" aria-current="page">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#conventions">Conventions</a></li><li><a href="#equilibrium-stars">Equilibrium stars</a></li><li><a href="#run-files">Run files</a></li><li><a href="#validation-in-3d">Validation in 3D</a></li><li><a href="#in-code">In code</a></li><li><a href="#open-items">Open items</a></li><li><a href="#superradiance-round-a-spinning-black-hole-experimental-not-validated">Superradiance round a spinning black hole (experimental, not validated)</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html" aria-current="page">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#conventions">Conventions</a></li><li><a href="#equilibrium-stars">Equilibrium stars</a></li><li><a href="#run-files">Run files</a></li><li><a href="#verification">Verification</a></li><li><a href="#in-code">In code</a></li><li><a href="#open-items">Open items</a></li><li><a href="#superradiance-round-a-spinning-black-hole-validated-at-one-configuration">Superradiance round a spinning black hole (validated at one configuration)</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A complex massive vector field (a Proca field) is built-in matter, and Proca stars, its
 self-gravitating equilibrium solutions, are a kind of initial data: single stars, boosted stars and superposed
-stars, on the processor and on the graphics card (bit for bit). The code is one module, <code>numerical_relativity::fields::proca</code>
+stars, on the processor and on the graphics card (computationally equivalent, identical to the last bit). The code is one module, <code>numerical_relativity::fields::proca</code>
 (the field and its charge) with <code>proca::star</code> (the stars). The run-file kind <code>proca_star</code> and the observer <code>noether</code>
 are entries of the run-file registry, built in (<a href="extensions.html#built-in-pieces-with-build-functions-boson-and-proca-stars">Extending the software</a>).</p>
 <h2 id="conventions"><a class="header" href="#conventions">Conventions</a></h2>
@@ -81,29 +81,8 @@ ADM mass M, the charge Q, ω (lapse → 1 at infinity), the areal radius r₉₉
 profile. Stars are labelled by their central scalar potential |Φ_c| = f(0)/α(0), gauge invariant; Sanchis-Gual et
 al. tabulate it (their value is √(4π) times ours, from their scaling 4πG = 1). <code>ProcaStar::with_frequency(omega, options)</code> finds the star of a given frequency on the branch that starts at the Newtonian limit (ω falls along it
 from 1 to its minimum, past the maximum mass).</p>
-<p>Compared with the published numbers (tests <code>proca::tests</code>):</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>model</th><th>quantity</th><th>here</th><th>published</th></tr>
-</thead>
-<tbody>
-<tr><td>PS1, ω = 0.95 (Sanchis-Gual et al. 2017, Table I)</td><td>M, Q, √(4π)|Φ_c|</td><td>0.84923, 0.86225, 0.02139</td><td>0.849, 0.864, 0.0214</td></tr>
-<tr><td>PS2, ω = 0.90</td><td>M, Q, √(4π)|Φ_c|</td><td>1.03537, 1.06247, 0.07789</td><td>1.036, 1.063, 0.0779</td></tr>
-<tr><td>PS3, ω = 0.85 (unstable branch)</td><td>M, Q, √(4π)|Φ_c|</td><td>1.03858, 1.06521, 0.21211</td><td>1.039, 1.065, 0.2121</td></tr>
-<tr><td>PS4, √(4π)|Φ_c| = 2.2547 (on the spiral)</td><td>ω, M, Q</td><td>0.85000, 0.57570, 0.50378</td><td>0.85, 0.576, 0.504</td></tr>
-<tr><td>PS5, √(4π)|Φ_c| = 5.6473 (on the spiral)</td><td>ω, M, Q</td><td>0.90000, 0.49624, 0.41220</td><td>0.90, 0.496, 0.412</td></tr>
-<tr><td>the most massive star (Brito et al. 2016)</td><td>M_max, ω there</td><td>1.05812, 0.87362</td><td>1.058, 0.875</td></tr>
-<tr><td>the largest charge (Brito et al. 2016)</td><td>Q_max</td><td>1.08799</td><td>1.088</td></tr>
-<tr><td>the smallest frequency (Sanchis-Gual et al., app. A)</td><td>ω_min, M there</td><td>0.81375, 0.8199</td><td>0.814, ≈ 0.82</td></tr>
-<tr><td>the Newtonian limit, |Φ_c| = 2·10⁻⁴</td><td>μQ/M</td><td>1.0019</td><td>→ 1</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>The published values are themselves numerical. The tests hold M to one unit of the last printed digit, Q to 0.3 %
-(PS1’s Q comes out 0.2 % below the table, while the maximum charge agrees with Brito et al. to all printed digits),
-|Φ_c| to 0.5 %, and the frequencies at M_max and Q_max to 0.002 (Brito et al. print ω ≃ 0.875). The solve is converged
-in its radial step to 10⁻⁹, and Brito et al.’s virial relation holds to 10⁻¹¹.</p>
+<p>The masses, charges and frequencies agree with Sanchis-Gual et al. 2017 and Brito et al. 2016 (tests <code>proca::tests</code>;
+the comparison: <a href="https://numericalsolution.com/verification/fundamental-fields.html">Fundamental fields</a>).</p>
 <h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
 <pre><code class="language-toml">[initial_data]
 kind = "proca_star"
@@ -121,23 +100,11 @@ every = 1.0
 <p>Every box of the run carries the field, also boxes that move, merge or are regridded. A single star starts with its
 own lapse and shift (boosted for a moving star); several stars are superposed plainly, γ = Σ γ_A − (n − 1) δ, with
 the fields added, α = (det γ)^(−1/6) and β = 0 (an approximation: the constraints are violated where the stars
-overlap). <code>[device] kind = "gpu"</code> runs them on the graphics card with the same results to the last bit.</p>
-<h2 id="validation-in-3d"><a class="header" href="#validation-in-3d">Validation in 3D</a></h2>
-<ul>
-<li>The initial data satisfy the Hamiltonian, momentum and Gauss constraints to the grid’s truncation error, falling
-at fourth order (orders 3.95–3.98, at rest and boosted to v = 0.3).</li>
-<li>The right-hand side of the 22 fields for a star at rest equals the exact rotation ∂_t X_R = ω X_I, ∂_t X_I = −ω X_R
-to truncation error, falling at fourth order (order 3.96): every term a static curved background exercises.</li>
-<li>A star on the stable branch (|Φ_c| = 0.02, ω = 0.904, M = 1.027) on two levels (spacing 0.8 on the star), coupled
-to Z4c, over t = 16 (more than two periods of the field): the charge changes by 5.2·10⁻⁵, the central |Φ| by 0.29 %,
-the central lapse by 1.7·10⁻⁴, and the Gauss constraint does not grow. With spacing 0.6 the drift is smaller
-(<code>stable_star_converges</code>, ignored by default, about 20 minutes on two threads): the central |Φ| drifts by
-0.085 % (order 3.9 in the spacing 0.8 → 0.58), the charge by 1.2·10⁻⁵.</li>
-<li>The charge on the boxes of a run file equals the equilibrium star’s to the grid’s accuracy (0.3 % at spacing 0.8),
-also for a moving star.</li>
-<li>GPU tests GF29 (the right-hand side, Z4c and CCZ4, with and without damping), GF30 (RK4 evolution) and GR31 (a
-refined run file, also stopped and resumed on the GPU): every value equal to the processor’s.</li>
-</ul>
+overlap). <code>[device] kind = "gpu"</code> runs them on the graphics card with computationally equivalent results.</p>
+<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
+<p>Validated against Sanchis-Gual et al. 2017 (the masses of equilibrium Proca stars) and by convergence tests in 3D; results:
+<a href="https://numericalsolution.com/verification/fundamental-fields.html">Fundamental fields</a>. The longer test of a stable
+star coupled to Z4c, <code>stable_star_converges</code>, is ignored by default (about 20 minutes on two threads).</p>
 <h2 id="in-code"><a class="header" href="#in-code">In code</a></h2>
 <pre><code class="language-rust no_run">use numerical_relativity::fields::proca::star::{PlacedStar, ProcaStar, ProcaStarData, SolveOptions};
 use numerical_relativity::fields::proca::{noether_charge, ProcaField};
@@ -156,30 +123,20 @@ println!("Q on the grid = {}", noether_charge(&amp;g));
 <h2 id="open-items"><a class="header" href="#open-items">Open items</a></h2>
 <p>Rotating Proca stars (Brito et al.’s m ≥ 1 families) need an axisymmetric elliptic solver; boxes that follow the
 stars and binaries with an adjusted superposition are not done yet.</p>
-<h2 id="superradiance-round-a-spinning-black-hole-experimental-not-validated"><a class="header" href="#superradiance-round-a-spinning-black-hole-experimental-not-validated">Superradiance round a spinning black hole (experimental, not validated)</a></h2>
+<h2 id="superradiance-round-a-spinning-black-hole-validated-at-one-configuration"><a class="header" href="#superradiance-round-a-spinning-black-hole-validated-at-one-configuration">Superradiance round a spinning black hole (validated at one configuration)</a></h2>
 <p><code>numerical_relativity::fields::superradiance</code> evolves the Proca field as a test field on a fixed Kerr background in
 Cartesian Kerr–Schild coordinates, on the boxes and the excision of the generalized harmonic module (a spheroid
 inside the horizon, its surface points copying time derivatives along the ingoing null direction). The program
 <code>gpu/examples/superradiance.rs</code> runs it on the GPU and writes the field’s energy and angular momentum outside the
 horizon against time; <code>SR_FILTER</code> makes cleaner start data by filtering an earlier run in time.</p>
-<p>It is <strong>experimental</strong>: it does not meet its pass mark. For spin 0.99M, Mμ = 0.4 and the m = 1 mode, against Dolan
-2018 (arXiv:1806.01604, Table I), at finest spacing 0.05M to 400M:</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th></th><th>this software</th><th>Dolan 2018</th><th>difference</th><th>pass mark</th></tr>
-</thead>
-<tbody>
-<tr><td>Mω_I (growth rate)</td><td>2.196·10⁻⁴</td><td>2.36943·10⁻⁴</td><td>−7.3 %</td><td>5 % (missed)</td></tr>
-<tr><td>Mω_R (frequency)</td><td>0.35921</td><td>0.35920565</td><td>+0.002 %</td><td>0.5 %</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>A finer grid, which should bring the growth rate closer, cannot be used yet: at spacing 0.025M the Gauss-constraint
-field near the excision surface grows by itself (0.010 to 0.023 per M from 68M on, against 0.0033 per M at 0.05M).
-Growth that is faster on the finer grid comes from the surface’s closure for spinning holes, not from physics; its
-cure belongs with the excision method for spinning and moving holes, a later study. The data of both runs and their
-commands are in <code>benchmarks/superradiance/</code>.</p>
+<p>It is <strong>validated at one configuration only</strong>: spin 0.99M, Mμ = 0.4, the m = 1 mode, finest spacing 0.05M. Against Dolan 2018
+(arXiv:1806.01604) the frequency agrees and the growth rate passes its mark, narrowly: it is 4.7 % low, the mark is 5 %
+(<a href="https://numericalsolution.com/verification/fundamental-fields.html">Fundamental fields</a>). The difference is not explained,
+and no finer grid has confirmed it. For another spin, mass or spacing, compare with a known rate first.
+The programs refuse a layout whose finest box does not hold the ergoregion, √(4M² + a²) from the hole, and four points
+beyond it (<code>fields::superradiance_layout::check</code>; the message names the points per side that would; <code>SR_ANY_LAYOUT=1</code>
+runs such a layout anyway, for diagnostics): with the box’s faces inside the ergoregion, a field grows by itself near
+the horizon. The data of the runs and their commands are in <code>benchmarks/superradiance/</code>.</p>
 		</div>
 	</div>
 </div>

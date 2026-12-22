@@ -32,21 +32,21 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for version 0.12.0</div>
+		<div class="kicker">User guide for version 0.13.0</div>
 		<h1>The numerical-relativity user guide</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html" aria-current="page">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">What the tests guarantee</a></li><li><a href="reproducing.html">Reproducing the study</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html" aria-current="page">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></aside>
 		<div class="content prose guide">
 <p align="center"><img src="https://numericalsolution.com/img/roemer/roemer-logo.svg" alt="Roemer" width="300"></p>
 
 <p>Welcome. This guide is for anyone who wants to simulate spacetime with <strong>Roemer</strong>, the numerical-relativity
 software whose crates are named <code>numerical-relativity</code>: black holes
 that orbit and merge, neutron stars that oscillate or collapse, and the gravitational waves they send out. The
-software is open source, written in Rust, and runs on the processor or on an ordinary graphics card, with the
-same results to the last bit.</p>
+software is open source, written in Rust, and runs on the processor or on an ordinary graphics card, with
+computationally equivalent results (identical to the last bit).</p>
 <p>You don’t need to know Rust to use it. A simulation is a short text file that says what to set up, how long to
 run and what to measure. One command runs it and writes everything into a single file that Python, or any tool
 that reads HDF5, can open.</p>
@@ -56,11 +56,12 @@ you’ll come back to most. If you want to go further (use the software as a lib
 own kind of matter, run on a graphics card or on several machines), the later chapters show how, and the last
 ones explain how it is built inside.</p>
 <p><strong>Elsewhere.</strong> What the software can and can’t do yet is on the
-<a href="https://numericalsolution.com/software.html">Software</a> pages, how we check it on
+<a href="https://numericalsolution.com/software.html">Software</a> pages, the evidence that it is right on
 <a href="https://numericalsolution.com/verification.html">Verification</a>, and what comes next on the
 <a href="https://numericalsolution.com/roadmap.html">Roadmap</a>. The API reference is on
-<a href="https://docs.rs/numerical-relativity">docs.rs</a>. Questions, ideas and reports of anything that doesn’t work are
-welcome in the <a href="https://github.com/ncnielsen/roemer/discussions">forum</a>.</p>
+<a href="https://docs.rs/numerical-relativity">docs.rs</a>. Questions and ideas are welcome by email (the address is at the bottom of every page of
+<a href="https://numericalsolution.com/">numericalsolution.com</a>); reports of anything that doesn’t work go to the
+<a href="https://github.com/ncnielsen/roemer/issues">issues</a>.</p>
 		</div>
 	</div>
 </div>
