@@ -13,6 +13,9 @@ Single sources:
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
   ../tensor/CHANGELOG.md   releases (Software pages)
+  ../tensor/benchmarks/release_records/<version>.json   the test record of each release: one page each, written whole to
+                       verification/releases/<version>.html, and the overview on the Releases page. Another folder:
+                       RELEASE_RECORDS=/path/to/release_records. Without the folder both stay as they are.
   ../tensor/gpu/devices.json   supported and tested GPUs (Software pages; every card's Z4c ns per point)
   ../tensor/context_ai_assisted_development/08_documentation/scaling_matrix.json   which evolver runs at which level of scaling
                        (Scalability overview) and the work items by version (Roadmap). Another file: SCALING_MATRIX=/path/to/file.
@@ -32,6 +35,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(os.path.dirname(ROOT), "tensor")
+RECORDS = os.environ.get("RELEASE_RECORDS") or os.path.join(CODE, "benchmarks", "release_records")
 
 MATRIX = os.environ.get("SCALING_MATRIX") or os.path.join(CODE, "context_ai_assisted_development", "08_documentation", "scaling_matrix.json")
 
@@ -659,6 +663,231 @@ def scaling_roadmap(m):
     return out.rstrip("\n")
 
 
+# the suites every release record has (benchmarks/tools/release_record.py in the code repository)
+SUITES = ["Processor suite", "GPU suite, emulated", "GPU suite on the card", "Golden runs on the card", "Release integration test",
+          "Python packages"]
+# the integration test's simulations and quantities in words (benchmarks/regression/reference.toml); a name not listed is shown as it is
+CASES = {"r1": "Black-hole binary R1 through merger", "star": "Collapse of the unstable neutron star", "headon": "Head-on collision of two black holes",
+         "sgb": "Scalar&ndash;Gauss&ndash;Bonnet gravity", "sigw": "Scalar-induced gravitational waves"}
+QUANTITIES = {
+    "r1.chi": "Final black hole, dimensionless spin", "r1.M_H": "Final black hole, mass", "r1.J_akv": "Final black hole, angular momentum",
+    "r1.psi4_22_peak_r40": "Time of the peak of &Psi;<sub>4</sub> (l = m = 2) at r = 40", "r1.E_rad": "Radiated energy",
+    "r1.J_z_rad": "Radiated angular momentum", "r1.common_horizon_from": "Common horizon found from time",
+    "star.horizon_from": "Horizon found from time", "star.M_irr_t61": "Horizon&rsquo;s irreducible mass at t = 61",
+    "star.rest_mass_outside_t61": "Rest mass outside the horizon at t = 61", "star.rho_c_t20": "Central density at t = 20",
+    "star.rho_c_t40": "Central density at t = 40", "star.rho_c_t50": "Central density at t = 50", "star.run_ends_at": "Time at which the run ends",
+    "headon.common_horizon_from": "Common horizon found from time", "headon.M_irr_final": "Final black hole, irreducible mass",
+    "headon.E_rad_r10": "Radiated energy at r = 10"}
+
+
+def released_versions():
+    """(version, release date) of every release, newest first, from the headings of CHANGELOG.md."""
+    text = open(os.path.join(CODE, "CHANGELOG.md"), encoding="utf-8").read()
+    return re.findall(r"^## \[(\d+\.\d+\.\d+)\] — (\d{4}-\d\d-\d\d)$", text, re.M)
+
+
+def release_records():
+    """The test records of the published releases by version; None when there is no folder of records."""
+    if not os.path.isdir(RECORDS):
+        return None
+    out = {}
+    for version, date in released_versions():
+        path = os.path.join(RECORDS, version + ".json")
+        if os.path.exists(path):
+            rec = json.load(open(path, encoding="utf-8"))
+            assert rec["format"] == 1 and rec["version"] == version, path
+            assert rec["released"] == date, f'{path}: released {rec["released"]}, the changelog says {date}'
+            out[version] = rec
+    return out
+
+
+def day(iso):
+    y, m, d = iso.split("-")
+    months = "January February March April May June July August September October November December".split()
+    return f"{int(d)} {months[int(m) - 1]} {y}"
+
+
+def sci(x):
+    """2.08e-10 as 2.1 x 10^-10; values from 0.001 on as they are."""
+    if x == 0:
+        return "0"
+    if abs(x) >= 1e-3:
+        return f"{x:.2g}".replace("-", "&minus;")
+    m, e = f"{x:.1e}".split("e")
+    m = m.removesuffix(".0").replace("-", "&minus;")
+    return f"{m}&nbsp;&times;&nbsp;10<sup>&minus;{abs(int(e))}</sup>"
+
+
+def not_recorded(rec):
+    """(suite, why) of the suites without a result in the record."""
+    have, why = {s["name"] for s in rec["suites"]}, {n["name"]: n["why"] for n in rec.get("not_recorded", [])}
+    return [(n, why.get(n, "")) for n in SUITES + [n for n in why if n not in SUITES] if n not in have]
+
+
+def suite_verdict(v):
+    cls, label = {"passed": ("done", "Passed"), "failed": ("fail", "Failed"), "no reference": ("todo", "No reference yet")}[v]
+    return f'<span class="pill {cls}">{label}</span>'
+
+
+def releases_overview():
+    """The Releases page: every release, newest first, with its date, what its record holds and a link to its page."""
+    records = release_records() or {}
+    body = ""
+    for version, date in released_versions():
+        rec = records.get(version)
+        if not rec:
+            body += (f'<tr><th scope="row">{version}</th><td>{day(date).replace(" ", "&nbsp;")}</td><td colspan="3">No record yet</td></tr>\n')
+            continue
+        ss, missing = rec["suites"], not_recorded(rec)
+        total = {k: sum(s[k] for s in ss) for k in ("passed", "failed", "ignored")}
+        qs = [q for s in ss for q in s.get("quantities", [])]
+        what = (f"All {len(ss)} suites" if not missing else f"{len(ss)} of {len(ss) + len(missing)} suites")
+        if len(ss) == 1:
+            what += f" (the {ss[0]['name'][0].lower() + ss[0]['name'][1:]})"
+        what += f': {total["passed"]:,} passed, {total["failed"]} failed, {total["ignored"]} ignored'
+        if qs:
+            what += f'. Quantities within tolerance: {sum(q["verdict"] == "passed" for q in qs)} of {len(qs)}'
+        body += (f'<tr><th scope="row"><a href="verification/releases/{version}.html">{version}</a></th><td>{day(date).replace(" ", "&nbsp;")}</td><td>{what}</td>'
+                 f'<td class="r">{seconds(sum(s["wall_time_s"] for s in ss))}</td>'
+                 f'<td>{suite_verdict("passed" if all(s["verdict"] == "passed" for s in ss) else "failed")}</td></tr>\n')
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th scope="col">Release</th><th scope="col">Released</th>'
+            '<th scope="col">What was recorded</th><th scope="col" class="r">Total run time</th><th scope="col">Verdict of what was recorded</th></tr></thead>\n<tbody>\n'
+            + body + "</tbody>\n</table>\n</div>\n"
+            f'<p class="small">{len(released_versions())} releases, {len(records)} with a record; the release&rsquo;s number leads to its page. '
+            'The run time is the sum over the recorded suites, without compilation. A suite counts as recorded only if its log was kept.</p>')
+
+
+def release_page(rec, prev, nxt):
+    """verification/releases/<version>.html, whole; the shared parts are filled in by build()."""
+    v, date = rec["version"], rec["released"]
+    entry = f'https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#{v.replace(".", "")}--{date}'
+    ss, missing = rec["suites"], not_recorded(rec)
+    rows = ""
+    for name in SUITES + [s["name"] for s in ss if s["name"] not in SUITES] + [n for n, _ in missing if n not in SUITES]:
+        s = next((s for s in ss if s["name"] == name), None)
+        if s is None:
+            why = dict(missing)[name]
+            rows += (f'<tr><th scope="row">{name}</th><td colspan="5">{htmlmod.escape(why, quote=False)}</td>'
+                     '<td><span class="pill todo">Not recorded</span></td></tr>\n')
+            continue
+        hw = s["hardware"]
+        on = ", ".join(x for x in (hw.get("card"), hw.get("processor"), f'{hw["threads"]} threads' if "threads" in hw else None) if x)
+        rows += (f'<tr><th scope="row">{name}</th><td class="r">{s["passed"]}</td><td class="r">{s["failed"]}</td><td class="r">{s["ignored"]}</td>'
+                 f'<td class="r">{seconds(s["wall_time_s"])}</td><td>{on}</td><td>{suite_verdict(s["verdict"])}</td></tr>\n')
+    how = ""
+    for s in ss:
+        commit = (f'commit <a href="https://github.com/ncnielsen/roemer/commit/{s["commit"]}"><code>{s["commit"][:7]}</code></a>' if s["commit"]
+                  else "commit not recorded")
+        driver = f', driver {s["hardware"]["driver"]}' if "driver" in s["hardware"] else ""
+        more = " ".join(htmlmod.escape(x, quote=False) for x in (*(p.rstrip(".") + "." for p in s.get("problems", [])), s.get("note", "")) if x)
+        how += f'<li><strong>{s["name"]}:</strong> <code>{htmlmod.escape(s["command"], quote=False)}</code>; {commit}{driver}.{" " + more if more else ""}</li>\n'
+    test = next((s for s in ss if s.get("quantities")), None)
+    if test:
+        qs = test["quantities"]
+        times = {c["name"]: c["wall_time_s"] for c in test.get("cases", [])}
+        body = ""
+        for case in dict.fromkeys(q["case"] for q in qs):
+            t = f' <span style="font-weight:400">&mdash; {seconds(times[case])}</span>' if case in times else ""
+            body += f'<tr class="group"><td colspan="6">{CASES.get(case, case)}{t}</td></tr>\n'
+            for q in (q for q in qs if q["case"] == case):
+                name = f'<code>{q["case"]}.{q["name"]}</code>'
+                words = QUANTITIES.get(f'{q["case"]}.{q["name"]}')
+                paper = f'<br><small>Compared with a paper: {htmlmod.escape(q["paper"], quote=False)}</small>' if q.get("paper") else ""
+                ref, val, rel = q["reference"], q["value"], q["tolerance_kind"] == "relative"
+                num = lambda x: f"{x:.17g}" if x == int(x) else repr(x)
+                diff = "&mdash;" if ref is None or val is None else sci((val - ref) / abs(ref) if rel and ref else val - ref)
+                body += (f'<tr><td>{words + "<br>" if words else ""}<small>{name}</small>{paper}</td><td class="r">{"none yet" if ref is None else num(ref)}</td>'
+                         f'<td class="r">{htmlmod.escape(q.get("error", "not measured"), quote=False) if val is None else num(val)}</td><td class="r">{diff}</td>'
+                         f'<td class="r">{sci(q["tolerance"])} {q["tolerance_kind"]}</td><td>{suite_verdict(q["verdict"])}</td></tr>\n')
+        ok = sum(q["verdict"] == "passed" for q in qs)
+        integration = (f'<p>{len(times)} complete simulations, {len(qs)} measured quantities, {ok} within tolerance. The reference is the value recorded earlier with the same run'
+                       + (", or a paper&rsquo;s number where the row says so" if any(q.get("paper") for q in qs) else "; none of these is a comparison with a paper")
+                       + '. A relative difference is a fraction of the reference; a difference of 0 means the same number to the last bit. Units are the code&rsquo;s own (G = c = 1).</p>\n'
+                       '<div class="table-responsive">\n<table class="data compact">\n<thead><tr><th scope="col">Quantity</th><th scope="col" class="r">Reference</th>'
+                       '<th scope="col" class="r">Value</th><th scope="col" class="r">Difference</th><th scope="col" class="r">Tolerance</th><th scope="col">Verdict</th></tr></thead>\n<tbody>\n'
+                       + body + "</tbody>\n</table>\n</div>")
+    else:
+        integration = "<p>Not recorded.</p>"
+    n = len(ss)
+    state = ("Every suite of this release is recorded." if not missing else
+             f'{n} of {n + len(missing)} suites {"is" if n == 1 else "are"} recorded; the others are listed as not recorded.')
+    pager = '<a class="prev" href="' + (f'{prev}.html"><small>&larr; Earlier release</small>{prev}' if prev else '../release-test.html"><small>&larr; Back</small>All releases') + "</a>"
+    if nxt:
+        pager += f'\n\t<a class="next" href="{nxt}.html"><small>Later release &rarr;</small>{nxt}</a>'
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Release {v}: test record — Verification — Numerical Solution</title>
+	<meta name="description" content="The tests of Roemer {v}, released {day(date)}: results, run times and hardware of each suite, and the quantities of the release integration test.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head --><!-- /gen:head -->
+</head>
+<body>
+<header class="site-header"></header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Verification, releases</div>
+		<h1>Test record of release {v}</h1>
+		<p class="lead">What was tested for this release, on what hardware, how long it took and what came out.</p>
+	</div>
+</section>
+<nav class="page-tabs" aria-label="Back to the releases">
+	<div class="wrap">
+		<a class="back" href="../release-test.html#releases">&larr; All releases</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#suites">The suites</a></li><li><a href="#integration">The release integration test</a></li><li><a href="#how">How each suite was run</a></li></ol></aside>
+		<div class="content prose">
+<p>Roemer {v} was released on {day(date)} (<a href="{entry}">what changed: its changelog entry</a>). {state} How a release is tested: <a href="../release-test.html#integration">Releases</a>.</p>
+
+<h2 id="suites">The suites</h2>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th scope="col">Suite</th><th scope="col" class="r">Passed</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Ignored</th><th scope="col" class="r">Run time</th><th scope="col">Hardware</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+{rows}</tbody>
+</table>
+</div>
+<p class="small">Numbers of tests; the integration test is one test with many quantities. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+
+<h2 id="integration">The release integration test</h2>
+{integration}
+
+<h2 id="how">How each suite was run</h2>
+<ul>
+{how}</ul>
+<p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/{v}.json"><code>benchmarks/release_records/{v}.json</code></a> in the repository.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Test records of other releases">
+	{pager}
+</nav>
+</main>
+
+<footer class="site-footer"></footer>
+
+</body>
+</html>
+"""
+
+
+def release_pages():
+    """Path and text of every release's page; empty without a folder of records (the pages there are kept)."""
+    records = release_records()
+    if records is None:
+        print(f"no release records in {RECORDS}: the releases' pages and their overview stay as they are")
+        return {}
+    vs = [v for v, _ in reversed(released_versions()) if v in records]  # oldest first
+    return {os.path.join("verification", "releases", v + ".html"): release_page(records[v], vs[i - 1] if i else None, vs[i + 1] if i + 1 < len(vs) else None)
+            for i, v in enumerate(vs)}
+
+
 def render(name, prefix, facts):
     steps, news = load("roadmap.json"), load("news.json")
     if name == "head":
@@ -705,6 +934,8 @@ def render(name, prefix, facts):
         return releases()
     if name == "releases_latest":
         return releases(1)
+    if name == "releases_overview":
+        return releases_overview()
     if name == "releases_all":
         return releases(None)
     if name.startswith("verification_area:"):
@@ -796,14 +1027,15 @@ def build(check=False):
         print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
     header, footer = partial("header.html"), partial("footer.html")
     stale = []
-    for p in pages():
+    written = release_pages()  # pages generated whole: their text replaces the file's before the shared parts are filled in
+    for p in sorted({*pages(), *written}):
         path = os.path.join(ROOT, p)
-        old = open(path, encoding="utf-8").read()
+        old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
         depth = p.count(os.sep)
         prefix = "../" * depth
         cur = section(p)
         CURRENT["page"] = p.replace(os.sep, "/")
-        s = old
+        s = written.get(p, old)
         h = header.replace("{{prefix}}", prefix)
         for label in LABELS:
             h = h.replace(f"{{{{cur:{label}}}}}", ' aria-current="page"' if label == cur else "")
@@ -811,6 +1043,8 @@ def build(check=False):
         s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer.replace("{{prefix}}", prefix), s, count=1, flags=re.S)
 
         def gen(m):
+            if m.group(1) == "releases_overview" and "<table" in m.group(0) and not os.path.isdir(RECORDS):
+                return m.group(0)
             body = render(m.group(1), prefix, facts)
             if body is None:  # its source is not there: the committed text stays
                 return m.group(0)
@@ -824,6 +1058,7 @@ def build(check=False):
         if s != old:
             stale.append(p)
             if not check:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
                 open(path, "w", encoding="utf-8").write(s)
     if check and stale:
         print("out of date:", ", ".join(stale))
