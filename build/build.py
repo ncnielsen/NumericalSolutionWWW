@@ -35,9 +35,9 @@ NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "S
        "research.html": "Research", "roadmap.html": "Roadmap", "about.html": "About"}
 LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Research", "Roadmap", "About"]
 
-# the sub-navigation of the Independent Verification and the Scalability and performance sections (like the Software tab's)
+# the sub-navigation of the Verification and the Scalability and performance sections (like the Software tab's)
 SUBNAV = {
-    "verification": ("Independent Verification", [
+    "verification": ("Verification", [
         ("verification.html", "Overview"), ("verification/spacetime-benchmarks.html", "Spacetime benchmarks"),
         ("verification/black-holes.html", "Black holes and mesh refinement"), ("verification/neutron-stars.html", "Neutron stars and matter"),
         ("verification/harmonic-excision.html", "Generalized harmonic and excision"), ("verification/fundamental-fields.html", "Fundamental fields"),
@@ -644,7 +644,7 @@ def render(name, prefix, facts):
                 'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>')
     if name == "planned_research":
         # data/studies.json "planned": open questions are research projects (Research page); comparisons with a published answer belong
-        # to Independent Verification's table (D48, verification_overview)
+        # to Verification's table (D48, verification_overview)
         rows = "".join(f'<tr><td>{s["title"]}</td><td>{s["question"]}</td><td>{s["version"]}</td></tr>\n'
                        for s in load("studies.json")["planned"] if s["purpose"] == "Original research")
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Research project</th><th>The question</th>'
