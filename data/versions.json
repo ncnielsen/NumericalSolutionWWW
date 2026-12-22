@@ -52,7 +52,7 @@
   "theme": "Precise initial data and speed",
   "status": "Released 14 Dec 2026",
   "ids": "2l, 3v-b, 3v-e, 3v-f, 3v-d, 2g-b, 2g-c, 7h, 6r",
-  "adds": "Spectral-accuracy binary initial data with momenta and spins, multigrid for the initial-data solves, refinement boxes moved on the GPU, cheaper horizon diagnostics, fused time steps, an integration test before each release, 3D and orbital-plane output with films.",
+  "adds": "Spectral-accuracy binary initial data with momenta and spins, multigrid for the initial-data solves, refinement boxes moved on the GPU, cheaper horizon diagnostics, fused time steps, an integration test before each release, 3D and orbital-plane output with visualisations.",
   "evidence": "The waveform of the orbiting binary converges to the catalogue."
  },
  {
@@ -132,7 +132,7 @@
   "theme": "Waveforms at null infinity",
   "status": "Released 21 Dec 2026",
   "ids": "2m, 7j, 5j",
-  "adds": "Gravitational waves measured at null infinity by Cauchy-characteristic extraction (CCE), compared with a published simulation (SXS:BBH_ExtCCE:0001) and passing every mark, after three defects in the code were found and fixed and by a measure chosen after the first comparison had been seen; films of the expanding universe&rsquo;s density and gravitational waves. Three parts ship <strong>experimental</strong>, not validated: <strong>the gravitational-wave memory, whose validation failed</strong> (one mark missed at each worldtube); <strong>superradiance</strong> round a spinning black hole, whose growth rate is 7.3% below the published value where 5% is allowed; and hyperboloidal slices, in flat spacetime only. Excision of a spinning hole as a spheroid. Rust code that builds an <code>Excision</code> from its fields no longer compiles (it has a new field <code>spin</code>); run files and checkpoints need no change (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.12</a>).",
+  "adds": "Gravitational waves measured at null infinity by Cauchy-characteristic extraction (CCE), compared with a published simulation (SXS:BBH_ExtCCE:0001) and passing every mark, after three defects in the code were found and fixed and by a measure chosen after the first comparison had been seen; visualisations of the expanding universe&rsquo;s density and gravitational waves. Three parts ship <strong>experimental</strong>, not validated: <strong>the gravitational-wave memory, whose validation failed</strong> (one mark missed at each worldtube); <strong>superradiance</strong> round a spinning black hole, whose growth rate is 7.3% below the published value where 5% is allowed; and hyperboloidal slices, in flat spacetime only. Excision of a spinning hole as a spheroid. Rust code that builds an <code>Excision</code> from its fields no longer compiles (it has a new field <code>spin</code>); run files and checkpoints need no change (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.12</a>).",
   "evidence": "Waveforms at null infinity against the catalogue (passed, <a href=\"verification/waves.html#cce\">Waves and null infinity</a>); the memory (failed its marks, experimental); superradiance (missed its mark, experimental); two boson stars head-on (not run: the refinement boxes do not follow boson stars yet)."
  },
  {
@@ -140,7 +140,7 @@
   "theme": "Following boson stars, and the memory again",
   "status": "In progress",
   "ids": "",
-  "adds": "Refinement boxes that follow boson stars, so that the head-on collision can run; the gravitational-wave memory judged again with a finer characteristic evolution (at r = 30 it passed every mark in its second judgement); superradiance near the excision surface; a run&rsquo;s last checkpoint kept; matter fields in the fields observer, for films. The root of the GPU crate is tidied, a breaking change for Rust code. The memory and superradiance stay experimental until their validations pass.",
+  "adds": "Refinement boxes that follow boson stars, so that the head-on collision can run; the gravitational-wave memory judged again with a finer characteristic evolution (at r = 30 it passed every mark in its second judgement); superradiance near the excision surface; a run&rsquo;s last checkpoint kept; matter fields in the fields observer, for visualisations. The root of the GPU crate is tidied, a breaking change for Rust code. The memory and superradiance stay experimental until their validations pass.",
   "evidence": "Two boson stars colliding head-on, against <a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; superradiance against <a href=\"https://arxiv.org/abs/1806.01604\">Dolan 2018</a> again."
  },
  {

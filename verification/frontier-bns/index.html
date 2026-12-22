@@ -46,19 +46,19 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#film">The film</a></li><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#results">Five criteria, two failed</a></li><li><a href="#diagnosis">Why the magnetic energy is wrong</a></li><li><a href="#differences">What else differs from the paper</a></li><li><a href="#rerun">The rerun and the finer grid</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#visualisation">The visualisation</a></li><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#results">Five criteria, two failed</a></li><li><a href="#diagnosis">Why the magnetic energy is wrong</a></li><li><a href="#differences">What else differs from the paper</a></li><li><a href="#rerun">The rerun and the finer grid</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <div class="callout">
 <p><strong>This reproduction failed two of its five criteria.</strong> They were fixed before the run. The stars merge too late (G2), and the magnetic energy is wrong in growth and in size (G4). Why the merger is late is not established. Do not rely on the magnetic energy of a merger computed with release 0.10.</p>
 <p>The run is complete and judged on all of it, to 29.4&nbsp;ms after the merger. The other three criteria pass. A rerun with a corrected starting field failed G2 and G4 as well (<a href="#rerun">below</a>).</p>
 </div>
 
-<h2 id="film">The merger, visualised from the simulation</h2>
+<h2 id="visualisation">The merger, visualised from the simulation</h2>
 <figure class="film"><video autoplay muted loop controls playsinline preload="metadata" width="960" height="1132" style="aspect-ratio:960/1132;max-width:640px" poster="img/frontier_film_poster.webp" aria-label="Two magnetised neutron stars orbit and merge into a single remnant; density on the left, magnetic field strength on the right"><source src="img/frontier_film.mp4" type="video/mp4"><source src="img/frontier_film.webm" type="video/webm"></video>
 <figcaption><strong>Two magnetised neutron stars merge into one hot, spinning remnant.</strong> <em>Left:</em> the density of the matter. <em>Right:</em> the strength of the magnetic field. <em>Top:</em> a slice through the plane of the orbit, seen from above. <em>Bottom:</em> an upright slice through the centre, seen from the side; before the merger the stars only pass through it now and then, so it is often empty. Each of the four views is 89&nbsp;km wide, and both colour scales are logarithmic and stay the same throughout.<br>
 The stars circle each other, stretch and touch. At the merger they throw out spiral arms. What remains is a dense core inside a thick disc of thinner matter, with a nearly empty funnel above and below. The field starts as a small knot deep inside each star; after the merger the rotation stretches it and winds it into rings.<br>
 <strong>This run failed two of its five checks.</strong> The merger is 1.25&nbsp;ms late, and the magnetic energy is far too low. So the right-hand side shows how the field is stretched and wound, not its true strength.<br>
-The film runs from 18.9&nbsp;ms before the merger to 29.4&nbsp;ms after it, slowed down around the merger. There is one picture every 0.24&nbsp;ms, too few to follow the spin of the remnant: the speed and direction in which it seems to turn mean nothing. The grid is coarse (369&nbsp;m at its finest). Made with <code>tools/render_film.py</code> from the run&rsquo;s own output.</figcaption></figure>
+The visualisation runs from 18.9&nbsp;ms before the merger to 29.4&nbsp;ms after it, slowed down around the merger. There is one picture every 0.24&nbsp;ms, too few to follow the spin of the remnant: the speed and direction in which it seems to turn mean nothing. The grid is coarse (369&nbsp;m at its finest). Made with <code>tools/render_film.py</code> from the run&rsquo;s own output.</figcaption></figure>
 
 <h2 id="question">The question</h2>
 <p>When two neutron stars merge, the matter heats up, shines in neutrinos and winds up its magnetic field. In long
@@ -199,7 +199,7 @@ in the guide, under <a href="../../docs/validation.html#known-limitations-of-rel
 	</div>
 </footer>
 <script>
-/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+/* visualisations: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
    a muted video that is off screen at load and never retry); respects reduced motion */
 (function () {
   var vids = document.querySelectorAll('video[autoplay]');

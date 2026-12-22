@@ -59,7 +59,7 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#film">The film</a></li><li><a href="#comparisons">Comparisons with papers</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#visualisation">The visualisation</a></li><li><a href="#comparisons">Comparisons with papers</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="papers">Papers used</h2>
 <div class="callout"><strong>Papers used for this area of physics.</strong><ul><li><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a>, Fig. 2: the scalar field averaged over the horizon of a black hole with and without spin. The paper gives no error bar; the 2&nbsp;% tolerance was agreed before the runs (<a href="https://github.com/ncnielsen/roemer/commit/dc11e61">dc11e61</a>).</li></ul></div>
@@ -79,7 +79,7 @@
 <p class="verdict-key"><small><strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand. <strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.</small></p>
 <!-- /gen:verification_area:beyond-gr -->
 
-<h2 id="film">The film</h2>
+<h2 id="visualisation">The visualisation</h2>
 <figure class="film"><video autoplay muted loop playsinline preload="metadata" width="1560" height="500" style="aspect-ratio:1560/500" poster="../img/films/sgb_hair_poster.webp" aria-label="Scalar hair grows around a spinning black hole and settles"><source src="../img/films/sgb_hair.mp4" type="video/mp4"><source src="../img/films/sgb_hair.webm" type="video/webm"></video>
 <figcaption><strong>Scalar hair grows on a spinning black hole</strong> (spin a = 0.7M, coupling 0.07M&sup2;, t = 0&ndash;100M, the plane through the spin axis). The scalar field starts at zero; the curvature of the hole makes it grow, and from about t = 50M it keeps a static profile, strongest near the equator. <em>Left:</em> the field within 4M of the hole; <em>middle:</em> the same field out to 13M; <em>right:</em> the lapse, how fast time runs compared with far away. Grey is the region cut out of the grid inside the horizon. The faint arc just outside it is where the coupling is switched off (1.25&ndash;1.65M), a numerical device, not physics.<br>The run is <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/films/sgb_spinning_hair.toml"><code>benchmarks/runs/films/sgb_spinning_hair.toml</code></a>, on the RTX 4090 (own card), 758&nbsp;s of wall time. <strong>A picture, not a measurement:</strong> it uses the coarse spacing h = 0.1M at the hole; the validated row above (<a href="#beyond-gr-2">against East &amp; Ripley</a>) with spin is at h = 0.05M. Rendered with <code>tools/render_film.py</code> from the run&rsquo;s own output.</figcaption></figure>
 

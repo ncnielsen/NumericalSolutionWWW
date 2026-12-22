@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Unstable neutron star reproduction, part 1 of 3</div>
 		<h1>Collapse and migration of an unstable neutron star</h1>
-		<p class="lead">A neutron star past the maximum mass either settles on a stable configuration or collapses to a black hole. The question, the stars, a film of the collapse and the plan. Last updated 15 December 2026.</p>
+		<p class="lead">A neutron star past the maximum mass either settles on a stable configuration or collapses to a black hole. The question, the stars, a visualisation of the collapse and the plan. Last updated 15 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Unstable neutron star reproduction">
@@ -74,15 +74,15 @@ and the GPU together.</p>
 </tbody></table></div>
 <p>A migration can release at most the difference in mass, 0.023, as motion, heat and radiation.</p>
 
-<h2 id="film">Seeing the collapse</h2>
+<h2 id="visualisation">Seeing the collapse</h2>
 <figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/collapse_film_poster.webp" aria-label="An unstable neutron star collapses to a black hole"><source src="img/collapse_film.mp4" type="video/mp4"><source src="img/collapse_film.webm" type="video/webm"></video>
 <figcaption><strong>The unstable star collapses to a black hole</strong> (t = 0&ndash;80, the plane through the star&rsquo;s centre, 20 units or about 30&nbsp;km across; one unit of time is about 5 microseconds). The star is given a small inward push (a velocity of 0.01&middot;r/R) and Roemer evolves the fluid together with Einstein&rsquo;s equations.
 <em>Left:</em> the density of the star&rsquo;s matter on a logarithmic scale; black is the near-vacuum around it. The star contracts and its centre grows denser.
 <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all, as seen from far away). It falls towards zero at the centre as gravity there grows stronger.
-At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451, the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The film is <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
+At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451, the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The visualisation comes from <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
 
 <h2 id="versus">Collapse or migration: one star, two fates</h2>
-<p>Both films below start from the <strong>same unstable star</strong>, 1.448 solar masses and so compact that it lies past the top of the stable sequence. It cannot stay as it is, and a small push decides which way it goes.</p>
+<p>Both visualisations below start from the <strong>same unstable star</strong>, 1.448 solar masses and so compact that it lies past the top of the stable sequence. It cannot stay as it is, and a small push decides which way it goes.</p>
 <div class="table-responsive"><table class="data">
 <thead><tr><th></th><th>Collapse</th><th>Migration</th></tr></thead>
 <tbody>
@@ -158,7 +158,7 @@ RTX 4090; a collapse run about 20 minutes.</p>
 	</div>
 </footer>
 <script>
-/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+/* visualisations: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
    a muted video that is off screen at load and never retry); respects reduced motion */
 (function () {
   var vids = document.querySelectorAll('video[autoplay]');

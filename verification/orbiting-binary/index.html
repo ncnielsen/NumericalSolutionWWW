@@ -61,7 +61,7 @@
 <p>Z4c with the moving-puncture gauge, 7 refinement levels (outer boundary at 80 M), one chain of boxes per black hole from level 5 on, merged as the black holes approach; Ψ<sub>4</sub> modes up to l = 4 on spheres at r = 30, 40 and 50, extrapolated to infinity; the common horizon with its spin and multipoles. Three resolutions, finest spacing M/32, M/38 and M/48, on graphics cards: the coarsest on the RTX 4090 next to other runs (1 h 52 min), the finer two on rented H100s (1 h 29 min and 2 h 49 min).</p>
 
 <h2 id="seeing">Seeing the merger</h2>
-<p>Three films made from the coarse run with the scripts <code>benchmarks/tools/render_fields.py</code> and <code>render_surface.py</code>, from the run file <code>binary_r1_movie.toml</code> (R1 with the orbital plane written every 1&nbsp;M). Time and distance are in units of the total mass M: for two black holes of 30 solar masses each, like the first ones detected in 2015, 1&nbsp;M is about 0.3 milliseconds and 90&nbsp;km.</p>
+<p>Three visualisations made from the coarse run with the scripts <code>benchmarks/tools/render_fields.py</code> and <code>render_surface.py</code>, from the run file <code>binary_r1_movie.toml</code> (R1 with the orbital plane written every 1&nbsp;M). Time and distance are in units of the total mass M: for two black holes of 30 solar masses each, like the first ones detected in 2015, 1&nbsp;M is about 0.3 milliseconds and 90&nbsp;km.</p>
 <figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="../../img/r1/r1_closeup.webp" aria-label="Two black holes orbit and merge"><source src="../../img/r1/r1_closeup.mp4" type="video/mp4"><source src="../../img/r1/r1_closeup.webm" type="video/webm"></video>
 <figcaption><strong>The black holes, close up</strong> (t = 0&ndash;200&nbsp;M, about 1,000&nbsp;km across for 60 solar masses). The dark spheres are the black holes&rsquo; horizons, at the positions and sizes the simulation measured; the fading lines are their recent paths. They circle each other about twice, draw closer as they lose energy to gravitational waves, and at t = 162&nbsp;M one larger horizon encloses both. The surface below them is an illustration: it shows the lapse, a quantity of the simulation that is small where time runs slowly near the black holes, drawn as depth. It is not the shape of space, and the spheres are drawn resting in it for the eye; in the simulation they lie in the plane of the orbit.</figcaption></figure>
 <figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="../../img/r1/r1_surface.webp" aria-label="Gravitational waves spiral outward from the merger"><source src="../../img/r1/r1_surface.mp4" type="video/mp4"><source src="../../img/r1/r1_surface.webm" type="video/webm"></video>
@@ -114,7 +114,7 @@
 	</div>
 </footer>
 <script>
-/* films: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
+/* visualisations: start each when it comes into view and pause it when it leaves (some mobile browsers do not autoplay
    a muted video that is off screen at load and never retry); respects reduced motion */
 (function () {
   var vids = document.querySelectorAll('video[autoplay]');
