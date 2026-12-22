@@ -721,7 +721,11 @@ def scaling_matrix():
 SCALE = {"works today": ("done", "&#10004;", "Works today"), "planned": ("wip", "&#9719;", "Planned"),
          "research": ("exp", "?", "Research"), "not useful": ("todo", "&ndash;", "Not useful")}
 SHORT = {"threads": "Processor threads", "gpu_nvidia": "NVIDIA GPU", "gpu_amd": "AMD GPU", "out_of_core": "Beyond the card&rsquo;s memory",
-         "cluster": "Many runs, many machines", "multi_gpu": "One run, several GPUs in one machine", "multi_machine": "One run, several machines"}
+         "cluster": "Distributed cluster", "multi_gpu": "Distributed domain decomposition"}
+# the page's three levels of scaling, each with its columns. The file's multi_machine is not shown: to a reader it is the same level, and
+# what differs between the cards of one machine and a network is told in one place, scalability/multi-gpu.html
+LEVELS = [("Hardware acceleration", [("threads", SHORT["threads"]), ("gpu_nvidia", SHORT["gpu_nvidia"]), ("gpu_amd", SHORT["gpu_amd"]), ("out_of_core", SHORT["out_of_core"])]),
+          ("Distributed cluster", [("cluster", "Many runs")]), ("Distributed domain decomposition", [("multi_gpu", "One run over many GPUs")])]
 
 
 def scale_id(item):
@@ -731,7 +735,8 @@ def scale_id(item):
 def scaling_table(m):
     """Scalability overview: a table on wide screens, one foldable card per evolver everywhere. On a phone the card shows
     one line per status; the notes open on tap (details, no script)."""
-    keys = [s["key"] for s in m["strategies"]]
+    keys = [k for _, columns in LEVELS for k, _ in columns]
+    assert set(keys) | {"multi_machine"} == {s["key"] for s in m["strategies"]}, "scaling_matrix.json: a strategy without a column"
     items = {i["item"]: i for i in m["roadmap"]}
     esc = lambda t: htmlmod.escape(t, quote=False)
     def badge(st):
@@ -759,11 +764,12 @@ def scaling_table(m):
         notes = "".join(f'<li><strong>{SHORT[k]}:</strong> {esc(r[k]["note"])}</li>\n' for k in keys)
         cards += (f'<details class="scale-card">\n<summary><span class="scale-name">{esc(r["evolver"])}</span>{lines}<span class="scale-more">Notes</span></summary>\n'
                   f'<ul>\n{notes}</ul>\n</details>\n')
-    head = "".join(f"<th>{SHORT[k]}</th>" for k in keys)
+    head = ("".join(f'<th scope="colgroup" colspan="{len(columns)}">{level}</th>' for level, columns in LEVELS) + "</tr>\n<tr>"
+            + "".join(f'<th scope="col">{name}</th>' for _, columns in LEVELS for _, name in columns))
     legend = ('<ul class="scale-legend">\n'
               f'<li>{badge("works today")} A test shows it.</li>\n<li>{badge("planned")} Work with a version on the roadmap.</li>\n'
               f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
-    return (legend + '<table class="data scale-wide">\n<thead><tr><th>What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
+    return (legend + '<table class="data scale-wide">\n<thead><tr><th rowspan="2" scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
             '<p class="small">Versions are preliminary. On AMD cards the software last ran on 12 and 13 December 2026, so '
             'nearly every row waits for <a href="roadmap.html#scale-a1">a new run</a>.</p>')

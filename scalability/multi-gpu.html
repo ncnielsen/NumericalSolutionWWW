@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Distributed domain decomposition — Scalability and performance — Numerical Solution</title>
-	<meta name="description" content="Domain decomposition in Roemer: one run across several GPUs, the grid cut into blocks with their borders exchanged every step. Planned: several GPUs in one machine for 1.0, several machines with a fast network after.">
+	<meta name="description" content="Domain decomposition in Roemer: one run across several GPUs, the grid cut into blocks with their borders exchanged every step. Planned from 0.15, starting with the cards of one machine.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -57,12 +57,13 @@
 <p>The grid is cut into N blocks, many more than there are GPUs. The blocks are distributed over the GPUs, and each GPU keeps a queue of blocks that it evolves one after another, as it evolves a whole grid today. Because there are many blocks per card, the work can be balanced: a card that finishes its queue early, or a faster card, takes more blocks, and refinement boxes and stars that move simply change which blocks are busy. The stencils near a block&rsquo;s edge need a few points of the neighbouring blocks: these borders (the halo) are exchanged every step, on the same card, between cards in one machine, or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give results computationally equivalent to the single card&rsquo;s: identical to the last bit, however the blocks are distributed.</p>
 
 <h2 id="status">Status</h2>
+<p>The work starts with the cards of one machine, whose connection is fast. Over a network the exchange of the borders takes longer: a measurement of its own decides whether one run gains from the cards of several machines.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Step</th><th style="width:160px">Status</th></tr></thead>
 <tbody>
-<tr><td>Several GPUs in one machine</td><td><span class="pill todo">Planned, before 1.0</span></td></tr>
-<tr><td>Several machines with a fast network between them</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
+<tr><td>The cards of one machine: black holes first, then stars and cosmology</td><td><span class="pill todo">Planned, from 0.15</span></td></tr>
+<tr><td>The cards of several machines, with a fast network between them</td><td><span class="pill exp">Research, after 1.0</span></td></tr>
 <tr><td>Across the internet</td><td>Not planned: the borders are exchanged every step, which needs a fast network</td></tr>
 </tbody>
 </table>
