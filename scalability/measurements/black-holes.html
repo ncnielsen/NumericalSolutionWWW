@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Black holes and mesh refinement: measured runs — Scalability and performance — Numerical Solution</title>
+	<meta name="description" content="The recorded runs of Roemer for black holes and mesh refinement: hardware, grid, wall time and cost of each, with the record it comes from.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=13dca12f19">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../scalability.html" aria-current="page">Scalability and performance</a>
+			<a href="../../research.html">Research</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Measured performance</div>
+		<h1>Black holes and mesh refinement</h1>
+		<p class="lead">Every recorded run: on what hardware, how long it took and what it cost.</p>
+	</div>
+</section>
+<!-- gen:subnav:scalability -->
+<nav class="page-tabs" aria-label="Scalability and performance">
+	<div class="wrap">
+		<span class="label">Scalability and performance</span>
+		<a href="../../scalability.html"><span class="num">1</span>Overview</a>
+		<a href="../../scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
+		<a href="../../scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
+		<a href="../../scalability/multi-gpu.html"><span class="num">4</span>Distributed domain decomposition</a>
+		<a href="../../scalability/measurements.html" aria-current="true"><span class="num">5</span>Measured performance</a>
+	</div>
+</nav>
+<!-- /gen:subnav:scalability -->
+<div class="wrap page-body">
+	<div class="content">
+<!-- gen:measurements_area:1 -->
+<div class="prose">
+<p>10&nbsp;runs. What was compared, and how it came out: <a href="../../verification/black-holes.html">Verification: Black holes and mesh refinement</a>. All problems at a glance: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
+<p><strong>On this page:</strong> <a href="#run-headon">Head-on collision of two black holes</a> &middot; <a href="#run-r1">The R1 binary through merger</a></p>
+</div>
+<h2 id="run-headon">Head-on collision of two black holes</h2>
+<p class="small">Anninos et al. 1995 &middot; 5&nbsp;runs &middot; <a href="../../verification/black-holes.html">the comparison</a></p>
+<table class="data compact lines runs">
+<thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
+<tbody>
+<tr><td><details><summary>head_on_gpu.toml<br><small>the release integration test runs the same file in 101&ndash;211 s</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 20&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>123&nbsp;s</dd><dt>Date</dt><dd>12 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">roadmap log, item 0.5 (E)</a></dd></dl></details></td><td><strong>GPU:</strong> card not named</td><td>4 levels of 65&sup3;, finest spacing 0.0625</td><td class="r">41&nbsp;min&nbsp;03&nbsp;s</td><td class="r">not recorded</td></tr>
+<tr><td><details><summary>head_on_waves_big.toml</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 80&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>13.5&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/black_holes/head_on_waves.md">head_on_waves.md</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>5 levels of 81&sup3;, outer boundary 40</td><td class="r">about 18&nbsp;min</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>head_on_waves_far.toml (the energy quoted)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>9&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/black_holes/head_on_waves.md">head_on_waves.md</a></dd></dl></details></td><td><strong>GPU:</strong> card not named</td><td>6 levels of 73&sup3;, outer boundary 72</td><td class="r">about 15&nbsp;min</td><td class="r">not recorded</td></tr>
+<tr><td><details><summary>head_on_waves.toml</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 40&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>&mdash;</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/black_holes/head_on_waves.md">head_on_waves.md</a></dd></dl></details></td><td><strong>GPU:</strong> card not named</td><td>4 levels of 65&sup3;, outer boundary 16</td><td class="r">not recorded</td><td class="r">not recorded</td></tr>
+<tr><td><details><summary>head_on_waves_big_ko002.toml</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 80&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>&mdash;</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/black_holes/head_on_waves.md">head_on_waves.md</a></dd></dl></details></td><td><strong>GPU:</strong> card not named</td><td>5 levels of 81&sup3;, outer boundary 40</td><td class="r">not recorded</td><td class="r">not recorded</td></tr>
+</tbody>
+</table>
+<h2 id="run-r1">The R1 binary through merger</h2>
+<p class="small">Br&uuml;gmann et al. 2008; SXS:BBH:1132 &middot; 5&nbsp;runs &middot; <a href="../../verification/black-holes.html">the comparison</a></p>
+<table class="data compact lines runs">
+<thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
+<tbody>
+<tr><td><details><summary>binary_r1.toml, M/32</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>26.9&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/README.md">results README</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own), beside production runs</td><td>7 levels, finest M/32; 2.67 M points</td><td class="r">1&nbsp;h&nbsp;52&nbsp;min&nbsp;08&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>binary_r1m.toml, M/38</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>21.3&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/README.md">results README</a></dd></dl></details></td><td><strong>GPU:</strong> H100 (rented)</td><td>7 levels, finest M/38; 4.76 M points</td><td class="r">1&nbsp;h&nbsp;28&nbsp;min&nbsp;33&nbsp;s</td><td class="r">not recorded</td></tr>
+<tr><td><details><summary>binary_r1f.toml, M/48</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>40.5&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/README.md">results README</a></dd></dl></details></td><td><strong>GPU:</strong> H100 (rented)</td><td>7 levels, finest M/48; 9.06 M points</td><td class="r">2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</td><td class="r">not recorded</td></tr>
+<tr><td><details><summary>binary_r1_wide.toml, M/32, wider boxes</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>not recorded</dd><dt>Per unit of simulated time</dt><dd>&mdash;</dd><dt>Date</dt><dd>14 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">roadmap log, 14 Dec 10:48</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>7 levels, finest M/32, 69 points per chain box</td><td class="r">not recorded</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>binary_p13808.toml, M/32 (the first binary; not R1&rsquo;s momenta)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>27.7&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/binary_p13808.md">binary_p13808.md</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own), beside production runs</td><td>7 levels, finest M/32</td><td class="r">1&nbsp;h&nbsp;55&nbsp;min&nbsp;18&nbsp;s</td><td class="r">none (own card)</td></tr>
+</tbody>
+</table>
+<p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the <a href="../../scalability.html#levels">three levels</a>; a run on the processor alone uses none of them.</p>
+<!-- /gen:measurements_area:1 -->
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Measured performance by area">
+	<a class="prev" href="spacetime-benchmarks.html"><small>&larr; Previous</small>Spacetime benchmarks</a>
+	<a class="next" href="neutron-stars.html"><small>Next &rarr;</small>Neutron stars and matter</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

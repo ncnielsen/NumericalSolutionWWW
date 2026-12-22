@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Beyond general relativity: measured runs — Scalability and performance — Numerical Solution</title>
+	<meta name="description" content="The recorded runs of Roemer for beyond general relativity: hardware, grid, wall time and cost of each, with the record it comes from.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=13dca12f19">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../scalability.html" aria-current="page">Scalability and performance</a>
+			<a href="../../research.html">Research</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Measured performance</div>
+		<h1>Beyond general relativity</h1>
+		<p class="lead">Every recorded run: on what hardware, how long it took and what it cost.</p>
+	</div>
+</section>
+<!-- gen:subnav:scalability -->
+<nav class="page-tabs" aria-label="Scalability and performance">
+	<div class="wrap">
+		<span class="label">Scalability and performance</span>
+		<a href="../../scalability.html"><span class="num">1</span>Overview</a>
+		<a href="../../scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
+		<a href="../../scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
+		<a href="../../scalability/multi-gpu.html"><span class="num">4</span>Distributed domain decomposition</a>
+		<a href="../../scalability/measurements.html" aria-current="true"><span class="num">5</span>Measured performance</a>
+	</div>
+</nav>
+<!-- /gen:subnav:scalability -->
+<div class="wrap page-body">
+	<div class="content">
+<!-- gen:measurements_area:4 -->
+<div class="prose">
+<p>4&nbsp;runs. What was compared, and how it came out: <a href="../../verification/beyond-gr.html">Verification: Beyond general relativity</a>. All problems at a glance: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
+</div>
+<h2 id="run-sgb">A black hole with a scalar field (scalar&ndash;Gauss&ndash;Bonnet)</h2>
+<p class="small">East &amp; Ripley 2021 &middot; 4&nbsp;runs &middot; <a href="../../verification/beyond-gr.html">the comparison</a></p>
+<table class="data compact lines runs">
+<thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
+<tbody>
+<tr><td><details><summary>Fig. 2, no spin, h = 0.1M (judged)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>&mdash;</dd><dt>Date</dt><dd>19 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/release_gate_0.11.md">release gate 0.11</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>spacing 0.1M near the hole</td><td class="r">not recorded</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>Fig. 2, spin 0.7, h = 0.05M (judged)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>&mdash;</dd><dt>Date</dt><dd>19 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/release_gate_0.11.md">release gate 0.11</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>spacing 0.05M near the hole</td><td class="r">not recorded</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>spin 0.7, h = 0.1M (g10_a7)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>7.13&nbsp;s</dd><dt>Date</dt><dd>19 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/coordination.md">coordination log, 21 Dec 15:42</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>6 boxes of 65&sup3;, h = 0.1M</td><td class="r">11&nbsp;min&nbsp;53&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>the visualisation: spin 0.7, h = 0.1M, sgb_spinning_hair.toml<br><small>binary 779e648; wall time from the card&rsquo;s run log, which is not in the repository</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>7.58&nbsp;s</dd><dt>Date</dt><dd>22 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/coordination.md">sgb_spinning_hair.toml</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>6 boxes of 65&sup3;, h = 0.1M</td><td class="r">12&nbsp;min&nbsp;38&nbsp;s</td><td class="r">none (own card)</td></tr>
+</tbody>
+</table>
+<p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the <a href="../../scalability.html#levels">three levels</a>; a run on the processor alone uses none of them.</p>
+<!-- /gen:measurements_area:4 -->
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Measured performance by area">
+	<a class="prev" href="fundamental-fields.html"><small>&larr; Previous</small>Fundamental fields</a>
+	<a class="next" href="cosmology.html"><small>Next &rarr;</small>Cosmology</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

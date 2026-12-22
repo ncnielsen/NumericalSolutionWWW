@@ -1,5 +1,5 @@
 {
- "_about": "Single source of the Measurements pages (scalability/measurements.html, the overview's two tables). gpus: measured numbers per tested card beyond gpu/devices.json in the code repository (which stays the source of every card's architecture, backend, date and Z4c ns per point; keys are its 'devices' names, checked by the build). problems: the comparisons of Verification, in page order; runs: one entry per run, every number from its source (a path in the code repository, linked on GitHub); wall_s null = not recorded; main = the run the overview shows. Never estimate: an unknown field is null and shows as 'not recorded'. Each card's \"tested\": the version (or the two releases between which the code lay) and the number of GPU tests of its last complete run, from the records in source; \"current\": true for the card that runs the suite of the latest release (update it with each release, from benchmarks/release_records; golden: the golden runs that passed beside it). The runs of the release integration test from 0.13 on are not entered here: the build takes them from the release records.",
+ "_about": "Single source of the pages of measured performance: scalability/measurements.html (one line per problem), scalability/measurements/<area>.html (every run, by the area of its problem's Verification page), the release integration test's runs on verification/releases/<version>.html (a run's name begins with its version), the cards on scalability/gpus.html, and the overview. gpus: measured numbers per tested card beyond gpu/devices.json in the code repository (which stays the source of every card's architecture, backend, date and Z4c ns per point; keys are its 'devices' names, checked by the build). problems: the comparisons of Verification, in page order; runs: one entry per run, every number from its source (a path in the code repository, linked on GitHub); wall_s null = not recorded; main = the run the overview shows. Never estimate: an unknown field is null and shows as 'not recorded'. Each card's \"tested\": the version (or the two releases between which the code lay) and the number of GPU tests of its last complete run, from the records in source; \"current\": true for the card that runs the suite of the latest release (update it with each release, from benchmarks/release_records; golden: the golden runs that passed beside it). The runs of the release integration test from 0.13 on are not entered here: the build takes them from the release records.",
  "gpus": {
   "GeForce RTX 3090": {
    "gp2_ns": 0.6,
@@ -1182,7 +1182,7 @@
    "date": "12 Dec 2026",
    "source": "context_ai_assisted_development/08_documentation/roadmap_progress.md",
    "where": "roadmap log, item 0.5 (E)",
-   "note": "the release integration test below runs the same file in 101&ndash;211 s"
+   "note": "the release integration test runs the same file in 101&ndash;211 s"
   },
   {
    "problem": "headon",
@@ -1368,7 +1368,7 @@
    "date": "13 Dec 2026",
    "source": "verification/unstable-star-collapse/results/README.md",
    "where": "results README",
-   "note": "one of them, collapse_vm001_h025_box12, is timed in every release integration test below"
+   "note": "one of them, collapse_vm001_h025_box12, is timed in every release integration test"
   },
   {
    "problem": "bns",

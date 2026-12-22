@@ -4,7 +4,7 @@
 import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-pages = glob.glob("*.html") + glob.glob("docs/*.html") + glob.glob("research/*/*.html") + glob.glob("studies/*/*.html") + glob.glob("verification/*.html") + glob.glob("verification/*/*.html") + glob.glob("scalability/*.html")
+pages = glob.glob("*.html") + glob.glob("docs/*.html") + glob.glob("research/*/*.html") + glob.glob("studies/*/*.html") + glob.glob("verification/*.html") + glob.glob("verification/*/*.html") + glob.glob("scalability/*.html") + glob.glob("scalability/*/*.html")
 ids = {os.path.normpath(p): set(re.findall(r'id="([^"]+)"', open(p, encoding="utf-8").read())) for p in pages}
 bad = set()
 for p in pages:

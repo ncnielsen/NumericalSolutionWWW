@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=20baaeac2d">
+	<link rel="stylesheet" href="../../assets/site.css?v=13dca12f19">
 <!-- /gen:head -->
 </head>
 <body>
@@ -44,7 +44,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#suites">The suites</a></li><li><a href="#integration">The release integration test</a></li><li><a href="#how">How each suite was run</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#suites">The suites</a></li><li><a href="#integration">The release integration test</a></li><li><a href="#runs">The runs and their times</a></li><li><a href="#how">How each suite was run</a></li></ol></aside>
 		<div class="content prose">
 <p>Roemer 0.9.3 was released on 17 December 2026 (<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#093--2026-12-17">what changed: its changelog entry</a>). 1 of 6 suites is recorded; the others are listed as not recorded. How a release is tested: <a href="../release-test.html#integration">Releases</a>.</p>
 
@@ -93,6 +93,18 @@
 </tbody>
 </table>
 </div>
+<h3 id="runs">The runs and their times</h3>
+<p>The time of each run alone; the times beside the quantities above also count the test&rsquo;s own work around the run.</p>
+<table class="data compact lines runs">
+<thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
+<tbody>
+<tr><td><details><summary>R1 binary, binary_r1.toml (M/32)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>14.4&nbsp;s</dd><dt>Date</dt><dd>17 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/regression/logs/release_0.9.3.log">release_0.9.3.log</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>7 levels, finest M/32; 2.67 M points</td><td class="r">1&nbsp;h&nbsp;00&nbsp;min&nbsp;11&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>unstable star, collapse_vm001_h025_box12.toml</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 80&nbsp;M&#8857;</dd><dt>Per unit of simulated time</dt><dd>2.88&nbsp;s</dd><dt>Date</dt><dd>17 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/regression/logs/release_0.9.3.log">release_0.9.3.log</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>97&sup3;, spacing 0.25</td><td class="r">3&nbsp;min&nbsp;50&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>head-on, head_on_gpu.toml</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 20&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>10.6&nbsp;s</dd><dt>Date</dt><dd>17 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/regression/logs/release_0.9.3.log">release_0.9.3.log</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>4 levels of 65&sup3;</td><td class="r">3&nbsp;min&nbsp;31&nbsp;s</td><td class="r">none (own card)</td></tr>
+</tbody>
+</table>
+<p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the <a href="../../scalability.html#levels">three levels</a>; a run on the processor alone uses none of them.</p>
+<p>The other runs on record: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
 
 <h2 id="how">How each suite was run</h2>
 <ul>

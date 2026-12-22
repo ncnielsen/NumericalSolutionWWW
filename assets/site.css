@@ -538,11 +538,11 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 .page-tabs .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; padding-top: .5rem; padding-bottom: .5rem; font-size: .92rem; }
 .page-tabs a { display: flex; align-items: center; gap: .35rem; padding: .35rem .65rem; border-radius: 4px; color: var(--ink-soft); text-decoration: none; font-weight: 600; }
 .page-tabs a:hover { color: var(--navy-800); background: var(--blue-100); }
-.page-tabs a[aria-current="page"] { color: var(--navy-800); background: var(--blue-100); }
+.page-tabs a[aria-current] { color: var(--navy-800); background: var(--blue-100); }
 .page-tabs .back { font-weight: 500; margin-right: .6rem; }
 .page-tabs .label { color: var(--navy-800); font-weight: 700; margin-right: .3rem; }
 .page-tabs .num { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--navy-700); color: #fff; font-size: .72rem; font-weight: 700; }
-.page-tabs a[aria-current="page"] .num { background: var(--orange-500); }
+.page-tabs a[aria-current] .num { background: var(--orange-500); }
 
 /* ------------------------------------------------------------ user guide (docs/) */
 .toc a[aria-current="page"] { color: var(--navy-800); font-weight: 700; }
@@ -655,4 +655,34 @@ table.data.scale-wide .pill { font-size: .66rem; padding: .1rem .35rem; letter-s
   .scale-more { display: block; font-size: .85rem; color: var(--orange-600); }
   .scale-more::before { content: "\25B8  "; }
   .scale-card[open] .scale-more::before { content: "\25BE  "; }
+}
+
+/* Measured performance and the graphics cards: five columns, the rest behind each row's name. Narrow screens: three short lines per row
+   (the name; the second and the fourth cell; the third and the fifth) */
+table.lines { margin: .8rem 0 1.2rem; }
+table.lines td:first-child { width: 34%; }
+table.lines summary { cursor: pointer; }
+table.lines summary:hover { color: var(--orange-600); }
+table.lines dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem .7rem; margin: .4rem 0 .3rem; overflow-wrap: anywhere; }
+table.lines dt { color: var(--ink-soft); }
+table.lines dd { margin: 0; }
+table.lines dd ul { margin: 0; }
+table.lines .u { display: none; }
+table.runs td:nth-child(4), table.problems td:nth-child(4) { white-space: nowrap; }
+table.lines tr:target td { background: var(--blue-100); }
+@media (max-width: 760px) {
+  table.lines, table.lines tbody { display: block; }
+  table.lines { font-size: .88rem; }
+  table.lines thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.lines tr { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 .6rem; padding: .4rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+  table.data.lines tr td, table.data.lines tr td:first-child { display: block; width: auto; border: 0; padding: 0; line-height: 1.45; overflow-wrap: anywhere; }
+  table.lines tr td:first-child { grid-column: 1 / -1; font-weight: 600; color: var(--navy-800); }
+  table.lines td:first-child dl, table.lines td:first-child small { font-weight: 400; color: var(--ink); }
+  table.lines summary { padding: .2rem 0; }
+  table.lines td:nth-child(2) { order: 2; } table.lines td:nth-child(4) { order: 3; font-weight: 600; }
+  table.lines td:nth-child(3) { order: 4; color: var(--ink-soft); } table.lines td:nth-child(5) { order: 5; color: var(--ink-soft); }
+  table.lines .u { display: inline; }
+  table.lines .wide { display: none; }
+  table.lines.runs td:nth-child(5)::before { content: "cost: "; }
+  table.lines tr.group { background: var(--paper-soft); padding: .4rem .5rem; margin-top: .5rem; }
 }
