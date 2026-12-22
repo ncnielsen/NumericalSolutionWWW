@@ -229,13 +229,13 @@ def devices():
     pill = {"expected": ("todo", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
     cats = [("consumer", "Consumer cards"), ("workstation", "Workstation cards"), ("datacentre", "Data-centre cards"), ("unsupported", "Not supported")]
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
-    out = ['<div class="callout">\n<p><strong>What &ldquo;tested&rdquo; means.</strong> Every GPU test that existed then ran on the card, and every result was '
+    out = ['<div class="callout">\n<p><strong>What the labels mean.</strong> Every card listed as tested ran every GPU test that existed at the time, and every result was '
            'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
            + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests, and {c["x"]["tested"]["golden"]} golden runs ({c["x"]["tested"]["date"]}). '
                      'The only card that has run a current suite.</li>\n' for c in current)
-           + '<li><strong>Every other card:</strong> 13 to 20 tests of an early version, on 12 or 13 December 2026. They cover the equations on one grid; '
-           'from 15 tests also a star on one grid; from 19 also refined grids for black holes.</li>\n'
-           '<li><strong>AMD cards:</strong> three models, last run on 12 and 13 December 2026. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
+           + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
+           'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
+           '<li><strong>Basic tests passed, new test in 0.14 (AMD cards):</strong> three models, last run on 12 and 13 December 2026. Another compiler builds the code for them, so nothing is assumed about what has been added since. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
            'generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology have never run on an AMD card. A new run is '
            '<a href="roadmap.html#scale-a1">planned for 0.14</a>.</li>\n</ul>\n</div>']
     body = ""
@@ -248,7 +248,9 @@ def devices():
             if d["status"] == "tested":
                 c = cards[d["devices"]]
                 x, t = c["x"], c["x"]["tested"]
-                status = f'<span class="pill {"done" if t.get("current") else "wip"}">Tested{"" if t.get("current") else ", early version"}</span>'
+                status = (f'<span class="pill done">Tested with {t["code"].replace("Roemer ", "")}</span>' if t.get("current") else
+                          '<span class="pill wip">Basic tests passed, new test in 0.14</span>' if d["vendor"] == "AMD" else
+                          '<span class="pill wip">Basic tests passed, expected to work</span>')
                 version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;golden runs" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
                 note = c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else ""
                 if t.get("current") and "Windows" in d["os"]:
@@ -264,7 +266,7 @@ def devices():
                 more.append(("Note", d["note"]))
             body += line(f'<strong>{d["vendor"]} {d["devices"]}</strong>', more, status, version, speed, memory)
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
-    out.append(f'<p class="small">{len(cards)} models tested, {len(cards) - len(current)} of them with an early version; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
+    out.append(f'<p class="small">{len(cards)} models tested, {len(cards) - len(current)} of them with the basic tests of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
                '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster, measured on the date of the test. '
                'The wave equation is the scalar one on a 256&sup3; grid (GP2). &ldquo;GPU tests, time&rdquo; is the whole GPU test suite of that day, with its number of tests. '
                'The code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
@@ -798,7 +800,7 @@ def scaling_table(m):
     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
             '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. On AMD cards the software last ran on 12 and 13 December 2026, '
-            'with an early version; <a href="roadmap.html#scale-a1">a new run</a> is planned.</p>')
+            'with the basic tests of that time; <a href="roadmap.html#scale-a1">a new run</a> is planned.</p>')
 
 
 def scaling_roadmap(m):
