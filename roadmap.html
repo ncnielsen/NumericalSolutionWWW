@@ -68,22 +68,22 @@
 </ul>
 <h3>0.15</h3>
 <ul>
-<li id="scale-v1"><strong>Black holes on several GPUs.</strong> Cut one black-hole run into blocks spread over the cards of one machine, with the same results as on one card.</li>
-<li id="scale-v2"><strong>Boson stars, Proca stars and light on several GPUs.</strong> Use the same blocks for black-hole runs that carry extra fields.</li>
+<li id="scale-v1"><strong>Domain decomposition: black holes.</strong> Cut one black-hole run into blocks spread over the cards of one machine, with the same results as on one card.</li>
+<li id="scale-v2"><strong>Domain decomposition: boson stars, Proca stars and light.</strong> Use the same blocks for black-hole runs that carry extra fields.</li>
 </ul>
 <h3>1.0</h3>
 <ul>
-<li id="scale-f1-f3"><strong>Neutron stars on several GPUs.</strong> Spread stars on refined grids over several cards, with mass conserved exactly as on one card.</li>
-<li id="scale-f4"><strong>Magnetic fields on several GPUs.</strong> Carry the magnetic field across the blocks without creating magnetic charge.</li>
-<li id="scale-f5"><strong>Neutrinos on several GPUs.</strong> Carry neutrino cooling and transport across the blocks.</li>
+<li id="scale-f1-f3"><strong>Domain decomposition: neutron stars.</strong> Spread stars on refined grids over several cards, with mass conserved exactly as on one card.</li>
+<li id="scale-f4"><strong>Domain decomposition: magnetic fields.</strong> Carry the magnetic field across the blocks without creating magnetic charge.</li>
+<li id="scale-f5"><strong>Domain decomposition: neutrinos.</strong> Carry neutrino cooling and transport across the blocks.</li>
 <li id="scale-f6"><strong>Balanced work for stars.</strong> Measure how uneven the work inside stars is, and share it out evenly among the cards.</li>
-<li id="scale-c1"><strong>Cosmology on several GPUs.</strong> Spread a periodic universe over several cards, so that the papers' 512³ grid fits ordinary ones.</li>
-<li id="scale-o1"><strong>Grids larger than the card, block by block.</strong> Measure whether streaming blocks through the card costs at most twice the time; if so, offer it for every refined grid.</li>
+<li id="scale-c1"><strong>Domain decomposition: cosmology.</strong> Spread a periodic universe over several cards, so that the papers' 512³ grid fits ordinary ones.</li>
+<li id="scale-o1"><strong>RAM expansion for every refined grid.</strong> Measure whether moving blocks between RAM and the card costs at most twice the time; if so, offer it for every refined grid.</li>
 </ul>
 <h3>After 1.0</h3>
 <ul>
-<li id="scale-g1"><strong>Excised black holes on several GPUs.</strong> Bring generalized harmonic, scalar–Gauss–Bonnet and superradiance runs to several cards, once moving holes work.</li>
-<li id="scale-m1"><strong>One run on several machines.</strong> Test on a slowed-down link whether a fast network can keep up; build it only if two machines are at least 1.6 times as fast as one.</li>
+<li id="scale-g1"><strong>Domain decomposition: excised black holes.</strong> Bring generalized harmonic, scalar–Gauss–Bonnet and superradiance runs to several cards, once moving holes work.</li>
+<li id="scale-m1"><strong>Domain decomposition over several machines.</strong> Test on a slowed-down link whether a fast network can keep up; build it only if two machines are at least 1.6 times as fast as one.</li>
 </ul>
 <h3>Version open</h3>
 <ul>
