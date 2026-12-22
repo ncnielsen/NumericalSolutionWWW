@@ -51,7 +51,7 @@
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#full-run">A whole run at 0.004&nbsp;M</a></li><li><a href="#short-run">The shortest run that gives the whole time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#physics">Which physics it covers</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#full-run">A whole run at 0.004&nbsp;M</a></li><li><a href="#short-run">The shortest run that gives the whole time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">The idea</h2>
 <p>The grid is cut into blocks, and each GPU owns some of them. To compute a new value at a point, the equations need its neighbours up to three points away in each direction. Near a cut, some of those neighbours belong to another GPU. So every block keeps a copy of the three layers of points just outside it, its border, and the copies are renewed each time the values change.</p>
@@ -237,6 +237,22 @@
 <li>Nothing is added up over several blocks, so no rounding depends on where the cuts are.</li>
 </ul>
 <p>So the results must be <a href="../verification/computational-equivalence.html">computationally equivalent</a> to one card&rsquo;s, identical to the last bit, for any number of GPUs and any cuts. The tests compare every value.</p>
+
+<h2 id="physics">Which physics it covers</h2>
+<p>The algorithm is not tied to one kind of physics. It needs only that a new value at a point depends on points close by. That is true of every evolution in Roemer. What changes is the number of values per point, the width of the border, and what else must be passed on:</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Physics</th><th>What is different</th><th style="width:130px">Version</th></tr></thead>
+<tbody>
+<tr><td>Black holes as punctures (Z4c, CCZ4, Z4cc, BSSN)</td><td>Nothing: this is the case described above. 22 values per point, 3 layers.</td><td><span class="pill todo">Planned, 0.15</span></td></tr>
+<tr><td>Boson stars, Proca stars and light</td><td>More values per point.</td><td><span class="pill todo">Planned, 0.15</span></td></tr>
+<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill todo">Planned, 1.0</span></td></tr>
+<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill todo">Planned, 1.0</span></td></tr>
+<tr><td>Black holes with the inside cut out (generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, superradiance)</td><td>The same 3 layers. The values at the edge of the cut-out region may come from another block.</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The speeds, data sizes and run times on this page are for black holes as punctures. Other physics has other numbers. All of them use finite differences, or finite volumes for matter; Roemer has no discontinuous Galerkin method.</p>
 
 <h2 id="data">How much data is sent</h2>
 <p>For a box of <i>n</i>&sup3; points cut in the middle, each GPU sends at every stage:</p>
@@ -441,19 +457,7 @@
 <p>Several GPUs have so far only been emulated in tests. Nothing has been measured on two real cards. Computing while the borders travel, and the way over a network, are being built.</p>
 
 <h2 id="status">Status</h2>
-<p>Domain decomposition is one strategy, brought to one kind of computation after another:</p>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>What is computed</th><th style="width:170px">Domain decomposition</th></tr></thead>
-<tbody>
-<tr><td>Black holes</td><td><span class="pill todo">Planned, 0.15</span></td></tr>
-<tr><td>Boson stars, Proca stars and light</td><td><span class="pill todo">Planned, 0.15</span></td></tr>
-<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td><span class="pill todo">Planned, 1.0</span></td></tr>
-<tr><td>Cosmology</td><td><span class="pill todo">Planned, 1.0</span></td></tr>
-<tr><td>Excised black holes, scalar&ndash;Gauss&ndash;Bonnet gravity and superradiance</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
-</tbody>
-</table>
-</div>
+<p>Planned, from 0.15, with black holes first: see <a href="#physics">which physics it covers</a>.</p>
 <p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. The first version is developed and tested on two computers, one with an NVIDIA and one with an AMD card.</p>
 <p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. <a href="../roadmap.html#scale-m1">The cost of the network is measured</a> for 0.15. The internet is too slow.</p>
 <p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>
