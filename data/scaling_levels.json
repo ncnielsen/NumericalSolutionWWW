@@ -1,0 +1,88 @@
+{
+ "_about": "The five levels of scaling: their names, definitions and status, the one source of the Scalability page's levels and of the columns of its table (What scales how), and of the 'level' of every run in measurements.json (the build checks the names). strategies: the columns of the code repository's scaling_matrix.json that belong to the level; the first one gives the cell. second: a strategy named only in a small second line and in the note, when its status differs. note: what the notes put before the first strategy's note. not_shown: strategies told in words on the level's own page only.",
+ "levels": [
+  {
+   "id": "cpu",
+   "name": "CPU compute",
+   "strategies": [
+    "threads"
+   ],
+   "definition": "One run on the processor (CPU) of one machine, using all its cores.",
+   "when": "Small runs, or a machine without a graphics card. Everything Roemer computes also runs this way, and it is what the other levels are checked against.",
+   "pill": "done",
+   "status": "Works today",
+   "status_text": "",
+   "figure": "Two black holes on four refinement levels of 65&sup3; points: 28.8&nbsp;s for one coarse time step on a laptop&rsquo;s processor.",
+   "link": "scalability/gpus.html#processor",
+   "link_text": "What runs only on the processor"
+  },
+  {
+   "id": "gpu",
+   "name": "Hardware acceleration",
+   "strategies": [
+    "gpu_nvidia"
+   ],
+   "second": {
+    "key": "gpu_amd",
+    "name": "AMD"
+   },
+   "first": "NVIDIA",
+   "definition": "One run on one graphics card (GPU), from NVIDIA or AMD. The results are computationally equivalent to CPU compute: identical to the last bit.",
+   "when": "Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 38 million points on a card with 24&nbsp;GB.",
+   "pill": "done",
+   "status": "Works today",
+   "status_text": "On NVIDIA cards, tested with the current version. AMD cards passed with an early version; they are tested again in <a href=\"roadmap.html#scale-a1\">0.14</a>.",
+   "figure": "The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster.",
+   "link": "scalability/gpus.html",
+   "link_text": "How it works, and the supported cards"
+  },
+  {
+   "id": "ram",
+   "name": "Hardware acceleration with RAM expansion",
+   "strategies": [
+    "out_of_core"
+   ],
+   "definition": "One run on one graphics card, with a grid larger than the card&rsquo;s own memory. The computer&rsquo;s main memory (RAM) holds the whole grid, and parts of it move to the card in turn.",
+   "when": "A grid too large for the card, on a computer with enough RAM: 128&nbsp;GB hold about 150 million points.",
+   "pill": "done",
+   "status": "Works today, for some computations",
+   "status_text": "For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.",
+   "figure": "A time step takes about 2.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3).",
+   "link": "scalability/gpus.html#memory",
+   "link_text": "How the RAM expansion works"
+  },
+  {
+   "id": "cluster",
+   "name": "Distributed cluster",
+   "strategies": [
+    "cluster"
+   ],
+   "definition": "Many independent runs over many machines. Each run uses one of the three levels above.",
+   "when": "A scan over parameters, or the same run at several resolutions: anything that is many runs, not one large one.",
+   "pill": "done",
+   "status": "Works today",
+   "status_text": "With <code>roemer cluster</code>.",
+   "figure": "No figure is recorded. The runs do not wait for each other.",
+   "link": "scalability/cluster.html",
+   "link_text": "Distributed cluster"
+  },
+  {
+   "id": "domain",
+   "name": "Domain decomposition",
+   "strategies": [
+    "multi_gpu"
+   ],
+   "not_shown": [
+    "multi_machine"
+   ],
+   "definition": "One run cut into blocks over many GPUs, which exchange the borders of their blocks every step.",
+   "when": "One run too large or too slow for a single card.",
+   "pill": "wip",
+   "status": "Planned, from 0.15",
+   "status_text": "Black holes come first.",
+   "figure": "None yet.",
+   "link": "scalability/multi-gpu.html",
+   "link_text": "Domain decomposition"
+  }
+ ]
+}

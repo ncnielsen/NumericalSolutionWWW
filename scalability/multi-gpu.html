@@ -3,14 +3,14 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Distributed domain decomposition — Scalability and performance — Numerical Solution</title>
-	<meta name="description" content="Domain decomposition in Roemer: one run across several GPUs, the grid cut into blocks with their borders exchanged every step. Planned from 0.15, starting with the cards of one machine.">
+	<title>Domain decomposition — Scalability and performance — Numerical Solution</title>
+	<meta name="description" content="Domain decomposition in Roemer: one run cut into blocks over many GPUs, which exchange the borders of their blocks every step. Planned from 0.15, starting with the cards of one machine.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=13dca12f19">
+	<link rel="stylesheet" href="../assets/site.css?v=5da11454e6">
 <!-- /gen:head -->
 </head>
 <body>
@@ -33,8 +33,8 @@
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
-		<h1>Distributed domain decomposition</h1>
-		<p class="lead">A run too large or too slow for one card is shared between several by domain decomposition: the grid is cut into many blocks, far more than there are GPUs, and each GPU works through its own queue of blocks, exchanging their borders every step.</p>
+		<h1>Domain decomposition</h1>
+		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Planned, from 0.15.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -44,17 +44,17 @@
 		<a href="../scalability.html"><span class="num">1</span>Overview</a>
 		<a href="../scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
 		<a href="../scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
-		<a href="../scalability/multi-gpu.html" aria-current="page"><span class="num">4</span>Distributed domain decomposition</a>
+		<a href="../scalability/multi-gpu.html" aria-current="page"><span class="num">4</span>Domain decomposition</a>
 		<a href="../scalability/measurements.html"><span class="num">5</span>Measured performance</a>
 	</div>
 </nav>
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">Domain decomposition</a></li><li><a href="#status">Status</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How it works</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="how">Domain decomposition</h2>
-<p>The grid is cut into N blocks, many more than there are GPUs. The blocks are distributed over the GPUs, and each GPU keeps a queue of blocks that it evolves one after another, as it evolves a whole grid today. Because there are many blocks per card, the work can be balanced: a card that finishes its queue early, or a faster card, takes more blocks, and refinement boxes and stars that move simply change which blocks are busy. The stencils near a block&rsquo;s edge need a few points of the neighbouring blocks: these borders (the halo) are exchanged every step, on the same card, between cards in one machine, or over the network between machines. The same idea already streams a grid larger than the card through it in slabs (<a href="../scalability/gpus.html#memory">out-of-core</a>). The aim is unchanged: one run on several GPUs must give results computationally equivalent to the single card&rsquo;s: identical to the last bit, however the blocks are distributed.</p>
+<h2 id="how">How it works</h2>
+<p>The grid is cut into N blocks, many more than there are GPUs. The blocks are distributed over the GPUs, and each GPU keeps a queue of blocks that it evolves one after another, as it evolves a whole grid today. Because there are many blocks per card, the work can be balanced: a card that finishes its queue early, or a faster card, takes more blocks, and refinement boxes and stars that move simply change which blocks are busy. The stencils near a block&rsquo;s edge need a few points of the neighbouring blocks: these borders (the halo) are exchanged every step, on the same card, between cards in one machine, or over the network between machines. The same idea is already at work in <a href="../scalability/gpus.html#memory">hardware acceleration with RAM expansion</a>, where one card works through the parts of a grid larger than its memory. The aim is unchanged: one run over many GPUs must give results computationally equivalent to the single card&rsquo;s: identical to the last bit, however the blocks are distributed.</p>
 
 <h2 id="status">Status</h2>
 <p>The work starts with the cards of one machine, whose connection is fast. Over a network the exchange of the borders takes longer: a measurement of its own decides whether one run gains from the cards of several machines.</p>

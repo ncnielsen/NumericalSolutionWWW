@@ -4,13 +4,13 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Hardware acceleration — Scalability and performance — Numerical Solution</title>
-	<meta name="description" content="How Roemer runs on graphics cards: one thread per grid point, double precision, no fast-math, results computationally equivalent to the processor's (identical to the last bit), out-of-core beyond the card's memory; what runs on the processor only; the supported and tested GPUs.">
+	<meta name="description" content="How Roemer runs on graphics cards: one thread per grid point, double precision, no fast-math, results computationally equivalent to the processor's (identical to the last bit), RAM expansion for grids larger than the card's memory; what runs only on the processor; the supported and tested GPUs.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=13dca12f19">
+	<link rel="stylesheet" href="../assets/site.css?v=5da11454e6">
 <!-- /gen:head -->
 </head>
 <body>
@@ -44,14 +44,14 @@
 		<a href="../scalability.html"><span class="num">1</span>Overview</a>
 		<a href="../scalability/gpus.html" aria-current="page"><span class="num">2</span>Hardware acceleration</a>
 		<a href="../scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
-		<a href="../scalability/multi-gpu.html"><span class="num">4</span>Distributed domain decomposition</a>
+		<a href="../scalability/multi-gpu.html"><span class="num">4</span>Domain decomposition</a>
 		<a href="../scalability/measurements.html"><span class="num">5</span>Measured performance</a>
 	</div>
 </nav>
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#kernels">How the GPU code works</a></li><li><a href="#memory">In-core and out-of-core</a></li><li><a href="#processor">What runs on the processor</a></li><li><a href="#devices">Supported GPUs</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#kernels">How the GPU code works</a></li><li><a href="#memory">With RAM expansion</a></li><li><a href="#processor">What runs only on the processor</a></li><li><a href="#devices">Supported GPUs</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="kernels">How the GPU code works</h2>
 <ul>
@@ -61,11 +61,11 @@
 <li><strong>NVIDIA and AMD</strong> from the same kernel sources: CUDA and HIP.</li>
 </ul>
 
-<h2 id="memory">In-core and out-of-core</h2>
-<p><strong>In-core</strong> the whole state lives on the card: about 1 kB per grid point with the classical Runge&ndash;Kutta integrator, half that with the low-storage one; on an RTX 4090 (24 GB) up to about 38 million points (a 335&sup3; grid). <strong>Out-of-core</strong>, when the grid is larger than the card, the state stays in the computer&rsquo;s memory and is streamed through the card in slabs, each with a border of three planes for the stencils, while copies overlap with computation. The limit is then the computer&rsquo;s memory, about 770 bytes per point (128 GB for roughly 150 million points), and the price is speed: on PCIe Gen 3 a step takes about 2.7 times the in-core time. Refinement trees with many boxes can share their work arrays in one pool instead. The results are computationally equivalent to the in-core results. Details: the guide&rsquo;s <a href="../docs/gpu.html">GPU and out-of-core</a>.</p>
+<h2 id="memory">Hardware acceleration with RAM expansion</h2>
+<p><strong>Without RAM expansion</strong> the whole grid lives in the card&rsquo;s own memory: about 1 kB per grid point with the classical Runge&ndash;Kutta integrator, half that with the low-storage one; on an RTX 4090 (24 GB) up to about 38 million points (a 335&sup3; grid). <strong>With RAM expansion</strong>, for a grid larger than that, the computer&rsquo;s main memory (RAM) holds the whole grid and parts of it move to the card in turn: in slabs, each with a border of three planes for the stencils, while copies overlap with computation. The limit is then the RAM, about 770 bytes per point (128 GB for roughly 150 million points), and the price is speed: on PCIe Gen 3 a step takes about 2.7 times as long as in the card&rsquo;s own memory. Refinement trees with many boxes can share their work arrays in one pool instead. The results are computationally equivalent with and without it. The guide and the run files call it <em>out-of-core</em>: <a href="../docs/gpu.html">GPU and out-of-core</a>.</p>
 
-<h2 id="processor">What runs on the processor</h2>
-<p>Everything that evolves the equations runs on the card. These parts run on the processor only:</p>
+<h2 id="processor">What runs only on the processor</h2>
+<p>Everything that evolves the equations runs on the card. These parts use <a href="../scalability.html#level-cpu">CPU compute</a> only:</p>
 <ul>
 <li><strong>Cauchy-characteristic extraction</strong> (waveforms at null infinity): post-processing of a run&rsquo;s recorded worldtube data, no GPU needed.</li>
 <li><strong>Hyperboloidal slices</strong>: experimental, on the processor only.</li>

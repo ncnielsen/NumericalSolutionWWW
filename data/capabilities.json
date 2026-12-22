@@ -25,7 +25,7 @@
   "area": "Mesh refinement",
   "since": "0.2; on the GPU and moving 0.5; one chain per black hole 0.6; moved on the GPU 0.7; adaptive 0.8; fluids 0.9; trees larger than the card 0.10; following boson stars 0.13",
   "now": "Nested boxes (Berger&ndash;Oliger with RK4), fixed, following the black holes, neutron stars or boson stars (since 0.13; not yet Proca stars), or one chain of boxes per black hole merged when they meet (sized to stay large enough as the binary turns); boxes are moved on the GPU itself; or adaptive, regridded by an error criterion and by tags set by users and matter models; on the processor and the GPU, computationally equivalent (identical to the last bit). Fluids run on refined grids too, and a star&rsquo;s refinement tree larger than the graphics card keeps its coarse boxes in main memory.",
-  "next": "Load balancing over several GPUs (1.0).",
+  "next": "Load balancing in domain decomposition (1.0).",
   "short": "Nested, moving and adaptive boxes, one chain per black hole, on the processor and the GPU"
  },
  {
@@ -74,23 +74,23 @@
  {
   "area": "GPUs",
   "since": "NVIDIA 0.1; AMD 0.3",
-  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP), also beyond its memory (out-of-core), every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). AMD cards last ran the tests with the code of 13 December 2026, shortly after 0.5.0: nothing added since has run on one (<a href=\"docs/validation.html#amd-cards\">what that leaves out</a>).",
-  "next": "One run over many GPUs (domain decomposition, from 0.15).",
-  "short": "The whole evolution on one NVIDIA or AMD card, computationally equivalent to the processor (identical to the last bit), also beyond its memory",
+  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP): <a href=\"scalability.html#levels\">hardware acceleration</a>, with RAM expansion for some computations when the grid is larger than the card&rsquo;s memory; every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). AMD cards last ran the tests with the code of 13 December 2026, shortly after 0.5.0: nothing added since has run on one (<a href=\"docs/validation.html#amd-cards\">what that leaves out</a>).",
+  "next": "Domain decomposition: one run over many GPUs (from 0.15).",
+  "short": "The whole evolution on one NVIDIA or AMD card, computationally equivalent to the processor (identical to the last bit); RAM expansion for larger grids",
   "card": {
    "title": "NVIDIA and AMD graphics cards",
-   "text": "The whole evolution on one card, also beyond its memory, every result computationally equivalent to the processor&rsquo;s (identical to the last bit); {{gpu_models_tested}} models tested, all but one with an early version. <a href=\"verification.html\">Verification &rarr;</a>"
+   "text": "Hardware acceleration: the whole evolution on one card, with RAM expansion for grids larger than its memory. Every result computationally equivalent to the processor&rsquo;s (identical to the last bit); {{gpu_models_tested}} models tested, all but one with an early version. <a href=\"verification.html\">Verification &rarr;</a>"
   }
  },
  {
   "area": "Running",
   "since": "0.1; HDF5 0.2; several machines 0.5; 3D output 0.7; Python 0.8; the program roemer 0.9; run-file format 3 0.10; continuing a completed run 0.13",
-  "now": "TOML run files (format 3 since 0.10; format 2 is still read, and <code>roemer upgrade</code> rewrites it) and the <code>roemer</code> program; checkpoints, and a resumed run is computationally equivalent to an uninterrupted one; a completed run can keep its last checkpoint and be continued to a later time (since 0.13; not for generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology runs); one HDF5 file per run with the code version and run file; <code>roemer cluster</code> sends independent runs to several machines; time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into visualisations; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results (it cannot yet check or run generalized harmonic and scalar&ndash;Gauss&ndash;Bonnet files); farm runs verified by duplicates on different machines.",
+  "now": "TOML run files (format 3 since 0.10; format 2 is still read, and <code>roemer upgrade</code> rewrites it) and the <code>roemer</code> program; checkpoints, and a resumed run is computationally equivalent to an uninterrupted one; a completed run can keep its last checkpoint and be continued to a later time (since 0.13; not for generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology runs); one HDF5 file per run with the code version and run file; <code>roemer cluster</code> sends independent runs to many machines (a distributed cluster); time per phase in every refinement run; while one run evolves on the GPU the next one's initial data are prepared; 3D and orbital-plane output (XDMF + HDF5) for ParaView, VisIt and Python, with scripts that turn it into visualisations; a Python interface (<code>pip install numerical-relativity</code>) to run and check run files and read and analyse their results (it cannot yet check or run generalized harmonic and scalar&ndash;Gauss&ndash;Bonnet files); farm runs verified by duplicates on different machines.",
   "next": "Building simulations from Python.",
   "short": "",
   "card": {
    "title": "Reproducible runs",
-   "text": "Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and <code>roemer cluster</code> for many runs across machines."
+   "text": "Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and <code>roemer cluster</code> for many runs over many machines."
   }
  },
  {

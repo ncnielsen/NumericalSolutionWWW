@@ -115,8 +115,8 @@
   "version": "0.10",
   "theme": "Magnetic fields and neutrinos",
   "status": "Released 20 Dec 2026",
-  "ids": "5c, 5h, 5i, 5j, tabulated EOS, FUKA import, out-of-core refinement",
-  "adds": "<strong>This release failed two of the five criteria of its own reproduction test</strong>, the coarse run of a published magnetised neutron-star merger: the merger comes too late, and the magnetic energy is wrong in growth and in size (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>). What it adds: ideal magnetohydrodynamics with constrained transport, tabulated nuclear equations of state, neutrino leakage and M1 transport, initial data imported from FUKA, boson and Proca stars, and out-of-core refinement trees, so that large merger runs fit one graphics card and an ordinary PC&rsquo;s memory. One run loop and one checkpoint format for every kind of run, run-file format 3, and a registry through which extensions add initial data, matter and observers to run files. Two defaults of the fluid&rsquo;s numerics changed, so some fluid runs give different numbers from 0.9.",
+  "ids": "5c, 5h, 5i, 5j, tabulated EOS, FUKA import, RAM expansion for refinement",
+  "adds": "<strong>This release failed two of the five criteria of its own reproduction test</strong>, the coarse run of a published magnetised neutron-star merger: the merger comes too late, and the magnetic energy is wrong in growth and in size (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>). What it adds: ideal magnetohydrodynamics with constrained transport, tabulated nuclear equations of state, neutrino leakage and M1 transport, initial data imported from FUKA, boson and Proca stars, and RAM expansion for refinement trees larger than the card&rsquo;s memory, so that large merger runs fit one graphics card and an ordinary PC&rsquo;s memory. One run loop and one checkpoint format for every kind of run, run-file format 3, and a registry through which extensions add initial data, matter and observers to run files. Two defaults of the fluid&rsquo;s numerics changed, so some fluid runs give different numbers from 0.9.",
   "evidence": "A published magnetised neutron-star merger (<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>), coarse grid: failed two of five criteria, judged to 29.4 ms after the merger; a rerun with a corrected starting field failed the same two, and a finer grid still misses the first narrowly (<a href=\"verification/frontier-bns/index.html\">The magnetised merger</a>)."
  },
  {
@@ -145,18 +145,18 @@
  },
  {
   "version": "0.14",
-  "theme": "Verification, and several GPUs begun",
+  "theme": "Verification, and domain decomposition begun",
   "status": "In progress",
   "ids": "",
-  "adds": "The checks that fail or were judged without a pass mark fixed beforehand: the magnetised star at rest, the eight checks to be judged again with marks, and the boson-star collision at half the published resolution. One run on several GPUs in one machine is started in parallel and ships in a version before 1.0, when it is ready.",
+  "adds": "The checks that fail or were judged without a pass mark fixed beforehand: the magnetised star at rest, the eight checks to be judged again with marks, and the boson-star collision at half the published resolution. Domain decomposition, one run over many GPUs, is started in parallel and ships in a version before 1.0, when it is ready.",
   "evidence": ""
  },
  {
   "version": "0.15",
-  "theme": "One run on several GPUs",
+  "theme": "Domain decomposition",
   "status": "Planned",
   "ids": "",
-  "adds": "One simulation spread over several graphics cards in one machine: black-hole binaries first, with boson and Proca stars, computationally equivalent to one card; measured speeds at a finest spacing of about 0.004 M, with time estimates for a full simulation. Earlier if it is ready. What follows is in <a href=\"roadmap.html#scaling\">Scaling, step by step</a>.",
+  "adds": "One simulation spread over many graphics cards, at first the cards of one machine: black-hole binaries first, with boson and Proca stars, computationally equivalent to one card; measured speeds at a finest spacing of about 0.004 M, with time estimates for a full simulation. Earlier if it is ready. What follows is in <a href=\"roadmap.html#scaling\">Scaling, step by step</a>.",
   "evidence": ""
  },
  {
@@ -164,7 +164,7 @@
   "theme": "Scale and new methods",
   "status": "Planned",
   "ids": "4a, 4b, 4c, 3y-6, 7e, 7a, 7c, 6x-g",
-  "adds": "One run on several GPUs also for neutron stars, with magnetic fields and neutrinos, and for cosmology; load balancing between the cards, a discontinuous Galerkin discretisation, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries."
+  "adds": "Domain decomposition also for neutron stars, with magnetic fields and neutrinos, and for cosmology; load balancing between the cards, a discontinuous Galerkin discretisation, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries."
  },
  {
   "version": "after 1.0",

@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=13dca12f19">
+	<link rel="stylesheet" href="assets/site.css?v=5da11454e6">
 <!-- /gen:head -->
 </head>
 <body>
@@ -57,7 +57,7 @@
 <li><strong>Rust</strong>, stable, 1.88 or newer (<a href="https://rustup.rs">rustup.rs</a>). Everything runs on the processor of any machine.</li>
 <li><strong>For an NVIDIA card:</strong> the NVIDIA driver and the NVRTC library (part of the CUDA toolkit, or the <code>cuda-nvrtc</code> package). No CUDA toolkit is needed to build: the kernels are compiled at run time for the card found.</li>
 <li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list.</li>
-<li><strong>Memory:</strong> about 1 kB of GPU memory per grid point (half with the low-storage integrator); beyond the card&rsquo;s memory the grid streams through it from main memory. <code>roemer check</code> estimates what a run file needs.</li>
+<li><strong>Memory:</strong> about 1 kB of GPU memory per grid point (half with the low-storage integrator); for a larger grid there is <a href="scalability/gpus.html#memory">RAM expansion</a>: the computer&rsquo;s main memory holds the grid, and parts of it move to the card in turn. <code>roemer check</code> estimates what a run file needs.</li>
 </ul>
 <p>Which cards are tested: <a href="scalability/gpus.html">supported GPUs</a>.</p>
 

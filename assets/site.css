@@ -686,3 +686,16 @@ table.lines tr:target td { background: var(--blue-100); }
   table.lines.runs td:nth-child(5)::before { content: "cost: "; }
   table.lines tr.group { background: var(--paper-soft); padding: .4rem .5rem; margin-top: .5rem; }
 }
+
+/* Scalability: the levels of scaling, one block each */
+ol.levels { list-style: none; margin: 1rem 0 1.5rem; padding: 0; }
+ol.levels > li { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-top: 3px solid var(--blue-600, #1f4e79); border-radius: 4px; scroll-margin-top: 90px; }
+ol.levels h3 { margin: 0 0 .3rem; }
+ol.levels p { margin: 0 0 .5rem; }
+ol.levels dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .3rem .8rem; margin: 0 0 .5rem; font-size: .92rem; }
+ol.levels dt { color: var(--ink-soft); font-weight: 600; }
+ol.levels dd { margin: 0; }
+ol.levels .more { margin: 0; font-size: .92rem; font-weight: 600; }
+@media (max-width: 480px) { ol.levels dl { grid-template-columns: 4.9rem minmax(0, 1fr); gap: .3rem .5rem; } }
+table.data.scale-wide thead a { color: inherit; }
+.scale-level { display: block; }

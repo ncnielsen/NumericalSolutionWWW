@@ -4,13 +4,13 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Scalability and performance — Numerical Solution</title>
-	<meta name="description" content="How Roemer scales: the whole evolution on one graphics card, many independent runs on many machines with roemer cluster, and one run over many GPUs by domain decomposition (planned).">
+	<meta name="description" content="How Roemer scales, in five levels: CPU compute, hardware acceleration, hardware acceleration with RAM expansion, distributed cluster and domain decomposition (planned); what runs at which level, and how fast.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=13dca12f19">
+	<link rel="stylesheet" href="assets/site.css?v=5da11454e6">
 <!-- /gen:head -->
 </head>
 <body>
@@ -33,8 +33,8 @@
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
-		<h1>From one card to many machines</h1>
-		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on one graphics card, also beyond its memory; many independent runs spread over the machines at hand; and one large run over many GPUs is the next step. Every step keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
+		<h1>From one processor to many graphics cards</h1>
+		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on a processor or on one graphics card, also when it is larger than the card&rsquo;s memory; many independent runs spread over the machines at hand; and one large run over many cards is the next step. Every level keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -44,37 +44,44 @@
 		<a href="scalability.html" aria-current="page"><span class="num">1</span>Overview</a>
 		<a href="scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
 		<a href="scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
-		<a href="scalability/multi-gpu.html"><span class="num">4</span>Distributed domain decomposition</a>
+		<a href="scalability/multi-gpu.html"><span class="num">4</span>Domain decomposition</a>
 		<a href="scalability/measurements.html"><span class="num">5</span>Measured performance</a>
 	</div>
 </nav>
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Three levels of scaling</a></li><li><a href="#now">Where it stands</a></li><li><a href="#what">What scales how</a></li><li><a href="#measured">Measured performance</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Five levels of scaling</a></li><li><a href="#what">What scales how</a></li><li><a href="#measured">Measured performance</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="levels">Three levels of scaling</h2>
-<p>The levels are not alternatives: they combine. A cluster can run many runs, each of them on its GPU, and later each of them over many GPUs.</p>
-<div class="cards three">
-	<a class="card" href="scalability/gpus.html"><h3>Hardware acceleration</h3><p>One run on one GPU: the whole evolution on one NVIDIA or AMD card, in double precision, one GPU thread per grid point; out-of-core when the grid is larger than the card. <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> card models tested, most of them with an early version.</p><span class="more">Hardware acceleration &rarr;</span></a>
-	<a class="card" href="scalability/cluster.html"><h3>Distributed cluster</h3><p>Many runs on many machines: <code>roemer cluster</code> sends the independent runs of a parameter scan or a convergence test to the machines that are free, over SSH, and can check a result on a second machine.</p><span class="more">Distributed cluster &rarr;</span></a>
-	<a class="card" href="scalability/multi-gpu.html"><h3>Distributed domain decomposition</h3><p>One run on many GPUs: the grid cut into many blocks, distributed over the GPUs in a queue for each card, with their borders exchanged every step. Planned.</p><span class="more">Distributed domain decomposition &rarr;</span></a>
-</div>
-
-<h2 id="now">Where it stands</h2>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th style="width:260px">Level</th><th>What works today, and what comes</th><th style="width:150px">Status</th></tr></thead>
-<tbody>
-<tr><td><a href="scalability/gpus.html"><strong>Hardware acceleration</strong></a></td><td>One run on one GPU, in-core or out-of-core.</td><td><span class="pill done">Released</span></td></tr>
-<tr><td><a href="scalability/cluster.html"><strong>Distributed cluster</strong></a></td><td>Many runs on many machines with <code>roemer cluster</code>.</td><td><span class="pill done">Released</span></td></tr>
-<tr><td><a href="scalability/multi-gpu.html"><strong>Distributed domain decomposition</strong></a></td><td>One run over many GPUs. Black holes come first.</td><td><span class="pill todo">Planned, from 0.15</span></td></tr>
-</tbody>
-</table>
-</div>
+<h2 id="levels">Five levels of scaling</h2>
+<p id="now">From a laptop&rsquo;s processor to many graphics cards. A computation can use the level that fits it, and the first three also work inside a distributed cluster.</p>
+<!-- gen:scaling_definitions -->
+<ol class="levels">
+<li id="level-cpu"><h3>CPU compute</h3>
+<p>One run on the processor (CPU) of one machine, using all its cores.</p>
+<dl><dt>When</dt><dd>Small runs, or a machine without a graphics card. Everything Roemer computes also runs this way, and it is what the other levels are checked against.</dd><dt>Status</dt><dd><span class="pill done">Works today</span></dd><dt>Measured</dt><dd>Two black holes on four refinement levels of 65&sup3; points: 28.8&nbsp;s for one coarse time step on a laptop&rsquo;s processor.</dd></dl>
+<p class="more"><a href="scalability/gpus.html#processor">What runs only on the processor &rarr;</a></p></li>
+<li id="level-gpu"><h3>Hardware acceleration</h3>
+<p>One run on one graphics card (GPU), from NVIDIA or AMD. The results are computationally equivalent to CPU compute: identical to the last bit.</p>
+<dl><dt>When</dt><dd>Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 38 million points on a card with 24&nbsp;GB.</dd><dt>Status</dt><dd><span class="pill done">Works today</span> On NVIDIA cards, tested with the current version. AMD cards passed with an early version; they are tested again in <a href="roadmap.html#scale-a1">0.14</a>.</dd><dt>Measured</dt><dd>The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster.</dd></dl>
+<p class="more"><a href="scalability/gpus.html">How it works, and the supported cards &rarr;</a></p></li>
+<li id="level-ram"><h3>Hardware acceleration with RAM expansion</h3>
+<p>One run on one graphics card, with a grid larger than the card&rsquo;s own memory. The computer&rsquo;s main memory (RAM) holds the whole grid, and parts of it move to the card in turn.</p>
+<dl><dt>When</dt><dd>A grid too large for the card, on a computer with enough RAM: 128&nbsp;GB hold about 150 million points.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.</dd><dt>Measured</dt><dd>A time step takes about 2.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3).</dd></dl>
+<p class="more"><a href="scalability/gpus.html#memory">How the RAM expansion works &rarr;</a></p></li>
+<li id="level-cluster"><h3>Distributed cluster</h3>
+<p>Many independent runs over many machines. Each run uses one of the three levels above.</p>
+<dl><dt>When</dt><dd>A scan over parameters, or the same run at several resolutions: anything that is many runs, not one large one.</dd><dt>Status</dt><dd><span class="pill done">Works today</span> With <code>roemer cluster</code>.</dd><dt>Measured</dt><dd>No figure is recorded. The runs do not wait for each other.</dd></dl>
+<p class="more"><a href="scalability/cluster.html">Distributed cluster &rarr;</a></p></li>
+<li id="level-domain"><h3>Domain decomposition</h3>
+<p>One run cut into blocks over many GPUs, which exchange the borders of their blocks every step.</p>
+<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill wip">Planned, from 0.15</span> Black holes come first.</dd><dt>Measured</dt><dd>None yet.</dd></dl>
+<p class="more"><a href="scalability/multi-gpu.html">Domain decomposition &rarr;</a></p></li>
+</ol>
+<!-- /gen:scaling_definitions -->
 
 <h2 id="what">What scales how</h2>
-<p>Which computation runs at which of the three levels today, and what is planned.</p>
+<p>Which computation runs at which of the five levels today, and what is planned.</p>
 <!-- gen:scaling_table -->
 <ul class="scale-legend">
 <li><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> A test shows it.</li>
@@ -83,181 +90,166 @@
 <li><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> It would gain nothing; the note says why.</li>
 </ul>
 <table class="data scale-wide">
-<thead><tr><th rowspan="2" scope="col">What is computed</th><th scope="colgroup" colspan="4">Hardware acceleration</th><th scope="colgroup" colspan="1">Distributed cluster</th><th scope="colgroup" colspan="1">Distributed domain decomposition</th></tr>
-<tr><th scope="col">Processor threads</th><th scope="col">NVIDIA GPU</th><th scope="col">AMD GPU</th><th scope="col">Beyond the card&rsquo;s memory</th><th scope="col">Many runs</th><th scope="col">One run over many GPUs</th></tr></thead>
+<thead><tr><th scope="col">What is computed</th><th scope="col"><a href="scalability.html#level-cpu">CPU compute</a></th><th scope="col"><a href="scalability.html#level-gpu">Hardware acceleration</a></th><th scope="col"><a href="scalability.html#level-ram">Hardware acceleration with RAM expansion</a></th><th scope="col"><a href="scalability.html#level-cluster">Distributed cluster</a></th><th scope="col"><a href="scalability.html#level-domain">Domain decomposition</a></th></tr></thead>
 <tbody>
-<tr><th scope="row">Black holes on refined grids</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill exp"><span aria-hidden="true">?</span> Research</span><br><small><a href="roadmap.html#scale-o1">1.0</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v1">0.15</a></small></td></tr>
-<tr><th scope="row">Vacuum on one uniform grid</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v1">0.15</a></small></td></tr>
-<tr><th scope="row">Boson stars, Proca stars and light</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill exp"><span aria-hidden="true">?</span> Research</span><br><small><a href="roadmap.html#scale-o1">1.0</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v2">0.15</a></small></td></tr>
-<tr><th scope="row">Matter you write yourself</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v2">0.15</a></small></td></tr>
-<tr><th scope="row">Neutron stars</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-f1-f3">1.0</a></small></td></tr>
-<tr><th scope="row">Magnetic fields in stars</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-f4">1.0</a></small></td></tr>
-<tr><th scope="row">Neutrinos in stars</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-f5">1.0</a></small></td></tr>
-<tr><th scope="row">Generalized harmonic and scalar–Gauss–Bonnet</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-g1">after 1.0</a></small></td></tr>
-<tr><th scope="row">Fields round a spinning hole (superradiance)</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-g1">after 1.0</a></small></td></tr>
-<tr><th scope="row">Cosmology</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill exp"><span aria-hidden="true">?</span> Research</span><br><small><a href="roadmap.html#scale-o1">1.0</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-c1">1.0</a></small></td></tr>
-<tr><th scope="row">Waves at null infinity (CCE)</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td></tr>
-<tr><th scope="row">Hyperboloidal slices (experimental)</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td></tr>
-<tr><th scope="row">Horizons, waves, tracers, output and checkpoints</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v1">0.15</a></small></td></tr>
-<tr><th scope="row">Initial data</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td></tr>
+<tr><th scope="row">Black holes on refined grids</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill exp"><span aria-hidden="true">?</span> Research</span><br><small><a href="roadmap.html#scale-o1">1.0</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v1">0.15</a></small></td></tr>
+<tr><th scope="row">Vacuum on one uniform grid</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v1">0.15</a></small></td></tr>
+<tr><th scope="row">Boson stars, Proca stars and light</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill exp"><span aria-hidden="true">?</span> Research</span><br><small><a href="roadmap.html#scale-o1">1.0</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v2">0.15</a></small></td></tr>
+<tr><th scope="row">Matter you write yourself</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v2">0.15</a></small></td></tr>
+<tr><th scope="row">Neutron stars</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-f1-f3">1.0</a></small></td></tr>
+<tr><th scope="row">Magnetic fields in stars</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-f4">1.0</a></small></td></tr>
+<tr><th scope="row">Neutrinos in stars</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-f5">1.0</a></small></td></tr>
+<tr><th scope="row">Generalized harmonic and scalar–Gauss–Bonnet</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-g1">after&nbsp;1.0</a></small></td></tr>
+<tr><th scope="row">Fields round a spinning hole (superradiance)</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-g1">after&nbsp;1.0</a></small></td></tr>
+<tr><th scope="row">Cosmology</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill exp"><span aria-hidden="true">?</span> Research</span><br><small><a href="roadmap.html#scale-o1">1.0</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-c1">1.0</a></small></td></tr>
+<tr><th scope="row">Waves at null infinity (CCE)</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td></tr>
+<tr><th scope="row">Hyperboloidal slices (experimental)</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td></tr>
+<tr><th scope="row">Horizons, waves, tracers, output and checkpoints</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span><br><small><a href="roadmap.html#scale-v1">0.15</a></small></td></tr>
+<tr><th scope="row">Initial data</th><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>in part</small></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span><br><small>NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a></small></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td><td><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span></td><td><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span></td></tr>
 </tbody>
 </table>
 <p class="scale-wide-only small">The notes on each row:</p>
 <div class="scale-cards">
 <details class="scale-card">
-<summary><span class="scale-name">Black holes on refined grids</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-v1">0.15</a>)</span></span><span class="scale-line"><span class="pill exp"><span aria-hidden="true">?</span> Research</span> <span>Beyond the card&rsquo;s memory&nbsp;(<a href="roadmap.html#scale-o1">1.0</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Black holes on refined grids</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-v1">0.15</a>)</span></span></span><span class="scale-line"><span class="pill exp"><span aria-hidden="true">?</span> Research</span> <span><span class="scale-level">Hardware acceleration with RAM expansion (<a href="roadmap.html#scale-o1">1.0</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Z4c, CCZ4, Z4cc and BSSN.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor, moving and merging boxes included.</li>
-<li><strong>AMD GPU:</strong> The code is there. An earlier version passed on 13 December 2026; today's has not been run on AMD.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> To be measured first: does streaming cost less than a second card?</li>
-<li><strong>Distributed cluster:</strong> A run can also move to another machine from its checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> One uniform grid already works in tests that emulate several cards.</li>
+<li><strong>CPU compute.</strong> Z4c, CCZ4, Z4cc and BSSN.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor, moving and merging boxes included. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there. An earlier version passed on 13 December 2026; today's has not been run on AMD.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> To be measured first: does streaming cost less than a second card?</li>
+<li><strong>Distributed cluster.</strong> A run can also move to another machine from its checkpoint.</li>
+<li><strong>Domain decomposition.</strong> One uniform grid already works in tests that emulate several cards.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Vacuum on one uniform grid</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Beyond the card&rsquo;s memory (in part) &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-v1">0.15</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Vacuum on one uniform grid</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Hardware acceleration with RAM expansion (in part)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-v1">0.15</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Includes the linear code for weak waves.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor.</li>
-<li><strong>AMD GPU:</strong> The linear code passed and is unchanged. The full equations have changed since the last AMD run.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> Works in tests that emulate several cards, on a development branch.</li>
+<li><strong>CPU compute.</strong> Includes the linear code for weak waves.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The linear code passed and is unchanged. The full equations have changed since the last AMD run.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> Works in tests that emulate several cards, on a development branch.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Boson stars, Proca stars and light</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-v2">0.15</a>)</span></span><span class="scale-line"><span class="pill exp"><span aria-hidden="true">?</span> Research</span> <span>Beyond the card&rsquo;s memory&nbsp;(<a href="roadmap.html#scale-o1">1.0</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Boson stars, Proca stars and light</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-v2">0.15</a>)</span></span></span><span class="scale-line"><span class="pill exp"><span aria-hidden="true">?</span> Research</span> <span><span class="scale-level">Hardware acceleration with RAM expansion (<a href="roadmap.html#scale-o1">1.0</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> On refined grids.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor.</li>
-<li><strong>AMD GPU:</strong> The code is there, but has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> Useful for boson-star collisions, which can need 150 GB.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> Follows black holes at once: the same method with more fields.</li>
+<li><strong>CPU compute.</strong> On refined grids.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> Useful for boson-star collisions, which can need 150 GB.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> Follows black holes at once: the same method with more fields.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Matter you write yourself</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU (in part) &middot; Beyond the card&rsquo;s memory (in part) &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-v2">0.15</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Matter you write yourself</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Hardware acceleration with RAM expansion (in part)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-v2">0.15</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Through the library.</li>
-<li><strong>NVIDIA GPU:</strong> On one uniform grid. Refined grids are planned for 0.14.</li>
-<li><strong>AMD GPU:</strong> An earlier version passed on 13 December 2026.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> On one uniform grid.</li>
-<li><strong>Distributed cluster:</strong> Any program can be a job.</li>
-<li><strong>Distributed domain decomposition:</strong> Needs refined grids on one card first.</li>
+<li><strong>CPU compute.</strong> Through the library.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: On one uniform grid. Refined grids are planned for 0.14. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. An earlier version passed on 13 December 2026.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> On one uniform grid.</li>
+<li><strong>Distributed cluster.</strong> Any program can be a job.</li>
+<li><strong>Domain decomposition.</strong> Needs refined grids on one card first.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Neutron stars</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Beyond the card&rsquo;s memory &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-f1-f3">1.0</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Neutron stars</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-f1-f3">1.0</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> All equations of state, nuclear tables included.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor.</li>
-<li><strong>AMD GPU:</strong> Stars on one grid passed on 13 December 2026. Refined grids have never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> On refined grids: the coarse boxes wait in the computer's memory.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> The first step after black holes.</li>
+<li><strong>CPU compute.</strong> All equations of state, nuclear tables included.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. Stars on one grid passed on 13 December 2026. Refined grids have never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> On refined grids: the coarse boxes wait in the computer's memory.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> The first step after black holes.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Magnetic fields in stars</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Beyond the card&rsquo;s memory &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-f4">1.0</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Magnetic fields in stars</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-f4">1.0</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Ideal magnetohydrodynamics.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor.</li>
-<li><strong>AMD GPU:</strong> The code is there, but has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> As for neutron stars.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> After neutron stars.</li>
+<li><strong>CPU compute.</strong> Ideal magnetohydrodynamics.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> As for neutron stars.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> After neutron stars.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Neutrinos in stars</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Beyond the card&rsquo;s memory &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-f5">1.0</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Neutrinos in stars</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-f5">1.0</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Cooling by leakage, or transport (M1).</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor.</li>
-<li><strong>AMD GPU:</strong> The code is there, but has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> Tested with transport; leakage takes the same path.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> The implicit step stays inside each cell, so nothing has to be solved across cards.</li>
+<li><strong>CPU compute.</strong> Cooling by leakage, or transport (M1).</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> Tested with transport; leakage takes the same path.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> The implicit step stays inside each cell, so nothing has to be solved across cards.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Generalized harmonic and scalar–Gauss–Bonnet</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-g1">after&nbsp;1.0</a>)</span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span>Beyond the card&rsquo;s memory</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Generalized harmonic and scalar–Gauss–Bonnet</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-g1">after&nbsp;1.0</a>)</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration with RAM expansion</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Black holes with their inside cut out.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor, step by step.</li>
-<li><strong>AMD GPU:</strong> The code is there, but has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> One black hole at rest fits on a card. To be looked at again when moving holes work.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> Worth it once moving, excised holes work.</li>
+<li><strong>CPU compute.</strong> Black holes with their inside cut out.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor, step by step. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> One black hole at rest fits on a card. To be looked at again when moving holes work.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> Worth it once moving, excised holes work.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Fields round a spinning hole (superradiance)</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Distributed cluster (in part)</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-g1">after&nbsp;1.0</a>)</span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span>Beyond the card&rsquo;s memory</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Fields round a spinning hole (superradiance)</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster (in part)</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-g1">after&nbsp;1.0</a>)</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration with RAM expansion</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> From a program, not from a run file.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor.</li>
-<li><strong>AMD GPU:</strong> The code is there, but has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> The runs fit on one card.</li>
-<li><strong>Distributed cluster:</strong> As a program. Its own checkpoints have no test yet.</li>
-<li><strong>Distributed domain decomposition:</strong> Shares its grids with the generalized harmonic code.</li>
+<li><strong>CPU compute.</strong> From a program, not from a run file.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> The runs fit on one card.</li>
+<li><strong>Distributed cluster.</strong> As a program. Its own checkpoints have no test yet.</li>
+<li><strong>Domain decomposition.</strong> Shares its grids with the generalized harmonic code.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Cosmology</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-c1">1.0</a>)</span></span><span class="scale-line"><span class="pill exp"><span aria-hidden="true">?</span> Research</span> <span>Beyond the card&rsquo;s memory&nbsp;(<a href="roadmap.html#scale-o1">1.0</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Cosmology</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-c1">1.0</a>)</span></span></span><span class="scale-line"><span class="pill exp"><span aria-hidden="true">?</span> Research</span> <span><span class="scale-level">Hardware acceleration with RAM expansion (<a href="roadmap.html#scale-o1">1.0</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> A periodic universe filled with radiation.</li>
-<li><strong>NVIDIA GPU:</strong> Same results as the processor. The experimental expanding exterior runs on the processor only.</li>
-<li><strong>AMD GPU:</strong> The code is there, but has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> Would bring the papers' 512³ grid (121 GB) to one card.</li>
-<li><strong>Distributed cluster:</strong> Runs resume from a checkpoint.</li>
-<li><strong>Distributed domain decomposition:</strong> A step needs no sum over the whole box, so the method carries over directly.</li>
+<li><strong>CPU compute.</strong> A periodic universe filled with radiation.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. The experimental expanding exterior runs on the processor only. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> Would bring the papers' 512³ grid (121 GB) to one card.</li>
+<li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
+<li><strong>Domain decomposition.</strong> A step needs no sum over the whole box, so the method carries over directly.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Waves at null infinity (CCE)</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span>NVIDIA GPU &middot; AMD GPU &middot; Beyond the card&rsquo;s memory &middot; Distributed domain decomposition</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Waves at null infinity (CCE)</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration</span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Domain decomposition</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Runs after the simulation, in minutes.</li>
-<li><strong>NVIDIA GPU:</strong> Too few points to keep a card busy.</li>
-<li><strong>AMD GPU:</strong> Too few points to keep a card busy.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> Needs little memory.</li>
-<li><strong>Distributed cluster:</strong> As a job of its own.</li>
-<li><strong>Distributed domain decomposition:</strong> Minutes on a processor.</li>
+<li><strong>CPU compute.</strong> Runs after the simulation, in minutes.</li>
+<li><strong>Hardware acceleration.</strong> Too few points to keep a card busy.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> Needs little memory.</li>
+<li><strong>Distributed cluster.</strong> As a job of its own.</li>
+<li><strong>Domain decomposition.</strong> Minutes on a processor.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Hyperboloidal slices (experimental)</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads</span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span>NVIDIA GPU &middot; AMD GPU &middot; Beyond the card&rsquo;s memory &middot; Distributed cluster &middot; Distributed domain decomposition</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Hyperboloidal slices (experimental)</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration</span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Distributed cluster</span><span class="scale-level">Domain decomposition</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> One dimension, one thread, seconds.</li>
-<li><strong>NVIDIA GPU:</strong> One dimension: a processor needs seconds.</li>
-<li><strong>AMD GPU:</strong> One dimension: a processor needs seconds.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> One dimension: a processor needs seconds.</li>
-<li><strong>Distributed cluster:</strong> One dimension: a processor needs seconds.</li>
-<li><strong>Distributed domain decomposition:</strong> One dimension: a processor needs seconds.</li>
+<li><strong>CPU compute.</strong> One dimension, one thread, seconds.</li>
+<li><strong>Hardware acceleration.</strong> One dimension: a processor needs seconds.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> One dimension: a processor needs seconds.</li>
+<li><strong>Distributed cluster.</strong> One dimension: a processor needs seconds.</li>
+<li><strong>Domain decomposition.</strong> One dimension: a processor needs seconds.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Horizons, waves, tracers, output and checkpoints</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads &middot; NVIDIA GPU (in part) &middot; Beyond the card&rsquo;s memory &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>) &middot; Distributed domain decomposition&nbsp;(<a href="roadmap.html#scale-v1">0.15</a>)</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Horizons, waves, tracers, output and checkpoints</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute</span><span class="scale-level">Hardware acceleration (NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span><span class="scale-level">Domain decomposition (<a href="roadmap.html#scale-v1">0.15</a>)</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> Tracers use one thread.</li>
-<li><strong>NVIDIA GPU:</strong> Mostly computed on the processor from a copy of the card's state, with the same results.</li>
-<li><strong>AMD GPU:</strong> Follow the evolution they measure.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> Read and written as in other runs.</li>
-<li><strong>Distributed cluster:</strong> A checkpoint continues on another machine, with or without a card.</li>
-<li><strong>Distributed domain decomposition:</strong> A checkpoint will continue on any number of cards. Only what a measurement needs is copied.</li>
+<li><strong>CPU compute.</strong> Tracers use one thread.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: Mostly computed on the processor from a copy of the card's state, with the same results. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. Follow the evolution they measure.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> Read and written as in other runs.</li>
+<li><strong>Distributed cluster.</strong> A checkpoint continues on another machine, with or without a card.</li>
+<li><strong>Domain decomposition.</strong> A checkpoint will continue on any number of cards. Only what a measurement needs is copied.</li>
 </ul>
 </details>
 <details class="scale-card">
-<summary><span class="scale-name">Initial data</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span>Processor threads (in part) &middot; NVIDIA GPU (in part) &middot; Distributed cluster</span></span><span class="scale-line"><span class="pill wip"><span aria-hidden="true">&#9719;</span> Planned</span> <span>AMD GPU&nbsp;(<a href="roadmap.html#scale-a1">0.14</a>)</span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span>Beyond the card&rsquo;s memory &middot; Distributed domain decomposition</span></span><span class="scale-more">Notes</span></summary>
+<summary><span class="scale-name">Initial data</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute (in part)</span><span class="scale-level">Hardware acceleration (NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Domain decomposition</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>Processor threads:</strong> The last digit of the general solver (XCTS) depends on the number of threads; 0.14 fixes that.</li>
-<li><strong>AMD GPU:</strong> As on NVIDIA cards. It has never run on an AMD card.</li>
-<li><strong>Beyond the card&rsquo;s memory:</strong> The solve happens in the computer's memory.</li>
-<li><strong>Distributed cluster:</strong> Solved as part of each run.</li>
-<li><strong>Distributed domain decomposition:</strong> Solved once per run, in seconds to minutes.</li>
+<li><strong>CPU compute.</strong> The last digit of the general solver (XCTS) depends on the number of threads; 0.14 fixes that.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> The solve happens in the computer's memory.</li>
+<li><strong>Distributed cluster.</strong> Solved as part of each run.</li>
+<li><strong>Domain decomposition.</strong> Solved once per run, in seconds to minutes.</li>
 </ul>
 </details>
 </div>
-<p class="small">Versions are preliminary. On AMD cards the software last ran on 12 and 13 December 2026, so nearly every row waits for <a href="roadmap.html#scale-a1">a new run</a>.</p>
+<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. On AMD cards the software last ran on 12 and 13 December 2026, with an early version; <a href="roadmap.html#scale-a1">a new run</a> is planned.</p>
 <!-- /gen:scaling_table -->
 
 <h2 id="measured">Measured performance</h2>

@@ -20,6 +20,7 @@ Single sources:
   ../tensor/context_ai_assisted_development/08_documentation/scaling_matrix.json   which evolver runs at which level of scaling
                        (Scalability overview) and the work items by version (Roadmap). Another file: SCALING_MATRIX=/path/to/file.
                        Without the file both stay as they are.
+  data/scaling_levels.json the five levels of scaling: definitions, status and the columns of scaling_matrix.json each one holds
   data/measurements.json   the Measurements pages: per-card numbers beyond devices.json, and one entry per run of the
                        problems Roemer was verified against (the overview's two tables are drawn from the same data)
 
@@ -55,7 +56,7 @@ SUBNAV = {
         ("verification/release-test.html", "Releases"), ("verification/open-problems.html", "Open problems")]),
     "scalability": ("Scalability and performance", [
         ("scalability.html", "Overview"), ("scalability/gpus.html", "Hardware acceleration"), ("scalability/cluster.html", "Distributed cluster"),
-        ("scalability/multi-gpu.html", "Distributed domain decomposition"), ("scalability/measurements.html", "Measured performance")]),
+        ("scalability/multi-gpu.html", "Domain decomposition"), ("scalability/measurements.html", "Measured performance")]),
 }
 
 # research projects and reproductions have names, not numbers (D48): wherever an old text still says "Study N", the build names it
@@ -337,6 +338,8 @@ def run_cells(r):
 def measurement_runs(d):
     """The runs of data/measurements.json, and after them the release integration test's of every release from 0.13 on, from its test
     record (the case's time, with its measurements); the newest one's R1 binary is then the run the overview shows."""
+    names = {v["name"] for v in scaling_levels()}
+    assert {r["level"] for r in d["runs"]} <= names, "measurements.json: a scaling level that data/scaling_levels.json does not name"
     runs, new = list(d["runs"]), []
     for v, rec in sorted((release_records() or {}).items(), key=lambda x: [int(n) for n in x[0].split(".")]):
         if [int(n) for n in v.split(".")] < [0, 13]:
@@ -365,7 +368,7 @@ RUN_HEADS = ("Run", "Hardware", "Grid", "Wall time", "Cost")
 RUN_NOTE = ('<p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record '
             'gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; '
             'M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the '
-            '<a href="{{root}}scalability.html#levels">three levels</a>; a run on the processor alone uses none of them.</p>')
+            '<a href="{{root}}scalability.html#levels">five levels of scaling</a>.</p>')
 
 
 def run_release(r):
@@ -720,59 +723,82 @@ def scaling_matrix():
 # status in the file: (pill, icon, word); the icon is repeated in words, so it is hidden from screen readers
 SCALE = {"works today": ("done", "&#10004;", "Works today"), "planned": ("wip", "&#9719;", "Planned"),
          "research": ("exp", "?", "Research"), "not useful": ("todo", "&ndash;", "Not useful")}
-SHORT = {"threads": "Processor threads", "gpu_nvidia": "NVIDIA GPU", "gpu_amd": "AMD GPU", "out_of_core": "Beyond the card&rsquo;s memory",
-         "cluster": "Distributed cluster", "multi_gpu": "Distributed domain decomposition"}
-# the page's three levels of scaling, each with its columns. The file's multi_machine is not shown: to a reader it is the same level, and
-# what differs between the cards of one machine and a network is told in one place, scalability/multi-gpu.html
-LEVELS = [("Hardware acceleration", [("threads", SHORT["threads"]), ("gpu_nvidia", SHORT["gpu_nvidia"]), ("gpu_amd", SHORT["gpu_amd"]), ("out_of_core", SHORT["out_of_core"])]),
-          ("Distributed cluster", [("cluster", "Many runs")]), ("Distributed domain decomposition", [("multi_gpu", "One run over many GPUs")])]
 
 
 def scale_id(item):
     return "scale-" + re.sub(r"[^a-z0-9]+", "-", item.lower())
 
 
+def scaling_levels():
+    """data/scaling_levels.json: the levels of scaling, shared by the Scalability page, its table and the measured runs."""
+    return load("scaling_levels.json")["levels"]
+
+
+def scaling_definitions():
+    """The top of the Scalability page: each level with its definition, when to use it, its status and its measured figure."""
+    out = ""
+    for v in scaling_levels():
+        status = f'<span class="pill {v["pill"]}">{v["status"]}</span>' + (" " + v["status_text"] if v["status_text"] else "")
+        out += (f'<li id="level-{v["id"]}"><h3>{v["name"]}</h3>\n<p>{v["definition"]}</p>\n<dl>'
+                + "".join(f"<dt>{k}</dt><dd>{x}</dd>" for k, x in (("When", v["when"]), ("Status", status), ("Measured", v["figure"])))
+                + f'</dl>\n<p class="more"><a href="{v["link"]}">{v["link_text"]} &rarr;</a></p></li>\n')
+    return '<ol class="levels">\n' + out + "</ol>"
+
+
 def scaling_table(m):
-    """Scalability overview: a table on wide screens, one foldable card per evolver everywhere. On a phone the card shows
-    one line per status; the notes open on tap (details, no script)."""
-    keys = [k for _, columns in LEVELS for k, _ in columns]
-    assert set(keys) | {"multi_machine"} == {s["key"] for s in m["strategies"]}, "scaling_matrix.json: a strategy without a column"
+    """What scales how: one column per level (data/scaling_levels.json); a table on wide screens, one foldable card per
+    computation everywhere. On a phone the card shows one line per status; the notes open on tap (details, no script)."""
+    levels = scaling_levels()
     items = {i["item"]: i for i in m["roadmap"]}
+    strategies = [k for v in levels for k in (*v["strategies"], *([v["second"]["key"]] if "second" in v else []), *v.get("not_shown", []))]
+    assert sorted(strategies) == sorted(s["key"] for s in m["strategies"]), "scaling_levels.json and scaling_matrix.json name different strategies"
     esc = lambda t: htmlmod.escape(t, quote=False)
     def badge(st):
         c, icon, word = SCALE[st]
         return f'<span class="pill {c}"><span aria-hidden="true">{icon}</span> {word}</span>'
-    def ref(c, text):
-        return f'<a href="roadmap.html#{scale_id(c["item"])}">{text}</a>' if "item" in c else text
+    when = lambda c: "version open" if c["version"] == "open" else c["version"]
+    ref = lambda c: f'<a href="roadmap.html#{scale_id(c["item"])}">{when(c).replace(" ", "&nbsp;")}</a>'
+    def detail(r, v):
+        """What stands beside a level's status: in part, the version, and the second strategy when its status differs."""
+        c, out = r[v["strategies"][0]], []
+        if "second" in v and r[v["second"]["key"]]["status"] != c["status"]:
+            a = r[v["second"]["key"]]
+            assert a["status"] == "planned", (r["evolver"], v["name"])
+            return f'{v["first"]}{", in part" if c.get("partly") else ""}; {v["second"]["name"]}: tests in {ref(a)}'
+        return "in part" if c.get("partly") else ref(c) if "item" in c else ""
     body, cards = "", ""
     for r in m["rows"]:
-        for k in keys:
+        for k in strategies:
             c = r[k]
             assert c["status"] in SCALE, (r["evolver"], k)
             assert ("test" in c) == (c["status"] == "works today") and ("item" in c) == (c["status"] in ("planned", "research")), (r["evolver"], k)
             assert "item" not in c or items[c["item"]]["version"] == c["version"], (r["evolver"], k)
-        when = lambda c: "version open" if c["version"] == "open" else c["version"]
+        first = lambda v: r[v["strategies"][0]]
         body += f'<tr><th scope="row">{esc(r["evolver"])}</th>' + "".join(
-            f'<td>{badge(r[k]["status"])}' + ("<br><small>in part</small>" if r[k].get("partly") else "")
-            + (f'<br><small>{ref(r[k], when(r[k]))}</small>' if "item" in r[k] else "") + "</td>" for k in keys) + "</tr>\n"
+            f'<td>{badge(first(v)["status"])}' + (f"<br><small>{detail(r, v)}</small>" if detail(r, v) else "") + "</td>" for v in levels) + "</tr>\n"
         lines = ""
         for st in SCALE:
-            ks = [k for k in keys if r[k]["status"] == st]
-            if ks:
-                lines += (f'<span class="scale-line">{badge(st)} <span>' + " &middot; ".join(
-                    SHORT[k] + (" (in part)" if r[k].get("partly") else "") + (f'&nbsp;({ref(r[k], when(r[k]).replace(" ", "&nbsp;"))})' if "item" in r[k] else "") for k in ks) + "</span></span>")
-        notes = "".join(f'<li><strong>{SHORT[k]}:</strong> {esc(r[k]["note"])}</li>\n' for k in keys)
+            vs = [v for v in levels if first(v)["status"] == st]
+            if vs:
+                lines += (f'<span class="scale-line">{badge(st)} <span>' + "".join(
+                    f'<span class="scale-level">{v["name"]}' + (f" ({detail(r, v)})" if detail(r, v) else "") + "</span>" for v in vs) + "</span></span>")
+        def note(v):
+            c = first(v)
+            if "second" in v and r[v["second"]["key"]]["note"] != c["note"]:
+                a = r[v["second"]["key"]]
+                return f'{v["first"]}: {esc(c["note"])} {v["second"]["name"]}: ' + (f"tests in {ref(a)}. " if "item" in a else "") + esc(a["note"])
+            return esc(c["note"])
+        notes = "".join(f'<li><strong>{v["name"]}.</strong> {note(v)}</li>\n' for v in levels)
         cards += (f'<details class="scale-card">\n<summary><span class="scale-name">{esc(r["evolver"])}</span>{lines}<span class="scale-more">Notes</span></summary>\n'
                   f'<ul>\n{notes}</ul>\n</details>\n')
-    head = ("".join(f'<th scope="colgroup" colspan="{len(columns)}">{level}</th>' for level, columns in LEVELS) + "</tr>\n<tr>"
-            + "".join(f'<th scope="col">{name}</th>' for _, columns in LEVELS for _, name in columns))
+    head = "".join(f'<th scope="col"><a href="scalability.html#level-{v["id"]}">{v["name"]}</a></th>' for v in levels)
     legend = ('<ul class="scale-legend">\n'
               f'<li>{badge("works today")} A test shows it.</li>\n<li>{badge("planned")} Work with a version on the roadmap.</li>\n'
               f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
-    return (legend + '<table class="data scale-wide">\n<thead><tr><th rowspan="2" scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
+    return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
-            '<p class="small">Versions are preliminary. On AMD cards the software last ran on 12 and 13 December 2026, so '
-            'nearly every row waits for <a href="roadmap.html#scale-a1">a new run</a>.</p>')
+            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. On AMD cards the software last ran on 12 and 13 December 2026, '
+            'with an early version; <a href="roadmap.html#scale-a1">a new run</a> is planned.</p>')
 
 
 def scaling_roadmap(m):
@@ -1134,6 +1160,8 @@ def render(name, prefix, facts):
         return comparison()
     if name == "devices":
         return devices()
+    if name == "scaling_definitions":
+        return scaling_definitions()
     if name in ("scaling_table", "scaling_roadmap"):
         m = scaling_matrix()
         return None if m is None else (scaling_table if name == "scaling_table" else scaling_roadmap)(m)
