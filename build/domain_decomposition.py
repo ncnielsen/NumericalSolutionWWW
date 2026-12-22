@@ -5,9 +5,14 @@ Numbers: 3 border layers, 22 values of 8 bytes per point; 22.5 ns per point and 
 refined grids (plan_multi_gpu.md in the code repository). Everything else is computed here.
 """
 import os
-import re
+import sys
+from math import log10
 
-PAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scalability", "multi-gpu.html")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = os.path.join(ROOT, "scalability", "multi-gpu.html")
+sys.path.insert(0, os.path.join(ROOT, "..", "tensor", "benchmarks", "tools"))
+sys.dont_write_bytecode = True
+import domain_decomposition_model as model  # noqa: E402  (the calculation of whole runs lives in the code repository)
 BLUE, ORANGE, INK, SOFT, LINE = "#1f6bb0", "#d4691a", "#1b2733", "#4a5866", "#d9e1e8"
 BYTES, NS = 3 * 22 * 8, 22.5  # per n²; per point and stage
 
@@ -155,9 +160,91 @@ def gain_table():
             + "".join(f"<th>Sending at {g:g}&nbsp;Gbit/s</th>" for g in nets) + "</tr></thead>\n<tbody>\n" + rows + "</tbody>\n</table>\n</div>\n")
 
 
+def wrap_table(head, rows):
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead>\n<tbody>\n"
+            + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>\n" for r in rows) + "</tbody>\n</table>\n</div>\n")
+
+
+def crossover_table():
+    """The box size from which two equal cards are limited by themselves and not by the connection: n = 2 * 528 / (c B)."""
+    nets = (1, 2.5, 10, 25, 100)
+    rows = []
+    for card in ("RTX 4090", "H100"):
+        rows.append([card] + [f"{n:.0f}&sup3;" if (n := 2 * BYTES / (model.CARDS[card][0] * g * 1e9 / 8)) > 50 else "below 50&sup3;" for g in nets])
+    return wrap_table(["Two of", *(f"{g:g}&nbsp;Gbit/s" for g in nets)], rows)
+
+
+def hours(h):
+    return f"{h:.0f}&nbsp;h" if h >= 9.95 else f"{h:.1f}&nbsp;h"
+
+
+SETUPS = [(["RTX 4090"], model.PCIE, "1 &times; RTX 4090", "&mdash;"),
+          (["RTX 4090", "RX 9070 XT"], 2.5, "RTX 4090 and RX 9070 XT", "2.5&nbsp;Gbit/s"),
+          (["RTX 4090"] * 2, 2.5, "2 &times; RTX 4090", "2.5&nbsp;Gbit/s"), (["RTX 4090"] * 2, 25, "2 &times; RTX 4090", "25&nbsp;Gbit/s"),
+          (["RTX 4090"] * 4, model.PCIE, "4 &times; RTX 4090", "same computer"), (["H100"], model.PCIE, "1 &times; H100", "&mdash;"),
+          (["H100"] * 2, 2.5, "2 &times; H100", "2.5&nbsp;Gbit/s"), (["H100"] * 2, 25, "2 &times; H100", "25&nbsp;Gbit/s"),
+          (["H100"] * 2, 100, "2 &times; H100", "100&nbsp;Gbit/s"), (["H100"] * 4, model.NVLINK, "4 &times; H100", "same computer, NVLink")]
+
+
+def runs_table(run):
+    rows = []
+    for cards, g, name, link in SETUPS:
+        h, wait = model.whole_run(run, cards, g)
+        if model.fits(run, cards):
+            limit = "<strong>Network</strong>" if wait > .5 else "GPU speed"
+            if len(cards) > 1:
+                limit += f" ({100 * wait:.0f}&nbsp;% waiting)"
+            rows.append([name, link, f"<strong>{hours(h)}</strong>", limit])
+        else:
+            rows.append([name, link, "does not fit", "<strong>GPU memory</strong>"])
+    return wrap_table(["GPUs", "Connection", "Whole run", "Limited by"], rows)
+
+
+def run_small():
+    return runs_table(model.A)
+
+
+def run_large():
+    return runs_table(model.B)
+
+
+def network():
+    """Hours of the larger run against the speed of the connection, for two RTX 4090s and two H100s."""
+    X0, X1, Y0, Y1 = 44, 330, 206, 30
+    lo, hi = log10(4), log10(100)
+    px, py = lambda g: X0 + (X1 - X0) * log10(g) / 2, lambda h: Y0 - (Y0 - Y1) * (log10(h) - lo) / (hi - lo)
+    b = ""
+    for h in (5, 10, 20, 50, 100):
+        b += f'<path d="M{X0} {py(h):.1f}H{X1}" stroke="{LINE}"/>' + text(X0 - 6, py(h) + 4, f"{h} h", "end", f'fill="{SOFT}" font-size="12"')
+    for g in (1, 2.5, 10, 25, 100):
+        b += text(px(g), Y0 + 17, f"{g:g}", extra=f'fill="{SOFT}" font-size="12"')
+    for card, colour, ly in (("RTX 4090", BLUE, 24.5), ("H100", ORANGE, 6.0)):
+        pts = [10 ** (i / 20) for i in range(41)]
+        b += '<path d="M' + "L".join(f"{px(g):.1f} {py(model.whole_run(model.B, [card] * 2, g)[0]):.1f}" for g in pts) + f'" fill="none" stroke="{colour}" stroke-width="2.5" stroke-linejoin="round"/>\n'
+        b += text(X1 + 5, py(ly) + 4, f"2 &#215; {card}".replace("RTX ", ""), "start", 'font-weight="600"')
+    b += text((X0 + X1) / 2, Y0 + 36, "speed of the connection, Gbit/s", extra=f'fill="{SOFT}"')
+    b += text(px(1.15), 20, "network limits", "start", f'fill="{SOFT}"') + text(px(100), 20, "GPUs limit", "end", f'fill="{SOFT}"')
+    b += arrow(px(1.15) + 92, px(100) - 70, 16, SOFT)
+    return fig(400, 250, "Calculated time of the larger run against the speed of the connection. On a slow network two H100s are hardly faster than two RTX 4090s; on a fast one they are four times as fast.", b,
+               "Calculated time of the larger run on two cards. On a slow network the faster cards hardly help: both wait. Where a line is flat, a faster network no longer helps.")
+
+
+def phases_table():
+    """The phases of the larger run, with the shortest measurement on set-ups that hold it."""
+    b, rows = model.B, []
+    sets = ((["RTX 4090"] * 2, 2.5), (["H100"], model.PCIE))
+    for k, p in enumerate(b.phases()):
+        if p > 0:
+            t = [model.seconds_per_m(b, k, c, g)[0] for c, g in sets]
+            rows.append([f"{k} of 5" if k else "none", f"{model.points(b.boxes(k)) / 1e6:.0f} million", f"{p:g}&nbsp;M"] + [f"{x:.0f}&nbsp;s" for x in t])
+    total = ["<strong>Whole run</strong>", "", "<strong>250&nbsp;M</strong>"] + [f"<strong>{hours(model.whole_run(b, c, g)[0])}</strong>" for c, g in sets]
+    short = ["<strong>Shortest measurement</strong>", "", f"{3 * .25 * b.h0:g}&nbsp;M each"] + [f"<strong>{60 * model.short_run(b, c, g):.0f}&nbsp;min</strong>" for c, g in sets]
+    return wrap_table(["Levels merged", "Points", "Lasts", "2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M", "1 &times; H100: per M"], rows + [total, short])
+
+
 if __name__ == "__main__":
     page = open(PAGE, encoding="utf-8").read()
-    for f in (borders, levels, stage, order, gain, data_table, gain_table):
+    for f in (borders, levels, stage, order, gain, data_table, gain_table, crossover_table, network, run_small, run_large, phases_table):
         a, z = f"<!-- dd:{f.__name__} -->\n", f"<!-- /dd:{f.__name__} -->"
         assert page.count(a) == 1 and page.count(z) == 1, f.__name__
         page = page[:page.index(a) + len(a)] + f() + page[page.index(z):]

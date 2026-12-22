@@ -51,7 +51,7 @@
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#full-run">A whole run at 0.004&nbsp;M</a></li><li><a href="#short-run">The shortest run that gives the whole time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">The idea</h2>
 <p>The grid is cut into blocks, and each GPU owns some of them. To compute a new value at a point, the equations need its neighbours up to three points away in each direction. Near a cut, some of those neighbours belong to another GPU. So every block keeps a copy of the three layers of points just outside it, its border, and the copies are renewed each time the values change.</p>
@@ -297,6 +297,140 @@
 </div>
 <!-- /dd:gain_table -->
 <p class="small">Calculated, not measured. Left out: values sent between refinement levels, the delay of each message, and packing. A real run gains less. Below 1&times; two GPUs are slower than one, but together they can still hold a grid too large for one.</p>
+
+<h2 id="limits">What limits a run</h2>
+<p>One of four things sets the pace, or decides whether a run is possible at all:</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Limit</th><th>When</th><th>What helps</th></tr></thead>
+<tbody>
+<tr><td><strong>GPU memory</strong></td><td>The cards together cannot hold the grid. The finer the grid and the larger the finest boxes, the more memory.</td><td>More GPUs, or cards with more memory.</td></tr>
+<tr><td><strong>GPU speed</strong></td><td>The borders arrive before the inside of the blocks is computed. This is so for large boxes.</td><td>More or faster GPUs. A faster network does not help.</td></tr>
+<tr><td><strong>Network</strong></td><td>The inside is finished first and the GPUs wait. This is so for small boxes, fast GPUs or a slow network.</td><td>A faster network. Faster GPUs do not help.</td></tr>
+<tr><td><strong>RAM</strong></td><td>The computer keeps a copy of the grid for output and checkpoints, about 350 bytes per point: 18&nbsp;GB for 53 million points. Today that is the whole grid, also on a computer that computes only a part.</td><td>More RAM. Keeping only each computer&rsquo;s own part is planned for the first version.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Between GPU speed and network there is a box size where both take equally long. For two equal GPUs:</p>
+<div class="eq"><i>n</i> = 2 &times; 528 / ( <i>c</i> <i>B</i> )</div>
+<p>Larger boxes are limited by the GPUs, smaller ones by the network. An H100 computes about four times as fast as an RTX 4090 (<i>c</i> = 5.2&nbsp;ns), so it needs a network four times as fast:</p>
+<!-- dd:crossover_table -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Two of</th><th>1&nbsp;Gbit/s</th><th>2.5&nbsp;Gbit/s</th><th>10&nbsp;Gbit/s</th><th>25&nbsp;Gbit/s</th><th>100&nbsp;Gbit/s</th></tr></thead>
+<tbody>
+<tr><td>RTX 4090</td><td>375&sup3;</td><td>150&sup3;</td><td>below 50&sup3;</td><td>below 50&sup3;</td><td>below 50&sup3;</td></tr>
+<tr><td>H100</td><td>1625&sup3;</td><td>650&sup3;</td><td>162&sup3;</td><td>65&sup3;</td><td>below 50&sup3;</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:crossover_table -->
+
+<h2 id="full-run">A whole run at a spacing of 0.004&nbsp;M</h2>
+<p>How long would two black holes take from orbit to merger and beyond, 250&nbsp;M in all, with a finest spacing of 0.0039&nbsp;M? <i>M</i> is the total mass; it measures both length and time. That spacing can mean very different grids. Here are two, both with the finest boxes only round the centre of each hole, inside the horizon:</p>
+<ul>
+<li><strong>The smaller run:</strong> 3 to 8 million points, 5&nbsp;GB on the cards. At the horizons the spacing is about 1/32&nbsp;M.</li>
+<li><strong>The larger run:</strong> 24 to 53 million points, 35&nbsp;GB on the cards. Everything is twice as fine outside the centres, and the finest boxes are twice as wide.</li>
+</ul>
+<h3>The smaller run</h3>
+<!-- dd:run_small -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>GPUs</th><th>Connection</th><th>Whole run</th><th>Limited by</th></tr></thead>
+<tbody>
+<tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td><strong>5.8&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>8.2&nbsp;h</strong></td><td><strong>Network</strong> (56&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>7.4&nbsp;h</strong></td><td><strong>Network</strong> (61&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>3.2&nbsp;h</strong></td><td>GPU speed (9&nbsp;% waiting)</td></tr>
+<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>1.5&nbsp;h</strong></td><td>GPU speed (3&nbsp;% waiting)</td></tr>
+<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>1.3&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>2 &times; H100</td><td>2.5&nbsp;Gbit/s</td><td><strong>6.8&nbsp;h</strong></td><td><strong>Network</strong> (90&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; H100</td><td>25&nbsp;Gbit/s</td><td><strong>0.9&nbsp;h</strong></td><td>GPU speed (30&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; H100</td><td>100&nbsp;Gbit/s</td><td><strong>0.7&nbsp;h</strong></td><td>GPU speed (10&nbsp;% waiting)</td></tr>
+<tr><td>4 &times; H100</td><td>same computer, NVLink</td><td><strong>0.3&nbsp;h</strong></td><td>GPU speed (1&nbsp;% waiting)</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:run_small -->
+<p>It fits on one card, and its boxes are small. Over 2.5&nbsp;Gbit/s two cards are slower than one.</p>
+<h3>The larger run</h3>
+<!-- dd:run_large -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>GPUs</th><th>Connection</th><th>Whole run</th><th>Limited by</th></tr></thead>
+<tbody>
+<tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td>does not fit</td><td><strong>GPU memory</strong></td></tr>
+<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>45&nbsp;h</strong></td><td>GPU speed (35&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>39&nbsp;h</strong></td><td>GPU speed (40&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>25&nbsp;h</strong></td><td>GPU speed (6&nbsp;% waiting)</td></tr>
+<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>12&nbsp;h</strong></td><td>GPU speed (2&nbsp;% waiting)</td></tr>
+<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>11&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>2 &times; H100</td><td>2.5&nbsp;Gbit/s</td><td><strong>32&nbsp;h</strong></td><td><strong>Network</strong> (83&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; H100</td><td>25&nbsp;Gbit/s</td><td><strong>6.9&nbsp;h</strong></td><td>GPU speed (23&nbsp;% waiting)</td></tr>
+<tr><td>2 &times; H100</td><td>100&nbsp;Gbit/s</td><td><strong>5.7&nbsp;h</strong></td><td>GPU speed (7&nbsp;% waiting)</td></tr>
+<tr><td>4 &times; H100</td><td>same computer, NVLink</td><td><strong>2.7&nbsp;h</strong></td><td>GPU speed (1&nbsp;% waiting)</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:run_large -->
+<p>One RTX 4090 cannot hold it, but two can. A computer with 16&nbsp;GB of RAM can only take part when it keeps no more than its own part of the grid. Over a slow network a single H100 beats two of them.</p>
+<!-- dd:network -->
+<figure style="margin:24px 0">
+<svg viewBox="0 0 400 250" role="img" aria-label="Calculated time of the larger run against the speed of the connection. On a slow network two H100s are hardly faster than two RTX 4090s; on a fast one they are four times as fast." style="display:block;width:100%;height:auto;max-width:540px" font-family="system-ui,sans-serif" font-size="13" fill="#1b2733">
+<path d="M44 193.8H330" stroke="#d9e1e8"/><text x="38" y="197.799" text-anchor="end" fill="#4a5866" font-size="12">5 h</text>
+<path d="M44 155.9H330" stroke="#d9e1e8"/><text x="38" y="159.9" text-anchor="end" fill="#4a5866" font-size="12">10 h</text>
+<path d="M44 118.0H330" stroke="#d9e1e8"/><text x="38" y="122" text-anchor="end" fill="#4a5866" font-size="12">20 h</text>
+<path d="M44 67.9H330" stroke="#d9e1e8"/><text x="38" y="71.8995" text-anchor="end" fill="#4a5866" font-size="12">50 h</text>
+<path d="M44 30.0H330" stroke="#d9e1e8"/><text x="38" y="34" text-anchor="end" fill="#4a5866" font-size="12">100 h</text>
+<text x="44" y="223" text-anchor="middle" fill="#4a5866" font-size="12">1</text>
+<text x="100.905" y="223" text-anchor="middle" fill="#4a5866" font-size="12">2.5</text>
+<text x="187" y="223" text-anchor="middle" fill="#4a5866" font-size="12">10</text>
+<text x="243.905" y="223" text-anchor="middle" fill="#4a5866" font-size="12">25</text>
+<text x="330" y="223" text-anchor="middle" fill="#4a5866" font-size="12">100</text>
+<path d="M44.0 41.1L51.1 47.0L58.3 52.8L65.5 58.5L72.6 64.2L79.8 69.8L86.9 75.4L94.0 79.1L101.2 81.9L108.3 84.3L115.5 86.6L122.7 88.7L129.8 90.7L136.9 92.5L144.1 94.1L151.2 95.7L158.4 97.1L165.6 98.3L172.7 99.5L179.8 100.5L187.0 101.5L194.2 102.4L201.3 103.2L208.4 103.9L215.6 104.5L222.8 105.1L229.9 105.6L237.1 106.1L244.2 106.5L251.3 106.9L258.5 107.2L265.6 107.5L272.8 107.8L279.9 108.0L287.1 108.3L294.2 108.4L301.4 108.6L308.6 108.8L315.7 108.9L322.8 109.0L330.0 109.2" fill="none" stroke="#1f6bb0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="335" y="110.904" text-anchor="start" font-weight="600">2 &#215; 4090</text>
+<path d="M44.0 44.0L51.1 50.2L58.3 56.3L65.5 62.5L72.6 68.6L79.8 74.8L86.9 80.9L94.0 86.9L101.2 93.0L108.3 99.0L115.5 105.0L122.7 111.0L129.8 116.9L136.9 122.8L144.1 128.6L151.2 134.4L158.4 140.1L165.6 145.8L172.7 151.4L179.8 156.9L187.0 160.0L194.2 162.7L201.3 165.1L208.4 167.3L215.6 169.4L222.8 171.3L229.9 173.0L237.1 174.7L244.2 176.2L251.3 177.5L258.5 178.8L265.6 179.9L272.8 180.9L279.9 181.9L287.1 182.7L294.2 183.5L301.4 184.2L308.6 184.8L315.7 185.3L322.8 185.8L330.0 186.3" fill="none" stroke="#d4691a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="335" y="187.83" text-anchor="start" font-weight="600">2 &#215; H100</text>
+<text x="187" y="242" text-anchor="middle" fill="#4a5866">speed of the connection, Gbit/s</text>
+<text x="52.6798" y="20" text-anchor="start" fill="#4a5866">network limits</text>
+<text x="330" y="20" text-anchor="end" fill="#4a5866">GPUs limit</text>
+<path d="M144.68 16H254" stroke="#4a5866" stroke-width="2" fill="none"/><path d="M254 11L260 16L254 21Z" fill="#4a5866"/>
+</svg>
+<figcaption class="small" style="margin-top:8px">Calculated time of the larger run on two cards. On a slow network the faster cards hardly help: both wait. Where a line is flat, a faster network no longer helps.</figcaption>
+</figure>
+<!-- /dd:network -->
+
+<p>Covering the horizons themselves at 0.0039&nbsp;M is a question of memory first: one hole at rest needs about 140&nbsp;GB on the cards, and two holes that merge about 540&nbsp;GB.</p>
+<p class="small">All times are calculated by <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/tools/domain_decomposition_model.py">a short program in the repository</a>; none is measured. Here the values sent between refinement levels are included, and count as waiting. &ldquo;Network&rdquo; means that more than half of the time is waiting. Assumed: sending is hidden as well as possible, the RX 9070 XT loses as much speed on refined grids as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out.</p>
+
+<h2 id="short-run">The shortest run that gives the whole time</h2>
+<p>Nobody needs to compute for days to know how long a run takes. The work per time step is the same until boxes merge, so each phase is measured once and multiplied by its length:</p>
+<div class="eq"><i>T</i> = &Sigma; <i>t</i><sub>phase</sub> &times; <i>L</i><sub>phase</sub></div>
+<ol>
+<li><strong>Set up each phase directly:</strong> no level merged, one merged, and so on, with boxes of the right size.</li>
+<li><strong>Take three steps of the coarsest level.</strong> Each contains every step of the finer levels. The first is not counted.</li>
+<li><strong>Record per level</strong> the time for computing, for sending and for waiting, and the memory used. This shows which limit applies.</li>
+<li><strong>Multiply and add up,</strong> with the lengths of the phases from a run that was done in full.</li>
+</ol>
+<p>For the larger run, with calculated times:</p>
+<!-- dd:phases_table -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Levels merged</th><th>Points</th><th>Lasts</th><th>2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M</th><th>1 &times; H100: per M</th></tr></thead>
+<tbody>
+<tr><td>none</td><td>24 million</td><td>13&nbsp;M</td><td>256&nbsp;s</td><td>63&nbsp;s</td></tr>
+<tr><td>1 of 5</td><td>30 million</td><td>125&nbsp;M</td><td>281&nbsp;s</td><td>71&nbsp;s</td></tr>
+<tr><td>2 of 5</td><td>35 million</td><td>20&nbsp;M</td><td>333&nbsp;s</td><td>86&nbsp;s</td></tr>
+<tr><td>3 of 5</td><td>41 million</td><td>4&nbsp;M</td><td>436&nbsp;s</td><td>117&nbsp;s</td></tr>
+<tr><td>5 of 5</td><td>53 million</td><td>88&nbsp;M</td><td>1054&nbsp;s</td><td>302&nbsp;s</td></tr>
+<tr><td><strong>Whole run</strong></td><td></td><td><strong>250&nbsp;M</strong></td><td><strong>39&nbsp;h</strong></td><td><strong>11&nbsp;h</strong></td></tr>
+<tr><td><strong>Shortest measurement</strong></td><td></td><td>0.75&nbsp;M each</td><td><strong>30&nbsp;min</strong></td><td><strong>8&nbsp;min</strong></td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:phases_table -->
+<p><strong>The method is tested before it is used.</strong> A run whose whole time is known, 3043&nbsp;s on one RTX 4090, must be predicted from its short pieces within 10&nbsp;%. If it is not, no whole-run time is published until the cause is found.</p>
+<p>The measurements are planned for 0.15. Measured times will then stand beside the calculated ones, with the program, so that anyone can repeat them on their own GPUs and network.</p>
 
 <h2 id="measured">Measured so far</h2>
 <p>With the development version on one RTX 4090, 22 December 2026:</p>
