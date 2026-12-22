@@ -721,7 +721,7 @@ def scaling_matrix():
 SCALE = {"works today": ("done", "&#10004;", "Works today"), "planned": ("wip", "&#9719;", "Planned"),
          "research": ("exp", "?", "Research"), "not useful": ("todo", "&ndash;", "Not useful")}
 SHORT = {"threads": "Processor threads", "gpu_nvidia": "NVIDIA GPU", "gpu_amd": "AMD GPU", "out_of_core": "Beyond the card&rsquo;s memory",
-         "cluster": "Many runs on a cluster", "multi_gpu": "Several GPUs", "multi_machine": "Several machines"}
+         "cluster": "Many runs, many machines", "multi_gpu": "One run, several GPUs in one machine", "multi_machine": "One run, several machines"}
 
 
 def scale_id(item):
