@@ -59,7 +59,7 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#comparisons">Comparisons with papers</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Tests and results</a></li><li><a href="#films">Films</a></li><li><a href="#comparisons">Comparisons with papers</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="papers">Papers used</h2>
 <div class="callout"><strong>Papers used for this area of physics.</strong><ul><li>Helfer et al.; Evstafyeva et al. 2023: mini and solitonic boson stars. Sanchis-Gual et al. 2017: Proca stars.</li><li><a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a>: two boson stars colliding head-on (Fig. 6, the radiated energy).</li><li><a href="https://arxiv.org/abs/1806.01604">Dolan 2018</a>, Table I: the growth rate and frequency of the Proca field round a spinning black hole.</li></ul></div>
@@ -78,6 +78,13 @@
 </div>
 <p class="verdict-key"><small><strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand. <strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.</small></p>
 <!-- /gen:verification_area:fields -->
+
+<h2 id="films">Films</h2>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" width="1560" height="500" style="aspect-ratio:1560/500" poster="../img/films/proca_star_poster.webp" aria-label="A Proca star whose field turns while its size stays the same"><source src="../img/films/proca_star.mp4" type="video/mp4"><source src="../img/films/proca_star.webm" type="video/webm"></video>
+<figcaption><strong>A Proca star: the field turns, the star stays</strong> (PS1 of Sanchis-Gual et al. 2017, frequency &omega; = 0.95, t = 0&ndash;40, the plane z = 0, about six turns). <em>Left and middle:</em> the real and imaginary parts of the scalar potential &Phi;, which turn into each other with the period 2&pi;/&omega; = 6.6. <em>Right:</em> its modulus |&Phi;|, which stays the same, as it should for a star in equilibrium. Lengths and times are in the code&rsquo;s units (1/&mu;, the inverse mass of the field), although the film labels them M.<br>The run is <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/films/proca_star_ps1.toml"><code>benchmarks/runs/films/proca_star_ps1.toml</code></a>, on the RTX 4090 (own card), 310&nbsp;s of wall time. An equilibrium star only: it shows that the star keeps its shape, not a collision or any dynamics.</figcaption></figure>
+<figure class="film"><video autoplay muted loop playsinline preload="metadata" width="1560" height="500" style="aspect-ratio:1560/500" poster="../img/films/boson_star_poster.webp" aria-label="A solitonic boson star whose field turns while its size stays the same"><source src="../img/films/boson_star.mp4" type="video/mp4"><source src="../img/films/boson_star.webm" type="video/webm"></video>
+<figcaption><strong>A boson star: the field turns, the star stays</strong> (the solitonic star of the head-on benchmark, Helfer et al. 2021, frequency &omega; = 0.439, alone and at rest, t = 0&ndash;60, the plane z = 0, about four turns). <em>Left and middle:</em> the real and imaginary parts of the field &phi;, turning with the period 2&pi;/&omega; = 14.3. <em>Right:</em> |&phi;|, which stays the same; the boson number changes by 0.025&nbsp;% over the run. Lengths and times are in the code&rsquo;s units, although the film labels them M.<br>The run is <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/films/boson_star_solitonic.toml"><code>benchmarks/runs/films/boson_star_solitonic.toml</code></a>, on the RTX 4090 (own card). Its wall time was not recorded; the timed steps in its output file add up to 290&nbsp;s. An equilibrium star only: the head-on collision of two such stars has not been run (<a href="#fields-2">the row above</a>).</figcaption></figure>
+
 
 <!-- gen:verification_comparisons:fields -->
 <h2 id="comparisons">Comparisons with papers</h2>

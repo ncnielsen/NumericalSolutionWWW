@@ -275,6 +275,12 @@
    "page": "verification/fundamental-fields.html"
   },
   {
+   "id": "stars",
+   "name": "Boson and Proca stars in equilibrium (films)",
+   "paper": "Sanchis-Gual et al. 2017; Helfer et al. 2021",
+   "page": "verification/fundamental-fields.html#films"
+  },
+  {
    "id": "sgb",
    "name": "A black hole with a scalar field (scalar&ndash;Gauss&ndash;Bonnet)",
    "paper": "East &amp; Ripley 2021",
@@ -1583,6 +1589,22 @@
    "main": true
   },
   {
+   "problem": "sgb",
+   "run": "the film: spin 0.7, h = 0.1M, sgb_spinning_hair.toml",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "grid": "6 boxes of 65&sup3;, h = 0.1M",
+   "t_sim": 100,
+   "t_unit": "M",
+   "wall_s": 758,
+   "cost": "none (own card)",
+   "date": "22 Dec 2026",
+   "source": "benchmarks/runs/films/sgb_spinning_hair.toml",
+   "where": "sgb_spinning_hair.toml",
+   "note": "binary 779e648; wall time from the card&rsquo;s run log, which is not in the repository"
+  },
+  {
    "problem": "cce",
    "run": "binary_r1_cce (R1 at M/32, worldtubes r = 30 and 50)",
    "hardware": "RTX 4090 (own)",
@@ -1659,6 +1681,39 @@
    "date": "21 Dec 2026",
    "source": "benchmarks/superradiance/i1_fine_h025.csv",
    "where": "i1_fine_h025.csv, column seconds"
+  },
+  {
+   "problem": "stars",
+   "run": "the film of the Proca star PS1 (&omega; = 0.95), proca_star_ps1.toml",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "grid": "4 boxes of 65&sup3;, finest spacing 0.4",
+   "t_sim": 40,
+   "t_unit": "",
+   "wall_s": 310,
+   "cost": "none (own card)",
+   "date": "22 Dec 2026",
+   "source": "benchmarks/runs/films/proca_star_ps1.toml",
+   "where": "proca_star_ps1.toml",
+   "note": "binary 779e648; wall time from the card&rsquo;s run log, which is not in the repository",
+   "main": true
+  },
+  {
+   "problem": "stars",
+   "run": "the film of the solitonic boson star (&omega; = 0.439), boson_star_solitonic.toml",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "grid": "5 boxes of 65&sup3;, finest spacing 0.175",
+   "t_sim": 60,
+   "t_unit": "",
+   "wall_s": null,
+   "cost": "none (own card)",
+   "date": "22 Dec 2026",
+   "source": "benchmarks/runs/films/boson_star_solitonic.toml",
+   "where": "boson_star_solitonic.toml",
+   "note": "binary 779e648; the timed steps in its output file add up to 290 s"
   },
   {
    "problem": "boson",
