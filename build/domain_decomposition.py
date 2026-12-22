@@ -1,8 +1,8 @@
 """Writes the figures and calculated tables of scalability/multi-gpu.html (between the gen:dd markers).
 
 Run by hand after changing a number: python3 build/domain_decomposition.py
-Numbers: 3 border layers, 22 values of 8 bytes per point; 22.5 ns per point and stage on an RTX 4090 for black holes on
-refined grids (plan_multi_gpu.md in the code repository). Everything else is computed here.
+Numbers: 3 border layers, 22 values of 8 bytes per point; 14.3 ns per point and stage on an RTX 4090 for a refined
+box of 193³ points in blocks (measured parts: plan_multi_gpu.md, 4h, in the code repository). Everything else is computed here.
 """
 import os
 import sys
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "..", "tensor", "benchmarks", "tools"))
 sys.dont_write_bytecode = True
 import domain_decomposition_model as model  # noqa: E402  (the calculation of whole runs lives in the code repository)
 BLUE, ORANGE, INK, SOFT, LINE = "#1f6bb0", "#d4691a", "#1b2733", "#4a5866", "#d9e1e8"
-BYTES, NS = 3 * 22 * 8, 22.5  # per n²; per point and stage
+BYTES, NS = 3 * 22 * 8, 14.3  # per n²; per point and stage
 
 
 def fig(w, h, label, body, caption):
@@ -129,7 +129,7 @@ def gain():
         top = 2 / k
         pts = [(N0, min(2, k * N0))] + ([(top, 2)] if N0 < top < N1 else []) + [(N1, min(2, k * N1))]
         b += '<path d="M' + "L".join(f"{px(n):.1f} {py(v):.1f}" for n, v in pts) + f'" fill="none" stroke="{colour}" stroke-width="2.5" stroke-linejoin="round"/>\n'
-        at = {10: (N0 + 4, 2.07, "start"), 2.5: (124, 1.36, "start"), 1: (270, 1.25, "start")}[g]
+        at = {10: (N0 + 4, 2.07, "start"), 2.5: (190, 1.36, "start"), 1: (262, 0.7, "start")}[g]
         b += text(px(at[0]), py(at[1]), f"{g:g} Gbit/s", at[2], 'font-weight="600"')
     b += text(X1 + 6, py(1) + 4, "one GPU", "start", f'fill="{SOFT}" font-size="12"') + text((X0 + X1) / 2, 236, "points in the box", extra=f'fill="{SOFT}"')
     return fig(400, 244, "Speed-up of two GPUs over one against the size of the box, for networks of 1, 2.5 and 10 gigabits per second. The larger the box, the closer to twice as fast.", b,
@@ -170,7 +170,7 @@ def crossover_table():
     nets = (1, 2.5, 10, 25, 100)
     rows = []
     for card in ("RTX 4090", "H100"):
-        rows.append([card] + [f"{n:.0f}&sup3;" if (n := 2 * BYTES / (model.CARDS[card][0] * g * 1e9 / 8)) > 50 else "below 50&sup3;" for g in nets])
+        rows.append([card] + [f"{n:.0f}&sup3;" if (n := 2 * BYTES / (model.CARDS[card][0] * NS * 1e-9 * g * 1e9 / 8)) > 50 else "below 50&sup3;" for g in nets])
     return wrap_table(["Two of", *(f"{g:g}&nbsp;Gbit/s" for g in nets)], rows)
 
 
@@ -189,11 +189,11 @@ SETUPS = [(["RTX 4090"], model.PCIE, "1 &times; RTX 4090", "&mdash;"),
 def runs_table(run):
     rows = []
     for cards, g, name, link in SETUPS:
-        h, wait = model.whole_run(run, cards, g)
+        h, cost = model.whole_run(run, cards, g)
         if model.fits(run, cards):
-            limit = "<strong>Network</strong>" if wait > .5 else "GPU speed"
-            if len(cards) > 1:
-                limit += f" ({100 * wait:.0f}&nbsp;% waiting)"
+            limit = "<strong>Network</strong>" if cost > .25 else "GPU speed"
+            if cost > .005:
+                limit += f" (network costs {100 * cost:.0f}&nbsp;%)"
             rows.append([name, link, f"<strong>{hours(h)}</strong>", limit])
         else:
             rows.append([name, link, "does not fit", "<strong>GPU memory</strong>"])
@@ -211,22 +211,22 @@ def run_large():
 def network():
     """Hours of the larger run against the speed of the connection, for two RTX 4090s and two H100s."""
     X0, X1, Y0, Y1 = 44, 330, 206, 30
-    lo, hi = log10(4), log10(100)
+    lo, hi = log10(2), log10(50)
     px, py = lambda g: X0 + (X1 - X0) * log10(g) / 2, lambda h: Y0 - (Y0 - Y1) * (log10(h) - lo) / (hi - lo)
     b = ""
-    for h in (5, 10, 20, 50, 100):
+    for h in (2, 5, 10, 20, 50):
         b += f'<path d="M{X0} {py(h):.1f}H{X1}" stroke="{LINE}"/>' + text(X0 - 6, py(h) + 4, f"{h} h", "end", f'fill="{SOFT}" font-size="12"')
     for g in (1, 2.5, 10, 25, 100):
         b += text(px(g), Y0 + 17, f"{g:g}", extra=f'fill="{SOFT}" font-size="12"')
-    for card, colour, ly in (("RTX 4090", BLUE, 24.5), ("H100", ORANGE, 6.0)):
+    for card, colour, ly in (("RTX 4090", BLUE, 15), ("H100", ORANGE, 3.5)):
         pts = [10 ** (i / 20) for i in range(41)]
         b += '<path d="M' + "L".join(f"{px(g):.1f} {py(model.whole_run(model.B, [card] * 2, g)[0]):.1f}" for g in pts) + f'" fill="none" stroke="{colour}" stroke-width="2.5" stroke-linejoin="round"/>\n'
         b += text(X1 + 5, py(ly) + 4, f"2 &#215; {card}".replace("RTX ", ""), "start", 'font-weight="600"')
     b += text((X0 + X1) / 2, Y0 + 36, "speed of the connection, Gbit/s", extra=f'fill="{SOFT}"')
     b += text(px(1.15), 20, "network limits", "start", f'fill="{SOFT}"') + text(px(100), 20, "GPUs limit", "end", f'fill="{SOFT}"')
     b += arrow(px(1.15) + 92, px(100) - 70, 16, SOFT)
-    return fig(400, 250, "Calculated time of the larger run against the speed of the connection. On a slow network two H100s are hardly faster than two RTX 4090s; on a fast one they are four times as fast.", b,
-               "Calculated time of the larger run on two cards. On a slow network the faster cards hardly help: both wait. Where a line is flat, a faster network no longer helps.")
+    return fig(400, 250, "Calculated time of the larger run against the speed of the connection. The time falls until the network is fast enough, then stays the same.", b,
+               "Calculated time of the larger run on two cards. Where a line is flat at the right, a faster network no longer helps. Two H100s need a faster one than two RTX 4090s. On a very slow network one H100 computes the merged levels alone; one RTX 4090 cannot hold them.")
 
 
 def phases_table():
@@ -235,7 +235,7 @@ def phases_table():
     sets = ((["RTX 4090"] * 2, 2.5), (["H100"], model.PCIE))
     for k, p in enumerate(b.phases()):
         if p > 0:
-            t = [model.seconds_per_m(b, k, c, g)[0] for c, g in sets]
+            t = [model.seconds_per_m(b, k, c, g) for c, g in sets]
             rows.append([f"{k} of 5" if k else "none", f"{model.points(b.boxes(k)) / 1e6:.0f} million", f"{p:g}&nbsp;M"] + [f"{x:.0f}&nbsp;s" for x in t])
     total = ["<strong>Whole run</strong>", "", "<strong>250&nbsp;M</strong>"] + [f"<strong>{hours(model.whole_run(b, c, g)[0])}</strong>" for c, g in sets]
     short = ["<strong>Shortest measurement</strong>", "", f"{3 * .25 * b.h0:g}&nbsp;M each"] + [f"<strong>{60 * model.short_run(b, c, g):.0f}&nbsp;min</strong>" for c, g in sets]
