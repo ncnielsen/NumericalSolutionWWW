@@ -499,19 +499,16 @@ def measurements_runs():
 
 
 def measurements_overview_problems():
-    """Overview: one row per problem, its main run (data/measurements.json, "main": true)."""
+    """Overview: the main runs of three telling problems (data/measurements.json, "main": true); the whole list is on scalability/measurements.html."""
     d = load("measurements.json")
     runs = measurement_runs(d)
     places, body = run_places(d, runs), ""
-    for p in d["problems"]:
-        r = next(r for r in runs if r["problem"] == p["id"] and r.get("main"))
-        _, wall, _ = run_cells(r)
-        body += (f'<tr><td><a href="{places[p["id"]]}">{p["name"]}</a><br><small>{p["paper"]}</small></td>'
-                 f'<td>{r["run"]}</td><td>{DEVICE[r["device"]]}, {r["hardware"]}</td><td class="r">{wall}</td></tr>\n')
-    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Problem</th><th>Run shown</th><th>Hardware</th>'
-            '<th class="r">Wall time</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
-            f'<p class="small">One run per problem: its finest or main timed run. The problem&rsquo;s name leads to all its runs, with grid, simulated time, cost and record; '
-            f'<a href="scalability/measurements.html">Measured performance</a> has them by area of physics ({len(runs)} runs).</p>')
+    for key in ("r1", "bns", "sigw"):
+        p = next(p for p in d["problems"] if p["id"] == key)
+        r = next(r for r in runs if r["problem"] == key and r.get("main"))
+        body += f'<li><a href="{places[key]}">{p["name"]}</a>: <strong>{run_cells(r)[1]}</strong> on one {r["hardware"]}; {r["grid"]}.</li>\n'
+    return ("<ul>\n" + body + "</ul>\n"
+            f'<p>All {len(d["problems"])} problems and their {len(runs)} runs, with hardware, grid, wall time and cost: <a href="scalability/measurements.html">Measured performance</a>.</p>')
 
 
 def measurements_overview_gpus():
