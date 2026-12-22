@@ -68,7 +68,7 @@
 <table class="data verify">
 <thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr id="checkpoints-1"><td><strong>A resumed run equals the straight run</strong></td><td>A run stopped at a checkpoint and resumed gives the straight run&rsquo;s output to the last bit: vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.2</td></tr>
+<tr id="checkpoints-1"><td><strong>A resumed run equals the straight run</strong></td><td>A run stopped at a checkpoint and resumed gives output computationally equivalent to the straight run&rsquo;s (identical to the last bit): vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.2</td></tr>
 <tr id="checkpoints-2"><td><strong>Across devices</strong></td><td>Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run&rsquo;s. A checkpoint does not record the device, so the same file resumes on either.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>
 <tr id="checkpoints-3"><td><strong>Golden checkpoints</strong></td><td>Every fixture checkpoint of the golden corpus resumes to the straight run&rsquo;s recorded digest; every checkpoint written on the processor resumes on the GPU to the same digest.</td><td>The recorded digests</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
 <tr id="checkpoints-4"><td><strong>A branch from a checkpoint</strong></td><td><code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on.</td><td>The straight run&rsquo;s rows from the branch point</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>
@@ -98,7 +98,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

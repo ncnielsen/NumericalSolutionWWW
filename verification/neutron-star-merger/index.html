@@ -68,7 +68,7 @@ entry BAM:0027.</p>
 <ol>
 <li><strong>Three resolutions</strong>, finest spacing 554, 369 and 277&nbsp;m, the same as Cook et al.&rsquo;s
 N&nbsp;=&nbsp;64, 96 and 128, evolved to t&nbsp;=&nbsp;5000 (24.6&nbsp;ms) through the collapse. The coarse run on the RTX 4090 at home, the medium run on a rented A100 and the fine run (about 55&nbsp;GB after the merger) on a rented H100;
-the software gives the same results to the last bit on either card. Since 16 December (decision D23) a release waits only for the coarse
+the software&rsquo;s results are computationally equivalent on either card (identical to the last bit). Since 16 December (decision D23) a release waits only for the coarse
 run; the medium and fine runs continue from their checkpoints on the RTX 4090 after version&nbsp;1.</li>
 <li><strong>Comparison</strong> with the published runs: the merger time, the gravitational-wave frequency at the
 merger, the collapse time, the black hole&rsquo;s mass, the conservation of rest mass, the binding energy against
@@ -81,7 +81,7 @@ black hole.</li>
 <p>The first coarse run (15 December) used Roemer&rsquo;s default strength of numerical dissipation, which damps
 noise at the scale of the grid. After the merger the lapse at the centre of the remnant began to jitter, and the
 jitter doubled about every 300 time units; at t&nbsp;=&nbsp;3540, before the remnant had collapsed, the run broke off.
-A rerun gave the same numbers to the last bit, so it was the method, not chance. The codes we compare with use a
+A rerun was computationally equivalent, so it was the method, not chance. The codes we compare with use a
 dissipation five times stronger (Cook et al. 2023, introduction to section 4; Daszuta et al. 2021), with the same definition as
 ours. To test that quickly Roemer gained a new ability (in 0.9): a run can now <strong>branch from a
 checkpoint</strong> with changed numerical settings. Branched from just after the merger with the published
@@ -148,7 +148,7 @@ roemer run verification/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pr
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

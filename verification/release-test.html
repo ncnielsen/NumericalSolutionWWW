@@ -62,7 +62,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#integration">The release integration test</a></li><li><a href="#next">The next release</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="integration">The release integration test</h2>
-<p>Before a version is published, a <strong>release integration test</strong> runs three complete simulations on the RTX 4090. It compares 17 measured quantities with recorded references: the R1 binary through merger (the final black hole's mass and spin, the radiated energy and angular momentum, the time of the waveform's peak), the unstable star's collapse to a black hole (central densities, the horizon's mass, the matter left outside) and the head-on collision. The star and the head-on collision must agree to the last bit. The binary agrees to about 10<sup>&minus;10</sup>, the last digits moved by parallel sums on the processor. A deviation stops the release until it is explained. The table of each release's test is in the repository (<code>benchmarks/regression/logs/</code>); releases 0.7, 0.8, 0.8.1, 0.9, 0.9.2, 0.9.3, 0.10, 0.11 and 0.12 passed it (0.8.2 and 0.9.1 changed no code). It covers no magnetic fields, no neutrinos, and none of what 0.11 and 0.12 added.</p>
+<p>Before a version is published, a <strong>release integration test</strong> runs three complete simulations on the RTX 4090. It compares 17 measured quantities with recorded references: the R1 binary through merger (the final black hole's mass and spin, the radiated energy and angular momentum, the time of the waveform's peak), the unstable star's collapse to a black hole (central densities, the horizon's mass, the matter left outside) and the head-on collision. The star and the head-on collision must be computationally equivalent (identical to the last bit). The binary agrees to about 10<sup>&minus;10</sup>, the last digits moved by parallel sums on the processor. A deviation stops the release until it is explained. The table of each release's test is in the repository (<code>benchmarks/regression/logs/</code>); releases 0.7, 0.8, 0.8.1, 0.9, 0.9.2, 0.9.3, 0.10, 0.11 and 0.12 passed it (0.8.2 and 0.9.1 changed no code). It covers no magnetic fields, no neutrinos, and none of what 0.11 and 0.12 added.</p>
 <p>Cases are added from comparisons with papers that pass (see <a href="../verification.html#tests">From comparison to test</a>). The references and the tolerances are in <code>benchmarks/regression/reference.toml</code> in the <a href="https://github.com/ncnielsen/roemer">repository</a>.</p>
 
 <h2 id="next">The next release</h2>
@@ -81,7 +81,7 @@
 		<div class="footer-grid">
 			<div>
 				<h4>Numerical Solution</h4>
-				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, verified to the last bit, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
 				<h4>Software</h4>

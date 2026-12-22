@@ -65,7 +65,16 @@ def section(p):
     return None
 
 
+# the changelog of published releases keeps its words; the site says computationally equivalent for "bit for bit"
+EQUIVALENT = [("is the same bit for bit", "gives computationally equivalent results"), ("are the same bit for bit", "give computationally equivalent results"),
+              ("every result the same bit for bit", "every result computationally equivalent"), ("is bit for bit 0.8.1's", "is computationally equivalent to 0.8.1's"),
+              ("with the same results bit for bit", "with computationally equivalent results"), ("equal to the processor bit for bit", "computationally equivalent to the processor"),
+              ("tested bit for bit", "tested for computational equivalence"), ("bit for bit", "with computationally equivalent results")]
+
+
 def unnumber(s):
+    for old, new in EQUIVALENT:
+        s = s.replace(old, new)
     s = re.sub(r" \(Study \d\)", "", s)
     return re.sub(r"Study (\d)", lambda m: STUDY_NAMES[int(m.group(1))], s)
 
