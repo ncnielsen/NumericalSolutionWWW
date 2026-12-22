@@ -49,7 +49,7 @@
 <thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th><th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>
 <tbody>
 <tr><td><strong>0.14</strong><br>Verification, and domain decomposition begun</td><td>The checks that fail or were judged without a pass mark fixed beforehand: the magnetised star at rest, the eight checks to be judged again with marks, and the boson-star collision at half the published resolution. Domain decomposition, one run over many GPUs, is started in parallel and ships in a version before 1.0, when it is ready.</td><td>Verification to 100 %</td><td></td><td><span class="pill wip">In progress</span></td></tr>
-<tr><td><strong>0.15</strong><br>Domain decomposition</td><td>One simulation spread over many GPUs: black-hole binaries first, with boson and Proca stars, computationally equivalent to one card; measured speeds at a finest spacing of about 0.004 M, with time estimates for a full simulation. Earlier if it is ready. What follows is in <a href="roadmap.html#scaling">Scaling, step by step</a>.</td><td></td><td></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><strong>0.15</strong><br>Domain decomposition</td><td>One simulation spread over many GPUs, in different computers or in the same one: black-hole binaries first, with boson and Proca stars, computationally equivalent to one card; measured speeds at a finest spacing of about 0.004 M, with time estimates for a full simulation. Earlier if it is ready. What follows is in <a href="roadmap.html#scaling">Scaling, step by step</a>.</td><td></td><td></td><td><span class="pill todo">Planned</span></td></tr>
 <tr><td><strong>1.0</strong><br>Scale and new methods</td><td>Domain decomposition also for neutron stars, with magnetic fields and neutrinos, and for cosmology; load balancing between the cards, a discontinuous Galerkin discretisation, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries. <small>(items 4a, 4b, 4c, 3y-6, 7e, 7a, 7c, 6x-g)</small></td><td>Verification to 100 %, Domain decomposition, High-order methods, Formulations and boundaries, Scaling, Extensions</td><td>Long binary waveforms; a survey across volunteer machines</td><td><span class="pill todo">Planned</span></td></tr>
 </tbody>
 </table>
@@ -70,6 +70,7 @@
 <ul>
 <li id="scale-v1"><strong>Domain decomposition: black holes.</strong> Cut one black-hole run into blocks spread over many GPUs, with the same results as on one card.</li>
 <li id="scale-v2"><strong>Domain decomposition: boson stars, Proca stars and light.</strong> Use the same blocks for black-hole runs that carry extra fields.</li>
+<li id="scale-m1"><strong>Domain decomposition: over a network.</strong> Let one black-hole run use the GPUs of two computers over a network cable, NVIDIA and AMD together, with the same results as on one card; measure how much time the network costs.</li>
 </ul>
 <h3>1.0</h3>
 <ul>
@@ -83,7 +84,6 @@
 <h3>After 1.0</h3>
 <ul>
 <li id="scale-g1"><strong>Domain decomposition: excised black holes.</strong> Bring generalized harmonic, scalar–Gauss–Bonnet and superradiance runs to many GPUs, once moving holes work.</li>
-<li id="scale-m1"><strong>Domain decomposition: over a network.</strong> Test on a slowed-down link whether a fast network can keep up; build it only if two machines are at least 1.6 times as fast as one.</li>
 </ul>
 <h3>Version open</h3>
 <ul>
