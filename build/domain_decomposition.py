@@ -36,6 +36,25 @@ def arrow(x1, x2, y, colour):
             f'<path d="M{x2 - d:g} {y - 5:g}L{x2:g} {y:g}L{x2 - d:g} {y + 5:g}Z" fill="{colour}"/>\n')
 
 
+def slices():
+    """Three slices of space, one above the other in time, each with nested boxes shared by two GPUs."""
+    def quad(cx, cy, w, side):
+        """Half of a square of width w lying in a slice, seen at an angle; side 0 left, 1 right."""
+        h, k = w * .30, w * .16          # depth on the page, and its shift to the right
+        x0, x1 = (cx - w / 2, cx) if side == 0 else (cx, cx + w / 2)
+        return f"M{x0 - k:.1f} {cy + h / 2:.1f}L{x0 + k:.1f} {cy - h / 2:.1f}L{x1 + k:.1f} {cy - h / 2:.1f}L{x1 - k:.1f} {cy + h / 2:.1f}Z"
+    b = ""
+    for i, (cy, name) in enumerate(((196, "now"), (122, "next step"), (48, "the step after"))):
+        for w, op in ((230, .28), (124, .55), (58, .95)):
+            for side, colour in ((0, BLUE), (1, ORANGE)):
+                b += f'<path d="{quad(178, cy, w, side)}" fill="#fff"/><path d="{quad(178, cy, w, side)}" fill="{colour}" opacity="{op}" stroke="#fff" stroke-width="1.2"/>\n'
+        b += text(334, cy + 4, name, "start")
+    b += f'<path d="M22 232V26" stroke="{SOFT}" stroke-width="2"/><path d="M17 28L22 18L27 28Z" fill="{SOFT}"/>' + text(32, 24, "time", "start", f'fill="{SOFT}"')
+    b += rect(100, 246, 12, 12, BLUE) + text(118, 257, "GPU 1", "start") + rect(210, 246, 12, 12, ORANGE) + text(228, 257, "GPU 2", "start")
+    return fig(420, 266, "Spacetime as a stack of slices of space. Every slice has nested boxes, and every box is shared by two GPUs.", b,
+               "Space is cut, time is not. Each slice is computed from the one below it. The darker a box, the finer its points.")
+
+
 def borders():
     """Two blocks as grid points; hollow points are copies."""
     s, n, b = 14, 9, ""
@@ -244,7 +263,7 @@ def phases_table():
 
 if __name__ == "__main__":
     page = open(PAGE, encoding="utf-8").read()
-    for f in (borders, levels, stage, order, gain, data_table, gain_table, crossover_table, network, run_small, run_large, phases_table):
+    for f in (slices, borders, levels, stage, order, gain, data_table, gain_table, crossover_table, network, run_small, run_large, phases_table):
         a, z = f"<!-- dd:{f.__name__} -->\n", f"<!-- /dd:{f.__name__} -->"
         assert page.count(a) == 1 and page.count(z) == 1, f.__name__
         page = page[:page.index(a) + len(a)] + f() + page[page.index(z):]

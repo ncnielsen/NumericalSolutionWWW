@@ -54,7 +54,43 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#physics">Which physics it covers</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#full-run">A whole run at 0.004&nbsp;M</a></li><li><a href="#short-run">The shortest run that gives the whole time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">The idea</h2>
-<p>The grid is cut into blocks, and each GPU owns some of them. To compute a new value at a point, the equations need its neighbours up to three points away in each direction. Near a cut, some of those neighbours belong to another GPU. So every block keeps a copy of the three layers of points just outside it, its border, and the copies are renewed each time the values change.</p>
+<p>Space is cut, not time. In the equations Roemer solves, spacetime is a stack of slices, each a three-dimensional space at one moment. The program computes each slice from the one before it. Domain decomposition cuts the slice into blocks: each GPU owns some of them, with all the values at their points, and all GPUs go forward in time together.</p>
+<p>A slice is not one plain grid. With <strong>adaptive mesh refinement</strong> it is covered by boxes inside boxes, with finer points where more happens, such as near a black hole. The boxes move and change size during the run. Every box is cut by itself, so each GPU has a part of the coarse boxes and a part of the fine ones.</p>
+<!-- dd:slices -->
+<figure style="margin:24px 0">
+<svg viewBox="0 0 420 266" role="img" aria-label="Spacetime as a stack of slices of space. Every slice has nested boxes, and every box is shared by two GPUs." style="display:block;width:100%;height:auto;max-width:567px" font-family="system-ui,sans-serif" font-size="13" fill="#1b2733">
+<path d="M26.2 230.5L99.8 161.5L214.8 161.5L141.2 230.5Z" fill="#fff"/><path d="M26.2 230.5L99.8 161.5L214.8 161.5L141.2 230.5Z" fill="#1f6bb0" opacity="0.28" stroke="#fff" stroke-width="1.2"/>
+<path d="M141.2 230.5L214.8 161.5L329.8 161.5L256.2 230.5Z" fill="#fff"/><path d="M141.2 230.5L214.8 161.5L329.8 161.5L256.2 230.5Z" fill="#d4691a" opacity="0.28" stroke="#fff" stroke-width="1.2"/>
+<path d="M96.2 214.6L135.8 177.4L197.8 177.4L158.2 214.6Z" fill="#fff"/><path d="M96.2 214.6L135.8 177.4L197.8 177.4L158.2 214.6Z" fill="#1f6bb0" opacity="0.55" stroke="#fff" stroke-width="1.2"/>
+<path d="M158.2 214.6L197.8 177.4L259.8 177.4L220.2 214.6Z" fill="#fff"/><path d="M158.2 214.6L197.8 177.4L259.8 177.4L220.2 214.6Z" fill="#d4691a" opacity="0.55" stroke="#fff" stroke-width="1.2"/>
+<path d="M139.7 204.7L158.3 187.3L187.3 187.3L168.7 204.7Z" fill="#fff"/><path d="M139.7 204.7L158.3 187.3L187.3 187.3L168.7 204.7Z" fill="#1f6bb0" opacity="0.95" stroke="#fff" stroke-width="1.2"/>
+<path d="M168.7 204.7L187.3 187.3L216.3 187.3L197.7 204.7Z" fill="#fff"/><path d="M168.7 204.7L187.3 187.3L216.3 187.3L197.7 204.7Z" fill="#d4691a" opacity="0.95" stroke="#fff" stroke-width="1.2"/>
+<text x="334" y="200" text-anchor="start" >now</text>
+<path d="M26.2 156.5L99.8 87.5L214.8 87.5L141.2 156.5Z" fill="#fff"/><path d="M26.2 156.5L99.8 87.5L214.8 87.5L141.2 156.5Z" fill="#1f6bb0" opacity="0.28" stroke="#fff" stroke-width="1.2"/>
+<path d="M141.2 156.5L214.8 87.5L329.8 87.5L256.2 156.5Z" fill="#fff"/><path d="M141.2 156.5L214.8 87.5L329.8 87.5L256.2 156.5Z" fill="#d4691a" opacity="0.28" stroke="#fff" stroke-width="1.2"/>
+<path d="M96.2 140.6L135.8 103.4L197.8 103.4L158.2 140.6Z" fill="#fff"/><path d="M96.2 140.6L135.8 103.4L197.8 103.4L158.2 140.6Z" fill="#1f6bb0" opacity="0.55" stroke="#fff" stroke-width="1.2"/>
+<path d="M158.2 140.6L197.8 103.4L259.8 103.4L220.2 140.6Z" fill="#fff"/><path d="M158.2 140.6L197.8 103.4L259.8 103.4L220.2 140.6Z" fill="#d4691a" opacity="0.55" stroke="#fff" stroke-width="1.2"/>
+<path d="M139.7 130.7L158.3 113.3L187.3 113.3L168.7 130.7Z" fill="#fff"/><path d="M139.7 130.7L158.3 113.3L187.3 113.3L168.7 130.7Z" fill="#1f6bb0" opacity="0.95" stroke="#fff" stroke-width="1.2"/>
+<path d="M168.7 130.7L187.3 113.3L216.3 113.3L197.7 130.7Z" fill="#fff"/><path d="M168.7 130.7L187.3 113.3L216.3 113.3L197.7 130.7Z" fill="#d4691a" opacity="0.95" stroke="#fff" stroke-width="1.2"/>
+<text x="334" y="126" text-anchor="start" >next step</text>
+<path d="M26.2 82.5L99.8 13.5L214.8 13.5L141.2 82.5Z" fill="#fff"/><path d="M26.2 82.5L99.8 13.5L214.8 13.5L141.2 82.5Z" fill="#1f6bb0" opacity="0.28" stroke="#fff" stroke-width="1.2"/>
+<path d="M141.2 82.5L214.8 13.5L329.8 13.5L256.2 82.5Z" fill="#fff"/><path d="M141.2 82.5L214.8 13.5L329.8 13.5L256.2 82.5Z" fill="#d4691a" opacity="0.28" stroke="#fff" stroke-width="1.2"/>
+<path d="M96.2 66.6L135.8 29.4L197.8 29.4L158.2 66.6Z" fill="#fff"/><path d="M96.2 66.6L135.8 29.4L197.8 29.4L158.2 66.6Z" fill="#1f6bb0" opacity="0.55" stroke="#fff" stroke-width="1.2"/>
+<path d="M158.2 66.6L197.8 29.4L259.8 29.4L220.2 66.6Z" fill="#fff"/><path d="M158.2 66.6L197.8 29.4L259.8 29.4L220.2 66.6Z" fill="#d4691a" opacity="0.55" stroke="#fff" stroke-width="1.2"/>
+<path d="M139.7 56.7L158.3 39.3L187.3 39.3L168.7 56.7Z" fill="#fff"/><path d="M139.7 56.7L158.3 39.3L187.3 39.3L168.7 56.7Z" fill="#1f6bb0" opacity="0.95" stroke="#fff" stroke-width="1.2"/>
+<path d="M168.7 56.7L187.3 39.3L216.3 39.3L197.7 56.7Z" fill="#fff"/><path d="M168.7 56.7L187.3 39.3L216.3 39.3L197.7 56.7Z" fill="#d4691a" opacity="0.95" stroke="#fff" stroke-width="1.2"/>
+<text x="334" y="52" text-anchor="start" >the step after</text>
+<path d="M22 232V26" stroke="#4a5866" stroke-width="2"/><path d="M17 28L22 18L27 28Z" fill="#4a5866"/><text x="32" y="24" text-anchor="start" fill="#4a5866">time</text>
+<rect x="100" y="246" width="12" height="12" fill="#1f6bb0" stroke="none" />
+<text x="118" y="257" text-anchor="start" >GPU 1</text>
+<rect x="210" y="246" width="12" height="12" fill="#d4691a" stroke="none" />
+<text x="228" y="257" text-anchor="start" >GPU 2</text>
+</svg>
+<figcaption class="small" style="margin-top:8px">Space is cut, time is not. Each slice is computed from the one below it. The darker a box, the finer its points.</figcaption>
+</figure>
+<!-- /dd:slices -->
+<p>To compute a new value at a point, the equations need its neighbours up to three points away in each direction. Near a cut, some of those neighbours belong to another GPU. So every block keeps a copy of the three layers of points just outside it, its border, and the copies are renewed each time the values change.</p>
+<p>This works because nothing travels faster than light: what happens at a point in the next step depends only on what is close by, never on the far side of the grid.</p>
 <!-- dd:borders -->
 <figure style="margin:24px 0">
 <svg viewBox="0 0 400 216" role="img" aria-label="Two blocks of grid points, one per GPU. Each GPU sends the three layers of points next to the cut, and keeps a copy of the other GPU's three layers." style="display:block;width:100%;height:auto;max-width:540px" font-family="system-ui,sans-serif" font-size="13" fill="#1b2733">
