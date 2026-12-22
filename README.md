@@ -17,6 +17,7 @@ inside those markers):
 | Roadmap steps and status (Roadmap table, comparison cells) | `data/roadmap.json` |
 | News and history (Home, Roadmap) | `data/news.json` |
 | Releases (Releases tab) | `CHANGELOG.md` in the code repository |
+| Test records of the releases (Verification, Releases: `verification/releases/<version>.html` and the overview) | `benchmarks/release_records/<version>.json` in the code repository, or the folder in `RELEASE_RECORDS`; do not edit the pages |
 | The version under way (Releases tab, Roadmap versions) | `data/versions.json` (status "In progress") |
 | The user guide (`docs/`) | `docs/guide/` of the latest release: branch `guide-release` of the code repository, in the worktree `../tensor-guide`, built by main's `site_build.py` (documentation fixes go on that branch and are merged into main) |
 | Results and log of a research project or a reproduction | its own `results.html` / `progress.html` (`research/<name>/` or `verification/<name>/`); other pages link to them |
