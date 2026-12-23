@@ -235,9 +235,8 @@ def devices():
                      + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
            + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
-           '<li><strong>Basic tests passed, 0.14 not yet run (AMD cards):</strong> three models, last run on 12 and 13 December 2026. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Another compiler builds it, so nothing is assumed about what has been added since. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
-           'generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology have never run on an AMD card. A new run is '
-           '<a href="roadmap.html#scale-a1">planned for 0.14.1</a>.</li>\n</ul>\n</div>']
+           '<li><strong>Basic tests passed (the other AMD cards):</strong> two models, last run on 12 and 13 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
+           'so run the tests on your card first.</li>\n</ul>\n</div>']
     body = ""
     for key, title in cats:
         rs = sorted((d for d in rows if d.get("category") == key), key=lambda d: d.get("z4c_ns", 1e9))  # the tested ones first, fastest first
@@ -249,7 +248,7 @@ def devices():
                 c = cards[d["devices"]]
                 x, t = c["x"], c["x"]["tested"]
                 status = (f'<span class="pill done">Tested with {t["code"].replace("Roemer ", "")}</span>' if t.get("current") else
-                          '<span class="pill wip">Basic tests passed, 0.14 not yet run</span>' if d["vendor"] == "AMD" else
+                          '<span class="pill wip">Basic tests passed</span>' if d["vendor"] == "AMD" else
                           '<span class="pill wip">Basic tests passed, expected to work</span>')
                 version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;golden runs" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
                 note = c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else ""
@@ -805,8 +804,8 @@ def scaling_table(m):
               f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
-            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. The code compiles for AMD cards, but Roemer 0.14 has not run on one: they last ran '
-            'the basic tests of 12 and 13 December 2026. Planned: <a href="roadmap.html#scale-a1">0.14.1</a>.</p>')
+            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on an NVIDIA RTX 4090 and on a Radeon RX 9070 XT. '
+            'Tested on a Radeon RX 9070 XT with Roemer 0.14: all 156 GPU tests passed, 0 values differ from the processor&rsquo;s.</p>')
 
 
 def scaling_roadmap(m):

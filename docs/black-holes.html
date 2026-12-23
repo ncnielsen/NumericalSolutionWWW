@@ -125,7 +125,7 @@ moving-puncture gauge:</p>
 <p>The conformal factor χ = ψ⁻⁴ vanishes at a puncture, so the right-hand side uses
 max(χ, <code>CHI_FLOOR</code> = 10⁻⁶), which leaves everything above that unchanged.</p>
 <p><strong>Resolution.</strong> Give each hole at least 10 cells of the finest spacing per mass (mass ÷ spacing; for a binary, each hole’s own mass). A hole with fewer can start to move by itself,
-without a warning: in our tests spinning holes at rest with 10 cells drift by 0.01 to 0.02 to t = 100, with 8 by 0.18,
+without a warning: in our tests spinning holes at rest with 12 cells drift by 0.0006 to t = 100, with 10 by 0.01 to 0.02, with 8 by 0.18,
 and with 5.7 or fewer they run away. Take more for long runs. The cure is more cells, not less dissipation; more dissipation makes it worse. Look at the <code>track</code> of a hole that should be at rest
 (<a href="validation.html#cells-per-mass">Validation</a>). Put a single hole at the middle of the grid: one off the centre <a href="validation.html#off-centre-hole">moves towards it</a>.</p>
 <p><strong>Dissipation.</strong> Every evolved variable gets sixth-order Kreiss–Oliger dissipation of strength σ₀ (<code>[evolution] dissipation</code>, 0.1 by default). As an option, <code>[evolution] dissipation_shift_weight = "8/3"</code> weights it by the
