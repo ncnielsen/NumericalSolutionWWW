@@ -62,19 +62,34 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The golden runs</a></li><li><a href="#limits">The limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="gpu">The GPU equals the processor</h2>
-<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card; these have not yet run on an AMD card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card only. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
+<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. The code compiles for AMD cards, but Roemer 0.14 has not run on one (<a href="../roadmap.html#scale-a1">planned: 0.14.1</a>). A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
 <p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models, all but the RTX 4090 with the basic tests of December 2026: see <a href="../scalability/gpus.html">Supported GPUs</a>.</p>
+
+<h3 id="new-tests">New equality tests in 0.14</h3>
+<ul>
+<li><strong>Run files on both devices:</strong> generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, a star from the general initial-data solver (XCTS), and a star that cools by neutrino leakage with RAM expansion. Each is also stopped on one device and resumed on the other.</li>
+<li><strong>One thread against seven</strong> on the processor: magnetic fields, neutrinos, generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology.</li>
+<li><strong>A run moved between machines</strong> by <code>roemer cluster</code>.</li>
+</ul>
+
+<h3 id="silent-errors">Two errors that gave no message</h3>
+<p>Looking for combinations that no test compared turned up two that the graphics card computed wrongly without saying so. Both are repaired in 0.14:</p>
+<ul>
+<li><strong>A periodic grid outside cosmology</strong>, for instance a black hole in a periodic box, was evolved with the radiative boundary. It is now periodic and computationally equivalent to the processor&rsquo;s, for vacuum and for boson and Proca stars. A star of fluid has the radiative boundary only, and a file that asks for another is refused.</li>
+<li><strong>A matter model of your own with exactly six fields</strong> was evolved with Maxwell&rsquo;s equations. The card now asks the model what it is, and refuses by name one that has no code for the card.</li>
+</ul>
+<p>Runs on the processor and cosmological runs were right. If you made such a run on a card before 0.14, repeat it.</p>
 
 <h2 id="restart">A resumed run equals the straight run</h2>
 <p>A run stopped at a checkpoint and resumed, on either device, gives results computationally equivalent to the straight run&rsquo;s. The tests of checkpoints have their own page: <a href="../verification/checkpoints.html">Checkpoints</a>.</p>
 
 <h2 id="golden">The golden runs</h2>
-<p>A corpus of short recorded runs keeps a digest of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Release 0.12 passed all 19 golden runs on an RTX 4090.</p>
+<p>A corpus of short recorded runs keeps a digest of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Release 0.14 passed RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN golden runs on an RTX 4090.</p>
 
 <h2 id="limits">The limits</h2>
 <ul>
 <li>On different operating systems results agree to round-off but are not computationally equivalent: the system&rsquo;s maths library (sin, exp, &hellip; in the initial data) can round the last bit differently, so Linux and Windows can differ in the 16th&ndash;17th significant digit. On one platform, and between CPU and GPU, results are computationally equivalent.</li>
-<li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. GPU results do not depend on the thread count.</li>
+<li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. The evolution does not depend on the number of threads, nor, since 0.14, do the initial data of the general solver (XCTS). GPU results do not depend on the thread count.</li>
 </ul>
 		</div>
 	</div>

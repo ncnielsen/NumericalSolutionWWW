@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 5 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 5 of 29</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-crates">The crates</a></li><li><a href="#where-things-are">Where things are</a></li><li><a href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></li><li><a href="#fluids">Fluids</a></li><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#errors">Errors</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html" aria-current="page">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-crates">The crates</a></li><li><a href="#where-things-are">Where things are</a></li><li><a href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></li><li><a href="#fluids">Fluids</a></li><li><a href="#evolvers">Evolvers</a></li><li><a href="#observers">Observers</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#errors">Errors</a></li><li><a href="#measurements-on-a-grid">Measurements on a grid</a></li><li><a href="#extensions">Extensions</a></li></ol></aside>
 		<div class="content prose guide">
 <p><code>roemer</code> covers a lot, but sometimes you’ll want more control: your own initial data, your own
 measurements, or a simulation embedded in a larger program. For that, you use the software as a Rust
@@ -83,7 +83,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 </tbody>
 </table></div>
 </div>
-<p>The program’s commands (<code>roemer</code> with no arguments shows their options, as does the documentation of <code>roemer::cli</code>):</p>
+<p>The program’s commands (<code>roemer --help</code> shows their options, as does the documentation of <code>roemer::cli</code>):</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -91,15 +91,16 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 </thead>
 <tbody>
 <tr><td><code>roemer run FILE...</code></td><td>run each run file; resumable (finished runs are skipped, interrupted ones continue from their checkpoint); <code>--from CHECKPOINT</code> branches from another run</td></tr>
-<tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it</td></tr>
+<tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it; it says where the run ends when <code>t_end</code> is not a whole number of steps</td></tr>
 <tr><td><code>roemer testbed TEST</code></td><td>a standard “Apples with Apples” testbed</td></tr>
-<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum, extrapolation to infinity, the strain</td></tr>
+<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum, extrapolation to infinity, the strain; values at one radius are <a href="validation.html#psi4-finite-radius">too large by (1 + M/2r)⁴</a></td></tr>
 <tr><td><code>roemer cce RUN.h5</code></td><td>Cauchy-characteristic extraction: the strain, news and Ψ₄ at null infinity from a <code>cce_worldtube</code> record</td></tr>
 <tr><td><code>roemer cce memory CCE.h5</code></td><td>the displacement memory and the balance-law report of a <code>roemer cce</code> output</td></tr>
 <tr><td><code>roemer fuka-points FILE.toml</code>, <code>roemer lorene-points FILE.toml</code></td><td>the grid points at which FUKA’s or LORENE’s exporter evaluates a binary-neutron-star data set</td></tr>
 <tr><td><code>roemer convert FILE...</code></td><td>write a format-3 run file for each file an extension converts</td></tr>
 <tr><td><code>roemer upgrade FILE...</code></td><td>rewrite format-2 run files in format 3, comments kept</td></tr>
 <tr><td><code>roemer extensions</code></td><td>list the extensions built in and the run-file pieces they add</td></tr>
+<tr><td><code>roemer --version</code></td><td>the version and the git commit it was built from</td></tr>
 <tr><td><code>roemer cluster COMMAND</code></td><td>runs on several machines (<a href="cluster.html">Running on several machines</a>)</td></tr>
 </tbody>
 </table></div>
@@ -208,9 +209,9 @@ assert_eq!(refined.options(), opts);
 <tr><td><code>simulation::CpuZ4c</code></td><td>core</td><td>Z4c + the grid’s matter, CPU, RK4 or low-storage RK</td></tr>
 <tr><td><code>simulation::CpuLinear</code></td><td>core</td><td>Linear Maxwell + gravity, CPU</td></tr>
 <tr><td><code>evolvers::GpuZ4cEvolver</code></td><td>gpu</td><td>Z4c + matter on the GPU, RK4 or low-storage</td></tr>
-<tr><td><code>evolvers::OutOfCoreZ4cEvolver</code></td><td>gpu</td><td>Z4c + matter out-of-core (low-storage)</td></tr>
+<tr><td><code>evolvers::RamExpansionZ4cEvolver</code></td><td>gpu</td><td>Z4c + matter with RAM expansion (low-storage)</td></tr>
 <tr><td><code>evolvers::GpuLinearEvolver</code></td><td>gpu</td><td>Linear code on the GPU</td></tr>
-<tr><td><code>evolvers::OutOfCoreLinearEvolver</code></td><td>gpu</td><td>Linear code out-of-core</td></tr>
+<tr><td><code>evolvers::RamExpansionLinearEvolver</code></td><td>gpu</td><td>Linear code with RAM expansion</td></tr>
 </tbody>
 </table></div>
 </div>
@@ -222,8 +223,8 @@ that is its Z4c image.</p>
 <ul>
 <li><strong><code>observe</code></strong> is called every step with a <code>View</code>: the grid, the electromagnetic field,
 t, dt, and whether the full state is current (<code>sample_step</code>). It also gets a function
-that returns Ψ₄ on any sphere listed by <code>spheres()</code>. The in-core GPU evolvers sample Ψ₄ on the card, the
-out-of-core ones on the processor.</li>
+that returns Ψ₄ on any sphere listed by <code>spheres()</code>. The GPU evolvers sample Ψ₄ on the card, those
+with RAM expansion on the processor.</li>
 <li><strong><code>checkpoint_state</code></strong> and <strong><code>restore</code></strong> make your observer resumable.</li>
 </ul>
 <p>Two are built in:</p>

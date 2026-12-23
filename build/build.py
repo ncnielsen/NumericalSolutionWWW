@@ -35,7 +35,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CODE = os.path.join(os.path.dirname(ROOT), "tensor")
+CODE = os.environ.get("CODE_REPO") or os.path.join(os.path.dirname(ROOT), "tensor")  # CODE_REPO: a preview from another worktree (deploy.sh)
 RECORDS = os.environ.get("RELEASE_RECORDS") or os.path.join(CODE, "benchmarks", "release_records")
 
 MATRIX = os.environ.get("SCALING_MATRIX") or os.path.join(CODE, "context_ai_assisted_development", "08_documentation", "scaling_matrix.json")
@@ -231,13 +231,13 @@ def devices():
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
     out = ['<div class="callout">\n<p><strong>What the labels mean.</strong> Every card listed as tested ran every GPU test that existed at the time, and every result was '
            'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
-           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests, and {c["x"]["tested"]["golden"]} golden runs ({c["x"]["tested"]["date"]}). '
-                     'The only card that has run a current suite.</li>\n' for c in current)
+           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} golden runs" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
+                     + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
            + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
-           '<li><strong>Basic tests passed, new test in 0.14 (AMD cards):</strong> three models, last run on 12 and 13 December 2026. Another compiler builds the code for them, so nothing is assumed about what has been added since. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
+           '<li><strong>Basic tests passed, 0.14 not yet run (AMD cards):</strong> three models, last run on 12 and 13 December 2026. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Another compiler builds it, so nothing is assumed about what has been added since. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
            'generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology have never run on an AMD card. A new run is '
-           '<a href="roadmap.html#scale-a1">planned for 0.14</a>.</li>\n</ul>\n</div>']
+           '<a href="roadmap.html#scale-a1">planned for 0.14.1</a>.</li>\n</ul>\n</div>']
     body = ""
     for key, title in cats:
         rs = sorted((d for d in rows if d.get("category") == key), key=lambda d: d.get("z4c_ns", 1e9))  # the tested ones first, fastest first
@@ -249,7 +249,7 @@ def devices():
                 c = cards[d["devices"]]
                 x, t = c["x"], c["x"]["tested"]
                 status = (f'<span class="pill done">Tested with {t["code"].replace("Roemer ", "")}</span>' if t.get("current") else
-                          '<span class="pill wip">Basic tests passed, new test in 0.14</span>' if d["vendor"] == "AMD" else
+                          '<span class="pill wip">Basic tests passed, 0.14 not yet run</span>' if d["vendor"] == "AMD" else
                           '<span class="pill wip">Basic tests passed, expected to work</span>')
                 version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;golden runs" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
                 note = c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else ""
@@ -579,11 +579,17 @@ def verification_table(a, facts):
     return (verdict_summary(a["items"]) + '<div class="table-responsive">\n<table class="data verify">\n'
             '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
             f'<th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
-            '<p class="verdict-key"><small><strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand. '
-            '<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.'
-            + (' <strong>Under way:</strong> a comparison in stages whose next stage runs.' if any(it["verdict"] == "under way" for it in a["items"]) else "")
-            + '</small></p>' + next((f'\n<p>On what hardware these runs ran, how long they took and what they cost: <a href="{path}">Measured performance: {a["title"]}</a>.</p>'
+            + verdict_key(a["items"]) + next((f'\n<p>On what hardware these runs ran, how long they took and what they cost: <a href="{path}">Measured performance: {a["title"]}</a>.</p>'
                                     for x, _, path in measured_areas(load("measurements.json")) if x["id"] == a["id"]), ""))
+
+
+def verdict_key(items):
+    """What the verdicts other than passed and failed mean, for those the table has."""
+    words = {"tested": "<strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand.",
+             "plausibility": "<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.",
+             "under way": "<strong>Under way:</strong> a comparison whose runs, or whose next stage, are still running."}
+    said = [w for k, w in words.items() if any(it["verdict"] == k for it in items)]
+    return f'<p class="verdict-key"><small>{" ".join(said)}</small></p>' if said else ""
 
 
 def verification_comparisons(a, facts):
@@ -709,8 +715,8 @@ def verification_overview(facts):
     assert tot == buckets(items), f"per-piece counts {tot} differ from the area totals {buckets(items)}"
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:170px">Physics</th><th style="width:220px">Paper(s)</th>'
             '<th style="width:150px">Status</th><th>Comment</th><th style="width:90px">Details</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
-            '<p class="small">Each check counts once: a check that agrees with a published result without a pass mark fixed beforehand, or a plausibility check, '
-            'counts as passed and its comment says so; an experimental part that misses its mark counts as failed; a check under way counts as not tested. '
+            '<p class="small">Each check counts once: '
+            'an experimental part that misses its mark counts as failed; a check under way counts as not tested. '
             'A criterion replaced by a new one on record is not counted; the replaced criterion and its result stay on the area&rsquo;s page.</p>')
 
 
@@ -799,8 +805,8 @@ def scaling_table(m):
               f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
-            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. On AMD cards the software last ran on 12 and 13 December 2026, '
-            'with the basic tests of that time; <a href="roadmap.html#scale-a1">a new run</a> is planned.</p>')
+            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. The code compiles for AMD cards, but Roemer 0.14 has not run on one: they last ran '
+            'the basic tests of 12 and 13 December 2026. Planned: <a href="roadmap.html#scale-a1">0.14.1</a>.</p>')
 
 
 def scaling_roadmap(m):

@@ -32,19 +32,20 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 26 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 26 of 29</div>
 		<h1>Waveforms at null infinity: Cauchy-characteristic extraction</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html" aria-current="page">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#recording-the-worldtube">Recording the worldtube</a></li><li><a href="#running-the-extraction">Running the extraction</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#the-memory-and-the-balance-law">The memory and the balance law</a></li><li><a href="#the-method">The method</a></li><li><a href="#verification">Verification</a></li><li><a href="#diagnostic-options">Diagnostic options</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html" aria-current="page">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#recording-the-worldtube">Recording the worldtube</a></li><li><a href="#running-the-extraction">Running the extraction</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#which-modes-to-trust">Which modes to trust</a></li><li><a href="#the-memory-and-the-balance-law">The memory and the balance law</a></li><li><a href="#the-method">The method</a></li><li><a href="#verification">Verification</a></li><li><a href="#diagnostic-options">Diagnostic options</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The <code>waves</code> observer measures Ψ₄ on spheres at finite radius and extrapolates in 1/r. That works well for the
 dominant modes, but it assumes things about the gauge far out, and it loses the slowly growing parts of the strain
 (the memory). Cauchy-characteristic extraction (CCE) avoids both: it takes the metric on one sphere, the
 <em>worldtube</em>, and solves Einstein’s equations again on outgoing null cones from that sphere out to future null
-infinity, where the waveform is defined without ambiguity (up to the BMS freedom). Roemer does this in two steps.</p>
+infinity, where the waveform is defined without ambiguity (up to the BMS freedom). It is also free of the
+<a href="validation.html#psi4-finite-radius">error of Ψ₄ at finite radius</a> that the <code>waves</code> observer has. Roemer does this in two steps.</p>
 <ol>
 <li>During the run, the observer <code>cce_worldtube</code> records the metric and its radial derivatives on the worldtube.</li>
 <li>Afterwards, <code>roemer cce RUN.h5</code> runs the characteristic evolution and writes the strain h, the news N and Ψ₄
@@ -113,6 +114,21 @@ modes, h₂₀ above all, keep the memory that fixed-frequency integration of Ψ
 of the first hypersurface (the angular coordinates are those of the Cauchy evolution there). Comparing with
 another code’s waveform therefore needs the usual time and phase alignment (and, for precise work, a BMS frame
 fixing).</p>
+<h2 id="which-modes-to-trust"><a class="header" href="#which-modes-to-trust">Which modes to trust</a></h2>
+<p><strong>Sum over l = 2 to 4 unless you have checked the higher modes.</strong> The extraction is exact for solutions of Einstein’s equations, at l = 8 as at l = 2 (tests with
+known answers). But a Cauchy grid also carries short waves that it doesn’t resolve, with ω times the spacing at the worldtube about 1.1 (measured at r = 30), after the initial burst and for the rest of
+the run. They solve no equation, they are about equally strong in every l, and on the way to null infinity the news
+multiplies them by about l². For the equal-mass binary R1 at M/32 they put a quarter as much energy into l = 5 to 8 as the waves have in l = 2 to 4,
+where a real binary of this kind has almost none; in the sum over l = 2 to 4 the noise is about 1 %. No option of <code>roemer cce</code> removes that; a finer Cauchy grid lowers it.</p>
+<p>These short waves are trapped in the refined boxes: a box carries waves that are too short for its coarser neighbour, and they cannot leave it. On flat space such trapped waves can grow slowly by
+themselves; on a binary that is likely, but not shown. On flat space more dissipation (<code>[evolution] dissipation</code>) lowers them. We do not recommend that for black holes:
+in one coarse test (6.4 cells per mass) with dissipation 0.5 a hole at rest drifted 14 length units by t = 150, 0.31 with 0.1 (<a href="validation.html#cells-per-mass">too coarsely resolved holes drift</a>). It also costs physical waves, by an estimate about 4.5 % of the (2,2) wave at r = 50.</p>
+<p><code>roemer cce</code> prints the radiated energy of each l (attributes <code>energy.l2</code>, <code>energy.l3</code>, …) and a note when l &gt; 4 hold more than 2 % of the energy of l ≤ 4.
+Two checks tell noise from waves: noise goes on after the ringdown, and it changes with the worldtube’s radius. If your binary radiates in high modes (unequal masses, eccentric or
+fast orbits), make these checks before you believe either answer.</p>
+<p>Mode l also needs a record up to l + 2 (<code>l_max</code> of the observer), because the metric is recorded in Cartesian components, and <code>--l-max</code> of at
+least l + 3. The defaults (16 and 24) carry the output’s l ≤ 8 with room to spare; otherwise the command prints a note.</p>
+<p>The numbers: <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/cce/high_modes.md">the energy in l = 5 to 8</a>.</p>
 <h2 id="the-memory-and-the-balance-law"><a class="header" href="#the-memory-and-the-balance-law">The memory and the balance law</a></h2>
 <p>The memory is validated against SXS:BBH_ExtCCE:0001 on one binary at the worldtube r = 30; at r = 50 the energy-flux
 memory misses its pass mark narrowly (see
@@ -137,7 +153,7 @@ the peak of |N₂₂| (each the mean over [+70, +80] M minus the mean over [−5
 <tbody>
 <tr><td><code>memory.dh20</code></td><td>Δh₂₀, the memory in the strain</td></tr>
 <tr><td><code>memory.d_int_news20</code></td><td>Δ∫N₂₀ du: equal to Δh₂₀ if strain and news are consistent (N = ∂_u h mode by mode)</td></tr>
-<tr><td><code>memory.d_je20</code></td><td>ΔJ_E,₂₀, the balance law’s prediction from the news of every mode</td></tr>
+<tr><td><code>memory.d_je20</code></td><td>ΔJ_E,₂₀, the balance law’s prediction from the news of every mode written (<code>--l-out</code>); on R1 the noise in l &gt; 4 lowers it by 2 to 4 %</td></tr>
 <tr><td><code>memory.strain_against_news</code></td><td>(Δh₂₀ − Δ∫N₂₀ du)/Δh₂₀</td></tr>
 <tr><td><code>memory.balance_residual</code></td><td>(Δh₂₀ − ΔJ_E,₂₀)/ΔJ_E,₂₀</td></tr>
 <tr><td><code>memory.news_peak</code>, <code>memory.mass</code></td><td>the window’s origin and unit</td></tr>

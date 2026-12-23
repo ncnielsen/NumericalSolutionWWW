@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 14 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 14 of 29</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A black-hole simulation has four parts, and this chapter takes them in order: initial data that put the
 black holes on the grid, an evolution with a gauge that copes with them, mesh refinement so the grid is fine
@@ -63,7 +63,7 @@ so the data do not depend on the boxes’ sizes.</li>
 <pre><code class="language-rust no_run">use numerical_relativity::initial_data::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
 use numerical_relativity::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
 
-let (n, h) = (97, 1.0 / 6.0);
+let (n, h) = (97, 1.0 / 10.0); // 10 cells per mass
 let p = vec![BowenYork { mass: 1.0, position: staggered([0.0; 3], h), momentum: [0.0; 3], spin: [0.0, 0.0, 0.2] }];
 let data = BowenYorkData::solve(p, n, h, 1e-12)?;
 let mut g = Z4cGrid::new(n, h, Z4cBoundary::Sommerfeld);
@@ -124,6 +124,10 @@ moving-puncture gauge:</p>
 </ul>
 <p>The conformal factor χ = ψ⁻⁴ vanishes at a puncture, so the right-hand side uses
 max(χ, <code>CHI_FLOOR</code> = 10⁻⁶), which leaves everything above that unchanged.</p>
+<p><strong>Resolution.</strong> Give each hole at least 10 cells of the finest spacing per mass (mass ÷ spacing; for a binary, each hole’s own mass). A hole with fewer can start to move by itself,
+without a warning: in our tests spinning holes at rest with 10 cells drift by 0.01 to 0.02 to t = 100, with 8 by 0.18,
+and with 5.7 or fewer they run away. Take more for long runs. The cure is more cells, not less dissipation; more dissipation makes it worse. Look at the <code>track</code> of a hole that should be at rest
+(<a href="validation.html#cells-per-mass">Validation</a>). Put a single hole at the middle of the grid: one off the centre <a href="validation.html#off-centre-hole">moves towards it</a>.</p>
 <p><strong>Dissipation.</strong> Every evolved variable gets sixth-order Kreiss–Oliger dissipation of strength σ₀ (<code>[evolution] dissipation</code>, 0.1 by default). As an option, <code>[evolution] dissipation_shift_weight = "8/3"</code> weights it by the
 shift, σᵢ = σ₀ + c_p |βⁱ| along each axis xⁱ (arXiv:2612.25040, Eq. 45, per direction as its Sec. V.5.3 says for
 three dimensions), which adds dissipation where the shift is large, around the horizon, and leaves the far zone,
@@ -164,10 +168,10 @@ they overlap.</li>
 <pre><code class="language-rust no_run">use numerical_relativity::mesh::refinement::{nested_cubes, Refined};
 use numerical_relativity::initial_data::punctures::{brill_lindquist, InitialLapse, Puncture};
 
-let mut r = Refined::new(nested_cubes(49, 0.5, 3)); // h = 0.5, 0.25, 0.125
-r.fill_from_adm(brill_lindquist(vec![Puncture { mass: 1.0, position: [0.0625; 3] }], InitialLapse::PreCollapsed));
-for _ in 0..320 {
-    r.step(0.125, &amp;Default::default(), 0.1); // coarse dt; finer levels take 2^l steps
+let mut r = Refined::new(nested_cubes(61, 0.4, 3)); // h = 0.4, 0.2, 0.1: 10 cells per mass
+r.fill_from_adm(brill_lindquist(vec![Puncture { mass: 1.0, position: [0.05; 3] }], InitialLapse::PreCollapsed));
+for _ in 0..400 {
+    r.step(0.1, &amp;Default::default(), 0.1); // coarse dt; finer levels take 2^l steps
 }
 </code></pre>
 <p>How well does it work? A pulse crossing a refinement interface agrees with a uniform fine grid, converging
@@ -238,7 +242,7 @@ collision on the GPU (<code>benchmarks/runs/black_holes/head_on_gpu.toml</code>)
 found from t = 6.0 (M_irr 0.956) at every output to t = 20, settling at 0.9987.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <p>Two examples put all of this together:</p>
-<pre><code class="language-sh">cargo run --release -p numerical-relativity --example schwarzschild_refined -- 49 0.5 3 40 2
+<pre><code class="language-sh">cargo run --release -p numerical-relativity --example schwarzschild_refined -- 61 0.4 3 40 2
 cargo run --release -p numerical-relativity --example head_on -- 65 0.5 4 2.0 60 1 10
 </code></pre>
 <ul>
@@ -248,10 +252,10 @@ the horizon, and the horizon mass and radius.</li>
 individual and common horizons (each on the finest level that holds it), and extracts Ψ₄ and the
 radiated energy.</li>
 </ul>
-<p>Here’s what <code>head_on</code> gives with separation 2, n = 65, 4 levels, to t = 60. The common horizon appears at
+<p>Here’s what <code>head_on</code> gives with separation 2, n = 65, 4 levels, to t = 60 (8 cells per mass of each hole, fewer than the 10 we advise; the pair’s centre stays within 3 × 10⁻⁵ to t = 20). The common horizon appears at
 t ≈ 6 and settles to an irreducible mass of 0.9987 by t ≈ 15. Ψ₄₂₀ peaks about 10M after the start at the
 extraction radius 10, and the radiated energy is 9.1 × 10⁻⁴ M at that radius; but R = 10 is too close to the
-holes. Extrapolated to infinity from several radii the energy is 5.6–5.9 × 10⁻⁴ M
+holes, and this near value is too large by about half from the <a href="validation.html#psi4-finite-radius">length of the angular vectors</a> alone. Extrapolated to infinity from several radii the energy is 5.6–5.9 × 10⁻⁴ M
 (<code>benchmarks/results/black_holes/head_on_waves.md</code>), so 1 − E_rad = 0.9994 against the horizon’s 0.9987. The
 published 5.56 × 10⁻⁴ M (Sperhake et al. 2011) is close, but the runs start differently (a close start carries
 spurious initial radiation and less infall), so that comparison is a plausibility check, not a validation. One thing to be aware of: after

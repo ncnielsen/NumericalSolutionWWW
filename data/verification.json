@@ -154,16 +154,16 @@
     },
     {
      "since": "0.2",
-     "title": "Head-on collision",
+     "title": "Head-on collision: judgement still running",
      "piece": "blackholes",
-     "result": "Two equal black holes from rest. The common horizon appears at t = 6M and settles to an irreducible mass of 0.9987. The radiated energy, extrapolated to infinity, is 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M, which gives 1 &minus; E<sub>rad</sub> = 0.9994.",
-     "expected": "5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation (Anninos et al. 1995). Close, but a plausibility check rather than a validation, because the starts differ.",
-     "verdict": "plausibility",
-     "mark": "none: the starts differ",
-     "paper": "Anninos et al. 1995",
-     "quantity": "Radiated energy of a head-on collision",
-     "fixed": "not on record",
-     "outcome": "5.6&ndash;5.9&times;10<sup>&minus;4</sup> M against 5.56&times;10<sup>&minus;4</sup> M"
+     "result": "The comparison with a published run from the same start, two equal black holes at rest 12.74M apart, is <strong>still running and not judged</strong>. An older run from 2M apart is a plausibility check only and does not count as passed: its common horizon appears at t = 6M, settles to an irreducible mass of 0.9987, and the radiated energy, extrapolated to infinity, is 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M (the published 5.56&times;10<sup>&minus;4</sup> M belongs to a larger separation). <a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md\">Marks, runs and numbers</a>.",
+     "expected": "<a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a>, Table I, for a separation of 12.74M: radiated energy 5.39&times;10<sup>&minus;4</sup> M",
+     "verdict": "under way",
+     "mark": "within 3&nbsp;%, fixed before the runs",
+     "paper": "<a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a>",
+     "quantity": "Radiated energy of a head-on collision from 12.74M apart",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
+     "outcome": "Not judged yet: two runs under way"
     },
     {
      "since": "0.5",
@@ -187,14 +187,14 @@
      "since": "0.6",
      "title": "An orbiting binary",
      "piece": "blackholes",
-     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. The final black hole&rsquo;s mass is {{binary_mass}} and its spin {{binary_spin}}, converging. Its &Psi;<sub>4</sub> agrees with the catalogue&rsquo;s to a mismatch of {{binary_mismatch}} at the finest resolution. The mass balance closes to 0.1%. The merger time agrees with the paper to {{binary_merger_agreement}} when both are measured at the same radius (r = 30; the paper&rsquo;s text gives the radius as 40, but its figures show 30). See <a href=\"verification/orbiting-binary/results.html\">The orbiting binary</a>.",
-     "expected": "Mass {{binary_mass_sxs}} and spin {{binary_spin_sxs}} and the waveform of the catalogue simulation SXS:BBH:1132; the paper&rsquo;s merger time",
-     "verdict": "tested",
-     "mark": "no pass mark fixed before the runs",
+     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. <strong>Against the catalogue, at the finest resolution:</strong> the final black hole&rsquo;s mass 0.95128, its spin 0.68751, and the &Psi;<sub>4</sub> mismatch {{binary_mismatch}}: all three inside their marks. <strong>Against the paper:</strong> the peak of &Psi;<sub>4</sub> at r = 30 comes at 200.71M, inside its mark narrowly, and the final hole&rsquo;s angular momentum is 0.6347, inside. The caveats: the mark for the mismatch was made for waves weighted by a detector&rsquo;s noise and is close to our value; the time lies outside the paper&rsquo;s smaller error bar (&plusmn;&nbsp;0.2M) for its extrapolated time; and our three resolutions (200.72, 200.33, 200.71) show no trend. See <a href=\"verification/orbiting-binary/results.html\">The orbiting binary</a>.",
+     "expected": "SXS:BBH:1132: mass 0.95161 &plusmn; 0.0007, spin 0.68643 &plusmn; 1&nbsp;%, mismatch at most 10<sup>&minus;3</sup>. Br&uuml;gmann et al. 2008, Fig. 7: peak at 201.06 &plusmn; 0.42M, angular momentum 0.634 &plusmn; 1&nbsp;%",
+     "verdict": "pass",
+     "mark": "five marks, fixed before this judgement; the results were known",
      "paper": "Br&uuml;gmann et al. 2008; SXS:BBH:1132",
-     "quantity": "The R1 binary: final mass and spin, merger time, &Psi;<sub>4</sub>",
-     "fixed": "not on record",
-     "outcome": "Mass {{binary_mass}} against {{binary_mass_sxs}}, spin {{binary_spin}} against {{binary_spin_sxs}}; merger time within {{binary_merger_agreement}}; mismatch {{binary_mismatch}}"
+     "quantity": "The R1 binary: final mass, spin and angular momentum, merger time, &Psi;<sub>4</sub>",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026 (the runs are older)",
+     "outcome": "Mass 0.95128, spin 0.68751, mismatch {{binary_mismatch}}; peak at 200.71M, angular momentum 0.6347"
     },
     {
      "since": "0.6",
@@ -243,19 +243,27 @@
      "since": "0.3",
      "title": "Shock tube",
      "piece": "fluid",
-     "result": "The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller: shell velocity 0.719 on a coarse grid. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>.",
-     "expected": "The exact solution: 0.7139903",
-     "verdict": "tested",
-     "mark": "against the exact solution; no pass mark for this value"
+     "result": "The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller with 400 zones: behind the shock the velocity is 0.71394 (&minus;0.007&nbsp;%), the pressure +0.05&nbsp;%, the shell&rsquo;s density +0.7&nbsp;%, and the contact is 7 zones wide. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>.",
+     "expected": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>, Table 7 and the exact solution (velocity 0.7139903)",
+     "verdict": "pass",
+     "mark": "velocity and pressure within 0.1&nbsp;%, density within 5&nbsp;%, contact at most 14 zones; asserted in a test",
+     "paper": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>",
+     "quantity": "Relativistic shock tube: velocity, pressure, density, width of the contact",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
+     "outcome": "&minus;0.007&nbsp;%, +0.05&nbsp;%, +0.7&nbsp;%, 7 zones"
     },
     {
      "since": "0.3",
-     "title": "A star in equilibrium",
+     "title": "A star in equilibrium: failed",
      "piece": "fluid",
-     "result": "With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>. Coupled to Einstein&rsquo;s equations, its drift to t = 20 falls from 3.2% to 1.8% and 1.24% as the grid is refined: below first order, because the star&rsquo;s surface limits it.",
-     "expected": "A star at rest",
-     "verdict": "tested",
-     "mark": "no pass mark fixed; the drift shrinks as the grid is refined"
+     "result": "With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>. <strong>Coupled to Einstein&rsquo;s equations the star misses its marks, in two judgements.</strong> First, in a box 12 wide on each side of the centre, all three: the central density changes by 1.82&nbsp;% by t = 20, by 9.5&nbsp;% in 4.9&nbsp;ms, and by 2.1&nbsp;% on average late in the run. Second, in a box twice as wide: 0.13&nbsp;%, inside; 4.3&nbsp;% and 3.1&nbsp;%, both outside. The near boundary caused the early part; a slow drift remains, with <a href=\"verification/neutron-stars.html#star-at-rest\">two likely causes</a>.",
+     "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>, Fig. 3: at most 0.41&nbsp;% to t = 20, 3.0&nbsp;% to 4.9&nbsp;ms and 0.77&nbsp;% on average",
+     "verdict": "fail",
+     "mark": "three marks, fixed before the first judgement and unchanged for the second; the older results were known",
+     "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>",
+     "quantity": "A star at rest: change of its central density",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
+     "outcome": "First 1.82, 9.5 and 2.1&nbsp;%; second, in a larger box, 0.13, 4.3 and 3.1&nbsp;% (0.41, 3.0 and 0.77 allowed)"
     },
     {
      "since": "0.3",
@@ -270,7 +278,7 @@
      "since": "0.4",
      "title": "On the GPU",
      "piece": "fluid",
-     "result": "The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit), on an NVIDIA card with the current version; on an AMD card a star on one grid only, with the basic tests of December 2026.",
+     "result": "The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit), on an NVIDIA card with the current version; on AMD cards a star on one grid only, with the basic tests of December 2026; today&rsquo;s code compiles for them and has not yet run on one.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
@@ -286,29 +294,29 @@
     },
     {
      "since": "0.8",
-     "title": "An unstable star: collapse or migration",
+     "title": "An unstable star: the collapse passes, the migration fails",
      "piece": "fluid",
-     "result": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. The knife-edge lies between an inward push of 0.003 and 0.006&middot;r/R at this resolution. See <a href=\"verification/unstable-star-collapse/\">The unstable star</a>.",
-     "expected": "Both outcomes, as in Font et al. 2002 and Baiotti et al. 2005",
-     "verdict": "plausibility",
-     "mark": "both outcomes, as published; no pass mark fixed before the runs",
-     "paper": "Font et al. 2002; Baiotti et al. 2005",
+     "result": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. <strong>The collapse meets both of its marks:</strong> the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s, the rest mass is kept to 0.001&nbsp;%. <strong>The migration misses six of seven:</strong> the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart, and their heights are 0.32, 0.20, 0.17 and 0.16 of the initial density. The star bounces too weakly. 11&nbsp;% of its mass leaves through the boundary; published codes lose between 1&ndash;2&nbsp;% and about 10&nbsp;%, so that loss alone is no sign of a fault. The cause of the low maxima is not known; a second judgement, on nested grids, is not finished. See <a href=\"verification/unstable-star-collapse/\">The unstable star</a>.",
+     "expected": "Font et al. 2002, Fig. 9, and <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>, Fig. 5: intervals 0.84, 0.76, 0.75 &plusmn; 0.035&nbsp;ms, heights 0.42, 0.31, 0.26, 0.23 &plusmn; 0.03; the horizon&rsquo;s mass within 1.7&nbsp;% of the star&rsquo;s, the rest mass within 0.05&nbsp;%",
+     "verdict": "fail",
+     "mark": "nine marks, fixed before this judgement; the older results were known",
+     "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>",
      "quantity": "An unstable star: collapse or migration",
-     "fixed": "not on record",
-     "outcome": "Both outcomes; the horizon&rsquo;s mass 0.6&nbsp;% above the star&rsquo;s at one resolution"
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
+     "outcome": "Collapse: both marks met. Migration: six of seven missed, the maxima a quarter to a third too low"
     },
     {
      "since": "0.9",
-     "title": "A binary neutron-star merger",
+     "title": "A binary neutron-star merger: failed",
      "piece": "fluid",
-     "result": "Two equal stars of 1.515 solar masses (polytrope, &Gamma; = 2) at three resolutions (finest spacing 554, 369 and 277 m). Merger time 8.01, 8.08 and 7.92 ms; frequency at the merger 1.309, 1.311 and 1.338 kHz; peak strain amplitude R|h<sub>22</sub>|/M 0.230&ndash;0.233. The merger time lies within 0.1&ndash;0.2 ms of the published runs (finest: 0.12 ms from GR-Athena++&rsquo;s continuum estimate, 0.10 ms from BAM). <strong>The three resolutions do not converge</strong>, nor do the collapse times, so no collapse time is claimed. See <a href=\"verification/neutron-stars.html#merger\">A binary neutron-star merger</a>.",
-     "expected": "Cook et al. 2023 (GR-Athena++, N = 64 / 96 / 128): 7.28 / 7.64 / 7.73 ms, continuum estimate 7.80 ms; BAM 7.83 ms; about 1.34 kHz; amplitude 0.221&ndash;0.236",
-     "verdict": "tested",
-     "mark": "no pass mark fixed before the runs",
-     "paper": "<a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>; <a href=\"https://arxiv.org/abs/1311.4443\">Bernuzzi et al. 2014</a>",
+     "result": "Two equal stars of 1.515 solar masses (polytrope, &Gamma; = 2) at three resolutions (finest spacing 554, 369 and 277 m). <strong>Three of four marks are missed:</strong> the merger comes at 7.92&nbsp;ms at the finest resolution, the frequency is 1309&nbsp;Hz at the coarsest, and the times (8.01, 8.08 and 7.92&nbsp;ms) do not converge. The peak strain amplitude R|h<sub>22</sub>|/M, 0.230&ndash;0.233, is inside; read at r = 400, it is about 1.5&nbsp;% too large (<a href=\"verification/waves.html#finite-radius\">why</a>) and stays inside when corrected. No collapse time is claimed, because those do not converge either. The cause is not known; the three runs differ in more than their spacing, and a consistent series is planned. See <a href=\"verification/neutron-stars.html#merger\">A binary neutron-star merger</a>.",
+     "expected": "Cook et al. 2023 (GR-Athena++): 7.80 &plusmn; 0.09&nbsp;ms at N = 128, 1340 &plusmn; 20&nbsp;Hz at N = 64, amplitude 0.221&ndash;0.236, times that converge",
+     "verdict": "fail",
+     "mark": "four marks, fixed before this judgement; the results were known",
+     "paper": "<a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>",
      "quantity": "A binary neutron-star merger: merger time, frequency, amplitude",
-     "fixed": "not on record",
-     "outcome": "Within 0.1&ndash;0.2 ms and 0.1&ndash;2&nbsp;%; three resolutions that do not converge; no collapse time yet"
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
+     "outcome": "7.92&nbsp;ms, 1309&nbsp;Hz, no convergence: missed; amplitude inside"
     },
     {
      "since": "0.10",
@@ -353,7 +361,7 @@
      "since": "0.10",
      "title": "A single magnetised star at rest: failed",
      "piece": "magnetic",
-     "result": "At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>. By the rule fixed before the runs this means &ldquo;suspect the code&rdquo;; the diagnosis made since finds two causes for most of the loss, an initial field not in balance with the star and numerical diffusion at the start, which does converge. With a lower cut-off of the initial field (0.04 of the largest pressure instead of 0.4) the loss is 6.5% and 7.1%: smaller, but it does not shrink with resolution either.",
+     "result": "At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>, and it stays failed. <strong>Shown since:</strong> the scheme&rsquo;s own loss converges; with a field 100 times weaker the same runs lose 11.3&nbsp;% and 1.7&nbsp;%, order 3.7. <strong>Likely:</strong> the rest is work that the field does on the star, which is not in balance with it. This clears neither moving stars nor a merger. See <a href=\"verification/neutron-stars.html#magnetised-star\">the diagnosis</a>.",
      "expected": "A loss that shrinks with resolution at an order of at least 1.5",
      "verdict": "fail",
      "mark": "order at least 1.5, fixed before the runs"
@@ -445,7 +453,7 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "harmonic",
-     "result": "Excised, boosted and refined runs: computationally equivalent (identical to the last bit). Not yet run on an AMD card.",
+     "result": "Excised, boosted and refined runs: computationally equivalent (identical to the last bit). For AMD cards the code compiles; it has not yet run on one.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
@@ -472,16 +480,16 @@
     },
     {
      "since": "0.12",
-     "title": "Two boson stars head-on: not compared with the paper yet",
+     "title": "Two boson stars head-on: half the published resolution, not the published test",
      "piece": "collision",
-     "result": "The comparison was <strong>not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. An earlier figure here, 64 GB, counted only the boxes before they merge. Steps at half that resolution (M/11.5), on our own card: with 0.12 the boxes did not follow the stars and the run failed (t = 158). With 0.13 the boxes follow them: the stars collide and collapse, and a horizon is there at t = 136 with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.08&nbsp;% until the collapse. That run stopped with non-finite values at t = 194, growing from inside the horizon, before the radiated energy could be measured. The cause is known in part: a grid-scale mode of the field, which the default dissipation (0.1) does not hold; with 0.5 it decays over the 20 units tested, but no run has yet got past the time of the stop.",
+     "result": "The published test is <strong>still not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. A step at half that resolution (M/11.5) runs through the merger since 0.14, with the dissipation raised from 0.1 to 0.5: a horizon from t = 112 on, with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.12&nbsp;% until t = 110; the radiated energy is 5.97, 5.97 and 5.66&times;10<sup>&minus;4</sup> M as recorded on spheres at r = 60, 90 and 120, below the published value. <strong>The values at 60 and 120 are too small</strong>, because their spheres lie 4 cells inside a box&rsquo;s face (<a href=\"docs/validation.html#spheres-near-a-face\">a fault of 0.14</a>); only the one at 90 is free of it, and the run is computed again for 0.15. By how much the energy is below is not safe to say: 0.14 reads waves at one radius with an error (<a href=\"verification/waves.html#finite-radius\">what is wrong</a>), and here, where the metric far away is not the usual one, it can act the other way. <strong>One coarse run, no error bar: a step, not a validation.</strong> With the default dissipation the run stopped at t = 194: a grid-scale mode of the field grew inside the horizon. <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md\">The run and its limits</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>, Fig. 6 (digitised before any run): radiated energy 6.280&times;10<sup>&minus;4</sup> M; mark 5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, and a horizon at the merger",
      "verdict": "not tested",
-     "mark": "5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, fixed before any run; for the step at M/11.5, the boson number within 1&nbsp;% until the merger and a horizon at the merger",
+     "mark": "5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, fixed before any run; for the step at M/11.5, the boson number within 1&nbsp;% until the merger and a horizon at the merger: both met",
      "paper": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
      "quantity": "Two boson stars head-on: radiated energy, the horizon at the merger",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/83bfcfc\"><code>83bfcfc</code></a>, 21 Dec 2026, completed in <a href=\"https://github.com/ncnielsen/roemer/commit/3266463\"><code>3266463</code></a>, 21 Dec 2026",
-     "outcome": "Not compared: the published resolution needs about 150 GB. The step at M/11.5: a horizon (irreducible mass 0.982 M), then a stop at t = 194"
+     "outcome": "Not judged: at M/11.5 a horizon from t = 112 and 5.97&times;10<sup>&minus;4</sup> M as recorded at r = 90, below the published value; the values at r = 60 and 120 are too small"
     },
     {
      "since": "0.13",
@@ -529,7 +537,7 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "sgb",
-     "result": "A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit). Not yet run on an AMD card.",
+     "result": "A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit). For AMD cards the code compiles; it has not yet run on one.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
@@ -580,7 +588,7 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "cosmology",
-     "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). Not yet run on an AMD card.",
+     "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). For AMD cards the code compiles; it has not yet run on one.",
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
@@ -612,12 +620,16 @@
     },
     {
      "since": "0.6",
-     "title": "Waveforms at infinity",
+     "title": "Waveforms extrapolated to infinity: failed",
      "piece": "psi4",
-     "result": "Every &Psi;<sub>4</sub> mode at several radii, extrapolated to infinity. The head-on collision radiates 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M.",
-     "expected": "5.56&times;10<sup>&minus;4</sup> M, published for a larger initial separation",
-     "verdict": "plausibility",
-     "mark": "none: the published run starts further apart"
+     "result": "The R1 binary&rsquo;s &Psi;<sub>4</sub> on spheres at r = 30 to 50M, extrapolated to infinity by <code>roemer waves</code>. The radiated energy is 0.0362 and 0.0371 (extrapolation of order 1 and 2), the angular momentum 0.2554 and 0.2367: <strong>only the last is inside its mark.</strong> The cause is the analysis, not the evolution: the spheres are too close, the records too sparse, and the initial burst is counted. The characteristic extraction of the same binary (M/32) gives the catalogue&rsquo;s energy. From spheres at r &le; 50M expect an error of about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum. Values at one radius have a further error (<a href=\"verification/waves.html#finite-radius\">details</a>).",
+     "expected": "Br&uuml;gmann et al. 2008, Sec. VI.B: energy 0.03506 &plusmn; 2&nbsp;%, angular momentum 0.232 &plusmn; 0.0063",
+     "verdict": "fail",
+     "mark": "both, at orders 1 and 2, fixed before this judgement; the results were known",
+     "paper": "Br&uuml;gmann et al. 2008",
+     "quantity": "The R1 binary&rsquo;s radiated energy and angular momentum, extrapolated to infinity",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
+     "outcome": "0.0362, 0.0371; 0.2554, 0.2367: one of four inside"
     },
     {
      "since": "0.12",
@@ -662,7 +674,7 @@
      "since": "0.13",
      "title": "Gravitational-wave memory: passed at r = 30 only",
      "piece": "memory",
-     "result": "On the same binary. <strong>r = 30 passes every mark:</strong> the energy-flux balance law closes to 4.7&nbsp;% (5&nbsp;% allowed), the energy-flux memory is 0.994 of the reference&rsquo;s, its growth 0.988. <strong>r = 50 misses one, narrowly:</strong> the energy-flux memory is 0.9497 of the reference&rsquo;s (0.95&ndash;1.05). By the plan one worldtube that passes every mark carries the claim. This is the second judgement, announced before it was made: in 0.12 each worldtube missed a mark (17.3&nbsp;% at r = 30, 0.9498 at r = 50). The marks are unchanged; the one change is a finer angular grid (l<sub>max</sub> 24 instead of 16), which removed the drift of the m = 0 modes. Claimed: the growth across merger and ringdown, the balance law, the energy-flux memory. Not claimed: the absolute value, the ordinary and the spin memory. See <a href=\"verification/waves.html#memory\">The memory</a>.",
+     "result": "On the same binary. <strong>r = 30 passes every mark:</strong> the energy-flux balance law closes to 4.7&nbsp;% (5&nbsp;% allowed), the energy-flux memory is 0.994 of the reference&rsquo;s, its growth 0.988. <strong>r = 50 misses one, narrowly:</strong> the energy-flux memory is 0.9497 of the reference&rsquo;s (0.95&ndash;1.05). By the plan one worldtube that passes every mark carries the claim. This is the second judgement, announced before it was made: in 0.12 each worldtube missed a mark (17.3&nbsp;% at r = 30, 0.9498 at r = 50). The marks are unchanged; the one change is a finer angular grid (l<sub>max</sub> 24 instead of 16), which removed the drift of the m = 0 modes. Claimed: the growth across merger and ringdown, the balance law, the energy-flux memory. Not claimed: the absolute value, the ordinary and the spin memory. Do not lean on how well the balance law closes: noise in the modes above l = 4 flatters it (<a href=\"verification/waves.html#modes\">which modes to trust</a>). See <a href=\"verification/waves.html#memory\">The memory</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/2011.01309\">Mitman et al. 2021</a>, against SXS:BBH_ExtCCE:0001: strain against news &le; 1&nbsp;%, balance law &le; 5&nbsp;%, memory 0.95&ndash;1.05, its growth 0.8&ndash;1.2",
      "verdict": "pass",
      "mark": "marks fixed before the code was written, unchanged; one worldtube must pass all of them (also fixed then): r = 30 does, r = 50 misses one",
@@ -784,22 +796,22 @@
    "key": "blackholes",
    "piece": "Black holes, horizons and mesh refinement",
    "page": "verification/black-holes.html",
-   "papers": "Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; Anninos et al. 1995 (head-on, a plausibility check)",
-   "comment": "The final black hole of the R1 binary agrees with the catalogue (mass {{binary_mass}} against {{binary_mass_sxs}}), and its merger time with the paper to {{binary_merger_agreement}}; no pass mark was fixed before these runs. The head-on collision is a plausibility check: the published run starts farther apart."
+   "papers": "Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; <a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a> (head-on, under way)",
+   "comment": "The R1 binary passes against the catalogue (final mass, spin and waveform) and against its paper (merger time, narrowly, and angular momentum), by marks fixed on 23 December 2026, after the runs. The head-on collision from the published separation is still running and not judged. A hole with fewer than 10 cells of the finest spacing per mass can start to drift by itself (<a href=\"verification/open-problems.html#coarse-hole\">details</a>)."
   },
   {
    "key": "fluid",
    "piece": "Perfect fluid and neutron stars",
    "page": "verification/neutron-stars.html",
-   "papers": "Font et al. 2002; Baiotti et al. 2005; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>; <a href=\"https://arxiv.org/abs/1311.4443\">Bernuzzi et al. 2014</a>",
-   "comment": "The exact-solution tests pass; the shock tube and the star in equilibrium are compared with their known answers without a pass mark. The unstable star collapses or migrates as published (a plausibility check). The merger agrees with the published runs to a few per cent, without a pass mark fixed beforehand, but our three resolutions do not converge."
+   "papers": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>; <a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>",
+   "comment": "Three comparisons fail by marks fixed on 23 December 2026, and until then were not called failed: a star in equilibrium drifts, an unstable star that expands bounces too weakly, and the binary merger misses its time and frequency and does not converge. The shock tube passes, and so does the unstable star&rsquo;s collapse; the exact-solution tests pass."
   },
   {
    "key": "magnetic",
    "piece": "Magnetic fields, nuclear tables and neutrinos",
    "page": "verification/neutron-stars.html#frontier",
    "papers": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>",
-   "comment": "The magnetised merger missed two of five criteria (merger time, magnetic energy), also in the rerun with the paper&rsquo;s peak field. A finer grid brings the time of the merger inside its mark but the number of orbits still misses narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its convergence mark. The exact magnetic wave, the nuclear tables and neutrino transport pass."
+   "comment": "The magnetised merger missed two of five criteria (merger time, magnetic energy), also in the rerun with the paper&rsquo;s peak field. A finer grid brings the time of the merger inside its mark but the number of orbits still misses narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its convergence mark; the scheme&rsquo;s own part of the loss does converge. The outer boundary makes a spurious magnetic field, a fault that is not yet repaired. The exact magnetic wave, the nuclear tables and neutrino transport pass."
   },
   {
    "key": "harmonic",
@@ -828,7 +840,7 @@
    "page": "verification/fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
    "since": "0.12",
-   "comment": "Not compared yet: the published resolution needs about 150 GB. At half that resolution the boxes now follow the stars, which collide and form a horizon; the run then stopped before the radiated energy could be measured."
+   "comment": "The published test is not made: its resolution needs about 150 GB. At half that resolution the stars merge and form a horizon, and the radiated energy comes out below the published value, by how much is not safe to say: one coarse run, two of whose three wave readings are too small, and not a validation. It is computed again for 0.15."
   },
   {
    "key": "superradiance",
@@ -856,8 +868,8 @@
    "key": "psi4",
    "piece": "Gravitational waves (&Psi;<sub>4</sub>)",
    "page": "verification/waves.html",
-   "papers": "Exact waves; the catalogue waveform SXS:BBH:1132",
-   "comment": "The binary&rsquo;s &Psi;<sub>4</sub> converges to the catalogue&rsquo;s: mismatch {{binary_mismatch}} at the finest resolution; no pass mark was fixed before these runs. The waveforms extrapolated to infinity are a plausibility check."
+   "papers": "Exact waves; Br&uuml;gmann et al. 2008; the catalogue waveform SXS:BBH:1132",
+   "comment": "The energy and angular momentum extrapolated to infinity from r &le; 50M fail three of four marks: the analysis is at fault, not the evolution. The exact waves pass, and the binary&rsquo;s &Psi;<sub>4</sub> passes against the catalogue (counted under black holes)."
   },
   {
    "key": "cce",
@@ -873,7 +885,7 @@
    "page": "verification/waves.html#memory",
    "papers": "<a href=\"https://arxiv.org/abs/2011.01309\">Mitman et al. 2021</a>",
    "since": "0.13",
-   "comment": "Passed at the worldtube r = 30 only; r = 50 misses one mark by 0.0003. The second judgement by unchanged marks, after one change (a finer angular grid): in 0.12 it failed at both worldtubes. One binary, one grid."
+   "comment": "Passed at the worldtube r = 30 only; r = 50 misses one mark by 0.0003. The second judgement by unchanged marks, after one change (a finer angular grid): in 0.12 it failed at both worldtubes. One binary, one grid. Noise in the modes above l = 4 flatters the balance law; the verdict is unchanged."
   },
   {
    "key": "hyperboloidal",
