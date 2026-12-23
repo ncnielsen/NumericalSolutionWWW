@@ -1,0 +1,336 @@
+The AMD wording for the case that every GPU test has passed on the Radeon RX 9070 XT with 0.14. Not published with the site.
+In this folder's repository, before the release's build:
+  1. in the code repository, release_0.14_amd_passed.patch first (it also changes scaling_matrix.json), and then
+     notes/release-0.14/fix_scaling_matrix.py on that file;
+  2. git apply notes/release-0.14/amd_passed.patch
+  3. fill in every TO FILL: the number of tests (data/*.json, get-started.html, scalability/gpus.html,
+     verification/computational-equivalence.html) and the day (data/measurements.json);
+  4. ./deploy.sh --dry-run: it lists what is left, and an upload is refused until nothing is.
+If only a part has passed, do not apply it: say which tests passed and which failed.
+
+diff --git a/about.html b/about.html
+index e9b0ebe..df78549 100644
+--- a/about.html
++++ b/about.html
+@@ -54,7 +54,7 @@
+ <div class="cards two">
+ 	<div class="card"><h3>1. The mathematics of curved spacetime</h3><p>Einstein&rsquo;s equations, written in tensor calculus, turned into a form a computer can solve: the 3+1 split of spacetime into space and time, the formulations Z4c, CCZ4, Z4cc and BSSN, and the curvature computed component by component, checked against exact solutions. Part of the core crate, <a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a>.</p></div>
+ 	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>Evolution of Einstein&rsquo;s equations with matter: black holes, neutron stars and fields, mesh refinement, horizons and gravitational waves. Released as <a href="software.html">Roemer</a>, the crates <code>numerical-relativity</code>; what comes next is on the <a href="roadmap.html">roadmap</a>.</p></div>
+-	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA card (the code compiles for AMD cards, but 0.14 has not run on one), with RAM expansion for grids larger than its memory, and <code>roemer cluster</code> spreads independent runs over the machines at hand. Next: <a href="scalability.html#levels">domain decomposition</a>, one run over many GPUs.</p></div>
++	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, with RAM expansion for grids larger than its memory, and <code>roemer cluster</code> spreads independent runs over the machines at hand. Next: <a href="scalability.html#levels">domain decomposition</a>, one run over many GPUs.</p></div>
+ </div>
+ 
+@@ -80,7 +80,7 @@
+ 			<tr><td><strong>GNU/Linux</strong> (Debian family)</td><td>Full control of the operating system, without binding ourselves to commercial or political interests.</td><td>GPL (kernel GPLv2, GNU tools GPLv3), Debian Free Software Guidelines</td></tr>
+ 			<tr><td><strong>Rust</strong></td><td>High performance with abstractions at little cost, memory safety through the borrow checker, and good support for a functional style that suits scientific computing.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
+ 			<tr><td><strong>Enzyme</strong> and <strong>LLVM</strong></td><td>Automatic differentiation of compiled code at full speed, in the first generation of the code (now archived; Roemer itself no longer uses it).</td><td>Apache 2.0 with LLVM exception</td></tr>
+-			<tr><td><strong>ROCm / HIP</strong> (AMD) and <strong>CUDA</strong> (NVIDIA)</td><td>The GPU backends: the same kernels for AMD and NVIDIA cards (Roemer 0.14 has not yet run on an AMD card). ROCm is open source; CUDA is not, but most graphics cards people own are NVIDIA, and the software only needs its driver and run-time compiler.</td><td>ROCm: MIT and others; CUDA: NVIDIA&rsquo;s licence</td></tr>
++			<tr><td><strong>ROCm / HIP</strong> (AMD) and <strong>CUDA</strong> (NVIDIA)</td><td>The GPU backends: the same kernels for AMD and NVIDIA cards. ROCm is open source; CUDA is not, but most graphics cards people own are NVIDIA, and the software only needs its driver and run-time compiler.</td><td>ROCm: MIT and others; CUDA: NVIDIA&rsquo;s licence</td></tr>
+ 			<tr><td><strong>Our own code</strong></td><td>Tensor library, solvers and simulation, developed in the open on <a href="https://github.com/ncnielsen/roemer">GitHub</a>.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
+ 		</tbody>
+ 	</table>
+diff --git a/build/build.py b/build/build.py
+index b2454f0..3264a84 100644
+--- a/build/build.py
++++ b/build/build.py
+@@ -235,9 +235,8 @@ def devices():
+                      + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
+            + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
+            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
+-           '<li><strong>Basic tests passed, 0.14 not yet run (AMD cards):</strong> three models, last run on 12 and 13 December 2026. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Another compiler builds it, so nothing is assumed about what has been added since. Stars on refined grids, magnetic fields, neutrinos, boson and Proca stars, '
+-           'generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology have never run on an AMD card. A new run is '
+-           '<a href="roadmap.html#scale-a1">planned for 0.14.1</a>.</li>\n</ul>\n</div>']
++           '<li><strong>Basic tests passed (the other AMD cards):</strong> two models, last run on 12 and 13 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
++           'so run the tests on your card first.</li>\n</ul>\n</div>']
+     body = ""
+     for key, title in cats:
+         rs = sorted((d for d in rows if d.get("category") == key), key=lambda d: d.get("z4c_ns", 1e9))  # the tested ones first, fastest first
+@@ -249,7 +248,7 @@ def devices():
+                 c = cards[d["devices"]]
+                 x, t = c["x"], c["x"]["tested"]
+                 status = (f'<span class="pill done">Tested with {t["code"].replace("Roemer ", "")}</span>' if t.get("current") else
+-                          '<span class="pill wip">Basic tests passed, 0.14 not yet run</span>' if d["vendor"] == "AMD" else
++                          '<span class="pill wip">Basic tests passed</span>' if d["vendor"] == "AMD" else
+                           '<span class="pill wip">Basic tests passed, expected to work</span>')
+                 version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;golden runs" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
+                 note = c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else ""
+@@ -805,8 +804,8 @@ def scaling_table(m):
+               f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
+     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
+             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
+-            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on NVIDIA cards. The code compiles for AMD cards, but Roemer 0.14 has not run on one: they last ran '
+-            'the basic tests of 12 and 13 December 2026. Planned: <a href="roadmap.html#scale-a1">0.14.1</a>.</p>')
++            '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on an NVIDIA RTX 4090 and on a Radeon RX 9070 XT. '
++            'Tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s.</p>')
+ 
+ 
+ def scaling_roadmap(m):
+diff --git a/data/capabilities.json b/data/capabilities.json
+index 79eb8dd..3910c4e 100644
+--- a/data/capabilities.json
++++ b/data/capabilities.json
+@@ -74,12 +74,12 @@
+  {
+   "area": "GPUs",
+   "since": "NVIDIA 0.1; AMD 0.3",
+-  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP): <a href=\"scalability.html#levels\">hardware acceleration</a>, with RAM expansion for some computations when the grid is larger than the card&rsquo;s memory; every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). The code compiles for AMD cards, but Roemer 0.14 has not run on one: they last ran the tests with the code of 13 December 2026 (<a href=\"docs/validation.html#amd-cards\">what that leaves out</a>). Planned: 0.14.1. What the GPU cannot compute correctly is refused by name (since 0.14).",
+-  "next": "A run of all tests on an AMD card (0.14.1). Domain decomposition: one run over many GPUs (from 0.15).",
+-  "short": "The whole evolution on one NVIDIA card (the code compiles for AMD cards, 0.14 not yet run on one), computationally equivalent to the processor (identical to the last bit); RAM expansion for larger grids",
++  "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP): <a href=\"scalability.html#levels\">hardware acceleration</a>, with RAM expansion for some computations when the grid is larger than the card&rsquo;s memory; every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. Other AMD cards are not tested with this version. What the GPU cannot compute correctly is refused by name (since 0.14).",
++  "next": "Domain decomposition: one run over many GPUs (from 0.15).",
++  "short": "The whole evolution on one NVIDIA or AMD card, computationally equivalent to the processor (identical to the last bit); RAM expansion for larger grids",
+   "card": {
+    "title": "NVIDIA and AMD graphics cards",
+-   "text": "Hardware acceleration: the whole evolution on one card, with RAM expansion for grids larger than its memory. Every result computationally equivalent to the processor&rsquo;s (identical to the last bit); {{gpu_models_tested}} models tested, all but one with the basic tests of December 2026 only. The code compiles for AMD cards, but 0.14 has not run on one. <a href=\"verification.html\">Verification &rarr;</a>"
++   "text": "Hardware acceleration: the whole evolution on one card, with RAM expansion for grids larger than its memory. Every result computationally equivalent to the processor&rsquo;s (identical to the last bit); {{gpu_models_tested}} models tested, two of them with the whole suite of 0.14 (RTX 4090, Radeon RX 9070 XT), the others with the basic tests of December 2026. <a href=\"verification.html\">Verification &rarr;</a>"
+   }
+  },
+  {
+diff --git a/data/measurements.json b/data/measurements.json
+index f7c1a00..0cc5fdd 100644
+--- a/data/measurements.json
++++ b/data/measurements.json
+@@ -317,8 +317,10 @@
+    "gp2_ns": 0.7,
+    "source": "benchmarks/results/gpu_devices/rx9070xt_20261212.txt",
+    "tested": {
+-    "code": "between 0.2 and 0.3",
+-    "tests": 13
++    "code": "0.14.0",
++    "tests": "TO FILL",
++    "date": "TO FILL Dec 2026",
++    "current": true
+    }
+   },
+   "GeForce RTX 4090": {
+diff --git a/data/news.json b/data/news.json
+index 19913f0..ac7846d 100644
+--- a/data/news.json
++++ b/data/news.json
+@@ -279,7 +279,7 @@
+   "when": "RELEASE-FILL-DAY December 2026 &mdash; software.",
+   "kind": "package",
+   "headline": "RELEASE-FILL-DAY December 2026, release 0.14: four comparisons with papers that we had not called failed now fail.",
+-  "summary": "Eight comparisons with papers had been judged without a pass mark fixed beforehand. Each now has marks from its paper, committed before the new judgement. <strong>Four fail:</strong> a star in equilibrium drifts too much, an unstable star that expands bounces too weakly, the binary neutron-star merger misses its time and its frequency and does not converge, and the waves extrapolated to infinity carry too much energy. <strong>Three pass:</strong> the black-hole binary against the catalogue and against its paper, and the shock tube. The eighth, the head-on collision of two black holes, is still running. <strong>Two errors on the GPU are repaired that gave wrong results without a message:</strong> a periodic grid outside cosmology was evolved with another boundary, and a matter model of your own with exactly six fields with Maxwell&rsquo;s equations. <strong>One fault is found and not repaired:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist. New: keys of a run file that would change nothing are refused by name; grids larger than the card&rsquo;s memory have one name, RAM expansion, and <code>roemer upgrade</code> rewrites the old key; two boson stars collide and merge at half the published resolution (a step, not the published test). The release&rsquo;s tests on an RTX 4090: the GPU suite RELEASE-FILL-GPU-PASSED of RELEASE-FILL-GPU-TESTS, the golden runs RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN, the integration test RELEASE-FILL-INTEGRATION of 37 quantities within tolerance (<a href=\"verification/release-test.html\">test record</a>). The code compiles for AMD cards, but 0.14 has not run on one. <a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14 &rarr;</a> <a href=\"verification/neutron-stars.html\">Neutron stars &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
++  "summary": "Eight comparisons with papers had been judged without a pass mark fixed beforehand. Each now has marks from its paper, committed before the new judgement. <strong>Four fail:</strong> a star in equilibrium drifts too much, an unstable star that expands bounces too weakly, the binary neutron-star merger misses its time and its frequency and does not converge, and the waves extrapolated to infinity carry too much energy. <strong>Three pass:</strong> the black-hole binary against the catalogue and against its paper, and the shock tube. The eighth, the head-on collision of two black holes, is still running. <strong>Two errors on the GPU are repaired that gave wrong results without a message:</strong> a periodic grid outside cosmology was evolved with another boundary, and a matter model of your own with exactly six fields with Maxwell&rsquo;s equations. <strong>One fault is found and not repaired:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist. New: keys of a run file that would change nothing are refused by name; grids larger than the card&rsquo;s memory have one name, RAM expansion, and <code>roemer upgrade</code> rewrites the old key; two boson stars collide and merge at half the published resolution (a step, not the published test). The release&rsquo;s tests on an RTX 4090: the GPU suite RELEASE-FILL-GPU-PASSED of RELEASE-FILL-GPU-TESTS, the golden runs RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN, the integration test RELEASE-FILL-INTEGRATION of 37 quantities within tolerance (<a href=\"verification/release-test.html\">test record</a>). AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. <a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14 &rarr;</a> <a href=\"verification/neutron-stars.html\">Neutron stars &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
+   "text": "Version 0.14 released: eight comparisons with papers judged again with marks fixed first. Four fail that had not been called failed, three pass and one is still running. Two silent errors on the GPU repaired; RAM expansion is the one name for grids larger than the card&rsquo;s memory (<a href=\"docs/validation.html#known-limitations\">known limitations</a>)."
+  }
+ ]
+\ No newline at end of file
+diff --git a/data/roadmap.json b/data/roadmap.json
+index 46644ea..4ef26f9 100644
+--- a/data/roadmap.json
++++ b/data/roadmap.json
+@@ -120,9 +120,9 @@
+  },
+  {
+   "step": "AMD GPUs",
+-  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Planned: <a href=\"roadmap.html#scale-a1\">0.14.1</a>.",
++  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux. Tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s.",
+   "pill": "done",
+-  "status": "Basic tests passed (Dec 2026); 0.14 not yet run",
++  "status": "Tested with 0.14 (RX 9070 XT)",
+   "versions": [
+    "0.3"
+   ]
+diff --git a/data/scaling_levels.json b/data/scaling_levels.json
+index 5bc71ea..135501a 100644
+--- a/data/scaling_levels.json
++++ b/data/scaling_levels.json
+@@ -31,7 +31,7 @@
+    "when": "Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 38 million points on a card with 24&nbsp;GB.",
+    "pill": "done",
+    "status": "Works today",
+-   "status_text": "On NVIDIA cards, tested with the current version. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Planned: <a href=\"roadmap.html#scale-a1\">0.14.1</a>.",
++   "status_text": "On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s.",
+    "figure": "The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster.",
+    "link": "scalability/gpus.html",
+    "link_text": "How it works, and the supported cards"
+diff --git a/data/verification.json b/data/verification.json
+index 097d34b..4da05d3 100644
+--- a/data/verification.json
++++ b/data/verification.json
+@@ -278,7 +278,7 @@
+      "since": "0.4",
+      "title": "On the GPU",
+      "piece": "fluid",
+-     "result": "The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit), on an NVIDIA card with the current version; on AMD cards a star on one grid only, with the basic tests of December 2026; today&rsquo;s code compiles for them and has not yet run on one.",
++     "result": "The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit), on an NVIDIA and on an AMD card (Radeon RX 9070 XT) with the current version.",
+      "expected": "The processor&rsquo;s results",
+      "verdict": "pass",
+      "mark": "computationally equivalent"
+@@ -453,7 +453,7 @@
+      "since": "0.11",
+      "title": "On the GPU",
+      "piece": "harmonic",
+-     "result": "Excised, boosted and refined runs: computationally equivalent (identical to the last bit). For AMD cards the code compiles; it has not yet run on one.",
++     "result": "Excised, boosted and refined runs: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).",
+      "expected": "The processor&rsquo;s results",
+      "verdict": "pass",
+      "mark": "computationally equivalent"
+@@ -537,7 +537,7 @@
+      "since": "0.11",
+      "title": "On the GPU",
+      "piece": "sgb",
+-     "result": "A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit). For AMD cards the code compiles; it has not yet run on one.",
++     "result": "A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).",
+      "expected": "The processor&rsquo;s results",
+      "verdict": "pass",
+      "mark": "computationally equivalent"
+@@ -588,7 +588,7 @@
+      "since": "0.11",
+      "title": "On the GPU",
+      "piece": "cosmology",
+-     "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). For AMD cards the code compiles; it has not yet run on one.",
++     "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).",
+      "expected": "The processor&rsquo;s results",
+      "verdict": "pass",
+      "mark": "computationally equivalent"
+diff --git a/data/versions.json b/data/versions.json
+index 182d860..c0dcac0 100644
+--- a/data/versions.json
++++ b/data/versions.json
+@@ -148,7 +148,7 @@
+   "theme": "Verification and repairs",
+   "status": "Released RELEASE-FILL-DAY Dec 2026",
+   "ids": "",
+-  "adds": "Eight comparisons with papers that had been judged without a pass mark fixed beforehand got marks from the papers themselves, committed before the new judgement. <strong>Four fail that were not called failed before:</strong> a star in equilibrium, the migration of an unstable star, the binary neutron-star merger, and the waves extrapolated to infinity. Three pass: the black-hole binary against the catalogue and against its paper, and the shock tube. The head-on collision is still running. The diagnosis of the magnetised star at rest: its check stays failed, but the scheme&rsquo;s own loss of field converges. Two boson stars collide at half the published resolution and the run goes through the merger. Two errors on the GPU that gave wrong results without a message are repaired: a periodic grid outside cosmology, and a matter model of your own with six fields. Keys of a run file that would change nothing are refused by name. Grids larger than the card&rsquo;s memory have one name everywhere, RAM expansion. The ghost cells and bands of refined boxes are computed faster: a binary&rsquo;s time step is 1.36 times quicker on an RTX 4090. <strong>Breaking:</strong> the key <code>out_of_core</code> is now <code>ram_expansion</code> (<code>roemer upgrade</code> rewrites it), and files with refused keys must drop them. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Planned: <a href=\"roadmap.html#scale-a1\">0.14.1</a>. (<a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14</a>)",
++  "adds": "Eight comparisons with papers that had been judged without a pass mark fixed beforehand got marks from the papers themselves, committed before the new judgement. <strong>Four fail that were not called failed before:</strong> a star in equilibrium, the migration of an unstable star, the binary neutron-star merger, and the waves extrapolated to infinity. Three pass: the black-hole binary against the catalogue and against its paper, and the shock tube. The head-on collision is still running. The diagnosis of the magnetised star at rest: its check stays failed, but the scheme&rsquo;s own loss of field converges. Two boson stars collide at half the published resolution and the run goes through the merger. Two errors on the GPU that gave wrong results without a message are repaired: a periodic grid outside cosmology, and a matter model of your own with six fields. Keys of a run file that would change nothing are refused by name. Grids larger than the card&rsquo;s memory have one name everywhere, RAM expansion. The ghost cells and bands of refined boxes are computed faster: a binary&rsquo;s time step is 1.36 times quicker on an RTX 4090. <strong>Breaking:</strong> the key <code>out_of_core</code> is now <code>ram_expansion</code> (<code>roemer upgrade</code> rewrites it), and files with refused keys must drop them. Tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. (<a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14</a>)",
+   "evidence": "The eight comparisons (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md\">marks and judgement</a>): SXS:BBH:1132 and Br&uuml;gmann et al. 2008 (<a href=\"verification/black-holes.html#orbiting-binary\">passed</a>), Mart&iacute; &amp; M&uuml;ller (passed); Font et al. 2002, Thierfelder et al. 2011 and Cook et al. 2023 (<a href=\"verification/neutron-stars.html\">failed</a>), the extrapolated waves of Br&uuml;gmann et al. 2008 (<a href=\"verification/waves.html\">failed</a>); Sperhake et al. 2011 (still running). Two boson stars head-on against <a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>: a step at half the published resolution (<a href=\"verification/fundamental-fields.html\">not the published test</a>)."
+  },
+  {
+diff --git a/get-started.html b/get-started.html
+index ac4da35..379877e 100644
+--- a/get-started.html
++++ b/get-started.html
+@@ -56,7 +56,7 @@
+ <ul>
+ <li><strong>Rust</strong>, stable, 1.88 or newer (<a href="https://rustup.rs">rustup.rs</a>). Everything runs on the processor of any machine.</li>
+ <li><strong>For an NVIDIA card:</strong> the NVIDIA driver and the NVRTC library (part of the CUDA toolkit, or the <code>cuda-nvrtc</code> package). No CUDA toolkit is needed to build: the kernels are compiled at run time for the card found.</li>
+-<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Planned: <a href="roadmap.html#scale-a1">0.14.1</a>. Run the tests on your card first (below).</li>
++<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list. Tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. On another card run the tests first (below).</li>
+ <li><strong>Memory:</strong> about 1 kB of GPU memory per grid point (half with the low-storage integrator); for a larger grid there is <a href="scalability/gpus.html#memory">RAM expansion</a>: the computer&rsquo;s main memory holds the grid, and parts of it move to the card in turn. <code>roemer check</code> estimates what a run file needs.</li>
+ </ul>
+ <p>Which cards are tested: <a href="scalability/gpus.html">supported GPUs</a>.</p>
+diff --git a/index.html b/index.html
+index 3ab089a..f2ee120 100644
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,7 @@
+ 	<meta charset="utf-8">
+ 	<meta name="viewport" content="width=device-width, initial-scale=1">
+ 	<title>Roemer: numerical relativity on hardware anyone can buy</title>
+-	<meta name="description" content="Roemer: open numerical-relativity software in Rust for black holes, neutron stars and gravitational waves, on processors and NVIDIA graphics cards (AMD: compiles, 0.14 not yet run), every GPU result computationally equivalent to the processor&rsquo;s. Published by Numerical Solution on crates.io and PyPI, with research on concrete questions about spacetime.">
++	<meta name="description" content="Roemer: open numerical-relativity software in Rust for black holes, neutron stars and gravitational waves, on processors and NVIDIA and AMD graphics cards, every GPU result computationally equivalent to the processor&rsquo;s. Published by Numerical Solution on crates.io and PyPI, with research on concrete questions about spacetime.">
+ 	<meta name="robots" content="index, follow">
+ 	<!-- gen:head -->
+ 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
+@@ -35,7 +35,7 @@
+ 		<div>
+ 			<div class="kicker">Open-source numerical relativity in Rust</div>
+ 			<div class="hero-title"><img src="img/roemer/roemer-mark.svg" alt="Roemer&rsquo;s mark: an R whose leg is a ray of light" width="64" height="64"><h1>Roemer: numerical relativity on hardware anyone can buy</h1></div>
+-			<p class="lead"><a href="software.html"><strong>Roemer</strong></a> is open-source software in Rust that solves Einstein&rsquo;s equations for black holes, neutron stars and gravitational waves, on an ordinary processor or on an NVIDIA graphics card; the code compiles for AMD cards, but Roemer 0.14 has not run on one. Such simulations have mostly needed supercomputers, which few people can use; Roemer brings them to hardware anyone can buy, with every GPU result checked for computational equivalence with the processor.</p>
++			<p class="lead"><a href="software.html"><strong>Roemer</strong></a> is open-source software in Rust that solves Einstein&rsquo;s equations for black holes, neutron stars and gravitational waves, on an ordinary processor or on an NVIDIA or AMD graphics card. Such simulations have mostly needed supercomputers, which few people can use; Roemer brings them to hardware anyone can buy, with every GPU result checked for computational equivalence with the processor.</p>
+ 			<div class="buttons">
+ 				<a class="btn btn-primary" href="get-started.html">Get started &rarr;</a>
+ 				<a class="btn btn-ghost" href="https://crates.io/crates/roemer">On crates.io</a>
+diff --git a/releases.html b/releases.html
+index c8039df..dc913ef 100644
+--- a/releases.html
++++ b/releases.html
+@@ -59,7 +59,7 @@
+ 
+ <h2 id="releases">Released</h2>
+ <p><strong>Release 0.14: four comparisons with papers that we had not called failed now fail.</strong> Eight comparisons had been judged without a pass mark fixed beforehand; each got marks from its paper, committed before the new judgement. A star in equilibrium, the migration of an unstable star, the binary neutron-star merger and the waves extrapolated to infinity fail. The black-hole binary, against the catalogue and against its paper, and the shock tube pass. The head-on collision is still running (<a href="verification.html">Verification</a>).</p>
+-<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
++<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
+ <p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>).</p>
+ <p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. A rerun with a corrected starting field failed the same two. On a finer grid (295 m) the merger comes at 18.03 ms, inside its mark, but after 6.65 orbits, where fewer than 6.5 are required: still failed, narrowly, and mostly the coarse grid&rsquo;s doing. Releases 0.11 to 0.14 change nothing here. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
+ <!-- gen:releases_all -->
+diff --git a/scalability/gpus.html b/scalability/gpus.html
+index ada9841..f437ef4 100644
+--- a/scalability/gpus.html
++++ b/scalability/gpus.html
+@@ -58,7 +58,7 @@
+ <li><strong>One GPU thread per grid point.</strong> Each kernel computes the right-hand side at its point and updates that point&rsquo;s state, in one pass through memory.</li>
+ <li><strong>Double precision</strong> throughout, as on the processor.</li>
+ <li><strong>No fast-math.</strong> The kernels are compiled at run time without fused multiply&ndash;add, so the card performs the same operations in the same order as the processor and gives results <a href="../verification/computational-equivalence.html">computationally equivalent</a> to the processor&rsquo;s: identical to the last bit.</li>
+-<li><strong>NVIDIA and AMD</strong> from the same kernel sources: CUDA and HIP. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Planned: <a href="../roadmap.html#scale-a1">0.14.1</a>.</li>
++<li><strong>NVIDIA and AMD</strong> from the same kernel sources: CUDA and HIP. Tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s.</li>
+ <li><strong>Refused, not wrong.</strong> A grid or a matter model that the card would treat wrongly is refused by name (since 0.14). Before that, a periodic grid outside cosmology and a matter model of your own with exactly six fields were evolved wrongly without a message (<a href="../verification/computational-equivalence.html#silent-errors">what was found</a>).</li>
+ <li><strong>No idle threads in the bands.</strong> The ghost cells and bands of a refined box start one thread per point of the band, not of the whole box (since 0.14). On an RTX 4090 the time step of a black-hole binary on seven boxes fell from 8.74&nbsp;s to 6.42&nbsp;s, 1.36 times quicker; of a magnetised star by 15&nbsp;%, of a hot star with neutrinos by 7&nbsp;%. The processor was busy with other work during the measurement (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_band_kernel.md">record</a>). Not measured on an AMD card.</li>
+ </ul>
+diff --git a/software.html b/software.html
+index 1dfe13c..396ed0b 100644
+--- a/software.html
++++ b/software.html
+@@ -4,7 +4,7 @@
+ 	<meta charset="utf-8">
+ 	<meta name="viewport" content="width=device-width, initial-scale=1">
+ 	<title>Software — Numerical Solution</title>
+-	<meta name="description" content="The numerical-relativity software: open software in Rust for black holes, neutron stars and gravitational waves on processors and NVIDIA graphics cards (AMD: compiles, 0.14 not yet run), verified to the last bit.">
++	<meta name="description" content="The numerical-relativity software: open software in Rust for black holes, neutron stars and gravitational waves on processors and NVIDIA and AMD graphics cards, verified to the last bit.">
+ 	<meta name="robots" content="index, follow">
+ 	<!-- gen:head -->
+ 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
+@@ -35,7 +35,7 @@
+ 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
+ 		<div class="kicker">The software</div>
+ 		<h1>Roemer</h1>
+-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on an NVIDIA graphics card. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.14.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
++		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Its crates are named <code>numerical-relativity</code>. Version <!-- gen:fact:version -->0.14.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
+ 	</div>
+ </section>
+ <nav class="page-tabs" aria-label="The software">
+@@ -56,7 +56,7 @@
+ <h2 id="strengths">What is different</h2>
+ <div class="cards three">
+ 	<div class="card"><h3>Computational equivalence</h3><p>Every GPU result is computationally equivalent to the processor&rsquo;s, identical to the last bit, and so is a resumed run to an uninterrupted one. Differences between runs are physics, not hardware or restarts.</p></div>
+-	<div class="card"><h3>Hardware anyone can buy</h3><p>A whole evolution runs on one consumer graphics card, with <a href="scalability.html#levels">RAM expansion</a> for larger grids; independent runs spread over the machines at hand.</p></div>
++	<div class="card"><h3>Hardware anyone can buy</h3><p>A whole evolution runs on one consumer graphics card, NVIDIA or AMD, with <a href="scalability.html#levels">RAM expansion</a> for larger grids; independent runs spread over the machines at hand.</p></div>
+ 	<div class="card"><h3>Open and reproducible</h3><p>MIT OR Apache-2.0, on crates.io; every result carries the code version and run file it came from, and the <a href="research.html">research projects</a> are published in full.</p></div>
+ </div>
+ 
+@@ -66,7 +66,7 @@
+ <thead><tr><th>Crate</th><th>Contents</th></tr></thead>
+ <tbody>
+ <tr><td><a href="https://crates.io/crates/numerical-relativity">numerical-relativity</a></td><td>The core: evolution, mesh refinement, black holes, fluids, cosmology, initial data, measurements, run files</td></tr>
+-<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>The GPU backend, CUDA and HIP: evolution, mesh refinement, fluids and cosmology on NVIDIA cards; the code compiles for AMD cards, 0.14 has not run on one</td></tr>
++<tr><td><a href="https://crates.io/crates/numerical-relativity-gpu">numerical-relativity-gpu</a></td><td>The GPU backend, CUDA and HIP: evolution, mesh refinement, fluids and cosmology on NVIDIA and AMD cards</td></tr>
+ <tr><td><a href="https://crates.io/crates/roemer">roemer</a></td><td>The program <code>roemer</code> (run files, checks, testbeds, extensions, <code>roemer cluster</code>) and the facade for the library</td></tr>
+ <tr><td><a href="https://crates.io/crates/numerical-relativity-cluster">numerical-relativity-cluster</a></td><td>Independent runs on several machines over SSH, as <code>roemer cluster</code></td></tr>
+@@ -105,7 +105,7 @@
+ </ul>
+ <!-- /gen:releases_latest -->
+ <p><strong>Release 0.14: four comparisons with papers that we had not called failed now fail.</strong> Eight comparisons had been judged without a pass mark fixed beforehand; each got marks from its paper, committed before the new judgement. A star in equilibrium, the migration of an unstable star, the binary neutron-star merger and the waves extrapolated to infinity fail. The black-hole binary, against the catalogue and against its paper, and the shock tube pass. The head-on collision is still running (<a href="verification.html">Verification</a>).</p>
+-<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
++<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
+ <p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>).</p>
+ <p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. A rerun with a corrected starting field failed the same two. On a finer grid (295 m) the merger comes at 18.03 ms, inside its mark, but after 6.65 orbits, where fewer than 6.5 are required: still failed, narrowly, and mostly the coarse grid&rsquo;s doing. Releases 0.11 to 0.14 change nothing here. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
+ 
+diff --git a/verification/computational-equivalence.html b/verification/computational-equivalence.html
+index 025b5fc..8b9f7a5 100644
+--- a/verification/computational-equivalence.html
++++ b/verification/computational-equivalence.html
+@@ -62,7 +62,7 @@
+ 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The golden runs</a></li><li><a href="#limits">The limits</a></li></ol></aside>
+ 		<div class="content prose">
+ <h2 id="gpu">The GPU equals the processor</h2>
+-<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. The code compiles for AMD cards, but Roemer 0.14 has not run on one (<a href="../roadmap.html#scale-a1">planned: 0.14.1</a>). A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
++<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
+ <p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models, all but the RTX 4090 with the basic tests of December 2026: see <a href="../scalability/gpus.html">Supported GPUs</a>.</p>
+ 
+ <h3 id="new-tests">New equality tests in 0.14</h3>
+diff --git a/verification/open-problems.html b/verification/open-problems.html
+index e47a19d..ce08c88 100644
+--- a/verification/open-problems.html
++++ b/verification/open-problems.html
+@@ -70,7 +70,7 @@
+ <li><strong>Waves extrapolated to infinity from close spheres carry too much energy.</strong> From spheres at r &le; 50M expect about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum. The analysis is at fault, not the evolution (<a href="../verification/waves.html#infinity">details</a>).</li>
+ <li><strong>Short waves are trapped in refined boxes.</strong> At M/32 they put a quarter as much energy into the modes l = 5 to 8 as the binary has in l = 2 to 4; trust the modes to l = 4 (<a href="../verification/waves.html#modes">details</a>).</li>
+ <li><strong>The head-on collision of two black holes is not judged yet:</strong> the runs from the published separation are still running (<a href="../verification/black-holes.html#head-on">details</a>).</li>
+-<li><strong>AMD cards:</strong> the code compiles for them, but Roemer 0.14 has not run on one (<a href="../roadmap.html#scale-a1">planned: 0.14.1</a>).</li>
++<li><strong>AMD cards:</strong> one model is tested with 0.14, the Radeon RX 9070 XT; the others are not.</li>
+ <li><strong>The memory is validated at one worldtube only</strong> (r = 30 of one binary): at r = 50 it is 0.9497 of the reference&rsquo;s, where 0.95&ndash;1.05 is allowed. Noise of the simulation in the higher modes enters it (<a href="../verification/waves.html#memory">details</a>).</li>
+ <li><strong>Superradiance passes narrowly, at one configuration</strong>: the growth rate is 4.7&nbsp;% below Dolan 2018 (5&nbsp;% allowed), for a reason not known, and no finer grid has confirmed it (<a href="../verification/fundamental-fields.html">details</a>).</li>
+ <li><strong>Two boson stars colliding: the published test is not made</strong>, because its resolution needs about 150 GB of card memory. At half that resolution the run goes through the merger since 0.14; the radiated energy is 5 to 10&nbsp;% below the published value, on one coarse run without an error bar (<a href="../verification/fundamental-fields.html">details</a>).</li>
