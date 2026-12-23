@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Bring the code repository's scaling_matrix.json up to 0.14 for the site's Scalability page and Roadmap.
 
+Already applied on release/0.14 (23 December 2026): not needed again, kept as a record.
+
     python3 fix_scaling_matrix.py ../../../tensor/context_ai_assisted_development/08_documentation/scaling_matrix.json
 
 It still shows A2, A3 and A4 as planned for 0.14; they are done (your own matter on refined grids: gpu/src/refusal_tests.rs).

@@ -1,7 +1,7 @@
 The AMD wording for the case that every GPU test has passed on the Radeon RX 9070 XT with 0.14. Not published with the site.
-In this folder's repository, before the release's build:
-  1. in the code repository, release_0.14_amd_passed.patch first (it also changes scaling_matrix.json), and then
-     notes/release-0.14/fix_scaling_matrix.py on that file;
+Before the release's build:
+  1. in the code repository: git apply release_0.14_amd_passed.patch. It also changes scaling_matrix.json; fix_scaling_matrix.py
+     is already applied there and is not run again;
   2. git apply notes/release-0.14/amd_passed.patch (before any RELEASE-FILL is filled in: afterwards it no longer fits);
   3. fill in every TO FILL: the number of tests (data/*.json, get-started.html, scalability/gpus.html,
      verification/computational-equivalence.html) and the day (data/measurements.json);
@@ -9,7 +9,7 @@ In this folder's repository, before the release's build:
 If only a part has passed, do not apply it: say which tests passed and which failed.
 
 diff --git a/about.html b/about.html
-index e9b0ebe..df78549 100644
+index 6a69470..e12692c 100644
 --- a/about.html
 +++ b/about.html
 @@ -54,7 +54,7 @@
@@ -66,7 +66,7 @@ index b2454f0..3264a84 100644
  
  def scaling_roadmap(m):
 diff --git a/data/capabilities.json b/data/capabilities.json
-index 79eb8dd..3910c4e 100644
+index c5a1728..cee4812 100644
 --- a/data/capabilities.json
 +++ b/data/capabilities.json
 @@ -74,12 +74,12 @@
@@ -104,21 +104,21 @@ index f7c1a00..0cc5fdd 100644
    },
    "GeForce RTX 4090": {
 diff --git a/data/news.json b/data/news.json
-index 19913f0..ac7846d 100644
+index 3da9a34..752e6b5 100644
 --- a/data/news.json
 +++ b/data/news.json
 @@ -279,7 +279,7 @@
    "when": "RELEASE-FILL-DAY December 2026 &mdash; software.",
    "kind": "package",
    "headline": "RELEASE-FILL-DAY December 2026, release 0.14: four comparisons with papers that we had not called failed now fail.",
--  "summary": "Eight comparisons with papers had been judged without a pass mark fixed beforehand. Each now has marks from its paper, committed before the new judgement. <strong>Four fail:</strong> a star in equilibrium drifts too much, an unstable star that expands bounces too weakly, the binary neutron-star merger misses its time and its frequency and does not converge, and the waves extrapolated to infinity carry too much energy. <strong>Three pass:</strong> the black-hole binary against the catalogue and against its paper, and the shock tube. The eighth, the head-on collision of two black holes, is still running. <strong>Two errors on the GPU are repaired that gave wrong results without a message:</strong> a periodic grid outside cosmology was evolved with another boundary, and a matter model of your own with exactly six fields with Maxwell&rsquo;s equations. <strong>One fault is found and not repaired:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist. New: keys of a run file that would change nothing are refused by name; grids larger than the card&rsquo;s memory have one name, RAM expansion, and <code>roemer upgrade</code> rewrites the old key; two boson stars collide and merge at half the published resolution (a step, not the published test). The release&rsquo;s tests on an RTX 4090: the GPU suite RELEASE-FILL-GPU-PASSED of RELEASE-FILL-GPU-TESTS, the golden runs RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN, the integration test RELEASE-FILL-INTEGRATION of 37 quantities within tolerance (<a href=\"verification/release-test.html\">test record</a>). The code compiles for AMD cards, but 0.14 has not run on one. <a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14 &rarr;</a> <a href=\"verification/neutron-stars.html\">Neutron stars &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
-+  "summary": "Eight comparisons with papers had been judged without a pass mark fixed beforehand. Each now has marks from its paper, committed before the new judgement. <strong>Four fail:</strong> a star in equilibrium drifts too much, an unstable star that expands bounces too weakly, the binary neutron-star merger misses its time and its frequency and does not converge, and the waves extrapolated to infinity carry too much energy. <strong>Three pass:</strong> the black-hole binary against the catalogue and against its paper, and the shock tube. The eighth, the head-on collision of two black holes, is still running. <strong>Two errors on the GPU are repaired that gave wrong results without a message:</strong> a periodic grid outside cosmology was evolved with another boundary, and a matter model of your own with exactly six fields with Maxwell&rsquo;s equations. <strong>One fault is found and not repaired:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist. New: keys of a run file that would change nothing are refused by name; grids larger than the card&rsquo;s memory have one name, RAM expansion, and <code>roemer upgrade</code> rewrites the old key; two boson stars collide and merge at half the published resolution (a step, not the published test). The release&rsquo;s tests on an RTX 4090: the GPU suite RELEASE-FILL-GPU-PASSED of RELEASE-FILL-GPU-TESTS, the golden runs RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN, the integration test RELEASE-FILL-INTEGRATION of 37 quantities within tolerance (<a href=\"verification/release-test.html\">test record</a>). AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. <a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14 &rarr;</a> <a href=\"verification/neutron-stars.html\">Neutron stars &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
+-  "summary": "Eight comparisons with papers had been judged without a pass mark fixed beforehand. Each now has marks from its paper, committed before the new judgement. <strong>Four fail:</strong> a star in equilibrium drifts too much, an unstable star that expands bounces too weakly, the binary neutron-star merger misses its time and its frequency and does not converge, and the waves extrapolated to infinity carry too much energy. <strong>Three pass:</strong> the black-hole binary against the catalogue and against its paper, and the shock tube. The eighth, the head-on collision of two black holes, is still running. <strong>Two errors on the GPU are repaired that gave wrong results without a message:</strong> a periodic grid outside cosmology was evolved with another boundary, and a matter model of your own with exactly six fields with Maxwell&rsquo;s equations. <strong>Two faults are found and not repaired:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and gravitational waves read at one radius are too large, by 7&nbsp;% at r = 30M (<a href=\"verification/waves.html#finite-radius\">what to do</a>). New: keys of a run file that would change nothing are refused by name; grids larger than the card&rsquo;s memory have one name, RAM expansion, and <code>roemer upgrade</code> rewrites the old key; two boson stars collide and merge at half the published resolution (a step, not the published test). The release&rsquo;s tests on an RTX 4090: the GPU suite RELEASE-FILL-GPU-PASSED of RELEASE-FILL-GPU-TESTS, the golden runs RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN, the integration test RELEASE-FILL-INTEGRATION of 37 quantities within tolerance (<a href=\"verification/release-test.html\">test record</a>). The code compiles for AMD cards, but 0.14 has not run on one. <a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14 &rarr;</a> <a href=\"verification/neutron-stars.html\">Neutron stars &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
++  "summary": "Eight comparisons with papers had been judged without a pass mark fixed beforehand. Each now has marks from its paper, committed before the new judgement. <strong>Four fail:</strong> a star in equilibrium drifts too much, an unstable star that expands bounces too weakly, the binary neutron-star merger misses its time and its frequency and does not converge, and the waves extrapolated to infinity carry too much energy. <strong>Three pass:</strong> the black-hole binary against the catalogue and against its paper, and the shock tube. The eighth, the head-on collision of two black holes, is still running. <strong>Two errors on the GPU are repaired that gave wrong results without a message:</strong> a periodic grid outside cosmology was evolved with another boundary, and a matter model of your own with exactly six fields with Maxwell&rsquo;s equations. <strong>Two faults are found and not repaired:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and gravitational waves read at one radius are too large, by 7&nbsp;% at r = 30M (<a href=\"verification/waves.html#finite-radius\">what to do</a>). New: keys of a run file that would change nothing are refused by name; grids larger than the card&rsquo;s memory have one name, RAM expansion, and <code>roemer upgrade</code> rewrites the old key; two boson stars collide and merge at half the published resolution (a step, not the published test). The release&rsquo;s tests on an RTX 4090: the GPU suite RELEASE-FILL-GPU-PASSED of RELEASE-FILL-GPU-TESTS, the golden runs RELEASE-FILL-GOLDEN of RELEASE-FILL-GOLDEN, the integration test RELEASE-FILL-INTEGRATION of 37 quantities within tolerance (<a href=\"verification/release-test.html\">test record</a>). AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all TO FILL GPU tests passed, 0 values differ from the processor&rsquo;s. <a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14 &rarr;</a> <a href=\"verification/neutron-stars.html\">Neutron stars &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
    "text": "Version 0.14 released: eight comparisons with papers judged again with marks fixed first. Four fail that had not been called failed, three pass and one is still running. Two silent errors on the GPU repaired; RAM expansion is the one name for grids larger than the card&rsquo;s memory (<a href=\"docs/validation.html#known-limitations\">known limitations</a>)."
   }
  ]
 \ No newline at end of file
 diff --git a/data/roadmap.json b/data/roadmap.json
-index 46644ea..4ef26f9 100644
+index 01ab4b0..8173fb1 100644
 --- a/data/roadmap.json
 +++ b/data/roadmap.json
 @@ -120,9 +120,9 @@
@@ -147,7 +147,7 @@ index 5bc71ea..135501a 100644
     "link": "scalability/gpus.html",
     "link_text": "How it works, and the supported cards"
 diff --git a/data/verification.json b/data/verification.json
-index 097d34b..4da05d3 100644
+index ee47bc1..95cd6a6 100644
 --- a/data/verification.json
 +++ b/data/verification.json
 @@ -278,7 +278,7 @@
@@ -187,7 +187,7 @@ index 097d34b..4da05d3 100644
       "verdict": "pass",
       "mark": "computationally equivalent"
 diff --git a/data/versions.json b/data/versions.json
-index 182d860..c0dcac0 100644
+index 89d57d2..57c179d 100644
 --- a/data/versions.json
 +++ b/data/versions.json
 @@ -148,7 +148,7 @@
@@ -213,7 +213,7 @@ index ac4da35..379877e 100644
  </ul>
  <p>Which cards are tested: <a href="scalability/gpus.html">supported GPUs</a>.</p>
 diff --git a/index.html b/index.html
-index 3ab089a..f2ee120 100644
+index 616cb1d..8f163a5 100644
 --- a/index.html
 +++ b/index.html
 @@ -4,7 +4,7 @@
@@ -235,15 +235,15 @@ index 3ab089a..f2ee120 100644
  				<a class="btn btn-primary" href="get-started.html">Get started &rarr;</a>
  				<a class="btn btn-ghost" href="https://crates.io/crates/roemer">On crates.io</a>
 diff --git a/releases.html b/releases.html
-index c8039df..dc913ef 100644
+index ca6e1fc..1614484 100644
 --- a/releases.html
 +++ b/releases.html
 @@ -59,7 +59,7 @@
  
  <h2 id="releases">Released</h2>
  <p><strong>Release 0.14: four comparisons with papers that we had not called failed now fail.</strong> Eight comparisons had been judged without a pass mark fixed beforehand; each got marks from its paper, committed before the new judgement. A star in equilibrium, the migration of an unstable star, the binary neutron-star merger and the waves extrapolated to infinity fail. The black-hole binary, against the catalogue and against its paper, and the shock tube pass. The head-on collision is still running (<a href="verification.html">Verification</a>).</p>
--<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
-+<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
+-<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and waves read at one radius are too large (<a href="verification/waves.html#finite-radius">7&nbsp;% at r = 30M</a>): two faults not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
++<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and waves read at one radius are too large (<a href="verification/waves.html#finite-radius">7&nbsp;% at r = 30M</a>): two faults not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
  <p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>).</p>
  <p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. A rerun with a corrected starting field failed the same two. On a finer grid (295 m) the merger comes at 18.03 ms, inside its mark, but after 6.65 orbits, where fewer than 6.5 are required: still failed, narrowly, and mostly the coarse grid&rsquo;s doing. Releases 0.11 to 0.14 change nothing here. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
  <!-- gen:releases_all -->
@@ -261,7 +261,7 @@ index ada9841..f437ef4 100644
  <li><strong>No idle threads in the bands.</strong> The ghost cells and bands of a refined box start one thread per point of the band, not of the whole box (since 0.14). On an RTX 4090 the time step of a black-hole binary on seven boxes fell from 8.74&nbsp;s to 6.42&nbsp;s, 1.36 times quicker; of a magnetised star by 15&nbsp;%, of a hot star with neutrinos by 7&nbsp;%. The processor was busy with other work during the measurement (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_band_kernel.md">record</a>). Not measured on an AMD card.</li>
  </ul>
 diff --git a/software.html b/software.html
-index 1dfe13c..396ed0b 100644
+index f4dea0a..092de99 100644
 --- a/software.html
 +++ b/software.html
 @@ -4,7 +4,7 @@
@@ -303,8 +303,8 @@ index 1dfe13c..396ed0b 100644
  </ul>
  <!-- /gen:releases_latest -->
  <p><strong>Release 0.14: four comparisons with papers that we had not called failed now fail.</strong> Eight comparisons had been judged without a pass mark fixed beforehand; each got marks from its paper, committed before the new judgement. A star in equilibrium, the migration of an unstable star, the binary neutron-star merger and the waves extrapolated to infinity fail. The black-hole binary, against the catalogue and against its paper, and the shock tube pass. The head-on collision is still running (<a href="verification.html">Verification</a>).</p>
--<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
-+<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, a fault not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
+-<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and waves read at one radius are too large (<a href="verification/waves.html#finite-radius">7&nbsp;% at r = 30M</a>): two faults not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
++<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and waves read at one radius are too large (<a href="verification/waves.html#finite-radius">7&nbsp;% at r = 30M</a>): two faults not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
  <p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>).</p>
  <p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. A rerun with a corrected starting field failed the same two. On a finer grid (295 m) the merger comes at 18.03 ms, inside its mark, but after 6.65 orbits, where fewer than 6.5 are required: still failed, narrowly, and mostly the coarse grid&rsquo;s doing. Releases 0.11 to 0.14 change nothing here. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
  
@@ -322,15 +322,15 @@ index 025b5fc..8b9f7a5 100644
  
  <h3 id="new-tests">New equality tests in 0.14</h3>
 diff --git a/verification/open-problems.html b/verification/open-problems.html
-index e47a19d..ce08c88 100644
+index d53659a..6e761ff 100644
 --- a/verification/open-problems.html
 +++ b/verification/open-problems.html
-@@ -70,7 +70,7 @@
- <li><strong>Waves extrapolated to infinity from close spheres carry too much energy.</strong> From spheres at r &le; 50M expect about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum. The analysis is at fault, not the evolution (<a href="../verification/waves.html#infinity">details</a>).</li>
+@@ -71,7 +71,7 @@
+ <li><strong>Waves read at one radius are too large.</strong> A fault, not repaired in 0.14: &Psi;<sub>4</sub> and the strain on a sphere at radius r are too large by (1 + M/2r)<sup>4</sup>, 7&nbsp;% at 30M and 4&nbsp;% at 50M, and energies by twice as much. <code>roemer cce</code> is not affected, and values extrapolated to infinity move by about 1&nbsp;% or less (<a href="../verification/waves.html#finite-radius">what to do</a>).</li>
  <li><strong>Short waves are trapped in refined boxes.</strong> At M/32 they put a quarter as much energy into the modes l = 5 to 8 as the binary has in l = 2 to 4; trust the modes to l = 4 (<a href="../verification/waves.html#modes">details</a>).</li>
  <li><strong>The head-on collision of two black holes is not judged yet:</strong> the runs from the published separation are still running (<a href="../verification/black-holes.html#head-on">details</a>).</li>
 -<li><strong>AMD cards:</strong> the code compiles for them, but Roemer 0.14 has not run on one (<a href="../roadmap.html#scale-a1">planned: 0.14.1</a>).</li>
 +<li><strong>AMD cards:</strong> one model is tested with 0.14, the Radeon RX 9070 XT; the others are not.</li>
  <li><strong>The memory is validated at one worldtube only</strong> (r = 30 of one binary): at r = 50 it is 0.9497 of the reference&rsquo;s, where 0.95&ndash;1.05 is allowed. Noise of the simulation in the higher modes enters it (<a href="../verification/waves.html#memory">details</a>).</li>
  <li><strong>Superradiance passes narrowly, at one configuration</strong>: the growth rate is 4.7&nbsp;% below Dolan 2018 (5&nbsp;% allowed), for a reason not known, and no finer grid has confirmed it (<a href="../verification/fundamental-fields.html">details</a>).</li>
- <li><strong>Two boson stars colliding: the published test is not made</strong>, because its resolution needs about 150 GB of card memory. At half that resolution the run goes through the merger since 0.14; the radiated energy is 5 to 10&nbsp;% below the published value, on one coarse run without an error bar (<a href="../verification/fundamental-fields.html">details</a>).</li>
+ <li><strong>Two boson stars colliding: the published test is not made</strong>, because its resolution needs about 150 GB of card memory. At half that resolution the run goes through the merger since 0.14; the radiated energy comes out below the published value, but by how much is not safe to say: one coarse run without an error bar, read at single spheres (<a href="../verification/fundamental-fields.html">details</a>).</li>
