@@ -9,7 +9,7 @@ Before the release's build:
 If only a part has passed, do not apply it: say which tests passed and which failed.
 
 diff --git a/about.html b/about.html
-index 6a69470..e12692c 100644
+index c60e6e9..46cdd2b 100644
 --- a/about.html
 +++ b/about.html
 @@ -54,7 +54,7 @@
@@ -147,7 +147,7 @@ index 5bc71ea..135501a 100644
     "link": "scalability/gpus.html",
     "link_text": "How it works, and the supported cards"
 diff --git a/data/verification.json b/data/verification.json
-index ee47bc1..95cd6a6 100644
+index 7957bf3..2e9c619 100644
 --- a/data/verification.json
 +++ b/data/verification.json
 @@ -278,7 +278,7 @@
@@ -261,7 +261,7 @@ index ada9841..f437ef4 100644
  <li><strong>No idle threads in the bands.</strong> The ghost cells and bands of a refined box start one thread per point of the band, not of the whole box (since 0.14). On an RTX 4090 the time step of a black-hole binary on seven boxes fell from 8.74&nbsp;s to 6.42&nbsp;s, 1.36 times quicker; of a magnetised star by 15&nbsp;%, of a hot star with neutrinos by 7&nbsp;%. The processor was busy with other work during the measurement (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_band_kernel.md">record</a>). Not measured on an AMD card.</li>
  </ul>
 diff --git a/software.html b/software.html
-index f4dea0a..092de99 100644
+index 6af3a54..d0f8792 100644
 --- a/software.html
 +++ b/software.html
 @@ -4,7 +4,7 @@
@@ -322,10 +322,10 @@ index 025b5fc..8b9f7a5 100644
  
  <h3 id="new-tests">New equality tests in 0.14</h3>
 diff --git a/verification/open-problems.html b/verification/open-problems.html
-index d53659a..6e761ff 100644
+index b5554ed..177cff7 100644
 --- a/verification/open-problems.html
 +++ b/verification/open-problems.html
-@@ -71,7 +71,7 @@
+@@ -86,7 +86,7 @@
  <li><strong>Waves read at one radius are too large.</strong> A fault, not repaired in 0.14: &Psi;<sub>4</sub> and the strain on a sphere at radius r are too large by (1 + M/2r)<sup>4</sup>, 7&nbsp;% at 30M and 4&nbsp;% at 50M, and energies by twice as much. <code>roemer cce</code> is not affected, and values extrapolated to infinity move by about 1&nbsp;% or less (<a href="../verification/waves.html#finite-radius">what to do</a>).</li>
  <li><strong>Short waves are trapped in refined boxes.</strong> At M/32 they put a quarter as much energy into the modes l = 5 to 8 as the binary has in l = 2 to 4; trust the modes to l = 4 (<a href="../verification/waves.html#modes">details</a>).</li>
  <li><strong>The head-on collision of two black holes is not judged yet:</strong> the runs from the published separation are still running (<a href="../verification/black-holes.html#head-on">details</a>).</li>
@@ -333,4 +333,4 @@ index d53659a..6e761ff 100644
 +<li><strong>AMD cards:</strong> one model is tested with 0.14, the Radeon RX 9070 XT; the others are not.</li>
  <li><strong>The memory is validated at one worldtube only</strong> (r = 30 of one binary): at r = 50 it is 0.9497 of the reference&rsquo;s, where 0.95&ndash;1.05 is allowed. Noise of the simulation in the higher modes enters it (<a href="../verification/waves.html#memory">details</a>).</li>
  <li><strong>Superradiance passes narrowly, at one configuration</strong>: the growth rate is 4.7&nbsp;% below Dolan 2018 (5&nbsp;% allowed), for a reason not known, and no finer grid has confirmed it (<a href="../verification/fundamental-fields.html">details</a>).</li>
- <li><strong>Two boson stars colliding: the published test is not made</strong>, because its resolution needs about 150 GB of card memory. At half that resolution the run goes through the merger since 0.14; the radiated energy comes out below the published value, but by how much is not safe to say: one coarse run without an error bar, read at single spheres (<a href="../verification/fundamental-fields.html">details</a>).</li>
+ <li><strong>Two boson stars colliding: the published test is not made</strong>, because its resolution needs about 150 GB of card memory. At half that resolution the run goes through the merger since 0.14; the radiated energy comes out below the published value, but by how much is not safe to say: one coarse run without an error bar, read at single spheres, two of them <a href="#spheres-near-a-face">too close to a box&rsquo;s face</a>. It is computed again for 0.15 (<a href="../verification/fundamental-fields.html">details</a>).</li>
