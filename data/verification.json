@@ -9,97 +9,105 @@
      "since": "0.2",
      "title": "Robust stability",
      "piece": "spacetime",
-     "result": "Z4c: no growth at any &rho;; with the puncture gauge the constraints fall to 10<sup>&minus;10</sup>.",
-     "expected": "No growth (Cao &amp; Hilditch 2012, Fig. 2)",
-     "verdict": "pass",
-     "mark": "no growth, as published; not committed before the runs",
-     "paper": "Cao &amp; Hilditch 2012, Fig. 2",
+     "result": "<strong>Stable, but the noise grows faster than the marks allow.</strong> No run crashes in 1000 crossing times, the noise stays within twice the paper&rsquo;s (CCZ4 at T = 10: 13.6 / 3.7 / 0.85&times;10<sup>&minus;10</sup>) and it grows alike at every &rho;. But without damping, in harmonic slicing, it grows 10.7 / 11.5 / 10.6 times (Z4c) and 10.9 / 11.9 / 10.8 times (CCZ4) from T = 500 to 1000; and at &rho; = 1 it grows 1.63 times from T = 1 to 10. With the puncture gauge (Z4c) the constraint falls to 0.3&nbsp;% of its value or less: that part passes. <strong>Cause</strong>, shown at &rho; = 1: the solver does not enforce the two algebraic constraints (det &gamma;&#771; = 1, tr &Atilde; = 0). With both enforced after every step the growth is 1.99 times.",
+     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: 9.9 / 2.6 / 0.66&times;10<sup>&minus;10</sup> at T = 10 (CCZ4), no growth from T = 1 to 10. Linear theory: twofold growth from T = 500 to 1000. <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, Fig. 2: no growth in the puncture gauge",
+     "verdict": "fail",
+     "mark": "at most 3 times from T = 500 to 1000 and 1.5 times from T = 1 to 10 without damping (both missed); size at most twice the paper&rsquo;s; no growth in the puncture gauge (both met)",
+     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
      "quantity": "Robust stability: growth of noise on flat space",
-     "fixed": "not on record",
-     "outcome": "No growth at any &rho;"
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "Growth 10.6 to 11.9 times (at most 3 allowed), and 1.63 times at &rho; = 1 (at most 1.5 allowed); size and puncture gauge within the marks"
     },
     {
      "since": "0.2",
      "title": "Linear wave, A = 10<sup>&minus;8</sup>",
      "piece": "spacetime",
-     "result": "Z4c: error 1.1&times;10<sup>&minus;10</sup> at t = 1000 (1% of A).",
-     "expected": "The error &ldquo;never seems to converge&rdquo; for any scheme (round-off at this amplitude); ours the same",
+     "result": "Phase error at T = 1000: &minus;87.42 / &minus;5.41 / &minus;0.58&times;10<sup>&minus;4</sup> rad (Z4c), &minus;87.42 / &minus;5.42 / &minus;0.62&times;10<sup>&minus;4</sup> rad (CCZ4). Loss of amplitude: 244.9 / 8.1 / 2.9&times;10<sup>&minus;5</sup> (Z4c), 245.0 / 8.2 / 2.8&times;10<sup>&minus;5</sup> (CCZ4). At &rho; = 4 what is left is rounding error, so this does not confirm the order there.",
+     "expected": "Theory of the scheme: &minus;87.56 / &minus;5.47 / &minus;0.34&times;10<sup>&minus;4</sup> rad; 245.0 / 7.7 / 0.24&times;10<sup>&minus;5</sup>. <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: &minus;87.4 / &minus;5.3 / &minus;0.3&times;10<sup>&minus;4</sup> rad; 245 / 11 / 0.5&times;10<sup>&minus;5</sup>",
      "verdict": "pass",
-     "mark": "the published behaviour; not committed before the runs",
+     "mark": "phase and amplitude within 5&nbsp;% of the theory plus 5&times;10<sup>&minus;5</sup>, for the rounding error",
      "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-     "quantity": "Linear wave: the error over 1000 crossing times",
-     "fixed": "not on record",
-     "outcome": "1.1&times;10<sup>&minus;10</sup> at t = 1000; as published, no convergence at round-off"
+     "quantity": "Linear wave: phase and amplitude after 1000 crossing times",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "All 18 marks met, for both formulations"
     },
     {
      "since": "0.2",
      "title": "Gauge wave, A = 0.01",
      "piece": "spacetime",
-     "result": "Z4c: 4th order; error at t = 100: 1.6&times;10<sup>&minus;4</sup> / 9.8&times;10<sup>&minus;6</sup> / 6.1&times;10<sup>&minus;7</sup>; at t = 1000: 1.7&times;10<sup>&minus;2</sup> / 4.8&times;10<sup>&minus;3</sup> / 3.1&times;10<sup>&minus;4</sup>. CCZ4: the same to two digits.",
-     "expected": "The exact solution at 4th order (the paper has A = 0.1 only)",
-     "verdict": "pass",
-     "mark": "order 4 and the published survivals and crashes; not committed before the runs"
+     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> Harmonic slicing: all runs last 1000 crossing times at order 4.00, in both formulations; CCZ4&rsquo;s phase error at T = 1000 is 0.695 / 0.0435 rad at &rho; = 2 / 4. Puncture gauge (Z4c): the lapse wave does not die out; at T = 1000 it is 1.34 / 1.17 / 1.37 times its first size. The cause is not known: in linear theory a lapse wave cannot die out in this slicing, but the paper shows that it does.",
+     "expected": "Harmonic slicing: 0.727 / 0.0454 rad, scaled from A = 0.1 in <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>. Puncture gauge: <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, the wave is driven to flat space",
+     "verdict": "fail",
+     "mark": "harmonic slicing: 1000 crossing times, order 3.5&ndash;4.5, phase at most 1.46 / 0.091 rad (met); puncture gauge: the lapse wave at most 0.1 of its first size (missed)",
+     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>, scaled; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
+     "quantity": "Gauge wave, A = 0.01: phase over 1000 crossing times; the wave in the puncture gauge",
+     "outcome": "Harmonic slicing: 0.695 / 0.0435 rad, order 4.00, passed. Puncture gauge: 1.17 to 1.37 times the first size, failed",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement"
     },
     {
      "since": "0.2",
      "title": "Gauge wave, A = 0.1",
      "piece": "spacetime",
-     "result": "Z4c: passes at &rho; &ge; 2 (the lapse drifts at &rho; = 1); t = 100: 4th order; t = 1000: 1.3 / 0.10 / 0.040. CCZ4: t = 100: 4th order; t = 1000: 1.9 / 0.17 / 0.11.",
-     "expected": "Only damped CCZ4 survives; damped Z4c crashes",
-     "verdict": "pass",
-     "mark": "order 4 and the published survivals and crashes; not committed before the runs",
-     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-     "quantity": "Gauge wave, A = 0.1: survival and the error over 1000 crossing times",
-     "fixed": "not on record",
-     "outcome": "Both formulations survive at &rho; &ge; 2 and converge at 4th order to t = 100; damped Z4c too, unlike in the paper"
+     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> CCZ4, harmonic slicing: within 5&nbsp;% of the paper; phase error at &rho; = 4 0.0364 rad at T = 200 and 4.59 rad at T = 1000; order 4.00. Z4c, harmonic slicing: its marks are met, with an error about 90 times smaller than the paper&rsquo;s at T = 50 (1.14&times;10<sup>&minus;5</sup> at &rho; = 4). It also lasts longer: at &rho; = 1 the error passes 1 at T = 947, at &rho; = 2 and 4 it never does. No published result confirms that. Puncture gauge (Z4c): the lapse falls to zero everywhere at T &asymp; 157 / 140 / 138. The cause is not known; it is not the resolution.",
+     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: CCZ4 0.037 rad at T = 200, 4.54 rad at T = 1000; Z4c error 1.02&times;10<sup>&minus;3</sup> at T = 50, end at T = 161 / 211 / 333. <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, puncture gauge: the wave is driven to flat space",
+     "verdict": "fail",
+     "mark": "harmonic slicing: at most twice the paper&rsquo;s phase and error, order 3.5&ndash;4.5, Z4c not ending before 90&nbsp;% of the paper&rsquo;s time (met); puncture gauge: the lapse wave at most 0.1 of its first size (met only by its letter, since a lapse of zero has no wave: counted as failed)",
+     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
+     "quantity": "Gauge wave, A = 0.1: phase, error and survival; the wave in the puncture gauge",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "Harmonic slicing: CCZ4 0.0364 and 4.59 rad, passed; Z4c better than the paper, passed. Puncture gauge: the lapse collapses to zero, failed"
     },
     {
      "since": "0.2",
      "title": "Shifted gauge wave, A = 0.01",
      "piece": "spacetime",
-     "result": "Z4c: 4th order to the end; t = 1000: 2.8&times;10<sup>&minus;2</sup> / 1.7&times;10<sup>&minus;3</sup> / 1.1&times;10<sup>&minus;4</sup>. CCZ4: the same.",
-     "expected": "The exact solution at 4th order (the paper has A = 0.1 only)",
+     "result": "CCZ4: 1000 crossing times at every &rho;; phase error at T = 900 0.0784 / 0.0049 rad at &rho; = 2 / 4. Z4c: order 4.00 at T = 10; it too lasts 1000 crossing times, but there is no published value to judge that by. With the puncture gauge (Z4c) no run crashes; no more than that was asked.",
+     "expected": "0.062 / 0.0039 rad, scaled from A = 0.1 in <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
      "verdict": "pass",
-     "mark": "order 4 and the published survivals and crashes; not committed before the runs"
+     "mark": "CCZ4: 1000 crossing times, phase at most 0.125 / 0.0078 rad; Z4c: order 3.5&ndash;4.5; puncture gauge: no crash",
+     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>, scaled",
+     "quantity": "Shifted gauge wave, A = 0.01: phase over 900 crossing times",
+     "outcome": "0.0784 / 0.0049 rad; Z4c order 4.00",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement"
     },
     {
      "since": "0.2",
      "title": "Shifted gauge wave, A = 0.1",
      "piece": "spacetime",
-     "result": "Z4c: passes at &rho; &ge; 2; t = 100: 4th order; t = 1000: 22 / 0.24 / 0.089. CCZ4: passes at &rho; &ge; 2; t = 100: 4th order; t = 1000: 12 / 0.20 / 0.050.",
-     "expected": "&ldquo;The same comments as in the gauge wave test&rdquo;",
-     "verdict": "pass",
-     "mark": "order 4 and the published survivals and crashes; not committed before the runs",
-     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-     "quantity": "Shifted gauge wave, A = 0.1: survival and the error",
-     "fixed": "not on record",
-     "outcome": "Both formulations survive at &rho; &ge; 2 and converge at 4th order to t = 100"
+     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> CCZ4, harmonic slicing: phase error 0.339 rad (&rho; = 2, T = 300) and 0.512 rad (&rho; = 4, T = 900), order 4.01. The second is almost four times the paper&rsquo;s; the limit was set from &rho; = 2. Z4c, harmonic slicing: order 3.99; no published value to judge its survival by. Puncture gauge (Z4c): the lapse falls to zero everywhere at T = 126 / 131 / 135; the cause is not known. Surviving is not being accurate: at &rho; = 1 the error at T = 1000 is 13 (CCZ4) and 25 (Z4c), for a wave of 0.1.",
+     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: 0.265 rad (&rho; = 2, T = 300), 0.134 rad (&rho; = 4, T = 900). <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, puncture gauge: the wave is driven to flat space",
+     "verdict": "fail",
+     "mark": "CCZ4: 1000 crossing times, phase at most 0.53 and 0.77 rad, order 3.5&ndash;4.5; Z4c: order 3.5&ndash;4.5 (met); puncture gauge: judged as for the gauge wave above (failed)",
+     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
+     "quantity": "Shifted gauge wave, A = 0.1: phase and survival; the wave in the puncture gauge",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "Harmonic slicing: 0.339 and 0.512 rad, order 4.01, passed. Puncture gauge: the lapse collapses to zero, failed"
     },
     {
      "since": "0.2",
      "title": "Gowdy, expanding",
      "piece": "spacetime",
-     "result": "Z4c and CCZ4: crash at t = 20, every &rho;, as published.",
-     "expected": "All schemes crash at about t = 30",
-     "verdict": "pass",
-     "mark": "crashes as every published scheme does (Daverio et al. 2018)",
+     "result": "<strong>Our runs end earlier than the paper&rsquo;s:</strong> at t = 14 / 16 / 17, in both formulations. Until t = 10 the error is 1.4 to 30 times smaller than the paper&rsquo;s, and the order is 3.98 (Z4c) and 3.97 (CCZ4). With the exact lapse prescribed, as <code>roemer testbed</code> runs it, they end earlier still: t = 13 / 14 / 14 (Z4c) and 13 / 14 / 10 (CCZ4). Cause not known; one hypothesis is that the damping term becomes too stiff for the time step as the lapse grows.",
+     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: the end at t = 20 / 26 / 27 (Z4c) and at least 40 / 26 / 28 (CCZ4)",
+     "verdict": "fail",
+     "mark": "not ending before 90&nbsp;% of the paper&rsquo;s time: t = 18 / 23 / 24 (Z4c), 36 / 23 / 25 (CCZ4) (missed); error at most twice the paper&rsquo;s until t = 10, order 3.5&ndash;4.5 (met)",
      "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-     "quantity": "Expanding Gowdy: survival",
-     "fixed": "not on record",
-     "outcome": "Crash at t = 20, as every published scheme crashes"
+     "quantity": "Expanding Gowdy: how long it runs, and the error",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "End at t = 14 / 16 / 17 in both formulations: failed at every &rho;"
     },
     {
      "since": "0.2",
      "title": "Gowdy, collapsing",
      "piece": "spacetime",
-     "result": "Z4c: 4th order; error at t = 1000: 4.8&times;10<sup>&minus;3</sup> / 3.4&times;10<sup>&minus;4</sup> / 2.2&times;10<sup>&minus;5</sup>. CCZ4: the same to two digits.",
-     "expected": "Runs for all schemes",
-     "verdict": "pass",
-     "mark": "order 4 and the published survivals and crashes; not committed before the runs",
+     "result": "<strong>CCZ4 passes, Z4c fails.</strong> All runs last 1000 crossing times, at order 3.98 and 3.97. Z4c&rsquo;s largest late error is 6.97&times;10<sup>&minus;3</sup> / 4.72&times;10<sup>&minus;4</sup> / 2.99&times;10<sup>&minus;5</sup>, <strong>2.2 / 2.4 / 2.4 times the paper&rsquo;s</strong>. CCZ4&rsquo;s is 6.85&times;10<sup>&minus;3</sup> / 4.61&times;10<sup>&minus;4</sup> / 2.93&times;10<sup>&minus;5</sup>, 1.3 to 1.4 times the paper&rsquo;s. The cause is not known.",
+     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: Z4c 3.15&times;10<sup>&minus;3</sup> / 1.96&times;10<sup>&minus;4</sup> / 1.25&times;10<sup>&minus;5</sup>, CCZ4 4.97&times;10<sup>&minus;3</sup> / 3.40&times;10<sup>&minus;4</sup> / 2.19&times;10<sup>&minus;5</sup>; order 3.97 and 3.96",
+     "verdict": "fail",
+     "mark": "1000 crossing times and order 3.5&ndash;4.5 (met); error at most twice the paper&rsquo;s (met by CCZ4, missed by Z4c)",
      "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
      "quantity": "Collapsing Gowdy: survival and the error",
-     "fixed": "not on record",
-     "outcome": "4th order to t = 1000"
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "Z4c 2.2 to 2.4 times the paper&rsquo;s late error, failed; CCZ4 1.3 to 1.4 times, passed"
     }
    ],
    "page": "verification/spacetime-benchmarks.html"
@@ -406,14 +414,14 @@
      "since": "0.11",
      "title": "Constraint damping, against a paper",
      "piece": "harmonic",
-     "result": "With damping the constraints decay at the rates 2.22044, 2.22069 and 1.01252.",
-     "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>: 2.22044, 2.22044 and 1.01259",
+     "result": "With damping &kappa; = 20 the constraints decay at the rates 2.220438 and 17.779562, their time component at 1.012542 and 38.987168. With &kappa; = 2 they oscillate as they decay: rate 1.000000, frequency 6.203097; time component 2.000059 and 5.956388. The largest relative error of any rate is 1.3&times;10<sup>&minus;4</sup>. One rate of the theory, a constant violation that does not decay, cannot be produced in this test and is not judged.",
+     "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>: 2.220438 and 17.779562; 1.012594 and 38.987406; 1 and 6.203097; 2 and 5.956376",
      "verdict": "pass",
-     "mark": "the published rates, agreed before the comparison; no tolerance written down",
+     "mark": "every rate within 1&nbsp;%",
      "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>",
      "quantity": "Constraint-damping rates",
-     "fixed": "not on record",
-     "outcome": "2.22044, 2.22069, 1.01252 against 2.22044, 2.22044, 1.01259"
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "Largest relative error 1.3&times;10<sup>&minus;4</sup>"
     },
     {
      "since": "0.11",
@@ -453,14 +461,14 @@
      "since": "0.10",
      "title": "Boson and Proca stars",
      "piece": "bosonstars",
-     "result": "Boson stars: a mini star of mass 0.39536 and frequency 0.97072, a solitonic one of mass 0.71306 and frequency 0.43916. Proca stars: masses 0.84923, 1.03537 and 1.03858 for three models. These are equilibrium stars; a collision of two has not been validated: a coarse head-on of two boson stars failed on 20 December 2026, each star losing its boson number on its own. The cause is the grid, which was too coarse: at a spacing of 0.233 a single star loses 0.12&nbsp;% of its boson number by t = 42, against about 3&nbsp;% at 0.35. The comparison at the published run&rsquo;s own resolution: the next row.",
-     "expected": "Published: 0.395 and 0.971, 0.7134 and 0.4392 (Helfer et al.; Evstafyeva et al. 2023); 0.849, 1.036 and 1.039 (Sanchis-Gual et al. 2017)",
-     "verdict": "pass",
-     "mark": "the published digits; no tolerance written down",
-     "paper": "Helfer et al.; Evstafyeva et al. 2023; Sanchis-Gual et al. 2017",
-     "quantity": "Masses and frequencies of equilibrium boson and Proca stars",
-     "fixed": "not on record",
-     "outcome": "Agree to the published digits"
+     "result": "<strong>Two of ten published numbers are missed:</strong> the mass of the solitonic boson star S-170, 0.713056 (0.05&nbsp;% off), and the charge of the Proca star PS1, 0.862250 (0.20&nbsp;% off). Two are undecided: PS2&rsquo;s mass 1.035375 and charge 1.062473. Six agree: a mini boson star&rsquo;s mass 0.395020 and frequency 0.970734, S-170&rsquo;s frequency 0.439161, PS1&rsquo;s mass 0.849225, PS3&rsquo;s mass 1.038579 and charge 1.065213. So the stars agree with the published values within 0.2&nbsp;%, and with a second, independent solution of the same equations to 2&times;10<sup>&minus;6</sup>. That points to the last printed digits of the papers, but the mark was missed. These are equilibrium stars; a collision of two has not been validated: a coarse head-on of two boson stars failed on 20 December 2026, each star losing its boson number on its own. The cause is the grid, which was too coarse: at a spacing of 0.233 a single star loses 0.12&nbsp;% of its boson number by t = 42, against about 3&nbsp;% at 0.35. The comparison at the published run&rsquo;s own resolution: the next row.",
+     "expected": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a> and <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>: 0.395 and 0.971; 0.7134 and 0.4392. <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>: masses 0.849, 1.036, 1.039; charges 0.864, 1.063, 1.065",
+     "verdict": "fail",
+     "mark": "within half a unit of the last printed digit; up to one and a half units is undecided",
+     "paper": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>; <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>",
+     "quantity": "Masses, charges and frequencies of equilibrium boson and Proca stars",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c13613f1\"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement",
+     "outcome": "Mass of S-170 off by 3.4 units of the last digit, charge of PS1 by 1.75: failed. Six numbers agree, two are undecided"
     },
     {
      "since": "0.12",
@@ -769,8 +777,8 @@
    "key": "spacetime",
    "piece": "Spacetime: Z4c and CCZ4",
    "page": "verification/spacetime-benchmarks.html",
-   "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-   "comment": "Every gauge-wave test passes in both formulations at 4th order. The expanding Gowdy test crashes, as it does for every published scheme: counted as passed, as it agrees with the paper."
+   "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
+   "comment": "Judged again on 23 December 2026, with marks fixed first. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed, the expanding Gowdy test ends earlier than in the paper, and in the collapsing one Z4c&rsquo;s error is more than twice the paper&rsquo;s."
   },
   {
    "key": "blackholes",
@@ -798,7 +806,7 @@
    "piece": "Generalized harmonic formulation",
    "page": "verification/harmonic-excision.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>",
-   "comment": "The constraint-damping rates agree with the paper to four digits or better; the exact solutions and the GPU run pass."
+   "comment": "The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup> (1&nbsp;% allowed); the exact solutions and the GPU run pass."
   },
   {
    "key": "excision",
@@ -811,8 +819,8 @@
    "key": "bosonstars",
    "piece": "Boson and Proca stars",
    "page": "verification/fundamental-fields.html",
-   "papers": "Helfer et al.; Evstafyeva et al. 2023; Sanchis-Gual et al. 2017",
-   "comment": "The equilibrium stars&rsquo; masses and frequencies agree."
+   "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>; <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>",
+   "comment": "The equilibrium stars agree with the published values within 0.2&nbsp;%, but two of ten numbers miss the mark, half a unit of the last printed digit. A second, independent solution agrees with ours."
   },
   {
    "key": "collision",
