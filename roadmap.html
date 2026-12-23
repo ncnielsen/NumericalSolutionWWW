@@ -50,7 +50,8 @@
 <tbody>
 <tr><td><strong>0.14</strong><br>Verification, and domain decomposition begun</td><td>The checks that fail or were judged without a pass mark fixed beforehand: the magnetised star at rest, the eight checks to be judged again with marks, and the boson-star collision at half the published resolution. Domain decomposition, one run over many GPUs, is started in parallel and ships in a version before 1.0, when it is ready.</td><td>Verification to 100 %</td><td></td><td><span class="pill wip">In progress</span></td></tr>
 <tr><td><strong>0.15</strong><br>Domain decomposition</td><td>One simulation spread over many GPUs, in different computers or in the same one: black-hole binaries first, with boson and Proca stars, computationally equivalent to one card; measured speeds at a finest spacing of about 0.004 M, with time estimates for a full simulation. Earlier if it is ready. What follows is in <a href="roadmap.html#scaling">Scaling, step by step</a>.</td><td></td><td></td><td><span class="pill todo">Planned</span></td></tr>
-<tr><td><strong>1.0</strong><br>Scale and new methods</td><td>Domain decomposition also for neutron stars, with magnetic fields and neutrinos, and for cosmology; load balancing between the cards, scaling measurements; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries. <small>(items 4a, 4b, 4c, 3y-6, 7e, 7c, 6x-g)</small></td><td>Verification to 100 %, Domain decomposition, Formulations and boundaries, Scaling, Extensions</td><td>Long binary waveforms; a survey across volunteer machines</td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><strong>0.16</strong><br>Neutron stars and cosmology over many GPUs</td><td>Domain decomposition also for neutron stars, with magnetic fields and neutrinos, and for cosmology; the work shared out evenly between the cards. Black holes cut out of the grid while they move, if the <a href="research/moving-excision/index.html">research on it</a> succeeds in time; if not, 0.16 comes without it.</td><td></td><td></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><strong>1.0</strong><br>Stable and verified</td><td>Scaling measurements; every check that fails explained; the GPU tests run on a card of each NVIDIA generation; a stable interface, with extensions that add pieces to run files (an initial-data kind, a matter source, an observer); absorbing constraint-preserving outer boundaries. <small>(items 4a, 4b, 4c, 3y-6, 7e, 7c, 6x-g)</small></td><td>Verification to 100 %, Domain decomposition, Formulations and boundaries, Scaling, Extensions</td><td>Long binary waveforms; a survey across volunteer machines</td><td><span class="pill todo">Planned</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -72,13 +73,16 @@
 <li id="scale-v2"><strong>Domain decomposition: boson stars, Proca stars and light.</strong> Use the same blocks for black-hole runs that carry extra fields.</li>
 <li id="scale-m1"><strong>Domain decomposition: over a network.</strong> Let one black-hole run use the GPUs of two computers over a network cable, NVIDIA and AMD together, with the same results as on one card; measure how much time the network costs.</li>
 </ul>
-<h3>1.0</h3>
+<h3>0.16</h3>
 <ul>
 <li id="scale-f1-f3"><strong>Domain decomposition: neutron stars.</strong> Spread stars on refined grids over many GPUs, with mass conserved exactly as on one card.</li>
 <li id="scale-f4"><strong>Domain decomposition: magnetic fields.</strong> Carry the magnetic field across the blocks without creating magnetic charge.</li>
 <li id="scale-f5"><strong>Domain decomposition: neutrinos.</strong> Carry neutrino cooling and transport across the blocks.</li>
 <li id="scale-f6"><strong>Balanced work for stars.</strong> Measure how uneven the work inside stars is, and share it out evenly among the cards.</li>
 <li id="scale-c1"><strong>Domain decomposition: cosmology.</strong> Spread a periodic universe over many GPUs, so that the papers' 512³ grid fits ordinary ones.</li>
+</ul>
+<h3>1.0</h3>
+<ul>
 <li id="scale-o1"><strong>RAM expansion for every refined grid.</strong> Measure whether moving blocks between RAM and the card costs at most twice the time; if so, offer it for every refined grid.</li>
 </ul>
 <h3>After 1.0</h3>
