@@ -2,7 +2,7 @@ The AMD wording for the case that every GPU test has passed on the Radeon RX 907
 In this folder's repository, before the release's build:
   1. in the code repository, release_0.14_amd_passed.patch first (it also changes scaling_matrix.json), and then
      notes/release-0.14/fix_scaling_matrix.py on that file;
-  2. git apply notes/release-0.14/amd_passed.patch
+  2. git apply notes/release-0.14/amd_passed.patch (before any RELEASE-FILL is filled in: afterwards it no longer fits);
   3. fill in every TO FILL: the number of tests (data/*.json, get-started.html, scalability/gpus.html,
      verification/computational-equivalence.html) and the day (data/measurements.json);
   4. ./deploy.sh --dry-run: it lists what is left, and an upload is refused until nothing is.
