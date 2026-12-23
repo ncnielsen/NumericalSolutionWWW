@@ -115,12 +115,13 @@ another code’s waveform therefore needs the usual time and phase alignment (an
 fixing).</p>
 <h2 id="which-modes-to-trust"><a class="header" href="#which-modes-to-trust">Which modes to trust</a></h2>
 <p><strong>Sum over l = 2 to 4 unless you have checked the higher modes.</strong> The extraction is exact for solutions of Einstein’s equations, at l = 8 as at l = 2 (tests with
-known answers). But a Cauchy grid also carries short waves that it doesn’t resolve, with ω times the spacing about 1, after the initial burst and for the rest of
+known answers). But a Cauchy grid also carries short waves that it doesn’t resolve, with ω times the spacing at the worldtube about 1.1 (measured at r = 30), after the initial burst and for the rest of
 the run. They solve no equation, they are about equally strong in every l, and on the way to null infinity the news
 multiplies them by about l². For the equal-mass binary R1 at M/32 they put a quarter as much energy into l = 5 to 8 as the waves have in l = 2 to 4,
 where a real binary of this kind has almost none; in the sum over l = 2 to 4 the noise is about 1 %. No option of <code>roemer cce</code> removes that; a finer Cauchy grid lowers it.</p>
 <p>These short waves are trapped in the refined boxes: a box carries waves that are too short for its coarser neighbour, and they cannot leave it. On flat space such trapped waves can grow slowly by
-themselves; on a binary that is likely, but not shown. More dissipation (<code>[evolution] dissipation</code>) lowers them; what that costs the physical waves has not been measured on a binary.</p>
+themselves; on a binary that is likely, but not shown. More dissipation (<code>[evolution] dissipation</code>) lowers them; what that costs the physical waves is estimated only (about 4.5 %
+of the (2,2) wave at r = 50 with dissipation 0.5) and not measured on a binary.</p>
 <p><code>roemer cce</code> prints the radiated energy of each l (attributes <code>energy.l2</code>, <code>energy.l3</code>, …) and a note when l &gt; 4 hold more than 2 % of the energy of l ≤ 4.
 Two checks tell noise from waves: noise goes on after the ringdown, and it changes with the worldtube’s radius. If your binary radiates in high modes (unequal masses, eccentric or
 fast orbits), make these checks before you believe either answer.</p>

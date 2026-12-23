@@ -309,7 +309,7 @@
      "since": "0.9",
      "title": "A binary neutron-star merger: failed",
      "piece": "fluid",
-     "result": "Two equal stars of 1.515 solar masses (polytrope, &Gamma; = 2) at three resolutions (finest spacing 554, 369 and 277 m). <strong>Three of four marks are missed:</strong> the merger comes at 7.92&nbsp;ms at the finest resolution, the frequency is 1309&nbsp;Hz at the coarsest, and the times (8.01, 8.08 and 7.92&nbsp;ms) do not converge. The peak strain amplitude R|h<sub>22</sub>|/M, 0.230&ndash;0.233, is inside. No collapse time is claimed, because those do not converge either. The cause is not known; the three runs differ in more than their spacing, and a consistent series is planned. See <a href=\"verification/neutron-stars.html#merger\">A binary neutron-star merger</a>.",
+     "result": "Two equal stars of 1.515 solar masses (polytrope, &Gamma; = 2) at three resolutions (finest spacing 554, 369 and 277 m). <strong>Three of four marks are missed:</strong> the merger comes at 7.92&nbsp;ms at the finest resolution, the frequency is 1309&nbsp;Hz at the coarsest, and the times (8.01, 8.08 and 7.92&nbsp;ms) do not converge. The peak strain amplitude R|h<sub>22</sub>|/M, 0.230&ndash;0.233, is inside; read at r = 400, it is about 1.5&nbsp;% too large (<a href=\"verification/waves.html#finite-radius\">why</a>) and stays inside when corrected. No collapse time is claimed, because those do not converge either. The cause is not known; the three runs differ in more than their spacing, and a consistent series is planned. See <a href=\"verification/neutron-stars.html#merger\">A binary neutron-star merger</a>.",
      "expected": "Cook et al. 2023 (GR-Athena++): 7.80 &plusmn; 0.09&nbsp;ms at N = 128, 1340 &plusmn; 20&nbsp;Hz at N = 64, amplitude 0.221&ndash;0.236, times that converge",
      "verdict": "fail",
      "mark": "four marks, fixed before this judgement; the results were known",
@@ -482,14 +482,14 @@
      "since": "0.12",
      "title": "Two boson stars head-on: half the published resolution, not the published test",
      "piece": "collision",
-     "result": "The published test is <strong>still not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. A step at half that resolution (M/11.5) runs through the merger since 0.14, with the dissipation raised from 0.1 to 0.5: a horizon from t = 112 on, with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.12&nbsp;% until t = 110; the radiated energy is 5.97, 5.97 and 5.66&times;10<sup>&minus;4</sup> M on spheres at r = 60, 90 and 120, that is 5 to 10&nbsp;% below the published value. <strong>One coarse run, no error bar: a step, not a validation.</strong> With the default dissipation the run stopped at t = 194: a grid-scale mode of the field grew inside the horizon. <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md\">The run and its limits</a>.",
+     "result": "The published test is <strong>still not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. A step at half that resolution (M/11.5) runs through the merger since 0.14, with the dissipation raised from 0.1 to 0.5: a horizon from t = 112 on, with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.12&nbsp;% until t = 110; the radiated energy is 5.97, 5.97 and 5.66&times;10<sup>&minus;4</sup> M as recorded on spheres at r = 60, 90 and 120, below the published value. By how much is not safe to say: 0.14 reads waves at one radius with an error (<a href=\"verification/waves.html#finite-radius\">what is wrong</a>), and here, where the metric far away is not the usual one, it can act the other way. <strong>One coarse run, no error bar: a step, not a validation.</strong> With the default dissipation the run stopped at t = 194: a grid-scale mode of the field grew inside the horizon. <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md\">The run and its limits</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>, Fig. 6 (digitised before any run): radiated energy 6.280&times;10<sup>&minus;4</sup> M; mark 5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, and a horizon at the merger",
      "verdict": "not tested",
      "mark": "5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, fixed before any run; for the step at M/11.5, the boson number within 1&nbsp;% until the merger and a horizon at the merger: both met",
      "paper": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
      "quantity": "Two boson stars head-on: radiated energy, the horizon at the merger",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/83bfcfc\"><code>83bfcfc</code></a>, 21 Dec 2026, completed in <a href=\"https://github.com/ncnielsen/roemer/commit/3266463\"><code>3266463</code></a>, 21 Dec 2026",
-     "outcome": "Not judged: at M/11.5 a horizon from t = 112 and 5.66&ndash;5.97&times;10<sup>&minus;4</sup> M, 5 to 10&nbsp;% low"
+     "outcome": "Not judged: at M/11.5 a horizon from t = 112 and 5.66&ndash;5.97&times;10<sup>&minus;4</sup> M as recorded, below the published value"
     },
     {
      "since": "0.13",
@@ -622,7 +622,7 @@
      "since": "0.6",
      "title": "Waveforms extrapolated to infinity: failed",
      "piece": "psi4",
-     "result": "The R1 binary&rsquo;s &Psi;<sub>4</sub> on spheres at r = 30 to 50M, extrapolated to infinity by <code>roemer waves</code>. The radiated energy is 0.0362 and 0.0371 (extrapolation of order 1 and 2), the angular momentum 0.2554 and 0.2367: <strong>only the last is inside its mark.</strong> The cause is the analysis, not the evolution: the spheres are too close, the records too sparse, and the initial burst is counted. The characteristic extraction of the same binary (M/32) gives the catalogue&rsquo;s energy. From spheres at r &le; 50M expect an error of about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum.",
+     "result": "The R1 binary&rsquo;s &Psi;<sub>4</sub> on spheres at r = 30 to 50M, extrapolated to infinity by <code>roemer waves</code>. The radiated energy is 0.0362 and 0.0371 (extrapolation of order 1 and 2), the angular momentum 0.2554 and 0.2367: <strong>only the last is inside its mark.</strong> The cause is the analysis, not the evolution: the spheres are too close, the records too sparse, and the initial burst is counted. The characteristic extraction of the same binary (M/32) gives the catalogue&rsquo;s energy. From spheres at r &le; 50M expect an error of about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum. Values at one radius have a further error (<a href=\"verification/waves.html#finite-radius\">details</a>).",
      "expected": "Br&uuml;gmann et al. 2008, Sec. VI.B: energy 0.03506 &plusmn; 2&nbsp;%, angular momentum 0.232 &plusmn; 0.0063",
      "verdict": "fail",
      "mark": "both, at orders 1 and 2, fixed before this judgement; the results were known",
@@ -840,7 +840,7 @@
    "page": "verification/fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
    "since": "0.12",
-   "comment": "The published test is not made: its resolution needs about 150 GB. At half that resolution the stars merge and form a horizon, and the radiated energy is 5 to 10&nbsp;% below the published value: one coarse run, not a validation."
+   "comment": "The published test is not made: its resolution needs about 150 GB. At half that resolution the stars merge and form a horizon, and the radiated energy comes out below the published value, by how much is not safe to say: one coarse run, not a validation."
   },
   {
    "key": "superradiance",
