@@ -381,8 +381,8 @@
 <h2 id="full-run">A whole run at a spacing of 0.004&nbsp;M</h2>
 <p>How long would two black holes take from orbit to merger and beyond, 250&nbsp;M in all, with a finest spacing of 0.0039&nbsp;M? <i>M</i> is the total mass; it measures both length and time. That spacing can mean very different grids. Here are two, both with the finest boxes only round the centre of each hole, inside the horizon:</p>
 <ul>
-<li><strong>The smaller run:</strong> 3 to 8 million points, 5&nbsp;GB on the cards. At the horizons the spacing is about 1/32&nbsp;M.</li>
-<li><strong>The larger run:</strong> 24 to 53 million points, 35&nbsp;GB on the cards. Everything is twice as fine outside the centres, and the finest boxes are twice as wide.</li>
+<li><strong>The smaller run:</strong> 3 to 8 million points, 4&nbsp;GB on the cards. At the horizons the spacing is about 1/32&nbsp;M.</li>
+<li><strong>The larger run:</strong> 24 to 53 million points, 25&nbsp;GB on the cards. Everything is twice as fine outside the centres, and the finest boxes are twice as wide.</li>
 </ul>
 <h3>The smaller run</h3>
 <!-- dd:run_small -->
@@ -452,8 +452,8 @@
 </figure>
 <!-- /dd:network -->
 
-<p>Covering the horizons themselves at 0.0039&nbsp;M is a question of memory first: one hole at rest needs about 140&nbsp;GB on the cards, and two holes that merge about 540&nbsp;GB.</p>
-<p class="small">All times are calculated by <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/tools/domain_decomposition_model.py">a short program in the repository</a>; none is measured. For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for the program planned for 0.15; today&rsquo;s takes about half as long again on one card. Assumed: sending is hidden as well as possible, the levels are cut at the same places so that little passes between them, the RX 9070 XT and the H100 gain as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out. Corrected on 23 December 2026: the first version of these tables, online for an evening, gave times that were too long: 1.4 to 2 times on fast connections, and more on slow ones.</p>
+<p>Covering the horizons themselves at 0.0039&nbsp;M is a question of memory first: one hole at rest needs about 100&nbsp;GB on the cards, and two holes that merge about four times as much.</p>
+<p class="small">All times are calculated by <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/tools/domain_decomposition_model.py">a short program in the repository</a>. On one RTX 4090 they are checked: <a href="#measured">the measured times</a> are 3 to 5&nbsp;% shorter. With several cards nothing is measured yet. For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for the program planned for 0.15; today&rsquo;s takes about half as long again on one card. Assumed: sending is hidden as well as possible, the levels are cut at the same places so that little passes between them, the RX 9070 XT and the H100 gain as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out. Corrected on 23 December 2026: the first version of these tables, online for an evening, gave times that were too long: 1.4 to 2 times on fast connections, and more on slow ones. It also gave too much memory, 35&nbsp;GB instead of 25 for the larger run.</p>
 
 <h2 id="short-run">The shortest run that gives the whole time</h2>
 <p>Nobody needs to compute for days to know how long a run takes. The work per time step is the same until boxes merge, so each phase is measured once and multiplied by its length:</p>
@@ -481,16 +481,30 @@
 </table>
 </div>
 <!-- /dd:phases_table -->
-<p><strong>The method is tested before it is used.</strong> A run whose whole time is known, 3043&nbsp;s on one RTX 4090, must be predicted from its short pieces within 10&nbsp;%. If it is not, no whole-run time is published until the cause is found.</p>
-<p>The measurements are planned for 0.15. Measured times will then stand beside the calculated ones, with the program, so that anyone can repeat them on their own GPUs and network.</p>
+<p><strong>The method is tested before it is used.</strong> A run whose whole time is known, 3043&nbsp;s on one RTX 4090, had to be predicted from its short pieces within 10&nbsp;%. It was: the pieces give 2785&nbsp;s, 8.5&nbsp;% less. Part of the difference is output, which the pieces leave out.</p>
+<p>The measurements on several cards are planned for 0.15. Measured times will then stand beside the calculated ones, with the program, so that anyone can repeat them on their own GPUs and network.</p>
 
 <h2 id="measured">Measured so far</h2>
+<h3>Black holes at 0.004&nbsp;M on one RTX 4090</h3>
+<p>23 December 2026, with the method of short pieces. &ldquo;Blocks&rdquo; is the program for domain decomposition, here with one card.</p>
+<div class="table-responsive"><table>
+<thead><tr><th>Run</th><th>Today&rsquo;s program</th><th>Blocks</th></tr></thead>
+<tbody>
+<tr><td>Smaller run, holes apart, per&nbsp;M</td><td>39.9&nbsp;s</td><td><strong>25.3&nbsp;s</strong></td></tr>
+<tr><td>Smaller run, all levels merged, per&nbsp;M</td><td>145&nbsp;s</td><td><strong>106&nbsp;s</strong></td></tr>
+<tr><td>Smaller run, 250&nbsp;M in all</td><td>5.5&nbsp;h</td><td><strong>3.8&nbsp;h</strong></td></tr>
+<tr><td>Larger run, holes apart, per&nbsp;M</td><td>does not fit</td><td><strong>175&nbsp;s</strong></td></tr>
+<tr><td>Larger run, 4 of 5 levels merged, per&nbsp;M</td><td>does not fit</td><td><strong>477&nbsp;s</strong></td></tr>
+<tr><td>Larger run, all levels merged</td><td>does not fit</td><td>does not fit: needs 25.4&nbsp;GB, and 24.5 were free</td></tr>
+</tbody></table></div>
+<p>Wherever both programs ran, their results are identical in every bit. The times are for the evolution alone, without output and checkpoints.</p>
+<h3>Earlier tests</h3>
 <p>With the development version on one RTX 4090, 22 December 2026:</p>
 <ul>
 <li><strong>Same results.</strong> A grid cut into 1 to 64 blocks on one card: no value differs from the uncut grid&rsquo;s.</li>
 <li><strong>Small blocks are slower.</strong> A plain grid of 97&sup3; points needs 12.3&nbsp;ns per point and stage uncut, and 16.3&nbsp;ns in blocks of about 48&sup3;: 32&nbsp;% more, where the aim was at most 5&nbsp;%. That is why blocks are chosen as large as possible.</li>
 </ul>
-<p>Several GPUs have so far only been emulated in tests. Nothing has been measured on two real cards. Computing while the borders travel, and the way over a network, are being built.</p>
+<p>Several GPUs have so far only been emulated in tests. Nothing has been measured on two real cards. Computing while the borders travel is built and tested that way; the way over a network is being built.</p>
 
 <h2 id="status">Status</h2>
 <p>Planned, from 0.15, with black holes first: see <a href="#physics">which physics it covers</a>.</p>
