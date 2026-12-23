@@ -331,6 +331,10 @@
      "source": "context_ai_assisted_development/08_documentation/roadmap_progress.md"
     },
     {
+     "text": "The R1 binary after its boxes have merged (seven boxes): 6.42 s per coarse step with 0.14, 8.74 s before (1.36 times quicker); the processor was busy with other work during both",
+     "source": "context_ai_assisted_development/08_documentation/plan_band_kernel.md"
+    },
+    {
      "text": "Initial data (conformal thin-sandwich), n = 129, conjugate gradients on the card: 8 s (146 s on the processor)",
      "source": "context_ai_assisted_development/08_documentation/roadmap_progress.md"
     },
@@ -352,11 +356,11 @@
     }
    ],
    "tested": {
-    "code": "0.13.0",
-    "tests": 113,
-    "date": "22 Dec 2026",
+    "code": "0.14.0",
+    "tests": "RELEASE-FILL-GPU-TESTS",
+    "date": "RELEASE-FILL-DAY Dec 2026",
     "current": true,
-    "golden": 22
+    "golden": "RELEASE-FILL-GOLDEN"
    }
   }
  },
@@ -370,7 +374,7 @@
   {
    "id": "headon",
    "name": "Head-on collision of two black holes",
-   "paper": "Anninos et al. 1995",
+   "paper": "Sperhake et al. 2011 (still running)",
    "page": "verification/black-holes.html"
   },
   {
@@ -382,7 +386,7 @@
   {
    "id": "star",
    "name": "An unstable star: collapse or migration",
-   "paper": "Font et al. 2002; Baiotti et al. 2005",
+   "paper": "Font et al. 2002; Thierfelder et al. 2011",
    "page": "verification/neutron-stars.html"
   },
   {
@@ -399,7 +403,7 @@
   },
   {
    "id": "boson",
-   "name": "Two boson stars head-on (not run to the end)",
+   "name": "Two boson stars head-on (at half the published resolution)",
    "paper": "Helfer et al. 2021",
    "page": "verification/fundamental-fields.html"
   },
@@ -1930,7 +1934,6 @@
    "date": "21 Dec 2026",
    "source": "context_ai_assisted_development/08_documentation/coordination.md",
    "where": "coordination log, 21 Dec 13:46",
-   "main": true,
    "wall_approx": true
   },
   {
@@ -1948,6 +1951,23 @@
    "date": "22 Dec 2026",
    "source": "context_ai_assisted_development/08_documentation/release_gate_0.13.md",
    "where": "release gate 0.13"
+  },
+  {
+   "problem": "boson",
+   "run": "head_on_soli_adjusted_m11.toml with dissipation 0.5 (M/11.5)",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "grid": "finest M/11.5",
+   "t_sim": 400,
+   "t_unit": "",
+   "sim_text": "to t = 400, through the merger",
+   "wall_s": 7473.0,
+   "cost": "none (own card)",
+   "date": "23 Dec 2026",
+   "source": "benchmarks/runs/boson_stars/results_m11_0.14/README.md",
+   "where": "the run's record",
+   "main": true
   },
   {
    "problem": "release",

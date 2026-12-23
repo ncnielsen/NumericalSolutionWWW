@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>Domain decomposition</h1>
-		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Planned, from 0.15.</p>
+		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. In progress, for 0.15.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -507,7 +507,7 @@
 <p>Several GPUs have so far only been emulated in tests. Nothing has been measured on two real cards. Computing while the borders travel is built and tested that way; the way over a network is being built.</p>
 
 <h2 id="status">Status</h2>
-<p>Planned, from 0.15, with black holes first: see <a href="#physics">which physics it covers</a>.</p>
+<p>In progress, for 0.15, with black holes first: see <a href="#physics">which physics it covers</a>.</p>
 <p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. The first version is developed and tested on two computers, one with an NVIDIA and one with an AMD card.</p>
 <p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. <a href="../roadmap.html#scale-m1">The cost of the network is measured</a> for 0.15. The internet is too slow.</p>
 <p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>

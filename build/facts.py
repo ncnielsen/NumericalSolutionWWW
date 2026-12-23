@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CODE = os.path.join(os.path.dirname(ROOT), "tensor")
+CODE = os.environ.get("CODE_REPO") or os.path.join(os.path.dirname(ROOT), "tensor")  # CODE_REPO: a preview from another worktree (deploy.sh)
 CRATES = {"tests_core": "numerical-relativity", "tests_gpu": "numerical-relativity-gpu"}
 
 path = os.path.join(ROOT, "data", "facts.json")
@@ -31,6 +31,8 @@ if "--tests" in sys.argv:
     facts["tests_total"] = sum(facts[k] for k in CRATES)
 # from 0.13 on the total is the release record's: every test of the processor suite, the ignored ones included (all crates but the Python module)
 record = os.path.join(CODE, "benchmarks", "release_records", facts["version"] + ".json")
+if not os.path.exists(record) and "--tests" not in sys.argv:
+    facts["tests_total"] = "RELEASE-FILL-TESTS-TOTAL"  # filled by the next build once the record exists; deploy.sh refuses to upload it
 if os.path.exists(record):
     suite = next((s for s in json.load(open(record, encoding="utf-8"))["suites"] if s["name"] == "Processor suite"), None)
     if suite:
@@ -84,7 +86,8 @@ def line_counts(text, is_test_file):
 
 
 def release_stats(tag):
-    files = git("ls-tree", "-r", "--name-only", tag).split()
+    rev = tag if git("rev-parse", "-q", "--verify", tag) else "HEAD"  # HEAD: a preview before the release's tag exists
+    files = git("ls-tree", "-r", "--name-only", rev).split()
     crates, total = [], {"tests": 0, "source": 0, "test_lines": 0, "docs": 0}
     for folder, name in STAT_CRATES:
         c = {"crate": name, "tests": 0, "source": 0, "test_lines": 0, "docs": 0}
@@ -93,7 +96,7 @@ def release_stats(tag):
         for f in files:
             if not f.startswith(folder + "/") or not f.endswith((".rs", ".cu")):
                 continue
-            text = git("show", f"{tag}:{f}")
+            text = git("show", f"{rev}:{f}")
             test_file = "/tests/" in "/" + f[len(folder):] or f.endswith("/tests.rs")
             a, b, d = line_counts(text, test_file)
             c["source"] += a; c["test_lines"] += b; c["docs"] += d
@@ -102,7 +105,7 @@ def release_stats(tag):
         for k in total:
             total[k] += c[k]
     guide = sum(1 for f in files if f.startswith("docs/guide/src/") and f.endswith(".md")
-                for l in git("show", f"{tag}:{f}").splitlines() if l.strip())
+                for l in git("show", f"{rev}:{f}").splitlines() if l.strip())
     total["guide"] = guide
     total["docs"] += guide
     return {"tag": tag, "crates": crates, "total": total}

@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 13 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 13 of 29</div>
 		<h1>Standard benchmarks</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#settings-that-matter">Settings that matter</a></li><li><a href="#ccz4-and-z4cc">CCZ4 and Z4cc</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#results">Results</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#settings-that-matter">Settings that matter</a></li><li><a href="#what-to-expect-and-what-fails">What to expect, and what fails</a></li><li><a href="#ccz4-and-z4cc">CCZ4 and Z4cc</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#the-algebraic-constraints">The algebraic constraints</a></li><li><a href="#results">Results</a></li></ol></aside>
 		<div class="content prose guide">
 <p>How do you know an evolution code is right? One good way is to run the problems everyone else runs, where
 the answers are known. The community “Apples with Apples” testbeds (Alcubierre et al., <em>Toward standard testbeds for
@@ -84,6 +84,25 @@ grows on top, faster at higher resolution. To get settings that work, follow the
 <p>With these settings the A = 0.01 gauge wave converges at 4th order to t = 1000 with Z4c and CCZ4, and
 the A = 0.1 gauge wave passes with damped CCZ4 (as in the paper) and, at ρ ≥ 2, with damped Z4c.
 <code>benchmarks/runs/testbeds/run_paper_settings.sh</code> runs the whole matrix this way.</p>
+<h2 id="what-to-expect-and-what-fails"><a class="header" href="#what-to-expect-and-what-fails">What to expect, and what fails</a></h2>
+<p>Judged against marks taken from the published runs, not every test passes. Know these four before you read your own output:</p>
+<ul>
+<li><strong>Robust stability: the noise does grow.</strong> No run crashes and the growth is not exponential, but without damping and
+dissipation the error of γ_xx rises from 1.4·10⁻⁹ at t = 10 to 1.6·10⁻⁶ at t = 1000 (Z4c, ρ = 1), eleven-fold between
+t = 500 and 1000 alone. The constraint norms stay small meanwhile, so look at the <code>error</code> column. The cause, shown at
+ρ = 1, is the algebraic constraints (<a href="#the-algebraic-constraints">below</a>).</li>
+<li><strong>Expanding Gowdy ends early.</strong> The runs stop being finite at t = 12 to 14 with the specified exact lapse (Gowdy time, which starts
+at 1; the output counts from 0), and are useless a little before. They end at t = 14, 16 and 17 (ρ = 1, 2, 4)
+with the algebraic slicing of Daverio et al., whose own runs reach t = 26 to 28 at ρ = 2 and 4. Until t = 10 the errors with that slicing are smaller than theirs. With <code>--every 10</code> the last line written is
+much earlier than the end; use <code>--every 1</code> to see it. The damping term, which grows with the lapse, is the likely cause; this
+is not shown.</li>
+<li><strong>Gauge waves in the puncture gauge.</strong> <code>--gauge puncture-ch</code> does not drive the wave to flat space, which is what Cao &amp; Hilditch report of theirs. At
+A = 0.01 the wave in the lapse survives; at A = 0.1 the lapse decays to zero everywhere from t ≈ 120 to 140 on, at every
+resolution. Such a run goes on to t = 1000 without an error message, so check <code>alpha_max</code>.</li>
+<li><strong>Collapsing Gowdy with Z4c</strong> converges at fourth order, with errors 2.0 to 2.6 times those of Daverio et al.; CCZ4’s are 1.3 to
+1.4 times theirs.</li>
+</ul>
+<p>A run that lives to t = 1000 is not yet accurate: at ρ = 1 and A = 0.1 the error of the gauge wave is then larger than the wave.</p>
 <h2 id="ccz4-and-z4cc"><a class="header" href="#ccz4-and-z4cc">CCZ4 and Z4cc</a></h2>
 <p>Z4c is the default formulation, but there are two others you can switch to. <code>Z4cParams::formulation</code> (run files:
 <code>[evolution] formulation = "ccz4"</code>) selects the covariant conformal Z4 system (CCZ4, Alic et al. 2012) or the hybrid
@@ -103,8 +122,12 @@ waves fail sooner than with Z4c, and dissipation helps less. With robust stabili
 linearly with BSSN, at the same rate at every resolution, while Z4c’s stays small. That is not an exponential
 instability, and it comes from the test’s noise, not from the evolution: the random noise breaks the algebraic
 constraints det γ̃ = 1 and Ã trace-free, and in BSSN such a violation doesn’t propagate away (a constant trace of Ã
-makes det γ̃ drift linearly). Data that satisfy the two algebraic constraints at t = 0 show no growth. Brügmann et al.
-impose these constraints at every step; Roemer does not, in BSSN as in Z4c.</p>
+makes det γ̃ drift linearly). Data that satisfy the two algebraic constraints at t = 0 show no growth.</p>
+<h2 id="the-algebraic-constraints"><a class="header" href="#the-algebraic-constraints">The algebraic constraints</a></h2>
+<p>Brügmann et al. impose det γ̃ = 1 and tr Ã = 0 at every step, and so do many codes; Roemer imposes them in none of its
+formulations. With BSSN a violation shows in the Hamiltonian constraint. With Z4c and CCZ4 that constraint stays small, but the metric
+error of the robust-stability test grows all the same. In a trial run at ρ = 1 that imposed both after every step, the error at
+t = 1000 was 2.7·10⁻⁸ instead of 1.6·10⁻⁶ and grew linearly. The test’s noise breaks these constraints on purpose.</p>
 <p>Back to the testbeds: each run writes <code>&lt;test&gt;_&lt;gauge&gt;_rho&lt;ρ&gt;.csv</code> with columns
 <code>t, H_linf, H_l2, M_linf, M_l2, error, alpha_min, alpha_max</code>, and a <code>.provenance.txt</code> file with
 the settings. A run that becomes non-finite stops and reports the time: the paper’s “or until

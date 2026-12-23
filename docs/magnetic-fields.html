@@ -32,20 +32,21 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 20 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 20 of 29</div>
 		<h1>Magnetic fields: ideal GRMHD</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html" aria-current="page">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-these-methods">Why these methods</a></li><li><a href="#variables-and-equations">Variables and equations</a></li><li><a href="#the-staggered-grid">The staggered grid</a></li><li><a href="#primitive-recovery">Primitive recovery</a></li><li><a href="#refined-boxes">Refined boxes</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#on-the-gpu">On the GPU</a></li><li><a href="#checks">Checks</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html" aria-current="page">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-these-methods">Why these methods</a></li><li><a href="#variables-and-equations">Variables and equations</a></li><li><a href="#the-staggered-grid">The staggered grid</a></li><li><a href="#primitive-recovery">Primitive recovery</a></li><li><a href="#refined-boxes">Refined boxes</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#keep-the-outer-boundary-far-away">Keep the outer boundary far away</a></li><li><a href="#does-a-star-at-rest-keep-its-field">Does a star at rest keep its field?</a></li><li><a href="#on-the-gpu">On the GPU</a></li><li><a href="#checks">Checks</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The cell-centred fluid of <a href="fluids.html#stars-on-refined-grids">refined runs</a> can carry a magnetic field:
 ideal general-relativistic magnetohydrodynamics (GRMHD), with the field kept divergence-free to round-off on every
 box of the refinement tree. It is turned on in the run file with <code>[fluid] mhd = true</code>.</p>
 <p><strong>Read this first:</strong> in the one full comparison with a published magnetised merger (Wen et al. 2026), the growth and
 the size of the magnetic energy did <strong>not</strong> agree with the paper. Do not rely on the magnetic energy of a merger (see the
-<a href="validation.html#known-limitations-of-release-010">known limitations</a>).</p>
+<a href="validation.html#known-limitations-of-release-010">known limitations</a>). And keep the matter and its field <a href="#keep-the-outer-boundary-far-away">far from the outer boundary</a>, which
+makes a spurious magnetic field.</p>
 <h2 id="why-these-methods"><a class="header" href="#why-these-methods">Why these methods</a></h2>
 <p>The frontier reproduction repeats the magnetised binary neutron star of Wen, Kalinani, Chabanov, Campanelli,
 Ciolfi &amp; Zlochower 2026 (<a href="https://arxiv.org/abs/2605.30548">arXiv:2605.30548</a>, model 0000). They evolve the matter
@@ -169,7 +170,7 @@ held and prolong the rest from the new parent.</p>
 <p>On level 0 the ghost layers of A_i and Φ̃ are extrapolated linearly from the active region after every stage, as
 IllinoisGRMHD does (Etienne et al. 2015, sec. 3.5, eqs. 39–40: E_{i+1} = 2E_i − E_{i−1}, the innermost ghost layer
 first, in +x, +y, +z, then −x, −y, −z, then the next layer outward). <code>a_outer = "fixed"</code> holds them at their initial
-values instead (the fluid’s ghost cells on level 0 are held at the atmosphere either way).</p>
+values instead (the fluid’s ghost cells on level 0 are held at the atmosphere either way). Both have <a href="#keep-the-outer-boundary-far-away">a fault</a>.</p>
 <h2 id="in-a-run-file"><a class="header" href="#in-a-run-file">In a run file</a></h2>
 <pre><code class="language-toml">[fluid]
 mhd = true
@@ -204,6 +205,38 @@ run without the field at truncation level.</p>
 <p>The <code>magnetic</code> observer writes the magnetic energy E_mag = ½∫ W b² √γ d³x (Wen et al. 2026, eq. 3: ½∫ u^t b² √−g
 d³x), the largest and the L2 norm of the discrete ∇·B̃ and the largest |B|, over the composite grid (every box’s
 active cells not covered by a finer box).</p>
+<h2 id="keep-the-outer-boundary-far-away"><a class="header" href="#keep-the-outer-boundary-far-away">Keep the outer boundary far away</a></h2>
+<p><strong>The outer boundary makes a magnetic field that should not exist.</strong> Waves of the vector potential’s gauge travel outward at the speed of light and carry no magnetic field. When they reach the boundary of level 0, they
+leave a spurious field there, with <code>a_outer = "extrapolate"</code> and with <code>"fixed"</code>. This is a fault of the boundary conditions, not physics.</p>
+<ul>
+<li><strong>Who is affected:</strong> every magnetised run that goes on long enough for light to travel from the star to the outer boundary, above all with matter near it.</li>
+<li><strong>What happens (shown):</strong> in runs of a star on one level, with the boundary 1.06 to 1.09 stellar radii from the centre, the spurious field with <code>"extrapolate"</code>, the default, grew until the run stopped (t = 306). With <code>"fixed"</code> it reached
+4 × 10⁻³ of the magnetic energy and did not keep growing.</li>
+<li><strong>What to do:</strong> keep the matter and its field well inside the box. A boundary farther from the star than light travels during the run is safe. If the boundary must be near, use <code>a_outer = "fixed"</code>. The energy
+far outside the star shows whether a field has appeared.</li>
+<li><strong>Open:</strong> how large the effect is in long runs with a distant boundary, magnetised binaries among them.</li>
+</ul>
+<h2 id="does-a-star-at-rest-keep-its-field"><a class="header" href="#does-a-star-at-rest-keep-its-field">Does a star at rest keep its field?</a></h2>
+<p>Only if the field is in balance with the star. The field of <code>b_max</code> or <code>e_mag</code> is laid on a star computed without it, so its force moves the matter, and the field loses energy in the equations themselves, not only
+through the scheme. For the star of 5 × 10¹⁶ G, by 2.5 ms:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>loss of magnetic energy</th><th>at 369 m</th><th>at 221 m</th></tr>
+</thead>
+<tbody>
+<tr><td>whole</td><td>24.2 %</td><td>21.5 %</td></tr>
+<tr><td>the scheme’s own, measured with a field 100 times weaker</td><td>11.3 %</td><td>1.7 %</td></tr>
+<tr><td>the rest, which grows with the field’s strength</td><td>12.9 %</td><td>19.8 %</td></tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><strong>Shown:</strong> the scheme’s own loss shrinks on a finer grid, at order 3.7. The rest does not. Up to 1 ms, at 369 m, it was measured directly as work of the field on the matter.</li>
+<li><strong>Likely:</strong> all of the rest at 2.5 ms is such work.</li>
+<li><strong>Open:</strong> that measurement at 2.5 ms. And this clears the scheme for a star at rest, not for moving stars or a merger.</li>
+</ul>
+<p>To measure the scheme’s loss in your own set-up, repeat the run with <code>e_mag</code> 10⁴ times smaller (a field 100 times weaker).</p>
 <h2 id="on-the-gpu"><a class="header" href="#on-the-gpu">On the GPU</a></h2>
 <p>With <code>[device] kind = "gpu"</code> the field runs on the card (<code>gpu/src/mhd.cu</code>, compiled after the fluid’s kernels), every
 operation as on the processor (no fused multiply-add), so the output is computationally equivalent to a processor run’s: the

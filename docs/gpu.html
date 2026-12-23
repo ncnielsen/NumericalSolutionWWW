@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>GPU and out-of-core — numerical-relativity user guide — Numerical Solution</title>
+	<title>GPU and RAM expansion — numerical-relativity user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: GPU and out-of-core.">
+	<meta name="description" content="numerical-relativity user guide: GPU and RAM expansion.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=5da11454e6">
@@ -32,20 +32,20 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 9 of 29</div>
-		<h1>GPU and out-of-core</h1>
+		<div class="kicker">User guide for 0.14.0, chapter 9 of 29</div>
+		<h1>GPU and RAM expansion</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#in-core">In-core</a></li><li><a href="#out-of-core">Out-of-core</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#checking-kernels-without-a-card">Checking kernels without a card</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-whole-grid-on-the-card">The whole grid on the card</a></li><li><a href="#refined-boxes-on-the-card">Refined boxes on the card</a></li><li><a href="#ram-expansion">RAM expansion</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#checking-kernels-without-a-card">Checking kernels without a card</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A graphics card can run a simulation many times faster than the processor, with the same results to the
 last bit. The question is mostly one of memory: does your grid fit on the card? This chapter explains the
-two ways the software uses a GPU, in-core when the grid fits and out-of-core when it doesn’t, and how to
+two ways the software uses a GPU, the whole grid on the card when it fits and RAM expansion when it doesn’t, and how to
 choose between them.</p>
-<h2 id="in-core"><a class="header" href="#in-core">In-core</a></h2>
-<p>In-core is the simple case: the whole state lives in GPU memory, and it is copied back only for the
+<h2 id="the-whole-grid-on-the-card"><a class="header" href="#the-whole-grid-on-the-card">The whole grid on the card</a></h2>
+<p>This is the simple case: the whole state lives in GPU memory, and it is copied back only for the
 measurements that need it. In format 3 run files the measurements, Ψ₄ included, are made on the processor from that copy.
 </p>
 <p>The figures below are for one uniform grid:</p>
@@ -59,8 +59,14 @@ once, in one pass through memory, with the same operations in the same order as 
 so the results stay computationally equivalent (identical to the last bit) to the processor’s.</p>
 <p>To give you a sense of scale, on an RTX 4090 (24 GB) that is up to about 38 million points (a 335³ grid) with the
 low-storage integrator.</p>
-<h2 id="out-of-core"><a class="header" href="#out-of-core">Out-of-core</a></h2>
-<p>When one uniform grid is too large for the card, out-of-core takes over, in the library (<code>OutOfCoreZ4cEvolver</code>) and in format 1 run files.
+<h2 id="refined-boxes-on-the-card"><a class="header" href="#refined-boxes-on-the-card">Refined boxes on the card</a></h2>
+<p>A refined box takes the points near its faces, a band three points wide in vacuum, from the box around it. The card starts one
+thread for each point of that band and none for the points inside. For a binary black hole on seven boxes (four of
+81³ and three of 97³ points) an RTX 4090 needs 6.4 s for a coarse step, 1.4 s of it for these fills.</p>
+<h2 id="ram-expansion"><a class="header" href="#ram-expansion">RAM expansion</a></h2>
+<p>With RAM expansion, one run on one graphics card can have a grid larger than the card’s own memory: the computer’s main
+memory (RAM) holds the whole grid, and parts of it move to the card in turn. The usual technical term is <em>out-of-core</em>.</p>
+<p>One uniform grid can use it in the library (<code>RamExpansionZ4cEvolver</code>) and in format 1 run files.
 Format 3 has it for stars on refinement trees (<a href="#refinement-trees-larger-than-the-card">below</a>) and refuses the key for other runs.
 The state stays in pinned host memory and streams through the GPU in slabs of x-planes:</p>
 <ul>
@@ -69,23 +75,23 @@ The state stays in pinned host memory and streams through the GPU in slabs of x-
 <li>on NVIDIA cards uploads, kernels and downloads run on separate streams, so copies overlap with
 computation; on AMD cards they run one after another.</li>
 </ul>
-<p>The results are computationally equivalent to the in-core results.</p>
-<p>Out-of-core the limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
+<p>The results are computationally equivalent to those without it.</p>
+<p>The limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
 million points. The price is speed, which is set by the PCIe link. On PCIe Gen 3 the transfers reach about
-18.5 GB/s, and a step takes about 2.7 times the in-core time (measured at n = 201).</p>
+18.5 GB/s, and a step takes about 2.7 times as long as without RAM expansion (measured at n = 201).</p>
 <h3 id="refinement-trees-larger-than-the-card"><a class="header" href="#refinement-trees-larger-than-the-card">Refinement trees larger than the card</a></h3>
-<p>Stars on refinement trees (two neutron stars with their chains of boxes, a star on refined grids) can go out-of-core
+<p>Stars on refinement trees (two neutron stars with their chains of boxes, a star on refined grids) can use RAM expansion
 too. Add one key to <code>[device]</code>:</p>
 <pre><code class="language-toml">[device]
 kind = "gpu"
-out_of_core = "auto"
+ram_expansion = "auto"
 </code></pre>
-<p>It does two things. The first needs no host memory at all. In-core, every box keeps its own Runge–Kutta work arrays,
+<p>It does two things. The first needs no host memory at all. Without the key, every box keeps its own Runge–Kutta work arrays,
 the states before and after its step that its children read for their ghost cells, its flux registers and the
 cells’ metric of its spacetime, for the whole run, although a box needs them only while it and its children step.
 With the key they come from one pool shared by all boxes, so they exist once per level instead of once per box. For
 the frontier reproduction’s coarse run (<code>verification/frontier-bns</code>: the field, the table and M1 neutrinos, eight levels, chains
-from level 7) the layout after the merger needs about 23.7 GB in-core by <code>roemer check</code>’s count (24.2 GB while the
+from level 7) the layout after the merger needs about 23.7 GB without the key by <code>roemer check</code>’s count (24.2 GB while the
 merged box is made), close to an RTX 4090’s 24 GiB (25.8 GB), and the run did stop there, out of the card’s memory.
 Pooled it needs about 21.1 GB (20.35 GB of buffers, the table and the driver’s context), with every box on the card
 and nothing copied to or from host memory.</p>
@@ -101,28 +107,29 @@ copied onto the card:</p>
 <li>for its primitives at the end of its step.</li>
 </ul>
 <p>Afterwards only what changed is copied back. The plan is made again whenever boxes move or merge. The kernels are
-the in-core ones in the same order; only where the values wait between uses has changed, so the results are
-computationally equivalent to the in-core results and the processor’s. Checkpoints are the same files too: the key is not part of a
+those used without it, in the same order; only where the values wait between uses has changed, so the results are
+computationally equivalent to those without it and the processor’s. Checkpoints are the same files too: the key is not part of a
 run’s identity, so you can resume a run with or without it.</p>
-<p><code>roemer check</code> tells you what a run would do, at the start and after the chains’ boxes merge (a cube of 2n − 1
-points per chain level). For the frontier coarse file with the key:</p>
+<p><code>roemer check</code> tells you what a run would do, at the start and after the chains’ boxes merge (a cube with
+room for both boxes at any orientation: at most 1 + √2 times a chain box’s width, when they meet on a diagonal). For the frontier coarse file with the key:</p>
 <pre><code class="language-text">on the GPU about 16.43 GB of its memory at the start (15.70 GB of buffers, 0.33 GB the table, 0.40 GB the driver's
-context), 23.74 GB after the stars' finest boxes merge into one of 137³ (about 24.17 GB at the merger itself, while
-the old boxes still exist); 0.79 GB more with the failure ring kept once a horizon exists (...); at the start
-out-of-core: every box on the card, the work arrays pooled: about 13.19 GB of a budget of 24.04 GB (in-core
-15.70 GB), nothing streamed (...); after the merger out-of-core: every box on the card, the work arrays pooled:
-about 20.35 GB of a budget of 24.04 GB (in-core 23.01 GB), nothing streamed (...)
+context), 33.90 GB after the stars' finest boxes merge into one of 169³ (about 34.32 GB at the merger itself, while
+the old boxes still exist); 0.79 GB more with the failure ring kept once a horizon exists (...); at the start with
+RAM expansion: every box on the card, the work arrays pooled: about 13.19 GB of a budget of 24.04 GB (without RAM
+expansion 15.70 GB), nothing streamed (...); after the merger with RAM expansion: levels 1–8 in host memory; the card
+about 25.49 GB of a budget of 24.04 GB (more than the budget: even with every box streamed the tree does not fit it) (...)
 </code></pre>
 <p>Without <code>memory_budget_gb</code> it plans for a 24 GiB card; at run time the card’s own free memory decides, and the
 run’s log names the plan at the start and whenever it changes, and at the end what was streamed. To plan for a
 smaller card, to leave room for something else on it, or to test the streaming on a card that’s big enough, set
 the budget for the tree yourself:</p>
-<pre><code class="language-toml">out_of_core = "auto"
+<pre><code class="language-toml">ram_expansion = "auto"
 memory_budget_gb = 16
 </code></pre>
 <p>What does streaming cost? It depends on how many levels go to the host, because each level down steps twice as
 often. <code>roemer check</code> estimates the bytes per coarse step (on the high side: every buffer a box brings for an
-operation counts in full). For the frontier run after the merger:</p>
+operation counts in full). For the frontier run with a merged box of 137³ (what <code>check</code> assumed before 0.14; stars that meet on a
+diagonal give up to 169³, and more is streamed):</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -139,8 +146,7 @@ operation counts in full). For the frontier run after the merger:</p>
 <p>(Copies at 25 GB/s on PCIe 4 and 12 GB/s on PCIe 3, not yet overlapped with the kernels.) Compare the copy time with
 the run’s own seconds per coarse step: the first two rows cost a few per cent; streaming the finest level, which
 steps 128 times per coarse step, costs as much as the computing.</p>
-<p>These are estimates, not yet measured on a card. On the RTX 4090 with nothing else on it the run doesn’t stream at
-all.</p>
+<p>These are estimates, not yet measured on a card.</p>
 <p>If the budget is too small even for streaming every box (it needs room for the shared work arrays, the largest work
 arrays of a step and two boxes at a time), the plan says so and every box streams; the run goes on. Vacuum trees
 (black holes) don’t take the key yet.</p>
@@ -172,7 +178,7 @@ tests then run on any machine:</p>
 <p>That checks the kernels’ arithmetic and the order of the host’s launches against the processor’s Rust, for computational equivalence.
 It also behaves like a card where the host can get it wrong: copies to and from pinned host memory are
 asynchronous (a download lands in host memory only when the stream is synchronized), and buffers handed out by the
-out-of-core pool are filled with NaN rather than zeros. It doesn’t check the device compilers themselves, or races
+pool of RAM expansion are filled with NaN rather than zeros. It doesn’t check the device compilers themselves, or races
 that only real parallel threads show, so the tests on a card still decide. As a control, <code>NR_EMULATE_FLAGS="-march=native -ffp-contract=fast"</code> lets the compiler fuse, and
 the tests then fail at the first step.</p>
 <h2 id="initial-data-on-the-gpu"><a class="header" href="#initial-data-on-the-gpu">Initial data on the GPU</a></h2>

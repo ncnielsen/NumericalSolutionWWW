@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.13.0, chapter 18 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 18 of 29</div>
 		<h1>Neutron stars: the perfect fluid</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and out-of-core</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html" aria-current="page">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#equations-and-numerics">Equations and numerics</a></li><li><a href="#equations-of-state">Equations of state</a></li><li><a href="#tabulated-nuclear-equations-of-state">Tabulated nuclear equations of state</a></li><li><a href="#higher-order-numerics">Higher-order numerics</a></li><li><a href="#atmosphere">Atmosphere</a></li><li><a href="#a-star-in-a-run-file">A star in a run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#when-the-star-collapses-to-a-black-hole">When the star collapses to a black hole</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#stars-on-refined-grids">Stars on refined grids</a></li><li><a href="#tracer-particles">Tracer particles</a></li><li><a href="#on-the-gpu">On the GPU</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html" aria-current="page">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#equations-and-numerics">Equations and numerics</a></li><li><a href="#equations-of-state">Equations of state</a></li><li><a href="#tabulated-nuclear-equations-of-state">Tabulated nuclear equations of state</a></li><li><a href="#higher-order-numerics">Higher-order numerics</a></li><li><a href="#atmosphere">Atmosphere</a></li><li><a href="#a-star-in-a-run-file">A star in a run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#when-the-star-collapses-to-a-black-hole">When the star collapses to a black hole</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#stars-on-refined-grids">Stars on refined grids</a></li><li><a href="#tracer-particles">Tracer particles</a></li><li><a href="#on-the-gpu">On the GPU</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>On the processor and the GPU, computationally equivalent (identical to the last bit), on one level and on refined grids with boxes that
 follow the stars. On AMD cards only the one-level Γ-law fluid has run; refined grids and the other equations of state are untested there
@@ -575,6 +575,17 @@ Each counts only cells of the composite grid, except the covered-cell resets, wh
 finer box. The recoveries at the Runge–Kutta stages are not counted (the attributes <code>covered_resets</code> and
 <code>strong_field_resets</code> count those). Face fluxes set to zero (above) are counted at every stage in
 <code>zero_fluxes</code>; both cells see the same zero, so they change no rest mass, and the log names the first one’s position.</p>
+<p><strong>The fall-back of the prolongation in the log.</strong> Where the <code>"mc"</code> prolongation leaves a child cell without primitives, its
+parent’s children take a lower order (“Stars on refined grids” below). That moves no rest mass between the budget’s terms, so it has
+no column; the log counts it. Every tenth coarse step, when there is something to tell since the line before, and at the end for the whole run:</p>
+<pre><code class="language-text">star: t = 0.700: since t = 0.000: 60992 ghost cells fell back to a lower order (32960 to the minmod slopes, 28032 to the parent's value)
+star: t = 1.120: since t = 0.700: 56448 ghost cells fell back to a lower order (47232 to the minmod slopes, 9216 to the parent's value)
+star: fall-back to t = 1.120: 117440 ghost cells fell back to a lower order (80192 to the minmod slopes, 37248 to the parent's value)
+</code></pre>
+<p>A ghost cell counts each time it is filled, several times per step (a cell that a moving box gains counts once), so the numbers are
+much larger than the number of cells concerned. The reset recoveries are the paths <code>covered</code>, <code>strong_field</code>, <code>tau_nonpositive</code> and <code>reset_below</code> of the table above. A resumed
+run goes on counting where its checkpoint stood. Not counted: resets in a run with a magnetic field (the log says so), and faces where
+the positivity limiter takes the first-order flux. A step that fails is not in the counts.</p>
 <p>The restriction and the refluxing move rest mass between levels and keep it on the composite grid, so they have no
 column: if they did not, the remainder would show it. On a small refined star with every path forced (the test
 <code>the_rest_mass_budget_closes</code>, coupled to Z4c and in Cowling, a box moved) the remainder is about 10⁻¹⁴ of the rest
@@ -647,7 +658,8 @@ with the primitive recovery. If one child of a parent cell fails, all the prolon
 minmod slopes; if one still fails, they all take the parent’s value. If one fails even then, they all go back to
 the minmod values, and the recovery treats the failure by its own rules, as with <code>"minmod"</code>. The eight
 children average to their parent in each case, and where every child recovers, as in smooth flow, nothing changes.
-This isn’t a guarantee: a fast, compact star at a box’s edge can still stop the run, as it can with <code>"minmod"</code>.</p>
+This isn’t a guarantee: a fast, compact star at a box’s edge can still stop the run, as it can with <code>"minmod"</code>.
+The log says how many cells fell back (“Interventions” above).</p>
 <p>The same prolongation fills D Y_e, the leakage’s optical depths and the M1 radiation. The
 staggered magnetic potential has a prolongation of its own (third order).</p>
 <p>The one thing a finite-volume code must add on refined grids is <strong>refluxing</strong> (Berger &amp; Colella 1989). The coarse
@@ -749,9 +761,9 @@ fixed. On a 24 GB card that’s around 8 million points coupled, for example two
 three levels below a 129³ root.
 The magnetic field, a table’s Y_e and temperature, and M1 neutrinos add their own buffers (M1 alone about 1.2 kB
 per cell with its registers and work arrays); <code>roemer check</code> counts each of them, the table and the driver’s
-context, at the start and after the chains’ boxes merge. <code>[device] out_of_core = "auto"</code> shares the work arrays
+context, at the start and after the chains’ boxes merge. RAM expansion (<code>[device] ram_expansion = "auto"</code>) shares the work arrays
 between the boxes and, if that is not enough, keeps the coarse boxes in host memory (see
-<a href="gpu.html#refinement-trees-larger-than-the-card">GPU and out-of-core</a>).</p>
+<a href="gpu.html#refinement-trees-larger-than-the-card">GPU and RAM expansion</a>).</p>
 <p>These are the GPU’s checks (<code>fluid_tree</code> tests of the GPU crate), each comparing every value with the processor:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -770,7 +782,7 @@ between the boxes and, if that is not enough, keeps the coarse boxes in host mem
 <tr><td>GF16</td><td>a NaN in a covered cell (two levels, coupled, WENO-Z, HLLC and the limiter): the same resets, counted the same</td></tr>
 <tr><td>GR15</td><td>imported LORENE data (a synthetic data set) on two levels from a run file, with tracers, straight and stopped and resumed</td></tr>
 <tr><td>GF18–GF20, GR24</td><td>the magnetic field: see <a href="magnetic-fields.html#on-the-gpu">Magnetic fields</a></td></tr>
-<tr><td>GR34–GR36</td><td>out-of-core (see <a href="gpu.html#refinement-trees-larger-than-the-card">GPU and out-of-core</a>): the frontier physics (table, M1, the field, coupled) on three levels whose chain boxes move and merge, in-core and with every box on the card, a mixed plan and every box in host memory; the memory estimate against what the card allocates; the frontier combination from a run file with the key, straight and resumed</td></tr>
+<tr><td>GR34–GR36</td><td>RAM expansion (see <a href="gpu.html#refinement-trees-larger-than-the-card">GPU and RAM expansion</a>): the frontier physics (table, M1, the field, coupled) on three levels whose chain boxes move and merge, without RAM expansion and with every box on the card, a mixed plan and every box in host memory; the memory estimate against what the card allocates; the frontier combination from a run file with the key, straight and resumed</td></tr>
 </tbody>
 </table></div>
 </div>

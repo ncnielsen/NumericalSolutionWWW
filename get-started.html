@@ -56,7 +56,7 @@
 <ul>
 <li><strong>Rust</strong>, stable, 1.88 or newer (<a href="https://rustup.rs">rustup.rs</a>). Everything runs on the processor of any machine.</li>
 <li><strong>For an NVIDIA card:</strong> the NVIDIA driver and the NVRTC library (part of the CUDA toolkit, or the <code>cuda-nvrtc</code> package). No CUDA toolkit is needed to build: the kernels are compiled at run time for the card found.</li>
-<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list.</li>
+<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list. The code compiles for AMD cards, but Roemer 0.14 has not run on one. Planned: <a href="roadmap.html#scale-a1">0.14.1</a>. Run the tests on your card first (below).</li>
 <li><strong>Memory:</strong> about 1 kB of GPU memory per grid point (half with the low-storage integrator); for a larger grid there is <a href="scalability/gpus.html#memory">RAM expansion</a>: the computer&rsquo;s main memory holds the grid, and parts of it move to the card in turn. <code>roemer check</code> estimates what a run file needs.</li>
 </ul>
 <p>Which cards are tested: <a href="scalability/gpus.html">supported GPUs</a>.</p>
@@ -86,10 +86,10 @@ roemer run --out results first.toml</code></pre>
 
 <h2 id="library">As a library</h2>
 <pre><code>[dependencies]
-numerical-relativity = "<!-- gen:fact:version_short -->0.13<!-- /gen:fact:version_short -->"
-numerical-relativity-gpu = "<!-- gen:fact:version_short -->0.13<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
+numerical-relativity = "<!-- gen:fact:version_short -->0.14<!-- /gen:fact:version_short -->"
+numerical-relativity-gpu = "<!-- gen:fact:version_short -->0.14<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
 <p>The API is documented on <a href="https://docs.rs/numerical-relativity">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model.</p>
-<p>The core crate is also published under the software&rsquo;s name: <code>roemer = "<!-- gen:fact:version_short -->0.13<!-- /gen:fact:version_short -->"</code> gives the same crate (a facade that re-exports <code>numerical-relativity</code>, same version), and Cargo can rename it in your own code: <code>roemer = { package = "numerical-relativity", version = "<!-- gen:fact:version_short -->0.13<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
+<p>The core crate is also published under the software&rsquo;s name: <code>roemer = "<!-- gen:fact:version_short -->0.14<!-- /gen:fact:version_short -->"</code> gives the same crate (a facade that re-exports <code>numerical-relativity</code>, same version), and Cargo can rename it in your own code: <code>roemer = { package = "numerical-relativity", version = "<!-- gen:fact:version_short -->0.14<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
 
 <h2 id="python">From Python</h2>
 <pre><code>pip install roemer              # or: pip install numerical-relativity (the same package)</code></pre>
@@ -111,6 +111,7 @@ cargo build --release -p roemer # the program: target/release/roemer</code></pre
 <ul>
 <li><a href="docs/run-files.html">Run files</a>: every key, black holes, neutron stars, observers.</li>
 <li><a href="docs/black-holes.html">Black holes and mesh refinement</a> and <a href="docs/fluids.html">Fluids</a>: the physics modules and their validation.</li>
+<li>New in 0.14: <a href="docs/gpu.html">RAM expansion</a> as the one name for grids larger than the card&rsquo;s memory (<code>[device] ram_expansion</code>; <code>roemer upgrade</code> rewrites the old key); <a href="docs/null-infinity.html#which-modes-to-trust">which modes to trust</a> in a waveform; <code>roemer --help</code>.</li>
 <li>New in 0.13: <a href="docs/boson-stars.html">refinement boxes that follow boson stars</a>; <a href="docs/run-files.html">completed runs that can be continued</a> (<code>[checkpoint] keep_last</code>).</li>
 <li>New in 0.12: <a href="docs/null-infinity.html">waveforms at null infinity</a> (CCE; the memory validated at one worldtube since 0.13); <a href="docs/hyperboloidal.html">hyperboloidal slices</a> (experimental).</li>
 <li>New in 0.11: the <a href="docs/generalized-harmonic.html">generalized harmonic formulation and excision</a>, for black holes at rest; <a href="docs/scalar-gauss-bonnet.html">scalar&ndash;Gauss&ndash;Bonnet gravity</a>; <a href="docs/cosmology.html">cosmology</a>.</li>
