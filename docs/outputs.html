@@ -76,7 +76,8 @@ the constraint residual plus quadrature effects.</p>
 </code></pre>
 <ul>
 <li><code>M_ctt</code>: the ADM mass of the initial data.</li>
-<li><code>E_rad</code>, <code>J_rad</code>: radiated energy and angular momentum (time-domain integration of Ψ₄).</li>
+<li><code>E_rad</code>, <code>J_rad</code>: radiated energy and angular momentum (time-domain integration of Ψ₄; at one radius
+<a href="validation.html#psi4-finite-radius">too large</a>).</li>
 <li><code>E_caps</code>, <code>J_caps</code>: the same over the polar caps only.</li>
 <li><code>seconds</code>: wall time.</li>
 </ul>
@@ -150,7 +151,7 @@ curvature);</li>
 <li><code>psi4_re</code>, <code>psi4_im</code> and <code>abs_psi4</code>: the Weyl scalar Ψ₄, computed at each point exactly as the <code>waves</code>
 observer computes it (the same Weyl parts and the same tetrad, centred on <code>[grid] centre</code>), so at a grid
 point the field is computationally equivalent (identical to the last bit) to what the wave extraction finds there. It is radiation only in the wave zone; near the black holes it is
-just a curvature component;</li>
+just a curvature component. At finite radius it is <a href="validation.html#psi4-finite-radius">too large by (1 + M/2r)⁴</a>, 7 % at r = 30M;</li>
 <li>in star runs, <code>rho</code>, <code>press</code> (the pressure) and <code>vel</code> (v^i, a vector);</li>
 <li>with the M1 neutrino transport, <code>nu_E</code> (the radiation’s energy density E of ν_e, ν̄_e, ν_x, code units, three
 components) and <code>nu_flux_factor</code> (|F|/E of each: 0 for trapped radiation at rest, 1 for free streaming).</li>

@@ -93,7 +93,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 <tr><td><code>roemer run FILE...</code></td><td>run each run file; resumable (finished runs are skipped, interrupted ones continue from their checkpoint); <code>--from CHECKPOINT</code> branches from another run</td></tr>
 <tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it; it says where the run ends when <code>t_end</code> is not a whole number of steps</td></tr>
 <tr><td><code>roemer testbed TEST</code></td><td>a standard “Apples with Apples” testbed</td></tr>
-<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum, extrapolation to infinity, the strain</td></tr>
+<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum, extrapolation to infinity, the strain; values at one radius are <a href="validation.html#psi4-finite-radius">too large by (1 + M/2r)⁴</a></td></tr>
 <tr><td><code>roemer cce RUN.h5</code></td><td>Cauchy-characteristic extraction: the strain, news and Ψ₄ at null infinity from a <code>cce_worldtube</code> record</td></tr>
 <tr><td><code>roemer cce memory CCE.h5</code></td><td>the displacement memory and the balance-law report of a <code>roemer cce</code> output</td></tr>
 <tr><td><code>roemer fuka-points FILE.toml</code>, <code>roemer lorene-points FILE.toml</code></td><td>the grid points at which FUKA’s or LORENE’s exporter evaluates a binary-neutron-star data set</td></tr>

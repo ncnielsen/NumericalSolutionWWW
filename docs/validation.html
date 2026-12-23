@@ -190,6 +190,12 @@ the tests on your card first (<a href="https://github.com/ncnielsen/roemer/tree/
 <li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files, and has no CCE.</strong>
 Use the program <code>roemer</code>; <code>nr.load</code> reads its output.</li>
 <li><strong><code>[checkpoint] keep_last</code> is not available for generalized harmonic and scalar–Gauss–Bonnet run files.</strong></li>
+<li><a id="psi4-finite-radius"></a><strong>Ψ₄ on a sphere at finite radius is too large</strong>, by the factor (1 + M/2r)⁴: 7 % at r = 30M, 4 % at 50M, 2 % at 100M, and the strain with it; energies by twice as much. The angular vectors have
+unit length in flat space, not in the grid’s metric. Black-hole and matter runs, processor and GPU, <code>waves</code>, <code>psi4</code> and the Ψ₄ fields are all affected; <a href="null-infinity.html"><code>roemer cce</code></a> is not. Times are unchanged, and frequencies
+practically so. Values that <code>roemer waves</code> extrapolates to infinity change by about 1 % or less for spheres at 30 to 50M; their larger errors have other causes. Until this is mended (planned for 0.15), divide
+Ψ₄ and strain at one radius by (1 + M/2r)⁴ and energies by its square, or use <a href="null-infinity.html"><code>roemer cce</code></a>. Do not divide extrapolated values. The division does not give the value at infinity: the ordinary
+difference between a finite radius and infinity remains (its part 1/(1 − 2M/R), with the areal radius R, is again 7 % at r = 30M). Shown with an exact linear wave on a
+Schwarzschild hole.</li>
 <li><a id="magnetic-outer-boundary"></a><strong>The outer boundary makes a spurious magnetic field in magnetised runs.</strong> This is a fault, with both settings of <code>[fluid] a_outer</code>. Runs that go on long enough for light
 to travel from the star to the outer boundary are affected, above all when matter is near it: with the default, <code>"extrapolate"</code>, the field there can grow until the run stops. Keep the matter
 and its field well inside the box (<a href="magnetic-fields.html#keep-the-outer-boundary-far-away">Magnetic fields</a>). In the magnetised neutron-star binary of this repository (boundary at 1024 solar masses, to t = 9800) the field near the outer boundary held at most about 10⁻⁷ of the magnetic energy, estimated from two planes; a longer run, or one
