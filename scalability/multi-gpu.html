@@ -190,7 +190,7 @@
 <ol>
 <li>For each level, a few ways to cut its boxes are tried: whole, in halves, or finer, along each axis.</li>
 <li>For each way the time of the slowest GPU is estimated: starting the blocks, computing the points, and receiving the borders.</li>
-<li>The quickest is chosen. A faster GPU gets a larger share.</li>
+<li>The quickest is chosen. A faster GPU gets a larger share, but never more than its memory holds.</li>
 <li>When a box moves with its black hole, its blocks move too. When boxes merge or change size, the level is cut again.</li>
 </ol>
 <p>Blocks are as large as possible, because a card is less efficient on small ones (see <a href="#measured">Measured so far</a>).</p>
