@@ -174,7 +174,7 @@
 <ul>
 <li><strong>CPU compute.</strong> Cooling by leakage, or transport (M1).</li>
 <li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>. The code is there, but has never run on an AMD card.</li>
-<li><strong>Hardware acceleration with RAM expansion.</strong> Tested with transport; leakage takes the same path.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> Tested with transport and with leakage.</li>
 <li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
 <li><strong>Domain decomposition.</strong> The implicit step stays inside each cell, so nothing has to be solved across cards.</li>
 </ul>
@@ -242,7 +242,7 @@
 <details class="scale-card">
 <summary><span class="scale-name">Initial data</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute (in part)</span><span class="scale-level">Hardware acceleration (NVIDIA, in part; AMD: tests in <a href="roadmap.html#scale-a1">0.14</a>)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Domain decomposition</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
-<li><strong>CPU compute.</strong> The last digit of the general solver (XCTS) depends on the number of threads; 0.14 fixes that.</li>
+<li><strong>CPU compute.</strong> Since 0.14 the general solver (XCTS) also gives the same bits on any number of threads.</li>
 <li><strong>Hardware acceleration with RAM expansion.</strong> The solve happens in the computer's memory.</li>
 <li><strong>Distributed cluster.</strong> Solved as part of each run.</li>
 <li><strong>Domain decomposition.</strong> Solved once per run, in seconds to minutes.</li>
