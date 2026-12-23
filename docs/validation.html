@@ -145,6 +145,29 @@ The quantities are computed with the code of the tools (<code>numerical_relativi
 fared against its papers is on the <a href="https://numericalsolution.com/verification.html">Verification</a>
 pages.</p>
 <ul>
+<li><a id="spheres-near-a-face"></a><strong>A sphere too close to the face of its box gives waves that are too small, without a warning.</strong> Ψ₄ is computed only up to 5 points from a box’s face and is zero beyond, and the interpolation
+reaches into those zeros. Measured on an exact wave: the (2,0) mode is right to 1 % from 5 cells on and exact to 0.2 % from 6; at 4 cells from the face it is 3 to 9 % too small, at 3 cells 7 to 27 %, and a false (4,0) mode of up to 20 %
+appears. The energy goes with the square. The observers <code>waves</code> and <code>psi4</code> are affected, in all runs on refined or single boxes; <a href="null-infinity.html"><code>roemer cce</code></a> is not. <strong>Put every sphere at least 6 cells inside the box that holds it:</strong>
+<ul>
+<li><em>Which box that is.</em> <code>roemer check FILE</code> prints the spacing and the half-width of the coarsest and the finest level; from one level to the next both halve (unless <code>[grid.chains]</code> gives the levels other numbers of points).
+<code>psi4</code> always uses the coarsest level. <code>waves</code> takes, for each radius, the finest level that is centred on the grid and whose half-width is more than 3 of its cells larger than the radius. So no radius may
+lie between <em>half-width − 6 cells</em> and <em>half-width − 3 cells</em> of any such level, nor beyond <em>half-width − 6 cells</em> of the coarsest. Example: a level of half-width 20 and spacing 0.5 must not get a radius between 17 and 18.5; 16 is good, and 19 is taken on the next coarser level.</li>
+<li><em>The default radius</em> (0.8 of the coarsest half-width) is too close when the grid has fewer than 61 points per side: give a radius.</li>
+<li>The observer <code>adm</code> has the same fault with 4 cells instead of 6: its sphere lies on the coarsest level, and its default radius (also 0.8) needs at least 41 points per side.</li>
+</ul>
+</li>
+<li><a id="constraints-exactly-zero"></a><strong>A constraint norm of exactly 0 is not a good result: the shell held no grid point.</strong> The observer <code>constraints</code> then writes H_rms = M_rms = 0 without a message. <strong>The default shell does this in a run of two stars:</strong> it lies about the grid’s centre on the
+finest level, and there each star has its own box, which as a rule does not reach the shell. Set <code>level</code> to one whose single box holds the centre (with <code>[grid.chains]</code>, the last level before the chains: <code>level</code> equal to <code>from</code>), and give <code>r_in</code> and <code>r_out</code> so that points lie between them
+(<code>r_out</code> − <code>r_in</code> of several cells, <code>r_out</code> at least 4 cells inside the box). The constraint of generalized harmonic and scalar–Gauss–Bonnet runs is 0 in the same way if no point is left.</li>
+<li><a id="initial-data-not-converged"></a><strong>Initial data whose linear solve did not converge are used without a word.</strong> Neither the log nor the output holds the residual.
+<ul>
+<li><em>Run files:</em> holes with momentum or spin and the default solver (finite differences on every box). The outer iteration is checked and stops the run; the linear solve inside it may end at its largest number of iterations (20 000) unnoticed. We have not seen it happen.
+Use <code>solver = "spectral"</code> (<a href="black-holes.html">black holes</a>), which stops with an error if it does not converge, or compare H_rms at t = 0 with that of a finer grid.</li>
+<li><em>Library:</em> <code>solve_time_symmetric</code> and <code>solve_with_momentum</code> (<code>initial_data::einstein_maxwell</code>) return after <code>max_iter</code> iterations, converged or not. Check that <code>iterations</code> is below <code>max_iter</code>; the first also returns <code>last_change</code>.</li>
+</ul>
+</li>
+<li><a id="said-nothing"></a><strong>Four smaller things that are passed over in silence.</strong> (1) Keys that do nothing: <code>radii</code> and <code>n_theta</code> of the observer <code>neutrinos</code> with <code>scheme = "leakage"</code>, and <code>correction_max</code> with <code>opacity_correction = false</code>. (2) <code>roemer testbed</code> with <code>--t-end</code> shorter than <code>--every</code> computes nothing, or runs on to <code>--every</code>, and says “completed to” your time: keep <code>--every</code> below <code>--t-end</code>.
+(3) A run continued from a checkpoint (<code>--from</code>) with a <code>t_end</code> before the checkpoint’s time computes nothing and says “completed to t = t_end”: compare with the time in the line “branched from”. (4) <code>roemer cce --l-max 2.5</code> computes with 2: give whole numbers.</li>
 <li><strong>The gravitational-wave memory is validated at one worldtube (r = 30) of one binary only:</strong> the series <code>memory</code>, the
 balance-law report and <code>roemer cce memory</code>. Noise of the Cauchy evolution in the recorded modes with l ≥ 4 enters it (at
 r = 50 it misses its pass mark narrowly), and its absolute value is not given (<a href="null-infinity.html#which-modes-to-trust">Waveforms at null infinity</a>).</li>
@@ -190,6 +213,13 @@ the tests on your card first (<a href="https://github.com/ncnielsen/roemer/tree/
 <li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files, and has no CCE.</strong>
 Use the program <code>roemer</code>; <code>nr.load</code> reads its output.</li>
 <li><strong><code>[checkpoint] keep_last</code> is not available for generalized harmonic and scalar–Gauss–Bonnet run files.</strong></li>
+<li><a id="cells-per-mass"></a><strong>A black hole that is resolved too coarsely can start to move by itself, without a warning.</strong> In our tests with the default dissipation (0.1), two spinning holes at rest with 10 cells of the finest
+spacing per mass parameter drift by 0.01 and 0.02 to t = 100, the second still slowly speeding up; with 8 cells one drifts by 0.18; with 5.7 or fewer they run away. <strong>Use at least 10 cells per mass, and more for long runs</strong> (mass ÷ finest spacing; for a binary,
+each hole’s own mass), and look at the track of a hole that should be at rest (<a href="run-files.html">observer</a> <code>track</code>). Ten is not a border below which everything moves and above which nothing does; this rests on two holes and one grid, and nothing is known beyond t = 100. <strong>The cure is more cells, not less dissipation:</strong> a hole with 4 cells starts to move also
+without any dissipation, dissipation only starts it earlier. More of it makes things worse (6.4 cells with 0.5: 14 length units by t = 150). The cause is open. The head-on collisions run so far have 8 cells per mass
+and no spin: in the short one (separation 2) the pair’s centre stays within 3 × 10⁻⁵ to t = 20, but a hole of this resolution drifts in the test above.</li>
+<li><a id="off-centre-hole"></a><strong>A hole off the grid’s centre moves towards the centre.</strong> Seen with a hole at rest at z = 1 in a grid that ends at 12, from about t = 12 on: by 0.02 at t = 30 and 0.064 at t = 40, alike with 4, 8 and 10 cells per mass, with and
+without spin. The outer boundary causes it: with the boundary at 24 the same hole has moved 0.0005 instead of 0.019 at t = 30, and starts only when light has come back from there. A farther boundary delays it and does not remove it. The drift is proportional to the distance from the centre: 6 % of it by t = 40, also for a hole only 0.11 off the centre. Put a single hole at the middle of the grid, or the boundary farther away than light travels during the run.</li>
 <li><a id="psi4-finite-radius"></a><strong>Ψ₄ on a sphere at finite radius is too large</strong>, by the factor (1 + M/2r)⁴: 7 % at r = 30M, 4 % at 50M, 2 % at 100M, and the strain with it; energies by twice as much. The angular vectors have
 unit length in flat space, not in the grid’s metric. Black-hole and matter runs, processor and GPU, <code>waves</code>, <code>psi4</code> and the Ψ₄ fields are all affected; <a href="null-infinity.html"><code>roemer cce</code></a> is not. Times are unchanged, and frequencies
 practically so. Values that <code>roemer waves</code> extrapolates to infinity change by about 1 % or less for spheres at 30 to 50M; their larger errors have other causes. Until this is mended (planned for 0.15), divide
@@ -213,7 +243,7 @@ orbits still misses, narrowly
 <li><strong>Collisions of boson stars are not validated.</strong> With <code>[grid.chains]</code> the boxes follow each boson star (its
 centroid of |φ|²). A head-on collision at half the resolution of the published run merges, forms a horizon
 and runs to its end with <code>[evolution] dissipation = 0.5</code>: the horizon’s mass is 0.98 of the total (published: 0.99) and the radiated energy 5
-to 10 % below the published value, depending on the radius. That is one coarse run, not a validation. With the default dissipation (0.1) the same run stops: a grid-scale mode of the
+to 10 % below the published value, depending on the radius; the readings at r = 60 and 120 are too small, because <a href="#spheres-near-a-face">their spheres lay 4 cells inside a box’s face</a>, and only the one at 90 (5 % below) is free of this. That is one coarse run, not a validation. With the default dissipation (0.1) the same run stops: a grid-scale mode of the
 scalar field grows inside the horizon. Use 0.5 for a boson-star run that forms a black hole; it costs a star at rest 0.05 % of its boson number in
 120 time units. Watch where the hole goes: with 0.5 a black hole at rest drifted 14M in 150M in one coarse test, and the cause is not known.
 The energies are read at finite radius, so <a href="#psi4-finite-radius">the factor of Ψ₄</a> is in them. The published resolution needs
