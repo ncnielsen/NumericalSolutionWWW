@@ -731,10 +731,10 @@ def area_matrix(rows_data, facts, total=False):
         later = pill("Passed", facts, r.get("since")).split("</span>", 1)[1]
         grid += f'<tr><th scope="row">{name}{later}</th>{cells}</tr>\n'
     heads = "".join(f'<th scope="col">{COMPARED_WITH[k].replace(" (regression tests)", "")}</th>' for k in KIND)
-    foot = "".join(f"<td>{have} of {of}</td>" for have, of in covered.values())
+    foot = "".join(f"<td>{of - have or 'None'}</td>" for have, of in covered.values())
     return ('<div class="table-responsive">\n<table class="data area-matrix">\n'
             f'<thead><tr><th scope="col">Area of physics</th>{heads}</tr></thead>\n<tbody>\n{grid}</tbody>\n'
-            + (f'<tfoot><tr><th scope="row">Areas with at least one check</th>{foot}</tr></tfoot>\n' if total else "") + '</table>\n</div>\n')
+            + (f'<tfoot><tr><th scope="row">Areas still without a check</th>{foot}</tr></tfoot>\n' if total else "") + '</table>\n</div>\n')
 
 
 def verification_overview(facts):
