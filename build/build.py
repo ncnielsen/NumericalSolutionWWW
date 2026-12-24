@@ -651,7 +651,7 @@ def counts_box(n):
             '</ul>')
 
 # what a check is compared with (data/verification.json "kind"), in the order in which the three counts are shown
-KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions and convergence", "self": "Software equal to itself"}
+KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions and convergence", "self": "Regression tests"}
 
 
 def verification_items():
