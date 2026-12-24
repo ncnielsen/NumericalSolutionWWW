@@ -193,7 +193,7 @@ class Site:
             url = ("https://numericalsolution.com/verification/" if self.preview else "") + f'{c["page"]}.html#{sec}'
             b += (f"<h2>The numbers: {esc(title[0].lower() + title[1:])}</h2>" if tables else "<h2>More</h2>") + "".join(f'<div class="table-responsive">{self.fix(t)}</div>' for t in tables) + f'<p><a href="{url}">The full account: {esc(title)}</a></p>'
         if d:
-            b += '<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{SOURCES}{p}">{esc(t)}</a></li>' for t, p in d["sources"]) + "</ul>"
+            b += '<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{p if p.startswith("https:") else SOURCES + p}">{esc(t)}</a></li>' for t, p in d["sources"]) + "</ul>"
         prev, nxt = (group[k - 1] if k else None), (group[k + 1] if k + 1 < len(group) else None)
         b += '<nav class="pager" aria-label="Checks of this list">'
         b += f'<a class="prev" href="{self.link("check-" + prev["id"])}"><small>← Previous check</small>{esc(prev["title"])}</a>' if prev else "<span></span>"

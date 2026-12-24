@@ -690,9 +690,13 @@
   "story": [
    "The first box was too small. When the star sat in a box twice as wide, nothing changed until t = 15; then, in the small box, a disturbance from the wall reached the centre. In the larger box the change to t = 20 is 0.13 %, three times better than asked.",
    "The slow drift is the real failure. From 2 ms on the density sinks faster and faster, by 3.5 % at 4.5 ms, while the paper’s star rises by about 1 %. We had predicted that the larger box would cure this too, and that was wrong.",
-   "Two causes are likely, from runs on a coarser grid. The condition at the wall lets the lapse creep up, so the unit of time changes more than the star does. And the scheme for the fluid makes a little false heat inside the star, which swells by 3 %. With both removed the density changed by 0.7 % in 1.9 ms and then stayed. This has not been repeated on the judged grid."
+   "Trials with one change at a time have shown two causes. The condition at the wall leaves the lapse’s value far away free, and the star slowly pushes it up. That is mostly a change of the unit of time, not of the star. And the scheme for the fluid makes a little false heat (entropy) inside the star, which swells by 2.8 %.",
+   "At a spacing of 0.375, after 4.4 ms, the central density has fallen by 3.28 % with the software as it is, by 2.53 % with another condition at the wall, and by 0.49 % when the heat is put right as well. The central lapse has risen by 9.24, 1.54 and 0.10 %. We had asked, before the runs went on, that at most 20 % of each change be left: 1 % of the lapse’s and 15 % of the density’s are.",
+   "The same rule had been missed for the density at an earlier time, 2 ms: only 34 % of its fall was gone, when it had fallen by just 0.6 %. The later time was chosen after that, as on the coarser grid.",
+   "Neither correction is in the software. The trial put the heat right by using a law that holds only for a star without shocks. A better boundary and a better scheme are planned for 0.16.",
+   "The paper says that its stars’ density sinks as well when the heat is computed, and rises when it is held fixed. By its words the published curve is most likely the second kind; the figure does not say. Ours computes the heat. The criteria and the verdict stay."
   ],
-  "limits": "With gravity held fixed the star is much quieter: 0.22 %. The drift appears with the coupling of matter and gravity.",
+  "limits": "With gravity held fixed one test gives a change of only 0.22 %. That does not clear the scheme for the fluid: on a coarser grid, at a spacing of 0.5, the false heat arises there too. How the drift falls on finer grids has not been measured.",
   "sources": [
    [
     "The criteria, committed before the judgement",
@@ -705,6 +709,10 @@
    [
     "The run file",
     "verification/soft-checks/runs/star_box24_h025.toml"
+   ],
+   [
+    "The search for the causes",
+    "https://github.com/ncnielsen/roemer/blob/dec1a770/verification/soft-checks/star_drift/README.md"
    ]
   ]
  },
