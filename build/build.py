@@ -942,7 +942,9 @@ PIN_WRONG = {"r1.E_rad": "Known to be inaccurate: values extrapolated to infinit
              "r1.J_z_rad": "Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper",
              "headon.E_rad_r10": "Known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 is too large by (1 + M/2r)<sup>4</sup>, so this energy is about 48&nbsp;% too large"}
 PIN_LINK = {"r1.E_rad": "infinity", "r1.J_z_rad": "infinity", "headon.E_rad_r10": "finite-radius"}
-PIN_NOTE = {"r1.M_H": "The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. "
+PIN_NOTE = {**dict.fromkeys(("sigw.peak_shell_vs_ning2026", "sigw.peak_vs_ning2026"),
+                                "Here the test only shows that the number has not moved: the comparison itself is not judged yet (corrected on 24 December 2026)."),
+            "r1.M_H": "The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. "
                       "The mass compared with the catalogue, 0.95128, is another run&rsquo;s (M/48), already divided"}
 
 
