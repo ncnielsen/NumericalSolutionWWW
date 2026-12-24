@@ -542,10 +542,10 @@ def since_cell(since, facts):
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
 VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
            "not tested": ("todo", "Not tested", "not tested"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
-           "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way"), "not judged": ("todo", "Not judged yet", "not judged yet")}
+           "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "In progress", "in progress"), "not judged": ("wip", "In progress", "in progress")}
 
 
-# every verdict counts as passed, failed or not judged yet (the overview and the summaries have no other bucket)
+# every verdict counts as passed, failed or in progress (the overview and the summaries have no other bucket)
 BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "experimental": "fail",
           "not tested": "untested", "under way": "untested", "not judged": "untested"}
 
@@ -566,9 +566,9 @@ def numbered(items):
 
 
 def verdict_summary(items):
-    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not judged yet'."""
+    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 in progress'."""
     n = buckets(items)
-    parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} not judged yet"] if n["untested"] else [])
+    parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} in progress"] if n["untested"] else [])
     return f'<p class="verdicts"><strong>{n["pass"] + n["fail"] + n["untested"]} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
 
 
@@ -600,7 +600,7 @@ def verdict_key(items):
     """What the verdicts other than passed and failed mean, for those the table has."""
     words = {"tested": "<strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand.",
              "plausibility": "<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.",
-             "under way": "<strong>Under way:</strong> a comparison whose runs, or whose next stage, are still running."}
+             "under way": "<strong>In progress:</strong> no verdict yet: runs, or a further test, are still to come."}
     said = [w for k, w in words.items() if any(it["verdict"] == k for it in items)]
     return f'<p class="verdict-key"><small>{" ".join(said)}</small></p>' if said else ""
 
@@ -654,7 +654,7 @@ def verification_items():
 
 
 def kind_counts():
-    """{kind: passed, failed, not judged yet, and all rows}: the one source of the counts on Home, About and Verification."""
+    """{kind: passed, failed, in progress, and all rows}: the one source of the counts on Home, About and Verification."""
     out = {}
     for k in KIND:
         its = [it for it in verification_items() if it["kind"] == k]
@@ -668,7 +668,7 @@ def verification_tally():
     for k, n in kind_counts().items():
         if not n["rows"]:
             continue
-        parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} not judged yet'] if n["untested"] else [])
+        parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} in progress'] if n["untested"] else [])
         out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k in ("paper", "code") else "checks"}: {", ".join(parts)}.</li>\n'
     return (f'<ul class="tally">\n{out}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
 
@@ -684,7 +684,7 @@ def verification_status(facts):
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
             f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
             '<thead><tr><th scope="col">Compared with</th><th scope="col" class="num">All</th>'
-            + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "Not judged yet")
+            + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "In progress")
             + '</tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n')
 
 
@@ -708,7 +708,7 @@ def area_cell(items, does_not_apply, href):
     if not items:
         return '<td class="none">None yet</td>'
     n = buckets(items)
-    signs = (("pass", "&#10004;", "passed"), ("fail", "&#10008;", "failed"), ("untested", "&#8987;", "not judged yet"))
+    signs = (("pass", "&#10004;", "passed"), ("fail", "&#10008;", "failed"), ("untested", "&#8987;", "in progress"))
     return f'<td><a href="{href}">' + " ".join(f'<span class="cc-{x}" role="img" aria-label="{n[x]} {word}"><span class="cc-icon">{sign}</span>&nbsp;{n[x]}</span>' for x, sign, word in signs if n[x]) + "</a></td>"
 
 
@@ -764,7 +764,7 @@ def verification_overview(facts):
         page = s.get("page", "roadmap.html#versions")
         notes += f'<tr><td><a href="{page}"><strong>{s["title"]}</strong></a><br>{pill("Planned")}</td><td>{s.get("papers", "To be chosen")}</td><td>{planned_when(s)}</td></tr>\n'
     return (area_matrix(rows_data, facts, total=True) +
-            '<p class="small"><span class="cc-pass">&#10004;</span> passed, <span class="cc-fail">&#10008;</span> failed, <span class="cc-untested">&#8987;</span> not judged yet. '
+            '<p class="small"><span class="cc-pass">&#10004;</span> passed, <span class="cc-fail">&#10008;</span> failed, <span class="cc-untested">&#8987;</span> in progress. '
             'Each check counts once, in one category, even where it belongs to two: the gauge waves, for example, have an exact solution but are counted under published results, because the numbers come from papers. '
             'The software has many more <a href="#automated">automated tests</a> than are counted here.</p>\n'
             '<h3 id="area-notes">What was compared, and what came out</h3>\n'
@@ -959,7 +959,7 @@ PIN_WRONG = {"r1.E_rad": "Known to be inaccurate: values extrapolated to infinit
              "headon.E_rad_r10": "Known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 is too large by (1 + M/2r)<sup>4</sup>, so this energy is about 48&nbsp;% too large"}
 PIN_LINK = {"r1.E_rad": "infinity", "r1.J_z_rad": "infinity", "headon.E_rad_r10": "finite-radius"}
 PIN_NOTE = {**dict.fromkeys(("sigw.peak_shell_vs_ning2026", "sigw.peak_vs_ning2026"),
-                                "Here the test only shows that the number has not moved: the comparison itself is not judged yet (corrected on 24 December 2026)."),
+                                "Here the test only shows that the number has not moved: the comparison itself is in progress (corrected on 24 December 2026)."),
             "r1.M_H": "The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. "
                       "The mass compared with the catalogue, 0.95128, is another run&rsquo;s (M/48), already divided"}
 
