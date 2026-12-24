@@ -65,22 +65,22 @@
 <div class="callout"><strong>Papers used for this area of physics.</strong><ul><li>Br&uuml;gmann et al. 2008 (Phys. Rev. D 77, 024027): the R1 binary, its merger time and orbits.</li><li>The catalogue simulation SXS:BBH:1132 (Scheel et al. 2025, <a href="https://doi.org/10.26138/SXS:BBH:1132v3.0">doi:10.26138/SXS:BBH:1132v3.0</a>): the final black hole and the waveform.</li><li><a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a>, Table I: the radiated energy of a head-on collision from 12.74M apart (our runs are not finished).</li></ul></div>
 <h2 id="tests">Tests and results</h2>
 <!-- gen:verification_area:blackholes -->
-<p class="verdicts"><strong>13 checks:</strong> 11 passed, 0 failed, 2 in progress.</p>
+<p class="verdicts"><strong>13 checks:</strong> 11 passed, 1 failed, 1 in progress.</p>
 <div class="table-responsive">
 <table class="data area-matrix">
 <thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
 <tbody>
-<tr><th scope="row"><strong>Black holes, horizons and mesh refinement</strong></th><td><a href="#blackholes-paper"><span class="cc-untested" role="img" aria-label="2 in progress"><span class="cc-icon">&#8987;</span>&nbsp;2</span></a></td><td><a href="#blackholes-exact"><span class="cc-pass" role="img" aria-label="7 passed"><span class="cc-icon">&#10004;</span>&nbsp;7</span></a></td><td class="none">None yet</td><td><a href="#blackholes-self"><span class="cc-pass" role="img" aria-label="4 passed"><span class="cc-icon">&#10004;</span>&nbsp;4</span></a></td></tr>
+<tr><th scope="row"><strong>Black holes, horizons and mesh refinement</strong></th><td><a href="#blackholes-paper"><span class="cc-fail" role="img" aria-label="1 failed"><span class="cc-icon">&#10008;</span>&nbsp;1</span> <span class="cc-untested" role="img" aria-label="1 in progress"><span class="cc-icon">&#8987;</span>&nbsp;1</span></a></td><td><a href="#blackholes-exact"><span class="cc-pass" role="img" aria-label="7 passed"><span class="cc-icon">&#10004;</span>&nbsp;7</span></a></td><td class="none">None yet</td><td><a href="#blackholes-self"><span class="cc-pass" role="img" aria-label="4 passed"><span class="cc-icon">&#10004;</span>&nbsp;4</span></a></td></tr>
 </tbody>
 </table>
 </div>
-<p><strong>Black holes, horizons and mesh refinement:</strong> The R1 binary is in progress: its final mass, spin and angular momentum and its merger time (narrowly) meet their criteria, but the waveform meets its own only at order 1 of the extrapolation, and that criterion was set with the result known. The head-on collision from the published separation is still running and not judged. A hole with fewer than 10 cells of the finest spacing per mass can start to drift by itself (<a href="../verification/open-problems.html#coarse-hole">details</a>). Planned for 1.0: accurate waveforms of black-hole binaries over many orbits.</p>
+<p><strong>Black holes, horizons and mesh refinement:</strong> The R1 binary is in progress: its final mass, spin and angular momentum and its merger time (narrowly) meet their criteria, but the waveform meets its own only at order 1 of the extrapolation, and that criterion was set with the result known. <strong>The head-on collision fails:</strong> it radiates 8.2&nbsp;% more energy than published (3&nbsp;% allowed), and the cause is not known. A hole with fewer than 10 cells of the finest spacing per mass can start to drift by itself (<a href="../verification/open-problems.html#coarse-hole">details</a>). Planned for 1.0: accurate waveforms of black-hole binaries over many orbits.</p>
 <h3 id="blackholes-paper">Published results</h3>
 <div class="table-responsive">
 <table class="data verify">
 <thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr id="blackholes-5"><td><strong>Head-on collision: judgement still running</strong></td><td>The comparison with a published run from the same start, two equal black holes at rest 12.74M apart, is <strong>still running and not judged</strong>. An older run from 2M apart is a plausibility check only and does not count as passed: its common horizon appears at t = 6M, settles to an irreducible mass of 0.9987, and the radiated energy, extrapolated to infinity, is 5.6&ndash;5.9&times;10<sup>&minus;4</sup> M (the published 5.56&times;10<sup>&minus;4</sup> M belongs to a larger separation). <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">Marks, runs and numbers</a>.</td><td><a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a>, Table I, for a separation of 12.74M: radiated energy 5.39&times;10<sup>&minus;4</sup> M</td><td><span class="pill wip">In progress</span><br><small>within 3&nbsp;%, fixed before the runs</small></td><td>0.2</td></tr>
+<tr id="blackholes-5"><td><strong>Head-on collision: failed</strong></td><td>Two equal black holes fall together from rest, 12.74M apart as in the paper. <strong>They radiate 8.2&nbsp;% more energy than published:</strong> 5.83&times;10<sup>&minus;4</sup> M, where 3&nbsp;% is allowed. A coarser run gives 7.8&nbsp;% more. <strong>The cause is not known.</strong> Neither the analysis of the waves nor the evolution is cleared: the value at infinity depends strongly on which spheres are used, and the final hole&rsquo;s mass falls by 1.2&nbsp;% and rises again, though a horizon may not shrink. Run with 0.13.0. See <a href="../verification/black-holes.html#head-on">A head-on collision</a>.</td><td><a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a>, Table I, for a separation of 12.74M: radiated energy 5.39&times;10<sup>&minus;4</sup> M</td><td><span class="pill fail">Failed</span><br><small>energy within 3&nbsp;% (missed); a common horizon forms (met); set before the result was known</small></td><td>0.2</td></tr>
 <tr id="blackholes-8"><td><strong>An orbiting binary</strong></td><td>The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. <strong>Against the catalogue, at the finest resolution:</strong> the final black hole&rsquo;s mass 0.95128, its spin 0.68751, and the &Psi;<sub>4</sub> mismatch 8.5&middot;10<sup>&minus;4</sup>. <strong>Against the paper:</strong> the peak of &Psi;<sub>4</sub> at r = 30 comes at 200.71M, and the final hole&rsquo;s angular momentum is 0.6347. <strong>Mass, spin, angular momentum and the time (narrowly) meet their criteria. The waveform is open, so the comparison is in progress:</strong> its criterion was set with the result known, and whether it is met depends on the order of the extrapolation to infinity: a mismatch of 8.5&times;10<sup>&minus;4</sup> at order 1, 9.5&times;10<sup>&minus;3</sup> at order 2, where 10<sup>&minus;3</sup> is allowed. It will be judged by a run of another binary, whose method and criteria are fixed before anyone knows the answer; no date is set. Other caveats: the criterion for the mismatch was made for waves weighted by a detector&rsquo;s noise; the time lies outside the paper&rsquo;s smaller error bar (&plusmn;&nbsp;0.2M) for its extrapolated time; and our three resolutions (200.72, 200.33, 200.71) show no trend. See <a href="../verification/orbiting-binary/results.html">The orbiting binary</a>.</td><td>SXS:BBH:1132: mass 0.95161 &plusmn; 0.0007, spin 0.68643 &plusmn; 1&nbsp;%, mismatch at most 10<sup>&minus;3</sup>. Br&uuml;gmann et al. 2008, Fig. 7: peak at 201.06 &plusmn; 0.42M, angular momentum 0.634 &plusmn; 1&nbsp;%</td><td><span class="pill wip">In progress</span><br><small>five criteria, all to be met; set with the results known</small></td><td>0.6</td></tr>
 </tbody>
 </table>
@@ -114,7 +114,7 @@
 </tbody>
 </table>
 </div>
-<p class="verdict-key"><small><strong>In progress:</strong> no verdict yet: runs, or a further test, are still to come.</small></p>
+
 <p>On what hardware these runs ran, how long they took and what they cost: <a href="../scalability/measurements/black-holes.html">Measured performance: Black holes and mesh refinement</a>.</p>
 <!-- /gen:verification_area:blackholes -->
 
@@ -125,7 +125,7 @@
 <table class="data register">
 <thead><tr><th>Paper</th><th>Quantity</th><th>Criteria</th><th style="width:130px">Criteria set</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>
 <tbody>
-<tr><td><a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a></td><td><a href="#blackholes-5">Radiated energy of a head-on collision from 12.74M apart</a></td><td>within 3&nbsp;%, fixed before the runs</td><td><a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>, 23 Dec 2026</td><td>Criteria set before the result was known<br><small>before the runs from the published separation</small></td><td>In progress: two runs under way</td><td><span class="pill wip">In progress</span></td></tr>
+<tr><td><a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a></td><td><a href="#blackholes-5">Radiated energy of a head-on collision from 12.74M apart</a></td><td>energy within 3&nbsp;% (missed); a common horizon forms (met); set before the result was known</td><td><a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>, 23 Dec 2026</td><td>Criteria set before the result was known<br><small>before the runs from the published separation</small></td><td>5.83&times;10<sup>&minus;4</sup> M, 8.2&nbsp;% too much: failed. The cause is not known</td><td><span class="pill fail">Failed</span></td></tr>
 <tr><td>Br&uuml;gmann et al. 2008; SXS:BBH:1132</td><td><a href="#blackholes-8">The R1 binary: final mass, spin and angular momentum, merger time, &Psi;<sub>4</sub></a></td><td>five criteria, all to be met; set with the results known</td><td><a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>, 23 Dec 2026 (the runs are older)</td><td>Criteria set after an earlier result was known</td><td>Mass 0.95128, spin 0.68751, mismatch 8.5&middot;10<sup>&minus;4</sup> at order 1, 9.5&times;10<sup>&minus;3</sup> at order 2; peak at 200.71M, angular momentum 0.6347</td><td><span class="pill wip">In progress</span></td></tr>
 </tbody>
 </table>
@@ -160,8 +160,26 @@
 <p>The binary is a case of the <a href="../verification/release-test.html">release integration test</a>. Its waveform at null infinity is compared with the catalogue on <a href="../verification/waves.html#cce">Waves and null infinity</a>. The full record: <a href="../verification/orbiting-binary/index.html">overview</a>, <a href="../verification/orbiting-binary/results.html">results</a>, <a href="../verification/orbiting-binary/progress.html">log</a>.</p>
 
 <h2 id="head-on">A head-on collision</h2>
-<p>Two equal black holes at rest fall together. An older run started 2M apart, closer than any published run, so its radiated energy (5.6&ndash;5.9&times;10<sup>&minus;4</sup> M) could only be a plausibility check. It is replaced by a run from the separation of <a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a>, 12.74M, whose published radiated energy is 5.39&times;10<sup>&minus;4</sup> M. The mark, within 3&nbsp;%, was fixed before the runs (<a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>).</p>
-<p><strong>Verdict:</strong> <span class="pill wip">Under way</span> the finer of two runs is still running on the processor and the coarser one follows; nothing is judged yet. The holes have 8 and 6.4 cells per mass, fewer than the 10 we advise (<a href="open-problems.html#coarse-hole">why</a>; <a href="../docs/validation.html#cells-per-mass">the guide</a>), so their tracks are looked at before the judgement.</p>
+<p>Two equal black holes at rest fall together. An older run started 2M apart, closer than any published run, so its radiated energy (5.6&ndash;5.9&times;10<sup>&minus;4</sup> M) could only be a plausibility check. It is replaced by a run from the separation of <a href="https://arxiv.org/abs/1105.5391">Sperhake et al. 2011</a>, 12.74M, whose published radiated energy is 5.39&times;10<sup>&minus;4</sup> M. The criterion, within 3&nbsp;%, was set before anyone here had computed the value (<a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>).</p>
+<p><strong>Verdict:</strong> <span class="pill fail">Failed</span> on 24 December 2026, with Roemer 0.13.0. The energy is 8.2&nbsp;% too large. <strong>The cause is not known.</strong></p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th></th><th>Finer run (8 cells per mass)</th><th>Coarser run (6.4 cells per mass)</th></tr></thead>
+<tbody>
+<tr><td>Radiated energy over the published one (0.97 to 1.03 allowed)</td><td>1.082 <span class="pill fail">missed</span></td><td>1.078</td></tr>
+<tr><td>The same, from the outer three of five spheres</td><td>1.160</td><td>1.158</td></tr>
+<tr><td>The same, from the inner three</td><td>1.150</td><td>1.203</td></tr>
+<tr><td>Common horizon found</td><td>from t = 80M to the end</td><td>at t = 70M only</td></tr>
+</tbody>
+</table>
+</div>
+<p>What we looked into after the verdict:</p>
+<ul>
+<li><strong>The extrapolation to infinity is not stable.</strong> All five spheres (r = 25 to 45M) give 1.082, but three of them give 1.15 or more, and a fit of second order gives 1.83. That the two runs agree says nothing about this error.</li>
+<li><strong>The evolution is in question too.</strong> The final hole&rsquo;s mass falls from 0.992 to 0.981 and rises to 0.986. A horizon may not shrink, and the energy radiated would leave about 0.999. The holes have fewer than the 10 cells per mass we advise (<a href="open-problems.html#coarse-hole">why</a>).</li>
+<li><strong>Not the reason:</strong> the <a href="waves.html#finite-radius">fault of waves read at one radius</a>. Corrected by the formula, the energy is 1.082 again.</li>
+</ul>
+<p>Next, with criteria set first: spheres farther out or the extraction at null infinity, and more cells at the holes. <a href="https://github.com/ncnielsen/roemer/blob/719b822d/verification/soft-checks/results/head_on/README.md">Runs and numbers</a>.</p>
 
 <h2 id="orbiting-binary-learned">What we learned</h2>
 <ul>
