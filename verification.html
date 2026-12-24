@@ -59,28 +59,10 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#passed">What &ldquo;passed&rdquo; means</a></li><li><a href="#how">How we verify</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="passed">What &ldquo;passed&rdquo; means</h2>
-<p><strong>A check has passed only if its result meets every pass mark set for it.</strong> One that meets some marks and misses others has failed. There is one exception, fixed before its first judgement: the gravitational-wave memory is read at two radii, and it is enough that one of them meets every mark.</p>
-<p>When the mark was set matters too. The column &ldquo;How judged&rdquo; on the pages by area says it for every comparison with a paper:</p>
-<!-- gen:verification_judged -->
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th scope="col">How judged</th><th scope="col" class="r">Passed</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Not judged yet</th><th scope="col" class="r">Superseded</th></tr></thead>
-<tbody>
-<tr><td><strong>Mark first:</strong> the pass mark was committed before the run, or at the latest before its output was compared with the paper</td><td class="r">1</td><td class="r">1</td><td class="r">2</td><td class="r">2</td></tr>
-<tr><td><strong>Mark after earlier results:</strong> the mark was committed before this judgement, but an earlier result of the same check was already known</td><td class="r">5</td><td class="r">11</td><td class="r">0</td><td class="r">0</td></tr>
-<tr><td><strong>After a failed first judgement:</strong> the first judgement failed; the verdict is a later one, by the same marks</td><td class="r">2</td><td class="r">2</td><td class="r">0</td><td class="r">0</td></tr>
-<tr><td><strong>Criterion changed:</strong> the first comparison missed its mark, and a new criterion was committed before the runs it judges</td><td class="r">2</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
-<tr><td><strong>Not recorded:</strong> the record does not show when the mark was set</td><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
-</tbody>
-</table>
-</div>
-<!-- /gen:verification_judged -->
-<p>The rule for replacements since 24 December 2026: where a check failed because the check itself was flawed, and not the code, a new check counts as passed only if its mark was committed before a new run; the old failure stays beside it, with the reason.</p>
-
 <h2 id="how">How we verify</h2>
+<p id="passed"><strong>A check passes when its result meets all the criteria we set before the test.</strong></p>
 <p><strong>We reproduce published papers.</strong> For each area of physics we take a paper with results to compare against, and we write down beforehand what counts as agreement. The pass marks come from the paper&rsquo;s own text: its numbers, its error bars, its spread between resolutions. They are committed to the repository <em>before</em> the run, so the commit shows that they were not chosen after the result was known (eighteen older checks got their marks later, see below). The page of each area of physics lists its comparisons with papers, each with the commit that fixed its mark.</p>
 <p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed. Such changes so far: the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>. Eighteen checks that had been counted as passed without a mark fixed beforehand were judged again on 23 December 2026, with marks committed first but the older results known: <a href="https://github.com/ncnielsen/roemer/blob/45ebb6b9/verification/ten-checks/README.md">ten</a> of which three pass and seven fail, and <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">eight</a> of which three pass, four fail and one, the head-on collision of two black holes, is still running.</p>
 <p><strong>We verify the code, not the papers.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>

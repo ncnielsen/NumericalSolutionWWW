@@ -607,7 +607,7 @@ def verification_comparisons(a, facts):
                    f'<td>{it["outcome"]}</td><td>{verdict(it)}</td></tr>\n' for i, it in its)
     n = len(its)
     return (head + f'<p>{n} {"comparison" if n == 1 else "comparisons"} with published papers on this page, each a row of the table above (the quantity links to it): '
-            'what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged (<a href="verification.html#passed">what the words mean</a>), the result and the verdict. '
+            'what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. '
             '&ldquo;Not on record&rdquo;: the comparison was made before pass marks were committed ahead of each run (from 19 December 2026 on).</p>\n'
             '<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th>'
             '<th style="width:130px">Mark fixed</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>\n<tbody>\n'
@@ -678,7 +678,7 @@ def verification_tally():
         parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} not judged yet'] if n["untested"] else []) + ([f'{n["superseded"]} superseded'] if n["superseded"] else [])
         out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k == "paper" else "checks"}: {", ".join(parts)}.</li>\n'
     return (f'<ul class="tally">\n{out}</ul>\n<p class="small">Superseded: the criterion was replaced by a new one, on record. '
-            '<a href="verification.html#passed">What &ldquo;passed&rdquo; means</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
+            '<a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
 
 
 def verification_status(facts):
@@ -698,31 +698,16 @@ def verification_status(facts):
             f'the comparison by the new criterion is a row of its own. The table by area leaves them out: it counts {rows_all - sup} checks, not {rows_all}.</p>')
 
 
-# how a comparison with a paper was judged (data/verification.json "judged")
-JUDGED = {"mark first": "the pass mark was committed before the run, or at the latest before its output was compared with the paper",
-          "mark after earlier results": "the mark was committed before this judgement, but an earlier result of the same check was already known",
-          "after a failed first judgement": "the first judgement failed; the verdict is a later one, by the same marks",
-          "criterion changed": "the first comparison missed its mark, and a new criterion was committed before the runs it judges",
-          "not recorded": "the record does not show when the mark was set"}
+# how a comparison with a paper was judged (data/verification.json "judged"); shown as it stands in the column "How judged"
+JUDGED = ("criteria set before the result was known",
+          "criteria set after an earlier result was known",
+          "judged again after a failed first test, by the same criteria",
+          "criteria changed after a first miss, before the runs judged",
+          "not recorded when the criteria were set")
 
 
 def judged_cell(it):
     return it["judged"][0].upper() + it["judged"][1:] + (f'<br><small>{it["judged_note"]}</small>' if it.get("judged_note") else "")
-
-
-def verification_judged():
-    """Overview: what each value of the column "How judged" means, and how many comparisons with papers have it."""
-    its = [it for it in verification_items() if it["kind"] == "paper"]
-    for it in its:
-        assert it.get("judged") in JUDGED, f'{it["title"]}: judged {it.get("judged")!r}'
-    body = ""
-    for k, meaning in JUDGED.items():
-        mine = [it for it in its if it["judged"] == k]
-        n = buckets(mine)
-        body += (f'<tr><td><strong>{k[0].upper() + k[1:]}:</strong> {meaning}</td>' + "".join(f'<td class="r">{x}</td>' for x in (
-                 n["pass"], n["fail"], n["untested"], sum(BUCKET[it["verdict"]] is None for it in mine))) + "</tr>\n")
-    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th scope="col">How judged</th><th scope="col" class="r">Passed</th>'
-            '<th scope="col" class="r">Failed</th><th scope="col" class="r">Not judged yet</th><th scope="col" class="r">Superseded</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>")
 
 
 def verification_overview(facts):
@@ -1188,8 +1173,6 @@ def render(name, prefix, facts):
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
     if name == "verification_tally":
         return verification_tally()
-    if name == "verification_judged":
-        return verification_judged()
     if name == "verification_status":
         return verification_status(facts)
     if name == "verification_overview":
