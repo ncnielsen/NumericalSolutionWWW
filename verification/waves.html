@@ -140,8 +140,8 @@
 <!-- /gen:verification_comparisons:waves -->
 
 <h2 id="infinity">Waves extrapolated to infinity</h2>
-<p><code>roemer waves</code> takes &Psi;<sub>4</sub> on several spheres and extrapolates it to infinity, by a fit in 1/r (order 1) or in 1/r and 1/r&sup2; (order 2). For the R1 binary, from spheres at r = 30, 40 and 50M, against Br&uuml;gmann et al. 2008. The marks were fixed on 23 December 2026 (<a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>), before the judgement but with the results known.</p>
-<p><strong>Verdict:</strong> <span class="pill fail">Failed</span> one of four numbers is inside its mark.</p>
+<p><code>roemer waves</code> takes &Psi;<sub>4</sub> on several spheres and extrapolates it to infinity, by a fit in 1/r (order 1) or in 1/r and 1/r&sup2; (order 2). For the R1 binary, from spheres at r = 30, 40 and 50M, against Br&uuml;gmann et al. 2008. The criteria were fixed on 23 December 2026 (<a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>), before the judgement but with the results known.</p>
+<p><strong>Verdict:</strong> <span class="pill fail">Failed</span> one of four numbers is inside its criterion.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th></th><th>Order 1</th><th>Order 2</th><th>Required</th></tr></thead>
@@ -185,7 +185,7 @@
 <p><strong>Verdict:</strong> <span class="pill wip">In progress</span> Stage A meets every criterion, but one of them was changed after the first comparison had missed (step 3). A blind run will decide: a binary of another mass ratio, against SXS:BBH:2425, with criteria set before the run. (Corrected on 24 December 2026; until then this comparison was called passed.)</p>
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th>Test</th><th>r = 30</th><th>r = 50</th><th>Mark</th></tr></thead>
+<thead><tr><th>Test</th><th>r = 30</th><th>r = 50</th><th>Criterion</th></tr></thead>
 <tbody>
 <tr><td>(2,2) strain rebuilt from the news, mismatch</td><td>6.5&times;10<sup>&minus;4</sup></td><td>2.0&times;10<sup>&minus;4</sup></td><td>&le; 10<sup>&minus;2</sup></td></tr>
 <tr><td>(2,2) news, mismatch</td><td>8.9&times;10<sup>&minus;5</sup></td><td>1.4&times;10<sup>&minus;4</sup></td><td>&le; 10<sup>&minus;2</sup></td></tr>
@@ -196,7 +196,7 @@
 </tbody>
 </table>
 </div>
-<p>Reported, not judged: the raw strain&rsquo;s late constant level, set by the BMS frame, which this extraction does not fix. Stage A&rsquo;s full window and the memory test were blind. Judged again with 0.13&rsquo;s finer angular grid, on the same record: every mark passes (strain 6.8&times;10<sup>&minus;4</sup> and 2.0&times;10<sup>&minus;4</sup>, news 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>, damping &minus;5.2&nbsp;% and &minus;3.8&nbsp;%, memory growth 0.99 and 0.98). Since 0.13 the news and the memory&rsquo;s growth are compared with the catalogue before every release (<a href="../verification/release-test.html#integration">the release integration test</a>).</p>
+<p>Reported, not judged: the raw strain&rsquo;s late constant level, set by the BMS frame, which this extraction does not fix. Stage A&rsquo;s full window and the memory test were blind. Judged again with 0.13&rsquo;s finer angular grid, on the same record: every criterion is met (strain 6.8&times;10<sup>&minus;4</sup> and 2.0&times;10<sup>&minus;4</sup>, news 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>, damping &minus;5.2&nbsp;% and &minus;3.8&nbsp;%, memory growth 0.99 and 0.98). Since 0.13 the news and the memory&rsquo;s growth are compared with the catalogue before every release (<a href="../verification/release-test.html#integration">the release integration test</a>).</p>
 
 <h2 id="near-a-face">A fault: spheres too close to a box&rsquo;s face</h2>
 <p><strong>Not repaired in 0.14: put every sphere at least 6 cells inside the box that holds it.</strong> Nearer than that, &Psi;<sub>4</sub> comes out too small, without a warning: 3 to 9&nbsp;% at 4 cells, 7 to 27&nbsp;% at 3. <code>roemer cce</code> is not affected (<a href="../docs/validation.html#spheres-near-a-face">which box holds a sphere, and what to do</a>).</p>
@@ -212,11 +212,11 @@
 <p>The numbers: <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/cce/high_modes.md">the energy in l = 5 to 8</a>. The guide: <a href="../docs/null-infinity.html#which-modes-to-trust">Which modes to trust</a>.</p>
 
 <h2 id="memory">The memory</h2>
-<p>A passing gravitational wave leaves space permanently changed. Roemer computes this memory from the news through the energy-flux balance law of Mitman et al. 2021. Its marks were fixed before the code was written, but after a look at earlier output of this binary (<a href="https://github.com/ncnielsen/roemer/commit/568abf3">568abf3</a>, 21 December 2026) and judged on the same binary:</p>
-<p><strong>Verdict:</strong> <span class="pill done">Passed</span> at r = 30, and there only; at r = 50 one mark is missed by 0.0003. One worldtube that passes every mark carries the claim, as fixed before the first judgement.</p>
+<p>A passing gravitational wave leaves space permanently changed. Roemer computes this memory from the news through the energy-flux balance law of Mitman et al. 2021. Its criteria were fixed before the code was written, but after a look at earlier output of this binary (<a href="https://github.com/ncnielsen/roemer/commit/568abf3">568abf3</a>, 21 December 2026) and judged on the same binary:</p>
+<p><strong>Verdict:</strong> <span class="pill done">Passed</span> at r = 30, and there only; at r = 50 one criterion is missed by 0.0003. One worldtube that meets every criterion carries the claim, as fixed before the first judgement.</p>
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th>Mark</th><th>r = 30</th><th>r = 50</th><th>Required</th></tr></thead>
+<thead><tr><th>Criterion</th><th>r = 30</th><th>r = 50</th><th>Required</th></tr></thead>
 <tbody>
 <tr><td>Our strain against our news</td><td><span class="pill done">pass</span> 9.2&times;10<sup>&minus;6</sup></td><td><span class="pill done">pass</span> 2.3&times;10<sup>&minus;6</sup></td><td>&le; 1&nbsp;%</td></tr>
 <tr><td>Energy-flux balance law</td><td><span class="pill done">pass</span> 4.7&nbsp;%</td><td><span class="pill done">pass</span> 3.1&nbsp;%</td><td>&le; 5&nbsp;%</td></tr>
@@ -225,8 +225,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>This is the second judgement.</strong> The first, for 0.12, failed: 17.3&nbsp;% for the balance law at r = 30, and 0.9498 for the memory at r = 50. A slow drift of the even-l, m = 0 modes was then traced to too coarse an angular grid (l<sub>max</sub> 16; now 24), with a test that fails on the old one. That is the only change: the marks, the simulation and the reference are the same, and the second judgement was announced, with a prediction for each worldtube, before it was made. Both predictions held.</p>
-<p><strong>Do not lean on how well the balance law closes.</strong> The two sides are compared over all modes to l = 8, as the marks say, and noise in l &gt; 4 brings them closer together. Over l &le; 4 our memory misses the balance by &minus;6.2&nbsp;% at r = 30 and &minus;7.3&nbsp;% at r = 50, instead of &minus;4.7&nbsp;% and &minus;3.1&nbsp;%. This was found on 23 December 2026, after both judgements; it is not a new judgement, and the verdict is unchanged.</p>
+<p><strong>This is the second judgement.</strong> The first, for 0.12, failed: 17.3&nbsp;% for the balance law at r = 30, and 0.9498 for the memory at r = 50. A slow drift of the even-l, m = 0 modes was then traced to too coarse an angular grid (l<sub>max</sub> 16; now 24), with a test that fails on the old one. That is the only change: the criteria, the simulation and the reference are the same, and the second judgement was announced, with a prediction for each worldtube, before it was made. Both predictions held.</p>
+<p><strong>Do not lean on how well the balance law closes.</strong> The two sides are compared over all modes to l = 8, as the criteria say, and noise in l &gt; 4 brings them closer together. Over l &le; 4 our memory misses the balance by &minus;6.2&nbsp;% at r = 30 and &minus;7.3&nbsp;% at r = 50, instead of &minus;4.7&nbsp;% and &minus;3.1&nbsp;%. This was found on 23 December 2026, after both judgements; it is not a new judgement, and the verdict is unchanged.</p>
 <p><strong>Claimed:</strong> the growth of the memory across merger and ringdown, the balance law and the energy-flux memory, on this binary at r = 30. <strong>Not claimed:</strong> the memory&rsquo;s absolute value, the ordinary and the spin memory, and a fixed BMS frame. At r = 50 the record carries noise of the simulation itself in its higher modes, and that sphere crosses the edge of a refinement box. Data: <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/memory/README.md">both judgements</a>.</p>
 		</div>
 	</div>
