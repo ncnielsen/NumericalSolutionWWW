@@ -715,7 +715,7 @@ def area_cell(items, does_not_apply, href):
 def area_matrix(rows_data, facts, total=False):
     """Areas of physics (rows of data/verification.json "physics") against every category of COMPARED_WITH; each cell leads to its section on the details page."""
     areas = load("verification.json")["areas"]
-    grid, covered = "", {k: [0, 0] for k in KIND}
+    grid, every = "", {k: [] for k in KIND}
     for r in rows_data:
         mine = [(a["id"], it) for a in areas for it in a["items"] if it["piece"] == r["key"]]
         homes = {x for x, _ in mine}
@@ -725,16 +725,15 @@ def area_matrix(rows_data, facts, total=False):
             its, no = [it for _, it in mine if it["kind"] == k], k in r.get("not_for", ())
             here = "" if CURRENT["page"] == r["page"].split("#")[0] else r["page"].split("#")[0]
             cells += area_cell(its, no, f'{here}#{min(homes)}-{k}')
-            covered[k][0] += bool(its)
-            covered[k][1] += not no
+            every[k] += its
         name = f'<a href="{r["page"]}"><strong>{r["piece"]}</strong></a>' if total else f'<strong>{r["piece"]}</strong>'
         later = pill("Passed", facts, r.get("since")).split("</span>", 1)[1]
         grid += f'<tr><th scope="row">{name}{later}</th>{cells}</tr>\n'
     heads = "".join(f'<th scope="col">{COMPARED_WITH[k].replace(" (regression tests)", "")}</th>' for k in KIND)
-    foot = "".join(f"<td>{of - have or 'None'}</td>" for have, of in covered.values())
+    foot = "".join(area_cell(its, False, "#status").replace("None yet", "0") for its in every.values())
     return ('<div class="table-responsive">\n<table class="data area-matrix">\n'
             f'<thead><tr><th scope="col">Area of physics</th>{heads}</tr></thead>\n<tbody>\n{grid}</tbody>\n'
-            + (f'<tfoot><tr><th scope="row">Areas still without a check</th>{foot}</tr></tfoot>\n' if total else "") + '</table>\n</div>\n')
+            + (f'<tfoot><tr><th scope="row">Total</th>{foot}</tr></tfoot>\n' if total else "") + '</table>\n</div>\n')
 
 
 def verification_overview(facts):
