@@ -130,9 +130,10 @@ fast orbits), make these checks before you believe either answer.</p>
 least l + 3. The defaults (16 and 24) carry the output’s l ≤ 8 with room to spare; otherwise the command prints a note.</p>
 <p>The numbers: <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/cce/high_modes.md">the energy in l = 5 to 8</a>.</p>
 <h2 id="the-memory-and-the-balance-law"><a class="header" href="#the-memory-and-the-balance-law">The memory and the balance law</a></h2>
-<p>The memory is validated against SXS:BBH_ExtCCE:0001 on one binary at the worldtube r = 30; at r = 50 the energy-flux
+<p>The memory is compared with SXS:BBH_ExtCCE:0001 on one binary. It passed at the worldtube r = 30, on the second
+judgement; at r = 50 the energy-flux
 memory misses its pass mark narrowly (see
-<a href="https://numericalsolution.com/verification/waves.html">Waves and null infinity</a>). Validated are the growth of h₂₀
+<a href="https://numericalsolution.com/verification/waves.html">Waves and null infinity</a>). Compared are the growth of h₂₀
 across merger and ringdown, the energy-flux balance law and the energy-flux memory; not the absolute value, nor the
 ordinary and the spin memory. Keep the default <code>l_max</code> (24): at
 smaller values the even-l, m = 0 modes drift, and noise in the l ≥ 4 modes of the record enters J_E through |N|².</p>
@@ -203,8 +204,9 @@ flat gauge because without it spectral radial convergence is lost to logarithms.
 PITTNull (Bishop et al. 1997; Reisswig et al. 2010) solve the same equations, but converge only algebraically and
 need the inertial coordinates at null infinity reconstructed afterwards.</p>
 <h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
-<p>Validated against the catalogue waveform SXS:BBH_ExtCCE:0001 (merger and ringdown of the R1 binary) and the
-known-answer tests of Barkett et al. 2019; the memory at the worldtube r = 30 only. Results and pass marks:
+<p>Compared with the catalogue waveform SXS:BBH_ExtCCE:0001 (merger and ringdown of the R1 binary): passed, by a measure
+changed after the first comparison had failed (on record). The known-answer tests of Barkett et al. 2019: passed. The
+memory: passed at the worldtube r = 30 only. Results and pass marks:
 <a href="https://numericalsolution.com/verification/waves.html">Waves and null infinity</a>. The tests are in
 <code>solver/src/cce/tests.rs</code> (<code>cargo test --release -p numerical-relativity cce::</code>).</p>
 <h2 id="diagnostic-options"><a class="header" href="#diagnostic-options">Diagnostic options</a></h2>

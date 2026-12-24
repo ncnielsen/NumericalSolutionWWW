@@ -173,7 +173,8 @@ Use <code>solver = "spectral"</code> (<a href="black-holes.html">black holes</a>
 is right to 0.035 % at a = 1000, 1 % too large at 1100 and 68 % at 1500. Stop such runs before a = 1000. No run file of the repository gets that far.</li>
 <li><a id="said-nothing"></a><strong>Four smaller things that are passed over in silence.</strong> (1) Keys that do nothing: <code>radii</code> and <code>n_theta</code> of the observer <code>neutrinos</code> with <code>scheme = "leakage"</code>, and <code>correction_max</code> with <code>opacity_correction = false</code>. (2) <code>roemer testbed</code> with <code>--t-end</code> shorter than <code>--every</code> computes nothing, or runs on to <code>--every</code>, and says “completed to” your time: keep <code>--every</code> below <code>--t-end</code>.
 (3) A run continued from a checkpoint (<code>--from</code>) with a <code>t_end</code> before the checkpoint’s time computes nothing and says “completed to t = t_end”: compare with the time in the line “branched from”. (4) <code>roemer cce --l-max 2.5</code> computes with 2: give whole numbers.</li>
-<li><strong>The gravitational-wave memory is validated at one worldtube (r = 30) of one binary only:</strong> the series <code>memory</code>, the
+<li><strong>The gravitational-wave memory is compared with a published waveform on one binary only, and passes at one worldtube
+(r = 30):</strong> the series <code>memory</code>, the
 balance-law report and <code>roemer cce memory</code>. Noise of the Cauchy evolution in the recorded modes with l ≥ 4 enters it (at
 r = 50 it misses its pass mark narrowly), and its absolute value is not given (<a href="null-infinity.html#which-modes-to-trust">Waveforms at null infinity</a>).</li>
 <li><strong>CCE does not fix the BMS frame</strong>, so the strain’s late constant level is not determined. Below the default
@@ -191,7 +192,8 @@ between the later ones about 12 % too short. The cause is open. The collapse to 
 resolution (published: 1340), and the times at three resolutions (8.01, 8.08, 7.92 ms) do not converge. The cause is not known.</li>
 <li><strong><code>roemer waves</code> from spheres at r ≤ 50M:</strong> expect an error of about 5 % in the radiated energy and 10 % in the angular momentum extrapolated to infinity. Use spheres farther
 out, or the characteristic extraction (<a href="null-infinity.html">Waveforms at null infinity</a>).</li>
-<li><strong>Superradiance is validated at one configuration only</strong> (spin 0.99M, Mμ = 0.4), narrowly and at one grid spacing. The
+<li><strong>Superradiance is compared with a paper at one configuration only</strong> (spin 0.99M, Mμ = 0.4): passed, narrowly and at
+one grid spacing. The
 finest box must hold the ergoregion; the programs refuse other layouts. It runs from a program, not from a run file (<a href="proca-stars.html">Proca stars</a>).</li>
 <li><strong>Hyperboloidal slices are experimental:</strong> the spherically symmetric wave equation in flat spacetime, on the
 processor, without a run file, not coupled to Einstein’s equations (<a href="hyperboloidal.html">Hyperboloidal slices</a>).</li>
@@ -242,7 +244,7 @@ a published magnetised merger (Wen et al. 2026) failed on exactly these two quan
 merger is mostly the coarse grid: at a finest spacing of 295 m instead of 369 m the time is inside its mark, but the number of
 orbits still misses, narrowly
 (<a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</li>
-<li><strong>Collisions of boson stars are not validated.</strong> With <code>[grid.chains]</code> the boxes follow each boson star (its
+<li><strong>Collisions of boson stars: the published test has not been made.</strong> With <code>[grid.chains]</code> the boxes follow each boson star (its
 centroid of |φ|²). A head-on collision at half the resolution of the published run merges, forms a horizon
 and runs to its end with <code>[evolution] dissipation = 0.5</code>: the horizon’s mass is 0.98 of the total (published: 0.99) and the radiated energy 5
 to 10 % below the published value, depending on the radius; the readings at r = 60 and 120 are too small, because <a href="#spheres-near-a-face">their spheres lay 4 cells inside a box’s face</a>, and only the one at 90 (5 % below) is free of this. That is one coarse run, not a validation. With the default dissipation (0.1) the same run stops: a grid-scale mode of the

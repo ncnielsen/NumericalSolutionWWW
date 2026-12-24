@@ -109,7 +109,8 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 <h2 id="where-things-are"><a class="header" href="#where-things-are">Where things are</a></h2>
 <p>The core crate is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
 <code>eos::Eos</code>, <code>runfile::parse</code>) are relative to their group. Parts marked <em>experimental</em> run but are not yet
-validated against their published references:</p>
+compared with published results. For the other parts the <a href="https://numericalsolution.com/verification.html">Verification</a>
+pages show which comparisons passed and which failed:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -119,7 +120,7 @@ validated against their published references:</p>
 <tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code>, <code>gh</code> (generalized harmonic, excision), <code>sgb</code> (scalar–Gauss–Bonnet), <code>cosmology</code> (its FLRW exterior, <code>FlrwShell</code>, <em>experimental</em>), <code>hyperboloidal</code> (hyperboloidal slices, <em>experimental</em>)</td></tr>
 <tr><td><code>mesh</code></td><td><code>refinement_tree</code> (boxes, moving boxes, <code>adaptive</code> regridding), <code>refinement</code></td></tr>
 <tr><td><code>hydro</code></td><td><code>fluid3d</code>, <code>fluid_cells</code>, <code>fluid_tree</code>, <code>fluid_options</code>, <code>fluid_scheme</code>, <code>eos</code>, <code>mhd</code>, <code>neutrinos</code>, <code>m1</code>, <code>tracers</code>, <code>fluid_budget</code>, <code>failure</code>, <code>fluid</code></td></tr>
-<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code>, <code>superradiance</code> (a Proca field round a Kerr hole, validated at one configuration)</td></tr>
+<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code>, <code>superradiance</code> (a Proca field round a Kerr hole; compared with a paper at one configuration: passed, narrowly)</td></tr>
 <tr><td><code>initial_data</code></td><td><code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, <code>boson_star</code>, <code>lorene</code>, <code>fuka</code>, <code>einstein_maxwell</code>, <code>poisson</code>, <code>multigrid</code></td></tr>
 <tr><td><code>analysis</code></td><td><code>horizon</code>, <code>psi4</code>, <code>sphere</code>, <code>waveforms</code>, <code>flux</code>, <code>radiation</code>, <code>fields_output</code></td></tr>
 <tr><td><code>cce</code></td><td>Cauchy-characteristic extraction to null infinity: <code>observer</code> (the <code>cce_worldtube</code> observer), <code>worldtube</code>, <code>boundary</code>, <code>equations</code>, <code>radial</code>, <code>swsh</code>, <code>evolve</code>, <code>analytic</code> (test spacetimes), <code>cli</code> (<code>roemer cce</code>), <code>memory</code> (the memory output), <code>complex</code></td></tr>
