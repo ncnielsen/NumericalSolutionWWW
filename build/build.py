@@ -9,7 +9,7 @@ Single sources:
                        results quoted on several pages (binary_*: kept by hand; facts.py leaves them alone);
                        used as {{key}} in data entries and <!-- gen:fact:key --> in pages
   data/verification.json   the Verification page's sections by area and the Overview's table by physics area
-                           (each row: "kind" for the three counts on Home, About and Verification; with a paper also "judged", see KIND and JUDGED)
+                           (each row: "kind" for the counts on Home, About and Verification; with a paper also "judged", see KIND and JUDGED)
   data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
@@ -656,10 +656,10 @@ def counts_box(n):
             f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not judged yet</span><span class="cc-n">{n["untested"]}</span></li>'
             '</ul>')
 
-# what a check is compared with (data/verification.json "kind"), in the order in which the three counts are shown
-KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions and convergence", "self": "Regression tests"}
+# what a check is compared with (data/verification.json "kind"), in the order in which the counts are shown
+KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions", "code": "Compared with other codes on the same problem", "self": "Regression tests"}
 # the same kinds as rows of the status table, under the heading "Compared with"
-COMPARED_WITH = {"paper": "Published results", "exact": "Exact solutions and convergence", "self": "Roemer&rsquo;s own results (regression tests)"}
+COMPARED_WITH = {"paper": "Published results", "exact": "Exact solutions", "code": "Other codes", "self": "Roemer&rsquo;s own results (regression tests)"}
 
 
 def verification_items():
@@ -680,16 +680,18 @@ def kind_counts():
 
 
 def verification_tally():
-    """The three counts, kept apart: Home and About."""
+    """The counts, kept apart: Home and About; a kind without a judged or listed check yet is left out here."""
     out = ""
     for k, n in kind_counts().items():
+        if not n["rows"]:
+            continue
         parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} not judged yet'] if n["untested"] else [])
-        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k == "paper" else "checks"}: {", ".join(parts)}.</li>\n'
+        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k in ("paper", "code") else "checks"}: {", ".join(parts)}.</li>\n'
     return (f'<ul class="tally">\n{out}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
 
 
 def verification_status(facts):
-    """Overview, Roemer verification status: the three counts of kind_counts() as a table, never added up to one share."""
+    """Overview, Roemer verification status: the counts of kind_counts() as a table, never added up to one share."""
     released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
     c = kind_counts()
     share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""

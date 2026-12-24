@@ -70,7 +70,13 @@
 <p>The status words mean: <span class="pill done">Passed</span> every check passed; <span class="pill plaus">Partially passed</span> some checks passed and some failed or are not yet tested; <span class="pill fail">Failed</span> none passed; <span class="pill todo">Not tested</span> not yet compared; <span class="pill planned">Planned</span> a comparison planned for a coming version (preliminary, as the <a href="roadmap.html#versions">version plan</a>). Each status is derived from the checks counted under it. Experimental parts of the software are marked in the comment.</p>
 
 <h2 id="status">Roemer verification status</h2>
-<p>Three kinds of evidence, counted apart: agreement with published results, agreement with exact solutions, and regression tests. A regression test checks that the software still gives the same numbers: on the graphics card as on the processor, and in a resumed run as in an uninterrupted one. It says nothing about whether the physics is right.</p>
+<p>Roemer is compared with four things, and each is counted apart:</p>
+<ul>
+<li><strong>Published results:</strong> the numbers in scientific papers.</li>
+<li><strong>Exact solutions:</strong> problems whose right answer is known from the mathematics. The error must also shrink as it should when the grid gets finer.</li>
+<li><strong>Other codes:</strong> we run the latest version of another code on a problem and then Roemer on the same problem. Each problem is chosen to show something the others do not. The first comparison, a star at rest, is being prepared.</li>
+<li><strong>Roemer&rsquo;s own results:</strong> regression tests, which check that the software still gives the same numbers: on the graphics card as on the processor, and in a resumed run as in an uninterrupted one. They say nothing about whether the physics is right.</li>
+</ul>
 <!-- gen:verification_status -->
 <div class="table-responsive">
 <table class="data status-summary">
@@ -78,7 +84,8 @@
 <thead><tr><th scope="col">Compared with</th><th scope="col" class="num">All</th><th scope="col" class="num"><span class="cc-pass"><span class="cc-icon" aria-hidden="true">&#10004;</span></span> Passed</th><th scope="col" class="num"><span class="cc-fail"><span class="cc-icon" aria-hidden="true">&#10008;</span></span> Failed</th><th scope="col" class="num"><span class="cc-untested"><span class="cc-icon" aria-hidden="true">&#8987;</span></span> Not judged yet</th></tr></thead>
 <tbody>
 <tr><th scope="row">Published results</th><td class="num">27</td><td class="num">9 (33&nbsp;%)</td><td class="num">14 (52&nbsp;%)</td><td class="num">4 (15&nbsp;%)</td></tr>
-<tr><th scope="row">Exact solutions and convergence</th><td class="num">22</td><td class="num">20 (91&nbsp;%)</td><td class="num">2 (9&nbsp;%)</td><td class="num">0</td></tr>
+<tr><th scope="row">Exact solutions</th><td class="num">22</td><td class="num">20 (91&nbsp;%)</td><td class="num">2 (9&nbsp;%)</td><td class="num">0</td></tr>
+<tr><th scope="row">Other codes</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
 <tr><th scope="row">Roemer&rsquo;s own results (regression tests)</th><td class="num">16</td><td class="num">16 (100&nbsp;%)</td><td class="num">0</td><td class="num">0</td></tr>
 </tbody>
 </table>
