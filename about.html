@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=5da11454e6">
+	<link rel="stylesheet" href="assets/site.css?v=41a70c10e5">
 <!-- /gen:head -->
 </head>
 <body>
@@ -57,6 +57,15 @@
 	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, with RAM expansion for grids larger than its memory, and <code>roemer cluster</code> spreads independent runs over the machines at hand. Next: <a href="scalability.html#levels">domain decomposition</a>, one run over many GPUs.</p></div>
 	<div class="card accent"><h3>4. Research</h3><p>Concrete scientific questions, answered with the tools above. They set the requirements.</p></div>
 </div>
+<p id="compared" style="margin-top:1.5rem">How the software compares today:</p>
+<!-- gen:verification_tally -->
+<ul class="tally">
+<li><strong>Compared with published results:</strong> 29 comparisons: 11 passed, 14 failed, 2 not judged yet, 2 superseded.</li>
+<li><strong>Tested against exact solutions and convergence:</strong> 22 checks: 20 passed, 2 failed.</li>
+<li><strong>Software equal to itself:</strong> 16 checks: 16 passed, 0 failed.</li>
+</ul>
+<p class="small">Superseded: the criterion was replaced by a new one, on record. <a href="verification.html#passed">What &ldquo;passed&rdquo; means</a>, and <a href="verification.html#verification">every check by area</a>.</p>
+<!-- /gen:verification_tally -->
 
 <h3 id="hardware">Why commodity hardware</h3>
 <p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card does tens of trillions of operations per second and costs as much as a laptop. We build for such hardware from the start, and scale out across ordinary machines when one is not enough. That lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
@@ -91,7 +100,7 @@
 <p>The project is led by <strong>Niels Christian Nielsen</strong>, together with an AI assistant, since March 2026.</p>
 <div class="cards two">
 	<div class="card"><h3>The author</h3><p>Conceived the project and its central question, sets the direction and the priorities, makes the scientific and design decisions, wrote the automatic-differentiation project the tensor library grew from, provides and runs the compute machines, and is responsible for the content.</p></div>
-	<div class="card"><h3>The AI assistant</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, cluster and analysis tools, and <!-- gen:fact:releases_published -->21<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->1805<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->1923<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. Reviews of the analysis and of the whole project were done by the author with the assistance of an AI, separately from the work under review; the findings and the responses are in the repository.</p></div>
+	<div class="card"><h3>The AI assistant</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, cluster and analysis tools, and <!-- gen:fact:releases_published -->21<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->1823<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->1941<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. Reviews of the analysis and of the whole project were done by the author with the assistance of an AI, separately from the work under review; the findings and the responses are in the repository.</p></div>
 </div>
 <p>This division of labour is why the project moves as fast as it does: work that would have taken one person years took months. Every result can be reproduced from the repository, and the tests record what was checked.</p>
 

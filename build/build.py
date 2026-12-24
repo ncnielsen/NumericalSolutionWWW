@@ -9,6 +9,7 @@ Single sources:
                        results quoted on several pages (binary_*: kept by hand; facts.py leaves them alone);
                        used as {{key}} in data entries and <!-- gen:fact:key --> in pages
   data/verification.json   the Verification page's sections by area and the Overview's table by physics area
+                           (each row: "kind" for the three counts on Home, About and Verification; with a paper also "judged", see KIND and JUDGED)
   data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
   data/roadmap.json    the roadmap steps and their status (Roadmap table, Software status)
   data/news.json       news and history (Home: latest three; Roadmap: the history)
@@ -602,14 +603,14 @@ def verification_comparisons(a, facts):
     def verdict(it):
         cls, label, _ = VERDICT[it["verdict"]]
         return f'<span class="pill {cls}">{label}</span>' + (f'<br><span class="pill wip">on the main branch, for {it["since"]}</span>' if on_main(it["since"], facts) else "")
-    rows = "".join(f'<tr><td>{it["paper"]}</td><td><a href="#{a["id"]}-{i}">{it["quantity"]}</a></td><td>{it["mark"]}</td><td>{it["fixed"]}</td>'
+    rows = "".join(f'<tr><td>{it["paper"]}</td><td><a href="#{a["id"]}-{i}">{it["quantity"]}</a></td><td>{it["mark"]}</td><td>{it["fixed"]}</td><td>{judged_cell(it)}</td>'
                    f'<td>{it["outcome"]}</td><td>{verdict(it)}</td></tr>\n' for i, it in its)
     n = len(its)
     return (head + f'<p>{n} {"comparison" if n == 1 else "comparisons"} with published papers on this page, each a row of the table above (the quantity links to it): '
-            'what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), the result and the verdict. '
+            'what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged (<a href="verification.html#passed">what the words mean</a>), the result and the verdict. '
             '&ldquo;Not on record&rdquo;: the comparison was made before pass marks were committed ahead of each run (from 19 December 2026 on).</p>\n'
             '<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th>'
-            '<th style="width:150px">Mark fixed</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>\n<tbody>\n'
+            '<th style="width:130px">Mark fixed</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>\n<tbody>\n'
             + rows + "</tbody>\n</table>\n</div>")
 
 
@@ -649,34 +650,79 @@ def counts_box(n):
             f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not tested</span><span class="cc-n">{n["untested"]}</span></li>'
             '</ul>')
 
-def verification_status(facts):
-    """Overview, Roemer verification status: one formal summary table of every check of every area (data/verification.json),
-    as wide as the table of the physics areas; the overall word derived as for the rows (area_status), and the areas counted
-    by their own status (planned comparisons apart)."""
-    d = load("verification.json")
-    items = [it for a in d["areas"] for it in a["items"]]
-    n = buckets(items)
-    total = n["pass"] + n["fail"] + n["untested"]
-    pct = lambda k: f'{100 * n[k] / total:.0f}&nbsp;%' if total else "&ndash;"
-    by_piece = {}
+# what a check is compared with (data/verification.json "kind"), in the order in which the three counts are shown
+KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions and convergence", "self": "Software equal to itself"}
+
+
+def verification_items():
+    """Every check of every area; each has a kind, "paper" exactly when it names a paper."""
+    items = [it for a in load("verification.json")["areas"] for it in a["items"]]
     for it in items:
-        by_piece.setdefault(it["piece"], []).append(it)
-    words = [area_status(buckets(v)) for v in by_piece.values()]
-    areas = ", ".join(f"{words.count(w)} {w.lower()}" for w in ("Passed", "Partially passed", "Failed", "Not tested") if words.count(w))
+        assert it.get("kind") in KIND and (it["kind"] == "paper") == bool(it.get("paper")), f'{it["title"]}: kind {it.get("kind")!r}'
+    return items
+
+
+def kind_counts():
+    """{kind: passed, failed, not judged yet, superseded, and all rows}: the one source of the counts on Home, About and Verification."""
+    out = {}
+    for k in KIND:
+        its = [it for it in verification_items() if it["kind"] == k]
+        out[k] = {**buckets(its), "superseded": sum(BUCKET[it["verdict"]] is None for it in its), "rows": len(its)}
+    return out
+
+
+def verification_tally():
+    """The three counts, kept apart: Home and About."""
+    out = ""
+    for k, n in kind_counts().items():
+        parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} not judged yet'] if n["untested"] else []) + ([f'{n["superseded"]} superseded'] if n["superseded"] else [])
+        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k == "paper" else "checks"}: {", ".join(parts)}.</li>\n'
+    return (f'<ul class="tally">\n{out}</ul>\n<p class="small">Superseded: the criterion was replaced by a new one, on record. '
+            '<a href="verification.html#passed">What &ldquo;passed&rdquo; means</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
+
+
+def verification_status(facts):
+    """Overview, Roemer verification status: the three counts of kind_counts() as a table, never added up to one share."""
     released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
+    c = kind_counts()
+    icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
+    rows = "".join(f'<tr><th scope="row">{KIND[k]}</th>' + "".join(f'<td class="num"><strong>{n[x]}</strong></td>' for x in ("rows", "pass", "fail", "untested", "superseded")) + "</tr>\n"
+                   for k, n in c.items())
+    rows_all, sup = sum(n["rows"] for n in c.values()), sum(n["superseded"] for n in c.values())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
             f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
-            '<thead><tr><th scope="col">Overall status</th><th scope="col" class="num">Checks</th>'
-            '<th scope="col" class="num"><span class="cc-pass"><span class="cc-icon" aria-hidden="true">&#10004;</span></span> Passed</th>'
-            '<th scope="col" class="num"><span class="cc-fail"><span class="cc-icon" aria-hidden="true">&#10008;</span></span> Failed</th>'
-            '<th scope="col" class="num"><span class="cc-untested"><span class="cc-icon" aria-hidden="true">&#8987;</span></span> Not tested</th>'
-            '<th scope="col">Physics areas</th></tr></thead>\n<tbody>\n'
-            f'<tr><td>{pill(area_status(n))}</td><td class="num"><strong>{total}</strong><br><small aria-hidden="true">&nbsp;</small></td>'
-            f'<td class="num"><strong>{n["pass"]}</strong><br><small>{pct("pass")}</small></td>'
-            f'<td class="num"><strong>{n["fail"]}</strong><br><small>{pct("fail")}</small></td>'
-            f'<td class="num"><strong>{n["untested"]}</strong><br><small>{pct("untested")}</small></td>'
-            f'<td>{len(words)} areas: {areas}</td></tr>\n'
-            '</tbody>\n</table>\n</div>')
+            '<thead><tr><th scope="col">Kind of check</th><th scope="col" class="num">All</th>'
+            + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "Not judged yet")
+            + '<th scope="col" class="num">Superseded</th></tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n'
+            f'<p class="small">Superseded: {sup} comparisons whose criterion was replaced by a new one, on record. They stay on their area&rsquo;s page with their result and are counted neither as passed nor as failed; '
+            f'the comparison by the new criterion is a row of its own. The table by area leaves them out: it counts {rows_all - sup} checks, not {rows_all}.</p>')
+
+
+# how a comparison with a paper was judged (data/verification.json "judged")
+JUDGED = {"mark first": "the pass mark was committed before the run, or at the latest before its output was compared with the paper",
+          "mark after earlier results": "the mark was committed before this judgement, but an earlier result of the same check was already known",
+          "after a failed first judgement": "the first judgement failed; the verdict is a later one, by the same marks",
+          "criterion changed": "the first comparison missed its mark, and a new criterion was committed before the runs it judges",
+          "not recorded": "the record does not show when the mark was set"}
+
+
+def judged_cell(it):
+    return it["judged"][0].upper() + it["judged"][1:] + (f'<br><small>{it["judged_note"]}</small>' if it.get("judged_note") else "")
+
+
+def verification_judged():
+    """Overview: what each value of the column "How judged" means, and how many comparisons with papers have it."""
+    its = [it for it in verification_items() if it["kind"] == "paper"]
+    for it in its:
+        assert it.get("judged") in JUDGED, f'{it["title"]}: judged {it.get("judged")!r}'
+    body = ""
+    for k, meaning in JUDGED.items():
+        mine = [it for it in its if it["judged"] == k]
+        n = buckets(mine)
+        body += (f'<tr><td><strong>{k[0].upper() + k[1:]}:</strong> {meaning}</td>' + "".join(f'<td class="r">{x}</td>' for x in (
+                 n["pass"], n["fail"], n["untested"], sum(BUCKET[it["verdict"]] is None for it in mine))) + "</tr>\n")
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th scope="col">How judged</th><th scope="col" class="r">Passed</th>'
+            '<th scope="col" class="r">Failed</th><th scope="col" class="r">Not judged yet</th><th scope="col" class="r">Superseded</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>")
 
 
 def verification_overview(facts):
@@ -697,6 +743,7 @@ def verification_overview(facts):
     def details(href):
         return f'<a href="{href}">Details&nbsp;&rarr;</a>'
     body, tot = "", {"pass": 0, "fail": 0, "untested": 0}
+    partial = "<br><small>some checks passed; others failed or are not tested yet</small>"
     for r in rows_data:
         n = buckets([it for it in items if it["piece"] == r["key"]])
         assert n["pass"] + n["fail"] + n["untested"], f'physics {r["key"]}: no items'
@@ -704,7 +751,7 @@ def verification_overview(facts):
             tot[k] += n[k]
         comment = r["comment"] + "".join(f' {planned_when(s)}' for s in planned if s.get("piece") == r["key"])
         body += (f'<tr><td><a href="{r["page"]}"><strong>{r["piece"]}</strong></a></td><td>{r["papers"]}</td>'
-                 f'<td>{pill(area_status(n), facts, r.get("since"))}{counts_box(n)}</td><td>{comment}</td><td>{details(r["page"])}</td></tr>\n')
+                 f'<td>{pill(area_status(n), facts, r.get("since"))}{partial if area_status(n) == "Partially passed" else ""}{counts_box(n)}</td><td>{comment}</td><td>{details(r["page"])}</td></tr>\n')
     for s in planned:
         if s.get("piece"):
             continue
@@ -901,6 +948,23 @@ def suite_verdict(v):
     return f'<span class="pill {cls}">{label}</span>'
 
 
+# pinned quantities known to be wrong, and what a pinned number is where it could be taken for another
+PIN_WRONG = {"r1.E_rad": "Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper",
+             "r1.J_z_rad": "Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper",
+             "headon.E_rad_r10": "Known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 is too large by (1 + M/2r)<sup>4</sup>, so this energy is about 48&nbsp;% too large"}
+PIN_LINK = {"r1.E_rad": "infinity", "r1.J_z_rad": "infinity", "headon.E_rad_r10": "finite-radius"}
+PIN_NOTE = {"r1.M_H": "The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. "
+                      "The mass compared with the catalogue, 0.95128, is another run&rsquo;s (M/48), already divided"}
+
+
+def quantity_verdict(q):
+    """A comparison with a paper keeps its verdict; a pinned value of our own is unchanged or changed, which says nothing about right or wrong."""
+    if q.get("paper") or q["verdict"] == "no reference":
+        return suite_verdict(q["verdict"])
+    cls, label = {"passed": ("tested", "Unchanged"), "failed": ("fail", "Changed")}[q["verdict"]]
+    return f'<span class="pill {cls}">{label}</span>'
+
+
 def releases_overview():
     """The Releases page: every release, newest first, with its date, what its record holds and a link to its page."""
     records = release_records() or {}
@@ -965,17 +1029,24 @@ def release_page(rec, prev, nxt):
                 name = f'<code>{q["case"]}.{q["name"]}</code>'
                 words = QUANTITIES.get(f'{q["case"]}.{q["name"]}')
                 paper = f'<br><small>Compared with a paper: {htmlmod.escape(q["paper"], quote=False)}</small>' if q.get("paper") else ""
+                key = f'{q["case"]}.{q["name"]}'
+                if key in PIN_NOTE:
+                    paper += f'<br><small>{PIN_NOTE[key]}</small>'
+                if key in PIN_WRONG:
+                    paper += f'<br><small><strong>{PIN_WRONG[key]}</strong> (<a href="../waves.html#{PIN_LINK[key]}">details</a>)</small>'
                 ref, val, rel = q["reference"], q["value"], q["tolerance_kind"] == "relative"
                 num = lambda x: f"{x:.17g}" if x == int(x) else repr(x)
                 diff = "&mdash;" if ref is None or val is None else sci((val - ref) / abs(ref) if rel and ref else val - ref)
                 body += (f'<tr><td>{words + "<br>" if words else ""}<small>{name}</small>{paper}</td><td class="r">{"none yet" if ref is None else num(ref)}</td>'
                          f'<td class="r">{htmlmod.escape(q.get("error", "not measured"), quote=False) if val is None else num(val)}</td><td class="r">{diff}</td>'
-                         f'<td class="r">{sci(q["tolerance"])} {q["tolerance_kind"]}</td><td>{suite_verdict(q["verdict"])}</td></tr>\n')
+                         f'<td class="r">{sci(q["tolerance"])} {q["tolerance_kind"]}</td><td>{quantity_verdict(q)}</td></tr>\n')
         ok = sum(q["verdict"] == "passed" for q in qs)
         integration = (f'<p>{len(times)} complete simulations, {len(qs)} measured quantities, {ok} within tolerance. The reference is the value recorded earlier with the same run'
                        + (", or a paper&rsquo;s number where the row says so" if any(q.get("paper") for q in qs) else "; none of these is a comparison with a paper")
-                       + '. A relative difference is a fraction of the reference; a difference of 0 means the same number to the last bit. Units are the code&rsquo;s own (G = c = 1).</p>\n'
-                       '<div class="table-responsive">\n<table class="data compact">\n<thead><tr><th scope="col">Quantity</th><th scope="col" class="r">Reference</th>'
+                       + '. A relative difference is a fraction of the reference; a difference of 0 means the same number to the last bit. Units are the code&rsquo;s own (G = c = 1). '
+                       '&ldquo;Unchanged&rdquo;: the value agrees with the one we recorded earlier; that does not say that it is right.'
+                       + (' &ldquo;Passed&rdquo; and &ldquo;Failed&rdquo; stand only at the comparisons with papers.' if any(q.get("paper") for q in qs) else "") + '</p>\n'
+                       '<div class="table-responsive">\n<table class="data compact quantities">\n<thead><tr><th scope="col">Quantity</th><th scope="col" class="r">Reference</th>'
                        '<th scope="col" class="r">Value</th><th scope="col" class="r">Difference</th><th scope="col" class="r">Tolerance</th><th scope="col">Verdict</th></tr></thead>\n<tbody>\n'
                        + body + "</tbody>\n</table>\n</div>")
     else:
@@ -1115,6 +1186,10 @@ def render(name, prefix, facts):
     if name.startswith("verification_area:"):
         # data/verification.json: one area's table; items newer than the release are marked as on the main branch
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
+    if name == "verification_tally":
+        return verification_tally()
+    if name == "verification_judged":
+        return verification_judged()
     if name == "verification_status":
         return verification_status(facts)
     if name == "verification_overview":
