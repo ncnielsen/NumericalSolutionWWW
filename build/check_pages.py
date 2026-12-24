@@ -150,7 +150,7 @@ class Site:
             f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
         for r in reg:
             b += f'<dl class="facts"><div><dt>Compared</dt><dd>{self.fix(re.sub("</?a[^>]*>", "", r[1]))}</dd></div><div><dt>With</dt><dd>{self.fix(r[0])}</dd></div><div><dt>Criteria set</dt><dd>{self.fix(r[3])}</dd></div><div><dt>How judged</dt><dd>{self.fix(r[4])}</dd></div></dl>'
-        b += f'<h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>{self.fix(c["ours"])}</p></section><section><h3>{"Published" if c["kind"] == "paper" else "Expected"}</h3><p>{self.fix(c["expected"])}</p></section></div>'
+        b += f'<h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>{self.fix(c["ours"])}</p></section><section><h3>{"Published" if c["kind"] == "paper" else "Expected"}</h3><p>{self.fix(c["expected"])}</p></section></div>'
         for sec in STUDY.get(c["id"], []):
             title, part = sections[c["page"], sec]
             tables = re.findall(r'(?s)<table class="data">.*?</table>', part)
