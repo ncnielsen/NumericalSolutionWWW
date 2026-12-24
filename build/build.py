@@ -541,22 +541,28 @@ def since_cell(since, facts):
 
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
 VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
-           "not tested": ("todo", "Not tested", "not tested"), "superseded": ("tested", "Superseded criterion", "superseded criteria"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
+           "not tested": ("todo", "Not tested", "not tested"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
            "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way"), "not judged": ("todo", "Not judged yet", "not judged yet")}
 
 
 # every verdict counts as passed, failed or not judged yet (the overview and the summaries have no other bucket)
-BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "superseded": None, "experimental": "fail",
+BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "experimental": "fail",
           "not tested": "untested", "under way": "untested", "not judged": "untested"}
 
 
 def buckets(items):
     n = {"pass": 0, "fail": 0, "untested": 0}
     for it in items:
-        b = BUCKET[it["verdict"]]
-        if b:  # a criterion replaced by a recorded new one is history: the comment says so, the new criterion counts
-            n[b] += 1
+        n[BUCKET[it["verdict"]]] += 1
     return n
+
+
+def numbered(items):
+    """(number, item): a row's number is its anchor. It stays when an earlier row was joined with it: 'no' gives it, 'also' the old numbers that lead here."""
+    n = 0
+    for it in items:
+        n = it.get("no", n + 1)
+        yield n, it
 
 
 def verdict_summary(items):
@@ -574,8 +580,8 @@ def verification_table(a, facts):
         cls, label, _ = VERDICT[it["verdict"]]
         mark = f'<br><small>{it["mark"]}</small>' if it.get("mark") else ""
         return f'<span class="pill {cls}">{label}</span>{mark}'
-    rows = "".join(f'<tr id="{a["id"]}-{i}"><td><strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
-                   for i, it in enumerate(a["items"], 1))
+    rows = "".join(f'<tr id="{a["id"]}-{i}"><td>{"".join(f'<a id="{a["id"]}-{k}"></a>' for k in it.get("also", []))}<strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
+                   for i, it in numbered(a["items"]))
     return (verdict_summary(a["items"]) + '<div class="table-responsive">\n<table class="data verify">\n'
             '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
             f'<th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
@@ -594,7 +600,7 @@ def verdict_key(items):
 
 def verification_comparisons(a, facts):
     """One area's items that are compared with a published paper, from the same items as its table (data/verification.json)."""
-    its = [(i, it) for i, it in enumerate(a["items"], 1) if it.get("paper")]
+    its = [(i, it) for i, it in numbered(a["items"]) if it.get("paper")]
     head = '<h2 id="comparisons">Comparisons with papers</h2>\n'
     if not its:
         return head + "<p>None on this page: its checks are against exact solutions and the processor&rsquo;s results.</p>"
@@ -663,11 +669,11 @@ def verification_items():
 
 
 def kind_counts():
-    """{kind: passed, failed, not judged yet, superseded, and all rows}: the one source of the counts on Home, About and Verification."""
+    """{kind: passed, failed, not judged yet, and all rows}: the one source of the counts on Home, About and Verification."""
     out = {}
     for k in KIND:
         its = [it for it in verification_items() if it["kind"] == k]
-        out[k] = {**buckets(its), "superseded": sum(BUCKET[it["verdict"]] is None for it in its), "rows": len(its)}
+        out[k] = {**buckets(its), "rows": len(its)}
     return out
 
 
@@ -675,10 +681,9 @@ def verification_tally():
     """The three counts, kept apart: Home and About."""
     out = ""
     for k, n in kind_counts().items():
-        parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} not judged yet'] if n["untested"] else []) + ([f'{n["superseded"]} superseded'] if n["superseded"] else [])
+        parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} not judged yet'] if n["untested"] else [])
         out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k == "paper" else "checks"}: {", ".join(parts)}.</li>\n'
-    return (f'<ul class="tally">\n{out}</ul>\n<p class="small">Superseded: the criterion was replaced by a new one, on record. '
-            '<a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
+    return (f'<ul class="tally">\n{out}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
 
 
 def verification_status(facts):
@@ -687,16 +692,13 @@ def verification_status(facts):
     c = kind_counts()
     share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""
     icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
-    rows = "".join(f'<tr><th scope="row">{KIND[k]}</th>' + f'<td class="num">{n["rows"]}</td>' + "".join(f'<td class="num">{n[x]}{share(n[x], n["rows"])}</td>' for x in ("pass", "fail", "untested", "superseded")) + "</tr>\n"
+    rows = "".join(f'<tr><th scope="row">{KIND[k]}</th>' + f'<td class="num">{n["rows"]}</td>' + "".join(f'<td class="num">{n[x]}{share(n[x], n["rows"])}</td>' for x in ("pass", "fail", "untested")) + "</tr>\n"
                    for k, n in c.items())
-    rows_all, sup = sum(n["rows"] for n in c.values()), sum(n["superseded"] for n in c.values())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
             f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
             '<thead><tr><th scope="col">Kind of check</th><th scope="col" class="num">All</th>'
             + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "Not judged yet")
-            + '<th scope="col" class="num">Superseded</th></tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n'
-            f'<p class="small">Superseded: {sup} comparisons whose criterion was replaced by a new one, on record. They stay on their area&rsquo;s page with their result and are counted neither as passed nor as failed; '
-            f'the comparison by the new criterion is a row of its own. The table by area leaves them out: it counts {rows_all - sup} checks, not {rows_all}.</p>')
+            + '</tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n')
 
 
 # how a comparison with a paper was judged (data/verification.json "judged"); shown as it stands in the column "How judged"
@@ -748,8 +750,7 @@ def verification_overview(facts):
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:170px">Physics</th><th style="width:220px">Paper(s)</th>'
             '<th style="width:150px">Status</th><th>Comment</th><th style="width:90px">Details</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
             '<p class="small">Each check counts once: '
-            'an experimental part that misses its mark counts as failed; a check under way counts as not judged yet. '
-            'A criterion replaced by a new one on record is not counted; the replaced criterion and its result stay on the area&rsquo;s page.</p>')
+            'an experimental part that misses its mark counts as failed; a check under way counts as not judged yet.</p>')
 
 
 def scaling_matrix():

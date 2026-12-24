@@ -1,5 +1,5 @@
 {
- "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, fail, experimental, not judged (run, but not judged yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'mark' is the pass mark, or how the row was judged. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items, and planned comparisons (data/studies.json 'planned', not original research) join a row by their 'piece' or become rows of their own with the status Planned. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); each subpage lists these items under 'Comparisons with papers' (<!-- gen:verification_comparisons:ID -->), and the count of comparisons on About is the number of such items. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
+ "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, fail, experimental, not judged (run, but not judged yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'mark' is the pass mark, or how the row was judged. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items, and planned comparisons (data/studies.json 'planned', not original research) join a row by their 'piece' or become rows of their own with the status Planned. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); each subpage lists these items under 'Comparisons with papers' (<!-- gen:verification_comparisons:ID -->), and the count of comparisons on About is the number of such items. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
  "areas": [
   {
    "id": "benchmarks",
@@ -213,7 +213,7 @@
      "title": "An orbiting binary",
      "piece": "blackholes",
      "kind": "paper",
-     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. <strong>Against the catalogue, at the finest resolution:</strong> the final black hole&rsquo;s mass 0.95128, its spin 0.68751, and the &Psi;<sub>4</sub> mismatch {{binary_mismatch}}. <strong>Against the paper:</strong> the peak of &Psi;<sub>4</sub> at r = 30 comes at 200.71M, and the final hole&rsquo;s angular momentum is 0.6347. <strong>Mass, spin, angular momentum and the time (narrowly) meet their criteria. The waveform decides, and it is not judged yet:</strong> its criterion for the waveform was set with the result known, and whether it is met depends on the order of the extrapolation to infinity: a mismatch of 8.5&times;10<sup>&minus;4</sup> at order 1, 9.5&times;10<sup>&minus;3</sup> at order 2, where 10<sup>&minus;3</sup> is allowed. It will be judged by a run of another binary, whose method and criteria are fixed before anyone knows the answer; no date is set. Other caveats: the criterion for the mismatch was made for waves weighted by a detector&rsquo;s noise; the time lies outside the paper&rsquo;s smaller error bar (&plusmn;&nbsp;0.2M) for its extrapolated time; and our three resolutions (200.72, 200.33, 200.71) show no trend. See <a href=\"verification/orbiting-binary/results.html\">The orbiting binary</a>.",
+     "result": "The R1 binary of Brügmann et al. 2008, through merger and ringdown on the GPU at three resolutions. <strong>Against the catalogue, at the finest resolution:</strong> the final black hole&rsquo;s mass 0.95128, its spin 0.68751, and the &Psi;<sub>4</sub> mismatch {{binary_mismatch}}. <strong>Against the paper:</strong> the peak of &Psi;<sub>4</sub> at r = 30 comes at 200.71M, and the final hole&rsquo;s angular momentum is 0.6347. <strong>Mass, spin, angular momentum and the time (narrowly) meet their criteria. The waveform is open, so the comparison is not judged yet:</strong> its criterion was set with the result known, and whether it is met depends on the order of the extrapolation to infinity: a mismatch of 8.5&times;10<sup>&minus;4</sup> at order 1, 9.5&times;10<sup>&minus;3</sup> at order 2, where 10<sup>&minus;3</sup> is allowed. It will be judged by a run of another binary, whose method and criteria are fixed before anyone knows the answer; no date is set. Other caveats: the criterion for the mismatch was made for waves weighted by a detector&rsquo;s noise; the time lies outside the paper&rsquo;s smaller error bar (&plusmn;&nbsp;0.2M) for its extrapolated time; and our three resolutions (200.72, 200.33, 200.71) show no trend. See <a href=\"verification/orbiting-binary/results.html\">The orbiting binary</a>.",
      "expected": "SXS:BBH:1132: mass 0.95161 &plusmn; 0.0007, spin 0.68643 &plusmn; 1&nbsp;%, mismatch at most 10<sup>&minus;3</sup>. Br&uuml;gmann et al. 2008, Fig. 7: peak at 201.06 &plusmn; 0.42M, angular momentum 0.634 &plusmn; 1&nbsp;%",
      "verdict": "not judged",
      "mark": "five criteria, all to be met; set with the results known",
@@ -635,35 +635,23 @@
     },
     {
      "since": "0.11",
-     "title": "Gravitational waves from density waves: one of two comparisons missed",
+     "title": "Gravitational waves from density waves",
      "piece": "cosmology",
      "kind": "paper",
-     "result": "The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s curves on the same grid. Weak waves (A = 10<sup>&minus;6</sup>): 2.572, 9.9% low, pass. <strong>Stronger waves (A = 10<sup>&minus;3</sup>): 2.239, 10.1% low, FAILED.</strong> Both had passed before an error of our own was corrected. See <a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>.",
-     "expected": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%",
-     "verdict": "superseded",
-     "mark": "within 10.1&nbsp;% and 7.5&nbsp;%, fixed before the runs: one of two missed",
-     "paper": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-     "quantity": "Peak of the wave spectrum against the paper&rsquo;s curves for the same grid (256 points)",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7d49d55\"><code>7d49d55</code></a>, 19 Dec 2026",
-     "judged": "criteria set before the result was known",
-     "judged_note": "replaced by the next row",
-     "outcome": "&minus;9.9&nbsp;% passed; &minus;10.1&nbsp;% missed"
-    },
-    {
-     "since": "0.11",
-     "title": "The same, by a new criterion",
-     "piece": "cosmology",
-     "kind": "paper",
-     "result": "Two new runs with another random field, against the paper&rsquo;s finest curves: 2.539, 2.0% low, and 2.209, 4.6% low; <strong>both pass</strong>. The criterion was fixed before these runs, with the first results known. By the old one they would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build.",
-     "expected": "Ning et al. 2026, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%",
+     "result": "The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s finest curves. Weak waves (A = 10<sup>&minus;6</sup>): 2.539, 2.0% low. Stronger waves (A = 10<sup>&minus;3</sup>): 2.209, 4.6% low. <strong>Both pass.</strong> The first attempt, on 19 December 2026, missed one of its two criteria: against the paper&rsquo;s curves for the same grid the weak waves were 9.9% low (10.1% allowed) and the stronger ones 10.1% low (7.5% allowed). We then changed the criterion to the paper&rsquo;s finest curves, with the same tolerances, and set it before two new runs with another random field, but with the first results known. By the old criterion the new runs would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build. See <a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>.",
+     "expected": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%. First attempt, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%",
      "verdict": "pass",
-     "mark": "the same tolerances, fixed before these runs but with the first results known",
+     "mark": "within 10.1&nbsp;% and 7.5&nbsp;%; against the paper&rsquo;s finest curves after a first miss against its curves for the same grid",
      "paper": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-     "quantity": "The same against the paper&rsquo;s finest curves (1024 points), two new runs",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/9d2813f\"><code>9d2813f</code></a>, 20 Dec 2026, with the first results known",
+     "quantity": "Peak of the wave spectrum, weak and stronger waves",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7d49d55\"><code>7d49d55</code></a>, 19 Dec 2026; the new one <a href=\"https://github.com/ncnielsen/roemer/commit/9d2813f\"><code>9d2813f</code></a>, 20 Dec 2026",
      "judged": "criteria changed after a first miss, before the runs judged",
-     "judged_note": "new mark committed before new runs, the first results known",
-     "outcome": "&minus;2.0&nbsp;% and &minus;4.6&nbsp;%"
+     "judged_note": "set before the new runs, with the first results known",
+     "outcome": "&minus;2.0&nbsp;% and &minus;4.6&nbsp;%. First attempt: &minus;9.9&nbsp;% passed, &minus;10.1&nbsp;% missed",
+     "no": 3,
+     "also": [
+      2
+     ]
     },
     {
      "since": "0.11",
@@ -735,35 +723,23 @@
     },
     {
      "since": "0.12",
-     "title": "Waveforms at null infinity against a catalogue: the first criterion failed",
-     "piece": "cce",
-     "kind": "paper",
-     "result": "The R1 binary at M/32, worldtubes at r = 30 and 50, on a record too short to decide (provisional): the raw (2,2) strain&rsquo;s mismatch 0.30 and 0.25, <strong>failed</strong>; the news agreed to 1.1&times;10<sup>&minus;4</sup> at r = 30. Two defects were then found and fixed, each with a test that failed before. See <a href=\"verification/waves.html#cce\">Waveforms at null infinity</a>.",
-     "expected": "SXS:BBH_ExtCCE:0001 (<a href=\"https://arxiv.org/abs/2007.01339\">Moxon et al. 2020</a>): the raw strain&rsquo;s mismatch &le; 10<sup>&minus;2</sup>",
-     "verdict": "superseded",
-     "mark": "the first criterion, fixed before the comparison",
-     "paper": "SXS:BBH_ExtCCE:0001 (<a href=\"https://arxiv.org/abs/2007.01339\">Moxon et al. 2020</a>)",
-     "quantity": "The R1 binary at null infinity: strain, ringdown, memory growth (first criterion)",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f9f1deb\"><code>f9f1deb</code></a>, 20 Dec 2026",
-     "judged": "criteria set before the result was known",
-     "judged_note": "before the comparison, the run was older; replaced by the next row",
-     "outcome": "Strain mismatch 0.30 and 0.25 on a record too short to decide (provisional)"
-    },
-    {
-     "since": "0.12",
      "title": "Waveforms at null infinity against a catalogue",
      "piece": "cce",
      "kind": "paper",
-     "result": "The R1 binary at M/32 with worldtubes at r = 30 and 50, over [&minus;50, +80] M about the peak. The (2,2) news agrees to a mismatch of 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>, the strain rebuilt from the news to 6.5&times;10<sup>&minus;4</sup> and 2.0&times;10<sup>&minus;4</sup>; the ringdown frequency within 0.22&nbsp;%, its damping within 4.8&nbsp;%; the memory&rsquo;s growth is 0.93 and 0.97 of the reference&rsquo;s. <strong>All marks pass</strong>, and again with 0.13&rsquo;s finer angular grid (news 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>; memory&rsquo;s growth 0.99 and 0.98). The first comparison failed by the criterion as first written; the measure was changed after it had been seen (<a href=\"verification/waves.html#cce\">on record</a>).",
+     "result": "The R1 binary at M/32 with worldtubes at r = 30 and 50, over [&minus;50, +80] M about the peak. The (2,2) news agrees to a mismatch of 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>, the strain rebuilt from the news to 6.5&times;10<sup>&minus;4</sup> and 2.0&times;10<sup>&minus;4</sup>; the ringdown frequency within 0.22&nbsp;%, its damping within 4.8&nbsp;%; the memory&rsquo;s growth is 0.93 and 0.97 of the reference&rsquo;s. <strong>All criteria are met</strong>, and again with 0.13&rsquo;s finer angular grid (news 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>; memory&rsquo;s growth 0.99 and 0.98). The first attempt failed: on a record too short to decide (provisional), the raw (2,2) strain&rsquo;s mismatch was 0.30 and 0.25, though the news agreed to 1.1&times;10<sup>&minus;4</sup> at r = 30. Defects in the code were then found and fixed, each with a test that failed before. The criterion was changed too: the strain is compared as rebuilt from the news, by the same thresholds. The new criterion was set before the run it judges, with the first comparison known (<a href=\"verification/waves.html#cce\">the four steps</a>).",
      "expected": "SXS:BBH_ExtCCE:0001 (<a href=\"https://arxiv.org/abs/2007.01339\">Moxon et al. 2020</a>): mismatch &le; 10<sup>&minus;2</sup>; &omega; within 2&nbsp;%, &gamma; within 10&nbsp;%; memory growth 0.8&ndash;1.2",
      "verdict": "pass",
-     "mark": "every mark; the measure was changed after the first comparison had been seen",
-     "paper": "SXS:BBH_ExtCCE:0001",
-     "quantity": "The same, full window, with the strain rebuilt from the news",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/9df6c09\"><code>9df6c09</code></a>, 21 Dec 2026",
+     "mark": "every criterion; the strain&rsquo;s was changed after a first miss",
+     "paper": "SXS:BBH_ExtCCE:0001 (<a href=\"https://arxiv.org/abs/2007.01339\">Moxon et al. 2020</a>)",
+     "quantity": "The R1 binary at null infinity: news, strain, ringdown, memory growth",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f9f1deb\"><code>f9f1deb</code></a>, 20 Dec 2026; the new one <a href=\"https://github.com/ncnielsen/roemer/commit/9df6c09\"><code>9df6c09</code></a>, 21 Dec 2026",
      "judged": "criteria changed after a first miss, before the runs judged",
-     "judged_note": "new measure committed before a new run, the first comparison known",
-     "outcome": "News 8.9&times;10<sup>&minus;5</sup>, 1.4&times;10<sup>&minus;4</sup>; strain 6.5&times;10<sup>&minus;4</sup>, 2.0&times;10<sup>&minus;4</sup>; ringdown and memory within their marks"
+     "judged_note": "set before the new run, with the first comparison known",
+     "outcome": "News 8.9&times;10<sup>&minus;5</sup>, 1.4&times;10<sup>&minus;4</sup>; strain 6.5&times;10<sup>&minus;4</sup>, 2.0&times;10<sup>&minus;4</sup>; ringdown and memory inside. First attempt: strain 0.30 and 0.25, missed, on a record too short to decide (provisional)",
+     "no": 5,
+     "also": [
+      4
+     ]
     },
     {
      "since": "0.13",
@@ -898,7 +874,7 @@
    "piece": "Spacetime: Z4c and CCZ4",
    "page": "verification/spacetime-benchmarks.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
-   "comment": "Judged again on 23 December 2026, with marks fixed first. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed, the expanding Gowdy test ends earlier than in the paper, and in the collapsing one Z4c&rsquo;s error is more than twice the paper&rsquo;s."
+   "comment": "Judged again on 23 December 2026, by criteria from the papers, set when our older results were known. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed, the expanding Gowdy test ends earlier than in the paper, and in the collapsing one Z4c&rsquo;s error is more than twice the paper&rsquo;s."
   },
   {
    "key": "blackholes",
@@ -912,7 +888,7 @@
    "piece": "Perfect fluid and neutron stars",
    "page": "verification/neutron-stars.html",
    "papers": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>; <a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>",
-   "comment": "Three comparisons fail by marks fixed on 23 December 2026, and until then were not called failed: a star in equilibrium drifts, an unstable star that expands bounces too weakly, and the binary merger misses its time and frequency and does not converge. The shock tube passes, and so does the unstable star&rsquo;s collapse; the exact-solution tests pass."
+   "comment": "Three comparisons fail by criteria set on 23 December 2026, and until then were not called failed: a star in equilibrium drifts, an unstable star that expands bounces too weakly, and the binary merger misses its time and frequency and does not converge. The shock tube passes, and so does the unstable star&rsquo;s collapse; the exact-solution tests pass."
   },
   {
    "key": "magnetic",
@@ -985,7 +961,7 @@
    "page": "verification/waves.html#cce",
    "papers": "SXS:BBH_ExtCCE:0001; <a href=\"https://arxiv.org/abs/1910.09677\">Barkett et al. 2019</a>",
    "since": "0.12",
-   "comment": "Every mark passes, after three defects in the code were found and fixed, and by a measure chosen after the first comparison (strains rebuilt from the news); the first criterion failed. On record. The known-answer tests pass, and the comparison is repeated before every release."
+   "comment": "It meets every criterion, after three defects in the code were found and fixed, and by a measure chosen after the first comparison (strains rebuilt from the news); the first criterion failed. On record. The known-answer tests pass, and the comparison is repeated before every release."
   },
   {
    "key": "memory",
