@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>A star in equilibrium — Verification — Numerical Solution</title>
+	<meta name="description" content="A star in equilibrium: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-fluid.html">Perfect fluid and neutron stars</a><a href="area-fluid-paper.html">Published results</a><span aria-current="page">A star in equilibrium</span></nav><h1>A star in equilibrium</h1><p class="verdict"><span class="pill fail">Failed</span><span>Published results, in Roemer since 0.3</span></p><p class="lead">First 1.82, 9.5 and 2.1&nbsp;%; second, in a larger box, 0.13, 4.3 and 3.1&nbsp;% (0.41, 3.0 and 0.77 allowed)</p><h2>What it had to meet</h2><ul class="marks"><li class="plain">three marks, fixed before the first judgement and unchanged for the second</li><li class="plain">the older results were known</li></ul><dl class="facts"><div><dt>Compared</dt><dd>A star at rest: change of its central density</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/gr-qc/0110047">Font et al. 2002</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/4280f236"><code>4280f236</code></a>, 23 Dec 2026</dd></div><div><dt>How judged</dt><dd>Criteria set after an earlier result was known<br><small>judged twice by the same marks, failed both times</small></dd></div></dl><h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>With the spacetime fixed, the central density holds to 0.22% and the rest mass to 3&times;10<sup>&minus;5</sup>. <strong>Coupled to Einstein&rsquo;s equations the star misses its marks, in two judgements.</strong> First, in a box 12 wide on each side of the centre, all three: the central density changes by 1.82&nbsp;% by t = 20, by 9.5&nbsp;% in 4.9&nbsp;ms, and by 2.1&nbsp;% on average late in the run. Second, in a box twice as wide: 0.13&nbsp;%, inside; 4.3&nbsp;% and 3.1&nbsp;%, both outside. The near boundary caused the early part; a slow drift remains, with <a href="../verification/neutron-stars.html#star-at-rest">two likely causes</a>.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/gr-qc/0110047">Font et al. 2002</a>, Fig. 3: at most 0.41&nbsp;% to t = 20, 3.0&nbsp;% to 4.9&nbsp;ms and 0.77&nbsp;% on average</p></section></div><h2>The numbers: a star in equilibrium</h2><div class="table-responsive"><table class="data">
+<thead><tr><th>Change of the central density</th><th>Allowed</th><th>First judgement (box half-width 12)</th><th>Second judgement (half-width 24)</th></tr></thead>
+<tbody>
+<tr><td>Largest, to t = 20, spacing 0.25</td><td>0.41&nbsp;%</td><td><span class="pill fail">failed</span> 1.82&nbsp;%</td><td><span class="pill done">pass</span> 0.13&nbsp;%</td></tr>
+<tr><td>Largest, to 4.9&nbsp;ms, spacing 0.375</td><td>3.0&nbsp;%</td><td><span class="pill fail">failed</span> 9.5&nbsp;%</td><td><span class="pill fail">failed</span> 4.3&nbsp;%</td></tr>
+<tr><td>On average from 3.5 to 4.9&nbsp;ms, spacing 0.375</td><td>0.77&nbsp;%</td><td><span class="pill fail">failed</span> 2.1&nbsp;%</td><td><span class="pill fail">failed</span> 3.1&nbsp;%</td></tr>
+</tbody>
+</table></div><p><a href="neutron-stars.html#star-at-rest">The full account: A star in equilibrium</a></p><nav class="pager" aria-label="Checks of this list"><span></span><a class="next" href="check-stars-6.html"><small>Next check →</small>An unstable star</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

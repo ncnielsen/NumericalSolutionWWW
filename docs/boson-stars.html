@@ -10,7 +10,7 @@
 	<meta name="description" content="numerical-relativity user guide: Boson stars: the complex scalar field.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=89f3fd90e2">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
 <!-- /gen:head -->
 </head>
 <body>
@@ -93,7 +93,7 @@ the Tolman–Oppenheimer–Volkoff form Φ′ = (m + 4πr³p)/(r(r − 2m))). Re
 gives other stars (the solitonic model σ₀ = 0.2, A_ctr = 0.17 with M = 1.05 instead of 0.713); with it, their Table 1 comes out within 0.1 %.</p>
 <p><strong>Stars the solver gets wrong without an error.</strong> The shooting must follow the field until it has decayed. For stars with a thin wall double precision does not
 reach that far; the solver continues the field from inside the star and returns a star that is no solution.</p>
-<p>“Good to” is the change when the step is halved. Tested were amplitudes up to 1.2 σ₀ (0.5 at σ₀ = 0.2).</p>
+<p>The errors are the differences from a second method (relaxation of the whole profile). Tested were amplitudes up to 1.2 σ₀ (0.5 at σ₀ = 0.2).</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -104,13 +104,15 @@ reach that far; the solver continues the field from inside the star and returns 
 <tr><td><code>"solitonic"</code>, σ₀ = 0.11</td><td>A_ctr above 0.75 σ₀</td><td>good to about 10⁻⁴; at 1.2 σ₀ only to 1 %</td></tr>
 <tr><td><code>"solitonic"</code>, σ₀ from 0.12, and any σ₀ with A_ctr below 0.75 σ₀</td><td>all tested</td><td>right</td></tr>
 <tr><td><code>"self-interacting"</code>, λ up to 600</td><td>A_ctr from 0.02 to 0.4</td><td>right</td></tr>
-<tr><td><code>"self-interacting"</code>, λ = 1300</td><td>the same range</td><td>mass good to 10⁻⁴, r₉₉ to 10⁻³</td></tr>
-<tr><td><code>"self-interacting"</code>, λ = 2500</td><td>A_ctr up to 0.035</td><td>mass good to 3·10⁻⁴, r₉₉ to 3·10⁻³</td></tr>
-<tr><td><code>"self-interacting"</code>, λ = 2500 with A_ctr from 0.07, and most stars at larger λ</td><td></td><td>refused (“no bound state”)</td></tr>
+<tr><td><code>"self-interacting"</code>, λ = 1300</td><td>the same range</td><td>mass good to 3·10⁻⁴, r₉₉ to 4·10⁻³</td></tr>
+<tr><td><code>"self-interacting"</code>, λ = 2500</td><td>A_ctr up to 0.035</td><td>mass good to 2·10⁻³, r₉₉ to 2·10⁻²</td></tr>
+<tr><td><code>"self-interacting"</code>, λ = 2500</td><td>A_ctr = 0.07</td><td>mass wrong by 2 %, r₉₉ by 40 %</td></tr>
+<tr><td><code>"self-interacting"</code>, λ = 2500 with larger A_ctr, and most stars at larger λ</td><td></td><td>refused (“no bound state”)</td></tr>
 </tbody>
 </table></div>
 </div>
-<p>To recognise a wrong star, solve it again with half the step, <code>dr = 0.0005</code>. The mass of a right star changes by less than 10⁻⁵ of its value, that of a wrong one by 2·10⁻³ or more. A run does
+<p>To recognise a wrong solitonic star, solve it again with half the step, <code>dr = 0.0005</code>. The mass of a right star changes by less than 10⁻⁵ of its value, that of a wrong one by 2·10⁻³ or more.
+For the self-interacting potential halving the step shows only a part of the error: keep to λ ≤ 600. A run does
 not print them: use the example under “In code”, or compare the first line of the series <code>noether</code> of two runs that differ only in <code>dr</code>.</p>
 <p>The stable branch lies at amplitudes below the maximum mass, the unstable branch above it.</p>
 <h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>

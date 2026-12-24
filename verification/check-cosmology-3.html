@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gravitational waves from density waves — Verification — Numerical Solution</title>
+	<meta name="description" content="Gravitational waves from density waves: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-cosmology.html">Cosmology</a><a href="area-cosmology-paper.html">Published results</a><span aria-current="page">Gravitational waves from density waves</span></nav><h1>Gravitational waves from density waves</h1><p class="verdict"><span class="pill wip">In progress</span><span>Published results, in Roemer since 0.11</span></p><p class="lead">&minus;2.0&nbsp;% and &minus;4.6&nbsp;%: new criterion met. First criterion: &minus;9.9&nbsp;% met, &minus;10.1&nbsp;% missed</p><h2>What it had to meet</h2><ul class="marks"><li class="plain">within 10.1 % and 7.5 %</li><li class="plain">against the paper’s finest curves after a first miss against its curves for the same grid</li></ul><dl class="facts"><div><dt>Compared</dt><dd>Peak of the wave spectrum, weak and stronger waves</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/7d49d55"><code>7d49d55</code></a>, 19 Dec 2026; the new one <a href="https://github.com/ncnielsen/roemer/commit/9d2813f"><code>9d2813f</code></a>, 20 Dec 2026</dd></div><div><dt>How judged</dt><dd>Criteria changed after a first miss, before the runs judged<br><small>set before the new runs, with the first results known</small></dd></div></dl><h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s finest curves. Weak waves (A = 10<sup>&minus;6</sup>): 2.539, 2.0% low. Stronger waves (A = 10<sup>&minus;3</sup>): 2.209, 4.6% low. <strong>Both meet the new criterion; the comparison is in progress</strong>, because after a miss against the paper&rsquo;s curves for the same grid, the criterion was changed to its finest curves, with the first results known. A run at a strength of the density waves that nobody here has computed will decide, its method and criteria fixed beforehand; no date is set. The history: on 19 December 2026 both runs passed against the paper&rsquo;s curves for the same grid (within 0.33% and 0.75%). Then an error in our code was corrected. That moved the weak waves nearer to second-order theory, and both nearer to the paper&rsquo;s finest curves, but away from its curves for the same grid: 9.9% low (10.1% allowed) and 10.1% low (7.5% allowed, missed). The new criterion keeps the tolerances and was set before two new runs with another random field. By the old one these would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build. See <a href="../verification/scalar-induced-gw/index.html">Scalar-induced waves</a>.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%. First criterion, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%</p></section></div><h2>More</h2><p><a href="cosmology.html#sigw">The full account: Scalar-induced waves</a></p><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

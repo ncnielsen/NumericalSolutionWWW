@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""One page per verification check, and lists of them: verification/check-ID.html, area-KEY[-KIND].html and list-KIND[-VERDICT].html.
+
+Run by deploy.sh after build.py: reads the pages of verification/ just built and data/verification.json (which area a check belongs to), and
+invents nothing: every sentence on a check's page stands on its area's page. Its style is in assets/site.css (.cp)."""
+import html
+import json
+import re
+from pathlib import Path
+
+LIVE = Path(__file__).resolve().parent.parent
+KINDS = {"paper": "Published results", "exact": "Exact solutions", "code": "Other codes", "self": "Roemer’s own results"}
+PAGES = {"benchmarks": "spacetime-benchmarks", "blackholes": "black-holes", "stars": "neutron-stars", "harmonic": "harmonic-excision", "fields": "fundamental-fields",
+         "beyond-gr": "beyond-gr", "cosmology": "cosmology", "waves": "waves", "checkpoints": "checkpoints"}
+# sections of an area's page that belong to one check: their tables go on the check's page
+STUDY = {"blackholes-8": ["orbiting-binary"], "blackholes-5": ["head-on"], "stars-2": ["star-at-rest"], "stars-6": ["unstable-star"], "stars-7": ["merger"], "stars-8": ["frontier"],
+         "stars-11": ["magnetised-star"], "waves-2": ["infinity", "finite-radius"], "waves-5": ["cce"], "waves-6": ["memory"], "cosmology-3": ["sigw"]}
+VERDICT = {"Passed": ("pass", "Passed", "✔"), "Failed": ("fail", "Failed", "✘"), "Under way": ("progress", "In progress", "⌛"), "Not tested": ("progress", "In progress", "⌛"), "In progress": ("progress", "In progress", "⌛")}
+
+UP = str.maketrans("0123456789−-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻")
+
+
+def text(x):
+    x = re.sub(r"<sup>(.*?)</sup>", lambda m: html.unescape(m[1]).translate(UP), x)
+    return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+
+esc = html.escape
+
+DATA = json.loads((LIVE / "data/verification.json").read_text())
+AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)
+NAMES = {r["key"]: text(r["piece"]) for r in DATA["physics"]}
+AREA_OF = {}      # id of a check's row: its area
+for a in DATA["areas"]:
+    n = 0
+    for it in a["items"]:
+        n = it.get("no", n + 1)
+        AREA_OF[f'{a["id"]}-{n}'] = NAMES[it["piece"]]
+
+
+def cells(row):
+    return re.findall(r"(?s)<t[dh][^>]*>(.*?)</t[dh]>", row)
+
+
+def bare(t):
+    """A row's title without the verdict some of them carry after a colon."""
+    return re.sub(r":\s*(judgement still running|failed|fails|passed[^<]*|experimental|the collapse passes, the migration fails|half the published resolution[^<]*)$", "", t)
+
+
+checks, sections = {}, {}
+ORDER = {"fail": 0, "progress": 1, "pass": 2}      # failed checks first, in every list
+for prefix, page in PAGES.items():
+    s = (LIVE / f"verification/{page}.html").read_text()
+    for part in re.split(r"(?=<h2 id=)", s)[1:]:
+        m = re.match(r'(?s)<h2 id="([^"]+)">(.*?)</h2>', part)
+        sections[page, m[1]] = (text(m[2]), part)
+    for kind in KINDS:
+        m = re.search(rf'(?s)<h3 id="{prefix}-{kind}">.*?</h3>(.*?)(?=<h[23]|$)', s)
+        for i, row in re.findall(r'(?s)<tr id="([^"]+)">(.*?)</tr>', m[1] if m else ""):
+            c = cells(row)
+            pill = re.search(r'class="pill \w+">([^<]*)<', c[3])[1].strip()
+            area = AREA_OF[i]
+            checks[i] = dict(id=i, kind=kind, page=page, area=area, title=bare(text(c[0])), full=c[0], ours=c[1], expected=c[2], verdict=VERDICT[pill],
+                             marks=re.sub(r'(?s)^\s*<span class="pill.*?</span>\s*(<br>)?', "", c[3]), since=text(c[4]), register=[])
+for page in PAGES.values():
+    s = (LIVE / f"verification/{page}.html").read_text()
+    for t in re.findall(r'(?s)<table class="data register">.*?</table>', s):
+        for row in re.findall(r"(?s)<tr>(.*?)</tr>", t)[1:]:
+            c = cells(row)
+            m = re.search(r'href="(?:[\w-]+\.html)?#([\w-]+)"', c[1])
+            if m and m[1] in checks and c not in checks[m[1]]["register"]:
+                checks[m[1]]["register"].append(c)
+
+
+def split_marks(x):
+    """The criteria one by one: split at semicolons outside brackets; '(met)' and '(missed)' count for the marks since the last such word."""
+    x = re.sub(r"</?small>", "", x)
+    x = x.replace("&nbsp;", "\u00a0")
+    x = re.sub(r"&(?!amp;|lt;|gt;)(\w+);", lambda m: html.unescape(m[0]), x)
+    out, depth, cur = [], 0, ""
+    for ch in x:
+        depth += (ch == "(") - (ch == ")")
+        if ch == ";" and depth == 0 and not re.search(r"&\w+$", cur):
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur.strip())
+    res = []
+    for m in filter(None, out):
+        t = text(m).lower()
+        res.append([m, None if "met by" in t or ("missed" in t and re.search(r"\bmet\b", t)) else "missed" if "missed)" in t or "(failed" in t else "met" if re.search(r"\bmet\)", t) else None])
+    for k in range(len(res) - 1, 0, -1):      # "a; b (both met)" speaks of two
+        if res[k][1] and "both " in text(res[k][0]).lower() and " and " not in text(res[k][0]) and res[k - 1][1] is None:
+            res[k - 1][1] = res[k][1]
+    return res
+
+
+class Site:
+    """Builds the pages; `link` turns the name of a page into an address, `out` the rest of the site's links."""
+
+    def __init__(self, preview):
+        self.preview, self.pages = preview, {}
+
+    def link(self, name):
+        return f"#{name}" if self.preview else {"overview": "../verification.html"}.get(name, f"{name}.html")
+
+    def fix(self, x):
+        """Links inside text taken from an area's page (verification/PAGE.html), seen from the new page."""
+        def f(m):
+            u = m[1]
+            if re.match(r"https?:|mailto:", u):
+                return m[0]
+            k = u.split("#")[-1]
+            if "#" in u and k in checks:
+                return f'href="{self.link("check-" + k)}"'
+            base = "https://numericalsolution.com/verification/" if self.preview else ""
+            return f'href="{base}{u}"'
+        return re.sub(r'href="([^"]+)"', f, x)
+
+    def crumbs(self, *steps):
+        return '<nav class="crumbs" aria-label="Where you are">' + "".join(f'<a href="{self.link(n)}">{esc(t)}</a>' for n, t in steps[:-1]) + f'<span aria-current="page">{esc(steps[-1][1])}</span></nav>'
+
+    def pill(self, c):
+        return f'<span class="pill {"done" if c["verdict"][0] == "pass" else "fail" if c["verdict"][0] == "fail" else "wip"}">{c["verdict"][1]}</span>'
+
+    def row(self, c, area):
+        r = c["register"][0][5] if c["register"] else ""
+        lead = re.match(r"(?s)\s*<strong>(.*?)</strong>", c["ours"])
+        say = text(r) or (text(lead[1]) if lead else re.split(r"(?<=[a-z0-9)%])\. ", text(c["ours"]))[0])
+        sub = f'<small>{esc(c["area"])} · {KINDS[c["kind"]]}</small>' if area else ""
+        return f'<li><a href="{self.link("check-" + c["id"])}">{self.pill(c)}<span class="what"><strong>{esc(c["title"])}</strong>{sub}<span class="say">{esc(say)}</span></span><span class="go" aria-hidden="true">›</span></a></li>'
+
+    def listing(self, name, title, lead, items, steps, area=False, more=""):
+        order = ORDER
+        items = sorted(items, key=lambda c: order[c["verdict"][0]])
+        n = {v: sum(c["verdict"][0] == v for c in items) for v in order}
+        count = ", ".join(f"{n[v]} {w}" for v, w in (("pass", "passed"), ("fail", "failed"), ("progress", "in progress")) if n[v]) or "None yet: a gap we want to fill."
+        self.pages[name] = (title, f'{self.crumbs(*steps)}<h1>{esc(title)}</h1><p class="lead">{lead}</p><p class="count">{count}</p><ul class="checks">' + "".join(self.row(c, area) for c in items) + f"</ul>{more}")
+
+    def check(self, c, group):
+        short = AREAS[c["area"]][0]
+        k = [x["id"] for x in group].index(c["id"])
+        b = self.crumbs(("overview", "Verification"), (f"area-{short}", c["area"]), (f"area-{short}-{c['kind']}", KINDS[c["kind"]]), ("", c["title"]))
+        b += f'<h1>{esc(c["title"])}</h1><p class="verdict">{self.pill(c)}<span>{KINDS[c["kind"]]}, in Roemer since {esc(c["since"])}</span></p>'
+        reg = c["register"]
+        if reg:
+            b += f'<p class="lead">{self.fix(reg[0][5])}</p>'
+        b += "<h2>What it had to meet</h2><ul class=\"marks\">" + "".join(
+            f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
+        for r in reg:
+            b += f'<dl class="facts"><div><dt>Compared</dt><dd>{self.fix(re.sub("</?a[^>]*>", "", r[1]))}</dd></div><div><dt>With</dt><dd>{self.fix(r[0])}</dd></div><div><dt>Criteria set</dt><dd>{self.fix(r[3])}</dd></div><div><dt>How judged</dt><dd>{self.fix(r[4])}</dd></div></dl>'
+        b += f'<h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>{self.fix(c["ours"])}</p></section><section><h3>{"Published" if c["kind"] == "paper" else "Expected"}</h3><p>{self.fix(c["expected"])}</p></section></div>'
+        for sec in STUDY.get(c["id"], []):
+            title, part = sections[c["page"], sec]
+            tables = re.findall(r'(?s)<table class="data">.*?</table>', part)
+            url = ("https://numericalsolution.com/verification/" if self.preview else "") + f'{c["page"]}.html#{sec}'
+            b += (f"<h2>The numbers: {esc(title[0].lower() + title[1:])}</h2>" if tables else "<h2>More</h2>") + "".join(f'<div class="table-responsive">{self.fix(t)}</div>' for t in tables) + f'<p><a href="{url}">The full account: {esc(title)}</a></p>'
+        prev, nxt = (group[k - 1] if k else None), (group[k + 1] if k + 1 < len(group) else None)
+        b += '<nav class="pager" aria-label="Checks of this list">'
+        b += f'<a class="prev" href="{self.link("check-" + prev["id"])}"><small>← Previous check</small>{esc(prev["title"])}</a>' if prev else "<span></span>"
+        b += f'<a class="next" href="{self.link("check-" + nxt["id"])}"><small>Next check →</small>{esc(nxt["title"])}</a>' if nxt else "<span></span>"
+        b += f'</nav><p class="up"><a href="{self.link("overview")}">Back to the overview</a></p>'
+        self.pages["check-" + c["id"]] = (c["title"], b)
+
+    def counts(self, items, name):
+        if not items:
+            return '<span class="none">None yet</span>'
+        to = "check-" + items[0]["id"] if len(items) == 1 else name
+        n = {v: sum(c["verdict"][0] == v for c in items) for v in ("pass", "fail", "progress")}
+        words = {"pass": ("cc-pass", "✔", "passed"), "fail": ("cc-fail", "✘", "failed"), "progress": ("cc-untested", "⌛", "in progress")}
+        return f'<a class="cell" href="{self.link(to)}">' + " ".join(f'<span class="{words[v][0]}" role="img" aria-label="{n[v]} {words[v][2]}">{words[v][1]}\u00a0{n[v]}</span>' for v in n if n[v]) + "</a>"
+
+    def build(self):
+        every = list(checks.values())
+        o = '<h1>Verification</h1><p class="lead">What Roemer has been compared with, and how it went. Every number opens the checks behind it.</p>'
+        o += '<h2>By kind of comparison</h2><div class="table-responsive"><table class="data status-summary"><thead><tr><th>Compared with</th><th>All</th><th>Passed</th><th>Failed</th><th>In progress</th></tr></thead><tbody>'
+        for k, kind in KINDS.items():
+            mine = [c for c in every if c["kind"] == k]
+            o += f'<tr><th scope="row">{kind}</th>'
+            for v, w in ((None, "All"), ("pass", "Passed"), ("fail", "Failed"), ("progress", "In progress")):
+                items = [c for c in mine if v in (None, c["verdict"][0])]
+                name = f"list-{k}" + (f"-{v}" if v else "")
+                o += "<td>" + (f'<a class="cell" href="{self.link(name)}">{len(items)}</a>' if items else "0") + "</td>"
+                if items:
+                    title = kind if v is None else f"{kind}: {w.lower()}"
+                    self.listing(name, title, "From all areas of physics.", items, [("overview", "Verification"), ("", title)], area=True)
+            o += "</tr>"
+        o += '</tbody></table></div><h2>By area of physics</h2><div class="table-responsive"><table class="data area-matrix"><thead><tr><th>Area of physics</th>' + "".join(f"<th>{k}</th>" for k in KINDS.values()) + "</tr></thead><tbody>"
+        for area, (short, page) in AREAS.items():
+            mine = [c for c in every if c["area"] == area]
+            o += f'<tr><th scope="row"><a href="{self.link("area-" + short)}">{esc(area)}</a></th>'
+            for k, kind in KINDS.items():
+                group = sorted((c for c in mine if c["kind"] == k), key=lambda c: ORDER[c["verdict"][0]])
+                o += "<td>" + ("Does not apply" if area == "Checkpoints" and k != "self" else self.counts(group, f"area-{short}-{k}")) + "</td>"
+                if group:
+                    self.listing(f"area-{short}-{k}", f"{area}: {kind[0].lower() + kind[1:] if k != 'self' else kind}", "The checks of this kind. Each opens its own page.", group, [("overview", "Verification"), (f"area-{short}", area), ("", kind)])
+                    for c in group:
+                        self.check(c, group)
+            o += "</tr>"
+            url = ("https://numericalsolution.com/verification/" if self.preview else "") + page.split("/")[-1]
+            self.listing(f"area-{short}", area, "All checks of this area, the failed ones first.", mine, [("overview", "Verification"), ("", area)],
+                         more=f'<p><a href="{url}">Background: the papers used, the studies and what we learned</a></p>', area=False)
+        o += "</tbody></table></div>"
+        self.pages = {"overview": ("Verification", o), **self.pages}
+
+
+def main():
+    live = (LIVE / "verification/spacetime-benchmarks.html").read_text()
+    # the counts must be those the live overview prints
+    m = re.search(r"(?s)<!-- gen:verification_overview -->(.*?)</table>", (LIVE / "verification.html").read_text())[1]
+    for row in re.findall(r"(?s)<tr><th scope=\"row\">(.*?)</tr>", m):
+        name = text(row.split("</th>")[0])
+        if name not in AREAS:
+            continue
+        for k, cell in zip(KINDS, re.findall(r"(?s)<td[^>]*>(.*?)</td>", row)):
+            want = {w: int(n) for n, w in re.findall(r'aria-label="(\d+) (passed|failed|in progress)"', cell)}
+            got = {}
+            for c in checks.values():
+                if c["area"] == name and c["kind"] == k:
+                    got[c["verdict"][1].lower()] = got.get(c["verdict"][1].lower(), 0) + 1
+            assert want == got, f"{name}, {k}: the site says {want}, found {got}"
+    print(f"{len(checks)} checks; every count equals the live overview's")
+    assert set(checks) == set(AREA_OF), sorted(set(checks) ^ set(AREA_OF))
+    s = Site(False)
+    s.build()
+    del s.pages["overview"]      # verification.html is made by build.py
+    for old in LIVE.glob("verification/*.html"):
+        if re.match(r"(check|area|list)-", old.name):
+            old.unlink()
+    head, foot = live[:live.index("<main>")], live[live.index("</main>"):]
+    for name, (title, body) in s.pages.items():
+        h = re.sub(r"(?s)<title>.*?</title>", lambda _: f"<title>{esc(title)} — Verification — Numerical Solution</title>", head)
+        h = re.sub(r'<meta name="description"[^>]*>', lambda _: f'<meta name="description" content="{esc(title)}: {"a check" if name.startswith("check-") else "checks"} of Roemer, with the criteria, the results and the verdicts.">', h)
+        (LIVE / "verification" / f"{name}.html").write_text(h + f'<main><div class="cp">{body}</div>' + foot)
+    print(f"{len(s.pages)} pages of checks and lists")
+
+
+main()

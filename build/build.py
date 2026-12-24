@@ -678,8 +678,9 @@ def verification_status(facts):
     released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
     c = kind_counts()
     share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""
+    cell = lambda k, end, x, all_: '<td class="num">' + (f'<a href="verification/list-{k}{end}.html">{x}</a>' if x else "0") + (share(x, all_) if end else "") + "</td>"
     icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
-    rows = "".join(f'<tr><th scope="row">{COMPARED_WITH[k]}</th>' + f'<td class="num">{n["rows"]}</td>' + "".join(f'<td class="num">{n[x]}{share(n[x], n["rows"])}</td>' for x in ("pass", "fail", "untested")) + "</tr>\n"
+    rows = "".join(f'<tr><th scope="row">{COMPARED_WITH[k]}</th>' + cell(k, "", n["rows"], n["rows"]) + "".join(cell(k, end, n[x], n["rows"]) for x, end in (("pass", "-pass"), ("fail", "-fail"), ("untested", "-progress"))) + "</tr>\n"
                    for k, n in c.items())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
             f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
@@ -718,19 +719,22 @@ def area_matrix(rows_data, facts, total=False):
     grid, every = "", {k: [] for k in KIND}
     for r in rows_data:
         mine = [(a["id"], it) for a in areas for it in a["items"] if it["piece"] == r["key"]]
+        rows = [f'{a["id"]}-{i}' for a in areas for i, it in numbered(a["items"]) if it["piece"] == r["key"]]
         homes = {x for x, _ in mine}
         assert len(homes) == 1, f'physics {r["key"]}: its items are in {homes}, not in one area'
         cells = ""
         for k in KIND:
             its, no = [it for _, it in mine if it["kind"] == k], k in r.get("not_for", ())
-            here = "" if CURRENT["page"] == r["page"].split("#")[0] else r["page"].split("#")[0]
-            cells += area_cell(its, no, f'{here}#{min(homes)}-{k}')
+            only = [i for i, (_, it) in zip(rows, mine) if it["kind"] == k]
+            # the pages of checks and lists are made by check_pages.py
+            to = f'verification/check-{only[0]}.html' if len(only) == 1 else f'verification/area-{r["key"]}-{k}.html'
+            cells += area_cell(its, no, to if total else f'#{min(homes)}-{k}')
             every[k] += its
-        name = f'<a href="{r["page"]}"><strong>{r["piece"]}</strong></a>' if total else f'<strong>{r["piece"]}</strong>'
+        name = f'<a href="verification/area-{r["key"]}.html"><strong>{r["piece"]}</strong></a>' if total else f'<strong>{r["piece"]}</strong>'
         later = pill("Passed", facts, r.get("since")).split("</span>", 1)[1]
         grid += f'<tr><th scope="row">{name}{later}</th>{cells}</tr>\n'
     heads = "".join(f'<th scope="col">{COMPARED_WITH[k].replace(" (regression tests)", "")}</th>' for k in KIND)
-    foot = "".join(area_cell(its, False, "#status").replace("None yet", "0") for its in every.values())
+    foot = "".join(area_cell(its, False, f"verification/list-{k}.html").replace("None yet", "0") for k, its in every.items())
     return ('<div class="table-responsive">\n<table class="data area-matrix">\n'
             f'<thead><tr><th scope="col">Area of physics</th>{heads}</tr></thead>\n<tbody>\n{grid}</tbody>\n'
             + (f'<tfoot><tr><th scope="row">Total</th>{foot}</tr></tfoot>\n' if total else "") + '</table>\n</div>\n')

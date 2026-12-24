@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Two boson stars head-on — Verification — Numerical Solution</title>
+	<meta name="description" content="Two boson stars head-on: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-collision.html">Two boson stars colliding</a><a href="area-collision-paper.html">Published results</a><span aria-current="page">Two boson stars head-on</span></nav><h1>Two boson stars head-on</h1><p class="verdict"><span class="pill wip">In progress</span><span>Published results, in Roemer since 0.12</span></p><p class="lead">Not judged: at M/11.5 a horizon from t = 112 and 5.97&times;10<sup>&minus;4</sup> M as recorded at r = 90, below the published value; the values at r = 60 and 120 are too small</p><h2>What it had to meet</h2><ul class="marks"><li class="plain">5.990–6.569×10<sup>−4</sup> M at M/22.9, fixed before any run</li><li class="plain">for the step at M/11.5, the boson number within 1 % until the merger and a horizon at the merger: both met</li></ul><dl class="facts"><div><dt>Compared</dt><dd>Two boson stars head-on: radiated energy, the horizon at the merger</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/83bfcfc"><code>83bfcfc</code></a>, 21 Dec 2026, completed in <a href="https://github.com/ncnielsen/roemer/commit/3266463"><code>3266463</code></a>, 21 Dec 2026</dd></div><div><dt>How judged</dt><dd>Criteria set before the result was known</dd></div></dl><h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>The published test is <strong>still not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. A step at half that resolution (M/11.5) runs through the merger since 0.14, with the dissipation raised from 0.1 to 0.5: a horizon from t = 112 on, with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.12&nbsp;% until t = 110; the radiated energy is 5.97, 5.97 and 5.66&times;10<sup>&minus;4</sup> M as recorded on spheres at r = 60, 90 and 120, below the published value. <strong>The values at 60 and 120 are too small</strong>, because their spheres lie 4 cells inside a box&rsquo;s face (<a href="../docs/validation.html#spheres-near-a-face">a fault of 0.14</a>); only the one at 90 is free of it, and the run is computed again for 0.15. By how much the energy is below is not safe to say: 0.14 reads waves at one radius with an error (<a href="../verification/waves.html#finite-radius">what is wrong</a>), and here, where the metric far away is not the usual one, it can act the other way. <strong>One coarse run, no error bar: a step, not a validation.</strong> With the default dissipation the run stopped at t = 194: a grid-scale mode of the field grew inside the horizon. <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md">The run and its limits</a>.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a>, Fig. 6 (digitised before any run): radiated energy 6.280&times;10<sup>&minus;4</sup> M; mark 5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, and a horizon at the merger</p></section></div><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

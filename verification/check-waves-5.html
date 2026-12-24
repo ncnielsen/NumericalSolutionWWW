@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Waveforms at null infinity against a catalogue — Verification — Numerical Solution</title>
+	<meta name="description" content="Waveforms at null infinity against a catalogue: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-cce.html">Waveforms at null infinity (CCE)</a><a href="area-cce-paper.html">Published results</a><span aria-current="page">Waveforms at null infinity against a catalogue</span></nav><h1>Waveforms at null infinity against a catalogue</h1><p class="verdict"><span class="pill wip">In progress</span><span>Published results, in Roemer since 0.12</span></p><p class="lead">News 8.9&times;10<sup>&minus;5</sup>, 1.4&times;10<sup>&minus;4</sup>; strain 6.5&times;10<sup>&minus;4</sup>, 2.0&times;10<sup>&minus;4</sup>; ringdown and memory inside. First attempt: strain 0.30 and 0.25, missed, on a record too short to decide (provisional)</p><h2>What it had to meet</h2><ul class="marks"><li class="plain">every criterion met</li><li class="plain">the strain’s was changed after a first miss</li></ul><dl class="facts"><div><dt>Compared</dt><dd>The R1 binary at null infinity: news, strain, ringdown, memory growth</dd></div><div><dt>With</dt><dd>SXS:BBH_ExtCCE:0001 (<a href="https://arxiv.org/abs/2007.01339">Moxon et al. 2020</a>)</dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/f9f1deb"><code>f9f1deb</code></a>, 20 Dec 2026; the new one <a href="https://github.com/ncnielsen/roemer/commit/9df6c09"><code>9df6c09</code></a>, 21 Dec 2026</dd></div><div><dt>How judged</dt><dd>Criteria changed after a first miss, before the runs judged<br><small>set before the new run, with the first comparison known</small></dd></div></dl><h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>The R1 binary at M/32 with worldtubes at r = 30 and 50, over [&minus;50, +80] M about the peak. The (2,2) news agrees to a mismatch of 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>, the strain rebuilt from the news to 6.5&times;10<sup>&minus;4</sup> and 2.0&times;10<sup>&minus;4</sup>; the ringdown frequency within 0.22&nbsp;%, its damping within 4.8&nbsp;%; the memory&rsquo;s growth is 0.93 and 0.97 of the reference&rsquo;s. <strong>All criteria are met, but the comparison is in progress</strong>, because one of them was changed after a first miss, with that result known. A run nobody here has seen will decide: a binary of another mass ratio, against SXS:BBH:2425, with criteria set before the run. The criteria are met again with 0.13&rsquo;s finer angular grid (news 8.9&times;10<sup>&minus;5</sup> and 1.4&times;10<sup>&minus;4</sup>; memory&rsquo;s growth 0.99 and 0.98). The first attempt failed: on a record too short to decide (provisional), the raw (2,2) strain&rsquo;s mismatch was 0.30 and 0.25, though the news agreed to 1.1&times;10<sup>&minus;4</sup> at r = 30. Defects in the code were then found and fixed, each with a test that failed before. The criterion was changed too: the strain is compared as rebuilt from the news, by the same thresholds. The new criterion was set before the run it judges, with the first comparison known (<a href="../verification/waves.html#cce">the four steps</a>).</p></section><section><h3>Published</h3><p>SXS:BBH_ExtCCE:0001 (<a href="https://arxiv.org/abs/2007.01339">Moxon et al. 2020</a>): mismatch &le; 10<sup>&minus;2</sup>; &omega; within 2&nbsp;%, &gamma; within 10&nbsp;%; memory growth 0.8&ndash;1.2</p></section></div><h2>The numbers: waveforms at null infinity</h2><div class="table-responsive"><table class="data">
+<thead><tr><th>Test</th><th>r = 30</th><th>r = 50</th><th>Mark</th></tr></thead>
+<tbody>
+<tr><td>(2,2) strain rebuilt from the news, mismatch</td><td>6.5&times;10<sup>&minus;4</sup></td><td>2.0&times;10<sup>&minus;4</sup></td><td>&le; 10<sup>&minus;2</sup></td></tr>
+<tr><td>(2,2) news, mismatch</td><td>8.9&times;10<sup>&minus;5</sup></td><td>1.4&times;10<sup>&minus;4</sup></td><td>&le; 10<sup>&minus;2</sup></td></tr>
+<tr><td>r = 30 against r = 50</td><td colspan="2">strain 2.1&times;10<sup>&minus;4</sup>, news 1.1&times;10<sup>&minus;4</sup></td><td>below the smaller mismatch or &le; 1.8&times;10<sup>&minus;3</sup></td></tr>
+<tr><td>Ringdown frequency &omega;</td><td>+0.01&nbsp;%</td><td>&minus;0.22&nbsp;%</td><td>within 2&nbsp;%</td></tr>
+<tr><td>Ringdown damping &gamma;</td><td>&minus;4.8&nbsp;%</td><td>&minus;3.8&nbsp;%</td><td>within 10&nbsp;%</td></tr>
+<tr><td>Memory growth, ours &divide; reference</td><td>0.93</td><td>0.97</td><td>0.8&ndash;1.2</td></tr>
+</tbody>
+</table></div><p><a href="waves.html#cce">The full account: Waveforms at null infinity</a></p><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

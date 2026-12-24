@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gravitational-wave memory — Verification — Numerical Solution</title>
+	<meta name="description" content="Gravitational-wave memory: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-memory.html">Gravitational-wave memory</a><a href="area-memory-paper.html">Published results</a><span aria-current="page">Gravitational-wave memory</span></nav><h1>Gravitational-wave memory</h1><p class="verdict"><span class="pill done">Passed</span><span>Published results, in Roemer since 0.13</span></p><p class="lead">r = 30: every mark (balance law 4.7&nbsp;%, memory 0.994); r = 50: memory 0.9497, missed. In 0.12: failed at both</p><h2>What it had to meet</h2><ul class="marks"><li class="plain">marks fixed before the code was written, unchanged</li><li class="plain">one worldtube must pass all of them (also fixed then): r = 30 does, r = 50 misses one</li></ul><dl class="facts"><div><dt>Compared</dt><dd>Gravitational-wave memory: strain against news, balance law, energy-flux memory, its growth</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/2011.01309">Mitman et al. 2021</a>; SXS:BBH_ExtCCE:0001</dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/568abf3"><code>568abf3</code></a>, 21 Dec 2026, before the code</dd></div><div><dt>How judged</dt><dd>Judged again after a failed first test, by the same criteria<br><small>same marks, chosen after a look at earlier output; the same run read again with a finer angular grid</small></dd></div></dl><h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>On the same binary. <strong>r = 30 passes every mark:</strong> the energy-flux balance law closes to 4.7&nbsp;% (5&nbsp;% allowed), the energy-flux memory is 0.994 of the reference&rsquo;s, its growth 0.988. <strong>r = 50 misses one, narrowly:</strong> the energy-flux memory is 0.9497 of the reference&rsquo;s (0.95&ndash;1.05). By the plan one worldtube that passes every mark carries the claim. This is the second judgement, announced before it was made: in 0.12 each worldtube missed a mark (17.3&nbsp;% at r = 30, 0.9498 at r = 50). The marks are unchanged. They were set before the code was written, but <strong>after a look at earlier output of this binary</strong>: from it the memory at r = 50 was expected to pass and at r = 30 to miss two. The one change is a finer angular grid (l<sub>max</sub> 24 instead of 16), which removed the drift of the m = 0 modes. Claimed: the growth across merger and ringdown, the balance law, the energy-flux memory. Not claimed: the absolute value, the ordinary and the spin memory. Do not lean on how well the balance law closes: noise in the modes above l = 4 flatters it (<a href="../verification/waves.html#modes">which modes to trust</a>). See <a href="../verification/waves.html#memory">The memory</a>.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/2011.01309">Mitman et al. 2021</a>, against SXS:BBH_ExtCCE:0001: strain against news &le; 1&nbsp;%, balance law &le; 5&nbsp;%, memory 0.95&ndash;1.05, its growth 0.8&ndash;1.2</p></section></div><h2>The numbers: the memory</h2><div class="table-responsive"><table class="data">
+<thead><tr><th>Mark</th><th>r = 30</th><th>r = 50</th><th>Required</th></tr></thead>
+<tbody>
+<tr><td>Our strain against our news</td><td><span class="pill done">pass</span> 9.2&times;10<sup>&minus;6</sup></td><td><span class="pill done">pass</span> 2.3&times;10<sup>&minus;6</sup></td><td>&le; 1&nbsp;%</td></tr>
+<tr><td>Energy-flux balance law</td><td><span class="pill done">pass</span> 4.7&nbsp;%</td><td><span class="pill done">pass</span> 3.1&nbsp;%</td><td>&le; 5&nbsp;%</td></tr>
+<tr><td>Energy-flux memory against the catalogue</td><td><span class="pill done">pass</span> 0.994</td><td><span class="pill fail">missed</span> 0.9497</td><td>0.95&ndash;1.05</td></tr>
+<tr><td>Memory growth against the catalogue</td><td><span class="pill done">pass</span> 0.988</td><td><span class="pill done">pass</span> 0.983</td><td>0.8&ndash;1.2</td></tr>
+</tbody>
+</table></div><p><a href="waves.html#memory">The full account: The memory</a></p><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Superradiance round a spinning black hole — Verification — Numerical Solution</title>
+	<meta name="description" content="Superradiance round a spinning black hole: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=f1c61b3c14">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-superradiance.html">Superradiance</a><a href="area-superradiance-paper.html">Published results</a><span aria-current="page">Superradiance round a spinning black hole</span></nav><h1>Superradiance round a spinning black hole</h1><p class="verdict"><span class="pill done">Passed</span><span>Published results, in Roemer since 0.13</span></p><p class="lead">&omega;<sub>I</sub> &minus;4.73&nbsp;% and &minus;4.65&nbsp;%; &omega;<sub>R</sub> +0.002&nbsp;% and +0.001&nbsp;%. In 0.12: &omega;<sub>I</sub> &minus;7.3&nbsp;%, failed</p><h2>What it had to meet</h2><ul class="marks"><li class="plain">ω<sub>I</sub> within 5 % and ω<sub>R</sub> within 0.5 %, fixed before the first measurement in 0.12 and kept</li><li class="plain">both runs had to pass, fixed before the second</li></ul><dl class="facts"><div><dt>Compared</dt><dd>Superradiant growth rate and frequency (spin 0.99M, M&mu; = 0.4)</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/1806.01604">Dolan 2018</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/8a37a94"><code>8a37a94</code></a>, 19 Dec 2026 (the 5&nbsp;% mark); <a href="https://github.com/ncnielsen/roemer/commit/100b757"><code>100b757</code></a>, 22 Dec 2026 (the decision, before the second run)</dd></div><div><dt>How judged</dt><dd>Judged again after a failed first test, by the same criteria<br><small>the marks of 0.12 unchanged, new runs</small></dd></div></dl><h2>The two sides</h2><div class="sides"><section><h3>Roemer</h3><p>A Proca test field on a fixed Kerr background (spin 0.99M, M&mu; = 0.4, the m = 1 mode, finest spacing 0.05M), in two runs that differ only in the size of the boxes. The growth rate M&omega;<sub>I</sub> is 2.257&times;10<sup>&minus;4</sup> and 2.259&times;10<sup>&minus;4</sup>, <strong>4.73&nbsp;% and 4.65&nbsp;% below the paper&rsquo;s</strong>, inside the 5&nbsp;% mark; the frequency agrees to 0.002&nbsp;% and 0.001&nbsp;%. <strong>The limits:</strong> one spin, one mass, one mode, one spacing; the difference is not explained; over single stretches of 50M the rate is up to 6.2&nbsp;% low; and no finer grid with a large enough box has been run, so no order of convergence is known. In 0.12 this check failed (7.3&nbsp;% low): the finest box was too small to hold the ergoregion. The programs now refuse such a layout.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/1806.01604">Dolan 2018</a>, Table I: M&omega;<sub>I</sub> = 2.36943&times;10<sup>&minus;4</sup> within 5&nbsp;%, M&omega;<sub>R</sub> = 0.35920565 within 0.5&nbsp;%</p></section></div><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

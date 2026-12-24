@@ -16,6 +16,7 @@ if [ -n "${CODE_REPO:-}${GUIDE_REPO:-}" ] && [ "${1:-}" != "--dry-run" ]; then
 fi
 python3 -I build/facts.py ${TESTS:+--tests}
 python3 -I build/build.py
+python3 -I build/check_pages.py
 python3 -I build/sitemap.py
 # The guide describes the latest release: it is built from a worktree of the code repository's branch
 # guide-release (the release tag plus documentation fixes, which are merged into main as well). At a release:
