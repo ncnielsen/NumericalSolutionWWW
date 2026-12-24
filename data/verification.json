@@ -1,5 +1,5 @@
 {
- "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, fail, experimental, not judged (in progress: run, but no verdict yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'mark' is the pass mark, or how the row was judged. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items, and planned comparisons (data/studies.json 'planned', not original research) join a row by their 'piece' or become rows of their own with the status Planned. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); each subpage lists these items under 'Comparisons with papers' (<!-- gen:verification_comparisons:ID -->), and the count of comparisons on About is the number of such items. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
+ "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, fail, experimental, not judged (in progress: run, but no verdict yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'mark' is the pass mark, or how the row was judged. 'criteria' (where filled) lists the criteria one by one for the check's own page: each with our number and met, missed or open; 'source' is the commit that fixed them. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items, and planned comparisons (data/studies.json 'planned', not original research) join a row by their 'piece' or become rows of their own with the status Planned. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); each subpage lists these items under 'Comparisons with papers' (<!-- gen:verification_comparisons:ID -->), and the count of comparisons on About is the number of such items. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
  "areas": [
   {
    "id": "benchmarks",
@@ -267,6 +267,16 @@
      "expected": "SXS:BBH:1132: mass 0.95161 &plusmn; 0.0007, spin 0.68643 &plusmn; 1&nbsp;%, mismatch at most 10<sup>&minus;3</sup>. Br&uuml;gmann et al. 2008, Fig. 7: peak at 201.06 &plusmn; 0.42M, angular momentum 0.634 &plusmn; 1&nbsp;%",
      "verdict": "not judged",
      "mark": "five criteria, all to be met; set with the results known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/4280f236/verification/soft-checks/plan_marks.md",
+      "list": [
+       {"criterion": "Mass of the final hole: 0.95161&nbsp;&plusmn;&nbsp;0.0007", "ours": "0.95128", "verdict": "met"},
+       {"criterion": "Spin of the final hole: 0.68643&nbsp;&plusmn;&nbsp;1&nbsp;%", "ours": "0.68751", "verdict": "met"},
+       {"criterion": "Mismatch of &Psi;<sub>4</sub> (2,2) with the catalogue: at most 10<sup>&minus;3</sup>", "ours": "8.5&times;10<sup>&minus;4</sup> at order 1, 9.5&times;10<sup>&minus;3</sup> at order 2", "verdict": "open"},
+       {"criterion": "Peak of &Psi;<sub>4</sub> at r = 30: 201.06&nbsp;&plusmn;&nbsp;0.42&nbsp;M", "ours": "200.71&nbsp;M", "verdict": "met"},
+       {"criterion": "Angular momentum of the final hole: 0.634&nbsp;&plusmn;&nbsp;1&nbsp;%", "ours": "0.6347", "verdict": "met"}
+      ]
+     },
      "paper": "Br&uuml;gmann et al. 2008; SXS:BBH:1132",
      "quantity": "The R1 binary: final mass, spin and angular momentum, merger time, &Psi;<sub>4</sub>",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026 (the runs are older)",
@@ -356,6 +366,15 @@
      "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>, Fig. 3: at most 0.41&nbsp;% to t = 20, 3.0&nbsp;% to 4.9&nbsp;ms and 0.77&nbsp;% on average",
      "verdict": "fail",
      "mark": "three marks, fixed before the first judgement and unchanged for the second; the older results were known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/4280f236/verification/soft-checks/plan_marks.md",
+      "note": "The numbers are those of the second judgement, in the larger box. In the first, all three criteria were missed.",
+      "list": [
+       {"criterion": "The central density changes by at most 0.41&nbsp;% to t = 20, at spacing 0.25", "ours": "0.13&nbsp;%", "verdict": "met"},
+       {"criterion": "It changes by at most 3.0&nbsp;% to 4.9&nbsp;ms, at spacing 0.375", "ours": "4.3&nbsp;%", "verdict": "missed"},
+       {"criterion": "On average from 3.5 to 4.9&nbsp;ms it is at most 0.77&nbsp;% off, at spacing 0.375", "ours": "3.1&nbsp;%", "verdict": "missed"}
+      ]
+     },
      "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>",
      "quantity": "A star at rest: change of its central density",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
@@ -402,6 +421,20 @@
      "expected": "Font et al. 2002, Fig. 9, and <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>, Fig. 5: intervals 0.84, 0.76, 0.75 &plusmn; 0.035&nbsp;ms, heights 0.42, 0.31, 0.26, 0.23 &plusmn; 0.03; the horizon&rsquo;s mass within 1.7&nbsp;% of the star&rsquo;s, the rest mass within 0.05&nbsp;%",
      "verdict": "fail",
      "mark": "nine marks, fixed before this judgement; the older results were known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/4280f236/verification/soft-checks/plan_marks.md",
+      "list": [
+       {"criterion": "Migration, first time between two maxima of the density: 0.84&nbsp;&plusmn;&nbsp;0.035&nbsp;ms", "ours": "0.82&nbsp;ms", "verdict": "met"},
+       {"criterion": "Migration, second time: 0.76&nbsp;&plusmn;&nbsp;0.035&nbsp;ms", "ours": "0.66&nbsp;ms", "verdict": "missed"},
+       {"criterion": "Migration, third time: 0.75&nbsp;&plusmn;&nbsp;0.035&nbsp;ms", "ours": "0.66&nbsp;ms", "verdict": "missed"},
+       {"criterion": "Migration, first maximum: 0.42&nbsp;&plusmn;&nbsp;0.03 of the initial density", "ours": "0.32", "verdict": "missed"},
+       {"criterion": "Migration, second maximum: 0.31&nbsp;&plusmn;&nbsp;0.03", "ours": "0.20", "verdict": "missed"},
+       {"criterion": "Migration, third maximum: 0.26&nbsp;&plusmn;&nbsp;0.03", "ours": "0.17", "verdict": "missed"},
+       {"criterion": "Migration, fourth maximum: 0.23&nbsp;&plusmn;&nbsp;0.03", "ours": "0.16", "verdict": "missed"},
+       {"criterion": "Collapse: the horizon&rsquo;s mass within 1.7&nbsp;% of the star&rsquo;s", "ours": "+0.6&nbsp;%", "verdict": "met"},
+       {"criterion": "Collapse: the rest mass kept to 0.05&nbsp;% until the horizon appears", "ours": "0.001&nbsp;%", "verdict": "met"}
+      ]
+     },
      "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>",
      "quantity": "An unstable star: collapse or migration",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
@@ -417,6 +450,15 @@
      "expected": "Cook et al. 2023 (GR-Athena++): 7.80 &plusmn; 0.09&nbsp;ms at N = 128, 1340 &plusmn; 20&nbsp;Hz at N = 64, amplitude 0.221&ndash;0.236, times that converge",
      "verdict": "fail",
      "mark": "four marks, fixed before this judgement; the results were known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/4280f236/verification/soft-checks/plan_marks.md",
+      "list": [
+       {"criterion": "Time of the merger, at N = 128: 7.80&nbsp;&plusmn;&nbsp;0.09&nbsp;ms", "ours": "7.92&nbsp;ms", "verdict": "missed"},
+       {"criterion": "Frequency at the merger, at N = 64: 1340&nbsp;&plusmn;&nbsp;20&nbsp;Hz", "ours": "1309&nbsp;Hz", "verdict": "missed"},
+       {"criterion": "Largest amplitude of the wave, R|h<sub>22</sub>|/M: 0.221 to 0.236", "ours": "0.230 to 0.233", "verdict": "met"},
+       {"criterion": "The time of the merger converges: it moves in one direction, and less from N = 96 to 128 than from 64 to 96", "ours": "8.01, 8.08, 7.92&nbsp;ms", "verdict": "missed"}
+      ]
+     },
      "paper": "<a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>",
      "quantity": "A binary neutron-star merger: merger time, frequency, amplitude",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
@@ -432,6 +474,17 @@
      "expected": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>, at 223 m and 177 m. G2: 17.6 &plusmn; 0.5 ms, after 5&ndash;6 orbits. G3: 2.84 &plusmn; 0.10 kHz. G4: at least 4 times within 3 ms of the merger, to 0.7&ndash;6&times;10<sup>50</sup> erg at 4 ms. G5: within a factor 2 of the paper&rsquo;s 3&ndash;4&times;10<sup>53</sup> erg/s at 10 ms and 2.5&times;10<sup>53</sup> at 25 ms, the species in the paper&rsquo;s order",
      "verdict": "fail",
      "mark": "five criteria G1&ndash;G5, set before the first run: two failed; a merger before 6.5 orbits counts as 5&ndash;6",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/commit/5ca96d34",
+      "note": "The numbers are those of the first run, the only one that covers all five.",
+      "list": [
+       {"criterion": "G1, stability: no failure, no black hole, constraints bounded", "ours": "held to 29.4&nbsp;ms after the merger", "verdict": "met"},
+       {"criterion": "G2, the merger at 17.6&nbsp;&plusmn;&nbsp;0.5&nbsp;ms, after 5 to 6 orbits", "ours": "18.85&nbsp;ms, 6.8 orbits", "verdict": "missed"},
+       {"criterion": "G3, the remnant&rsquo;s frequency f<sub>2</sub>: 2.84&nbsp;&plusmn;&nbsp;0.10&nbsp;kHz", "ours": "2.828&nbsp;kHz", "verdict": "met"},
+       {"criterion": "G4, the magnetic energy grows at least 4 times within 3&nbsp;ms of the merger, is 0.7 to 6&times;10<sup>50</sup>&nbsp;erg at 4&nbsp;ms, and keeps growing to 15&nbsp;ms", "ours": "2.8 times; 1.2&times;10<sup>49</sup>&nbsp;erg; it does keep growing", "verdict": "missed"},
+       {"criterion": "G5, neutrinos within a factor 2 of the paper&rsquo;s at 10 and 25&nbsp;ms, the species in the paper&rsquo;s order", "ours": "3.5 and 2.25&times;10<sup>53</sup>&nbsp;erg/s", "verdict": "met"}
+      ]
+     },
      "paper": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>",
      "quantity": "Magnetised merger, three runs: stability, time of the merger, the remnant&rsquo;s frequency, magnetic energy, neutrinos",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5ca96d3\"><code>5ca96d3</code></a>, 18 Dec 2026, before the first run; how the finer run is read: <a href=\"https://github.com/ncnielsen/roemer/commit/54f5b31\"><code>54f5b31</code></a>, 20 Dec 2026",
@@ -955,6 +1008,15 @@
      "expected": "Br&uuml;gmann et al. 2008, Sec. VI.B: energy 0.03506 &plusmn; 2&nbsp;%, angular momentum 0.232 &plusmn; 0.0063",
      "verdict": "fail",
      "mark": "both, at orders 1 and 2, fixed before this judgement; the results were known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/4280f236/verification/soft-checks/plan_marks.md",
+      "list": [
+       {"criterion": "Radiated energy, extrapolated at order 1: 0.03506&nbsp;&plusmn;&nbsp;2&nbsp;%", "ours": "0.0362", "verdict": "missed"},
+       {"criterion": "Radiated energy, at order 2: the same", "ours": "0.0371", "verdict": "missed"},
+       {"criterion": "Radiated angular momentum, at order 1: 0.232&nbsp;&plusmn;&nbsp;0.0063", "ours": "0.2554", "verdict": "missed"},
+       {"criterion": "Radiated angular momentum, at order 2: the same", "ours": "0.2367", "verdict": "met"}
+      ]
+     },
      "paper": "Br&uuml;gmann et al. 2008",
      "quantity": "The R1 binary&rsquo;s radiated energy and angular momentum, extrapolated to infinity",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/4280f236\"><code>4280f236</code></a>, 23 Dec 2026",
@@ -1000,6 +1062,16 @@
      "expected": "<a href=\"https://arxiv.org/abs/2011.01309\">Mitman et al. 2021</a>, against SXS:BBH_ExtCCE:0001: strain against news &le; 1&nbsp;%, balance law &le; 5&nbsp;%, memory 0.95&ndash;1.05, its growth 0.8&ndash;1.2",
      "verdict": "pass",
      "mark": "marks fixed before the code was written, unchanged; one worldtube must pass all of them (also fixed then): r = 30 does, r = 50 misses one",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/commit/568abf3",
+      "note": "The numbers are those at r = 30. One sphere must meet every criterion: this one does. At r = 50 the energy-flux memory misses its criterion by 0.0003.",
+      "list": [
+       {"criterion": "Our strain agrees with our news to 1&nbsp;%", "ours": "9.2&times;10<sup>&minus;6</sup>", "verdict": "met"},
+       {"criterion": "The energy-flux balance law closes to 5&nbsp;%", "ours": "4.7&nbsp;%", "verdict": "met"},
+       {"criterion": "Energy-flux memory over the catalogue&rsquo;s: 0.95 to 1.05", "ours": "0.994", "verdict": "met"},
+       {"criterion": "Growth of the memory over the catalogue&rsquo;s: 0.8 to 1.2", "ours": "0.988", "verdict": "met"}
+      ]
+     },
      "paper": "<a href=\"https://arxiv.org/abs/2011.01309\">Mitman et al. 2021</a>; SXS:BBH_ExtCCE:0001",
      "quantity": "Gravitational-wave memory: strain against news, balance law, energy-flux memory, its growth",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/568abf3\"><code>568abf3</code></a>, 21 Dec 2026, before the code",

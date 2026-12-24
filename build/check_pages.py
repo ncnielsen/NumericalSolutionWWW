@@ -31,11 +31,14 @@ DATA = json.loads((LIVE / "data/verification.json").read_text())
 AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)
 NAMES = {r["key"]: text(r["piece"]) for r in DATA["physics"]}
 AREA_OF = {}      # id of a check's row: its area
+CRITERIA = {}      # id of a check's row: its criteria one by one, where the data have them
 for a in DATA["areas"]:
     n = 0
     for it in a["items"]:
         n = it.get("no", n + 1)
         AREA_OF[f'{a["id"]}-{n}'] = NAMES[it["piece"]]
+        if "criteria" in it:
+            CRITERIA[f'{a["id"]}-{n}'] = it["criteria"]
 
 
 def cells(row):
@@ -146,8 +149,13 @@ class Site:
         reg = c["register"]
         if reg:
             b += f'<p class="lead">{self.fix(reg[0][5])}</p>'
-        b += "<h2>What it had to meet</h2><ul class=\"marks\">" + "".join(
-            f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
+        b += '<h2>What it had to meet</h2><ul class="marks">'
+        if listed := CRITERIA.get(c["id"]):      # written one by one in the data; else read out of the row's text
+            assert all(m["verdict"] in ("met", "missed", "open") for m in listed["list"]), c["id"]
+            b += "".join(f'<li class="{m["verdict"]}">{self.fix(m["criterion"])}<span class="got">Roemer: {self.fix(m["ours"])}</span></li>' for m in listed["list"]) + "</ul>"
+            b += f'<p class="small">{self.fix(listed.get("note", ""))} <a href="{listed["source"]}">The criteria as they were committed</a></p>'
+        else:
+            b += "".join(f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
         for r in reg:
             b += f'<dl class="facts"><div><dt>Compared</dt><dd>{self.fix(re.sub("</?a[^>]*>", "", r[1]))}</dd></div><div><dt>With</dt><dd>{self.fix(r[0])}</dd></div><div><dt>Criteria set</dt><dd>{self.fix(r[3])}</dd></div><div><dt>How judged</dt><dd>{self.fix(r[4])}</dd></div></dl>'
         b += f'<h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>{self.fix(c["ours"])}</p></section><section><h3>{"Published" if c["kind"] == "paper" else "Expected"}</h3><p>{self.fix(c["expected"])}</p></section></div>'
