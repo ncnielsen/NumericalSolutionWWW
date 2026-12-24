@@ -1,0 +1,1422 @@
+{
+ "_about": "More about the comparisons with papers, by the checks' ids: 'equations' (formula, meaning), 'setup' (parameter, value, meaning), 'how' (how the numbers are made), 'story' (paragraphs), 'limits' (what it does not show), 'sources' (title, path in the Roemer repository). Plain text; x^(y) raises, ω_I lowers.",
+ "benchmarks-1": {
+  "equations": [
+   [
+    "det γ̃ = 1,  tr Ã = 0",
+    "The two algebraic conditions. γ̃ is the shape of space without its volume, Ã the way that shape changes."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Noise",
+    "about 10⁻¹⁰, smaller on finer grids",
+    "Random numbers added to flat space. So small that only the linear behaviour matters."
+   ],
+   [
+    "κ",
+    "0 and 1",
+    "Without and with damping of the constraints."
+   ],
+   [
+    "Run length",
+    "10 and 1000 crossing times",
+    "The short run is compared with the paper’s figures, the long one with theory."
+   ],
+   [
+    "Slicing",
+    "harmonic, and the puncture gauge",
+    "Two rules for the clocks and the grid points."
+   ]
+  ],
+  "how": "The largest deviation of one metric component from its flat value is recorded all the time. Growth is the ratio of two such values, for example at T = 1000 and T = 500.",
+  "story": [
+   "Without damping, theory allows a slow growth in step with time: twice the time, twice the error. A limit of 3 leaves room for that but not for exponential growth. We found 10.6 to 11.9.",
+   "The cause: Z4c and CCZ4 split the metric into a volume and a shape. The shape must keep the determinant 1, and another quantity must keep the trace 0. On paper this holds by itself; on a computer the noise breaks it, and nothing pulled it back. The equations are then only weakly well-behaved, and on the coarsest grid the error grew roughly like the fourth power of time.",
+   "The remedy comes with version 0.15: an option that restores both conditions after every step. With it everything was run and judged once more by the unchanged criteria. From T = 500 to 1000 the noise then grows 2.0, 1.95 and 0.78 times with Z4c, and the check passes. The option is off by default, so for the program as it comes the check stays failed."
+  ],
+  "limits": "The growth is the same on all three grids, so it is not an instability that gets worse with resolution; the oldest rule for this test, which asks only for that, is met. Real simulations have damping and dissipation switched on.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ],
+   [
+    "The search for the causes",
+    "verification/ten-checks/DIAGNOSIS.md"
+   ],
+   [
+    "The second judgement with the option",
+    "verification/algebraic-constraints/README.md"
+   ]
+  ]
+ },
+ "benchmarks-2": {
+  "equations": [
+   [
+    "ds² = −dt² + dx² + (1 + b) dy² + (1 − b) dz²,  b = A sin 2π(x − t)",
+    "A plane gravitational wave: it stretches space in y while it squeezes it in z, and the other way round half a wave later."
+   ],
+   [
+    "ω = k (1 − (kh)⁴/180)",
+    "The speed at which the grid carries the wave, a little too slow. k is 2π over the wavelength, h the spacing."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "A",
+    "10⁻⁸",
+    "So weak that its square, 10⁻¹⁶, is lost in rounding."
+   ],
+   [
+    "Dissipation σ",
+    "0.8",
+    "A gentle smoothing of ripples of the size of a grid cell. It takes a little height from the wave."
+   ],
+   [
+    "Run length",
+    "1000 crossing times",
+    "The wave passes every point a thousand times."
+   ]
+  ],
+  "how": "A small program starts from the exact solution, steps it with the solver’s own equations and compares it with the exact solution at every crossing time. The slip and the loss of height are read from the wave’s basic sine component.",
+  "story": [
+   "For so weak a wave the error of the method can be worked out on paper. The slip comes from the way derivatives are formed, the loss of height from the dissipation. Theory gives 87.6, 5.47 and 0.34×10⁻⁴ rad on the three grids: 16 times less with each refinement, which is order 4.",
+   "Ours is 87.4, 5.41 and 0.58×10⁻⁴ rad. On the finest grid the error of the method is so small that rounding errors, added up over 800,000 steps, are larger. The allowance of 5×10⁻⁵ is an estimate of just that."
+  ],
+  "limits": "This tests the linear part of the equations only. Strong fields are the matter of the other waves.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ]
+  ]
+ },
+ "benchmarks-3": {
+  "equations": [
+   [
+    "ds² = −H dt² + H dx² + dy² + dz²,  H = 1 − A sin 2π(x − t)",
+    "The gauge wave. ds is the distance between two neighbouring events. H ripples with height A, but the space is flat: with other coordinates the ripple is gone."
+   ],
+   [
+    "∂²α/∂t² = 2 ∂²α/∂x²",
+    "What the puncture gauge does with a weak ripple of the lapse α: a wave of speed √2 with no damping. It cannot fade."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "A",
+    "0.01",
+    "The height of the ripple, one per cent."
+   ],
+   [
+    "σ, κ (harmonic slicing)",
+    "1 and 1",
+    "Dissipation and damping as in the paper by Daverio and colleagues."
+   ],
+   [
+    "σ, κ (puncture gauge)",
+    "0.02 and 0",
+    "As in the paper by Cao and Hilditch."
+   ]
+  ],
+  "how": "A small program starts from the exact solution, steps it with the solver’s own equations and compares it with the exact solution at every crossing time. The slip and the loss of height are read from the wave’s basic sine component. In the puncture gauge the largest minus the smallest lapse is recorded.",
+  "story": [
+   "No paper shows this weak wave in harmonic slicing, so its expected slip was scaled down from the strong one: the nonlinear part of the error falls with the square of the height. That gives 0.0454 rad on the finest grid; ours is 0.0435.",
+   "In the puncture gauge the criterion turned out to be wrong for these equations. The cause was looked for afterwards, with a separate program of a few lines that solves only the equations of the lapse in flat space. It shows that the lapse wave cannot fade in this gauge: it keeps running, and a strong one steepens like a wave on a beach. A wave of height 0.1 most likely becomes infinitely steep at T ≈ 105 to 110. Our solver follows the separate program, the longer the finer the grid: to T ≈ 60, 80 and 100 on 100, 200 and 400 points. Then no grid can follow, errors grow, and the lapse collapses. That the steep wave causes the collapse is likely, not proven.",
+   "For this weak wave the separate program gives a lapse wave of 1.39 times its first size at T = 1000, and our solver 1.37 on the finest grid. So our run is right, and the criterion asked for something the equations do not do. In the published run the wave of the metric does die out. Even with that paper’s settings copied we do not get its curve, and we do not know why.",
+   "A new check compares a wave of height 0.02 with the separate program, its criteria fixed first. At T = 1000 the difference at ρ = 4 was 33 % of the wave where 5 % was allowed: failed as well. On a grid twice as fine it is 2.1 %, so that failure is one of resolution."
+  ],
+  "limits": "The criterion for the puncture gauge was at fault, not the run. That does not turn the failed check into a passed one.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ],
+   [
+    "The search for the causes",
+    "verification/ten-checks/DIAGNOSIS.md"
+   ],
+   [
+    "The new checks",
+    "verification/ten-checks/plan_repairs.md"
+   ]
+  ]
+ },
+ "benchmarks-4": {
+  "equations": [
+   [
+    "ds² = −H dt² + H dx² + dy² + dz²,  H = 1 − A sin 2π(x − t)",
+    "The gauge wave. ds is the distance between two neighbouring events. H ripples with height A, but the space is flat: with other coordinates the ripple is gone."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "A",
+    "0.1",
+    "A ripple of ten per cent."
+   ],
+   [
+    "σ, κ (harmonic slicing)",
+    "1 and 1",
+    "Dissipation and damping as in the paper."
+   ],
+   [
+    "σ, κ (puncture gauge)",
+    "0.02 and 0",
+    "As in the other paper."
+   ]
+  ],
+  "how": "A small program starts from the exact solution, steps it with the solver’s own equations and compares it with the exact solution at every crossing time. The slip and the loss of height are read from the wave’s basic sine component. A run counts as ended when a value is no longer a number, or when the error passes 1, ten times the wave itself.",
+  "story": [
+   "In harmonic slicing CCZ4 follows the paper closely: 0.0364 rad against 0.037 at T = 200, and 4.59 against 4.54 at T = 1000. The slip grows faster than time, because in this slicing the equations themselves have a growing solution that any small error feeds.",
+   "Z4c does far better than the published one: 90 times less error at T = 50. That looked odd. Later we found that the paper’s Z4c is not the same system as ours: it leaves out one damping term and keeps other terms. Its errors are therefore no measure for ours. With the paper’s system put into our code, the errors are 0.8 times the paper’s here.",
+   "The cause was looked for afterwards, with a separate program of a few lines that solves only the equations of the lapse in flat space. It shows that the lapse wave cannot fade in this gauge: it keeps running, and a strong one steepens like a wave on a beach. At A = 0.1 it most likely becomes infinitely steep at T ≈ 105 to 110. Our solver follows the separate program, the longer the finer the grid: to T ≈ 60, 80 and 100 on 100, 200 and 400 points. Then no grid can follow, errors grow, and the lapse collapses. That the steep wave causes the collapse is likely, not proven.",
+   "New checks compare weaker waves with the separate program, before they become too steep, with 2 % of the wave allowed. For heights of 0.08 and 0.07 the difference is 1.2 and 1.6 %. For 0.06, followed longer, to T = 166, it is 3.2 %. So the new check as a whole failed too."
+  ],
+  "limits": "A run that lasts is not a run that is right: at ρ = 1 the error at T = 1000 is many times the wave itself.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ],
+   [
+    "The search for the causes",
+    "verification/ten-checks/DIAGNOSIS.md"
+   ],
+   [
+    "The new checks",
+    "verification/ten-checks/plan_repairs.md"
+   ]
+  ]
+ },
+ "benchmarks-5": {
+  "equations": [
+   [
+    "ds² = −dt² + dx² + dy² + dz² + H (dt − dx)²,  H = A sin 2π(x − t)",
+    "The shifted gauge wave: flat space again. The mixed term of dt and dx makes the grid points slide, which is what a shift does."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "A",
+    "0.01",
+    "The height of the ripple."
+   ],
+   [
+    "σ, κ",
+    "1 and 1",
+    "Dissipation and damping as in the paper; 0.02 and 0 in the puncture gauge."
+   ]
+  ],
+  "how": "A small program starts from the exact solution, steps it with the solver’s own equations and compares it with the exact solution at every crossing time. The slip and the loss of height are read from the wave’s basic sine component.",
+  "story": [
+   "Nobody has published this weak wave, so the limits were scaled from the strong one, as for the gauge wave without a shift. Prediction: 0.062 rad at ρ = 2 and 0.0039 at ρ = 4. Found: 0.0784 and 0.0049, a ratio of 16 between the grids, exactly order 4."
+  ],
+  "limits": "The scaled numbers are our own estimate, not the paper’s. For Z4c’s 1000 crossing times there is nothing published to compare with.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ]
+  ]
+ },
+ "benchmarks-6": {
+  "equations": [
+   [
+    "ds² = −dt² + dx² + dy² + dz² + H (dt − dx)²,  H = A sin 2π(x − t)",
+    "The shifted gauge wave: flat space again. The mixed term of dt and dx makes the grid points slide, which is what a shift does."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "A",
+    "0.1",
+    "A ripple of ten per cent."
+   ],
+   [
+    "σ, κ",
+    "1 and 1",
+    "As in the paper; 0.02 and 0 in the puncture gauge."
+   ]
+  ],
+  "how": "A small program starts from the exact solution, steps it with the solver’s own equations and compares it with the exact solution at every crossing time. The slip and the loss of height are read from the wave’s basic sine component.",
+  "story": [
+   "In harmonic slicing CCZ4 lasts and converges at order 4.01. On the finer grid the slip is 0.512 rad against the paper’s 0.134. In the paper two errors of opposite sign nearly cancel there, so the limit was taken from the coarser grid, 0.77 rad.",
+   "The cause was looked for afterwards, with a separate program of a few lines that solves only the equations of the lapse in flat space. It shows that the lapse wave cannot fade in this gauge: it keeps running, and a strong one steepens like a wave on a beach. Without a shift, a wave of A = 0.1 most likely becomes infinitely steep at T ≈ 105 to 110. After that no grid can follow, errors grow, and the lapse collapses. For the shifted wave of this height the separate program has not been run, but its lapse obeys the same equations. That the steep wave causes the collapse is likely, not proven.",
+   "New checks compare weaker shifted waves with the separate program, with 2 % of the wave allowed. For heights of 0.08, 0.07 and 0.06 the difference is 1.8, 2.4 and 4.3 %: failed. A wave of 0.02 followed to T = 1000, with 5 % allowed, failed at ρ = 4 with 33 % and passed on a grid twice as fine with 2.2 %, at order 3.9. So the solver goes to the right answer, but a long run needs a fine grid."
+  ],
+  "limits": "Surviving is not being accurate: at ρ = 1 the error at T = 1000 is more than a hundred times the wave.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ],
+   [
+    "The search for the causes",
+    "verification/ten-checks/DIAGNOSIS.md"
+   ],
+   [
+    "The new checks",
+    "verification/ten-checks/plan_repairs.md"
+   ]
+  ]
+ },
+ "benchmarks-7": {
+  "equations": [
+   [
+    "ds² = t^(−½) e^(λ/2) (−dt² + dx²) + t (e^P dy² + e^(−P) dz²)",
+    "The Gowdy universe. P is the gravitational wave in it, λ the energy that the waves put into the expansion."
+   ],
+   [
+    "2 κ α Δt < 2.79",
+    "The limit of stability. α is the lapse, Δt the time step."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "Start",
+    "t = 1",
+    "The universe is young; t also measures its size."
+   ],
+   [
+    "σ",
+    "0.05",
+    "Dissipation, as in the paper."
+   ],
+   [
+    "κ",
+    "1",
+    "Strength of the damping."
+   ],
+   [
+    "Slicing",
+    "the lapse follows the metric",
+    "As in the paper: it grows like e^(t/2), to about 1000 at t = 14."
+   ]
+  ],
+  "how": "The largest error of the metric component along the wave is recorded; it grows like e^t itself. A run ends when a value is no longer a number.",
+  "story": [
+   "Until t = 10 our errors are 1.4 to 30 times smaller than the paper’s. Then the runs stop at t = 14, 16 and 17.",
+   "The cause has been shown. The damping acts at a rate of 2κ times the lapse. The method that steps forward in time stays stable only while this rate times the step is below 2.79. As the lapse grows, that limit is crossed, and the run ends within 0.5 of the predicted time. With half the step, or with less damping, the end moves by just the amount this predicts.",
+   "The remedy is to divide the damping by the lapse. An option for that comes with version 0.15. A new check used it, with the same demands on the end times, when much of the answer was known. Z4c then runs to t = 37 to 38, longer than the paper’s, and meets all its criteria. CCZ4 runs to 33 where 36 was asked on the coarsest grid; on the finer grids it lasts long enough. So the new check as a whole failed too."
+  ],
+  "limits": "The test shows how the damping must be written, not how accurate a black-hole run is. There the lapse is at most 1, and this limit is not reached.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ],
+   [
+    "The search for the causes",
+    "verification/ten-checks/DIAGNOSIS.md"
+   ],
+   [
+    "The new checks",
+    "verification/ten-checks/plan_repairs.md"
+   ]
+  ]
+ },
+ "benchmarks-8": {
+  "equations": [
+   [
+    "ds² = t^(−½) e^(λ/2) (−dt² + dx²) + t (e^P dy² + e^(−P) dz²)",
+    "The Gowdy universe, here with t running towards zero."
+   ]
+  ],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200 (ρ = 1, 2, 4)",
+    "Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left."
+   ],
+   [
+    "Time step",
+    "a quarter of the spacing",
+    "The Courant factor, 0.25. Light may cross only part of a cell in one step, or the calculation becomes unstable."
+   ],
+   [
+    "Start",
+    "t = 9.875, run backwards",
+    "The clocks slow down as the universe shrinks, so its beginning is never reached."
+   ],
+   [
+    "σ, κ",
+    "0.05 and 1",
+    "Dissipation and damping, as in the paper."
+   ],
+   [
+    "Run length",
+    "1000 crossing times",
+    ""
+   ]
+  ],
+  "how": "The largest error of the metric component along the wave, both over the whole run and over its last 90 crossing times.",
+  "story": [
+   "Both formulations last and converge at orders 3.98 and 3.97, like the paper’s. Only the size of Z4c’s error is over the limit: 2.2 to 2.4 times the paper’s late in the run.",
+   "The cause was found afterwards. What the paper calls Z4c is another system than ours. It has no damping in the equation for one of the variables, and two terms are written differently. With the paper’s system put into our code, the error is 1.2 to 1.35 times the paper’s, well inside the limit. So the two numbers were never comparable, and the criterion was at fault. Our own Z4c approaches the exact solution at the order it is built for.",
+   "A factor of 1.2 to 1.6 remains between our errors and the paper’s in both Gowdy tests. It is inside the limits, and we have not explained it."
+  ],
+  "limits": "The verdict stays failed; the comparison with the paper’s own system is a test of the code, not of what a user gets.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ],
+   [
+    "The search for the causes",
+    "verification/ten-checks/DIAGNOSIS.md"
+   ],
+   [
+    "The new checks",
+    "verification/ten-checks/plan_repairs.md"
+   ]
+  ]
+ },
+ "blackholes-5": {
+  "equations": [
+   [
+    "ψ(r, t) = ψ₀(t) + ψ₁(t)/r",
+    "The straight line in 1/r. ψ₀ is the wave at infinity."
+   ],
+   [
+    "E = (1/16π) Σ ∫ |∫ r Ψ₄ dt|² dt",
+    "The energy of the waves, summed over their patterns (here l = 2 and 4)."
+   ]
+  ],
+  "setup": [
+   [
+    "Masses",
+    "0.5 and 0.5",
+    "Bare masses of the two holes; their sum is M = 1."
+   ],
+   [
+    "Distance",
+    "12.74 M",
+    "Between the two centres, in the coordinates of the start."
+   ],
+   [
+    "Finest spacing",
+    "M/16",
+    "8 cells for each hole’s mass. The paper has 21."
+   ],
+   [
+    "Outer wall",
+    "96 M",
+    "Half the side of the box. The paper has 512 M."
+   ],
+   [
+    "Spheres",
+    "r = 25, 30, 35, 40, 45 M",
+    "Where the waves are read. The paper reads between 40 and 90 M."
+   ],
+   [
+    "Run length",
+    "180 M",
+    "The holes meet at t ≈ 68 M; the waves pass the outer sphere at about 128 M."
+   ]
+  ],
+  "how": "Ψ₄ is recorded on five spheres. At each moment of the wave a straight line in 1/r through the five values gives the value at infinity, as in the paper. Adding up once in time gives the news, and its square, added up again, the energy. The first 20 M are left out, because the start data contain a false burst.",
+  "story": [
+   "Both runs, at two spacings, agree to 0.3 %. That looks convincing but is not, because they share the same spheres. With the inner three spheres alone the energy is 15 % too high, with the outer three 16 %, and with a curve instead of a straight line 83 %. An answer that moves so much with the method cannot be trusted to 3 %.",
+   "The evolution is not cleared either. The final hole’s mass falls from 0.992 to 0.981 and rises again to 0.986, where an energy loss of 0.0005 should leave 0.999. The coarser run found the final horizon at one moment only.",
+   "In planning the next attempt we found two weaknesses in the set-up. The wall was so near that a disturbance from it could reach the outermost sphere before the waves’ peak did, and the grid at the holes was coarser than our own check of run files recommends. Whether they explain the excess is not known. We also found that the analysis read between recorded times by straight lines. With smooth curves the excess is 9 %, not 8 %; the verdict is the same.",
+   "Next, one change at a time: the old run again, then with the wall farther out, then with a finer grid at the holes. After that comes a new judgement, at two spacings, with spheres to 60 M and the waves carried to infinity by characteristic extraction. The limit stays at 3 %."
+  ],
+  "limits": "One separation out of three in the paper. The energy only: neither the shape of the wave nor its timing is compared.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ],
+   [
+    "The result",
+    "verification/soft-checks/results/head_on/README.md"
+   ],
+   [
+    "The run file",
+    "verification/soft-checks/runs/head_on_d1274_n97.toml"
+   ]
+  ]
+ },
+ "blackholes-8": {
+  "equations": [
+   [
+    "mismatch = 1 − max ⟨a, b⟩ / √(⟨a, a⟩⟨b, b⟩)",
+    "⟨a, b⟩ is the overlap of two waves, added up over time; the maximum is over shifts in time and phase."
+   ]
+  ],
+  "setup": [
+   [
+    "Masses",
+    "0.505 each",
+    "Together M = 1.010; with the binding energy 0.996."
+   ],
+   [
+    "Start",
+    "±3.257, momenta ±0.133",
+    "Positions and sideways push. Bowen–York data."
+   ],
+   [
+    "Finest spacing",
+    "M/32, M/38 and M/48",
+    "Three grids, to see the result settle."
+   ],
+   [
+    "Levels",
+    "7, with one nest of boxes per hole",
+    "Each level has half the spacing of the one outside it."
+   ],
+   [
+    "Outer wall",
+    "80 M",
+    ""
+   ],
+   [
+    "Spheres",
+    "r = 30, 40, 50 M",
+    "Where Ψ₄ is recorded, once per M: some 11 to 13 samples in each swing of the ringing."
+   ]
+  ],
+  "how": "Mass, spin and angular momentum are read from the final horizon and averaged from t = 220 to 250. The waveform is carried to infinity from the three spheres, shifted in time and phase to fit the catalogue’s best, and compared from 150 M before the peak to 30 M after it.",
+  "story": [
+   "The final hole is the firmest part. Its mass goes 0.95058, 0.95107, 0.95128 on the three grids, towards 0.9515; the catalogue has 0.9516. The spin hardly changes: 0.6874 to 0.6876, against 0.6864. The two binaries are not quite the same, which may account for part of the rest: ours starts 1.8 orbits before the merger, the catalogue’s 53.",
+   "The time once seemed 10 M late. The paper’s text gives the radius of its sphere as 40, but its figures show 30. At the same radius the difference is 0.35 M.",
+   "The waveform matches the catalogue to 8.5×10⁻⁴ if it is extrapolated by order 1, and to 9.5×10⁻³ by order 2. With so few samples in each swing, order 2 magnifies errors of reading between them. Order 1 may well be the better choice, but it was chosen when the result was known, and that is why the row is open.",
+   "A binary with a mass ratio of 2 will decide. Its method and criteria are committed, and Roemer has not computed it yet."
+  ],
+  "limits": "The three grids agree on the time without a trend (200.72, 200.33, 200.71 M), so we cannot say to what value it converges.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ],
+   [
+    "All results of this binary",
+    "verification/orbiting-binary/results/README.md"
+   ],
+   [
+    "The run file",
+    "verification/orbiting-binary/runs/binary_r1f.toml"
+   ]
+  ]
+ },
+ "stars-1": {
+  "equations": [],
+  "setup": [
+   [
+    "Zones",
+    "400",
+    "Along the tube, of length 1."
+   ],
+   [
+    "Left side",
+    "density 10, pressure 13.33",
+    "Hot and dense."
+   ],
+   [
+    "Right side",
+    "density 1, pressure 10⁻⁶",
+    "Cold and thin. The paper prints 0.00; a tiny value stands for it."
+   ],
+   [
+    "Time",
+    "0.4",
+    "When the waves have spread but not yet reached the ends."
+   ],
+   [
+    "Scheme",
+    "MC reconstruction, HLLE",
+    "How values between cells are estimated, and how the flow through each cell’s face is computed."
+   ]
+  ],
+  "how": "Between the two sides the exact solution has a flat stretch, where the velocity is 0.71399 of the speed of light and the pressure 1.4477. The medians over the middle half of that stretch are compared. The thin shell is judged by its highest density, 5.07, and by how many zones its edge is smeared over.",
+  "story": [
+   "Shells this thin are where simple schemes fail: they smear the density away. The review lists what published schemes reach on 400 zones, and our limits are taken from that list. Ours loses nothing of the shell’s height and has an edge of 7 zones where the review lists 12 to 14 for schemes of this kind.",
+   "The website once quoted a velocity of 0.719. That was a small overshoot at the front, not the speed of the shell, and it was corrected."
+  ],
+  "limits": "One dimension, without gravity, and the milder of the two problems in the review.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ]
+  ]
+ },
+ "stars-2": {
+  "equations": [
+   [
+    "dp/dr = −(e + p)(m + 4πr³p) / (r (r − 2m))",
+    "The balance inside the star. p is the pressure, e the energy density, m the mass inside the radius r. Without Einstein’s corrections it would be −ρm/r²."
+   ]
+  ],
+  "setup": [
+   [
+    "K, Γ",
+    "100, 2",
+    "The law of the star’s matter."
+   ],
+   [
+    "Central density",
+    "1.28×10⁻³",
+    "In units where the Sun’s mass is 1: about 8×10¹⁴ g/cm³, three times an atomic nucleus."
+   ],
+   [
+    "Spacing",
+    "0.25 and 0.375",
+    "369 and 554 m. The star’s radius is 8.13 in these coordinates."
+   ],
+   [
+    "Box",
+    "12, then 24 to each side",
+    "The first box ended at 1.5 stellar radii, the second at 3."
+   ],
+   [
+    "Time",
+    "4.9 ms",
+    "Several swings of the star."
+   ]
+  ],
+  "how": "The central density is recorded and divided by its first value. The paper shows the same star on three grids. Its error at our spacing is found between its two nearest runs, and that is our limit.",
+  "story": [
+   "The first box was too small. When the star sat in a box twice as wide, nothing changed until t = 15; then, in the small box, a disturbance from the wall reached the centre. In the larger box the change to t = 20 is 0.13 %, three times better than asked.",
+   "The slow drift is the real failure. From 2 ms on the density sinks faster and faster, by 3.5 % at 4.5 ms, while the paper’s star rises by about 1 %. We had predicted that the larger box would cure this too, and that was wrong.",
+   "Two causes are likely, from runs on a coarser grid. The condition at the wall lets the lapse creep up, so the unit of time changes more than the star does. And the scheme for the fluid makes a little false heat inside the star, which swells by 3 %. With both removed the density changed by 0.7 % in 1.9 ms and then stayed. This has not been repeated on the judged grid."
+  ],
+  "limits": "With gravity held fixed the star is much quieter: 0.22 %. The drift appears with the coupling of matter and gravity.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ],
+   [
+    "The run file",
+    "verification/soft-checks/runs/star_box24_h025.toml"
+   ]
+  ]
+ },
+ "stars-6": {
+  "equations": [],
+  "setup": [
+   [
+    "K, Γ",
+    "100, 2",
+    "The law of the star’s matter."
+   ],
+   [
+    "Central density",
+    "7.993×10⁻³",
+    "Beyond 3.18×10⁻³ every such star is unstable."
+   ],
+   [
+    "Mass",
+    "1.4476 Suns",
+    "The stable star made of the same matter has 1.4247. The difference is set free as motion and heat."
+   ],
+   [
+    "Spacing",
+    "0.25",
+    "369 m, on one single grid; the star’s own radius is 5.8."
+   ],
+   [
+    "Box",
+    "24 to each side",
+    "In a box of 12 the swelling star lost 27 % of its matter."
+   ],
+   [
+    "Push",
+    "inward, 0.01 of the speed of light at the surface",
+    "For the collapse only. Between 0.003 and 0.006 lies the edge between the two fates."
+   ]
+  ],
+  "how": "The migration starts by itself, from the errors of the grid, so its beginning means nothing: times are counted from the first peak of the density. For the collapse the program looks for a horizon and compares its mass with the star’s.",
+  "story": [
+   "The star swells until its centre has 0.039 of the first density; the papers have 0.038 and 0.041. So the start is right. Then it falls back, and there it misses: the peaks reach 0.32, 0.20, 0.17 and 0.16 where the papers have 0.42, 0.31, 0.26 and 0.23.",
+   "A second judgement was made on nested grids, with the wall four times farther out and a spacing of 0.2. The three times between peaks are now right: 0.828, 0.746 and 0.732 ms. The heights are better but still too low: 0.36, 0.23, 0.20 and 0.18. And between the spacings 0.25 and 0.2 they still move by more than the tolerance. By the rule fixed beforehand that is “not resolved”, which is not a pass.",
+   "So the short times came from the first run’s set-up. The heights rise as the grid is refined; whether a still finer grid would raise them far enough is not known. In the second run the star also lost 7.7 % of its matter where very thin gas is reset to the background density. Only 0.3 % is gone at the first peak, so that does not explain its height."
+  ],
+  "limits": "The limit on the collapsed hole’s mass is loose: it is the error of the coarser of the two published runs. Loss of matter through the wall, 11 % in the first run, is no sign of a fault in itself: published codes lose 1 to 10 %.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ],
+   [
+    "The study",
+    "verification/unstable-star-collapse/README.md"
+   ]
+  ]
+ },
+ "stars-7": {
+  "equations": [],
+  "setup": [
+   [
+    "Stars",
+    "1.515 Suns each, 45 km apart",
+    "Made by the LORENE library; the data set is public."
+   ],
+   [
+    "K, Γ",
+    "123.6, 2",
+    "The law of the stars’ matter."
+   ],
+   [
+    "Finest spacing",
+    "554, 369 and 277 m",
+    "The grids called N = 64, 96 and 128, as in the paper."
+   ],
+   [
+    "Outer wall",
+    "1559 km",
+    "On the finest grid."
+   ],
+   [
+    "Sphere",
+    "r = 400",
+    "591 km, where the waves are read."
+   ],
+   [
+    "Dissipation",
+    "0.5",
+    "Smoothing of ripples of the size of a cell, as in the paper."
+   ]
+  ],
+  "how": "The merger is the moment at which the strain is largest, counted from the start and with the light’s travel time to the sphere taken off. The frequency is read at that same moment.",
+  "story": [
+   "The time asked for, 7.80 ms, is where the paper’s three runs (7.28, 7.64, 7.73 ms) are heading. Codes at such spacings scatter widely, from 7.3 to 8.5 ms.",
+   "A search on the existing data has ruled out several causes: the way the time is read moves it by 0.03 ms at most, and neither the dissipation, nor the moment the stars’ boxes meet, nor the lost matter explains the miss. The three runs follow the same orbit until t = 200 (1 ms) and then part slowly, because they lose the orbit’s angular momentum at different rates. The waves account for only a tenth of that: most of it is an error of the grid.",
+   "The likely culprit is the spacing of the outer grids, which was coarsest in the middle run. Then the three runs are no proper series, and their times need not be in order. A series that differs in nothing but the spacing is planned, with predictions written down: it should settle at 7.80 to 7.86 ms.",
+   "The frequency is a weak measure. At the merger it rises so fast that 0.05 ms change it by 75 Hz, and it depends on where the waves are read by 13 to 28 Hz. We expect the next coarse run to miss that criterion again."
+  ],
+  "limits": "No time is claimed for the collapse to a black hole. The two coarser runs collapsed at 23.7 and 16.9 ms, the finest had not by 17.4 ms.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ],
+   [
+    "The search for the cause",
+    "verification/neutron-star-merger/miss/README.md"
+   ],
+   [
+    "The study",
+    "verification/neutron-star-merger/README.md"
+   ]
+  ]
+ },
+ "stars-8": {
+  "equations": [],
+  "setup": [
+   [
+    "Stars",
+    "1.35 Suns each, no spin, 45 km apart",
+    "Start data from the FUKA library."
+   ],
+   [
+    "Matter",
+    "APRLDP",
+    "A table of pressure and heat for nuclear matter, from about 100 to 10¹⁶ g/cm³."
+   ],
+   [
+    "Magnetic field",
+    "2.5×10⁴⁹ erg, inside the stars",
+    "Its peak is 3.6×10¹⁶ G in the paper. The recipe in the paper’s text gave us 5.2×10¹⁶ G."
+   ],
+   [
+    "Neutrinos",
+    "three kinds, method M1",
+    "Energy and direction of flow are followed."
+   ],
+   [
+    "Finest spacing",
+    "369 m; once 295 m",
+    "The paper: 223 and 177 m."
+   ],
+   [
+    "Time",
+    "to 29.4 ms after the merger",
+    "First run. The rerun went to 4.75 ms."
+   ]
+  ],
+  "how": "The merger is the moment of the strongest wave. The orbits are counted from the stars’ tracks. The hum f₂ is the highest peak in the spectrum of the waves after the merger. The magnetic energy is added up over the whole grid.",
+  "story": [
+   "The late merger is mostly the coarse grid’s doing. At 295 m, without field and neutrinos, the stars merge at 18.03 ms, inside the window, but after 6.65 orbits where fewer than 6.5 were asked. The paper’s own coarser run also merges later than its finer one.",
+   "The magnetic energy is the open wound. While the stars circle, the paper’s field stays nearly constant; ours lost 6.6 times its energy. After the merger it grew 2.8 times instead of at least 4. With the field cut off lower, so that its peak is the paper’s, the energy at 4 ms is 4.7 times larger than before, but still 20 % below the range.",
+   "Growth of this kind comes from fine whirls between the stars, which a coarse grid cannot hold, so part of the miss is to be expected at 369 m. That is a guess, not a finding. No error was found in the code; that is no proof that there is none."
+  ],
+  "limits": "Do not rely on the magnetic energy of a merger computed with this software. The paper’s other results, such as the outflow and the matter thrown out, are not compared.",
+  "sources": [
+   [
+    "The criteria, the study and what failed",
+    "verification/frontier-bns/README.md"
+   ],
+   [
+    "The first run",
+    "verification/frontier-bns/results/gate_t9800/README.md"
+   ],
+   [
+    "The finer run",
+    "verification/frontier-bns/results/g2_stageB/README.md"
+   ]
+  ]
+ },
+ "stars-11": {
+  "equations": [],
+  "setup": [
+   [
+    "Star",
+    "one, at rest, with the nuclear table of the merger",
+    ""
+   ],
+   [
+    "Magnetic field",
+    "as in the merger",
+    "Laid on a star that is in balance without it."
+   ],
+   [
+    "Spacing",
+    "369 m and 221 m",
+    "0.25 and 0.15 in the code’s units."
+   ],
+   [
+    "Time",
+    "2.5 ms",
+    "Judged at t = 507."
+   ]
+  ],
+  "how": "The magnetic energy is added up over the grid at the start and at 2.5 ms. The order follows from how much smaller the loss is on the finer grid.",
+  "story": [
+   "This check was made to explain the missing magnetic energy of the merger. Its idea: a star at rest keeps its field, so every loss is an error and must shrink with the spacing. It hardly did.",
+   "For this star the idea does not hold. The field pushes on the matter, the star was not built to resist that push, and so the field moves the star and pays for it with its own energy. No finer grid removes that part. It even grows on a finer grid, because the field stays stronger there.",
+   "Two tests support this. With a field 100 times weaker, where the push hardly matters, the loss falls from 11.3 % to 1.7 %. And measured directly on the coarser grid, the work done on the star is 11.7 % of the energy, about nine tenths of what the full strength adds. On the finer grid the work has not been measured, so there this explanation is likely, not shown.",
+   "A new check takes the work off. Its criteria were committed first, and it passed on 24 December: order 4.3 for the weak field and 2.9 for the strong one. It was made with a development version from before 0.14 and is not counted here."
+  ],
+  "limits": "This clears the scheme for a star at rest. It does not explain the merger’s missing magnetic energy, and neither check was run with the current version.",
+  "sources": [
+   [
+    "The account",
+    "verification/frontier-bns/results/magnetised_star/README.md"
+   ],
+   [
+    "The new check’s plan",
+    "verification/frontier-bns/results/magnetised_star/PLAN_new_check.md"
+   ]
+  ]
+ },
+ "harmonic-2": {
+  "equations": [
+   [
+    "s = −κ/2 ± √(κ²/4 − ω²)",
+    "How a violation e^(st) fades. While ω is larger than κ/2 the root is imaginary: it swings and fades at rate κ/2."
+   ],
+   [
+    "s = −κ ± √(κ² − ω²)",
+    "The same for the time component of the violation, which is damped twice as strongly."
+   ]
+  ],
+  "setup": [
+   [
+    "Box",
+    "length 1, periodic, 100 points",
+    ""
+   ],
+   [
+    "Wave",
+    "one full wave in the box, ω = 2π",
+    "The violation has the shape of a sine."
+   ],
+   [
+    "κ",
+    "20 and 2",
+    "Strong damping, where a violation creeps back to zero, and weak damping, where it swings."
+   ],
+   [
+    "Dissipation",
+    "none",
+    "It would add a damping of its own."
+   ]
+  ],
+  "how": "A small violation is put into flat space, and its fading is followed. The rate and the frequency are fitted to the curve.",
+  "story": [
+   "The formula gives two rates for each kind of violation. At κ = 20 they are 2.22 and 17.78: one part fades slowly, the other fast. At κ = 2 both parts fade at rate 1 while swinging at frequency 6.2. The time component has its own pair: 1.01 and 38.99 at κ = 20, and rate 2 with frequency 5.96 at κ = 2. All of these come out, to 0.013 % at worst.",
+   "Too strong a damping is not better: the slow rate becomes slower as κ grows. That is the practical use of the formula."
+  ],
+  "limits": "Small violations on flat space only. One rate is zero, for a violation that is the same everywhere; the equations do not allow such a one to be set up, so it could not be tested.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ]
+  ]
+ },
+ "harmonic-4": {
+  "equations": [],
+  "setup": [
+   [
+    "Speed",
+    "0.1 and 0.02 of the speed of light",
+    ""
+   ],
+   [
+    "Spacing",
+    "0.4, 0.2 and 0.1 M",
+    ""
+   ],
+   [
+    "Run length",
+    "50 M",
+    "At a tenth of the speed of light the hole moves 5 M, more than its own diameter."
+   ]
+  ],
+  "how": "The run is followed until it ends or a value is no longer a number.",
+  "story": [
+   "Inside a hole at rest every signal runs inward, so the edge of the cut needs no information from inside: nothing can go wrong there. Roemer copies the rate of change of the points at the edge from their neighbours. For a moving hole that is slightly wrong, the more so the faster the hole moves, and on finer grids the run breaks down.",
+   "That finer grids fail sooner tells what kind of fault it is. An error that only came from the coarseness of the grid would shrink. One that gets worse on a finer grid points to the method at the edge itself. Changes to that edge are being studied as a research project."
+  ],
+  "limits": "Orbiting black holes in Roemer do not need this: they are computed with moving punctures and no cut. The check on run files warns against a moving cut.",
+  "sources": [
+   [
+    "The guide: generalized harmonic formulation",
+    "docs/guide/src/generalized-harmonic.md"
+   ]
+  ]
+ },
+ "fields-1": {
+  "equations": [
+   [
+    "φ(r, t) = A(r) e^(−iωt)",
+    "The field turns, but its size A does not change: so the star rests although the field in it never does."
+   ],
+   [
+    "V = μ²|φ|² (1 − 2|φ|²/σ₀²)²",
+    "The extra force of the solitonic star. For large σ₀ it becomes the mini boson star’s."
+   ]
+  ],
+  "setup": [
+   [
+    "Mini boson star",
+    "central height 0.0124",
+    "The simplest boson star: its field has mass and no other force."
+   ],
+   [
+    "S-170",
+    "height 0.17, σ₀ = 0.2",
+    "A solitonic star. An extra force in the field makes it much more compact. σ₀ sets its strength."
+   ],
+   [
+    "PS1, PS2, PS3",
+    "ω = 0.95, 0.90, 0.85",
+    "Proca stars, chosen by the frequency of their field."
+   ],
+   [
+    "Unit",
+    "1/μ",
+    "μ is the mass of the field’s particle. All masses and frequencies are in units of it, so one solution stands for all."
+   ]
+  ],
+  "how": "In a round star at rest everything depends on the radius alone. The equations are solved along the radius, for the one frequency at which the field dies away far out. With half the step or twice the outer radius no printed digit changes.",
+  "story": [
+   "Two of ten printed digits do not agree. S-170: we find 0.713056, one paper prints 0.7134 and another 0.713. PS1’s charge: we find 0.862250, the paper prints 0.864.",
+   "To find out which side is off, the papers’ equations were solved a second time in a separate program that shares no code with the solver, in part even with another choice of radius. It agrees with ours to one or two parts in a million for all stars. It also gives the Proca stars’ central values exactly as printed in the paper.",
+   "One of the papers prints an equation with a factor missing. Solved as printed it gives a mass of 1.05, not the paper’s own 0.713, so it is most likely a misprint in the text and not an error in its results."
+  ],
+  "limits": "Stars at rest only. How they behave when they move or collide is another row.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/ten-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/ten-checks/README.md"
+   ]
+  ]
+ },
+ "fields-2": {
+  "equations": [],
+  "setup": [
+   [
+    "Stars",
+    "two of S-170",
+    "Solitonic, σ₀ = 0.2, height 0.17."
+   ],
+   [
+    "Speed",
+    "0.1 of the speed of light each",
+    "Towards each other."
+   ],
+   [
+    "Start data",
+    "adjusted superposition",
+    "Simply adding two stars makes each swing. The paper’s remedy corrects that."
+   ],
+   [
+    "Spacing",
+    "M/11.5; asked: M/22.9",
+    "The paper’s coarsest grid is twice as fine as ours was."
+   ],
+   [
+    "Spheres",
+    "r = 60, 90 and 120",
+    ""
+   ],
+   [
+    "Dissipation",
+    "0.5 instead of 0.1",
+    "With 0.1 a ripple of the size of a cell grew inside the horizon and stopped the run."
+   ]
+  ],
+  "how": "The energy is computed from Ψ₄ as for black holes. The paper gives no number in its text, so the published 6.28×10⁻⁴ M was read from its figure before any run, and the paper’s errors and the reading error make the range.",
+  "story": [
+   "The run on the paper’s grid needs more memory than one graphics card has. The boxes around each star must be the same size on every level, and once they merge they grow large: about 150 GB is our estimate.",
+   "The run at half that resolution did what a first step should: the stars merge, a horizon forms at t = 112 with 0.982 of the mass (0.99 in the paper), and no star loses its field on the way. An earlier, coarser run had failed just there: at a spacing of 0.35 a single star alone lost 3 % of its field.",
+   "Two of the three energies, on the spheres at 60 and 120, are too small, because those spheres lay too near the edge of a grid box. That fault has been found, and the run is being computed again."
+  ],
+  "limits": "One run, one grid: it says nothing about its own error, and the check is not judged by it.",
+  "sources": [
+   [
+    "The step at half resolution",
+    "benchmarks/runs/boson_stars/results_m11_0.14/README.md"
+   ],
+   [
+    "Its plan",
+    "benchmarks/runs/boson_stars/plan_head_on_m11_0.14.md"
+   ]
+  ]
+ },
+ "fields-3": {
+  "equations": [
+   [
+    "0 < ω < m Ω",
+    "The condition for growth. The field’s pattern must turn more slowly than the horizon, whose rate is Ω."
+   ],
+   [
+    "field ∝ e^(ω_I t) cos(ω_R t)",
+    "ω_I is the rate of growth, ω_R the frequency."
+   ]
+  ],
+  "setup": [
+   [
+    "Spin",
+    "0.99",
+    "Of the greatest possible. Only a fast hole feeds the cloud quickly."
+   ],
+   [
+    "Mμ",
+    "0.4",
+    "The mass of the field’s particle times that of the hole: the cloud is then several times larger than the hole."
+   ],
+   [
+    "m",
+    "1",
+    "The cloud has one crest that circles with it."
+   ],
+   [
+    "Finest spacing",
+    "0.05 M",
+    ""
+   ],
+   [
+    "Dissipation",
+    "0.5",
+    "With less, ripples grow at the edge of the cut-out hole."
+   ]
+  ],
+  "how": "The hole is held fixed and the field evolved around it. The slope of the logarithm of its energy gives twice the growth rate; the turning of its phase gives the frequency.",
+  "story": [
+   "The growth is very slow: it takes 4200 M for the field to grow by a factor of 2.7. The rate is a small difference between what the cloud gains from the hole’s rotation and what falls in, so small errors at the horizon weigh heavily.",
+   "The first attempt was 7.3 % low. The region outside the horizon where rotation can be tapped, the ergoregion, stuck out of the finest box. With larger boxes the rate came to 4.73 % and 4.65 % low in two runs of different layout; both were asked to pass, and that was fixed before the second.",
+   "The 5 % comes from an earlier paper that uses our method: it gives that as its own largest error on a finer grid."
+  ],
+  "limits": "One spin, one mass, one spacing. The remaining 4.7 % is not explained; a finer grid would show whether it shrinks. The hole does not lose spin here, as it would in nature.",
+  "sources": [
+   [
+    "The plan with the criteria",
+    "context_ai_assisted_development/08_documentation/plan_superradiance.md"
+   ]
+  ]
+ },
+ "beyond-gr-2": {
+  "equations": [
+   [
+    "□φ = −λ 𝒢,  𝒢 = 48 M²/r⁶",
+    "The scalar field φ is fed by a measure of curvature, 𝒢; the second formula is its value around a hole without spin."
+   ],
+   [
+    "φ = (2λ/Mr)(1 + M/r + 4M²/3r²)",
+    "The field for weak coupling."
+   ]
+  ],
+  "setup": [
+   [
+    "Coupling λ",
+    "0.07 M²",
+    "Strength of the link between the scalar field and curvature. Much more, and the equations lose their meaning at the hole."
+   ],
+   [
+    "Spin",
+    "0 and 0.7",
+    ""
+   ],
+   [
+    "Spacing",
+    "0.1 and 0.067 M without spin, 0.05 M with",
+    ""
+   ],
+   [
+    "Time",
+    "100 M",
+    "The field grows from zero, overshoots and settles."
+   ]
+  ],
+  "how": "The run starts with an ordinary black hole and no scalar field. That obeys the theory’s constraints exactly. Curvature then feeds the field, which is averaged over the horizon at t = 100 M.",
+  "story": [
+   "For very weak coupling the answer is known on paper: 0.1283 at the horizon of a hole without spin. The full theory gives 0.1308 in the paper, 2 % more, and ours 0.1299 and 0.1304. So the run does see the part beyond the simple formula, but the tolerance is as large as that part.",
+   "With spin we find 0.1162 against 0.1166. Three grids give values that do not approach one limit in order, so no error bar can be given.",
+   "The formulation needs two extra auxiliary metrics; without them these equations are not well-behaved. The method is due to Kovács and Reall (2020); Roemer follows the paper’s form of the equations."
+  ],
+  "limits": "Single holes only. Two holes, for which the paper also has results, need moving holes in this formulation, which do not work yet.",
+  "sources": [
+   [
+    "The plan with the criteria",
+    "context_ai_assisted_development/08_documentation/plan_5k_sgb.md"
+   ],
+   [
+    "A run file",
+    "benchmarks/runs/sgb/er2021_fig2_a0_h010.toml"
+   ]
+  ]
+ },
+ "cosmology-3": {
+  "equations": [],
+  "setup": [
+   [
+    "Grid",
+    "256³ points, periodic",
+    "The paper’s goes to 1024³."
+   ],
+   [
+    "A",
+    "10⁻⁶ and 10⁻³",
+    "Strength of the density waves."
+   ],
+   [
+    "Typical wave",
+    "20 waves along the box",
+    "k⋆ = 20. All waves have nearly this length."
+   ],
+   [
+    "End",
+    "k⋆τ = 40π",
+    "The density waves have swung many times, and the spectrum has settled."
+   ],
+   [
+    "Random field",
+    "seed 1, then seed 2",
+    "Where the waves start is chosen by chance. The paper’s own choice is not published."
+   ]
+  ],
+  "how": "At the end the gravitational waves are sorted by length into a spectrum. Its highest point, divided by A², is compared. For weak waves that ratio does not depend on A, and second-order theory can predict it for our own random field.",
+  "story": [
+   "The first runs agreed with the paper’s 256-point curves to 0.33 and 0.75 %. Then we corrected an error in our own code. The peak for weak waves fell by 10 %, much nearer to second-order theory (1.6 % off instead of 9.6 %), and farther from those curves.",
+   "The likely reason: the earlier agreement was largely a shared error. The paper’s 256-point curves seem to carry the same grid error that we had removed. Its 1024-point curves carry less. The first two runs lie 0.7 and 3.3 % below them. Two new runs with another random field, made to be judged by the new criterion, lie 2.0 and 4.6 % below.",
+   "That is a good reason to change the reference, but it was found by looking at the answer. By the first criterion one number missed: 10.1 % low where 7.5 % was allowed. The new runs would have missed it with both numbers. So the row stays open until a run at another strength, with its criteria fixed first, has been judged."
+  ],
+  "limits": "Two random fields only, and all four runs lie below the finest curves. Whether that is chance, our grid or a small bias is open.",
+  "sources": [
+   [
+    "The account",
+    "verification/scalar-induced-gw/README.md"
+   ],
+   [
+    "A run file",
+    "verification/scalar-induced-gw/runs/sigw_n256_a1e-6.toml"
+   ]
+  ]
+ },
+ "waves-2": {
+  "equations": [
+   [
+    "ψ(r, t) = ψ₀(t) + ψ₁(t)/r + ψ₂(t)/r²",
+    "Order 1 stops after the second part, order 2 takes all three. ψ₀ is wanted."
+   ]
+  ],
+  "setup": [
+   [
+    "Binary",
+    "R1, two equal black holes",
+    "The run at the finest spacing, M/48."
+   ],
+   [
+    "Spheres",
+    "r = 30, 40, 50 M",
+    "The waves are about 11 M long at the end and far longer before."
+   ],
+   [
+    "Samples",
+    "one per M",
+    "About 11 in each swing of the ringing."
+   ],
+   [
+    "Order",
+    "1 and 2",
+    "A straight line in 1/r, or a curve with 1/r²."
+   ]
+  ],
+  "how": "Each sphere’s wave is shifted by the light’s travel time, so that the same part of the wave is compared. Then the value at 1/r = 0 is found, and energy and angular momentum are added up from it.",
+  "story": [
+   "A cross-check needs no waves at all. What the binary had at the start, less what the final hole has, must have been carried off: an energy of 0.0352 and an angular momentum of 0.231. That agrees with the paper, so the simulation is right and the reading of the waves is wrong.",
+   "Three faults add up. At 30 to 50 M the wave is not yet a pure wave: Ψ₄ is 13 to 25 % too strong in energy, and a straight line removes only part of that. The curve removes more, but it magnifies the small errors of reading between samples. And the false burst from the start data adds about 2 %.",
+   "Another way comes with version 0.15: a published formula that corrects a single sphere for its distance from the hole. At r = 50 it gives 0.0349 and 0.0345 for the energy, and 0.2366 and 0.2318 for the angular momentum: all inside. On the coarser grid the energy is still outside. The numbers were known beforehand, so this row stays failed."
+  ],
+  "limits": "For your own runs: read the waves farther out, beyond 100 M, or use characteristic extraction. From spheres within 50 M expect about 5 % error in the energy and 10 % in the angular momentum.",
+  "sources": [
+   [
+    "The criteria, committed before the judgement",
+    "verification/soft-checks/plan_marks.md"
+   ],
+   [
+    "All numbers",
+    "verification/soft-checks/README.md"
+   ],
+   [
+    "The published formula: plan",
+    "verification/soft-checks/plan_waves_formula.md"
+   ]
+  ]
+ },
+ "waves-5": {
+  "equations": [
+   [
+    "N = ∂h/∂u",
+    "The news N is the rate of change of the strain h; u is the time at which the wave set out."
+   ],
+   [
+    "dE/du = (1/16π) Σ |N|²",
+    "The power of the waves, summed over their patterns."
+   ]
+  ],
+  "setup": [
+   [
+    "Binary",
+    "R1, spacing M/32",
+    ""
+   ],
+   [
+    "Worldtubes",
+    "r = 30 and 50 M",
+    "The spheres on which the simulation hands over its data. The catalogue’s is at 292."
+   ],
+   [
+    "Window",
+    "from 50 M before the peak to 80 M after",
+    "The merger and the ringing."
+   ],
+   [
+    "Patterns",
+    "l up to 16, later 24",
+    "The fineness of the grid over the sphere. The criteria are met with both."
+   ],
+   [
+    "Reference",
+    "SXS:BBH_ExtCCE:0001",
+    "Computed with the same method by another code."
+   ]
+  ],
+  "how": "Outside the worldtube the equations are solved along light rays, on a grid that reaches infinity because the distance r is replaced by a number that ends at 1. The news there has a clear meaning: its square is the power of the waves.",
+  "story": [
+   "At r = 30 the news agreed from the start, to 1 part in 10,000. The strain did not: 0.30 and 0.25 where 0.01 was asked. The strain is the news added up over time, so the tiniest steady error in the news becomes a growing one in the strain.",
+   "Several defects were found, each with a test that fails without the repair. Besides, the strain at infinity depends on a free choice, an offset that differs from code to code. So the comparison was changed: both strains are now rebuilt from the news in the same way. With that the mismatch is 6.5×10⁻⁴ and 2.0×10⁻⁴.",
+   "The change is sensible, but it was made after a miss. The new binary, of mass ratio 2 and against the catalogue’s SXS:BBH:2425, has its criteria and judging program committed already, and stricter ones: 10⁻³ instead of 10⁻²."
+  ],
+  "limits": "One binary at one spacing. On the coarser run at hand both the news and the strain would miss the stricter criteria for the new binary; they were not eased for that.",
+  "sources": [
+   [
+    "The first comparison",
+    "verification/orbiting-binary/results/cce/README.md"
+   ],
+   [
+    "The guide: null infinity",
+    "docs/guide/src/null-infinity.md"
+   ]
+  ]
+ },
+ "waves-6": {
+  "equations": [
+   [
+    "lasting change of h  ∼  ∫ |N|² du",
+    "The energy that passed, |N|² added up over time, leaves the memory behind (the factors for each direction are left out)."
+   ]
+  ],
+  "setup": [
+   [
+    "Binary",
+    "R1, spacing M/32",
+    "The same run as for the waveform."
+   ],
+   [
+    "Worldtubes",
+    "r = 30 and 50 M",
+    ""
+   ],
+   [
+    "Window",
+    "from 50 M before the peak to 80 M after",
+    "Most of the memory builds up in the merger."
+   ],
+   [
+    "Patterns",
+    "l up to 24, compared up to 8",
+    ""
+   ],
+   [
+    "Main pattern",
+    "(2,0)",
+    "The memory’s, for an equal binary: it does not swing but climbs."
+   ]
+  ],
+  "how": "The memory is computed twice. Once directly, as the lasting change of the strain. Once from the energy that the waves carry off in each direction, by the law of balance. The two must agree with each other, and the second with the catalogue.",
+  "story": [
+   "The first judgement failed at both spheres. At r = 30 the balance missed by 17.3 %, and one slow pattern drifted for no reason. At r = 50 the memory was 0.9498 of the catalogue’s, just below 0.95.",
+   "The drift was traced to the grid over the sphere: the worldtube is slightly dented, and patterns up to l = 16 were too few to describe that. A test with a dented tube and no waves at all shows false news on the old grid and none on the new. With patterns up to 24 the balance closes to 4.7 % at r = 30.",
+   "The second judgement was announced with a prediction for each sphere before it was made: r = 30 would pass and r = 50 would miss. Both came true.",
+   "The balance law flatters us. The finer patterns, above l = 4, are mostly noise that happens to help. Without them the miss is 6.2 % at r = 30, over the limit of 5 %. That was found after the judgement, and we tell it because a reader should know."
+  ],
+  "limits": "Shown is the growth of the memory over the merger, on one binary. Its full size since the beginning of time is not claimed, nor are the finer kinds, ordinary and spin memory.",
+  "sources": [
+   [
+    "Both judgements",
+    "verification/orbiting-binary/results/memory/README.md"
+   ],
+   [
+    "The guide: null infinity",
+    "docs/guide/src/null-infinity.md"
+   ]
+  ]
+ }
+}

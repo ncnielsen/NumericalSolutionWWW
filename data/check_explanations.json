@@ -1,0 +1,1093 @@
+{
+ "_about": "Texts of the check pages, by the checks' ids in verification.json; plain text, no HTML. 'words' explains words and symbols: key, name, meaning. Each check has 'problem', 'terms' (keys of words), 'criteria' and 'why' (why it passed, failed or is in progress). A check without an entry stops build/check_pages.py.",
+ "words": {
+  "order": [
+   "Order (of convergence)",
+   "How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly."
+  ],
+  "rho": [
+   "ρ",
+   "How fine the grid is: 50ρ points along the box. ρ = 1, 2 and 4 are 50, 100 and 200 points. Three numbers in a row belong to these three grids, two numbers to ρ = 2 and 4."
+  ],
+  "T": [
+   "T",
+   "Time in crossing times: how often light could have crossed the box."
+  ],
+  "A": [
+   "A",
+   "The amplitude, the height of the wave. A = 0.01 is a ripple of one per cent, A = 0.1 a strong one."
+  ],
+  "form": [
+   "Z4c, CCZ4, BSSN, Z4cc",
+   "Ways of writing Einstein’s equations for a computer. On paper they mean the same; they differ in how they treat numerical errors."
+  ],
+  "slicing": [
+   "Harmonic slicing, puncture gauge",
+   "Two rules for how the clocks and the grid points of the simulation move. The physics does not depend on the choice, but the numbers and the stability do. The puncture gauge is the one used for black holes."
+  ],
+  "lapse": [
+   "Lapse",
+   "How fast the clocks at a grid point run, compared with the time of the simulation. At zero, time stands still there."
+  ],
+  "phase": [
+   "Phase error (rad)",
+   "How far the computed wave has slipped against the exact one. A full wavelength is 6.28 rad."
+  ],
+  "constraints": [
+   "Constraints",
+   "Conditions that Einstein’s equations set at every moment. On a computer they are never met exactly; how far they are missed measures the error."
+  ],
+  "kappa": [
+   "κ (damping)",
+   "The strength of extra terms that make violations of the constraints die out."
+  ],
+  "M": [
+   "M",
+   "The total mass, used as the unit of length and time as well. For one solar mass M is 1.48 km or 0.0049 ms."
+  ],
+  "zones": [
+   "Zones, cells",
+   "The pieces into which the grid divides space. A sharp edge is always smeared over a few of them."
+  ],
+  "spacing": [
+   "Spacing, such as M/16 or 369 m",
+   "The distance between neighbouring grid points, given for the finest part of the grid. Smaller is more accurate and costs much more."
+  ],
+  "psi4": [
+   "Ψ₄",
+   "The part of the curvature that describes outgoing gravitational waves. The simulation records it on spheres around the source."
+  ],
+  "modes": [
+   "(2,2), l, m",
+   "The wave’s pattern over the sky is split into basic shapes, numbered l and m. (2,2) is the strongest for a binary."
+  ],
+  "r": [
+   "r",
+   "The radius of the sphere on which the waves are recorded."
+  ],
+  "strain": [
+   "Strain and news",
+   "The strain h is what a detector measures: how much distances stretch. The news is how fast the strain changes."
+  ],
+  "mismatch": [
+   "Mismatch",
+   "How different two waveforms are in shape, after the best alignment in time and phase. 0 is the same; 10⁻³ is one part in a thousand."
+  ],
+  "inf": [
+   "Infinity, null infinity",
+   "Very far from the source, where a detector is. Theory defines the waves there; a simulation’s grid ends long before."
+  ],
+  "tube": [
+   "Worldtube",
+   "A sphere, followed through time, on which the simulation hands its data to the characteristic extraction, which carries the waves out to infinity."
+  ],
+  "extrap": [
+   "Order 1, order 2 (of the extrapolation)",
+   "The curve that carries the wave from the spheres to infinity: a straight line in 1/r, or one with a 1/r² term added."
+  ],
+  "horizon": [
+   "Horizon",
+   "The surface of a black hole. Its area gives the hole’s mass, its shape and twist the spin."
+  ],
+  "spin": [
+   "Spin",
+   "How fast a black hole turns, as a fraction of the greatest possible: 0 is none, 1 the limit."
+  ],
+  "ang": [
+   "Angular momentum",
+   "The amount of rotation. The waves carry part of the orbit’s away; the final hole keeps the rest."
+  ],
+  "rhoc": [
+   "Central density",
+   "The density at the star’s centre: the simplest sign of whether the star rests, swings or collapses."
+  ],
+  "restmass": [
+   "Rest mass",
+   "The amount of matter, counted as particles. It cannot change, so any change is an error or matter leaving the grid."
+  ],
+  "poly": [
+   "Polytrope, K, Γ",
+   "A simple law for the star’s matter: the pressure is K times the density to the power Γ. The stars that use it here have Γ = 2."
+  ],
+  "ms": [
+   "ms",
+   "Thousandths of a second. A star here swings or orbits about once in one to several milliseconds."
+  ],
+  "N": [
+   "N = 64, 96, 128",
+   "Three grids, from coarse to fine: spacings of 554, 369 and 277 m."
+  ],
+  "t": [
+   "t",
+   "Time in the code’s own units. For stars 1 unit is 0.0049 ms, the time light needs for 1.48 km."
+  ],
+  "identical": [
+   "Computationally equivalent",
+   "Every number in the output is the same to the last bit."
+  ],
+  "rel": [
+   "Relative difference",
+   "The difference divided by the value itself: 10⁻⁶ is one part in a million."
+  ],
+  "round": [
+   "Rounding error",
+   "A computer keeps about 16 digits. What is lost behind them is about 10⁻¹⁶ of the number at each step."
+  ],
+  "boson": [
+   "Boson star, Proca star",
+   "A star made not of ordinary matter but of a field: a boson star of a complex scalar field, a Proca star of a vector field like the electromagnetic one, but with mass. No such star has been observed."
+  ],
+  "charge": [
+   "Boson number, charge",
+   "The amount of the field in the star, the counterpart of a number of particles. It cannot change."
+  ],
+  "omega": [
+   "ω",
+   "The frequency with which the field turns inside the star."
+  ],
+  "mb": [
+   "Magnetic energy (erg)",
+   "The energy stored in the magnetic field; 10⁵⁰ erg is about what the Sun radiates in 800 million years."
+  ],
+  "kerr": [
+   "Kerr, Schwarzschild",
+   "The exact solutions for a black hole with and without spin."
+  ],
+  "coupling": [
+   "Coupling",
+   "How strongly the extra scalar field feels the curvature. At zero the theory is general relativity."
+  ]
+ },
+ "checks": {
+  "benchmarks-1": {
+   "problem": "Empty, flat space is filled with random noise far too small to matter. The equations should let it stay small. If a way of writing the equations were unstable, the noise would grow until it ruined the run, and every other simulation with it. The test comes from the community’s standard set and runs for 1000 crossing times.",
+   "terms": [
+    "rho",
+    "T",
+    "form",
+    "slicing",
+    "kappa",
+    "constraints"
+   ],
+   "criteria": "Four things are asked. The noise may be at most twice as large as the paper’s at T = 10. It may grow at most 1.5 times from T = 1 to 10, where the paper sees no growth. And it may grow at most 3 times from T = 500 to 1000 without damping, where theory allows a slow doubling. With the puncture gauge it must not grow.",
+   "why": "Failed: the size is right and nothing crashes, but without damping the noise grows about 11 times late in the run instead of at most 3, and 1.63 times early on the coarsest grid. The cause has been found: Roemer lets two algebraic conditions of the equations drift that ought to hold exactly. An option that enforces them after every step comes with version 0.15. It is off by default; with it the check passes."
+  },
+  "benchmarks-2": {
+   "problem": "A gravitational wave so weak that the equations become simple runs round a periodic box 1000 times. After each round it should be back exactly where it was. What is wrong afterwards is the error of the method alone, and theory predicts it.",
+   "terms": [
+    "rho",
+    "T",
+    "A",
+    "phase",
+    "form",
+    "round"
+   ],
+   "criteria": "The slip of the wave and its loss of height must agree with the theory of the numerical method within 5 %, plus a small allowance for rounding error. The paper’s own values are shown beside them.",
+   "why": "Passed: all 18 criteria are met, in both formulations. On the finest grid the remaining error is mostly rounding, so that grid cannot confirm the order."
+  },
+  "benchmarks-3": {
+   "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. Here the ripple is weak, one per cent, and the wave runs round the box 1000 times.",
+   "terms": [
+    "rho",
+    "T",
+    "A",
+    "slicing",
+    "lapse",
+    "phase",
+    "order",
+    "form"
+   ],
+   "criteria": "In harmonic slicing the exact answer is known: the run must last 1000 crossing times, converge at an order of 3.5 to 4.5 and slip by at most twice the paper’s error, scaled to this wave. In the puncture gauge the paper sees the ripple of the metric flatten out. We asked the ripple of the lapse to fall to a tenth. That number is our own: the paper prints none for the lapse.",
+   "why": "Failed, because of the puncture gauge only. In harmonic slicing every criterion is met, with a phase error slightly below the paper’s. In the puncture gauge the ripple of the lapse does not die out but stays at 1.2 to 1.4 times its first size. A separate calculation shows that in this gauge it cannot, so our run is right and the criterion asked for the wrong thing. By that criterion the check stays failed. Why the ripple does fade in the published run is not known."
+  },
+  "benchmarks-4": {
+   "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. Here the ripple is strong, ten per cent, which brings out the nonlinear parts of the equations. In harmonic slicing the equations themselves have a growing solution, so that errors grow at late times.",
+   "terms": [
+    "rho",
+    "T",
+    "A",
+    "slicing",
+    "lapse",
+    "phase",
+    "order",
+    "form"
+   ],
+   "criteria": "In harmonic slicing the slip and the error may be at most twice the paper’s, the order must be 3.5 to 4.5, and a run may not end before 90 % of the time the paper’s lasted. In the puncture gauge the ripple of the lapse must fall to a tenth; that number is our own.",
+   "why": "Failed, because of the puncture gauge only. In harmonic slicing all criteria are met. In the puncture gauge the lapse falls to zero everywhere at T ≈ 140 to 157: time stands still in the whole box. The criterion was then met by its letter, since a lapse of zero has no ripple, and is counted as failed all the same. The likely cause: in this gauge a strong wave steepens until no grid can hold it."
+  },
+  "benchmarks-5": {
+   "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. In the shifted wave the grid points also slide sideways, so more terms of the equations are tested. The ripple is weak, one per cent.",
+   "terms": [
+    "rho",
+    "T",
+    "A",
+    "slicing",
+    "phase",
+    "order",
+    "form"
+   ],
+   "criteria": "With CCZ4 the run must last 1000 crossing times and slip by at most twice the paper’s error, scaled to this wave. With Z4c only the order is judged, because no published value exists. In the puncture gauge the run must not crash.",
+   "why": "Passed: the slip is about 1.3 times the paper’s, inside the factor of 2, and the order is 4.00."
+  },
+  "benchmarks-6": {
+   "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. In the shifted wave the grid points also slide sideways. The ripple is strong, ten per cent.",
+   "terms": [
+    "rho",
+    "T",
+    "A",
+    "slicing",
+    "lapse",
+    "phase",
+    "order",
+    "form"
+   ],
+   "criteria": "With CCZ4 the run must last 1000 crossing times, slip by at most 0.53 and 0.77 rad and converge at an order of 3.5 to 4.5. For Z4c only the order is judged. The puncture gauge is judged as for the gauge wave without a shift.",
+   "why": "Failed, because of the puncture gauge only: the lapse falls to zero everywhere at T ≈ 126 to 135, most likely because a strong wave steepens in this gauge until no grid can hold it. In harmonic slicing all criteria are met, though on the finer grid the slip is almost four times the paper’s; the limit had been set from the coarser one."
+  },
+  "benchmarks-7": {
+   "problem": "The Gowdy universe is an exact solution of Einstein’s equations: a small universe, closed on itself, filled with gravitational waves and expanding. Unlike the gauge waves it has real curvature. As it expands, distances and the lapse grow without limit, and sooner or later the numbers become too large for the calculation.",
+   "terms": [
+    "rho",
+    "form",
+    "lapse",
+    "order",
+    "kappa"
+   ],
+   "criteria": "The question is how long a run lasts. It may not end before 90 % of the time the paper’s lasted. Until t = 10 the error may be at most twice the paper’s, at an order of 3.5 to 4.5. Times here start at t = 1.",
+   "why": "Failed: Roemer’s runs end at t = 14, 16 and 17, where at least 18, 23 and 24 was asked of Z4c and more of CCZ4. Until t = 10 they are more accurate than the paper’s. The cause has been shown: the damping becomes too strong for the time step as the lapse grows. Version 0.15 brings an option that divides the damping by the lapse. With it Z4c runs longer than the paper’s, but CCZ4 still ends too early on the coarsest grid."
+  },
+  "benchmarks-8": {
+   "problem": "The Gowdy universe again, an exact solution with real curvature and gravitational waves, but run backwards in time, towards its beginning, so that it collapses. The clocks are chosen so that the beginning is never reached, and the run can go on for 1000 crossing times.",
+   "terms": [
+    "rho",
+    "T",
+    "form",
+    "order"
+   ],
+   "criteria": "Every run must last 1000 crossing times at an order of 3.5 to 4.5, and its largest error over the last 90 crossing times may be at most twice the paper’s.",
+   "why": "Failed, because of Z4c only: its late error is 2.2 to 2.4 times the paper’s, a little over the limit of 2. CCZ4 stays at 1.3 to 1.4 times. All runs last to the end, at orders close to 4. The cause was found afterwards: what the paper calls Z4c is another system than ours, so the two errors were not comparable."
+  },
+  "benchmarks-9": {
+   "problem": "Gauge waves and the Gowdy universe have exact solutions. Each of the four ways of writing the equations that Roemer offers is run on them for a short time and compared with the exact answer.",
+   "terms": [
+    "form",
+    "order",
+    "rho"
+   ],
+   "criteria": "The order must be at least 3.5, where the method is built for 4. For the very weak linear wave a lower order counts too, if the error is already down at rounding error.",
+   "why": "Passed: the orders are 3.94 to 3.99. These runs are short; the long ones are judged against papers in the other rows."
+  },
+  "benchmarks-10": {
+   "problem": "Einstein’s equations are long, and a wrong sign in one term can hide for years. Here each formulation’s right-hand side, that is, everything that says how space changes in the next moment, is compared with an older and independent way of writing the same equations.",
+   "terms": [
+    "form",
+    "constraints"
+   ],
+   "criteria": "Both ways must give the same to at most 10⁻⁶. A tolerance is needed because derivatives on a grid are not exact.",
+   "why": "Passed: the terms agree. The runs of a binary with BSSN are told for information and are not judged: two resolutions are too few to show convergence."
+  },
+  "benchmarks-11": {
+   "problem": "Numerical errors violate the constraints. CCZ4 and Z4cc contain terms that make such violations die out. Theory says exactly how fast a small violation should fade on flat space.",
+   "terms": [
+    "constraints",
+    "kappa",
+    "form"
+   ],
+   "criteria": "The rate of fading must agree with theory to 10⁻¹¹, which only the correct equations can do.",
+   "why": "Passed: the rates agree to that precision. This holds for small violations on flat space, where the theory is exact."
+  },
+  "benchmarks-12": {
+   "problem": "A simulated box has walls, real space has none. A pulse of waves that reaches the wall should leave as if the wall were not there. If part of it came back, it would disturb what is being simulated.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "At most 1 % of the pulse may be left in the box on a grid of 33 points a side, and at least two times less on 49. The boundary rule itself must be accurate at an order above 3.5.",
+   "why": "Passed: at most 1 % is left. As a counter-check, with a frozen wall the pulse comes back whole, so the test can tell the difference."
+  },
+  "benchmarks-13": {
+   "problem": "The same steps of Einstein’s equations are computed on the processor and on a graphics card, and compared.",
+   "terms": [
+    "round",
+    "identical",
+    "form"
+   ],
+   "criteria": "Z4c may differ by rounding error only: 10⁻¹³ of the value for the equations and 10⁻¹² for whole steps. BSSN must be the same to the last bit.",
+   "why": "Passed. This shows that the card computes what the processor computes; whether that is right, the other rows test."
+  },
+  "blackholes-5": {
+   "problem": "Two equal black holes start at rest, 12.74 M apart, fall towards each other and merge. There is no orbit and no spin, so it is the simplest collision there is. It sends out a short burst of gravitational waves. The energy of the burst is a tiny part of the total mass, about one two-thousandth, and has been published.",
+   "terms": [
+    "M",
+    "spacing",
+    "psi4",
+    "inf",
+    "horizon"
+   ],
+   "criteria": "The energy must be within 3 % of the published value. That tolerance comes from the paper, which gives its own errors as about 1 % for the distance at which the waves are read and 2 % for its grid. One common horizon must form around both holes. The criteria were fixed before anyone here knew our number.",
+   "why": "Failed: Roemer finds 8.2 % too much energy. The horizon forms as it should. The cause has not been shown. Three weaknesses are known. The value at infinity changes a lot with the spheres it is taken from. Each hole was covered by 8 grid cells per mass, where our own check of run files asks for at least 10. And the outer wall was at 96 M, so near that a disturbance from it can reach the spheres before the waves’ peak. New runs that change these one at a time are planned, with the same 3 %."
+  },
+  "blackholes-8": {
+   "problem": "Two equal black holes without spin circle each other just under twice, merge and ring down to one spinning hole. The binary called R1 has been computed by many groups, so its result is well known. It tests nearly everything at once: gravity at its strongest, moving holes, refined grids and the waves.",
+   "terms": [
+    "M",
+    "spacing",
+    "horizon",
+    "spin",
+    "psi4",
+    "modes",
+    "mismatch",
+    "extrap",
+    "r",
+    "ang"
+   ],
+   "criteria": "Five numbers are asked for. The final hole’s mass and spin are compared with the SXS catalogue, whose errors are much smaller than ours. The waveform must match the catalogue’s to a mismatch of 10⁻³, which five published codes reached among each other. The time of the strongest wave, at r = 30 M, may miss the paper’s by the error the paper itself would have on our grid, 0.42 M. The final angular momentum may differ by 1 %, the paper’s own error.",
+   "why": "In progress: four of the five are met, the time only narrowly. The waveform is open. Whether it meets its criterion depends on how the wave is carried to infinity: with order 1 it does, with order 2 it misses by nearly ten times. As the criteria were also set when the results were known, a new binary will decide, with the method and the criteria fixed before anyone knows Roemer’s result."
+  },
+  "blackholes-1": {
+   "problem": "Before black holes can move, the space around them must be set up so that it obeys the constraints. For holes at rest and for moving or spinning ones there are standard recipes, called Brill–Lindquist and Bowen–York.",
+   "terms": [
+    "constraints",
+    "order",
+    "spin"
+   ],
+   "criteria": "Away from the holes’ centres, what is left of the constraints must fall at the method’s order, 4; the test asks for more than 3.6. The spin measured far away must be the one put in.",
+   "why": "Passed: the measured values are inside the limits. The spin comes out right to five digits."
+  },
+  "blackholes-2": {
+   "problem": "A black hole’s surface is not drawn on the grid: it must be found, as the outermost surface from which light cannot get out. For a hole without spin its exact place and size are known.",
+   "terms": [
+    "horizon",
+    "order",
+    "kerr"
+   ],
+   "criteria": "The mass found from the surface must come closer to the exact one at order 4 as the search is made finer.",
+   "why": "Passed: the mass is right to 3×10⁻⁵, at an order of 3.96."
+  },
+  "blackholes-3": {
+   "problem": "Black holes need a fine grid, the waves far away do not. So fine boxes sit inside coarser ones. A wave must cross the edge of such a box without being distorted or thrown back.",
+   "terms": [
+    "order",
+    "spacing"
+   ],
+   "criteria": "A pulse that crosses the edge is compared with the same pulse on a grid that is fine everywhere. The difference must shrink at an order above 2.5.",
+   "why": "Passed: the difference shrinks at order 4."
+  },
+  "blackholes-4": {
+   "problem": "One black hole, alone and at rest, should do nothing at all. In a simulation it is a severe test, because the grid contains the hole’s centre and the coordinates flow around it.",
+   "terms": [
+    "M",
+    "spacing",
+    "horizon",
+    "order",
+    "slicing"
+   ],
+   "criteria": "The error of the hole’s mass must fall at an order above 2.5 as the grid is refined. The method’s full order, 4, is not asked for.",
+   "why": "Passed: the error falls from 6.7×10⁻⁴ to 6×10⁻⁵ at an order of 3.5, up to t = 14 M. Later the mass drifts slowly, which this check does not judge."
+  },
+  "blackholes-7": {
+   "problem": "In a binary each hole carries its own nest of fine boxes. When the holes come close, the boxes meet and are merged into one. That must not leave a trace in the solution.",
+   "terms": [
+    "order",
+    "spacing"
+   ],
+   "criteria": "The result is compared with a grid that is fine everywhere. The difference must shrink at an order above 3.",
+   "why": "Passed, at an order of 3.2."
+  },
+  "blackholes-10": {
+   "problem": "Some starting data have no recipe and must be computed by solving equations for the constraints. The solvers are tried on cases with a known answer: a black hole in two kinds of coordinates, and a star.",
+   "terms": [
+    "constraints",
+    "order",
+    "kerr"
+   ],
+   "criteria": "The solver’s answer must approach the exact one at order 4. For the star, less is reached, because the density has a kink at its surface.",
+   "why": "Passed: orders 4.2 to 4.6 for the hole. The star reaches 3.1, for the reason given. A second, spectral solver gains digits much faster and reaches 10⁻¹⁰."
+  },
+  "blackholes-13": {
+   "problem": "The spin of a black hole is read from the shape of its horizon. The number must not depend on how the coordinates happen to be stretched, though in a simulation they always are.",
+   "terms": [
+    "horizon",
+    "spin",
+    "order",
+    "kerr"
+   ],
+   "criteria": "On an exact spinning hole, also with sheared and stretched coordinates, the spin must be right to 10⁻⁵. The other measures of its shape must converge at orders above 3.0 and 3.5.",
+   "why": "Passed: orders 3.50 and 4.10, and the spin does not feel the stretching."
+  },
+  "blackholes-6": {
+   "problem": "The same run is made on the processor and on a graphics card: refined grids, boxes that follow the black holes, and everything that measures them. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "blackholes-9": {
+   "problem": "The data for two moving black holes are computed on nested boxes. The holes do not know how large we made the boxes, so the result should not depend on it.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Data for two different box sizes must agree. The test exists because they once did not.",
+   "why": "Passed: the difference is 7×10⁻⁶. Before a repair in 0.6 it was 6×10⁻⁴."
+  },
+  "blackholes-11": {
+   "problem": "With adaptive refinement the program itself decides where the grid must be fine and rebuilds it as it goes. A run that is stopped in between and resumed must make the same decisions as one that never stopped.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The resumed run’s output must be the same to the last bit, on the processor and on the graphics card.",
+   "why": "Passed: no bit differs. How accurate the refined grid is, is tested by other rows."
+  },
+  "blackholes-14": {
+   "problem": "An orbiting binary and a head-on collision of two black holes. Before every release the whole run is made again and compared with the values stored when it was first accepted. This catches a change of the program that alters results without anyone meaning to.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Each value must agree with the stored one to 10⁻⁵ (binary) and 10⁻⁶ (head-on). That is far below the physical error of the run, so that even a small unintended change is noticed.",
+   "why": "Passed: the stored values came out again. This shows that the result has not changed, not that it is right."
+  },
+  "stars-1": {
+   "problem": "A tube holds hot, dense gas on one side and thin, cold gas on the other. The wall between them is removed. A shock races into the thin gas at close to the speed of light, and behind it a dense shell forms. The exact solution is known. Shocks like this arise when neutron stars collide.",
+   "terms": [
+    "zones"
+   ],
+   "criteria": "All criteria are for 400 zones, the grid of the published comparison. Velocity and pressure between the waves must be right to 0.1 %, the error the review gives for modern methods. The thin shell is the hard part: its density must be within 5 %, and its edge at most 14 zones wide, as published for schemes of this kind.",
+   "why": "Passed: velocity −0.007 %, pressure +0.05 %, density +0.7 %, and an edge of 7 zones."
+  },
+  "stars-2": {
+   "problem": "A neutron star in balance: gravity pulls inward exactly as hard as pressure pushes outward, so it should stay the same for ever. In a simulation the grid disturbs it slightly, and it begins to swing and drift. How little it does so shows how good the coupling between matter and gravity is.",
+   "terms": [
+    "rhoc",
+    "restmass",
+    "ms",
+    "t",
+    "spacing",
+    "poly"
+   ],
+   "criteria": "The paper shows how much its own star changes on several grids. Our star may change by as much as the paper’s would at our spacing. That gives three limits: the largest change in the short time to t = 20, the largest change over 4.9 ms, and the average change late in the run, which shows a slow drift.",
+   "why": "Failed, twice. In the first runs the box was too small: disturbances from its wall reached the star, and all three limits were missed. In a box twice as wide the short-time limit is met, but over 4.9 ms the central density still sinks slowly, by 4.3 % where 3.0 % is allowed. Two causes are likely, neither shown at this spacing: the condition at the outer wall lets the clocks drift, and the scheme for the fluid makes small errors in the star’s heat."
+  },
+  "stars-6": {
+   "problem": "This star is heavier than its own pressure can hold for long: it stands on a knife’s edge. A small push inward and it collapses to a black hole. Left alone, it swells, overshoots and swings around a lighter, stable shape, which is called migration. Both ends have been published by two groups.",
+   "terms": [
+    "rhoc",
+    "restmass",
+    "ms",
+    "horizon",
+    "poly",
+    "spacing"
+   ],
+   "criteria": "For the migration, seven numbers describe the swings: the times between the first four peaks of the central density, and the heights of those peaks. Each limit is the mean of the two papers, with a tolerance of twice the largest difference between them. For the collapse, the black hole must have the star’s mass within 1.7 %, and no matter may be lost before the horizon appears.",
+   "why": "Failed: the collapse meets both of its criteria, but six of the seven numbers of the migration are missed. The star swells as far as published, but bounces back too weakly: its peaks are a quarter to a third too low, and the later ones follow each other about 12 % too quickly. In a second judgement, on finer, nested grids, the times come out right, but the peaks stay too low."
+  },
+  "stars-7": {
+   "problem": "Two neutron stars, each of 1.5 solar masses, circle each other about three times from 45 km apart and merge. Shortly afterwards the remnant collapses to a black hole. Another code, GR-Athena++, has published this very case on the same three grids.",
+   "terms": [
+    "ms",
+    "N",
+    "poly",
+    "strain",
+    "spacing"
+   ],
+   "criteria": "The merger, taken as the moment of the strongest wave, must come within 0.09 ms of the paper’s best estimate; that is the paper’s own error on the finest grid, plus the error of reading its figure. The wave’s frequency at that moment must lie within the spread between published codes, 20 Hz. Its height must lie in the published range. And the time must settle down as the grid is refined.",
+   "why": "Failed: the merger comes 0.12 ms late, the frequency on the coarsest grid is 31 Hz too low, and the three times jump instead of settling, so they do not tell where the true value lies. The height of the wave is right. The cause has not been shown. The likely one is the spacing of the outer grids, which did not follow the same steps in the three runs. A consistent series is planned."
+  },
+  "stars-8": {
+   "problem": "Two neutron stars of 1.35 solar masses merge, this time with much more of the physics of a real merger: a realistic table for nuclear matter, magnetic fields, and neutrinos that carry heat away. The published run used finer grids than ours: 223 and 177 m against 369 m.",
+   "terms": [
+    "ms",
+    "spacing",
+    "mb"
+   ],
+   "criteria": "Five criteria, G1 to G5, were fixed from the paper before the first run. G1: the run is stable. G2: the stars merge at the right time and after the right number of orbits. G3: the merged star hums at the right frequency, called f₂. G4: the magnetic field grows as strongly as published when the stars stir it. G5: the neutrinos carry away the right power.",
+   "why": "Failed: G1, G3 and G5 are met, G2 and G4 are not. The stars merge more than 1 ms too late. A run with a finer grid moved the merger inside the time window, so the coarse grid is mostly to blame, but the number of orbits is still slightly too high. The magnetic energy grows too little; with the paper’s peak field it ends 20 % below the range. That is not explained."
+  },
+  "stars-3": {
+   "problem": "A star that is struck rings like a bell. The lowest tone, in which the whole star breathes in and out, is called the F-mode, and its frequency can be computed separately from the equations for small swings.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "As the grid is refined, the frequency must approach the computed one at an order of 1 to 2. More is not expected, because the star’s surface is a sharp edge.",
+   "why": "Passed: within 1 % on the finest grids, with gravity held fixed and with gravity evolved. The published frequencies are shown as a cross-check only."
+  },
+  "stars-5": {
+   "problem": "Light and radio waves in empty space, the simplest exact solutions of Maxwell’s equations, are sent across the grid, with and without gravity evolved beside them.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "The error must fall at the method’s order, 4; the tests ask for more than 3.",
+   "why": "Passed, at order 4."
+  },
+  "stars-11": {
+   "problem": "A single neutron star with a magnetic field, at rest. Its field should stay nearly as it is. On a grid some of it leaks away through numerical errors. In a merger the same leak would hide the growth of the field, so its size matters.",
+   "terms": [
+    "mb",
+    "order",
+    "spacing",
+    "ms"
+   ],
+   "criteria": "The loss must shrink as the grid is refined, at an order of at least 1.5. If it does, a fine enough grid removes it. The criterion was fixed before the runs.",
+   "why": "Failed: at 2.5 ms the loss is 24.2 % on the coarse grid and still 21.5 % on the finer one, an order of only 0.22. A later test points to the reason. With a field 100 times weaker the loss does shrink quickly, at order 3.7. So the part that does not shrink is probably not an error of the method: the strong field was not in balance with the star, and spends energy on moving it. By this criterion the check stays failed."
+  },
+  "stars-12": {
+   "problem": "An Alfvén wave runs along magnetic field lines like a wave along a plucked string. This one has an exact solution. It is sent at an angle to the grid, so that no direction is favoured.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "The error must fall at order 2, for which the scheme for magnetised gas is built.",
+   "why": "Passed: 2.19 in two dimensions and 2.35 on refined grids in three."
+  },
+  "stars-13": {
+   "problem": "For realistic neutron stars the pressure of nuclear matter comes from a large table. Values between its entries are interpolated. Here the table is filled from known functions, so that the exact answer is known.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "The error of the interpolated values must fall at order 2 as the table is made finer.",
+   "why": "Passed: orders 1.96 to 2.01."
+  },
+  "stars-14": {
+   "problem": "Neutrinos carry most of the heat out of hot nuclear matter. Roemer follows their energy and their direction of flow, a method called M1. Two cases have exact solutions: a glowing sphere, and pulses flying freely.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "Order 1 is expected for the sphere, because its surface is a sharp jump, and an order rising towards 2 for the smooth pulses.",
+   "why": "Passed: 1.12 for the sphere, and 1.55 rising to 1.84 for the pulses."
+  },
+  "stars-15": {
+   "problem": "Gas must flow correctly through the edge of a refined box, and into a black hole. A slanting density wave tests the first, steady inflow onto a hole the second. Both have exact solutions.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "The error must fall at order 2, for which the fluid scheme is built.",
+   "why": "Passed: 2.2 and 2.04. Gravity is held fixed in the second."
+  },
+  "stars-16": {
+   "problem": "The fluid solver has several parts that can be exchanged. Every combination is tried on four shock tubes, where hot gas bursts into cold and the exact solution is known.",
+   "terms": [
+    "zones",
+    "spacing"
+   ],
+   "criteria": "The mean error of the density may be at most 0.15 on 400 cells, a generous limit that catches a combination that does not work. For two combinations the error must also fall with the spacing at a set rate.",
+   "why": "Passed: every combination finds the right solution."
+  },
+  "stars-17": {
+   "problem": "Between grid points the fluid’s density must be guessed, or reconstructed. Roemer offers four recipes, named MC, PPM, WENO-Z and MP5, from simple to refined. A smooth wave carried along by the flow shows how accurate each is.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "Each must come close to the order it is built for: above 1.5 for MC, 1.8 for PPM and 4.5 for WENO-Z and MP5.",
+   "why": "Passed: 1.98, 2.27, 5.00 and 5.00. At shocks every scheme falls to a lower order."
+  },
+  "stars-18": {
+   "problem": "A blob of fluid moves across the edge of a refined box. Matter must neither appear nor vanish there. Without a special correction it would, because the coarse and the fine side compute slightly different flows.",
+   "terms": [
+    "restmass",
+    "round"
+   ],
+   "criteria": "The totals of mass, momentum and energy may change by less than 10⁻¹³, which is rounding error.",
+   "why": "Passed: the measured values are inside the limits."
+  },
+  "stars-19": {
+   "problem": "Tracer particles float with the flow and record where matter has been. In a rotating flow each must run in a perfect circle.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "Half the time step must make the error 4 times smaller, within 0.1: that is order 2.",
+   "why": "Passed: 4.00 times."
+  },
+  "stars-21": {
+   "problem": "A shock tube with a magnetic field in it, the relativistic form of a famous test by Brio and Wu. The field splits the shock into several waves, whose exact solution is known.",
+   "terms": [],
+   "criteria": "The flat stretches between the waves must be right to 3 to 5 %, depending on the quantity, and the mean error must fall at a rate above 0.6. More cannot be expected across jumps.",
+   "why": "Passed."
+  },
+  "stars-22": {
+   "problem": "In dense matter neutrinos scatter so often that they seep out slowly, as heat does. Moving matter carries them along; an absorbing body casts a shadow. For each case an exact or limiting solution is known.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "For the slow seeping the error must be below 0.012 at an order above 0.8; in moving matter and for a beam it must be within 0.02.",
+   "why": "Passed: the order is 0.88."
+  },
+  "stars-23": {
+   "problem": "Leakage is a simpler, cheaper treatment of neutrinos: it only estimates how fast they escape and take heat with them. For hot gas in one single zone the cooling follows from simple equations.",
+   "terms": [],
+   "criteria": "The cooling must be right to 2 %, and the emission rates must equal the published formulas to 10⁻¹¹.",
+   "why": "Passed. The energy the gas loses is also what the neutrinos carry away."
+  },
+  "stars-24": {
+   "problem": "Some things can never change: there is no magnetic charge, the number of electrons is conserved, and what matter loses the neutrinos gain.",
+   "terms": [
+    "round"
+   ],
+   "criteria": "Each total may change by rounding error only: 10⁻¹³ for the electrons and 10⁻¹² for matter together with neutrinos.",
+   "why": "Passed: the measured values are inside the limits."
+  },
+  "stars-4": {
+   "problem": "The same run is made on the processor and on a graphics card: a fluid, alone and coupled to gravity. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "stars-20": {
+   "problem": "A star too heavy to hold itself collapses to a black hole. Before every release the whole run is made again and compared with the values stored when it was first accepted. This catches a change of the program that alters results without anyone meaning to.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Each value must agree with the stored one to 10⁻⁶. That is far below the physical error of the run, so that even a small unintended change is noticed.",
+   "why": "Passed: the stored values came out again. This shows that the result has not changed, not that it is right."
+  },
+  "stars-25": {
+   "problem": "The same run is made on the processor and on a graphics card: a magnetised blob, magnetised stars, and a hot star with neutrinos. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "harmonic-2": {
+   "problem": "The generalized harmonic formulation is another way of writing Einstein’s equations. It contains damping terms that make violations of the constraints die out. A paper gives the exact rate for each kind of violation, as the strength of the damping changes.",
+   "terms": [
+    "constraints",
+    "kappa"
+   ],
+   "criteria": "Every rate must agree with the paper’s formula within 1 %. At strong damping (κ = 20) violations fade without swinging; at weak damping (κ = 2) they swing as they fade, so the frequency is compared as well.",
+   "why": "Passed: the largest error of any rate is 0.013 %. One rate, of a violation that never fades, cannot be produced in this test and is not judged."
+  },
+  "harmonic-1": {
+   "problem": "The generalized harmonic formulation is a second, independent way of writing Einstein’s equations. Here it is tried on black holes at rest, spinning and moving, and on a gauge wave, all with exact solutions.",
+   "terms": [
+    "order",
+    "kerr"
+   ],
+   "criteria": "The error must fall at order 4; the tests accept 3.5 to 4.6.",
+   "why": "Passed: order 4.00 for the gauge wave, and noise on flat space does not grow."
+  },
+  "harmonic-3": {
+   "problem": "Nothing can get out of a black hole, so its inside can be cut out of the grid, which is called excision. That removes the singularity, but the cut must not disturb the outside. A hole at rest should then stay exactly as it is.",
+   "terms": [
+    "M",
+    "spacing",
+    "horizon",
+    "order",
+    "constraints"
+   ],
+   "criteria": "The error must fall at order 4 for the hole without spin; the test asks for more than 3.5.",
+   "why": "Passed: orders 3.6 and 3.9, and the mass holds to 4×10⁻⁵ until 100 M. For the spinning hole the error of the constraints grows slowly, for an unknown reason; that stays open and is not judged."
+  },
+  "harmonic-4": {
+   "problem": "Here the hole whose inside is cut out moves across the grid. Points at its back edge come out of the hole and must be filled with sensible values, while the cut moves on. Orbiting black holes need exactly this.",
+   "terms": [
+    "M",
+    "spacing"
+   ],
+   "criteria": "The run must be stable on every grid. That is the least that can be asked: accuracy would come after.",
+   "why": "Failed: at a tenth of the speed of light the finer grids stop early, at 39 M and 15 M, and only the coarsest reached 50 M. That it gets worse on finer grids shows that the method itself does not work yet. Finding one that does is an open research project; orbiting holes use the other formulation, which needs no cut."
+  },
+  "harmonic-5": {
+   "problem": "The same run is made on the processor and on a graphics card: a gauge wave in the generalized harmonic formulation. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "harmonic-6": {
+   "problem": "The same run is made on the processor and on a graphics card: a spinning, moving hole cut out of the grid, and a hole on three levels of refinement. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums. It does not ask whether the moving hole is right.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "fields-1": {
+   "problem": "Boson stars and Proca stars are balls of a field held together by their own gravity. They are possible forms of dark matter and can look like black holes from afar. Their mass, frequency and charge follow from equations that can be solved to many digits, so published values can be compared digit by digit.",
+   "terms": [
+    "boson",
+    "charge",
+    "omega"
+   ],
+   "criteria": "Our number, rounded as in the paper, must agree with the printed one: within half a unit of its last digit. Up to one and a half units counts as undecided, because the paper’s own rounding may be to blame.",
+   "why": "Failed: of ten numbers six agree, two are undecided and two are missed, one by 0.05 % and one by 0.20 %. For the first, another paper gives the value that we find. A second, independent solution of the same equations agrees with ours to 2×10⁻⁶. So the numbers differ and the criterion is missed, but it is not settled whose digits are right. We found no erratum."
+  },
+  "fields-2": {
+   "problem": "Two boson stars, balls of a complex scalar field, fall towards each other head-on, merge and form a black hole. The burst of gravitational waves carries a published energy, slightly different from that of two black holes.",
+   "terms": [
+    "boson",
+    "charge",
+    "M",
+    "spacing",
+    "r",
+    "horizon"
+   ],
+   "criteria": "At the paper’s coarsest grid, M/22.9, the energy must lie between 5.990 and 6.569×10⁻⁴ M, and a horizon must form. The range was read from the paper’s figure before any run. For a first step at half that resolution, only two things are asked: the boson number stays within 1 % until the merger, and a horizon forms.",
+   "why": "In progress: the run on the paper’s grid has not been made, because it needs about 150 GB of memory on a graphics card. The step on the coarser grid meets both of its own criteria. Its energy, 5.97×10⁻⁴ M, lies below the published value, but one coarse run cannot decide."
+  },
+  "fields-3": {
+   "problem": "A fast spinning black hole can lose its spin to a field around it. If the field’s particles have just the right tiny mass, a cloud of the field grows like a laser, feeding on the rotation; this is superradiance. Astronomers use it to search for unknown light particles. The paper gives the rate of growth to many digits.",
+   "terms": [
+    "M",
+    "spacing",
+    "spin",
+    "kerr"
+   ],
+   "criteria": "The growth rate, MωI, must be within 5 % of the paper’s, and the frequency of the field, MωR, within 0.5 %. The growth is so slow that it is hard to measure; the frequency is easy. Two runs with boxes of different size must both pass. Mμ = 0.4 gives the field’s mass, m = 1 the shape of the cloud.",
+   "why": "Passed, narrowly: the rate is 4.73 % and 4.65 % too low, the frequency right to 0.002 %. An earlier version failed by 7.3 %, because its finest box did not hold the whole region from which the field draws energy. The rest of the difference is not explained, and no finer grid has been run."
+  },
+  "fields-4": {
+   "problem": "The starting data of boson and Proca stars, at rest and moving, must obey the constraints of Einstein’s equations; for Proca stars also a law like Gauss’s for electric fields.",
+   "terms": [
+    "boson",
+    "constraints",
+    "order"
+   ],
+   "criteria": "What is left of the constraints must fall at an order above 3.5, for a method of order 4.",
+   "why": "Passed: 3.91 for boson stars, 3.95 to 3.97 for Proca stars."
+  },
+  "fields-5": {
+   "problem": "Inside such a star the field turns at one fixed frequency. Put on the grid, it must do just that. Plane waves of the field, and a field a user adds to the program, are tried too.",
+   "terms": [
+    "boson",
+    "omega",
+    "order"
+   ],
+   "criteria": "The error must fall at an order above 3.5, for the user’s field above 3.",
+   "why": "Passed: orders 3.81, 3.96 and 3.98."
+  },
+  "fields-6": {
+   "problem": "A single star of each kind is evolved in three dimensions with gravity switched on. It should simply stay as it is.",
+   "terms": [
+    "boson",
+    "charge"
+   ],
+   "criteria": "Small drifts are allowed: for the boson star 3 % in height and 0.3 % in particle number, for the Proca star 3 % and 0.5 %. The test asks for a small drift, not for an order of convergence.",
+   "why": "Passed: the measured values are inside the limits."
+  },
+  "fields-8": {
+   "problem": "The total mass of two stars is read off far away, from how space bends there. The published recipe for the starting data leaves the coordinates far away slightly stretched, which spoils the usual formula.",
+   "terms": [
+    "boson"
+   ],
+   "criteria": "With the stretching allowed for, the mass must be right to 0.005. The plain formula’s error must stay below 2/R, with R the distance at which it is read.",
+   "why": "Passed: the corrected formula gives the known mass."
+  },
+  "fields-10": {
+   "problem": "Superradiance needs two ingredients that can be tested alone: a massive vector field, and the space around a spinning hole.",
+   "terms": [
+    "kerr",
+    "order"
+   ],
+   "criteria": "A wave of the field on flat space must converge at an order of 3.7 to 4.4, the space must equal the exact one, and a frequency put in by hand must be read back to 10⁻¹⁰.",
+   "why": "Passed. The growth itself is tested by another row, against a paper."
+  },
+  "fields-7": {
+   "problem": "The same run is made on the processor and on a graphics card: boson and Proca stars, in single steps and in whole runs. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "fields-9": {
+   "problem": "The same run is made on the processor and on a graphics card: two boson stars, for a few steps, straight through and resumed. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "fields-11": {
+   "problem": "The same run is made on the processor and on a graphics card: the field around a spinning hole, on three nested boxes. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "beyond-gr-2": {
+   "problem": "In general relativity a black hole has only mass, spin and charge. Scalar–Gauss–Bonnet gravity is a rival theory in which curvature creates an extra field, so a hole grows “hair”. How strong the field is at the hole’s surface has been published.",
+   "terms": [
+    "coupling",
+    "M",
+    "spacing",
+    "spin",
+    "horizon"
+   ],
+   "criteria": "The field, averaged over the horizon at t = 100 M, must be within 2 % of the value in the paper’s figure. The paper gives no error of its own, so the 2 % was agreed before the runs.",
+   "why": "Passed: the largest difference is 0.7 %. One weakness is told: with spin, the values on three grids do not settle in order, so our own error is not known."
+  },
+  "beyond-gr-1": {
+   "problem": "The equations of this theory are much longer than Einstein’s. There is no exact solution for the full system, so it is tested in two ways: three grids against each other, and with the extra field switched off.",
+   "terms": [
+    "coupling",
+    "order",
+    "round"
+   ],
+   "criteria": "The order must be at least 3.5. Without the coupling, the equations must become exactly those of general relativity.",
+   "why": "Passed: order 3.78, and general relativity comes back to 2×10⁻¹⁵, which is rounding error."
+  },
+  "beyond-gr-4": {
+   "problem": "For a weak coupling, the field around a black hole at rest has a simple exact formula. The curvature that feeds it is known exactly too, also for spinning holes.",
+   "terms": [
+    "coupling",
+    "kerr",
+    "order",
+    "M"
+   ],
+   "criteria": "The formulas must be reproduced at orders of 3.7 to 4.4. The evolved field must stay as it is, at an order above 3.5, and above 2.5 right next to the horizon.",
+   "why": "Passed."
+  },
+  "beyond-gr-3": {
+   "problem": "The same run is made on the processor and on a graphics card: a spinning hole with its scalar field, cut out of the grid. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "beyond-gr-5": {
+   "problem": "The black hole with a scalar field that is compared with the paper. Before every release the whole run is made again and compared with the values stored when it was first accepted. This catches a change of the program that alters results without anyone meaning to.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Each value must agree with the stored one to 10⁻⁶. That is far below the physical error of the run, so that even a small unintended change is noticed.",
+   "why": "Passed: the stored values came out again. This shows that the result has not changed, not that it is right."
+  },
+  "cosmology-3": {
+   "problem": "In the first moments after the Big Bang the universe was filled with radiation. Where it was slightly denser than elsewhere, the matter sloshed, and that sloshing makes gravitational waves which would still cross space today. We compare how strong these waves are, at the peak of their spectrum, with a published calculation in full general relativity. A (also written Aζ) is the strength of the density waves; the peak is divided by its square.",
+   "terms": [
+    "spacing"
+   ],
+   "criteria": "The peak must be within 10.1 % for weak density waves (A = 10⁻⁶) and 7.5 % for stronger ones (A = 10⁻³). These are the paper’s own differences between its coarsest and its finest grid.",
+   "why": "In progress, though both numbers, 2.0 % and 4.6 % low, are inside. At first the comparison was with the paper’s curves for our grid, and one of the two missed by a little. The comparison was then changed to the paper’s finest curves, when the first results were known. A criterion chosen that way proves less. So a new run, at a strength nobody here has computed, will decide."
+  },
+  "cosmology-1": {
+   "problem": "A universe filled evenly with radiation expands by a simple exact law. Weak gravitational waves and weak density waves on it also have exact solutions.",
+   "terms": [
+    "order"
+   ],
+   "criteria": "Everything must converge at order 4.",
+   "why": "Passed: 3.98 to 4.00 for the expansion, 3.91 to 4.13 for the waves."
+  },
+  "cosmology-4": {
+   "problem": "The same run is made on the processor and on a graphics card: an expanding universe, also stopped on the card and resumed on the processor. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "cosmology-5": {
+   "problem": "During a cosmological run the program can write pictures of the density and of the gravitational waves. Making pictures must not change the calculation, and both kinds of hardware must draw the same.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The files must be the same byte for byte, and every other output unchanged.",
+   "why": "Passed."
+  },
+  "cosmology-6": {
+   "problem": "Gravitational waves made by density waves in the early universe, on 256³ points. Before every release the whole run is made again and compared with the values stored when it was first accepted. This catches a change of the program that alters results without anyone meaning to.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Each value must agree with the stored one to 10⁻⁶. That is far below the physical error of the run, so that even a small unintended change is noticed.",
+   "why": "Passed: the stored values came out again. This shows that the result has not changed, not that it is right."
+  },
+  "waves-2": {
+   "problem": "A simulation records the waves on spheres around the source, but theory speaks of the waves infinitely far away. The simplest bridge is to read them on several spheres and extrapolate. Here this is done for the R1 binary, two black holes that merge, and the energy and angular momentum carried by the waves are compared with the paper’s.",
+   "terms": [
+    "M",
+    "psi4",
+    "r",
+    "inf",
+    "extrap",
+    "ang"
+   ],
+   "criteria": "The energy may differ by 2 %, the angular momentum by 0.0063, which are the paper’s own errors. Both must hold for order 1 and for order 2: if the answer depended on the order, the choice would decide it, not the physics.",
+   "why": "Failed: three of the four numbers are too large; only the angular momentum at order 2 is inside. The simulation itself is not to blame: the final hole’s mass and spin are right, and a more exact way of carrying the same kind of run to infinity gives the catalogue’s energy. What goes wrong is the reading: the spheres, at 30 to 50 M, are too close, the waves are recorded too seldom, and the false burst at the start is counted in."
+  },
+  "waves-5": {
+   "problem": "Cauchy-characteristic extraction carries the waves to infinity exactly, with a second calculation that follows them outward along light rays. No extrapolation is needed. Its result for the R1 binary is compared with the SXS catalogue’s, made in the same way by another code.",
+   "terms": [
+    "M",
+    "tube",
+    "strain",
+    "mismatch",
+    "modes",
+    "inf"
+   ],
+   "criteria": "The waveform’s mismatch may be at most 1 %. The ringing of the final hole must have the right frequency within 2 % and fade at the right rate within 10 %. The lasting change that the wave leaves behind must be 0.8 to 1.2 of the catalogue’s.",
+   "why": "In progress, though every criterion is met, most by a wide margin. In a first attempt the strain missed its criterion badly, on a record too short to decide. Faults in the code were found and repaired, and the strain is now compared in another form, rebuilt from the news. That change was made with the first result known, so a new binary, with a mass ratio nobody here has looked at, will decide."
+  },
+  "waves-6": {
+   "problem": "After a gravitational wave has passed, space does not quite return to what it was: two floating bodies stay a little farther apart. This is the memory. It is built up by the energy of the waves themselves, and a law of balance ties the two together. It is computed for the R1 binary and compared with the SXS catalogue.",
+   "terms": [
+    "M",
+    "tube",
+    "strain",
+    "inf",
+    "modes"
+   ],
+   "criteria": "Four things are asked: that our strain and news belong together to 1 %; that the balance law closes to 5 %; that the memory from the waves’ energy is 0.95 to 1.05 of the catalogue’s; and that the memory grows by 0.8 to 1.2 of the catalogue’s. One of the two worldtubes must meet all four. That rule was fixed beforehand.",
+   "why": "Passed: the worldtube at r = 30 meets all four. The one at r = 50 misses one, by 0.0003. In an earlier version both failed, because the grid over the sphere was too coarse; that alone was changed. One caution: noise in the finer patterns helps the balance law to close, so do not lean on that number."
+  },
+  "waves-1": {
+   "problem": "Weak gravitational waves in empty space have exact solutions: flat plane waves, and the Teukolsky wave, which spreads out from a centre. The tools that watch for errors are tried on them too.",
+   "terms": [
+    "order",
+    "constraints",
+    "kerr"
+   ],
+   "criteria": "Everything must converge at order 4.",
+   "why": "Passed. The error monitors also raise the alarm when a violation is put in on purpose."
+  },
+  "waves-3": {
+   "problem": "Cauchy-characteristic extraction carries waves from a sphere to infinity. Weak waves with an exact solution show whether it does so correctly, alone and behind the main code.",
+   "terms": [
+    "strain",
+    "psi4",
+    "inf",
+    "order"
+   ],
+   "criteria": "For the weakest waves the strain must be right to 10⁻³ and the news to 10⁻⁴, at an order above 3.5; through the main code, to 5 %.",
+   "why": "Passed. A wave ten times stronger has a hundred times the error, as it must when only the weak wave is exact."
+  },
+  "waves-7": {
+   "problem": "Instead of extracting waves, one can bend the time slices so that the grid itself reaches infinity. Such slices are called hyperboloidal. Here a simple wave in flat space is sent along them.",
+   "terms": [
+    "inf",
+    "order"
+   ],
+   "criteria": "The error must fall at order 4.",
+   "why": "Passed: 3.98 and 4.00. The feature is experimental: it does not yet work together with Einstein’s equations."
+  },
+  "waves-8": {
+   "problem": "Two light bodies circling each other slowly radiate by a simple formula, the quadrupole formula. It gives the energy and the angular momentum that the waves carry off. Roemer’s reading of the waves must reproduce it.",
+   "terms": [
+    "psi4",
+    "ang"
+   ],
+   "criteria": "Within 10⁻³, and within 2×10⁻³ by a second way of adding up the waves.",
+   "why": "Passed. In flat space this reading is exact; close to a heavy source, other errors come in, which other rows test."
+  },
+  "waves-9": {
+   "problem": "Waves on a sphere contain, besides the true signal, parts that fade faster with distance. Extrapolation should remove them. Here a made-up wave with known parts is used.",
+   "terms": [
+    "extrap",
+    "r",
+    "inf"
+   ],
+   "criteria": "The known wave must come back within 1 % at order 1, and 2×10⁻⁵ at order 2, which removes one part more.",
+   "why": "Passed. With real waves from spheres too close to the source it still fails: see the row on the R1 binary."
+  },
+  "waves-11": {
+   "problem": "A black hole at rest sends out no waves, whatever coordinates we use. If the coordinates turn, bounce or bend, a poor method would report waves that are not there.",
+   "terms": [
+    "strain",
+    "order",
+    "M"
+   ],
+   "criteria": "The false waves must stay tiny: below 3×10⁻⁹, 10⁻⁵ and 10⁻⁶ for turning, bouncing and bent coordinates. A hole beside the centre must settle within 2 %.",
+   "why": "Passed. For turning coordinates the error falls at order 3.99."
+  },
+  "waves-13": {
+   "problem": "For one steady wave of a single shape, the memory it leaves behind can be written down as a formula.",
+   "terms": [
+    "strain",
+    "modes"
+   ],
+   "criteria": "The memory must equal the formula to 10⁻¹⁴, and strain and news must belong together to 10⁻⁶.",
+   "why": "Passed: the measured values are inside the limits."
+  },
+  "waves-10": {
+   "problem": "The same run is made on the processor and on a graphics card: the waves read on spheres. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.",
+   "why": "Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that."
+  },
+  "waves-12": {
+   "problem": "The waves of a black-hole binary, carried to infinity from two spheres. Before every release the whole run is made again and compared with the values stored when it was first accepted. This catches a change of the program that alters results without anyone meaning to.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Each value must agree with the stored one to 10⁻⁵. That is far below the physical error of the run, so that even a small unintended change is noticed.",
+   "why": "Passed: the stored values came out again. This shows that the result has not changed, not that it is right."
+  },
+  "waves-14": {
+   "problem": "The memory left by the waves of a black-hole binary, from two spheres. Before every release the whole run is made again and compared with the values stored when it was first accepted. This catches a change of the program that alters results without anyone meaning to.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "Each value must agree with the stored one to 10⁻⁵. That is far below the physical error of the run, so that even a small unintended change is noticed.",
+   "why": "Passed: the stored values came out again. This shows that the result has not changed, not that it is right."
+  },
+  "checkpoints-1": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. A resumed run must not differ in any way from one that never stopped.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The output must be the same to the last bit, for every kind of simulation that is tried.",
+   "why": "Passed: no bit differs."
+  },
+  "checkpoints-2": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. Here a run starts on a graphics card and goes on on the processor, and the other way round.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The result must be the same to the last bit as that of a run that stayed on one of them.",
+   "why": "Passed: no bit differs, in either direction."
+  },
+  "checkpoints-3": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. A collection of stored checkpoints, with the results they once led to, guards against later changes of the program.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "Each must lead to the recorded result, compared by a digest: a short fingerprint that changes if a single bit does.",
+   "why": "Passed, on the processor and on the graphics card."
+  },
+  "checkpoints-4": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. One can also branch off: start a new run from an old checkpoint, with other settings or a later end.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "If the time step is the same, the branch must write the same rows as the original run, to the last bit.",
+   "why": "Passed."
+  },
+  "checkpoints-5": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. Here a run that is already finished is given a later end time and goes on.",
+   "terms": [
+    "identical"
+   ],
+   "criteria": "The output must be the same to the last bit as that of a run made to the later time at once.",
+   "why": "Passed for black holes and stars. Two kinds of simulation do not offer it yet: generalized harmonic and scalar–Gauss–Bonnet."
+  },
+  "checkpoints-6": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. Files can be damaged. A damaged one must never be used without notice, because the run would go on and give wrong results.",
+   "terms": [],
+   "criteria": "Every single damaged byte and every missing end must be found; checksums, CRC-32, do this. The file must be refused.",
+   "why": "Passed: every damage tried is found, and the reason is given."
+  },
+  "checkpoints-7": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. A checkpoint from one simulation must not be continued with the settings of another.",
+   "terms": [],
+   "criteria": "The program must refuse, and say which setting differs.",
+   "why": "Passed."
+  },
+  "checkpoints-8": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. The format of these files changed after version 0.9. Older files should still work.",
+   "terms": [],
+   "criteria": "An old checkpoint must resume as it was started, and a copy must be kept for the old version.",
+   "why": "Passed for empty space and for stars."
+  },
+  "checkpoints-9": {
+   "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. The program can manage runs on several machines and move a run from one to another.",
+   "terms": [],
+   "criteria": "The run must be stopped, moved with its checkpoints, and go on where it stopped.",
+   "why": "Passed."
+  }
+ }
+}

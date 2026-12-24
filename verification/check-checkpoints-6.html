@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=113ad4ecd7">
+	<link rel="stylesheet" href="../assets/site.css?v=79a6d9e377">
 <!-- /gen:head -->
 </head>
 <body>
@@ -29,7 +29,7 @@
 		</nav>
 	</div>
 </header>
-<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-checkpoints.html">Checkpoints</a><a href="area-checkpoints-self.html">Roemer’s own results</a><span aria-current="page">Damaged files are refused</span></nav><h1>Damaged files are refused</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.10</span></p><h2>What it had to meet</h2><ul class="marks"><li class="plain">every byte, every truncation</li></ul><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason.</p></section><section><h3>Expected</h3><p>Refused, never resumed</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-checkpoints-5.html"><small>← Previous check</small>A completed run, continued</a><a class="next" href="check-checkpoints-7.html"><small>Next check →</small>A different configuration is refused</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-checkpoints.html">Checkpoints</a><a href="area-checkpoints-self.html">Roemer’s own results</a><span aria-current="page">Damaged files are refused</span></nav><h1>Damaged files are refused</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.10</span></p><h2>The problem</h2><p class="tell">A long run writes checkpoints, files from which it can go on after a power cut or on another machine. Files can be damaged. A damaged one must never be used without notice, because the run would go on and give wrong results.</p><h2>What it had to meet</h2><p class="tell">Every single damaged byte and every missing end must be found; checksums, CRC-32, do this. The file must be refused.</p><ul class="marks"><li class="plain">every byte, every truncation</li></ul><h2>Why it passed</h2><p class="tell">Passed: every damage tried is found, and the reason is given.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason.</p></section><section><h3>Expected</h3><p>Refused, never resumed</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-checkpoints-5.html"><small>← Previous check</small>A completed run, continued</a><a class="next" href="check-checkpoints-7.html"><small>Next check →</small>A different configuration is refused</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 
 <footer class="site-footer">
 	<div class="wrap">

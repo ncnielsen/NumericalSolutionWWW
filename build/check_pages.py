@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One page per verification check, and lists of them: verification/check-ID.html, area-KEY[-KIND].html and list-KIND[-VERDICT].html.
 
-Run by deploy.sh after build.py: reads the pages of verification/ just built and data/verification.json (which area a check belongs to), and
-invents nothing: every sentence on a check's page stands on its area's page. Its style is in assets/site.css (.cp)."""
+Run by deploy.sh after build.py: reads the pages of verification/ just built, data/verification.json (which area a check belongs to), and the texts written for
+the check pages: data/check_explanations.json (every check must have one) and data/check_depth.json (comparisons with papers). Its style is in assets/site.css (.cp)."""
 import html
 import json
 import re
@@ -27,6 +27,21 @@ def text(x):
 
 esc = html.escape
 
+
+def plain(x):
+    """Escaped text; a number and its % stay on one line."""
+    return esc(x).replace(" %", "\u00a0%")
+
+
+def formula(x):
+    """Escaped text with x^(y) and x^P raised and ω_I lowered."""
+    x = re.sub(r"\^\(([^()]*)\)|\^(\w)", lambda m: f"<sup>{m[1] or m[2]}</sup>", plain(x))
+    return re.sub(r"(?<=ω)_([IR])", r"<sub>\1</sub>", x)
+
+
+EXPLAIN = json.loads((LIVE / "data/check_explanations.json").read_text())
+DEPTH = {k: v for k, v in json.loads((LIVE / "data/check_depth.json").read_text()).items() if not k.startswith("_")}
+SOURCES = "https://github.com/ncnielsen/roemer/blob/64405277d6fbb6724c2a39dd4225f6c68c168efe/"      # the version of the files the texts were checked against
 DATA = json.loads((LIVE / "data/verification.json").read_text())
 AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)
 NAMES = {r["key"]: text(r["piece"]) for r in DATA["physics"]}
@@ -149,13 +164,26 @@ class Site:
         reg = c["register"]
         if reg:
             b += f'<p class="lead">{self.fix(reg[0][5])}</p>'
-        b += '<h2>What it had to meet</h2><ul class="marks">'
+        e, d = EXPLAIN["checks"][c["id"]], DEPTH.get(c["id"])
+        b += f'<h2>The problem</h2><p class="tell">{plain(e["problem"])}</p>'
+        if e["terms"]:
+            b += '<h2>What the words and symbols mean</h2><dl class="words">' + "".join(f'<div><dt>{esc(EXPLAIN["words"][w][0])}</dt><dd>{plain(EXPLAIN["words"][w][1])}</dd></div>' for w in e["terms"]) + "</dl>"
+        if d:
+            if d["equations"]:
+                b += '<h2>In formulas</h2><dl class="formulas">' + "".join(f"<div><dt>{formula(f)}</dt><dd>{formula(t)}</dd></div>" for f, t in d["equations"]) + "</dl>"
+            b += '<h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row">{esc(p)}</th><td>{formula(v)}</td><td>{formula(t)}</td></tr>' for p, v, t in d["setup"]) + "</tbody></table></div>"
+            b += f'<h2>How the numbers are made</h2><p class="tell">{formula(d["how"])}</p>'
+        b += f'<h2>What it had to meet</h2><p class="tell">{plain(e["criteria"])}</p><ul class="marks">'
         if listed := CRITERIA.get(c["id"]):      # written one by one in the data; else read out of the row's text
             assert all(m["verdict"] in ("met", "missed", "open") for m in listed["list"]), c["id"]
             b += "".join(f'<li class="{m["verdict"]}">{self.fix(m["criterion"])}<span class="got">Roemer: {self.fix(m["ours"])}</span></li>' for m in listed["list"]) + "</ul>"
             b += f'<p class="small">{self.fix(listed.get("note", ""))} <a href="{listed["source"]}">The criteria as they were committed</a></p>'
         else:
             b += "".join(f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
+        why = {"pass": "Why it passed", "fail": "Why it failed", "progress": "Why it is still in progress"}[c["verdict"][0]]
+        b += f'<h2>{why}</h2><p class="tell">{plain(e["why"])}</p>'
+        if d:
+            b += "<h2>The full story</h2>" + "".join(f'<p class="tell">{formula(p)}</p>' for p in d["story"]) + f'<h2>What this does not show</h2><p class="tell">{plain(d["limits"])}</p>'
         for r in reg:
             b += f'<dl class="facts"><div><dt>Compared</dt><dd>{self.fix(re.sub("</?a[^>]*>", "", r[1]))}</dd></div><div><dt>With</dt><dd>{self.fix(r[0])}</dd></div><div><dt>Criteria set</dt><dd>{self.fix(r[3])}</dd></div><div><dt>How judged</dt><dd>{self.fix(r[4])}</dd></div></dl>'
         b += f'<h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>{self.fix(c["ours"])}</p></section><section><h3>{"Published" if c["kind"] == "paper" else "Expected"}</h3><p>{self.fix(c["expected"])}</p></section></div>'
@@ -164,6 +192,8 @@ class Site:
             tables = re.findall(r'(?s)<table class="data">.*?</table>', part)
             url = ("https://numericalsolution.com/verification/" if self.preview else "") + f'{c["page"]}.html#{sec}'
             b += (f"<h2>The numbers: {esc(title[0].lower() + title[1:])}</h2>" if tables else "<h2>More</h2>") + "".join(f'<div class="table-responsive">{self.fix(t)}</div>' for t in tables) + f'<p><a href="{url}">The full account: {esc(title)}</a></p>'
+        if d:
+            b += '<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{SOURCES}{p}">{esc(t)}</a></li>' for t, p in d["sources"]) + "</ul>"
         prev, nxt = (group[k - 1] if k else None), (group[k + 1] if k + 1 < len(group) else None)
         b += '<nav class="pager" aria-label="Checks of this list">'
         b += f'<a class="prev" href="{self.link("check-" + prev["id"])}"><small>← Previous check</small>{esc(prev["title"])}</a>' if prev else "<span></span>"
@@ -230,6 +260,13 @@ def main():
             assert want == got, f"{name}, {k}: the site says {want}, found {got}"
     print(f"{len(checks)} checks; every count equals the live overview's")
     assert set(checks) == set(AREA_OF), sorted(set(checks) ^ set(AREA_OF))
+    told = EXPLAIN["checks"]
+    if missing := sorted(set(checks) - set(told)):
+        raise SystemExit(f"no explanation in data/check_explanations.json for: {', '.join(missing)}")
+    if stray := sorted((set(told) | set(DEPTH)) - set(checks)):
+        raise SystemExit(f"data/check_explanations.json or check_depth.json explain checks that do not exist: {', '.join(stray)}")
+    if unknown := sorted({w for e in told.values() for w in e["terms"]} - set(EXPLAIN["words"])):
+        raise SystemExit(f"words without a meaning in data/check_explanations.json: {', '.join(unknown)}")
     s = Site(False)
     s.build()
     del s.pages["overview"]      # verification.html is made by build.py
