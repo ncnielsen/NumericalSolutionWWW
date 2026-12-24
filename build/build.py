@@ -658,6 +658,8 @@ def counts_box(n):
 
 # what a check is compared with (data/verification.json "kind"), in the order in which the three counts are shown
 KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions and convergence", "self": "Regression tests"}
+# the same kinds as rows of the status table, under the heading "Compared with"
+COMPARED_WITH = {"paper": "Published results", "exact": "Exact solutions and convergence", "self": "Roemer&rsquo;s own results (regression tests)"}
 
 
 def verification_items():
@@ -692,11 +694,11 @@ def verification_status(facts):
     c = kind_counts()
     share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""
     icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
-    rows = "".join(f'<tr><th scope="row">{KIND[k]}</th>' + f'<td class="num">{n["rows"]}</td>' + "".join(f'<td class="num">{n[x]}{share(n[x], n["rows"])}</td>' for x in ("pass", "fail", "untested")) + "</tr>\n"
+    rows = "".join(f'<tr><th scope="row">{COMPARED_WITH[k]}</th>' + f'<td class="num">{n["rows"]}</td>' + "".join(f'<td class="num">{n[x]}{share(n[x], n["rows"])}</td>' for x in ("pass", "fail", "untested")) + "</tr>\n"
                    for k, n in c.items())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
             f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
-            '<thead><tr><th scope="col">Kind of check</th><th scope="col" class="num">All</th>'
+            '<thead><tr><th scope="col">Compared with</th><th scope="col" class="num">All</th>'
             + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "Not judged yet")
             + '</tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n')
 
