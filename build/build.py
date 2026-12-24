@@ -542,12 +542,12 @@ def since_cell(since, facts):
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
 VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
            "not tested": ("todo", "Not tested", "not tested"), "superseded": ("tested", "Superseded criterion", "superseded criteria"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
-           "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way")}
+           "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "Under way", "under way"), "not judged": ("todo", "Not judged yet", "not judged yet")}
 
 
-# every verdict counts as passed, failed or not tested (the overview and the summaries have no other bucket)
+# every verdict counts as passed, failed or not judged yet (the overview and the summaries have no other bucket)
 BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "superseded": None, "experimental": "fail",
-          "not tested": "untested", "under way": "untested"}
+          "not tested": "untested", "under way": "untested", "not judged": "untested"}
 
 
 def buckets(items):
@@ -560,9 +560,9 @@ def buckets(items):
 
 
 def verdict_summary(items):
-    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not tested'."""
+    """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 not judged yet'."""
     n = buckets(items)
-    parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} not tested"] if n["untested"] else [])
+    parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} not judged yet"] if n["untested"] else [])
     return f'<p class="verdicts"><strong>{n["pass"] + n["fail"] + n["untested"]} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
 
 
@@ -629,9 +629,9 @@ def area_status(n):
 
 
 def counts_line(n):
-    """'9 checks: 7 passed, 1 failed, 1 not tested' from buckets()."""
+    """'9 checks: 7 passed, 1 failed, 1 not judged yet' from buckets()."""
     t = n["pass"] + n["fail"] + n["untested"]
-    return f'{t} {"check" if t == 1 else "checks"}: {n["pass"]} passed, {n["fail"]} failed, {n["untested"]} not tested'
+    return f'{t} {"check" if t == 1 else "checks"}: {n["pass"]} passed, {n["fail"]} failed, {n["untested"]} not judged yet'
 
 
 def planned_when(s):
@@ -642,12 +642,12 @@ def planned_when(s):
 
 
 def counts_box(n):
-    """The status cell's counts, one per row: checks, passed (green tick), failed (red cross), not tested (hourglass)."""
+    """The status cell's counts, one per row: checks, passed (green tick), failed (red cross), not judged yet (hourglass)."""
     return ('<ul class="checkcounts">'
             f'<li><span class="cc-label">Checks</span><span class="cc-n">{n["pass"] + n["fail"] + n["untested"]}</span></li>'
             f'<li class="cc-pass"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#10004;</span> Passed</span><span class="cc-n">{n["pass"]}</span></li>'
             f'<li class="cc-fail"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#10008;</span> Failed</span><span class="cc-n">{n["fail"]}</span></li>'
-            f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not tested</span><span class="cc-n">{n["untested"]}</span></li>'
+            f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not judged yet</span><span class="cc-n">{n["untested"]}</span></li>'
             '</ul>')
 
 # what a check is compared with (data/verification.json "kind"), in the order in which the three counts are shown
@@ -685,8 +685,9 @@ def verification_status(facts):
     """Overview, Roemer verification status: the three counts of kind_counts() as a table, never added up to one share."""
     released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
     c = kind_counts()
+    share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""
     icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
-    rows = "".join(f'<tr><th scope="row">{KIND[k]}</th>' + "".join(f'<td class="num"><strong>{n[x]}</strong></td>' for x in ("rows", "pass", "fail", "untested", "superseded")) + "</tr>\n"
+    rows = "".join(f'<tr><th scope="row">{KIND[k]}</th>' + f'<td class="num">{n["rows"]}</td>' + "".join(f'<td class="num">{n[x]}{share(n[x], n["rows"])}</td>' for x in ("pass", "fail", "untested", "superseded")) + "</tr>\n"
                    for k, n in c.items())
     rows_all, sup = sum(n["rows"] for n in c.values()), sum(n["superseded"] for n in c.values())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
@@ -728,7 +729,7 @@ def verification_overview(facts):
     def details(href):
         return f'<a href="{href}">Details&nbsp;&rarr;</a>'
     body, tot = "", {"pass": 0, "fail": 0, "untested": 0}
-    partial = "<br><small>some checks passed; others failed or are not tested yet</small>"
+    partial = "<br><small>some checks passed; others failed or are not judged yet</small>"
     for r in rows_data:
         n = buckets([it for it in items if it["piece"] == r["key"]])
         assert n["pass"] + n["fail"] + n["untested"], f'physics {r["key"]}: no items'
@@ -747,7 +748,7 @@ def verification_overview(facts):
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:170px">Physics</th><th style="width:220px">Paper(s)</th>'
             '<th style="width:150px">Status</th><th>Comment</th><th style="width:90px">Details</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
             '<p class="small">Each check counts once: '
-            'an experimental part that misses its mark counts as failed; a check under way counts as not tested. '
+            'an experimental part that misses its mark counts as failed; a check under way counts as not judged yet. '
             'A criterion replaced by a new one on record is not counted; the replaced criterion and its result stay on the area&rsquo;s page.</p>')
 
 
