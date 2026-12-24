@@ -1227,7 +1227,7 @@ def render(name, prefix, facts):
         rows += (f'<tr><td>The guide</td><td></td><td></td><td></td><td class="r">{f(t["guide"])}</td></tr>\n'
                  f'<tr><th>Total</th><th class="r">{f(t["tests"])}</th><th class="r">{f(t["source"])}</th><th class="r">{f(t["test_lines"])}</th><th class="r">{f(t["docs"])}</th></tr>\n')
         per100 = round(100 * t["test_lines"] / t["source"])
-        return (f'<p>Release {st["tag"][1:]}: {f(t["tests"])} test cases, and for every 100 lines of program code there are {per100} lines of test code.</p>\n'
+        return (f'<p>Release {st["tag"][1:]}: {f(t["tests"])} test cases in the crates below, and for every 100 lines of program code there are {per100} lines of test code.</p>\n'
                 '<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th>'
                 '<th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n'
                 '<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): test cases are the <code>#[test]</code> functions; '

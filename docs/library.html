@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 5 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 5 of 28</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
@@ -69,7 +69,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
     Ok(())
 }</code></pre>
 <h2 id="the-crates"><a class="header" href="#the-crates">The crates</a></h2>
-<p>The software is six crates. Most programs need only the core, or <code>roemer</code>, which re-exports it:</p>
+<p>The software is four crates. Most programs need only the core, or <code>roemer</code>, which re-exports it:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -228,10 +228,7 @@ that returns Ψ₄ on any sphere listed by <code>spheres()</code>. The GPU evolv
 with RAM expansion on the processor.</li>
 <li><strong><code>checkpoint_state</code></strong> and <strong><code>restore</code></strong> make your observer resumable.</li>
 </ul>
-<p>Two are built in:</p>
-<ul>
-<li><code>ConstraintNorms</code>: the Hamiltonian and momentum constraints.</li>
-</ul>
+<p>One is built in: <code>ConstraintNorms</code>, the Hamiltonian and momentum constraints.</p>
 <h2 id="checkpoints"><a class="header" href="#checkpoints">Checkpoints</a></h2>
 <p>Long runs get interrupted, so it’s worth turning checkpoints on. A checkpoint lets a run resume where it
 stopped:</p>

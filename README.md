@@ -40,5 +40,5 @@ leaves the section out. `studies/` holds only redirect stubs for the old address
 TESTS=1 ./deploy.sh      # also recount the tests (slow)
 ```
 
-The code repository is expected next to this one (`../tensor`). Old addresses (`goal.html`,
-`programme.html`, …) are redirect stubs; leave them.
+The code repository is expected next to this one (`../tensor`). Old addresses (`programme.html`,
+`studies.html`, …) are redirect stubs; leave them.

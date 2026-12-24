@@ -125,6 +125,7 @@
 <ul>
 <li><strong>CPU compute.</strong> Includes the linear code for weak waves.</li>
 <li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: On a Radeon RX 9070 XT, December 2026. Same results as the processor.</li>
+<li><strong>Hardware acceleration with RAM expansion.</strong> In the library, not in run files.</li>
 <li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
 <li><strong>Domain decomposition.</strong> Works in tests that emulate several cards, on a development branch.</li>
 </ul>
@@ -243,6 +244,7 @@
 <summary><span class="scale-name">Initial data</span><span class="scale-line"><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> <span><span class="scale-level">CPU compute (in part)</span><span class="scale-level">Hardware acceleration (in part)</span><span class="scale-level">Distributed cluster</span></span></span><span class="scale-line"><span class="pill todo"><span aria-hidden="true">&ndash;</span> Not useful</span> <span><span class="scale-level">Hardware acceleration with RAM expansion</span><span class="scale-level">Domain decomposition</span></span></span><span class="scale-more">Notes</span></summary>
 <ul>
 <li><strong>CPU compute.</strong> From 0.14 on, the general solver (XCTS) also gives the same bits on any number of threads.</li>
+<li><strong>Hardware acceleration.</strong> NVIDIA: For electromagnetic initial data, in the library. Other data are solved on the processor, once per run. AMD: On a Radeon RX 9070 XT, December 2026. For electromagnetic initial data, in the library. Other data are solved on the processor, once per run.</li>
 <li><strong>Hardware acceleration with RAM expansion.</strong> The solve happens in the computer's memory.</li>
 <li><strong>Distributed cluster.</strong> Solved as part of each run.</li>
 <li><strong>Domain decomposition.</strong> Solved once per run, in seconds to minutes.</li>

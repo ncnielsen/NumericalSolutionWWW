@@ -32,70 +32,22 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 4 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 4 of 28</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-time-series-namecsv-and-lin_namecsv">The time series: &lt;name&gt;.csv and lin_&lt;name&gt;.csv</a></li><li><a href="#summarycsv">summary.csv</a></li><li><a href="#ffi_summarycsv">ffi_summary.csv</a></li><li><a href="#nametoml-and-nameprovenancetxt">&lt;name&gt;.toml and &lt;name&gt;.provenance.txt</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
-measured, the summaries of radiated energy and angular momentum, and a record of exactly what ran. This
-chapter says what each file and column means, so you can turn the numbers into results.</p>
-<h2 id="the-time-series-namecsv-and-lin_namecsv"><a class="header" href="#the-time-series-namecsv-and-lin_namecsv">The time series: <code>&lt;name&gt;.csv</code> and <code>lin_&lt;name&gt;.csv</code></a></h2>
-<p>There’s one row per sample (every <code>sample_every</code> steps). The linear partner’s file has the same
-columns; for it, the geometry is the Z4c image of the linearised metric.</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Column</th><th>Meaning</th></tr>
-</thead>
-<tbody>
-<tr><td><code>t</code></td><td>Time</td></tr>
-<tr><td><code>adm_mass</code>, <code>adm_jz</code></td><td>ADM mass and angular momentum about z, on the ADM sphere</td></tr>
-<tr><td><code>theta_rms</code></td><td>RMS of the Z4c constraint variable Θ inside the ADM sphere</td></tr>
-<tr><td><code>alpha_min</code></td><td>Smallest lapse on the grid (1 = flat; small values mean strong gravity)</td></tr>
-<tr><td><code>em_energy</code></td><td>Electromagnetic energy inside the ADM sphere, (1/8π)∫(E² + B²)</td></tr>
-<tr><td><code>jz_r&lt;r&gt;</code></td><td>Angular momentum about z on the inner sphere r (ADM form, flat measure)</td></tr>
-<tr><td><code>P_R&lt;R&gt;</code>, <code>T_R&lt;R&gt;</code></td><td>Radiated power dE/dt and torque dJ_z/dt on extraction sphere R</td></tr>
-<tr><td><code>Pcap_R&lt;R&gt;</code>, <code>Tcap_R&lt;R&gt;</code></td><td>The same over the polar caps only</td></tr>
-<tr><td><code>lz_r&lt;r&gt;</code></td><td>The light’s own angular momentum inside r (inner spheres, then the ADM sphere)</td></tr>
-<tr><td><code>S_r&lt;r&gt;</code></td><td>Difference of the two, S = J_z − L_z</td></tr>
-<tr><td><code>jk_r&lt;r&gt;</code></td><td>(<code>komar = true</code>) Komar angular momentum, with the curved normal and area</td></tr>
-<tr><td><code>SK_r&lt;r&gt;</code></td><td>(<code>komar</code>) The same difference with the Komar integral, J_K − L_z</td></tr>
-<tr><td><code>SV_r&lt;r&gt;</code></td><td>(<code>komar</code>) Killing-defect term of the Komar integral: a volume integral, zero in axisymmetry</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>The last three are linked by the identity J_K = L_z + S_V + (constraint residual), so S_K − S_V is
-the constraint residual plus quadrature effects.</p>
-<h2 id="summarycsv"><a class="header" href="#summarycsv"><code>summary.csv</code></a></h2>
-<p>This is the short version of a run: one line per run and extraction radius.</p>
-<pre><code>name, n, h, amplitude, M_ctt, radius, E_rad, J_rad, E_caps, J_caps, seconds
-</code></pre>
-<ul>
-<li><code>M_ctt</code>: the ADM mass of the initial data.</li>
-<li><code>E_rad</code>, <code>J_rad</code>: radiated energy and angular momentum (time-domain integration of Ψ₄; at one radius
-<a href="validation.html#psi4-finite-radius">too large</a>).</li>
-<li><code>E_caps</code>, <code>J_caps</code>: the same over the polar caps only.</li>
-<li><code>seconds</code>: wall time.</li>
-</ul>
-<h2 id="ffi_summarycsv"><a class="header" href="#ffi_summarycsv"><code>ffi_summary.csv</code></a></h2>
-<p>This file gives the radiated energy and angular momentum from fixed-frequency integration of the stored Ψ₄
-series, which is more robust against slow drifts than the time-domain sums. It has one line per run,
-cut-off frequency ω₀ and radius:</p>
-<pre><code>name, omega0, radius, E_ffi, J_ffi, E_caps_ffi, J_caps_ffi
-</code></pre>
-<h2 id="nametoml-and-nameprovenancetxt"><a class="header" href="#nametoml-and-nameprovenancetxt"><code>&lt;name&gt;.toml</code> and <code>&lt;name&gt;.provenance.txt</code></a></h2>
-<p>These two files let you tell, long afterwards, exactly what produced a result.</p>
-<ul>
-<li><code>&lt;name&gt;.provenance.txt</code> records the program version, the git commit it was built from
-(<code>-modified</code> if the source had uncommitted changes) and the run file.
-The HDF5 outputs of format-3 (and format-2) runs keep the same in their attributes <code>version</code> and <code>git_commit</code>. A program built
+measured, checkpoints, fields for pictures, and a record of exactly what ran. This
+chapter says what they hold, so you can turn the numbers into results.</p>
+<h2 id="what-exactly-ran"><a class="header" href="#what-exactly-ran">What exactly ran</a></h2>
+<p>The HDF5 file records it in its attributes: <code>run_file</code> is the run file as read, <code>version</code> the program’s version and <code>git_commit</code> the commit it was
+built from (<code>-modified</code> if the source had uncommitted changes). A program built
 from a copy without git (a rented machine) does not know its commit: build it with <code>ROEMER_GIT_COMMIT=&lt;commit&gt;</code>
-set, else <code>git_commit</code> is “unknown” and <code>roemer run</code> warns when the run starts.</li>
-</ul>
+set, else <code>git_commit</code> is “unknown” and <code>roemer run</code> warns when the run starts.</p>
 <p>Every file is written atomically: it is complete or absent, never half-written, so a run that’s interrupted
 never leaves you a truncated file.</p>
 <h2 id="checkpointsnameckpt-after-the-end"><a class="header" href="#checkpointsnameckpt-after-the-end"><code>checkpoints/&lt;name&gt;.ckpt</code> after the end</a></h2>

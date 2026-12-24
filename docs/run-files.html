@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 3 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 3 of 28</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#grid">[grid]</a></li><li><a href="#gauge">[gauge]</a></li><li><a href="#observe">[observe]</a></li><li><a href="#run">[run]</a></li><li><a href="#run-files-without-a-format-line">Run files without a format line</a></li><li><a href="#format-3">Format 3</a></li><li><a href="#from-format-2">From format 2</a></li><li><a href="#format-versions">Format versions</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#format-3">Format 3</a></li><li><a href="#from-format-2">From format 2</a></li><li><a href="#format-versions">Format versions</a></li></ol></aside>
 		<div class="content prose guide">
 <p>This is the chapter you’ll keep coming back to. A run file is a short TOML file that tells <code>roemer</code> what to
 set up, how to evolve it and what to measure. This chapter lists the keys it can contain, with their defaults.</p>
@@ -46,80 +46,10 @@ set up, how to evolve it and what to measure. This chapter lists the keys it can
 <p><strong>Formats.</strong> Format 3 describes any evolution the software can do (grids and refinement
 levels, black holes, neutron stars, observers, one HDF5 output file); see <a href="#format-3">Format 3</a>
 below. If you’re starting something new, that’s the one you want. Format-2 files are read too, and
-<code>roemer upgrade</code> rewrites them in format 3 (<a href="#from-format-2">From format 2</a>). Format 1 is <strong>frozen</strong>: it keeps working for reproducing the
-research project, but gets no new features; new runs use format 3. See <a href="#format-versions">Format versions</a>.</p>
+<code>roemer upgrade</code> rewrites them in format 3 (<a href="#from-format-2">From format 2</a>). Files of formats 0 and 1
+belong to older versions and are not read any more. See <a href="#format-versions">Format versions</a>.</p>
 </blockquote>
-<p>A format 1 run file is TOML with <code>format = 1</code> and five sections. Units: G = c = 1, so lengths and
-times are in the same unit L (for example, L = 1 m). The defaults are the baseline protocol of
-the research project, so a file only needs to say what differs from it.</p>
-<h2 id="grid"><a class="header" href="#grid"><code>[grid]</code></a></h2>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
-</thead>
-<tbody>
-<tr><td><code>h</code></td><td>wavelength/10</td><td>Target grid spacing; the actual spacing makes the point count odd</td></tr>
-<tr><td><code>half</code></td><td>11.0</td><td>Half-width of the cubic box</td></tr>
-<tr><td><code>t_end</code></td><td>24.0</td><td>End time</td></tr>
-<tr><td><code>eps_ko</code></td><td>0.05</td><td>Kreiss–Oliger dissipation strength</td></tr>
-<tr><td><code>radpower</code></td><td>4.0</td><td>Fall-off power of the NewRad boundary correction; <code>"none"</code> for plain Sommerfeld</td></tr>
-<tr><td><code>sample_every</code></td><td>4</td><td>Full-state measurements every k steps (and on the last)</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>The time step is dt = h/4.</p>
-<h2 id="gauge"><a class="header" href="#gauge"><code>[gauge]</code></a></h2>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
-</thead>
-<tbody>
-<tr><td><code>lapse</code></td><td><code>"1+log"</code></td><td><code>"1+log"</code>, <code>"harmonic"</code> or <code>"frozen"</code></td></tr>
-<tr><td><code>shift</code></td><td><code>"gamma-driver"</code></td><td><code>"gamma-driver"</code> or <code>"frozen"</code></td></tr>
-<tr><td><code>kappa1</code>, <code>kappa2</code></td><td>0.02, 0.0</td><td>Z4c constraint damping</td></tr>
-<tr><td><code>eta</code></td><td>2.0</td><td>Gamma-driver damping; η times the coarsest time step (courant × spacing) must be at most 2, or the damping itself grows on the coarsest level: large grids need a smaller η (the run file is refused otherwise)</td></tr>
-</tbody>
-</table></div>
-</div>
-<h2 id="observe"><a class="header" href="#observe"><code>[observe]</code></a></h2>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
-</thead>
-<tbody>
-<tr><td><code>radii</code></td><td>[8.0, 9.0]</td><td>Gravitational-wave extraction spheres</td></tr>
-<tr><td><code>n_theta</code></td><td>12</td><td>Gauss–Legendre nodes in θ on each sphere (2·n_theta in φ)</td></tr>
-<tr><td><code>cap_cos</code></td><td>0.5</td><td>Polar caps: |cos θ| &gt; cap_cos (the pulses never cross them)</td></tr>
-<tr><td><code>adm_radius</code></td><td>9.5</td><td>Sphere for the ADM integrals and the volume measures</td></tr>
-<tr><td><code>inner_radii</code></td><td>[1.0, 2.0]</td><td>Small spheres for the angular-momentum integrals</td></tr>
-<tr><td><code>komar</code></td><td>false</td><td>Also record the Komar angular momentum and its Killing-defect term</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>All radii must lie at least 1 inside the box.</p>
-<h2 id="run"><a class="header" href="#run"><code>[run]</code></a></h2>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
-</thead>
-<tbody>
-<tr><td><code>codes</code></td><td><code>["nonlinear"]</code></td><td><code>"nonlinear"</code> and/or <code>"linear"</code></td></tr>
-<tr><td><code>gpu</code></td><td>false</td><td>Evolve on the GPU</td></tr>
-<tr><td><code>integrator</code></td><td><code>"rk4"</code></td><td><code>"rk4"</code> or <code>"lsrk"</code> (low-storage, GPU only)</td></tr>
-<tr><td><code>out_of_core</code></td><td>off</td><td>RAM expansion: <code>"auto"</code> or a number of x-planes per slab (GPU + lsrk)</td></tr>
-<tr><td><code>checkpoint_minutes</code></td><td>15.0</td><td>Interval between checkpoints</td></tr>
-</tbody>
-</table></div>
-</div>
-<h2 id="run-files-without-a-format-line"><a class="header" href="#run-files-without-a-format-line">Run files without a <code>format</code> line</a></h2>
-<p>Version 0.9.1 of the program
-converts them to format 1 without loss; install it in a folder of its own, beside the current one:</p>
-<pre><code class="language-sh">roemer-0.9/bin/roemer convert old.run      # writes old.toml
-</code></pre>
+<p>Units: G = c = 1, so lengths and times are in the same unit L (for example, L = 1 m).</p>
 <h2 id="format-3"><a class="header" href="#format-3">Format 3</a></h2>
 <p>Format 3 is the general format, and the one to use for anything new. Here’s a complete example, a single black hole on three nested levels with a horizon finder,
 with the main options noted in comments:</p>
@@ -704,11 +634,15 @@ policy for changes:</p>
 <ul>
 <li><strong>Files of a general format keep working.</strong> When a new format N appears, the release ships an upgrade step from N − 1
 to N, applied in memory when a file is read (<a href="#from-format-2">format 2 → 3</a>).</li>
+<li><strong><code>roemer upgrade</code></strong> rewrites a file in the newest format, so it can be edited there.
+In a format-3 file it rewrites the keys that have been renamed; the reader refuses such a key and names the new one.
+<code>roemer convert</code> is for extensions that convert files of their own.</li>
 <li><strong>The repository moves first.</strong> A release that introduces format N converts the repository’s own run files,
 and a test checks that every run file in the repository is in the current format and parses with the current
 reader.</li>
 <li><strong>Results are not rewritten.</strong> The copy of a run file stored with its results records what actually ran and
 stays in the format it was run with.</li>
+<li><strong>Formats 0 and 1</strong> belong to older versions and are not read any more.</li>
 </ul>
 		</div>
 	</div>

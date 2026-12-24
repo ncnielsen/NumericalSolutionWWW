@@ -12,10 +12,16 @@
   "text": "Our own automatic adjoint differentiation (AAD) library is built: numbers that record their operations, so derivatives come out exactly."
  },
  {
+  "date": "2025-12",
+  "when": "December 2025 &mdash; the programme takes shape.",
+  "kind": "programme",
+  "text": "The website is reorganised around the projects: differentiation on tensors, solvers for partial differential equations, tensor calculus and a compute platform on ordinary hardware."
+ },
+ {
   "date": "2026-03",
   "when": "March 2026 &mdash; first prototype.",
   "kind": "programme",
-  "text": "The article is published here. The first prototype is built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver and an ADM grid stepper. Retired in favour of a clean rewrite."
+  "text": "The first prototype is built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, and an ADM grid stepper. Retired in favour of a clean rewrite."
  },
  {
   "date": "2026-04",
@@ -33,13 +39,13 @@
   "date": "2026-12-01",
   "when": "December 2026 &mdash; new plan.",
   "kind": "programme",
-  "text": "The first plan was evaluated and replaced by the research plan on this site. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Work then began on the Z4c equations for the nonlinear phase. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5, the full code learned to measure gravitational radiation (&Psi;<sub>4</sub>), and the cross-check X1 showed that at weak fields it reproduces the linear code."
+  "text": "The first plan was evaluated and replaced by a new one. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Work then began on the Z4c equations for the nonlinear phase. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5, the full code learned to measure gravitational radiation (&Psi;<sub>4</sub>), and the cross-check X1 showed that at weak fields it reproduces the linear code."
  },
  {
   "date": "2026-12-07a",
   "when": "7 December 2026 &mdash; a second machine.",
   "kind": "programme",
-  "text": "A desktop PC with a 16-core processor and an RTX 4090 graphics card now takes runs as well. On its processor alone it is about 12 times faster than the development laptop, with computationally equivalent results (identical to the last bit). The graphics card is the target of the next big step, porting the code to the GPU before the full scans."
+  "text": "A desktop PC with a 16-core processor and an RTX 4090 graphics card now takes runs as well. On its processor alone it is about 12 times faster than the development laptop, with computationally equivalent results (identical to the last bit). The graphics card is the target of the next big step, porting the code to the GPU."
  },
  {
   "date": "2026-12-07b",
@@ -48,22 +54,16 @@
   "text": "The first module runs on the RTX 4090. On a simple wave equation using the same numerical building blocks as the full code, the graphics card gives results computationally equivalent to the processor&rsquo;s (identical to the last bit), and takes 21 milliseconds per time step on a grid of 17 million points. The second module moves Einstein's equations themselves to the graphics card: the GPU is computationally equivalent to the processor (identical to the last bit) at every grid point, and computes them about ten times faster than the 32-thread processor on the same machine, before any tuning. The third module adds the light (the electromagnetic field and its pull on spacetime) and the outer boundary, again computationally equivalent. The fourth module completes the port of the evolution: on the real simulation grid (38 million numbers) the graphics card gives a result computationally equivalent to the processor&rsquo;s, and takes 0.1 seconds per time step instead of 3.7. The measurements (gravitational waves, mass) still run on the processor and now take most of the time; moving them to the graphics card is the next step. Done in the fifth module: the gravitational-wave measurement now also runs on the graphics card (again computationally equivalent), and a short test simulation that took 107 seconds takes 41. At full production size, a simulation that took 42 minutes on the 32-thread processor (and about five hours on the laptop) now takes six and a half minutes on the graphics card, with the same gravitational-wave results to every digit."
  },
  {
-  "date": "2026-12-09",
-  "when": "9 December 2026 &mdash; authorship.",
-  "kind": "programme",
-  "text": "The research plan now names its author and describes in full what the AI assistant contributed: see <a href=\"about.html#authorship\">who does the work</a>."
- },
- {
   "date": "2026-12-10",
   "when": "10 December 2026 &mdash; beyond the graphics card's memory.",
   "kind": "programme",
-  "text": "Equal turns need much larger simulation boxes than fit in the card's 24 GB. The simulation can now keep its state in the computer's 128 GB of main memory and stream it through the graphics card in slices, with uploads, computation and downloads overlapping. The results are computationally equivalent to those computed entirely on the card, including after pausing and resuming. It runs at a bit under three times the in-core time, which makes runs four times larger than before possible."
+  "text": "Some runs need much larger simulation boxes than fit in the card's 24 GB. The simulation can now keep its state in the computer's 128 GB of main memory and stream it through the graphics card in slices, with uploads, computation and downloads overlapping. The results are computationally equivalent to those computed entirely on the card, including after pausing and resuming. It runs at a bit under three times the in-core time, which makes runs four times larger than before possible."
  },
  {
   "date": "2026-12-11a",
   "when": "11 December 2026 &mdash; the code as installable software: release 0.1.0.",
   "kind": "programme",
-  "text": "The simulation code (today Roemer) is now published on crates.io, the Rust package registry, as five crates: numerical-relativity (the core), numerical-relativity-gpu, numerical-relativity-tensor and the program nr-run, installed with <code>cargo install nr-run</code>. Others can now plug in their own matter, for example a scalar field, through a small interface; it runs on the processor and, with a few CUDA functions, on the graphics card, and a built-in check confirms that both give the same numbers. A scalar field written this way reproduces the exact solution for a spherical wave. The experiments here were rebuilt on the same public interface and give results identical to the last digit. New along the way: a monitor of Einstein's constraint equations, run files in the standard TOML format, a choice of coordinate gauge, and a record with every result of exactly which code and settings produced it. The running experiments stay on the frozen earlier code until their series is complete. Still running: the three-grid resolution check, three equal turns, the strongest six-turn point, and 2 times the rate. Then the full code evolves them, measuring radiation on spheres around the source and the total mass and angular momentum. The linear code is rerun on exactly the same starting data for the comparison."
+  "text": "The simulation code (today Roemer) is now published on crates.io, the Rust package registry, as Rust crates, among them numerical-relativity (the core), numerical-relativity-gpu and the program nr-run, installed with <code>cargo install nr-run</code>. Others can now plug in their own matter, for example a scalar field, through a small interface; it runs on the processor and, with a few CUDA functions, on the graphics card, and a built-in check confirms that both give the same numbers. A scalar field written this way reproduces the exact solution for a spherical wave. New along the way: a monitor of Einstein's constraint equations, run files in the standard TOML format, a choice of coordinate gauge, and a record with every result of exactly which code and settings produced it."
  },
  {
   "date": "2026-12-11b",
@@ -165,7 +165,7 @@
   "when": "14 December 2026 &mdash; software.",
   "kind": "package",
   "headline": "14 December 2026, release 0.8.",
-  "summary": "<code>pip install numerical-relativity</code>. <a href=\"releases.html\">Release notes &rarr;</a>",
+  "summary": "Version 0.8 is on crates.io and the Python interface on PyPI: adaptive mesh refinement with tags set by users and matter models, initial data in the extended conformal thin-sandwich formulation for black holes and stars, a constraint solve on the GPU, and farm runs verified by duplicates. <code>pip install numerical-relativity</code>. <a href=\"releases.html\">Release notes &rarr;</a>",
   "text": "Version 0.8 released: adaptive refinement, XCTS initial data, the Python interface on PyPI."
  },
  {

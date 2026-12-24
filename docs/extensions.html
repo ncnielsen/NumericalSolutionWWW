@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 8 of 29</div>
+		<div class="kicker">User guide for 0.14.0, chapter 8 of 28</div>
 		<h1>Extending the software: extensions</h1>
 	</div>
 </section>
@@ -78,7 +78,7 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 <tr><th>Method</th><th>What it does</th></tr>
 </thead>
 <tbody>
-<tr><td><code>name()</code></td><td>a short name, the same as the cargo feature that enables it</td></tr>
+<tr><td><code>name()</code></td><td>a short name (for example <code>my_project</code>)</td></tr>
 <tr><td><code>about()</code></td><td>one line for <code>roemer extensions</code></td></tr>
 <tr><td><code>register(registry)</code></td><td>optional: add pieces of format-3 run files (<a href="#pieces-of-run-files-the-registry">the registry</a>)</td></tr>
 <tr><td><code>claims(text)</code></td><td>optional: whether the extension reads a whole run file with this text; asked only for files that are not format 3 or 2. Two extensions that claim the same file are an error</td></tr>
@@ -132,9 +132,7 @@ fn main() -&gt; std::process::ExitCode {
 }</code></pre>
 <p>It behaves exactly like <code>roemer</code> (<code>run</code>, <code>check</code>, <code>convert</code>, <code>testbed</code>, <code>waves</code>, <code>extensions</code>), with your run
 files added. Several extensions can be listed together.</p>
-<p>The repository’s own extensions are built into <code>roemer</code> behind cargo features instead:</p>
-<pre><code class="language-sh">roemer extensions                        # lists the extensions built in
-</code></pre>
+<p><code>roemer extensions</code> lists the extensions a program has. <code>roemer</code> itself has none.</p>
 <h2 id="why-compiled-in"><a class="header" href="#why-compiled-in">Why compiled in</a></h2>
 <p>You might wonder why extensions are compiled into the program rather than loaded from shared libraries at run
 time. The reason is that Rust has no stable binary interface, so a separately compiled extension would have to
@@ -142,15 +140,9 @@ match the program’s compiler and every dependency exactly, and loading it woul
 extension is checked by the compiler against the version of the software it is built with, costs nothing at run
 time, and keeps the guarantees of the rest of the code: GPU support and computationally equivalent results.</p>
 <h2 id="keeping-extensions-working"><a class="header" href="#keeping-extensions-working">Keeping extensions working</a></h2>
-<p>There’s a catch with compiled-in extensions: one that is off by default is not compiled by a default build, so a
-change in the software could break it unnoticed. Two tests prevent that for the repository’s extensions:</p>
-<ul>
-<li><code>roemer</code>’s test <code>extension_features</code> builds <code>roemer</code> with every extension feature listed in its <code>Cargo.toml</code>
-(<code>[package.metadata.roemer] extensions</code>), and checks that each is registered.</li>
-</ul>
-<p>Both run with <code>cargo test --workspace</code>. If you’re adding a new extension to the repository, it adds its feature to
-<code>roemer/Cargo.toml</code> (the feature, the <code>extensions</code> list) and one line in <code>builtin_extensions()</code>, and brings a test
-of its own.</p>
+<p>A change in the software can break an extension, and you want to hear of it from a test. Test the extension through
+<code>roemer</code>’s library: which files it claims, that every run file of your project checks, and that its runs work. If it
+prepares initial data ahead, test also that the results have the same bytes with and without that.</p>
 <h2 id="pieces-of-run-files-the-registry"><a class="header" href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></h2>
 <p>Often a research project needs only one new piece in otherwise ordinary runs: its own initial data, matter on the boxes, or a
 measurement. An extension adds such pieces to format-3 run files, which then check, run, checkpoint,
@@ -159,7 +151,7 @@ resume and branch like any other: there is one run loop, and the pieces plug int
 ones (the tables <code>[grid]</code>, <code>[gauge]</code>, …, the initial-data kinds <code>flat</code>, <code>punctures</code>, <code>tov</code>, …, the observers
 <code>constraints</code>, <code>horizon</code>, …) are entries in it too. An extension adds its own in <code>register</code>; a name that the
 software or another extension already registered stops the program at start with both owners named:</p>
-<pre><code class="language-text">roemer: extension clash: initial data kind 'light_pulse' is registered twice: by light and by clash
+<pre><code class="language-text">roemer: extension clash: initial data kind 'light_pulse' is registered twice: by pulses and by clash
 </code></pre>
 <p>Three kinds of entry:</p>
 <div class="table-wrapper">
@@ -294,9 +286,8 @@ its times:</p>
 </div>
 <p>A stop condition (a lapse below zero outside every horizon, a constraint over its limit) is an observer whose
 <code>stop_request</code> returns its reason; an error returned from <code>observe</code> instead fails the run, without a <code>result</code>.</p>
-<p>Its tests show the pattern
-for an extension of your own: the pieces’ checks, the observers against exact solutions, resume and GPU equal bit
-for bit.</p>
+<p>Test an extension’s pieces like this: the checks of their keys, the observers against exact solutions, and that a
+resumed run and a run on the GPU give computationally equivalent results.</p>
 <p>From your own Rust code, parse with the program’s registry and pass it to the runner:</p>
 <pre><code class="language-rust no_run">use numerical_relativity::run::registry::Registry;
 use numerical_relativity::run::runner::{run_with, RunOptions};
