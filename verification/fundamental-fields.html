@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Fundamental fields</h1>
-		<p class="lead">Stars made of a complex scalar or a vector (Proca) field, and an ultralight field growing round a spinning black hole. The equilibrium stars agree with the published ones within 0.2&nbsp;% but miss their mark, half a unit of the last printed digit, in two of ten numbers; superradiance passes narrowly at one configuration; the collision of two boson stars runs through the merger at half the published resolution, which is a step and not the published test.</p>
+		<p class="lead">Stars made of a complex scalar or a vector (Proca) field, and an ultralight field growing round a spinning black hole. The equilibrium stars agree with the published ones within 0.2&nbsp;% but miss their mark, half a unit of the last printed digit, in two of ten numbers; superradiance passes narrowly at one configuration; the collision of two boson stars runs through the merger at half the published resolution, which is a step and not the published test. The tests of the field equations against exact solutions pass.</p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -66,14 +66,14 @@
 <h2 id="tests">Tests and results</h2>
 <div class="callout"><strong>One check judged again on 23 December 2026.</strong> The equilibrium stars had been counted as passed without a tolerance written down. With a mark committed first (<a href="https://github.com/ncnielsen/roemer/commit/c13613f1"><code>c13613f1</code></a>) they fail; the mini boson star&rsquo;s mass and frequency shown here before, 0.39536 and 0.97072, were wrong and are corrected. The runs were made with the code of 23 December 2026 (<a href="https://github.com/ncnielsen/roemer/commit/7c270524"><code>7c270524</code></a>), a few hours older than release 0.14; the equations these checks use are the same in it. All <a href="https://github.com/ncnielsen/roemer/blob/45ebb6b9/verification/ten-checks/README.md">marks, runs and all numbers</a>.</div>
 <!-- gen:verification_area:fields -->
-<p class="verdicts"><strong>3 checks:</strong> 1 passed, 1 failed, 1 in progress.</p>
+<p class="verdicts"><strong>11 checks:</strong> 9 passed, 1 failed, 1 in progress.</p>
 <div class="table-responsive">
 <table class="data area-matrix">
 <thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
 <tbody>
-<tr><th scope="row"><strong>Boson and Proca stars</strong></th><td><a href="#fields-paper"><span class="cc-fail" role="img" aria-label="1 failed"><span class="cc-icon">&#10008;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td class="none">None yet</td><td class="none">None yet</td></tr>
-<tr><th scope="row"><strong>Two boson stars colliding</strong></th><td><a href="#fields-paper"><span class="cc-untested" role="img" aria-label="1 in progress"><span class="cc-icon">&#8987;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td class="none">None yet</td><td class="none">None yet</td></tr>
-<tr><th scope="row"><strong>Superradiance</strong></th><td><a href="#fields-paper"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td class="none">None yet</td><td class="none">None yet</td></tr>
+<tr><th scope="row"><strong>Boson and Proca stars</strong></th><td><a href="#fields-paper"><span class="cc-fail" role="img" aria-label="1 failed"><span class="cc-icon">&#10008;</span>&nbsp;1</span></a></td><td><a href="#fields-exact"><span class="cc-pass" role="img" aria-label="3 passed"><span class="cc-icon">&#10004;</span>&nbsp;3</span></a></td><td class="none">None yet</td><td><a href="#fields-self"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><strong>Two boson stars colliding</strong></th><td><a href="#fields-paper"><span class="cc-untested" role="img" aria-label="1 in progress"><span class="cc-icon">&#8987;</span>&nbsp;1</span></a></td><td><a href="#fields-exact"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td><a href="#fields-self"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><strong>Superradiance</strong></th><td><a href="#fields-paper"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td><a href="#fields-exact"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td><a href="#fields-self"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
 </tbody>
 </table>
 </div>
@@ -89,11 +89,31 @@
 </table>
 </div>
 <h3 id="fields-exact">Exact solutions</h3>
-<p>None yet: a gap we want to fill.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr id="fields-4"><td><strong>Star data satisfy Einstein&rsquo;s equations</strong></td><td>The constraint errors of boson stars, at rest and moving, fall at order 3.91, those of Proca stars at 3.95 to 3.97 (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/convergence_audit_2026-12-19.md">measured on 19 December 2026</a>).</td><td>Constraints zero (for Proca stars Gauss&rsquo;s law too), at order 4</td><td><span class="pill done">Passed</span><br><small>order above 3.5</small></td><td>0.10</td></tr>
+<tr id="fields-5"><td><strong>The field equations on an exact star</strong></td><td>On an exact star the field turns at the star&rsquo;s own frequency: order 3.81 (boson) and 3.96 (Proca). A plane wave of the field converges at 3.98 (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/convergence_audit_2026-12-19.md">measured on 19 December 2026</a>). A scalar field written by a user through the <code>Matter</code> trait reproduces the exact spherical wave.</td><td>The star&rsquo;s frequency; the exact waves; order 4</td><td><span class="pill done">Passed</span><br><small>order above 3.5; the user&rsquo;s field: above 3</small></td><td>0.10</td></tr>
+<tr id="fields-6"><td><strong>A star at rest stays at rest</strong></td><td>In three dimensions, with gravity evolved, a boson star and a Proca star keep their size and their charge. The tests ask for a small drift, not for an order of convergence.</td><td>No change</td><td><span class="pill done">Passed</span><br><small>boson star: amplitude within 3&nbsp;%, particle number within 0.3&nbsp;%; Proca star: charge within 0.5&nbsp;%, potential within 3&nbsp;%</small></td><td>0.10</td></tr>
+<tr id="fields-8"><td><strong>Total mass of a pair of stars</strong></td><td>The paper&rsquo;s corrected start data do not end in flat coordinates far away, which spoils the usual formula for the total mass. With the coordinates allowed for, the mass comes out right.</td><td>The known mass of the test data</td><td><span class="pill done">Passed</span><br><small>within 0.005; the plain formula&rsquo;s error below 2/R</small></td><td>0.14</td></tr>
+<tr id="fields-10"><td><strong>The vector field without a hole, and the hole&rsquo;s background</strong></td><td>A plane wave of the massive field on flat space converges at order 4. The background of the hole equals the exact one, and the frequency put into a known field is read back. The growth itself is not tested here.</td><td>The exact wave; the exact hole</td><td><span class="pill done">Passed</span><br><small>order 3.7 to 4.4; frequency to 10<sup>&minus;10</sup></small></td><td>0.12</td></tr>
+</tbody>
+</table>
+</div>
 <h3 id="fields-code">Other codes</h3>
 <p>None yet: a gap we want to fill.</p>
 <h3 id="fields-self">Roemer&rsquo;s own results (regression tests)</h3>
-<p>None yet: a gap we want to fill.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr id="fields-7"><td><strong>On the GPU</strong></td><td>Boson and Proca stars, single steps and whole runs on two levels: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
+<tr id="fields-9"><td><strong>On the GPU: two stars</strong></td><td>Two boson stars from the corrected start data, a few steps, straight and resumed: the total mass is computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.14</td></tr>
+<tr id="fields-11"><td><strong>On the GPU: superradiance</strong></td><td>The field round a hole of spin 0.7 cut out of the grid, on three boxes: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.12</td></tr>
+</tbody>
+</table>
+</div>
 
 <p>On what hardware these runs ran, how long they took and what they cost: <a href="../scalability/measurements/fundamental-fields.html">Measured performance: Fundamental fields</a>.</p>
 <!-- /gen:verification_area:fields -->

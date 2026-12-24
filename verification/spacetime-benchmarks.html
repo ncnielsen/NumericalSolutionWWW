@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Spacetime benchmarks</h1>
-		<p class="lead">The vacuum Einstein equations on the community&rsquo;s standard testbeds: gauge waves, linear waves and Gowdy spacetimes, each with an exact solution, run for 1000 crossing times with Z4c and with CCZ4 and compared with the published results. Two of the eight checks pass; six fail at least one of their marks.</p>
+		<p class="lead">The vacuum Einstein equations on the community&rsquo;s standard testbeds: gauge waves, linear waves and Gowdy spacetimes, each with an exact solution, run for 1000 crossing times with Z4c and with CCZ4 and compared with the published results. Two of these eight comparisons pass; six fail at least one of their criteria. Shorter tests against exact solutions pass.</p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -68,12 +68,12 @@
 <p>A check passes only if every one of its marks is met, in both formulations and in every gauge it was run in; a check that passes in one part and fails in another counts as failed and says both.</p>
 <div class="callout"><strong>Judged again on 23 December 2026.</strong> These eight checks had been counted as passed without a pass mark fixed beforehand. Marks were now committed first (<a href="https://github.com/ncnielsen/roemer/commit/c13613f1"><code>c13613f1</code></a>), before any result was opened: two pass, six fail. The marks were set by a judge that had not looked at our results, but earlier results of the code were already public. The runs were made with the code of 23 December 2026 (<a href="https://github.com/ncnielsen/roemer/commit/7c270524"><code>7c270524</code></a>), a few hours older than release 0.14; the equations these checks use are the same in it. The runs were made on the processor. All <a href="https://github.com/ncnielsen/roemer/blob/45ebb6b9/verification/ten-checks/README.md">marks, runs and all numbers</a>.</div>
 <!-- gen:verification_area:benchmarks -->
-<p class="verdicts"><strong>8 checks:</strong> 2 passed, 6 failed.</p>
+<p class="verdicts"><strong>13 checks:</strong> 7 passed, 6 failed.</p>
 <div class="table-responsive">
 <table class="data area-matrix">
 <thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
 <tbody>
-<tr><th scope="row"><strong>Spacetime: Z4c and CCZ4</strong></th><td><a href="#benchmarks-paper"><span class="cc-pass" role="img" aria-label="2 passed"><span class="cc-icon">&#10004;</span>&nbsp;2</span> <span class="cc-fail" role="img" aria-label="6 failed"><span class="cc-icon">&#10008;</span>&nbsp;6</span></a></td><td class="none">None yet</td><td class="none">None yet</td><td class="none">None yet</td></tr>
+<tr><th scope="row"><strong>Spacetime: Z4c and CCZ4</strong></th><td><a href="#benchmarks-paper"><span class="cc-pass" role="img" aria-label="2 passed"><span class="cc-icon">&#10004;</span>&nbsp;2</span> <span class="cc-fail" role="img" aria-label="6 failed"><span class="cc-icon">&#10008;</span>&nbsp;6</span></a></td><td><a href="#benchmarks-exact"><span class="cc-pass" role="img" aria-label="4 passed"><span class="cc-icon">&#10004;</span>&nbsp;4</span></a></td><td class="none">None yet</td><td><a href="#benchmarks-self"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
 </tbody>
 </table>
 </div>
@@ -94,11 +94,28 @@
 </table>
 </div>
 <h3 id="benchmarks-exact">Exact solutions</h3>
-<p>None yet: a gap we want to fill.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr id="benchmarks-9"><td><strong>Four formulations on exact spacetimes</strong></td><td>Gauge waves, plain and shifted, and the Gowdy universe, expanding and collapsing, for a short time in Z4c, CCZ4, Z4cc and BSSN: orders 3.94 to 3.99 (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/convergence_audit_2026-12-19.md">measured on 19 December 2026</a>). The linear wave converges until rounding error takes over.</td><td>The exact solutions, at order 4</td><td><span class="pill done">Passed</span><br><small>order at least 3.5; linear wave: above 2.8, or an error of at most 2&times;10<sup>&minus;14</sup></small></td><td>0.10</td></tr>
+<tr id="benchmarks-10"><td><strong>The equations, term by term</strong></td><td>The right-hand sides of Z4c and BSSN equal the ADM equations wherever the constraints hold. The Ricci tensor of the conformal metric equals that of the full metric, computed another way. Beside the tests: with BSSN the R1 binary&rsquo;s &Psi;<sub>4</sub> peak at r = 40 comes at t = 210.3 and 212.2 at two resolutions, moving towards the merger time found with Z4c; two are too few to show convergence, and this is not judged.</td><td>The ADM equations; the Ricci tensor from its definition</td><td><span class="pill done">Passed</span><br><small>equal to at most 10<sup>&minus;6</sup>, in the tests</small></td><td>0.1</td></tr>
+<tr id="benchmarks-11"><td><strong>Constraint damping in CCZ4 and Z4cc</strong></td><td>Small constraint errors on flat space die out at the rates that theory gives.</td><td>The rates of the damped Z4 system (<a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>)</td><td><span class="pill done">Passed</span><br><small>the rates to 10<sup>&minus;11</sup></small></td><td>0.2</td></tr>
+<tr id="benchmarks-12"><td><strong>The outer boundary lets waves out</strong></td><td>A spherical pulse leaves the box, and at most 1&nbsp;% of it is left behind. With a frozen boundary it comes back whole.</td><td>Nothing is left</td><td><span class="pill done">Passed</span><br><small>at most 1&nbsp;% left at 33 points a side, and at least 2 times less at 49; the boundary condition itself at an order above 3.5</small></td><td>0.1</td></tr>
+</tbody>
+</table>
+</div>
 <h3 id="benchmarks-code">Other codes</h3>
 <p>None yet: a gap we want to fill.</p>
 <h3 id="benchmarks-self">Roemer&rsquo;s own results (regression tests)</h3>
-<p>None yet: a gap we want to fill.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr id="benchmarks-13"><td><strong>On the GPU</strong></td><td>The equations of Z4c and whole time steps agree with the processor within rounding error; BSSN is computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>10<sup>&minus;13</sup> of the value for the equations, 10<sup>&minus;12</sup> for the time steps; BSSN identical</small></td><td>0.1</td></tr>
+</tbody>
+</table>
+</div>
 
 <p>On what hardware these runs ran, how long they took and what they cost: <a href="../scalability/measurements/spacetime-benchmarks.html">Measured performance: Spacetime benchmarks</a>.</p>
 <!-- /gen:verification_area:benchmarks -->
