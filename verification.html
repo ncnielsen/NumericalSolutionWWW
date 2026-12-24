@@ -59,15 +59,31 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#papers-and-codes">Checking a published result</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#tests">From comparison to test</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="how">How we verify</h2>
 <p id="passed"><strong>A check passes when its result meets all the criteria we set before the test.</strong></p>
 <p><strong>We reproduce published papers.</strong> For each area of physics we take a paper with results to compare against, and we set the criteria before the run. They come from the paper: its numbers, its error bars, its spread between resolutions. They are committed to the repository, so anyone can see when they were set. Eighteen older checks got their criteria when the results were already known (see below). The page of each area of physics lists its comparisons, each with the commit that set its criteria.</p>
 <p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed. Such changes so far: the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>. Eighteen checks had been counted as passed without criteria set beforehand. They were judged again on 23 December 2026, by criteria from the papers, set when our older results were known: <a href="https://github.com/ncnielsen/roemer/blob/45ebb6b9/verification/ten-checks/README.md">ten</a> of which three pass and seven fail, and <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">eight</a> of which two pass, four fail, one is in progress (the <a href="verification/black-holes.html#orbiting-binary">orbiting binary</a>, first called passed), and one is still running (the head-on collision of two black holes).</p>
-<p><strong>We verify the code, not the papers.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
+<p><strong>We verify the code first.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
 <p><strong>Every area of physics against every kind of comparison.</strong> The aim is that each area is tested against published results, exact solutions, other codes and Roemer&rsquo;s own results. The <a href="#verification">table by physics area</a> shows where a check is still missing. Most areas have one paper so far; several papers for each are planned for later, after January 2027.</p>
 <p>Experimental parts of the software are marked in the text beside their results. They count like the others: a miss counts as failed. A check that is still running counts as in progress.</p>
+
+<h2 id="papers-and-codes">Checking a published result with several codes</h2>
+<p>When Roemer and a paper disagree, the two numbers alone do not show which one is wrong. So we let several codes solve the paper&rsquo;s problem:</p>
+<ol>
+<li><strong>The paper&rsquo;s own code</strong>, where it is public.</li>
+<li><strong>At least one other public code</strong>, where one can solve the problem.</li>
+<li><strong>Roemer.</strong></li>
+</ol>
+<p>What the answers mean:</p>
+<ul>
+<li><strong>The paper and all the codes agree:</strong> the strongest support a result can get here, for the paper and for Roemer.</li>
+<li><strong>Only Roemer differs:</strong> the fault is most likely ours, and we look for it.</li>
+<li><strong>The codes agree with each other but not with the paper:</strong> the published number is in doubt. We check our use of the other codes and look for published corrections before we say so. Our failed check is not turned into a passed one.</li>
+<li><strong>The codes differ from each other:</strong> the question is open, and finer grids are needed.</li>
+</ul>
+<p>This work has just begun: no paper has been through all the steps yet. The failed comparisons come first.</p>
 
 <h2 id="status">Roemer verification status</h2>
 <p>Roemer is compared with four things, and each is counted apart:</p>
