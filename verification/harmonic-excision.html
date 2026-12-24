@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=030cb20f7c">
+	<link rel="stylesheet" href="../assets/site.css?v=89f3fd90e2">
 <!-- /gen:head -->
 </head>
 <body>
@@ -68,13 +68,41 @@
 <!-- gen:verification_area:harmonic -->
 <p class="verdicts"><strong>5 checks:</strong> 4 passed, 1 failed.</p>
 <div class="table-responsive">
+<table class="data area-matrix">
+<thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Generalized harmonic formulation</strong></th><td><a href="#harmonic-paper"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td><a href="#harmonic-exact"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td><a href="#harmonic-self"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><strong>Excision (cutting black holes out of the grid)</strong></th><td class="none">None yet</td><td><a href="#harmonic-exact"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span> <span class="cc-fail" role="img" aria-label="1 failed"><span class="cc-icon">&#10008;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td class="none">None yet</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="harmonic-paper">Published results</h3>
+<div class="table-responsive">
 <table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr id="harmonic-2"><td><strong>Constraint damping, against a paper</strong></td><td>With damping &kappa; = 20 the constraints decay at the rates 2.220438 and 17.779562, their time component at 1.012542 and 38.987168. With &kappa; = 2 they oscillate as they decay: rate 1.000000, frequency 6.203097; time component 2.000059 and 5.956388. The largest relative error of any rate is 1.3&times;10<sup>&minus;4</sup>. One rate of the theory, a constant violation that does not decay, cannot be produced in this test and is not judged.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.220438 and 17.779562; 1.012594 and 38.987406; 1 and 6.203097; 2 and 5.956376</td><td><span class="pill done">Passed</span><br><small>every rate within 1&nbsp;%</small></td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="harmonic-exact">Exact solutions</h3>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
 <tr id="harmonic-1"><td><strong>Exact solutions</strong></td><td>Schwarzschild, spinning and boosted black holes and the gauge wave satisfy the equations to 10<sup>&minus;7</sup>. The gauge wave converges at order 4.00; noise on flat space does not grow.</td><td>The exact solutions, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4 (3.5&ndash;4.6 asserted in the tests)</small></td><td>0.11</td></tr>
-<tr id="harmonic-2"><td><strong>Constraint damping, against a paper</strong></td><td>With damping &kappa; = 20 the constraints decay at the rates 2.220438 and 17.779562, their time component at 1.012542 and 38.987168. With &kappa; = 2 they oscillate as they decay: rate 1.000000, frequency 6.203097; time component 2.000059 and 5.956388. The largest relative error of any rate is 1.3&times;10<sup>&minus;4</sup>. One rate of the theory, a constant violation that does not decay, cannot be produced in this test and is not judged.</td><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: 2.220438 and 17.779562; 1.012594 and 38.987406; 1 and 6.203097; 2 and 5.956376</td><td><span class="pill done">Passed</span><br><small>every rate within 1&nbsp;%</small></td><td>0.11</td></tr>
 <tr id="harmonic-3"><td><strong>A black hole at rest, cut out of the grid</strong></td><td>Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9. Runs to 100M at 0.1M and 0.05M keep the horizon&rsquo;s mass to 4&times;10<sup>&minus;5</sup>. With spin 0.7M, to 300M, the constraint error <strong>grows slowly the whole time</strong>, from 1.8 to 2.6&times;10<sup>&minus;5</sup>; the cause is not known.</td><td>A hole that does not change, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4 at rest (above 3.5 asserted); the spinning hole&rsquo;s slow growth is open</small></td><td>0.11</td></tr>
 <tr id="harmonic-4"><td><strong>A moving black hole, cut out of the grid: fails</strong></td><td>At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and <strong>already at 15M on 0.1M</strong>; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; <code>roemer check</code> warns. See <a href="../research/moving-excision/index.html">Moving excision</a>.</td><td>A stable run on every grid</td><td><span class="pill fail">Failed</span><br><small>a stable run on every grid</small></td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="harmonic-code">Other codes</h3>
+<p>None yet: a gap we want to fill.</p>
+<h3 id="harmonic-self">Roemer&rsquo;s own results (regression tests)</h3>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
 <tr id="harmonic-5"><td><strong>On the GPU</strong></td><td>Excised, boosted and refined runs: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
 </tbody>
 </table>
@@ -84,10 +112,10 @@
 
 <!-- gen:verification_comparisons:harmonic -->
 <h2 id="comparisons">Comparisons with papers</h2>
-<p>1 comparison with published papers on this page, each a row of the table above (the quantity links to it): what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. &ldquo;Not on record&rdquo;: the comparison was made before pass marks were committed ahead of each run (from 19 December 2026 on).</p>
+<p>1 comparison with published papers on this page, each a row of the first table above (the quantity links to it): what was compared, the criteria, when they were set (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. &ldquo;Not on record&rdquo;: the comparison was made before criteria were committed ahead of each run (from 19 December 2026 on).</p>
 <div class="table-responsive">
 <table class="data register">
-<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th><th style="width:130px">Mark fixed</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>
+<thead><tr><th>Paper</th><th>Quantity</th><th>Criteria</th><th style="width:130px">Criteria set</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>
 <tbody>
 <tr><td><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a></td><td><a href="#harmonic-2">Constraint-damping rates</a></td><td>every rate within 1&nbsp;%</td><td><a href="https://github.com/ncnielsen/roemer/commit/c13613f1"><code>c13613f1</code></a>, 23 Dec 2026, before this judgement</td><td>Criteria set after an earlier result was known</td><td>Largest relative error 1.3&times;10<sup>&minus;4</sup></td><td><span class="pill done">Passed</span></td></tr>
 </tbody>

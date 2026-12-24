@@ -633,6 +633,18 @@ table.status-summary tbody th { border-bottom: 1px solid rgba(127,127,127,.35); 
 table.quantities td:first-child { min-width: 11rem; }
 ul.tally { margin: .4rem 0 .3rem; padding-left: 1.2rem; }
 table.status-summary .cc-pass .cc-icon { color: #1a7f37; } table.status-summary .cc-fail .cc-icon { color: #c62828; } table.status-summary .cc-untested .cc-icon { color: #9a6700; }
+table.area-matrix th, table.area-matrix td { vertical-align: middle; }
+table.area-matrix thead th { min-width: 6.2rem; } table.area-matrix thead th:first-child { min-width: 9.5rem; }
+table.area-matrix tbody th, table.area-matrix tfoot th { text-align: left; font-weight: 400; text-transform: none; letter-spacing: 0; }
+table.area-matrix td { font-variant-numeric: tabular-nums; } table.area-matrix td > a > span { white-space: nowrap; margin-right: .5rem; }
+table.area-matrix td a { text-decoration: none; }
+table.area-matrix td.none { opacity: .6; font-size: .9em; } table.area-matrix tfoot th, table.area-matrix tfoot td { border-top: 2px solid currentColor; font-weight: 600; }
+@media (max-width: 760px) {
+  table.status-summary { font-size: .78rem; } table.status-summary th, table.status-summary td { padding: .4rem .3rem; } table.status-summary thead th { white-space: normal; font-size: .7rem; letter-spacing: 0; } table.status-summary caption { white-space: normal; }
+  table.area-matrix { font-size: .78rem; } table.area-matrix th, table.area-matrix td { padding: .4rem .3rem; }
+  table.area-matrix thead th, table.area-matrix thead th:first-child { min-width: 0; font-size: .7rem; letter-spacing: 0; } table.area-matrix td > a > span { display: block; }
+}
+.area-matrix .cc-pass, p.small .cc-pass { color: #1a7f37; } .area-matrix .cc-fail, p.small .cc-fail { color: #c62828; } .area-matrix .cc-untested, p.small .cc-untested { color: #9a6700; }
 
 /* Scalability: evolver x strategy. Wide screens: a table, and the notes folded below it. Narrow ones: only the cards, one line per status */
 .scale-legend { list-style: none; padding: 0; font-size: .92rem; }

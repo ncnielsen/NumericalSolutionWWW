@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=030cb20f7c">
+	<link rel="stylesheet" href="../assets/site.css?v=89f3fd90e2">
 <!-- /gen:head -->
 </head>
 <body>
@@ -65,8 +65,17 @@
 <!-- gen:verification_area:checkpoints -->
 <p class="verdicts"><strong>9 checks:</strong> 9 passed, 0 failed.</p>
 <div class="table-responsive">
+<table class="data area-matrix">
+<thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Checkpoints</strong></th><td class="none">Does not apply</td><td class="none">Does not apply</td><td class="none">Does not apply</td><td><a href="#checkpoints-self"><span class="cc-pass" role="img" aria-label="9 passed"><span class="cc-icon">&#10004;</span>&nbsp;9</span></a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="checkpoints-self">Roemer&rsquo;s own results (regression tests)</h3>
+<div class="table-responsive">
 <table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
 <tr id="checkpoints-1"><td><strong>A resumed run equals the straight run</strong></td><td>A run stopped at a checkpoint and resumed gives output computationally equivalent to the straight run&rsquo;s (identical to the last bit): vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.2</td></tr>
 <tr id="checkpoints-2"><td><strong>Across devices</strong></td><td>Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run&rsquo;s. A checkpoint does not record the device, so the same file resumes on either.</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>

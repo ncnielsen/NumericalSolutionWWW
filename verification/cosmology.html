@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=030cb20f7c">
+	<link rel="stylesheet" href="../assets/site.css?v=89f3fd90e2">
 <!-- /gen:head -->
 </head>
 <body>
@@ -67,11 +67,38 @@
 <!-- gen:verification_area:cosmology -->
 <p class="verdicts"><strong>4 checks:</strong> 3 passed, 0 failed, 1 not judged yet.</p>
 <div class="table-responsive">
+<table class="data area-matrix">
+<thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Cosmology</strong></th><td><a href="#cosmology-paper"><span class="cc-untested" role="img" aria-label="1 not judged yet"><span class="cc-icon">&#8987;</span>&nbsp;1</span></a></td><td><a href="#cosmology-exact"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td><td class="none">None yet</td><td><a href="#cosmology-self"><span class="cc-pass" role="img" aria-label="2 passed"><span class="cc-icon">&#10004;</span>&nbsp;2</span></a></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="cosmology-paper">Published results</h3>
+<div class="table-responsive">
 <table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr id="cosmology-3"><td><a id="cosmology-2"></a><strong>Gravitational waves from density waves</strong></td><td>The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s finest curves. Weak waves (A = 10<sup>&minus;6</sup>): 2.539, 2.0% low. Stronger waves (A = 10<sup>&minus;3</sup>): 2.209, 4.6% low. <strong>Both meet the new criterion; the comparison is not judged yet</strong>, because after a miss against the paper&rsquo;s curves for the same grid, the criterion was changed to its finest curves, with the first results known. A run at a strength of the density waves that nobody here has computed will decide, its method and criteria fixed beforehand; no date is set. The history: on 19 December 2026 both runs passed against the paper&rsquo;s curves for the same grid (within 0.33% and 0.75%). Then an error in our code was corrected. That moved the weak waves nearer to second-order theory, and both nearer to the paper&rsquo;s finest curves, but away from its curves for the same grid: 9.9% low (10.1% allowed) and 10.1% low (7.5% allowed, missed). The new criterion keeps the tolerances and was set before two new runs with another random field. By the old one these would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build. See <a href="../verification/scalar-induced-gw/index.html">Scalar-induced waves</a>.</td><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%. First criterion, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%</td><td><span class="pill todo">Not judged yet</span><br><small>within 10.1&nbsp;% and 7.5&nbsp;%; against the paper&rsquo;s finest curves after a first miss against its curves for the same grid</small></td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="cosmology-exact">Exact solutions</h3>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
 <tr id="cosmology-1"><td><strong>A universe filled with radiation</strong></td><td>The expansion and the density converge at orders 3.98&ndash;4.00. A weak gravitational wave on it converges at 3.91 and 3.98, a weak density wave at 4.00 to 4.13.</td><td>The exact solutions, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4, asserted in the tests</small></td><td>0.11</td></tr>
-<tr id="cosmology-3"><td><a id="cosmology-2"></a><strong>Gravitational waves from density waves</strong></td><td>The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s finest curves. Weak waves (A = 10<sup>&minus;6</sup>): 2.539, 2.0% low. Stronger waves (A = 10<sup>&minus;3</sup>): 2.209, 4.6% low. <strong>Both meet the new criterion; the comparison is not judged yet</strong>, because after a miss against the paper&rsquo;s curves for the same grid, the criterion was changed to its finest curves, with the first results known. A run at a strength of the density waves that nobody here has computed will decide, its method and criteria fixed beforehand; no date is set. The history: on 19 December 2026 both runs passed against the paper&rsquo;s curves for the same grid (within 0.33% and 0.75%). Then an error in our code was corrected. That moved the weak waves nearer to second-order theory, and both nearer to the paper&rsquo;s finest curves, but away from its curves for the same grid: 9.9% low (10.1% allowed) and 10.1% low (7.5% allowed, missed). The new criterion keeps the tolerances and was set before two new runs with another random field. By the old one these would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build. See <a href="../verification/scalar-induced-gw/index.html">Scalar-induced waves</a>.</td><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%. First criterion, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%</td><td><span class="pill todo">Not judged yet</span><br><small>within 10.1&nbsp;% and 7.5&nbsp;%; against the paper&rsquo;s finest curves after a first miss against its curves for the same grid</small></td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="cosmology-code">Other codes</h3>
+<p>None yet: a gap we want to fill.</p>
+<h3 id="cosmology-self">Roemer&rsquo;s own results (regression tests)</h3>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
 <tr id="cosmology-4"><td><strong>On the GPU</strong></td><td>A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
 <tr id="cosmology-5"><td><strong>Pictures of a cosmological run</strong></td><td>The observer <code>fields</code> writes the density contrast and the gravitational waves on a plane or in the volume. Processor and GPU write the same files byte for byte, and no other output changes.</td><td>The processor&rsquo;s files; the outputs without the observer</td><td><span class="pill done">Passed</span><br><small>byte for byte</small></td><td>0.12</td></tr>
 </tbody>
@@ -83,10 +110,10 @@
 
 <!-- gen:verification_comparisons:cosmology -->
 <h2 id="comparisons">Comparisons with papers</h2>
-<p>1 comparison with published papers on this page, each a row of the table above (the quantity links to it): what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. &ldquo;Not on record&rdquo;: the comparison was made before pass marks were committed ahead of each run (from 19 December 2026 on).</p>
+<p>1 comparison with published papers on this page, each a row of the first table above (the quantity links to it): what was compared, the criteria, when they were set (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. &ldquo;Not on record&rdquo;: the comparison was made before criteria were committed ahead of each run (from 19 December 2026 on).</p>
 <div class="table-responsive">
 <table class="data register">
-<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th><th style="width:130px">Mark fixed</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>
+<thead><tr><th>Paper</th><th>Quantity</th><th>Criteria</th><th style="width:130px">Criteria set</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>
 <tbody>
 <tr><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a></td><td><a href="#cosmology-3">Peak of the wave spectrum, weak and stronger waves</a></td><td>within 10.1&nbsp;% and 7.5&nbsp;%; against the paper&rsquo;s finest curves after a first miss against its curves for the same grid</td><td><a href="https://github.com/ncnielsen/roemer/commit/7d49d55"><code>7d49d55</code></a>, 19 Dec 2026; the new one <a href="https://github.com/ncnielsen/roemer/commit/9d2813f"><code>9d2813f</code></a>, 20 Dec 2026</td><td>Criteria changed after a first miss, before the runs judged<br><small>set before the new runs, with the first results known</small></td><td>&minus;2.0&nbsp;% and &minus;4.6&nbsp;%: new criterion met. First criterion: &minus;9.9&nbsp;% met, &minus;10.1&nbsp;% missed</td><td><span class="pill todo">Not judged yet</span></td></tr>
 </tbody>

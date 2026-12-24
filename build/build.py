@@ -573,19 +573,26 @@ def verdict_summary(items):
 
 
 def verification_table(a, facts):
-    """One area of data/verification.json: test | our result | expected or published | verdict and pass mark | since."""
+    """One area of data/verification.json: its row or rows of the matrix, then a table for each category of COMPARED_WITH: test | our result | expected or published | verdict and criteria | since."""
     for it in a["items"]:
         assert it.get("verdict") in VERDICT, f'{a["id"]}: {it["title"]}: verdict {it.get("verdict")!r}'
     def verdict(it):
         cls, label, _ = VERDICT[it["verdict"]]
         mark = f'<br><small>{it["mark"]}</small>' if it.get("mark") else ""
         return f'<span class="pill {cls}">{label}</span>{mark}'
-    rows = "".join(f'<tr id="{a["id"]}-{i}"><td>{"".join(f'<a id="{a["id"]}-{k}"></a>' for k in it.get("also", []))}<strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n'
-                   for i, it in numbered(a["items"]))
-    return (verdict_summary(a["items"]) + '<div class="table-responsive">\n<table class="data verify">\n'
-            '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
-            f'<th style="width:170px">Verdict and pass mark</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
-            + verdict_key(a["items"]) + next((f'\n<p>On what hardware these runs ran, how long they took and what they cost: <a href="{path}">Measured performance: {a["title"]}</a>.</p>'
+    row = lambda i, it: (f'<tr id="{a["id"]}-{i}"><td>{"".join(f'<a id="{a["id"]}-{k}"></a>' for k in it.get("also", []))}<strong>{it["title"]}</strong></td><td>{it["result"]}</td><td>{it["expected"]}</td><td>{verdict(it)}</td><td>{since_cell(it["since"], facts)}</td></tr>\n')
+    pieces = [p for p in load("verification.json")["physics"] if any(it["piece"] == p["key"] for it in a["items"])]
+    out = verdict_summary(a["items"]) + area_matrix(pieces, facts)
+    for k in KIND:
+        if all(k in p.get("not_for", ()) for p in pieces):
+            continue
+        rows = "".join(row(i, it) for i, it in numbered(a["items"]) if it["kind"] == k)
+        out += f'<h3 id="{a["id"]}-{k}">{COMPARED_WITH[k]}</h3>\n'
+        out += ('<div class="table-responsive">\n<table class="data verify">\n'
+                '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
+                f'<th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
+                if rows else "<p>None yet: a gap we want to fill.</p>\n")
+    return (out + verdict_key(a["items"]) + next((f'\n<p>On what hardware these runs ran, how long they took and what they cost: <a href="{path}">Measured performance: {a["title"]}</a>.</p>'
                                     for x, _, path in measured_areas(load("measurements.json")) if x["id"] == a["id"]), ""))
 
 
@@ -612,11 +619,11 @@ def verification_comparisons(a, facts):
     rows = "".join(f'<tr><td>{it["paper"]}</td><td><a href="#{a["id"]}-{i}">{it["quantity"]}</a></td><td>{it["mark"]}</td><td>{it["fixed"]}</td><td>{judged_cell(it)}</td>'
                    f'<td>{it["outcome"]}</td><td>{verdict(it)}</td></tr>\n' for i, it in its)
     n = len(its)
-    return (head + f'<p>{n} {"comparison" if n == 1 else "comparisons"} with published papers on this page, each a row of the table above (the quantity links to it): '
-            'what was compared, the pass mark, when the mark was fixed (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. '
-            '&ldquo;Not on record&rdquo;: the comparison was made before pass marks were committed ahead of each run (from 19 December 2026 on).</p>\n'
-            '<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Pass mark</th>'
-            '<th style="width:130px">Mark fixed</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>\n<tbody>\n'
+    return (head + f'<p>{n} {"comparison" if n == 1 else "comparisons"} with published papers on this page, each a row of the first table above (the quantity links to it): '
+            'what was compared, the criteria, when they were set (the commit in the <a href="https://github.com/ncnielsen/roemer">repository</a>), how it was judged, the result and the verdict. '
+            '&ldquo;Not on record&rdquo;: the comparison was made before criteria were committed ahead of each run (from 19 December 2026 on).</p>\n'
+            '<div class="table-responsive">\n<table class="data register">\n<thead><tr><th>Paper</th><th>Quantity</th><th>Criteria</th>'
+            '<th style="width:130px">Criteria set</th><th style="width:130px">How judged</th><th>Result</th><th style="width:110px">Verdict</th></tr></thead>\n<tbody>\n'
             + rows + "</tbody>\n</table>\n</div>")
 
 
@@ -625,36 +632,12 @@ def pill(word, facts=None, since=None):
     return f'<span class="pill {PILL.get(word, "todo")}">{word}</span>{extra}'
 
 
-def area_status(n):
-    """A row's word: Passed only when every check passed; passed mixed with failed or not tested is Partially passed;
-    Failed when some failed and none passed; Not tested when none was tested."""
-    p, f, u = n["pass"], n["fail"], n["untested"]
-    if p:
-        return "Passed" if not f and not u else "Partially passed"
-    return "Failed" if f else "Not tested"
-
-
-def counts_line(n):
-    """'9 checks: 7 passed, 1 failed, 1 not judged yet' from buckets()."""
-    t = n["pass"] + n["fail"] + n["untested"]
-    return f'{t} {"check" if t == 1 else "checks"}: {n["pass"]} passed, {n["fail"]} failed, {n["untested"]} not judged yet'
-
-
 def planned_when(s):
     """'Planned for 0.13: the question …' from a planned entry of data/studies.json."""
     when = "Planned for a later version" if s["version"] == "later" else f'Planned for {s["version"]}'
     return f'{when}: {s["question"][0].lower()}{s["question"][1:]}'
 
 
-
-def counts_box(n):
-    """The status cell's counts, one per row: checks, passed (green tick), failed (red cross), not judged yet (hourglass)."""
-    return ('<ul class="checkcounts">'
-            f'<li><span class="cc-label">Checks</span><span class="cc-n">{n["pass"] + n["fail"] + n["untested"]}</span></li>'
-            f'<li class="cc-pass"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#10004;</span> Passed</span><span class="cc-n">{n["pass"]}</span></li>'
-            f'<li class="cc-fail"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#10008;</span> Failed</span><span class="cc-n">{n["fail"]}</span></li>'
-            f'<li class="cc-untested"><span class="cc-label"><span class="cc-icon" aria-hidden="true">&#8987;</span> Not judged yet</span><span class="cc-n">{n["untested"]}</span></li>'
-            '</ul>')
 
 # what a check is compared with (data/verification.json "kind"), in the order in which the counts are shown
 KIND = {"paper": "Compared with published results", "exact": "Tested against exact solutions", "code": "Compared with other codes on the same problem", "self": "Regression tests"}
@@ -717,10 +700,48 @@ def judged_cell(it):
     return it["judged"][0].upper() + it["judged"][1:] + (f'<br><small>{it["judged_note"]}</small>' if it.get("judged_note") else "")
 
 
+def area_cell(items, does_not_apply, href):
+    """One area against one category: its counts as signs with numbers, "None yet" where a check is missing."""
+    if does_not_apply:
+        assert not items, "a category that does not apply has checks"
+        return '<td class="none">Does not apply</td>'
+    if not items:
+        return '<td class="none">None yet</td>'
+    n = buckets(items)
+    signs = (("pass", "&#10004;", "passed"), ("fail", "&#10008;", "failed"), ("untested", "&#8987;", "not judged yet"))
+    return f'<td><a href="{href}">' + " ".join(f'<span class="cc-{x}" role="img" aria-label="{n[x]} {word}"><span class="cc-icon">{sign}</span>&nbsp;{n[x]}</span>' for x, sign, word in signs if n[x]) + "</a></td>"
+
+
+def area_matrix(rows_data, facts, total=False):
+    """Areas of physics (rows of data/verification.json "physics") against every category of COMPARED_WITH; each cell leads to its section on the details page."""
+    areas = load("verification.json")["areas"]
+    grid, covered = "", {k: [0, 0] for k in KIND}
+    for r in rows_data:
+        mine = [(a["id"], it) for a in areas for it in a["items"] if it["piece"] == r["key"]]
+        homes = {x for x, _ in mine}
+        assert len(homes) == 1, f'physics {r["key"]}: its items are in {homes}, not in one area'
+        cells = ""
+        for k in KIND:
+            its, no = [it for _, it in mine if it["kind"] == k], k in r.get("not_for", ())
+            here = "" if CURRENT["page"] == r["page"].split("#")[0] else r["page"].split("#")[0]
+            cells += area_cell(its, no, f'{here}#{min(homes)}-{k}')
+            covered[k][0] += bool(its)
+            covered[k][1] += not no
+        name = f'<a href="{r["page"]}"><strong>{r["piece"]}</strong></a>' if total else f'<strong>{r["piece"]}</strong>'
+        later = pill("Passed", facts, r.get("since")).split("</span>", 1)[1]
+        grid += f'<tr><th scope="row">{name}{later}</th>{cells}</tr>\n'
+    heads = "".join(f'<th scope="col">{COMPARED_WITH[k].replace(" (regression tests)", "")}</th>' for k in KIND)
+    foot = "".join(f"<td>{have} of {of}</td>" for have, of in covered.values())
+    return ('<div class="table-responsive">\n<table class="data area-matrix">\n'
+            f'<thead><tr><th scope="col">Area of physics</th>{heads}</tr></thead>\n<tbody>\n{grid}</tbody>\n'
+            + (f'<tfoot><tr><th scope="row">Areas with at least one check</th>{foot}</tr></tfoot>\n' if total else "") + '</table>\n</div>\n')
+
+
 def verification_overview(facts):
-    """Overview, Verification by physics area: one row per area of physics (data/verification.json "physics"); its status and
-    counts derived from the area items tagged with its key ('piece'); planned comparisons (data/studies.json "planned", not
-    original research) join their row's comment, or are rows of their own with the status Planned."""
+    """Verification by physics area: every area of physics (data/verification.json "physics") against every category of
+    COMPARED_WITH, counted from the area items tagged with its key ('piece'); "not_for" lists the categories that make no sense for
+    an area. A second table gives the papers and the comment; planned comparisons (data/studies.json "planned", not original
+    research) join their area's comment, or are rows of their own with the status Planned."""
     d = load("verification.json")
     rows_data = d["physics"]
     keys = [r["key"] for r in rows_data]
@@ -732,29 +753,22 @@ def verification_overview(facts):
     planned = [s for s in load("studies.json")["planned"] if s["purpose"] != "Original research"]
     for s in planned:
         assert s.get("piece") in (None, *keys), f'studies.json planned {s["title"]}: piece {s.get("piece")!r}'
-    def details(href):
-        return f'<a href="{href}">Details&nbsp;&rarr;</a>'
-    body, tot = "", {"pass": 0, "fail": 0, "untested": 0}
-    partial = "<br><small>some checks passed; others failed or are not judged yet</small>"
+    notes = ""
     for r in rows_data:
-        n = buckets([it for it in items if it["piece"] == r["key"]])
-        assert n["pass"] + n["fail"] + n["untested"], f'physics {r["key"]}: no items'
-        for k in tot:
-            tot[k] += n[k]
+        name = f'<a href="{r["page"]}"><strong>{r["piece"]}</strong></a>'
         comment = r["comment"] + "".join(f' {planned_when(s)}' for s in planned if s.get("piece") == r["key"])
-        body += (f'<tr><td><a href="{r["page"]}"><strong>{r["piece"]}</strong></a></td><td>{r["papers"]}</td>'
-                 f'<td>{pill(area_status(n), facts, r.get("since"))}{partial if area_status(n) == "Partially passed" else ""}{counts_box(n)}</td><td>{comment}</td><td>{details(r["page"])}</td></tr>\n')
+        notes += f'<tr><td>{name}</td><td>{r["papers"]}</td><td>{comment}</td></tr>\n'
     for s in planned:
         if s.get("piece"):
             continue
         page = s.get("page", "roadmap.html#versions")
-        body += (f'<tr><td><a href="{page}"><strong>{s["title"]}</strong></a></td><td>{s.get("papers", "To be chosen")}</td>'
-                 f'<td>{pill("Planned")}</td><td>{planned_when(s)}</td><td>{details(page)}</td></tr>\n')
-    assert tot == buckets(items), f"per-piece counts {tot} differ from the area totals {buckets(items)}"
-    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:170px">Physics</th><th style="width:220px">Paper(s)</th>'
-            '<th style="width:150px">Status</th><th>Comment</th><th style="width:90px">Details</th></tr></thead>\n<tbody>\n' + body + "</tbody>\n</table>\n</div>\n"
-            '<p class="small">Each check counts once: '
-            'an experimental part that misses its mark counts as failed; a check under way counts as not judged yet.</p>')
+        notes += f'<tr><td><a href="{page}"><strong>{s["title"]}</strong></a><br>{pill("Planned")}</td><td>{s.get("papers", "To be chosen")}</td><td>{planned_when(s)}</td></tr>\n'
+    return (area_matrix(rows_data, facts, total=True) +
+            '<p class="small"><span class="cc-pass">&#10004;</span> passed, <span class="cc-fail">&#10008;</span> failed, <span class="cc-untested">&#8987;</span> not judged yet. '
+            'Each check counts once, in one category, even where it belongs to two: the gauge waves, for example, have an exact solution but are counted under published results, because the numbers come from papers. '
+            'The software has many more <a href="#automated">automated tests</a> than are counted here.</p>\n'
+            '<h3 id="area-notes">What was compared, and what came out</h3>\n'
+            '<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:190px">Area of physics</th><th style="width:220px">Papers</th><th>Result</th></tr></thead>\n<tbody>\n' + notes + "</tbody>\n</table>\n</div>\n")
 
 
 def scaling_matrix():
