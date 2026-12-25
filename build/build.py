@@ -584,7 +584,7 @@ def bh0004(part):
                 rented, steps, more = r["where"] == "rented", r["step_s"], []
                 price = f'{usd(rent * r["n"])} an hour' if rented else "own card" + ("s" if r["n"] > 1 else "")
                 if steps:
-                    full = whole(lay, steps)
+                    full = whole(lay, steps) if r.get("whole", True) else None  # "whole": false: single steps did not predict a known run there
                     ns = [None if s is None else s * 1e9 / 4 / p["point_steps"] for s, p in zip(steps, lay["phases"])]
                     more = [("Time per coarse step", span(steps, "s") + f' (a step is {lay["coarse_step_M"]:g}&nbsp;M)'), ("Time per point and stage", span(ns, "ns")),
                             ("Memory on each card", span(r["memory_gb"], "GB") if r.get("memory_gb") else "not recorded"), ("Date", r["date"]), ("Version", r["version"]),
@@ -613,7 +613,7 @@ def bh0004(part):
             rs = [r for r in d["setups"] if r["layout"] == key and r["step_s"]]
             if rs and len(lay["phases"]) > 1:
                 rows = [(f'{p["merged"]} of {len(lay["phases"]) - 1}', f'{p["lasts_M"]}&nbsp;M' if p["lasts_M"] else "under 1&nbsp;M, not counted", million(p["points"]) + "&nbsp;million",
-                         *(f'{sig(per_m(lay, r["step_s"])[i])}&nbsp;s' if r["step_s"][i] is not None else "does not fit" if r.get("full") else "not measured yet" for r in rs))
+                         *(f'{sig(per_m(lay, r["step_s"])[i])}&nbsp;s' if r["step_s"][i] is not None else "does not fit" if r.get("full", "").endswith("does not fit") else "not measured yet" for r in rs))
                         for i, p in enumerate(lay["phases"])]
                 out += f'<h3>{lay["name"]}: seconds per M, phase by phase</h3>\n' + table(("Levels merged", "Lasts", "Points", *(r["cards"] + (f', {r["way"]}' if r.get("way") else "") for r in rs)), rows) + "\n"
         return out.rstrip("\n")
