@@ -25,7 +25,7 @@
   "area": "Mesh refinement",
   "since": "0.2; on the GPU and moving 0.5; one chain per black hole 0.6; moved on the GPU 0.7; adaptive 0.8; fluids 0.9; trees larger than the card 0.10; following boson stars 0.13",
   "now": "Nested boxes (Berger&ndash;Oliger with RK4), fixed, following the black holes, neutron stars or boson stars (since 0.13; not yet Proca stars), or one chain of boxes per black hole merged when they meet (sized to stay large enough as the binary turns); boxes are moved on the GPU itself; or adaptive, regridded by an error criterion and by tags set by users and matter models; on the processor and the GPU, computationally equivalent (identical to the last bit). Fluids run on refined grids too, and a star&rsquo;s refinement tree larger than the graphics card uses RAM expansion: its coarse boxes stay in main memory. Matter you write yourself runs on refined grids on the GPU too (since 0.14).",
-  "next": "Sharing the uneven work inside stars out evenly between cards (0.16).",
+  "next": "Sharing the uneven work inside stars out evenly between cards (0.17).",
   "short": "Nested, moving and adaptive boxes, one chain per black hole, on the processor and the GPU"
  },
  {
@@ -75,7 +75,7 @@
   "area": "GPUs",
   "since": "NVIDIA 0.1; AMD 0.3",
   "now": "The whole evolution on one graphics card, NVIDIA (CUDA) or AMD (HIP): <a href=\"scalability.html#levels\">hardware acceleration</a>, with RAM expansion for some computations when the grid is larger than the card&rsquo;s memory; every result computationally equivalent to the processor&rsquo;s (one experimental boundary for cosmology runs on the processor only); {{gpu_models_tested}} models tested, consumer to data centre (<a href=\"scalability/gpus.html\">supported GPUs</a>). AMD: tested on a Radeon RX 9070 XT with Roemer 0.15: 377 of 377 GPU tests passed, 0 values differ from the processor&rsquo;s. Other AMD cards are not tested with this version. What the GPU cannot compute correctly is refused by name (since 0.14). One black-hole run on the cards of two computers, computationally equivalent to one card (since 0.15).",
-  "next": "Neutron stars and cosmology over two computers, and direct copies between cards (0.16).",
+  "next": "Direct copies between cards (0.16); neutron stars and cosmology on two computers (0.17).",
   "short": "The whole evolution on one NVIDIA or AMD card, computationally equivalent to the processor (identical to the last bit); RAM expansion for larger grids",
   "card": {
    "title": "NVIDIA and AMD graphics cards",
