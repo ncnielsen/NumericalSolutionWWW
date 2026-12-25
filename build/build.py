@@ -812,13 +812,17 @@ def verification_status(facts):
     """Overview, Roemer verification status: the counts of kind_counts() as a table, never added up to one share."""
     released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
     c = kind_counts()
+    items = [i for a in load("verification.json")["areas"] for i in a["items"]]
+    done = tuple(int(x) for x in facts["version_short"].split("."))
+    newer = sum(tuple(int(x) for x in i["since"].split(".")) > done for i in items if i.get("since", "").replace(".", "").isdigit())
+    total = sum(n["rows"] for n in c.values())
     share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""
     cell = lambda k, end, x, all_: '<td class="num">' + (f'<a href="verification/list-{k}{end}.html">{x}</a>' if x else "0") + (share(x, all_) if end else "") + "</td>"
     icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
     rows = "".join(f'<tr><th scope="row">{COMPARED_WITH[k]}</th>' + cell(k, "", n["rows"], n["rows"]) + "".join(cell(k, end, n[x], n["rows"]) for x, end in (("pass", "-pass"), ("fail", "-fail"), ("untested", "-progress"))) + "</tr>\n"
                    for k, n in c.items())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
-            f'<caption>Verification status of Roemer {facts["version"]}{(", released " + released) if released else ""}</caption>\n'
+            f'<caption>Verification status today. {newer} of the {total} checks were added after the latest release, {facts["version"]}{(" of " + released) if released else ""}, and speak for the development version.</caption>\n'
             '<thead><tr><th scope="col">Compared with</th><th scope="col" class="num">All</th>'
             + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "In progress")
             + '</tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n')
