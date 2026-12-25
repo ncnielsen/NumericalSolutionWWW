@@ -115,6 +115,35 @@
    "memory": "62 to 67&nbsp;GB in blocks (measured)",
    "where": "A cube 1.4&nbsp;M wide round the centre. <strong>The whole horizon is covered at the start.</strong>",
    "across": "256 at the start, when its radius is 0.5&nbsp;M"
+  },
+  "D": {
+   "name": "D: a pair, both horizons covered",
+   "what": "Two equal holes, up to their merger. Four levels of 161 points per side round both, then five boxes round each hole: 89, 89, 117, 201 and 353 points per side.",
+   "coarse_step_M": 0.25,
+   "levels_that_merge": 5,
+   "phases": [
+    {
+     "merged": 0,
+     "lasts_M": 13,
+     "points": 126931382,
+     "point_steps": 24935488783
+    },
+    {
+     "merged": 1,
+     "lasts_M": 125,
+     "points": 132710501,
+     "point_steps": 25027954687
+    },
+    {
+     "merged": 2,
+     "lasts_M": 20,
+     "points": 138489620,
+     "point_steps": 25212886495
+    }
+   ],
+   "memory": "87 to 90&nbsp;GB in blocks (measured)",
+   "where": "A cube 1.4&nbsp;M wide round the centre of each hole. <strong>Both horizons are covered.</strong>",
+   "across": "about 138 at the start, when each radius is 0.27&nbsp;M"
   }
  },
  "setups": [
@@ -424,6 +453,62 @@
    "memory_gb": [
     16.9
    ]
+  },
+  {
+   "id": "d-own",
+   "layout": "D",
+   "cards": "RTX 4090, alone or with RX 9070 XT",
+   "n": 2,
+   "where": "own",
+   "step_s": null,
+   "status": "no-fit",
+   "note": "About 87&nbsp;GB needed; the two cards have 40&nbsp;GB together."
+  },
+  {
+   "id": "d-a100-2",
+   "cards": "2 &times; A100 80&nbsp;GB",
+   "n": 2,
+   "step_s": [
+    405.063,
+    null,
+    null
+   ],
+   "memory_gb": [
+    43.6
+   ],
+   "full": "not added up",
+   "note": "Only the first phase was measured.",
+   "layout": "D",
+   "where": "rented",
+   "date": "25 Dec 2026",
+   "version": "0.15.0",
+   "commit": "d5c39714a768",
+   "source": "benchmarks/runs/covered_pair/results/README.md",
+   "way": "in blocks",
+   "whole": false
+  },
+  {
+   "id": "d-a100-4",
+   "cards": "4 &times; A100 80&nbsp;GB",
+   "n": 4,
+   "step_s": [
+    206.2958,
+    205.4235,
+    207.9776
+   ],
+   "memory_gb": [
+    22.6
+   ],
+   "full": "not added up",
+   "note": "After the first phase every value was the same as on two cards. No whole run is given: on four cards the test of adding up missed its limit.",
+   "layout": "D",
+   "where": "rented",
+   "date": "25 Dec 2026",
+   "version": "0.15.0",
+   "commit": "d5c39714a768",
+   "source": "benchmarks/runs/covered_pair/results/README.md",
+   "way": "in blocks",
+   "whole": false
   }
  ],
  "rent": {
@@ -492,7 +577,7 @@
  },
  "covered": {
   "coarse_step_M": 0.25,
-  "_about": "Calculated with the planner on 25 December 2026, A100 = RTX 4090 x 8.8/13.3, 0.25 M per coarse step; grids not in planned_times.json. Pair D: 161 points on four levels, then 89, 89, 117, 201, 353 per hole. E: the same four, 89 per hole on two levels, then 89 round the small hole on three. lasts_M: the part of the run the row's hours are for (null: per M only).",
+  "_about": "Calculated with the planner on 25 December 2026, A100 = RTX 4090 x 8.8/13.3, 0.25 M per coarse step; grids not in planned_times.json. Before the merger grid D is measured (setups). Pair D: 161 points on four levels, then 89, 89, 117, 201, 353 per hole. E: the same four, 89 per hole on two levels, then 89 round the small hole on three. lasts_M: the part of the run the row's hours are for (null: per M only).",
   "rows": [
    {
     "name": "One hole of 1/8&nbsp;M with a partner of 7/8&nbsp;M; only the small one covered",
@@ -506,23 +591,7 @@
     "lasts_M": null
    },
    {
-    "name": "Two equal holes, both covered, until they merge",
-    "points": "127 to 138 million",
-    "cards": "4 &times; A100",
-    "n": 4,
-    "step_s": [
-     234.66,
-     235.49,
-     237.34
-    ],
-    "lasts_M": [
-     13,
-     125,
-     20
-    ]
-   },
-   {
-    "name": "The same after the merger, one box round both",
+    "name": "Grid D after the merger, one box round both holes",
     "points": "585 million",
     "cards": "8 &times; A100",
     "n": 8,
