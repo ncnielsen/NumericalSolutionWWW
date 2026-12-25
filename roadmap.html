@@ -66,11 +66,11 @@
 </ul>
 <h3>0.16</h3>
 <ul>
-<li id="scale-f1-f3"><strong>Domain decomposition: neutron stars on real cards.</strong> Stars on refined grids over several GPUs, with mass conserved exactly as on one card. The code is in 0.15 and tested with emulated cards; 0.16 runs it on real cards and measures it.</li>
-<li id="scale-f4"><strong>Domain decomposition: magnetic fields.</strong> Carry the magnetic field across the blocks without creating magnetic charge. In 0.15 with emulated cards; on real cards in 0.16.</li>
-<li id="scale-f5"><strong>Domain decomposition: neutrinos.</strong> Carry neutrino cooling and transport across the blocks. In 0.15 with emulated cards; on real cards in 0.16.</li>
-<li id="scale-f6"><strong>Balanced work for stars.</strong> Share the uneven work inside stars out evenly among the cards. Built and off: it needs the cost of matter, measured on a real card.</li>
-<li id="scale-c1"><strong>Domain decomposition: cosmology.</strong> Spread a periodic universe over many GPUs, so that the papers' 512³ grid fits ordinary ones. In 0.15 with emulated cards; on real cards in 0.16.</li>
+<li id="scale-f1-f3"><strong>Domain decomposition: neutron stars on real cards.</strong> Stars on refined grids over several GPUs, with mass conserved exactly as on one card. It runs on up to four real cards in one computer, 3.10 times as fast as on one. Still to do: two computers.</li>
+<li id="scale-f4"><strong>Domain decomposition: magnetic fields.</strong> Carry the magnetic field across the blocks without creating magnetic charge. It runs on up to four real cards in one computer. Still to do: two computers.</li>
+<li id="scale-f5"><strong>Domain decomposition: neutrinos.</strong> Carry neutrino cooling and transport across the blocks. It runs on up to four real cards in one computer. Still to do: two computers.</li>
+<li id="scale-f6"><strong>Balanced work for stars.</strong> Share the uneven work inside stars out evenly among the cards. Built and off. The cost of matter is now measured on an A100; for neutrino transport the measurement missed its criterion.</li>
+<li id="scale-c1"><strong>Domain decomposition: cosmology.</strong> Spread a periodic universe over many GPUs, so that the papers' 512³ grid fits ordinary ones. It runs on four real cards in one computer. Still to do: two computers, and a better estimate of time and memory.</li>
 </ul>
 <h3>1.0</h3>
 <ul>
@@ -82,8 +82,8 @@
 </ul>
 <h3>Version open</h3>
 <ul>
-<li id="scale-v3"><strong>Domain decomposition: several cards in one computer.</strong> The code is in 0.15 and tested with emulated cards. It still has to run on a computer with several real cards.</li>
-<li id="scale-v2"><strong>Domain decomposition: boson stars, Proca stars and light on real cards.</strong> The code is in 0.15 and tested with emulated cards. Still to do: run it on several real cards, and boson and Proca stars on two computers.</li>
+<li id="scale-v3"><strong>Domain decomposition: several cards in one computer.</strong> Tested on four A100 cards on 25 December 2026. Still to do: direct copies from card to card, which should help small grids most.</li>
+<li id="scale-v2"><strong>Domain decomposition: boson stars, Proca stars and light on real cards.</strong> Boson and Proca stars run on several real cards in one computer. Still to do: light on real cards, and boson and Proca stars on two computers.</li>
 <li id="scale-d1"><strong>Disk as a third level of memory.</strong> Keep the coarsest grids on disk, only if a planned run outgrows the machine's memory.</li>
 <li id="scale-h1"><strong>Horizon search and waves on the card.</strong> Move these measurements to the card if they take more than 15 % of a run on four cards.</li>
 <li id="scale-i1"><strong>General initial data on the card.</strong> Solve black-hole and star data on the card if the solve takes more than 10 % of its run.</li>

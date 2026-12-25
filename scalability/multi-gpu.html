@@ -283,8 +283,8 @@
 <tbody>
 <tr><td>Black holes as punctures (Z4c, CCZ4, Z4cc, BSSN)</td><td>Nothing: this is the case described above. 22 values per point, 3 layers.</td><td><span class="pill done">Two computers, 0.15</span></td></tr>
 <tr><td>Boson stars, Proca stars and light</td><td>More values per point.</td><td><span class="pill wip">In 0.15, emulated only</span></td></tr>
-<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill wip">In 0.15, emulated only; on real cards in 0.16</span></td></tr>
-<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill wip">In 0.15, emulated only; on real cards in 0.16</span></td></tr>
+<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill done">Works today, on up to four cards in one computer</span></td></tr>
+<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill done">Works today, on up to four cards in one computer</span></td></tr>
 <tr><td>Black holes with the inside cut out (generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, superradiance)</td><td>The same 3 layers. The values at the edge of the cut-out region may come from another block.</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
 </tbody>
 </table>
@@ -523,11 +523,23 @@
 <li><strong>Same results.</strong> A grid cut into 1 to 64 blocks on one card: no value differs from the uncut grid&rsquo;s.</li>
 <li><strong>Small blocks are slower.</strong> A plain grid of 97&sup3; points needs 12.3&nbsp;ns per point and stage uncut, and 16.3&nbsp;ns in blocks of about 48&sup3;: 32&nbsp;% more, where the aim was at most 5&nbsp;%. That is why blocks are chosen as large as possible.</li>
 </ul>
-<p><strong>Not run on real cards:</strong> several cards in one computer, and stars, boson and Proca stars, light and cosmology on several cards. In tests with emulated cards no value differs.</p>
+<h3>Four cards in one computer</h3>
+<p>Release 0.15.0 on four rented NVIDIA A100 cards, 25 December 2026 (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record</a>). Black holes, neutron stars with magnetic fields and neutrinos, boson and Proca stars and cosmology ran on one to four cards. <strong>No value differs.</strong> One of the eight comparisons for neutrinos on four cards ran out of time.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Grid</th><th>One card, per step</th><th>Four cards</th><th>Times as fast</th></tr></thead>
+<tbody>
+<tr><td>Two black holes, 53 million points</td><td>115.6&nbsp;s</td><td>29.0&nbsp;s</td><td>3.99</td></tr>
+<tr><td>One black hole, 109 million points</td><td>432.8&nbsp;s</td><td>109.6&nbsp;s</td><td>3.95</td></tr>
+<tr><td>Cosmology, 384&sup3; points</td><td>3.14&nbsp;s</td><td>0.95&nbsp;s</td><td>3.30</td></tr>
+<tr><td>Two neutron stars, the middle one of three grids (N = 96)</td><td>38.9&nbsp;s</td><td>12.6&nbsp;s</td><td>3.10</td></tr>
+<tr><td>Two black holes, 3.2 million points</td><td>5.5&nbsp;s</td><td>2.5&nbsp;s</td><td>2.20</td></tr>
+</tbody></table></div>
+<p>Small grids gain least. <strong>The program&rsquo;s own estimate of the time is not good yet</strong> on these cards: for cosmology it is about half of what a step takes. More: <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
+<p><strong>Not run on real cards:</strong> light on several cards, and anything but black holes on two computers. In tests with emulated cards no value differs.</p>
 
 <h2 id="status">Status</h2>
-<p>In release 0.15, for black holes on two computers: see <a href="#physics">which physics it covers</a>. How to use it: <a href="../docs/gpu.html#several-cards-and-two-computers">the guide</a>.</p>
-<p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. Tested on real cards: two computers, one with an NVIDIA and one with an AMD card. The connection is not encrypted: use a direct cable or a network you trust.</p>
+<p>In release 0.15, for black holes on two computers and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. How to use it: <a href="../docs/gpu.html#several-cards-and-two-computers">the guide</a>.</p>
+<p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. Tested on real cards: two computers, one with an NVIDIA and one with an AMD card, and four NVIDIA A100 cards in one computer. The connection is not encrypted: use a direct cable or a network you trust.</p>
 <p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. The internet is too slow.</p>
 <p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>
 		</div>

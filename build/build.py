@@ -950,9 +950,17 @@ def scaling_table(m):
     when = lambda c: "version open" if c["version"] == "open" else c["version"]
     ref = lambda c: f'<a href="roadmap.html#{scale_id(c["item"])}">{when(c).replace(" ", "&nbsp;")}</a>'
     tests = lambda c: ("tests, " if c["version"] == "open" else "tests ") + ("" if c["version"] == "open" or c["version"].startswith("after") else "in ") + ref(c)
+    cap = lambda t: t[0].upper() + t[1:]
+    def second_leads(r, v):
+        """The second strategy works today and the first does not yet."""
+        return "second" in v and r[v["second"]["key"]]["status"] == "works today" != r[v["strategies"][0]]["status"]
+    first = lambda r, v: r[v["second"]["key"] if second_leads(r, v) else v["strategies"][0]]
     def detail(r, v):
         """What stands beside a level's status: in part, the version, and the second strategy when its status differs."""
-        c, out = r[v["strategies"][0]], []
+        c = r[v["strategies"][0]]
+        if second_leads(r, v):
+            a = r[v["second"]["key"]]
+            return f'{cap(v["second"]["name"])}{", in part" if a.get("partly") else ""}' + (f'; {v["first"][0].lower() + v["first"][1:]}: {ref(c)}' if "item" in c else "")
         if "second" in v and r[v["second"]["key"]]["status"] != c["status"]:
             a = r[v["second"]["key"]]
             assert a["status"] == "planned", (r["evolver"], v["name"])
@@ -967,20 +975,19 @@ def scaling_table(m):
             assert c["status"] in SCALE, (r["evolver"], k)
             assert ("test" in c) == (c["status"] == "works today") and ("item" in c) == (c["status"] in ("planned", "research")), (r["evolver"], k)
             assert "item" not in c or items[c["item"]]["version"] == c["version"], (r["evolver"], k)
-        first = lambda v: r[v["strategies"][0]]
         body += f'<tr><th scope="row">{esc(r["evolver"])}</th>' + "".join(
-            f'<td>{badge(first(v)["status"])}' + (f"<br><small>{detail(r, v)}</small>" if detail(r, v) else "") + "</td>" for v in levels) + "</tr>\n"
+            f'<td>{badge(first(r, v)["status"])}' + (f"<br><small>{detail(r, v)}</small>" if detail(r, v) else "") + "</td>" for v in levels) + "</tr>\n"
         lines = ""
         for st in SCALE:
-            vs = [v for v in levels if first(v)["status"] == st]
+            vs = [v for v in levels if first(r, v)["status"] == st]
             if vs:
                 lines += (f'<span class="scale-line">{badge(st)} <span>' + "".join(
                     f'<span class="scale-level">{v["name"]}' + (f" ({detail(r, v)})" if detail(r, v) else "") + "</span>" for v in vs) + "</span></span>")
         def note(v):
-            c = first(v)
+            c = r[v["strategies"][0]]
             if "second" in v and r[v["second"]["key"]]["note"] != c["note"]:
                 a = r[v["second"]["key"]]
-                return f'{v["first"]}: {esc(c["note"])} {v["second"]["name"][0].upper() + v["second"]["name"][1:]}: ' + (f"{tests(a)}. " if "item" in a else "") + esc(a["note"])
+                return f'{v["first"]}: ' + (f"{ref(c)}. " if "item" in c and a["status"] == "works today" else "") + f'{esc(c["note"])} {v["second"]["name"][0].upper() + v["second"]["name"][1:]}: ' + (f"{tests(a)}. " if "item" in a else "") + esc(a["note"])
             return esc(c["note"])
         notes = "".join(f'<li><strong>{v["name"]}.</strong> {note(v)}</li>\n' for v in levels)
         cards += (f'<details class="scale-card">\n<summary><span class="scale-name">{esc(r["evolver"])}</span>{lines}<span class="scale-more">Notes</span></summary>\n'
