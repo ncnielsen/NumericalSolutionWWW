@@ -57,7 +57,8 @@ SUBNAV = {
         ("verification/release-test.html", "Releases"), ("verification/open-problems.html", "Open problems")]),
     "scalability": ("Scalability and performance", [
         ("scalability.html", "Overview"), ("scalability/gpus.html", "Hardware acceleration"), ("scalability/cluster.html", "Distributed cluster"),
-        ("scalability/multi-gpu.html", "Domain decomposition"), ("scalability/measurements.html", "Measured performance")]),
+        ("scalability/multi-gpu.html", "Domain decomposition"), ("scalability/measurements.html", "Measured performance"),
+        ("scalability/black-holes-0.004.html", "Black holes at 0.004&nbsp;M")]),
 }
 
 # research projects and reproductions have names, not numbers (D48): wherever an old text still says "Study N", the build names it
@@ -525,6 +526,115 @@ def measurements_runs():
             + ", ".join(f'<a href="verification/releases/{v}.html#runs">{v}</a>' for v in versions) + ".</p>")
 
 
+def bh0004(part):
+    """The tables of scalability/black-holes-0.004.html, all from data/black_holes_0004.json: a new measurement is one edit there.
+    Worked out here: seconds per M, ns per point and stage (four stages a step), the whole run (each phase's seconds per M times its
+    length, only if every phase that lasts was measured) and its price."""
+    d = load("black_holes_0004.json")
+    layouts, rent = d["layouts"], d["rent"]["per_card_hour_usd"]
+    usd = lambda x: f"${x:,.2f}" if x < 10 else f"${x:,.0f}"
+    sig = lambda x: f"{x:.0f}" if x >= 100 else f"{x:.1f}"
+    million = lambda n: f"{n / 1e6:.0f}" if n >= 1e7 else f"{n / 1e6:.1f}"
+    table = lambda heads, rows: ('<div class="table-responsive">\n<table class="data">\n<thead><tr>' + "".join(f"<th>{h}</th>" for h in heads) + "</tr></thead>\n<tbody>\n"
+                                 + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>\n" for r in rows) + "</tbody>\n</table>\n</div>")
+
+    def per_m(lay, steps):
+        assert len(steps) == len(lay["phases"]), "black_holes_0004.json: one time per phase (null if not measured)"
+        return [None if s is None else s / lay["coarse_step_M"] for s in steps]
+
+    def whole(lay, steps):
+        """Seconds of 250 M, or None if a phase that lasts has no time (or the layout has no whole run)."""
+        lasts = [p["lasts_M"] for p in lay["phases"]]
+        if None in lasts or any(l and t is None for l, t in zip(lasts, per_m(lay, steps))):
+            return None
+        return sum(l * t for l, t in zip(lasts, per_m(lay, steps)) if l)
+
+    def span(values, unit):
+        v = [x for x in values if x is not None]
+        lo, hi = sig(min(v)), sig(max(v))
+        return (lo if lo == hi else f"{lo} to {hi}") + "&nbsp;" + unit
+
+    if part == "layouts":
+        rows = []
+        for lay in layouts.values():
+            n = [p["points"] for p in lay["phases"]]
+            points = million(n[0]) if len(n) == 1 else f"{million(n[0])} to {million(n[-1])}"
+            rows.append(f'<h3>{lay["name"]}</h3>\n<p>{lay["what"]}</p>\n<ul>\n<li><strong>What has 0.0039&nbsp;M:</strong> {lay["where"][0].lower() + lay["where"][1:]}</li>\n'
+                        f'<li><strong>Points across a horizon:</strong> {lay["across"]}.</li>\n<li><strong>Points in all:</strong> {points}&nbsp;million.</li>\n'
+                        f'<li><strong>Memory on the cards:</strong> {lay["memory"]}.</li>\n</ul>')
+        return '<div class="prose">\n' + "\n".join(rows) + "\n</div>"
+    if part == "covered":
+        rows = []
+        for r in d["covered"]["rows"]:
+            m = [s / d["covered"]["coarse_step_M"] for s in r["step_s"]]
+            price = lambda s: usd(s / 3600 * rent * r["n"])
+            lo, hi = price(min(m)), price(max(m))
+            if r["lasts_M"]:
+                t = sum(a * b for a, b in zip(m, r["lasts_M"]))
+                cost = f'{sum(r["lasts_M"])}&nbsp;M: about {t / 3600:.0f}&nbsp;h, {price(t)}'
+            else:
+                cost = "about " + (lo if lo == hi else f"{lo} to {hi}") + " per&nbsp;M"
+            rows.append(f'<tr><td>{r["name"]}</td><td>{r["points"]} points</td><td>{r["cards"]}</td><td class="r">{span(m, "s per&nbsp;M")}</td><td class="r">{cost}</td></tr>\n')
+        return lines_table(("Grid", "Points", "Cards", "Calculated time", "Calculated price"), "".join(rows), "bh0004")
+    if part == "setups":
+        body = ""
+        for key, lay in layouts.items():
+            body += f'<tr class="group"><td colspan="5"><strong>{lay["name"]}</strong></td></tr>\n'
+            for r in (r for r in d["setups"] if r["layout"] == key):
+                rented, steps, more = r["where"] == "rented", r["step_s"], []
+                price = f'{usd(rent * r["n"])} an hour' if rented else "own card" + ("s" if r["n"] > 1 else "")
+                if steps:
+                    full = whole(lay, steps) if r.get("whole", True) else None  # "whole": false: single steps did not predict a known run there
+                    ns = [None if s is None else s * 1e9 / 4 / p["point_steps"] for s, p in zip(steps, lay["phases"])]
+                    more = [("Time per coarse step", span(steps, "s") + f' (a step is {lay["coarse_step_M"]:g}&nbsp;M)'), ("Time per point and stage", span(ns, "ns")),
+                            ("Memory on each card", span(r["memory_gb"], "GB") if r.get("memory_gb") else "not recorded"), ("Date", r["date"]), ("Version", r["version"]),
+                            ("Commit", f'<a href="https://github.com/ncnielsen/roemer/commit/{r["commit"]}">{r["commit"]}</a>'), ("Source", src_link(r["source"], "record of the runs"))]
+                    pace, total = span(per_m(lay, steps), "s per&nbsp;M"), seconds(full, True) if full else r.get("full", "&mdash;")
+                    if rented and full:
+                        price = f'{usd(full / 3600 * rent * r["n"])} a run'
+                    elif rented and lay["phases"][0]["lasts_M"] is None:
+                        price = f'{usd(per_m(lay, steps)[0] / 3600 * rent * r["n"])} per&nbsp;M'
+                elif r.get("status") == "no-fit":
+                    pace, total, price = "&mdash;", "does not fit", "&mdash;"
+                else:
+                    pace, total = '<span class="wide">not measured yet</span>', "not measured yet"
+                name = r["cards"] + (f'<br><small>{r["way"]}</small>' if r.get("way") else "")
+                more.append(("Note", r.get("note")))
+                if any(v for _, v in more):
+                    body += line(name, more, r["where"], pace, total, price)
+                else:
+                    body += f'<tr><td>{name}</td><td>{r["where"]}</td><td>{pace}</td><td class="r">{total}</td><td class="r">{price}</td></tr>\n'
+        return (lines_table(("Cards", "Own or rented", "Time per M", "Whole run, 250&nbsp;M (estimated)", "Price"), body, "bh0004") + "\n"
+                f'<p class="small">Open a line for its time per step and per point, memory, date, version and commit. A step gets slower from the first phase to the last, hence two numbers. '
+                f'Price: {d["rent"]["what"]}, ${rent:.2f} per card and hour, read on {d["rent"]["read"]}.</p>')
+    if part == "phases":
+        out = ""
+        for key, lay in layouts.items():
+            rs = [r for r in d["setups"] if r["layout"] == key and r["step_s"]]
+            if rs and len(lay["phases"]) > 1:
+                rows = [(f'{p["merged"]} of {len(lay["phases"]) - 1}', f'{p["lasts_M"]}&nbsp;M' if p["lasts_M"] else "under 1&nbsp;M, not counted", million(p["points"]) + "&nbsp;million",
+                         *(f'{sig(per_m(lay, r["step_s"])[i])}&nbsp;s' if r["step_s"][i] is not None else "does not fit" if r.get("full", "").endswith("does not fit") else "not measured yet" for r in rs))
+                        for i, p in enumerate(lay["phases"])]
+                out += f'<h3>{lay["name"]}: seconds per M, phase by phase</h3>\n' + table(("Levels merged", "Lasts", "Points", *(r["cards"] + (f', {r["way"]}' if r.get("way") else "") for r in rs)), rows) + "\n"
+        return out.rstrip("\n")
+    if part == "two_computers":
+        t = d["two_computers"]
+        ns = lambda s, r: f'{sig(s)}&nbsp;s<br><small>{s * 1e9 / 4 / r["point_steps"]:.1f}&nbsp;ns per point and stage</small>'
+        rows = [(r["name"], ns(r["alone_s"], r) if r["alone_s"] else r["alone_text"], ns(r["both_s"], r)) for r in t["runs"]]
+        return (table(("Grid", "RTX 4090 alone, per step", "Both computers, per step"), rows) + "\n"
+                f'<p class="small">{t["date"]}, version {t["version"]}, commit <a href="https://github.com/ncnielsen/roemer/commit/{t["commit"]}">{t["commit"]}</a>; {src_link(t["source"], "record")}. '
+                "The first computer&rsquo;s processor was busy with other work, so the times are rough.</p>")
+    if part == "predictions":
+        rows = []
+        for r in d["predictions"]["rows"]:
+            lay = layouts[r["layout"]]
+            full, m = whole(lay, r["step_s"]), per_m(lay, r["step_s"])
+            cost = lambda s: usd(s / 3600 * rent * r["n"]) if r["rented"] else "own cards"
+            rows.append((r["layout"], r["cards"], span(m, "s"), f"{full / 3600:.1f}&nbsp;h, {cost(full)}" if full else cost(m[0]) + " per&nbsp;M"))
+        return table(("Grid", "Cards", "Per M", "Whole run"), rows)
+    raise KeyError(part)
+
+
 def measurements_overview_problems():
     """Overview: the main runs of three telling problems (data/measurements.json, "main": true); the whole list is on scalability/measurements.html."""
     d = load("measurements.json")
@@ -840,9 +950,17 @@ def scaling_table(m):
     when = lambda c: "version open" if c["version"] == "open" else c["version"]
     ref = lambda c: f'<a href="roadmap.html#{scale_id(c["item"])}">{when(c).replace(" ", "&nbsp;")}</a>'
     tests = lambda c: ("tests, " if c["version"] == "open" else "tests ") + ("" if c["version"] == "open" or c["version"].startswith("after") else "in ") + ref(c)
+    cap = lambda t: t[0].upper() + t[1:]
+    def second_leads(r, v):
+        """The second strategy works today and the first does not yet."""
+        return "second" in v and r[v["second"]["key"]]["status"] == "works today" != r[v["strategies"][0]]["status"]
+    first = lambda r, v: r[v["second"]["key"] if second_leads(r, v) else v["strategies"][0]]
     def detail(r, v):
         """What stands beside a level's status: in part, the version, and the second strategy when its status differs."""
-        c, out = r[v["strategies"][0]], []
+        c = r[v["strategies"][0]]
+        if second_leads(r, v):
+            a = r[v["second"]["key"]]
+            return f'{cap(v["second"]["name"])}{", in part" if a.get("partly") else ""}' + (f'; {v["first"][0].lower() + v["first"][1:]}: {ref(c)}' if "item" in c else "")
         if "second" in v and r[v["second"]["key"]]["status"] != c["status"]:
             a = r[v["second"]["key"]]
             assert a["status"] == "planned", (r["evolver"], v["name"])
@@ -857,20 +975,19 @@ def scaling_table(m):
             assert c["status"] in SCALE, (r["evolver"], k)
             assert ("test" in c) == (c["status"] == "works today") and ("item" in c) == (c["status"] in ("planned", "research")), (r["evolver"], k)
             assert "item" not in c or items[c["item"]]["version"] == c["version"], (r["evolver"], k)
-        first = lambda v: r[v["strategies"][0]]
         body += f'<tr><th scope="row">{esc(r["evolver"])}</th>' + "".join(
-            f'<td>{badge(first(v)["status"])}' + (f"<br><small>{detail(r, v)}</small>" if detail(r, v) else "") + "</td>" for v in levels) + "</tr>\n"
+            f'<td>{badge(first(r, v)["status"])}' + (f"<br><small>{detail(r, v)}</small>" if detail(r, v) else "") + "</td>" for v in levels) + "</tr>\n"
         lines = ""
         for st in SCALE:
-            vs = [v for v in levels if first(v)["status"] == st]
+            vs = [v for v in levels if first(r, v)["status"] == st]
             if vs:
                 lines += (f'<span class="scale-line">{badge(st)} <span>' + "".join(
                     f'<span class="scale-level">{v["name"]}' + (f" ({detail(r, v)})" if detail(r, v) else "") + "</span>" for v in vs) + "</span></span>")
         def note(v):
-            c = first(v)
+            c = r[v["strategies"][0]]
             if "second" in v and r[v["second"]["key"]]["note"] != c["note"]:
                 a = r[v["second"]["key"]]
-                return f'{v["first"]}: {esc(c["note"])} {v["second"]["name"][0].upper() + v["second"]["name"][1:]}: ' + (f"{tests(a)}. " if "item" in a else "") + esc(a["note"])
+                return f'{v["first"]}: ' + (f"{ref(c)}. " if "item" in c and a["status"] == "works today" else "") + f'{esc(c["note"])} {v["second"]["name"][0].upper() + v["second"]["name"][1:]}: ' + (f"{tests(a)}. " if "item" in a else "") + esc(a["note"])
             return esc(c["note"])
         notes = "".join(f'<li><strong>{v["name"]}.</strong> {note(v)}</li>\n' for v in levels)
         cards += (f'<details class="scale-card">\n<summary><span class="scale-name">{esc(r["evolver"])}</span>{lines}<span class="scale-more">Notes</span></summary>\n'
@@ -1285,6 +1402,8 @@ def render(name, prefix, facts):
         return measurements_area(int(name.split(":")[1]))
     if name == "measurements_runs":
         return measurements_runs()
+    if name.startswith("bh0004:"):
+        return bh0004(name.split(":")[1])
     if name == "measurements_overview_problems":
         return measurements_overview_problems()
     if name == "measurements_overview_gpus":
