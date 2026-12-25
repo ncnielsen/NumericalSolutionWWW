@@ -195,6 +195,46 @@
      "expected": "Einstein Toolkit, release ET_2026_05, which solves another form of the equations (BSSN; Roemer: Z4c): 1.10640 times the first size at t = 100 for A = 0.01 (Roemer 1.10638), and 1.26424 at t = 60 for A = 0.1 (Roemer 1.26280)",
      "verdict": "pass",
      "mark": "set before the runs (<a href=\"https://github.com/ncnielsen/roemer/commit/95cc22d6\"><code>95cc22d6</code></a>): at 200 points and three times for each wave, a difference of at most 1&nbsp;% of the first size; at t = 14 at least half of the wave left in both codes"
+    },
+    {
+     "since": "0.16",
+     "title": "A gauge wave along the diagonal: failed",
+     "piece": "spacetime",
+     "kind": "exact",
+     "result": "The weak wave (A = 0.01) passes: order 4.01, and an error of at most 0.02&nbsp;% of the wave after 100 crossings on the finest grid. <strong>The strong wave (A = 0.1) misses:</strong> its error is 2.8&nbsp;%, where 1&nbsp;% is allowed. It does shrink at order 3.97. The same strong wave along an axis has an error of 0.13&nbsp;%.",
+     "expected": "The exact solution, turned by 45 degrees as in <a href=\"https://arxiv.org/abs/0709.3559\">Babiuc et al. 2008</a>",
+     "verdict": "fail",
+     "mark": "runs to T = 100; order 3.5 to 4.5; error at &rho; = 3 at most 1&nbsp;% of the wave (a tolerance of our own)",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md",
+      "list": [
+       {
+        "criterion": "All six runs reach T = 100",
+        "ours": "all six",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.01",
+        "ours": "4.01",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.01",
+        "ours": "at most 0.019&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.1",
+        "ours": "3.97",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.1",
+        "ours": "2.8&nbsp;%",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/spacetime-benchmarks.html"
@@ -703,7 +743,7 @@
      "title": "A second magnetised star at rest, tried blind: failed",
      "piece": "magnetic",
      "kind": "exact",
-     "result": "A star of 1.755 solar masses. The loss of magnetic energy less the work on the star shrinks at order 3.17. <strong>But outside the star there is up to 1.5&nbsp;% of the magnetic energy</strong> at a spacing of 0.25, in the outermost cells of the grid, <strong>and the run does not say so</strong>. At 0.20 it is 0.006&nbsp;%, still growing. <strong>Likely:</strong> the known fault of the outer boundary. See <a href=\"verification/neutron-stars.html#second-magnetised-star\">the account</a>.",
+     "result": "A star of 1.755 solar masses. The loss of magnetic energy less the work on the star shrinks at order 3.17. <strong>But outside the star there is up to 1.5&nbsp;% of the magnetic energy</strong> at a spacing of 0.25, in the outermost cells of the grid, <strong>and the run does not say so</strong>. At 0.20 it is 0.006&nbsp;%, still growing. <strong>The cause is shown:</strong> it is the known fault of the outer boundary. Two runs that differ only in the option <code>a_outer = \"gradient\"</code> keep it below 2&times;10<sup>&minus;16</sup>. The verdict stays, as it was asked without the option. See <a href=\"verification/neutron-stars.html#second-magnetised-star\">the account</a>.",
      "expected": "A loss, less the work, that shrinks at an order of at least 1.5; no field outside the star",
      "verdict": "fail",
      "mark": "order at least 1.5; outside the star below 10<sup>&minus;4</sup> of the magnetic energy; no intervention. Set before the runs",
@@ -723,6 +763,91 @@
        {
         "criterion": "No intervention",
         "ours": "none",
+        "verdict": "met"
+       }
+      ]
+     }
+    },
+    {
+     "since": "0.16",
+     "title": "Four more kinds of neutron-star matter",
+     "piece": "fluid",
+     "kind": "paper",
+     "result": "Greatest mass and radius of stars made of four kinds of matter: MPA1 2.4564 solar masses and 12.434 km; H4 2.0139 and 13.951; ENG 2.2380 and 11.969; MS1 2.7528 and 14.925. All eight numbers are within 0.06&nbsp;% of the published ones.",
+     "expected": "<a href=\"https://arxiv.org/abs/0812.2163\">Read et al. 2009</a>, Table III: 2.4571 and 12.441; 2.0147 and 13.959; 2.2389 and 11.976; 2.7521 and 14.927",
+     "verdict": "pass",
+     "mark": "each of the eight numbers within 0.2&nbsp;%",
+     "paper": "<a href=\"https://arxiv.org/abs/0812.2163\">Read et al. 2009</a>",
+     "quantity": "Greatest mass, and radius at 1.4 solar masses, for four laws of matter",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/ac928132\"><code>ac928132</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "All eight within 0.06&nbsp;% (0.2&nbsp;% allowed)",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md",
+      "list": [
+       {
+        "criterion": "MPA1: greatest mass and radius at 1.4 solar masses within 0.2&nbsp;%",
+        "ours": "2.4564 against 2.4571; 12.434 km against 12.441 km",
+        "verdict": "met"
+       },
+       {
+        "criterion": "H4: greatest mass and radius at 1.4 solar masses within 0.2&nbsp;%",
+        "ours": "2.0139 against 2.0147; 13.951 km against 13.959 km",
+        "verdict": "met"
+       },
+       {
+        "criterion": "ENG: greatest mass and radius at 1.4 solar masses within 0.2&nbsp;%",
+        "ours": "2.2380 against 2.2389; 11.969 km against 11.976 km",
+        "verdict": "met"
+       },
+       {
+        "criterion": "MS1: greatest mass and radius at 1.4 solar masses within 0.2&nbsp;%",
+        "ours": "2.7528 against 2.7521; 14.925 km against 14.927 km",
+        "verdict": "met"
+       }
+      ]
+     }
+    },
+    {
+     "since": "0.16",
+     "title": "Magnetised gas falling into a black hole",
+     "piece": "magnetic",
+     "kind": "paper",
+     "result": "After 100M the density differs from the exact flow by at most 3.7&nbsp;% and 1.7&nbsp;% with a strong field on two grids, and by 1.3&nbsp;% with a weaker one. That is about half of the published errors at the same spacing. It shrinks at order 2.00. <strong>Without a field</strong> the error is 0.29&nbsp;%, 30 times the published one; this was reported, not judged.",
+     "expected": "The exact flow; errors at most those of <a href=\"https://arxiv.org/abs/1304.5544\">M&ouml;sta et al. 2014</a>: 7.4, 3.9 and 2.2&nbsp;%",
+     "verdict": "pass",
+     "mark": "runs to 100M; largest error of the density at most the paper&rsquo;s in the three runs with a field; order at least 1.5",
+     "paper": "<a href=\"https://arxiv.org/abs/1304.5544\">M&ouml;sta et al. 2014</a>",
+     "quantity": "Error of the density when magnetised gas falls into a black hole",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f0196c9c\"><code>f0196c9c</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "3.7, 1.7 and 1.3&nbsp;% (at most 7.4, 3.9 and 2.2&nbsp;%); order 2.00",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md",
+      "list": [
+       {
+        "criterion": "The three runs with a field reach t = 100M",
+        "ours": "all three",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Strong field, spacing 0.11M: error at most 7.42&nbsp;%",
+        "ours": "3.71&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Strong field, spacing 0.073M: at most 3.92&nbsp;%",
+        "ours": "1.65&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Weaker field, spacing 0.11M: at most 2.21&nbsp;%",
+        "ours": "1.34&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Order at least 1.5 from the coarser to the finer grid",
+        "ours": "2.00",
         "verdict": "met"
        }
       ]
@@ -799,6 +924,56 @@
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
+    },
+    {
+     "since": "0.16",
+     "title": "A gauge wave over 1000 crossings: failed",
+     "piece": "harmonic",
+     "kind": "paper",
+     "result": "The weak wave (A = 0.01) passes: on every grid the error stays below the published one, on the finest at 2&nbsp;% of it, and shrinks at order 4.00. <strong>The strong wave (A = 0.1) misses.</strong> On the coarsest grid the error reaches 3.25, which is 23 times the published one. On the two finer grids it is below, 88 and 18&nbsp;% of it, but on the middle grid the wave is too far off for the order to be read.",
+     "expected": "<a href=\"https://arxiv.org/abs/0709.3559\">Babiuc et al. 2008</a>, Fig. 7: errors at T = 1000 of 0.014, 0.011 and 0.0029 (A = 0.01) and 0.143, 0.112 and 0.033 (A = 0.1)",
+     "verdict": "fail",
+     "mark": "all runs reach T = 1000; error at most the paper&rsquo;s from T = 100 on, in all six cases; order 3.5 to 4.5 from &rho; = 2 to 4",
+     "paper": "<a href=\"https://arxiv.org/abs/0709.3559\">Babiuc et al. 2008</a>",
+     "quantity": "Largest error of a gauge wave over 1000 crossing times",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/ac928132\"><code>ac928132</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "A = 0.01: at most 0.96 times the paper&rsquo;s error, order 4.00, met. A = 0.1: 22.7 times it on the coarsest grid, and no order to be read, missed",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md",
+      "list": [
+       {
+        "criterion": "All six runs reach T = 1000 with finite values",
+        "ours": "all six",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.01: error at most the paper&rsquo;s at &rho; = 1, 2 and 4",
+        "ours": "0.96, 0.079 and 0.018 times it",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.01: order 3.5 to 4.5 from &rho; = 2 to 4",
+        "ours": "4.00",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.1: error at most the paper&rsquo;s at &rho; = 1",
+        "ours": "22.7 times it",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "A = 0.1: the same at &rho; = 2 and 4",
+        "ours": "0.88 and 0.18 times it",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.1: order 3.5 to 4.5 from &rho; = 2 to 4",
+        "ours": "not to be read: out of step at &rho; = 2 (error 0.099)",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/harmonic-excision.html"
@@ -1074,6 +1249,41 @@
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;6</sup>"
+    },
+    {
+     "since": "0.16",
+     "title": "The scalar field of a hole, grown and settled: failed",
+     "piece": "sgb",
+     "kind": "exact",
+     "result": "A hole starts without a scalar field; the field grows and settles. After 100M its average over the horizon is 1.58&nbsp;% too low at spin 0.5 with a spacing of 0.1M, and 0.35&nbsp;% too low without spin, where 0.3&nbsp;% is allowed. <strong>On the finer grid (0.067M) it is 0.21&nbsp;% too high at spin 0.5: met.</strong> So the grid of 0.1M is too coarse; two spacings do not show an order.",
+     "expected": "The exact average for a weak coupling: 1.8333 without spin and 1.7665 at spin 0.5, in units of &lambda;/M&sup2;",
+     "verdict": "fail",
+     "mark": "all three runs within 0.3&nbsp;% at 100M; without spin also at 40, 60 and 80M",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md",
+      "list": [
+       {
+        "criterion": "Spin 0.5, spacing 0.1M: within 0.3&nbsp;% at 100M",
+        "ours": "&minus;1.58&nbsp;%",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "Spin 0.5, spacing 0.067M: within 0.3&nbsp;%",
+        "ours": "+0.21&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "No spin, spacing 0.1M: within 0.3&nbsp;%",
+        "ours": "&minus;0.35&nbsp;%",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "No spin: within 0.3&nbsp;% of the exact curve at 40, 60 and 80M",
+        "ours": "&minus;0.44, &minus;0.43 and &minus;0.42&nbsp;%",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/beyond-gr.html"
@@ -1373,6 +1583,71 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.16",
+     "title": "The ringing after a head-on collision",
+     "piece": "psi4",
+     "kind": "paper",
+     "result": "Two holes of half the mass each fall together and the new one rings like a struck bell. On spheres at r = 20, 25 and 30M the frequency is 0.42, 0.31 and 0.39&nbsp;% low, and the damping is off by &minus;4.9, +3.2 and &minus;5.3&nbsp;%. The run is of 13 December 2026, made with an older version; its ringing was read for this check, on 24 December.",
+     "expected": "<a href=\"https://arxiv.org/abs/0905.2975\">Berti, Cardoso &amp; Starinets 2009</a>: M&omega; = 0.3737 &minus; 0.0890i for a hole without spin",
+     "verdict": "pass",
+     "mark": "at each of the three radii: frequency within 2&nbsp;%, damping within 7&nbsp;%",
+     "paper": "<a href=\"https://arxiv.org/abs/0905.2975\">Berti, Cardoso &amp; Starinets 2009</a>",
+     "quantity": "Frequency and damping of the ringing after a head-on collision",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/ac928132\"><code>ac928132</code></a>, 24 Dec 2026, before the record was read",
+     "judged": "criteria set before the result was known",
+     "outcome": "Frequency within 0.42&nbsp;% (2&nbsp;% allowed), damping within 5.3&nbsp;% (7&nbsp;% allowed)",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md",
+      "list": [
+       {
+        "criterion": "Frequency within 2&nbsp;% of 0.3737/M at r = 20, 25 and 30M",
+        "ours": "&minus;0.42, &minus;0.31 and &minus;0.39&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Damping within 7&nbsp;% of 0.0890/M at the same radii",
+        "ours": "&minus;4.9, +3.2 and &minus;5.3&nbsp;%",
+        "verdict": "met"
+       }
+      ]
+     }
+    },
+    {
+     "since": "0.16",
+     "title": "Robinson&ndash;Trautman waves at infinity: failed",
+     "piece": "cce",
+     "kind": "exact",
+     "result": "An exact solution with strong waves, carried to infinity. The errors are tiny: 6&times;10<sup>&minus;9</sup> of the news for a weak wave (A = 0.01) and 2&times;10<sup>&minus;9</sup> for a strong one (A = 0.1), far inside what was allowed for the strong one. <strong>But for the weak wave the error does not fall when the angular grid is made finer,</strong> as was asked: it stays between 1 and 6&times;10<sup>&minus;9</sup>.",
+     "expected": "The exact solution, with an error that falls as the angular grid is refined",
+     "verdict": "fail",
+     "mark": "error at l = 16: news at most 10<sup>&minus;8</sup> (A = 0.01) and 10<sup>&minus;6</sup> (0.1), strain 10<sup>&minus;5</sup>; from l = 8 to 12 to 16 the error of the news falls at least tenfold each time, unless it is below 10<sup>&minus;9</sup>",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md",
+      "list": [
+       {
+        "criterion": "A = 0.01: error of the news at most 10<sup>&minus;8</sup>, of the strain 10<sup>&minus;5</sup>",
+        "ours": "6.4&times;10<sup>&minus;9</sup> and 1.6&times;10<sup>&minus;8</sup>",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.1: news at most 10<sup>&minus;6</sup>, strain 10<sup>&minus;5</sup>",
+        "ours": "1.6&times;10<sup>&minus;9</sup> and 2.0&times;10<sup>&minus;9</sup>",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.1: the error falls at least tenfold from l = 8 to 12 and to 16",
+        "ours": "26 and 88 times",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.01: the same, unless it is below 10<sup>&minus;9</sup>",
+        "ours": "it grows 1.6 and 2.3 times",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/waves.html"
@@ -1481,7 +1756,7 @@
    "piece": "Spacetime: Z4c and CCZ4",
    "page": "verification/spacetime-benchmarks.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
-   "comment": "Judged again on 23 December 2026, by criteria from the papers, set when our older results were known. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed; with an option that is off by default it passes. The expanding Gowdy test ends earlier than in the paper. The collapsing one passes against the exact solution; before, Z4c failed against the paper, which evolves another system of equations. In the puncture gauge the waves fail again in new runs, also on a finer grid. There another code, the Einstein Toolkit, gives the same lapse as Roemer, and its strong wave collapses at the same time within the criterion. The tests against exact solutions pass, for all four formulations, but over short times."
+   "comment": "Judged again on 23 December 2026, by criteria from the papers, set when our older results were known. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed; with an option that is off by default it passes. The expanding Gowdy test ends earlier than in the paper. The collapsing one passes against the exact solution; before, Z4c failed against the paper, which evolves another system of equations. In the puncture gauge the waves fail again in new runs, also on a finer grid. There another code, the Einstein Toolkit, gives the same lapse as Roemer, and its strong wave collapses at the same time within the criterion. The tests against exact solutions pass, for all four formulations, but over short times. A strong gauge wave along the diagonal fails, with an error of 2.8&nbsp;% where 1&nbsp;% is allowed; a weak one passes."
   },
   {
    "key": "blackholes",
@@ -1494,22 +1769,22 @@
    "key": "fluid",
    "piece": "Perfect fluid and neutron stars",
    "page": "verification/neutron-stars.html",
-   "papers": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>; <a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>",
-   "comment": "Three comparisons fail by criteria set on 23 December 2026, and until then were not called failed: a star in equilibrium drifts, from two causes that are now shown but not repaired; an unstable star that expands bounces too weakly; and the binary merger misses its time and frequency and does not converge. The shock tube passes, and so does the unstable star&rsquo;s collapse; the exact-solution tests pass."
+   "papers": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>; <a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>; <a href=\"https://arxiv.org/abs/0812.2163\">Read et al. 2009</a>",
+   "comment": "Three comparisons fail by criteria set on 23 December 2026, and until then were not called failed: a star in equilibrium drifts, from two causes that are now shown but not repaired; an unstable star that expands bounces too weakly; and the binary merger misses its time and frequency and does not converge. The shock tube passes, and so does the unstable star&rsquo;s collapse; the exact-solution tests pass. Stars of four more kinds of matter agree with the published masses and radii."
   },
   {
    "key": "magnetic",
    "piece": "Magnetic fields, nuclear tables and neutrinos",
    "page": "verification/neutron-stars.html#frontier",
-   "papers": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>",
-   "comment": "The magnetised merger, run three times, fails two of five criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion but the number of orbits still misses, narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its criterion for convergence; the scheme&rsquo;s own part of the loss does converge. The outer boundary makes a spurious magnetic field, a fault of the default; 0.15 has an option without it. The other tests against exact solutions pass: waves, a shock tube, the nuclear tables and the neutrinos."
+   "papers": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>; <a href=\"https://arxiv.org/abs/1304.5544\">M&ouml;sta et al. 2014</a>",
+   "comment": "The magnetised merger, run three times, fails two of five criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion but the number of orbits still misses, narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its criterion for convergence; the scheme&rsquo;s own part of the loss does converge. The outer boundary makes a spurious magnetic field, a fault of the default; 0.15 has an option without it. Gas with a strong field, falling into a black hole, errs less than in the paper: passed. The other tests against exact solutions pass: waves, a shock tube, the nuclear tables and the neutrinos."
   },
   {
    "key": "harmonic",
    "piece": "Generalized harmonic formulation",
    "page": "verification/harmonic-excision.html",
-   "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>",
-   "comment": "The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup> (1&nbsp;% allowed); the exact solutions pass."
+   "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>; <a href=\"https://arxiv.org/abs/0709.3559\">Babiuc et al. 2008</a>",
+   "comment": "The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup> (1&nbsp;% allowed); the exact solutions pass. Over 1000 crossings a weak gauge wave passes and a strong one fails on coarse grids."
   },
   {
    "key": "excision",
@@ -1546,7 +1821,7 @@
    "piece": "Scalar&ndash;Gauss&ndash;Bonnet gravity",
    "page": "verification/beyond-gr.html",
    "papers": "<a href=\"https://arxiv.org/abs/2011.03547\">East &amp; Ripley 2021</a>",
-   "comment": "Within 0.7&nbsp;% (2&nbsp;% allowed), but without an error bar."
+   "comment": "Within 0.7&nbsp;% (2&nbsp;% allowed), but without an error bar. A field that grows round a hole ends up to 1.6&nbsp;% too low on the coarser grid and within 0.21&nbsp;% on the finer one: failed, 0.3&nbsp;% was asked of both."
   },
   {
    "key": "cosmology",
@@ -1559,8 +1834,8 @@
    "key": "psi4",
    "piece": "Gravitational waves (&Psi;<sub>4</sub>)",
    "page": "verification/waves.html",
-   "papers": "Exact waves; Br&uuml;gmann et al. 2008; the catalogue waveform SXS:BBH:1132",
-   "comment": "The energy and angular momentum extrapolated to infinity from r &le; 50M fail three of four criteria: the analysis is at fault, not the evolution. The exact waves pass, and the binary&rsquo;s &Psi;<sub>4</sub> against the catalogue is in progress (counted under black holes)."
+   "papers": "Exact waves; Br&uuml;gmann et al. 2008; the catalogue waveform SXS:BBH:1132; <a href=\"https://arxiv.org/abs/0905.2975\">Berti et al. 2009</a>",
+   "comment": "The energy and angular momentum extrapolated to infinity from r &le; 50M fail three of four criteria: the analysis is at fault, not the evolution. The exact waves pass, the ringing after a head-on collision has the published frequency and damping, and the binary&rsquo;s &Psi;<sub>4</sub> against the catalogue is in progress (counted under black holes)."
   },
   {
    "key": "cce",
@@ -1568,7 +1843,7 @@
    "page": "verification/waves.html#cce",
    "papers": "SXS:BBH_ExtCCE:0001; <a href=\"https://arxiv.org/abs/1910.09677\">Barkett et al. 2019</a>",
    "since": "0.12",
-   "comment": "In progress: it meets every criterion, but the measure of the strain was changed after a first miss, with that result known, and three defects in the code were fixed in between. A binary of another mass ratio, against SXS:BBH:2425, will decide, with criteria set before the run. The tests with known answers pass. Beside another code, SpECTRE, the same record gives the same waveform from the sphere at r = 50, but not from the one at r = 30: failed."
+   "comment": "In progress: it meets every criterion, but the measure of the strain was changed after a first miss, with that result known, and three defects in the code were fixed in between. A binary of another mass ratio, against SXS:BBH:2425, will decide, with criteria set before the run. The tests with known answers pass but one: strong exact waves arrive with errors of 10<sup>&minus;9</sup> to 10<sup>&minus;8</sup>, which for the weaker one do not shrink further on a finer grid, as was asked. Beside another code, SpECTRE, the same record gives the same waveform from the sphere at r = 50, but not from the one at r = 30: failed."
   },
   {
    "key": "memory",

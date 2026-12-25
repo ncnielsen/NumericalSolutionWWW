@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Robinson–Trautman waves at infinity — Verification — Numerical Solution</title>
+	<meta name="description" content="Robinson–Trautman waves at infinity: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-cce.html">Waveforms at null infinity (CCE)</a><a href="area-cce-exact.html">Exact solutions</a><span aria-current="page">Robinson–Trautman waves at infinity</span></nav><h1>Robinson–Trautman waves at infinity</h1><p class="verdict"><span class="pill fail">Failed</span><span>Exact solutions, on the main branch, for 0.16</span></p><h2>The problem</h2><p class="tell">A few solutions of Einstein’s equations with strong gravitational waves are known exactly. One describes a deformed black hole that sheds its bumps as waves and becomes round. We hand its data to the part of the program that carries waves out to infinity, and compare what arrives with the exact answer.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Infinity, null infinity</dt><dd>Very far from the source, where a detector is. Theory defines the waves there; a simulation’s grid ends long before.</dd></div><div><dt>Strain and news</dt><dd>The strain h is what a detector measures: how much distances stretch. The news is how fast the strain changes.</dd></div><div><dt>Worldtube</dt><dd>A sphere, followed through time, on which the simulation hands its data to the characteristic extraction, which carries the waves out to infinity.</dd></div><div><dt>Rounding error</dt><dd>A computer keeps about 16 digits. What is lost behind them is about 10⁻¹⁶ of the number at each step.</dd></div><div><dt>(2,2), l, m</dt><dd>The wave’s pattern over the sky is split into basic shapes, numbered l and m. (2,2) is the strongest for a binary.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">A</th><td>0.01 and 0.1</td><td>How deformed the hole is at the start.</td></tr><tr><th scope="row">Angular grid</th><td>up to l = 8, 10, 12, 14 and 16</td><td>How fine a pattern over the sphere can be carried.</td></tr><tr><th scope="row">Largest news</th><td>0.032 and 0.32</td><td>The rate of change of the wave at infinity. The strong case is several times the strongest in the paper.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">The exact solution gives the data on a sphere at every moment. The program carries them to infinity, and the largest difference from the exact news and strain is divided by the largest value.</p><h2>What it had to meet</h2><p class="tell">The errors must be below fixed limits at the finest angular grid, and they must fall at least tenfold each time that grid is made finer, for a weak and for a strong wave. Errors below 10⁻⁹ are exempt.</p><ul class="marks"><li class="met">A = 0.01: error of the news at most 10<sup>&minus;8</sup>, of the strain 10<sup>&minus;5</sup><span class="got">Roemer: 6.4&times;10<sup>&minus;9</sup> and 1.6&times;10<sup>&minus;8</sup></span></li><li class="met">A = 0.1: news at most 10<sup>&minus;6</sup>, strain 10<sup>&minus;5</sup><span class="got">Roemer: 1.6&times;10<sup>&minus;9</sup> and 2.0&times;10<sup>&minus;9</sup></span></li><li class="met">A = 0.1: the error falls at least tenfold from l = 8 to 12 and to 16<span class="got">Roemer: 26 and 88 times</span></li><li class="missed">A = 0.01: the same, unless it is below 10<sup>&minus;9</sup><span class="got">Roemer: it grows 1.6 and 2.3 times</span></li></ul><p class="small"> <a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria as they were committed</a></p><h2>Why it failed</h2><p class="tell">Failed, on one point: for the weak wave the error is already 2×10⁻⁹ on the coarsest angular grid, and a finer one makes it no smaller but up to 6×10⁻⁹. Most likely something else than the angular grid sets that floor. For the strong wave everything was met.</p><h2>The full story</h2><p class="tell">While preparing this check we found a misprint in a paper: an equation for this solution lacks a factor of 1/12. With the printed form Einstein’s equations are not met; with the factor they are. The check uses the right form.</p><p class="tell">We expected an error that stops falling somewhere, and exempted everything below 10⁻⁹. It stops a little higher, between 1 and 6×10⁻⁹. So the check failed by a small margin, and the verdict stays.</p><h2>What this does not show</h2><p class="tell">What sets that floor is not known. One part of the metric, called J, is zero in this solution, though it carries the waves of a real merger near the sphere; the check says nothing about it.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>An exact solution with strong waves, carried to infinity. The errors are tiny: 6&times;10<sup>&minus;9</sup> of the news for a weak wave (A = 0.01) and 2&times;10<sup>&minus;9</sup> for a strong one (A = 0.1), far inside what was allowed for the strong one. <strong>But for the weak wave the error does not fall when the angular grid is made finer,</strong> as was asked: it stays between 1 and 6&times;10<sup>&minus;9</sup>.</p></section><section><h3>Expected</h3><p>The exact solution, with an error that falls as the angular grid is refined</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check10/verdict.txt">The result</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><a class="next" href="check-waves-3.html"><small>Next check →</small>Known waves carried to infinity</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

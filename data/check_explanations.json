@@ -1219,6 +1219,81 @@
    "terms": [],
    "criteria": "The run must be stopped, moved with its checkpoints, and go on where it stopped.",
    "why": "Passed."
+  },
+  "waves-17": {
+   "problem": "When two black holes have merged, the new hole shakes for a moment and sends out waves that fade, like a struck bell. Pitch and fading depend only on the hole’s mass and spin, and theory gives them exactly. So the wave of a computed collision must have this pitch.",
+   "terms": [
+    "psi4",
+    "r",
+    "M"
+   ],
+   "criteria": "On three spheres the pitch must be within 2 % and the fading within 7 % of the published values. The limits come from a trial on invented data: a hole has fainter, faster-fading tones besides the main one, and they disturb the reading by up to 2.1 and 6.4 %.",
+   "why": "Passed: on all three spheres the pitch is within half a per cent and the fading within 5.4 %. The closer spheres, 10 and 15M, were reported and not judged; they give similar values."
+  },
+  "stars-29": {
+   "problem": "Nobody knows exactly how matter behaves at the density of a neutron star. There are several proposals, and each allows a different greatest mass and radius. We compute both for four of them, two soft and two stiff, and compare with a published table.",
+   "terms": [
+    "restmass"
+   ],
+   "criteria": "Each of the eight numbers must be within 0.2 % of the table. The paper prints rounded numbers, and that alone can move the results by about 0.08 %.",
+   "why": "Passed: the largest difference is 0.057 %, less than the rounding in the paper may explain."
+  },
+  "benchmarks-16": {
+   "problem": "Flat, empty space can look like a strong wave when it is described with moving coordinates. The right answer is then known exactly. Here the wave runs along the diagonal of the grid. That uses parts of the equations that do nothing when it runs along an axis, and which every pair of black holes needs.",
+   "terms": [
+    "A",
+    "rho",
+    "T",
+    "order"
+   ],
+   "criteria": "All runs must reach T = 100. The error must shrink at order 3.5 to 4.5, and on the finest grid be at most 1 % of the wave. That last limit is our own; no paper gives one.",
+   "why": "Failed for the strong wave: 2.8 % on the finest grid. The error shrinks as it should, so the equations are most likely programmed correctly. The likely cause is a known one: with this choice of coordinates a false growing solution exists besides the wave."
+  },
+  "stars-30": {
+   "problem": "Gas falls evenly into a black hole from all sides. A magnetic field that points straight outwards must not change this, however strong it is. On a computer it is a hard test: near the hole the field holds 25 times the energy of the gas, and small errors of the field become large ones of the gas.",
+   "terms": [
+    "M",
+    "order",
+    "spacing"
+   ],
+   "criteria": "All three runs with a field must last to 100M, and the largest error of the density outside r = 2M must not exceed that of a published code at the same spacing. The error must shrink at an order of at least 1.5.",
+   "why": "Passed: with a field our errors are 42 to 61 % of the published ones, at order 2.00."
+  },
+  "harmonic-7": {
+   "problem": "Flat space, described with moving coordinates, looks like a wave that runs round and round a box without changing. A program must carry it a thousand times round without losing step and without anything growing. We compare the error with that of a published program.",
+   "terms": [
+    "A",
+    "rho",
+    "T",
+    "order",
+    "phase"
+   ],
+   "criteria": "All six runs must reach T = 1000. From T = 100 on their error must never exceed the published one at the same spacing. The error must shrink at order 3.5 to 4.5.",
+   "why": "Failed for the strong wave: on 50 points the error grows to 23 times the published one, and on 100 points it is still too large for the order to be read. The likely cause is a false growing solution, which the paper describes for programs written the way ours is."
+  },
+  "beyond-gr-6": {
+   "problem": "In some theories beyond Einstein’s, a black hole carries a field of its own, made by its curvature. We start with a hole that has none and let the field grow. When it has settled, its average over the horizon must have an exactly known value.",
+   "terms": [
+    "spin",
+    "M",
+    "spacing",
+    "horizon",
+    "coupling"
+   ],
+   "criteria": "In all three runs the average must be within 0.3 % of the exact value after 100M. Without spin the growth on the way must agree as well, at three times.",
+   "why": "Failed: on the coarser grid the field is 1.58 % too low with spin and 0.35 % without. On the finer grid it is within the limit. So the error depends on the spacing. How fast it shrinks cannot be read from two grids, one below and one above the exact value."
+  },
+  "waves-18": {
+   "problem": "A few solutions of Einstein’s equations with strong gravitational waves are known exactly. One describes a deformed black hole that sheds its bumps as waves and becomes round. We hand its data to the part of the program that carries waves out to infinity, and compare what arrives with the exact answer.",
+   "terms": [
+    "inf",
+    "strain",
+    "tube",
+    "round",
+    "modes"
+   ],
+   "criteria": "The errors must be below fixed limits at the finest angular grid, and they must fall at least tenfold each time that grid is made finer, for a weak and for a strong wave. Errors below 10⁻⁹ are exempt.",
+   "why": "Failed, on one point: for the weak wave the error is already 2×10⁻⁹ on the coarsest angular grid, and a finer one makes it no smaller but up to 6×10⁻⁹. Most likely something else than the angular grid sets that floor. For the strong wave everything was met."
   }
  }
 }

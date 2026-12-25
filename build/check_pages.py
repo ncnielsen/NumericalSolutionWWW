@@ -160,7 +160,7 @@ class Site:
         short = AREAS[c["area"]][0]
         k = [x["id"] for x in group].index(c["id"])
         b = self.crumbs(("overview", "Verification"), (f"area-{short}", c["area"]), (f"area-{short}-{c['kind']}", KINDS[c["kind"]]), ("", c["title"]))
-        b += f'<h1>{esc(c["title"])}</h1><p class="verdict">{self.pill(c)}<span>{KINDS[c["kind"]]}, in Roemer since {esc(c["since"])}</span></p>'
+        b += f'<h1>{esc(c["title"])}</h1><p class="verdict">{self.pill(c)}<span>{KINDS[c["kind"]]}, {esc(c["since"]) if c["since"].startswith("on the main") else "in Roemer since " + esc(c["since"])}</span></p>'
         reg = c["register"]
         if reg:
             b += f'<p class="lead">{self.fix(reg[0][5])}</p>'
