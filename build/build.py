@@ -41,7 +41,7 @@ RECORDS = os.environ.get("RELEASE_RECORDS") or os.path.join(CODE, "benchmarks", 
 
 MATRIX = os.environ.get("SCALING_MATRIX") or os.path.join(CODE, "context_ai_assisted_development", "08_documentation", "scaling_matrix.json")
 
-NAV = {"index.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
+NAV = {"index.html": "Home", "animations.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
        "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
        "research.html": "Research", "roadmap.html": "Roadmap", "about.html": "About"}
 LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Research", "Roadmap", "About"]
@@ -200,6 +200,28 @@ def research_cards():
     if len(d["studies"]) < FILTER_FROM:
         return '<div class="cards two research">\n' + cards + "</div>"
     return filt + '<div class="cards two research">\n' + cards + "</div>\n" + script
+
+
+def animations():
+    """The gallery behind the front page: one still per animation, linked to its place on the study's page (data/animations.json)."""
+    groups, listed = load("animations.json"), set()
+    out = []
+    for g in groups:
+        out.append(f'<h2>{g["heading"]}</h2>\n<div class="gallery">')
+        for f in g["films"]:
+            page = open(os.path.join(ROOT, f["page"]), encoding="utf-8").read()
+            fig = re.search(rf'<figure class="film" id="{f["id"]}">.*?</figure>', page, flags=re.S)
+            assert fig and f'/{f["film"]}"' in fig.group(0), f'{f["page"]}#{f["id"]} does not show {f["film"]}'
+            assert os.path.exists(os.path.join(ROOT, f["still"])), f["still"]
+            listed.add(f["film"])
+            out.append(f'<a class="still" href="{f["page"]}#{f["id"]}"><img src="{f["still"]}" alt="" loading="lazy"><span class="name">{f["title"]}</span>'
+                       f'<span class="what">{f["text"]}</span><span class="study">Watch it: {f["study"]} &rarr;</span></a>')
+        out.append("</div>")
+    shown = set()  # an animation on any page must be in the gallery
+    for p in pages():
+        shown |= {os.path.basename(x) for x in re.findall(r'<source src="([^"]+\.mp4)"', open(os.path.join(ROOT, p), encoding="utf-8").read())}
+    assert shown == listed, f"data/animations.json and the pages differ: {sorted(shown ^ listed)}"
+    return "\n".join(out)
 
 
 def capabilities():
@@ -1246,6 +1268,8 @@ def render(name, prefix, facts):
                        for s in load("studies.json")["planned"] if s["purpose"] == "Original research")
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Research project</th><th>The question</th>'
                 '<th style="width:90px">Version</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+    if name == "animations":
+        return animations()
     if name == "capabilities":
         return capabilities()
     if name == "comparison":
