@@ -58,11 +58,12 @@
 <li><strong>Only the centre of each hole in a pair, smaller grid:</strong> 25 to 106&nbsp;s per&nbsp;M on one RTX 4090, about 3.8&nbsp;hours for a whole run.</li>
 <li><strong>The same with a larger grid:</strong> about 16&nbsp;hours for a whole run on one A100, about 8 on two, for about $35 either way. An RTX 4090 does not hold it to the end.</li>
 <li><strong>The horizon itself:</strong> one hole of mass <i>M</i> takes 109&nbsp;million points, more than our own cards hold. 1&nbsp;M takes about 29&nbsp;minutes on one rented A100, 15 on two and 7 on four. It costs about a dollar each time.</li>
+<li><strong>Both horizons of an equal pair:</strong> 127 to 138&nbsp;million points before the merger. 1&nbsp;M takes about 14&nbsp;minutes on four A100 cards, for about $2, and 27 on two. After the merger the grid is too large for four cards.</li>
 <li><strong>More cards change the time, not the result:</strong> every value was the same on one to four cards.</li>
 </ul>
 
 <h2 id="problem">The problem</h2>
-<p><i>M</i> is the total mass; it measures length and time. The finest spacing is 1/256&nbsp;M = 0.0039&nbsp;M. A refined grid has it only in its smallest boxes, so the same spacing can mean very different runs. We use three grids:</p>
+<p><i>M</i> is the total mass; it measures length and time. The finest spacing is 1/256&nbsp;M = 0.0039&nbsp;M. A refined grid has it only in its smallest boxes, so the same spacing can mean very different runs. We use four grids:</p>
 </div>
 <!-- gen:bh0004:layouts -->
 <div class="prose">
@@ -90,11 +91,19 @@
 <li><strong>Points in all:</strong> 109&nbsp;million.</li>
 <li><strong>Memory on the cards:</strong> 62 to 67&nbsp;GB in blocks (measured).</li>
 </ul>
+<h3>D: a pair, both horizons covered</h3>
+<p>Two equal holes, up to their merger. Four levels of 161 points per side round both, then five boxes round each hole: 89, 89, 117, 201 and 353 points per side.</p>
+<ul>
+<li><strong>What has 0.0039&nbsp;M:</strong> a cube 1.4&nbsp;M wide round the centre of each hole. <strong>Both horizons are covered.</strong></li>
+<li><strong>Points across a horizon:</strong> about 138 at the start, when each radius is 0.27&nbsp;M.</li>
+<li><strong>Points in all:</strong> 127 to 138&nbsp;million.</li>
+<li><strong>Memory on the cards:</strong> 87 to 90&nbsp;GB in blocks (measured).</li>
+</ul>
 </div>
 <!-- /gen:bh0004:layouts -->
 <div class="prose">
 <p>The points grow in number as a pair approaches and its boxes merge. Memory is for all cards together.</p>
-<p>Horizons grow on the grid in the usual gauge, though the hole does not. In <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/shift_weighted_dissipation/puncture_ko_shift.toml">a recorded run of one hole</a> the radius was 0.49&nbsp;M at the start and 0.80&nbsp;M at t = 4&nbsp;M. The finest box of C reaches 0.69&nbsp;M, so the horizon soon grows out of it. That is enough to measure speed. In <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/README.md">our full run of a pair</a> each radius went from 0.23 to 0.46&nbsp;M.</p>
+<p>Horizons grow on the grid in the usual gauge, though the hole does not. In <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/shift_weighted_dissipation/puncture_ko_shift.toml">a recorded run of one hole</a> the radius was 0.49&nbsp;M at the start and 0.80&nbsp;M at t = 4&nbsp;M. The finest box of C reaches 0.69&nbsp;M, so the horizon soon grows out of it. That is enough to measure speed. In D it stays inside: in <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/README.md">our full run of a pair</a> each radius went from 0.23 to 0.46&nbsp;M before the merger, and the finest boxes of D reach 0.69&nbsp;M.</p>
 
 <h2 id="setups">The set-ups</h2>
 <p>The times per&nbsp;M are measured. The time of a whole run is added up from them, <a href="#how">as described below</a>.</p>
@@ -121,6 +130,10 @@
 <tr><td><details><summary>1 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>433&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>8.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>62.5&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>1731&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.05 per&nbsp;M</td></tr>
 <tr><td><details><summary>2 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>220&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>4.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>32.4&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>878&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.07 per&nbsp;M</td></tr>
 <tr><td><details><summary>4 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>110&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>2.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>16.9&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>439&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.07 per&nbsp;M</td></tr>
+<tr class="group"><td colspan="5"><strong>D: a pair, both horizons covered</strong></td></tr>
+<tr><td><details><summary>RTX 4090, alone or with RX 9070 XT</summary><dl><dt>Note</dt><dd>About 87&nbsp;GB needed; the two cards have 40&nbsp;GB together.</dd></dl></details></td><td>own</td><td>&mdash;</td><td class="r">does not fit</td><td class="r">&mdash;</td></tr>
+<tr><td><details><summary>2 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>405&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>4.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>43.6&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/d5c39714a768">d5c39714a768</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/covered_pair/results/README.md">record of the runs</a></dd><dt>Note</dt><dd>Only the first phase was measured.</dd></dl></details></td><td>rented</td><td>1620&nbsp;s per&nbsp;M</td><td class="r">not added up</td><td class="r">$4.38 an hour</td></tr>
+<tr><td><details><summary>4 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>205 to 208&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>2.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>22.6&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/d5c39714a768">d5c39714a768</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/covered_pair/results/README.md">record of the runs</a></dd><dt>Note</dt><dd>After the first phase every value was the same as on two cards. No whole run is given: on four cards the test of adding up missed its limit.</dd></dl></details></td><td>rented</td><td>822 to 832&nbsp;s per&nbsp;M</td><td class="r">not added up</td><td class="r">$8.76 an hour</td></tr>
 </tbody>
 </table>
 <p class="small">Open a line for its time per step and per point, memory, date, version and commit. A step gets slower from the first phase to the last, hence two numbers. Price: A100 SXM 80&nbsp;GB, four in one computer, in the provider&rsquo;s own data centre, $2.19 per card and hour, read on 25 December 2026.</p>
@@ -155,6 +168,17 @@
 </tbody>
 </table>
 </div>
+<h3>D: a pair, both horizons covered: seconds per M, phase by phase</h3>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Levels merged</th><th>Lasts</th><th>Points</th><th>2 &times; A100 80&nbsp;GB, in blocks</th><th>4 &times; A100 80&nbsp;GB, in blocks</th></tr></thead>
+<tbody>
+<tr><td>0 of 5</td><td>13&nbsp;M</td><td>127&nbsp;million</td><td>1620&nbsp;s</td><td>825&nbsp;s</td></tr>
+<tr><td>1 of 5</td><td>125&nbsp;M</td><td>133&nbsp;million</td><td>not measured yet</td><td>822&nbsp;s</td></tr>
+<tr><td>2 of 5</td><td>20&nbsp;M</td><td>138&nbsp;million</td><td>not measured yet</td><td>832&nbsp;s</td></tr>
+</tbody>
+</table>
+</div>
 <!-- /gen:bh0004:phases -->
 
 <h3 id="two">Two computers, other grids</h3>
@@ -176,22 +200,21 @@
 
 <h2 id="covered">When the horizon needs 0.004&nbsp;M: estimates</h2>
 <div class="prose">
-<p><strong>Calculated, not measured,</strong> by the part of the program that plans the cuts. For grid C on four A100 cards such a calculation gave 127&nbsp;s per coarse step, and the measurement 110&nbsp;s. These times may be too long by as much.</p>
+<p><strong>Calculated, not measured,</strong> by the part of the program that plans the cuts. For grid C on four A100 cards such a calculation gave 127&nbsp;s per coarse step, and the measurement 110&nbsp;s. For grid D on four cards it gave 235&nbsp;s, and the measurement 206&nbsp;s. These times may be too long by as much.</p>
 </div>
 <!-- gen:bh0004:covered -->
 <table class="data compact lines bh0004">
 <thead><tr><th scope="col">Grid</th><th scope="col">Points</th><th scope="col">Cards</th><th scope="col" class="r">Calculated time</th><th scope="col" class="r">Calculated price</th></tr></thead>
 <tbody>
 <tr><td>One hole of 1/8&nbsp;M with a partner of 7/8&nbsp;M; only the small one covered</td><td>22 to 27 million points</td><td>1 &times; A100</td><td class="r">71.5 to 85.4&nbsp;s per&nbsp;M</td><td class="r">about $0.04 to $0.05 per&nbsp;M</td></tr>
-<tr><td>Two equal holes, both covered, until they merge</td><td>127 to 138 million points</td><td>4 &times; A100</td><td class="r">939 to 949&nbsp;s per&nbsp;M</td><td class="r">158&nbsp;M: about 41&nbsp;h, $362</td></tr>
-<tr><td>The same after the merger, one box round both</td><td>585 million points</td><td>8 &times; A100</td><td class="r">2388&nbsp;s per&nbsp;M</td><td class="r">92&nbsp;M: about 61&nbsp;h, $1,069</td></tr>
+<tr><td>Grid D after the merger, one box round both holes</td><td>585 million points</td><td>8 &times; A100</td><td class="r">2388&nbsp;s per&nbsp;M</td><td class="r">92&nbsp;M: about 61&nbsp;h, $1,069</td></tr>
 </tbody>
 </table>
 <!-- /gen:bh0004:covered -->
 <div class="prose">
-<p><strong>A small hole is far cheaper.</strong> The finest box must cover the horizon, and the horizon shrinks with the mass. For a hole of 1/8&nbsp;M a box 0.34&nbsp;M wide is enough, with about 59 points across the horizon at its largest, if it grows in proportion as those of our equal pair did. That takes more than 40 times less card time per&nbsp;M than two equal holes covered. A run file cannot give the two holes different numbers of levels yet. Grid B refines both holes to the end and runs today. It covers such a small hole too, so its measured times apply.</p>
+<p><strong>A small hole is far cheaper.</strong> The finest box must cover the horizon, and the horizon shrinks with the mass. For a hole of 1/8&nbsp;M a box 0.34&nbsp;M wide is enough, with about 59 points across the horizon at its largest, if it grows in proportion as those of our equal pair did. That takes about 40 times less card time per&nbsp;M than grid D. A run file cannot give the two holes different numbers of levels yet. Grid B refines both holes to the end and runs today. It covers such a small hole too, so its measured times apply.</p>
 <p><strong>A fast spin helps less surely.</strong> In the usual coordinates the horizon of an exact spinning hole is smaller than without spin, by &radic;(1&nbsp;&minus;&nbsp;&chi;&sup2;): at spin &chi; = 0.9 less than half. Two such holes of M/2 would start with a radius of 0.11&nbsp;M, inside the finest boxes of B. How far they then grow on the grid is not measured.</p>
-<p><strong>What we do not run:</strong> two equal holes with both horizons covered to the end. After the merger one box round both holes needs over 400&nbsp;GB, and the whole run would cost about $1,400.</p>
+<p><strong>What we do not run:</strong> grid D to the end. Up to the merger, 158&nbsp;M, the steps alone would take about 36&nbsp;hours on four A100 cards and cost about $320, going by the measured times; a real run takes longer. After the merger one box round both holes needs over 400&nbsp;GB. The whole run would cost about $1,400.</p>
 
 <h2 id="horizon">Finding the horizon, and its spin</h2>
 <p>Both are in Roemer, for one hole and for pairs.</p>
@@ -213,7 +236,7 @@
 <div class="prose">
 <p><strong>Where it runs:</strong> on the processor, from a copy of the grid fetched from the card. The evolution stays on the card.</p>
 <p><strong>What it costs:</strong> in a full run of a pair at 1/32&nbsp;M on one RTX 4090, 26&nbsp;s of 57&nbsp;minutes (0.8&nbsp;%), spin included. One hole&rsquo;s horizon and the common one were searched for every 2&nbsp;M (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/regression/logs/release_0.12.0.log">log of release 0.12.0</a>). Fetching the grid for all measurements together took another 289&nbsp;s (8.4&nbsp;%). </p>
-<p><strong>At 0.004&nbsp;M</strong> we ran grid C for 0.5&nbsp;M on four A100 cards and searched at every coarse step. The run took 261&nbsp;s. Finding the horizon and its spin took 1.1&nbsp;s of that (0.4&nbsp;%). Fetching the grid from the cards took 30&nbsp;s (11.5&nbsp;%), so it is the copying that costs, not the search. Searching less often makes it cheaper. The mass of the hole came out right to 1&nbsp;part in 10<sup>8</sup>.</p>
+<p><strong>At 0.004&nbsp;M</strong> we ran grid C for 0.5&nbsp;M on four A100 cards and searched at every coarse step. The run took 261&nbsp;s. Finding the horizon and its spin took 1.1&nbsp;s of that (0.4&nbsp;%). Fetching the grid from the cards took 30&nbsp;s (11.5&nbsp;%), so it is the copying that costs, not the search. Searching less often makes it cheaper. The mass of the hole came out right to 1&nbsp;part in 10<sup>8</sup>. For grid D an output with one horizon and its spin took 20&nbsp;s, all but 0.3&nbsp;s of it copying.</p>
 </div>
 
 <h2 id="predictions">Predictions for our two computers together</h2>
@@ -253,7 +276,7 @@ cargo run --release -p numerical-relativity-gpu \
 
 # seconds per M, and whole runs
 python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
-<p>The boxes of A and B are in <a href="https://github.com/ncnielsen/roemer/blob/main/gpu/examples/shared/layouts.rs">layouts.rs</a>. C is called C2 there. For a real run take <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/runs/binary_r1.toml">binary_r1.toml</a> and change its grid. For C, use one puncture of mass 1.</p>
+<p>The boxes of A and B are in <a href="https://github.com/ncnielsen/roemer/blob/main/gpu/examples/shared/layouts.rs">layouts.rs</a>. C is called C2 there. D came later, in <a href="https://github.com/ncnielsen/roemer/commit/d5c39714a768">commit d5c39714a768</a>. For a real run take <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/runs/binary_r1.toml">binary_r1.toml</a> and change its grid. For C, use one puncture of mass 1. D cannot be written in a run file yet, because its boxes have different sizes from level to level.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>In the run file</th><th>A</th><th>B</th><th>C</th></tr></thead>
@@ -266,13 +289,13 @@ python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
 </tbody>
 </table>
 </div>
-<p><code>roemer check</code> accepts all three. For A and B it warns, rightly, that the horizons are larger than the finest boxes.</p>
+<p><code>roemer check</code> accepts these three. For A and B it warns, rightly, that the horizons are larger than the finest boxes.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
 <li><strong>No run at this spacing has gone to the end.</strong> The pieces measure speed. They say nothing about accuracy or stability.</li>
 <li><strong>Evolution only.</strong> Initial data, output, horizon searches and checkpoints are left out. A real run takes longer.</li>
-<li><strong>Small grids do not scale.</strong> The boxes of A are small, so a second card helps little over a network. On two computers a box of 97&sup3; points was slower than on one card. B and C are the grids for several cards: with all levels merged, B ran 3.99 times as fast on four cards as on one, and C 3.95 times.</li>
+<li><strong>Small grids do not scale.</strong> The boxes of A are small, so a second card helps little over a network. On two computers a box of 97&sup3; points was slower than on one card. B and C are the grids for several cards: with all levels merged, B ran 3.99 times as fast on four cards as on one, and C 3.95 times. D ran 1.96 times as fast on four as on two.</li>
 </ul>
 <p>How the cards share a grid: <a href="multi-gpu.html">domain decomposition</a>.</p>
 </div>

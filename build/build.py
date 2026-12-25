@@ -612,7 +612,7 @@ def bh0004(part):
         for key, lay in layouts.items():
             rs = [r for r in d["setups"] if r["layout"] == key and r["step_s"]]
             if rs and len(lay["phases"]) > 1:
-                rows = [(f'{p["merged"]} of {len(lay["phases"]) - 1}', f'{p["lasts_M"]}&nbsp;M' if p["lasts_M"] else "under 1&nbsp;M, not counted", million(p["points"]) + "&nbsp;million",
+                rows = [(f'{p["merged"]} of {lay.get("levels_that_merge", len(lay["phases"]) - 1)}', f'{p["lasts_M"]}&nbsp;M' if p["lasts_M"] else "under 1&nbsp;M, not counted", million(p["points"]) + "&nbsp;million",
                          *(f'{sig(per_m(lay, r["step_s"])[i])}&nbsp;s' if r["step_s"][i] is not None else "does not fit" if r.get("full", "").endswith("does not fit") else "not measured yet" for r in rs))
                         for i, p in enumerate(lay["phases"])]
                 out += f'<h3>{lay["name"]}: seconds per M, phase by phase</h3>\n' + table(("Levels merged", "Lasts", "Points", *(r["cards"] + (f', {r["way"]}' if r.get("way") else "") for r in rs)), rows) + "\n"
