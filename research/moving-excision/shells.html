@@ -47,13 +47,23 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#tests">The tests, step by step</a></li><li><a href="#result">The newest result</a></li><li><a href="#open">What is not understood</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#earlier">Who did it before</a></li><li><a href="#tests">The tests, step by step</a></li><li><a href="#result">The newest result</a></li><li><a href="#open">What is not understood</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="idea">The idea</h2>
 <p>The inside of a black hole can be cut out of the grid, because nothing in there can influence the outside. On a grid of cubes the cut is jagged, and when the hole moves on, it leaves points behind that have no values. <a href="index.html#tried">None of the ways we tried</a> to fill them passed.</p>
 <p>So each hole gets a round grid of its own, a shell from just inside the horizon to a little outside it, that moves with the hole. Its inner edge is a smooth sphere, and every signal there runs into the hole. Where the shell and the fixed grid overlap, they pass values to each other.</p>
 <figure class="film" id="film-moving-shell"><video autoplay muted loop controls playsinline preload="metadata" width="960" height="1116" style="aspect-ratio:960/1116;max-width:560px" poster="img/moving_shell_poster.webp" aria-label="Drawing: a hole moves across a fixed grid and leaves points without values; with a round grid that moves along, the points near the hole get their values from it"><source src="img/moving_shell.mp4" type="video/mp4"><source src="img/moving_shell.webm" type="video/webm"></video>
 <figcaption><strong>Why a shell that moves along</strong> (a drawing of the principle, not a simulation). <em>Top:</em> a hole moves across a fixed grid. Behind it, points come free that have no values yet (red). <em>Bottom:</em> the hole carries its own round grid (blue). The points of the fixed grid near the hole get their values from it (orange), so a point that comes free is never empty.</figcaption></figure>
+
+<h2 id="earlier">Who did it before</h2>
+<p>The idea is not ours. We build on this work:</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/gr-qc/0308008">Calabrese and Neilsen 2004</a></strong> let a round grid move with a hole over a fixed one, up to 0.95 of the speed of light. They used simple waves around the hole, not Einstein&rsquo;s equations, and symmetry about an axis.</li>
+<li><strong><a href="https://arxiv.org/abs/0904.0493">Pazos et al. 2009</a></strong> followed two holes for six orbits with Einstein&rsquo;s equations and finite differences, on patches that moved as a whole. No grid moved over another, and they stopped before the merger.</li>
+<li><strong><a href="https://arxiv.org/abs/0810.1767">Scheel et al. 2009</a></strong> computed an inspiral, merger and ringdown with shells around the holes, by a different numerical method (a spectral one).</li>
+<li><strong><a href="https://arxiv.org/abs/2612.12985">Dailey, Zengino&#287;lu and Bernuzzi 2026</a></strong> are the closest: a shell that moves through a fixed grid in three dimensions, in flat space. They name Einstein&rsquo;s equations as future work.</li>
+</ul>
+<p><strong>What would be new:</strong> a shell that moves through a fixed grid with Einstein&rsquo;s full equations and finite differences. In the papers we read we found nobody who has done it, but our search can&rsquo;t rule it out. We haven&rsquo;t done it either yet: our hole is still at rest.</p>
 
 <h2 id="tests">The tests, step by step</h2>
 <p>Each step starts only when the one before is decided. The criteria are set before the runs: the error must stay level, and it must fall at order 3 or better on finer grids. (At order 3, half the spacing gives an eighth of the error.) Times and distances are in units of the hole&rsquo;s mass M.</p>
