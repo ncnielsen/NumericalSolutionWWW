@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Shells that move with a black hole — Numerical Solution</title>
+	<meta name="description" content="A black hole that carries its own spherical grid: why, what was tested, and what is still missing. A research project on numerical methods, in progress.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html">Verification</a>
+			<a href="../../scalability.html">Scalability and performance</a>
+			<a href="../../research.html" aria-current="page">Research</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Research project: moving excision</div>
+		<h1>Shells that move with the hole</h1>
+		<p class="lead">A black hole can carry its own round grid. <strong>For one hole at rest, with Einstein&rsquo;s full equations, this now works</strong>: stable on four grids, with an error that falls as it should. A moving hole is tested only in a simpler problem so far. In progress; last updated 25 December 2026.</p>
+	</div>
+</section>
+<nav class="page-tabs" aria-label="Moving excision research project">
+	<div class="wrap">
+		<a class="back" href="../../research.html">&larr; All research projects</a>
+		<span class="label">Moving excision</span>
+		<a href="index.html"><span class="num">1</span>Overview</a>
+		<a href="shells.html" aria-current="page"><span class="num">2</span>Shells that move with the hole</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#earlier">Who did it before</a></li><li><a href="#tests">The tests, step by step</a></li><li><a href="#result">The newest result</a></li><li><a href="#open">What is not understood</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="idea">The idea</h2>
+<p>The inside of a black hole can be cut out of the grid, because nothing in there can influence the outside. On a grid of cubes the cut is jagged, and when the hole moves on, it leaves points behind that have no values. <a href="index.html#tried">None of the ways we tried</a> to fill them passed.</p>
+<p>So each hole gets a round grid of its own, a shell from just inside the horizon to a little outside it, that moves with the hole. Its inner edge is a smooth sphere, and every signal there runs into the hole. Where the shell and the fixed grid overlap, they pass values to each other.</p>
+<figure class="film" id="film-moving-shell"><video autoplay muted loop controls playsinline preload="metadata" width="960" height="1116" style="aspect-ratio:960/1116;max-width:560px" poster="img/moving_shell_poster.webp" aria-label="Drawing: a hole moves across a fixed grid and leaves points without values; with a round grid that moves along, the points near the hole get their values from it"><source src="img/moving_shell.mp4" type="video/mp4"><source src="img/moving_shell.webm" type="video/webm"></video>
+<figcaption><strong>Why a shell that moves along</strong> (a drawing of the principle, not a simulation). <em>Top:</em> a hole moves across a fixed grid. Behind it, points come free that have no values yet (red). <em>Bottom:</em> the hole carries its own round grid (blue). The points of the fixed grid near the hole get their values from it (orange), so a point that comes free is never empty.</figcaption></figure>
+
+<h2 id="earlier">Who did it before</h2>
+<p>The idea is not ours. We build on this work:</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/gr-qc/0308008">Calabrese and Neilsen 2004</a></strong> let a round grid move with a hole over a fixed one, up to 0.95 of the speed of light. They used simple waves around the hole, not Einstein&rsquo;s equations, and symmetry about an axis.</li>
+<li><strong><a href="https://arxiv.org/abs/0904.0493">Pazos et al. 2009</a></strong> followed two holes for six orbits with Einstein&rsquo;s equations and finite differences, on patches that moved as a whole. No grid moved over another, and they stopped before the merger.</li>
+<li><strong><a href="https://arxiv.org/abs/0810.1767">Scheel et al. 2009</a></strong> computed an inspiral, merger and ringdown with shells around the holes, by a different numerical method (a spectral one).</li>
+<li><strong><a href="https://arxiv.org/abs/2612.12985">Dailey, Zengino&#287;lu and Bernuzzi 2026</a></strong> are the closest: a shell that moves through a fixed grid in three dimensions, in flat space. They name Einstein&rsquo;s equations as future work.</li>
+</ul>
+<p><strong>What would be new:</strong> a shell that moves through a fixed grid with Einstein&rsquo;s full equations and finite differences. In the papers we read we found nobody who has done it, but our search can&rsquo;t rule it out. We haven&rsquo;t done it either yet: our hole is still at rest.</p>
+
+<h2 id="tests">The tests, step by step</h2>
+<p>Each step starts only when the one before is decided. The criteria are set before the runs: the error must stay level, and it must fall at order 3 or better on finer grids. (At order 3, half the spacing gives an eighth of the error.) Times and distances are in units of the hole&rsquo;s mass M.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Step</th><th>Hole</th><th>What was found</th><th>Criteria</th></tr></thead>
+<tbody>
+<tr><td>A simple wave around the hole, shell and fixed grid</td><td>at rest, and moving at up to 0.3 of the speed of light</td><td>Unstable as first planned. Stable with three times the numerical damping, a variant named beforehand. Moving: order 3.5 on the three finest grids, level to 1000&nbsp;M on the coarsest.</td><td>met, but for one pair of grids at rest (order 2.6)</td></tr>
+<tr><td>Einstein&rsquo;s equations, the shell alone, no spin</td><td>at rest</td><td>stable to 100&nbsp;M, order 4.6</td><td>met</td></tr>
+<tr><td>Einstein&rsquo;s equations, the shell alone, spin 0.7</td><td>at rest</td><td>stable to 100&nbsp;M; order 2.7 on the four planned grids, 3.3 with two finer ones added after the miss</td><td><strong>missed</strong> on four grids, met on six</td></tr>
+<tr><td><strong>Einstein&rsquo;s equations, shell and fixed grid together, spin 0.7</strong></td><td>at rest</td><td><strong>stable to 100&nbsp;M on four grids, order 3.5</strong></td><td><strong>met</strong></td></tr>
+<tr><td>The same with a moving hole</td><td>moving</td><td colspan="2">not tested yet</td></tr>
+</tbody></table></div>
+<p>The orders for Einstein&rsquo;s equations are those of the metric, between the coarsest and the finest grid.</p>
+
+<h2 id="result">The newest result</h2>
+<p>On 25 December 2026 the last of four grids was finished: one hole with spin 0.7, Einstein&rsquo;s full equations, and the shell and the fixed grid passing values to each other for 100&nbsp;M.</p>
+<figure class="diagram"><img src="img/shell_and_box.svg" alt="Error of the metric against time, logarithmic: four grids from 12 to 24 points per M stay between 7 times 10 to the minus 5 and 6 times 10 to the minus 6; the control rises to 10 to the minus 2" loading="lazy" style="width:100%;height:auto">
+<figcaption><strong>The error stays small, and the control fails.</strong> Blue: shell and fixed grid together, darker on finer grids. Orange, dashed: a control on purpose built wrongly (the shell alone, 16 points per M), with its inner edge where signals can enter the grid. Its error is hundreds of times larger.</figcaption></figure>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Points per M</th><th>Error of the metric</th><th>Violation of the constraints</th></tr></thead>
+<tbody><tr><td>12</td><td>6.2&middot;10<sup>&minus;5</sup></td><td>3.7&middot;10<sup>&minus;5</sup></td></tr><tr><td>16</td><td>2.6&middot;10<sup>&minus;5</sup></td><td>1.7&middot;10<sup>&minus;5</sup></td></tr><tr><td>20</td><td>5.7&middot;10<sup>&minus;6</sup></td><td>4.2&middot;10<sup>&minus;6</sup></td></tr><tr><td>24</td><td>5.4&middot;10<sup>&minus;6</sup></td><td>2.9&middot;10<sup>&minus;6</sup></td></tr></tbody></table></div>
+<ul>
+<li>From the coarsest to the finest grid the errors fall at orders 3.5 and 3.7. At least 3 was asked.</li>
+<li>A small disturbance, put in on purpose on the coarsest grid, does not grow.</li>
+</ul>
+
+<h2 id="open">What is not understood</h2>
+<ul>
+<li><strong>The error falls unevenly.</strong> From 16 to 20 points per M it drops to less than a quarter, from 20 to 24 hardly at all. In the shell alone it is always larger with an even number of steps across the shell than with an odd one. We don&rsquo;t know why.</li>
+<li><strong>The error of the metric still creeps up</strong>, by a quarter to a third from the middle of the runs to their end. The criterion allows a factor of 2. A run five times as long is to show whether it levels off.</li>
+</ul>
+
+<h2 id="limits">What this does not show</h2>
+<ul>
+<li>With Einstein&rsquo;s equations the hole has not moved yet. Only the simple wave was tested around a moving hole.</li>
+<li>Not tested at all: a hole contracted by its speed, other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
+<li>The price is the time step. On a round grid the points near the hole lie close together, and that forces short steps.</li>
+</ul>
+
+<h2 id="next">What comes next</h2>
+<p>First the longer run, then the real tests: one moving hole, a head-on collision, and an orbiting pair through its merger. No release has excision for moving holes yet. It is meant for 0.16 if it is ready; if not, 0.16 comes without it.</p>
+
+<h2 id="reproduce">Reproducing it</h2>
+<p>The <a href="https://github.com/ncnielsen/roemer/blob/research/moving-excision-shells/research/moving-excision/docs/plan_shells_s3_rest.md">plan with its criteria and predictions</a>, the <a href="https://github.com/ncnielsen/roemer/blob/research/moving-excision-shells/research/moving-excision/src/gh_shell.rs">code</a> and <a href="https://github.com/ncnielsen/roemer/blob/research/moving-excision-shells/research/moving-excision/results/shells_s3/README.md">every result</a> are in the repository. The runs use an ordinary processor; the finest one took about 9 hours on 24 threads.</p>
+
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="index.html"><small>&larr; Previous</small>Moving excision: overview</a>
+	
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+</body>
+</html>

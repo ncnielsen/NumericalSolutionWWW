@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=79a6d9e377">
+	<link rel="stylesheet" href="../../assets/site.css?v=7c242deab3">
 <!-- /gen:head -->
 </head>
 <body>
@@ -75,7 +75,7 @@ and the GPU together.</p>
 <p>A migration can release at most the difference in mass, 0.023, as motion, heat and radiation.</p>
 
 <h2 id="visualisation">Seeing the collapse</h2>
-<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/collapse_film_poster.webp" aria-label="An unstable neutron star collapses to a black hole"><source src="img/collapse_film.mp4" type="video/mp4"><source src="img/collapse_film.webm" type="video/webm"></video>
+<figure class="film" id="film-collapse"><video autoplay muted loop playsinline preload="metadata" poster="img/collapse_film_poster.webp" aria-label="An unstable neutron star collapses to a black hole"><source src="img/collapse_film.mp4" type="video/mp4"><source src="img/collapse_film.webm" type="video/webm"></video>
 <figcaption><strong>The unstable star collapses to a black hole</strong> (t = 0&ndash;80, the plane through the star&rsquo;s centre, 20 units or about 30&nbsp;km across; one unit of time is about 5 microseconds). The star is given a small inward push (a velocity of 0.01&middot;r/R) and Roemer evolves the fluid together with Einstein&rsquo;s equations.
 <em>Left:</em> the density of the star&rsquo;s matter on a logarithmic scale; black is the near-vacuum around it. The star contracts and its centre grows denser.
 <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all, as seen from far away). It falls towards zero at the centre as gravity there grows stronger.
@@ -93,9 +93,9 @@ At t = 55 the software finds an apparent horizon, drawn as a white circle: a bla
 <tr><td>Energy</td><td>almost all of it ends up in the black hole</td><td>at most 0.023 solar masses released as motion, heat and radiation</td></tr>
 </tbody></table></div>
 <p>Both are classic tests of relativistic fluid codes; this star is the one of Font et al. 2002 and <a href="https://arxiv.org/abs/1104.4751">Thierfelder et al. 2011</a> (Baiotti et al. 2005 collapse rotating stars of another sequence). Together they test whether the software gets right on which side of the knife-edge the star falls: at this resolution an inward push of 0.006&middot;r/R or more gives a collapse, 0.003 or less a migration.</p>
-<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/pair_film_poster.webp" aria-label="The same unstable star collapsing on the left and migrating on the right"><source src="img/pair_film.mp4" type="video/mp4"><source src="img/pair_film.webm" type="video/webm"></video>
+<figure class="film" id="film-side-by-side"><video autoplay muted loop playsinline preload="metadata" width="1000" height="980" style="aspect-ratio:1000/980;max-width:640px" poster="img/pair_film_poster.webp" aria-label="The same unstable star collapsing on the left and migrating on the right"><source src="img/pair_film.mp4" type="video/mp4"><source src="img/pair_film.webm" type="video/webm"></video>
 <figcaption><strong>Side by side, on one clock</strong> (t = 0&ndash;400, the plane through the star&rsquo;s centre, 36 units or about 53&nbsp;km across, the same scales in both columns). <em>Top:</em> the density, logarithmic. <em>Bottom:</em> the lapse, how fast time runs compared with far away (1: at the same rate; 0: not at all). <em>Left:</em> the star pushed inward collapses; at t = 55 the horizon appears (the white circle), and the column then holds the black hole (its run ends at t = 80 and covers a smaller box, half-width 12). <em>Right:</em> the same star left alone swells beyond the size it will settle at, falls back, and rings, its lapse returning close to 1 as gravity at its centre weakens. The small bumps along the axes of the migrating star are an imprint of the Cartesian grid; about 6&nbsp;% of the matter is lost by t = 400.</figcaption></figure>
-<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="img/migration_film_poster.webp" aria-label="An unstable neutron star migrating to a stable one"><source src="img/migration_film.mp4" type="video/mp4"><source src="img/migration_film.webm" type="video/webm"></video>
+<figure class="film" id="film-migration"><video autoplay muted loop playsinline preload="metadata" poster="img/migration_film_poster.webp" aria-label="An unstable neutron star migrating to a stable one"><source src="img/migration_film.mp4" type="video/mp4"><source src="img/migration_film.webm" type="video/webm"></video>
 <figcaption><strong>The migration on its own</strong> (t = 0&ndash;400, 28 units across): the density (left, logarithmic) and the lapse (right). The central density falls from 8&middot;10<sup>&minus;3</sup> to 3&middot;10<sup>&minus;4</sup> by t = 120, rises again to 2.4&middot;10<sup>&minus;3</sup> at t = 240, and keeps oscillating about the stable star&rsquo;s 1.3&middot;10<sup>&minus;3</sup>. The run is <code>runs/migration_h025_box24_movie.toml</code>.</figcaption></figure>
 
 <h2 id="plan">The plan</h2>

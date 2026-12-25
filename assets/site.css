@@ -583,6 +583,20 @@ figure.film { margin: 1.5rem 0; }
 figure.film video[poster$="waves2d.webp"] { aspect-ratio: 1 / 1; max-width: 560px; }
 .examples figcaption, figure.film figcaption { margin-top: .6rem; font-size: .95rem; color: var(--ink-soft); }
 
+figure.film[id] { scroll-margin-top: 112px; }
+p.more { margin: 1.4rem 0 0; font-weight: 600; }
+
+/* the gallery of animations: a still per animation, linked to its study */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin: 1rem 0 2.6rem; }
+.still { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--paper); }
+.still:hover, .still:focus-visible { border-color: var(--blue-600); text-decoration: none; color: var(--ink); }
+.still img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0b0d12; }
+.still img[src*="img/films/"] { background: #fff; }
+.still span { padding: 0 1rem; }
+.still .name { font-weight: 700; padding-top: .8rem; }
+.still .what { color: var(--ink-soft); font-size: .95rem; padding-top: .3rem; }
+.still .study { color: var(--blue-600); font-size: .95rem; margin-top: auto; padding-top: .6rem; padding-bottom: .9rem; }
+
 /* ------------------------------------------------------------ motto (Home) */
 .motto { padding: 2.2rem 0 1.6rem; }
 .motto-quote { max-width: 46rem; margin: 0 auto; background: none; color: var(--ink); padding: 0 1rem; border-left: 3px solid var(--orange-500); border-radius: 0; font-size: 1.15rem; line-height: 1.6; }

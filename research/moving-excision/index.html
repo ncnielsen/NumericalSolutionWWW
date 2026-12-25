@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=79a6d9e377">
+	<link rel="stylesheet" href="../../assets/site.css?v=7c242deab3">
 <!-- /gen:head -->
 </head>
 <body>
@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Research project: moving excision</div>
 		<h1>Cutting moving black holes out of the grid</h1>
-		<p class="lead">Can the inside of a moving black hole be left out of a simulation on a Cartesian grid, made of cubes, stably and accurately? <strong>Not with any of the methods we tried.</strong> The project now tests spherical shells that move with each hole. On a model problem they are stable and accurate while the hole moves, with one criterion missed at rest. A research project on numerical methods, in progress; last updated 24 December 2026.</p>
+		<p class="lead">Can the inside of a moving black hole be left out of a simulation on a Cartesian grid, made of cubes, stably and accurately? <strong>Not with any of the methods we tried.</strong> The project now tests spherical shells that move with each hole. With Einstein&rsquo;s full equations they now work for <a href="shells.html">one hole at rest</a>; a moving hole is tested only in a model problem so far. A research project on numerical methods, in progress; last updated 25 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Moving excision research project">
@@ -42,6 +42,7 @@
 		<a class="back" href="../../research.html">&larr; All research projects</a>
 		<span class="label">Moving excision</span>
 		<a href="index.html" aria-current="page"><span class="num">1</span>Overview</a>
+		<a href="shells.html"><span class="num">2</span>Shells that move with the hole</a>
 	</div>
 </nav>
 <div class="wrap page-body">
@@ -89,19 +90,11 @@ speed of light. The exact solution is known, so the error can be measured at eve
 
 <h2 id="shells">Spherical shells that move with the hole</h2>
 <p>Each hole gets its own spherical grid, a shell from inside the horizon to a little outside it, that moves with the hole. Its inner edge is a smooth sphere on which every signal runs inwards. The shell overlaps the Cartesian grid, and the two pass values to each other. A point that the hole uncovers already has a value from the shell.</p>
-<p><strong>The same model problem</strong>, a wave field around a hole with spin 0.7, on four grids, by criteria set before the code:</p>
 <ul>
-<li><strong>As first planned it failed.</strong> The error grew slowly, even with the hole at rest. The shell alone looked steady to 200&nbsp;M and failed only in a longer run, near 460&nbsp;M.</li>
-<li><strong>With three times the numerical damping it is stable</strong>, a variant named beforehand. With the hole moving at up to 0.3 of the speed of light, the error falls at order 3.5 on the three finest grids, and on the coarsest it stays level to 1000&nbsp;M.</li>
-<li><strong>One criterion was missed.</strong> For the shell alone, at rest, one of the pairs of grids gave order 2.6 where 3 was asked. A further run shows that one grid, the third coarsest, is out of line. We do not know why.</li>
-<li><strong>The controls failed, as they should.</strong> With the inner edge where signals can enter the grid, the error grew, blew up, or hardly fell.</li>
+<li><strong>In the model problem</strong> the shells are stable and accurate while the hole moves, with one criterion missed at rest.</li>
+<li><strong>With Einstein&rsquo;s full equations</strong> shell and fixed grid work together for one hole at rest: stable on four grids, with an error that falls at order 3.5. A moving hole comes next.</li>
 </ul>
-<p><strong>Einstein&rsquo;s equations, one hole at rest, the shell alone:</strong> stable for 100&nbsp;M on every grid.</p>
-<ul>
-<li>Without spin the error falls at order 4.6 on four grids.</li>
-<li><strong>With spin 0.7 the criterion is missed on four grids and met on six.</strong> On the four planned grids the error falls unevenly, at order 2.7 from the coarsest to the finest, where 3 was asked. On two finer grids, added after that miss with criteria of their own fixed first, it goes on falling: over all six the order is 3.3. The miss stands.</li>
-<li>The unevenness follows the grids: the error is always larger with an even number of steps across the shell than with an odd one. Why is not known.</li>
-</ul>
+<p>The tests, the animation and what is still unexplained: <a href="shells.html">Shells that move with the hole</a>.</p>
 
 <h2 id="side">What else we found, and its limits</h2>
 <ul>
@@ -119,7 +112,7 @@ statement about two holes whose fields are simply added holds only for one choic
 <h2 id="limits">What this does not show</h2>
 <ul>
 <li>The tests on the Cartesian grid use a wave field on a fixed spacetime, not Einstein&rsquo;s equations.</li>
-<li>With Einstein&rsquo;s equations the shells have been tested only alone and at rest: not together with the Cartesian grid, nor moving. Not tested at all: a hole contracted by its speed, other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
+<li>With Einstein&rsquo;s equations the shells have been tested only with a hole at rest. Not tested at all: a hole contracted by its speed, other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
 <li>They don&rsquo;t show that excision on a Cartesian grid is impossible. A published merger was computed that way and ended in a spinning hole (<a href="https://arxiv.org/abs/gr-qc/0507014">Pretorius 2005</a>). Our rule asks for something else: stability on three grids with a measured order of 3.</li>
 <li>On the finest grid the cubic fill ran only to 30&nbsp;M, because of the cost.</li>
 <li>In the last round the remaining runs were stopped once every method had blown up with the moving hole on at least one grid. So no orders were measured there, and for two of the copy variants the finest grid is undecided.</li>
@@ -146,6 +139,7 @@ spin. The price is the time step: near the centre the points of a spherical grid
 
 <nav class="pager wrap" aria-label="Reading order">
 	<a class="prev" href="../../research.html"><small>&larr; Previous</small>All research projects</a>
+	<a class="next" href="shells.html"><small>Next &rarr;</small>Shells that move with the hole</a>
 	
 </nav>
 
