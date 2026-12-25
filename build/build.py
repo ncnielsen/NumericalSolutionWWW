@@ -630,8 +630,10 @@ def bh0004(part):
             lay = layouts[r["layout"]]
             full, m = whole(lay, r["step_s"]), per_m(lay, r["step_s"])
             cost = lambda s: usd(s / 3600 * rent * r["n"]) if r["rented"] else "own cards"
-            rows.append((r["layout"], r["cards"], span(m, "s"), f"{full / 3600:.1f}&nbsp;h, {cost(full)}" if full else cost(m[0]) + " per&nbsp;M"))
-        return table(("Grid", "Cards", "Per M", "Whole run"), rows)
+            real = next((x for x in d["setups"] if x["layout"] == r["layout"] and x["where"].startswith("own, two") and x["step_s"]), None)
+            both = real and whole(lay, real["step_s"])
+            rows.append((r["layout"], r["cards"], f"{full / 3600:.1f}&nbsp;h" if full else cost(m[0]) + " per&nbsp;M", f"{both / 3600:.1f}&nbsp;h" if both else "not measured yet"))
+        return table(("Grid", "Cards", "Whole run, calculated before", "Whole run, from measured steps"), rows)
     raise KeyError(part)
 
 
