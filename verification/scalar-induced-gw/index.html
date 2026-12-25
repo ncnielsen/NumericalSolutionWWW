@@ -130,7 +130,14 @@ curve is a poor yardstick; the paper&rsquo;s finest curves are the best publishe
 <tr><td>0.01</td><td>&minus;24.3&nbsp;%</td><td>&minus;20.1&nbsp;%</td></tr>
 </tbody></table></div>
 <p class="small">The criteria used the paper&rsquo;s values rounded to two digits; this table uses its figure as read, hence small differences at 0.01.</p>
-<p><strong>The cause is not known yet.</strong> The first suspect is our grid. The paper used up to 1024 points a side for its strong waves, and its own strongest run did not reach the end on 256. A run on 192 points shows how our numbers change with the grid, and that is being worked out now. The <a href="https://github.com/ncnielsen/roemer/commit/856f882c">verdict</a> stays, whatever it shows.</p>
+<p><strong>Likely cause: our grid is too coarse for strong waves.</strong> At A<sub>&zeta;</sub> = 0.01 a coarser grid gives far less:</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>At A<sub>&zeta;</sub> = 0.01</th><th>Ours, 192&sup3; points</th><th>Ours, 256&sup3;</th><th>Paper, up to 1024&sup3;</th></tr></thead>
+<tbody>
+<tr><td>Peak</td><td>0.262</td><td>0.411</td><td>0.543</td></tr>
+<tr><td>Total strength</td><td>0.415</td><td>0.669</td><td>0.837</td></tr>
+</tbody></table></div>
+<p>By a rule set before the runs, a change this large means that the grid can explain the gap. It is no proof: two grids do not show how fast the error shrinks. A run on 384 or 512 points a side must decide. The <a href="https://github.com/ncnielsen/roemer/blob/33152c54/verification/blind-cosmology/PLAN.md">verdict</a> stays failed.</p>
 
 <h2 id="learned">What we learned, and how the software changed</h2>
 <p><strong>The first runs agreed better, for the wrong reason.</strong> On 19 December the peaks were 2.863 and 2.471, within 0.33&nbsp;% and 0.75&nbsp;% of the paper&rsquo;s curves for the same grid, and both passed.</p>
@@ -143,7 +150,7 @@ field, gives 2.613. Our peak was 9.6&nbsp;% above that before the correction and
 
 <h2 id="pending">What is still to come</h2>
 <ul>
-<li><strong>What our grid does to strong waves.</strong> A run on 192 points is finished; the simple theory for the same grid is being computed. Together they show whether the grid can explain the gap.</li>
+<li><strong>A finer grid for the strong waves.</strong> 384 and 512 points a side, judged by the same criteria.</li>
 <li><strong>A finer grid.</strong> We have not computed one ourselves. It could show whether the small difference that remains is our grid&rsquo;s doing.</li>
 </ul>
 
