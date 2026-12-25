@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Research project: moving excision</div>
 		<h1>Cutting moving black holes out of the grid</h1>
-		<p class="lead">Can the inside of a moving black hole be left out of a simulation on a Cartesian grid, made of cubes, stably and accurately? <strong>Not with any of the methods we tried.</strong> By the rule fixed beforehand, the project now turns to spherical shells that move with each hole. A research project on numerical methods, in progress; last updated 20 December 2026.</p>
+		<p class="lead">Can the inside of a moving black hole be left out of a simulation on a Cartesian grid, made of cubes, stably and accurately? <strong>Not with any of the methods we tried.</strong> The project now tests spherical shells that move with each hole. On a model problem they are stable and accurate while the hole moves, with one criterion missed at rest. A research project on numerical methods, in progress; last updated 24 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Moving excision research project">
@@ -46,7 +46,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#answer">The answer so far</a></li><li><a href="#tried">What was tried</a></li><li><a href="#side">What else we found, and its limits</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#answer">The answer so far</a></li><li><a href="#tried">What was tried</a></li><li><a href="#shells">Spherical shells that move with the hole</a></li><li><a href="#side">What else we found, and its limits</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>Inside a black hole the curvature grows without limit, and no computer can follow it. One way out is <strong>excision</strong>: cut a region inside the horizon out of the
@@ -87,6 +87,22 @@ speed of light. The exact solution is known, so the error can be measured at eve
 <figcaption><strong>The best method and one that fails at once.</strong> The error against time on three grids: coarse (blue), medium (orange) and fine (green). <em>Left:</em> the cubic fill (&ldquo;E1C&rdquo;), at rest above and moving below. The error stays level and falls on finer grids. The dashed curves are scaled so that at order 3 they would lie on the blue one. At rest they lie below it, which is better than order 3. Moving, the green one rises above it each time the hole is fastest: there the order falls short. <em>Right:</em> the cubic fill along the true normal (&ldquo;E4&rdquo;). It blows up within 4&nbsp;M on every grid.</figcaption></figure>
 <p>The cubic fill misses by little, and what fails is the error added when points are uncovered fastest. The last round went after exactly that, and made it worse: the more accurate fill blew up within 2&nbsp;M.</p>
 
+<h2 id="shells">Spherical shells that move with the hole</h2>
+<p>Each hole gets its own spherical grid, a shell from inside the horizon to a little outside it, that moves with the hole. Its inner edge is a smooth sphere on which every signal runs inwards. The shell overlaps the Cartesian grid, and the two pass values to each other. A point that the hole uncovers already has a value from the shell.</p>
+<p><strong>The same model problem</strong>, a wave field around a hole with spin 0.7, on four grids, by criteria set before the code:</p>
+<ul>
+<li><strong>As first planned it failed.</strong> The error grew slowly, even with the hole at rest. The shell alone looked steady to 200&nbsp;M and failed only in a longer run, near 460&nbsp;M.</li>
+<li><strong>With three times the numerical damping it is stable</strong>, a variant named beforehand. With the hole moving at up to 0.3 of the speed of light, the error falls at order 3.5 on the three finest grids, and on the coarsest it stays level to 1000&nbsp;M.</li>
+<li><strong>One criterion was missed.</strong> For the shell alone, at rest, one of the pairs of grids gave order 2.6 where 3 was asked. A further run shows that one grid, the third coarsest, is out of line. We do not know why.</li>
+<li><strong>The controls failed, as they should.</strong> With the inner edge where signals can enter the grid, the error grew, blew up, or hardly fell.</li>
+</ul>
+<p><strong>Einstein&rsquo;s equations, one hole at rest, the shell alone:</strong> stable for 100&nbsp;M on every grid.</p>
+<ul>
+<li>Without spin the error falls at order 4.6 on four grids.</li>
+<li><strong>With spin 0.7 the criterion is missed on four grids and met on six.</strong> On the four planned grids the error falls unevenly, at order 2.7 from the coarsest to the finest, where 3 was asked. On two finer grids, added after that miss with criteria of their own fixed first, it goes on falling: over all six the order is 3.3. The miss stands.</li>
+<li>The unevenness follows the grids: the error is always larger with an even number of steps across the shell than with an odd one. Why is not known.</li>
+</ul>
+
 <h2 id="side">What else we found, and its limits</h2>
 <ul>
 <li><strong>Spin rules out the simplest cut.</strong> One-sided differences along the grid&rsquo;s axes need every signal along each axis to run into the cut. For a hole without spin there is a cube inside the horizon where that
@@ -102,7 +118,8 @@ statement about two holes whose fields are simply added holds only for one choic
 
 <h2 id="limits">What this does not show</h2>
 <ul>
-<li>The tests use a wave field on a fixed spacetime, not Einstein&rsquo;s equations.</li>
+<li>The tests on the Cartesian grid use a wave field on a fixed spacetime, not Einstein&rsquo;s equations.</li>
+<li>With Einstein&rsquo;s equations the shells have been tested only alone and at rest: not together with the Cartesian grid, nor moving. Not tested at all: a hole contracted by its speed, other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
 <li>They don&rsquo;t show that excision on a Cartesian grid is impossible. A published merger was computed that way and ended in a spinning hole (<a href="https://arxiv.org/abs/gr-qc/0507014">Pretorius 2005</a>). Our rule asks for something else: stability on three grids with a measured order of 3.</li>
 <li>On the finest grid the cubic fill ran only to 30&nbsp;M, because of the cost.</li>
 <li>In the last round the remaining runs were stopped once every method had blown up with the moving hole on at least one grid. So no orders were measured there, and for two of the copy variants the finest grid is undecided.</li>
@@ -112,7 +129,7 @@ statement about two holes whose fields are simply added holds only for one choic
 <h2 id="next">What comes next</h2>
 <p>The fallback gives each hole its own <strong>spherical shell</strong> of grid points that moves with it and overlaps the Cartesian grid. Its inner edge is a smooth sphere, on which every signal runs inwards, also with
 spin. The price is the time step: near the centre the points of a spherical grid lie close together, and that forces short steps.</p>
-<p>The research was taken up again on 23 December 2026, first with a plan for the shells, its pass marks and its stopping rules, then with the same model problem as before. No release has excision for moving holes yet. It is meant for 0.16, if it works; if not, 0.16 comes without it. After the model problem come the real tests: one moving hole, a head-on collision, and an orbiting pair through its merger.</p>
+<p>The research was taken up again on 23 December 2026, first with a plan for the shells, its criteria and its stopping rules, then with the same model problem as before. No release has excision for moving holes yet. It is meant for 0.16, if it works; if not, 0.16 comes without it. After the model problem come the real tests: one moving hole, a head-on collision, and an orbiting pair through its merger. No release has excision for moving holes yet. It is meant for 0.16, if it works; if not, 0.16 comes without it.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The plan, the code of the model problem, every run&rsquo;s data and the write-up of each stage are in the

@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 6 of 28</div>
+		<div class="kicker">User guide for 0.15.0, chapter 6 of 28</div>
 		<h1>Python</h1>
 	</div>
 </section>
@@ -74,9 +74,9 @@ the processor.</p>
 </thead>
 <tbody>
 <tr><td><code>nr.check(path)</code>, <code>nr.check(text=...)</code></td><td>Parses and checks a run file as <code>roemer check</code> does, without running it, and returns a <code>Check</code> (below). <code>data=True</code> also sets up the initial data, as <code>roemer check --data</code>.</td></tr>
-<tr><td><code>nr.run(path, out="results", device=None, progress=None, name=None)</code>, <code>nr.run(text=..., name=...)</code></td><td>Runs a run file (format 3, or 2) as <code>roemer run</code> does and returns the path of its output, <code>out/&lt;name&gt;.h5</code>. Resumable: started again, a run continues from its checkpoint in <code>out/checkpoints/</code>.</td></tr>
+<tr><td><code>nr.run(path, *, out="results", device=None, progress=None, name=None)</code>, <code>nr.run(text=..., name=...)</code></td><td>Runs a run file (format 3, or 2) as <code>roemer run</code> does and returns the path of its output, <code>out/&lt;name&gt;.h5</code>. Resumable: started again, a run continues from its checkpoint in <code>out/checkpoints/</code>.</td></tr>
 <tr><td><code>nr.load(path)</code></td><td>Reads a run’s output into a <code>Results</code>: <code>.series</code> (series name → column name → NumPy array), <code>.attrs</code> (version, git commit, the run file’s text, the result).</td></tr>
-<tr><td><code>nr.waves(results, mass, order=2, series="waves", omega0=None)</code></td><td>The waveform analysis of <code>roemer waves</code>, with the same numbers, of a <code>Results</code> or an output’s path: radiated energy and J_z per radius and extrapolated to infinity, and the extrapolated modes and strain.</td></tr>
+<tr><td><code>nr.waves(results, *, mass, order=2, series="waves", omega0=None)</code></td><td>The waveform analysis of <code>roemer waves</code>, with the same numbers, of a <code>Results</code> or an output’s path: radiated energy and J_z per radius and extrapolated to infinity, and the extrapolated modes and strain.</td></tr>
 <tr><td><code>nr.version()</code>, <code>nr.extensions()</code>, <code>nr.gpu_available()</code></td><td>The software’s version, the extensions built in, whether a GPU can be opened.</td></tr>
 </tbody>
 </table></div>
@@ -96,7 +96,8 @@ adaptive or hold chains;</li>
 <li><code>memory_gb</code>: the processor memory the run needs, and <code>available_gb</code>, what this machine has;</li>
 <li><code>device</code>, <code>observers</code> (their kinds in order), <code>sections</code> (tables such as <code>neutrinos</code>);</li>
 <li><code>warnings</code>: problems that do not stop the check (more memory than the machine has, then the boxes are not laid
-out; a GPU file on a machine without a GPU, which <code>nr.run</code> then runs on the processor); <code>notes</code>: what the
+out; a GPU file on a machine without a GPU, which <code>nr.run</code> then runs on the processor; a constraint damping too strong
+for the time step); <code>notes</code>: what the
 reader says about the file (that it is format 2, for example);</li>
 <li><code>description</code>: what <code>roemer check</code> prints; <code>str(c)</code> is <code>"format 3: "</code> (or <code>"format 2: "</code>) and the description. <code>c.as_dict()</code> gives every field as a <code>dict</code>.</li>
 </ul>
@@ -115,13 +116,14 @@ software are subclasses of <code>RoemerError</code>:</p>
 <tr><td><code>RunError</code></td><td>the run failed while evolving</td><td><code>RuntimeError</code></td></tr>
 <tr><td><code>OutputError</code></td><td>an output file that cannot be read, or a series it does not have</td><td><code>ValueError</code></td></tr>
 <tr><td><code>WaveformError</code></td><td>a <code>waves</code> series that cannot be analysed</td><td><code>ValueError</code></td></tr>
+<tr><td><code>ExtensionError</code></td><td>an extension built into the module cannot be registered (two claim one kind or table)</td><td><code>RuntimeError</code></td></tr>
 </tbody>
 </table></div>
 </div>
 <p>A missing file is <code>FileNotFoundError</code>. The class is the kind of the core’s error (<code>numerical_relativity::Error</code>, see
 <a href="library.html#errors">Using the library</a>), not read from its message: <code>RunFile</code> (and <code>Eos</code>) is <code>RunFileError</code>,
 <code>InitialData</code> <code>InitialDataError</code>, <code>Checkpoint</code> <code>CheckpointError</code>, <code>Device</code> <code>DeviceError</code>, <code>Output</code> <code>OutputError</code>,
-<code>Waveform</code> <code>WaveformError</code>; a failure while evolving (<code>Numerics</code>) and anything else is a <code>RunError</code>.</p>
+<code>Waveform</code> <code>WaveformError</code>, <code>Extension</code> <code>ExtensionError</code>; a failure while evolving (<code>Numerics</code>) and anything else is a <code>RunError</code>.</p>
 <p><strong>Devices.</strong> With <code>device=None</code> a run uses the run file’s <code>[device] kind</code>. A run file that asks for the GPU
 runs on the processor when no GPU is present (a progress line says so; the results are the same, only slower).
 <code>device="cpu"</code> or <code>device="gpu"</code> overrides the file; <code>"gpu"</code> without a GPU is an error.</p>
@@ -136,9 +138,12 @@ from its last checkpoint when started again.</p>
 (NumPy arrays);</li>
 <li><code>e_rad_inf</code>, <code>j_z_inf</code>: the same from the modes extrapolated to null infinity (polynomial <code>order</code> in 1/R; needs
 more radii than <code>order</code>, otherwise these and the following are <code>None</code>);</li>
+<li><code>e_rad_formula</code>, <code>j_z_formula</code>: the same at null infinity from each sphere alone, by the published formula at order 2;</li>
+<li><code>vectors</code>: the angular vectors of the record’s Ψ₄;</li>
 <li><code>u</code>: the retarded time; <code>psi4[(l, m)]</code> and <code>strain[(l, m)]</code>: complex NumPy arrays of R ψ₄,lm and R h_lm
 (h = h₊ − i h×) at infinity at the times <code>u</code>;</li>
-<li><code>omega0</code>, <code>dt</code>, <code>l_max</code>, <code>modes</code>: the fixed-frequency cut-off, the sample spacing and the modes.</li>
+<li><code>omega0</code>, <code>dt</code>, <code>l_max</code>, <code>modes</code>: the fixed-frequency cut-off, the sample spacing and the modes;</li>
+<li><code>notes</code>: a list of sentences on what makes the numbers doubtful, empty when nothing does.</li>
 </ul>
 <p>The method is described in <a href="black-holes.html">Black holes and mesh refinement</a> and the
 <a href="outputs.html">output reference</a>.</p>

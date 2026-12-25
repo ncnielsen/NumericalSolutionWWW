@@ -119,10 +119,16 @@
   "status": "Released 23 Dec 2026"
  },
  {
-  "step": "AMD GPUs",
-  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux. Tested on a Radeon RX 9070 XT with Roemer 0.14: all 156 GPU tests passed, 0 values differ from the processor&rsquo;s.",
+  "step": "Release 0.15",
+  "what": "One black-hole run on the graphics cards of two computers joined by a cable, computationally equivalent to one card: about 1.5 to 1.6 times as fast as the faster card alone for large grids, slower for a small one. &Psi;<sub>4</sub> at a finite radius repaired; faults that gave a wrong result without a message mended, refused or warned of; four options for the evolution, off by default; a smaller Rust library that can stay stable. Several cards in one computer have run in emulation only (<a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.15</a>).",
   "pill": "done",
-  "status": "Tested with 0.14 (RX 9070 XT)",
+  "status": "Released 25 Dec 2026"
+ },
+ {
+  "step": "AMD GPUs",
+  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux. Tested on a Radeon RX 9070 XT with Roemer 0.15: 377 of 377 GPU tests passed, 0 values differ from the processor&rsquo;s.",
+  "pill": "done",
+  "status": "Tested with 0.15 (RX 9070 XT)",
   "versions": [
    "0.3"
   ]
@@ -156,9 +162,9 @@
  },
  {
   "step": "Verification to 100 %",
-  "what": "Every check on the <a href=\"verification.html\">Verification</a> pages decided, with a known cause for any failure, and every &ldquo;passed&rdquo; judged against a pass mark fixed before the judgement. Done: the memory at one worldtube and superradiance at one configuration (0.13); eighteen checks that had no mark fixed beforehand judged again with one, of which five pass, eleven fail and two are in progress, and the magnetised star&rsquo;s diagnosis (0.14). What failed goes on: a consistent series of the neutron-star merger at three resolutions, the waves at infinity at a finer grid, the drift of the star in equilibrium, the migration&rsquo;s second judgement, and the noise on flat space (from 0.15). From 0.16 failed checks and faults come before new features. The boson-star collision at the published resolution, the magnetised merger near the paper&rsquo;s own grid, and moving excision come with domain decomposition (after 1.0). A failure is fixed in the code, never by changing a mark.",
+  "what": "Every check on the <a href=\"verification.html\">Verification</a> pages decided, with a known cause for any failure, and every &ldquo;passed&rdquo; judged against a pass mark fixed before the judgement. Done: the memory at one worldtube and superradiance at one configuration (0.13); eighteen checks that had no mark fixed beforehand judged again with one, of which five pass, eleven fail and two are in progress, and the magnetised star&rsquo;s diagnosis (0.14). 0.15 repairs what stood in the way of several of these checks: noise on flat space passes with a new option that is off by default, and still fails without it; the collapsing Gowdy test passes against the exact solution; the expanding one and the waves in the puncture gauge failed again in new runs. What failed goes on: a consistent series of the neutron-star merger at three resolutions, the waves at infinity at a finer grid, the drift of the star in equilibrium, the heights of the migrating star&rsquo;s bounces at a finer grid, and two magnetised stars at rest: the new check of the first is half met with 0.15, and the second, tried blind, failed because a field grows at the edge of the grid. From 0.16 failed checks and faults come before new features. The boson-star collision at the published resolution, the magnetised merger near the paper&rsquo;s own grid, and moving excision come with domain decomposition (after 1.0). A failure is fixed in the code, never by changing a mark.",
   "pill": "wip",
-  "status": "In progress (0.14 done in part, 0.15, 0.16, after 1.0)",
+  "status": "In progress (0.14 done in part, 0.16, after 1.0)",
   "versions": [
    "0.13",
    "0.14",
@@ -169,9 +175,9 @@
  },
  {
   "step": "Domain decomposition",
-  "what": "One run over many GPUs: the grid cut into many blocks, far more than there are GPUs, distributed over the GPUs in a queue for each card; neighbouring blocks exchange their boundary layers at every step. Black holes come first (see <a href=\"scalability/multi-gpu.html\">Domain decomposition</a>).",
+  "what": "One run over many GPUs: every box of the grid is cut into blocks, and neighbouring blocks exchange their boundary layers at every stage of a step. Since 0.15 black holes run on two computers, tested with an NVIDIA and an AMD card (see <a href=\"scalability/multi-gpu.html\">Domain decomposition</a>). Several cards in one computer, and stars, boson and Proca stars, light and cosmology on several cards, are in the code and tested with emulated cards only. Neutron stars and cosmology on real cards come with 0.16.",
   "pill": "wip",
-  "status": "In progress, for 0.15",
+  "status": "Black holes on two computers (0.15); the rest in progress",
   "versions": [
    "0.15",
    "0.16"

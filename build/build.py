@@ -232,7 +232,7 @@ def devices():
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
     out = ['<div class="callout">\n<p><strong>What the labels mean.</strong> Every card listed as tested ran every GPU test that existed at the time, and every result was '
            'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
-           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} golden runs" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
+           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} regression tests (a regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct)" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
                      + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
            + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
@@ -251,7 +251,7 @@ def devices():
                 status = (f'<span class="pill done">Tested with {t["code"].replace("Roemer ", "")}</span>' if t.get("current") else
                           '<span class="pill wip">Basic tests passed</span>' if d["vendor"] == "AMD" else
                           '<span class="pill wip">Basic tests passed, expected to work</span>')
-                version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;golden runs" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
+                version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;regression tests" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
                 note = c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else ""
                 if t.get("current") and "Windows" in d["os"]:
                     note += " Under Windows 11: the tests of 11 December 2026."
@@ -540,13 +540,13 @@ def since_cell(since, facts):
 
 
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
-VERDICT = {"pass": ("done", "Passed", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
+VERDICT = {"pass": ("done", "Passed", "passed"), "pass with option": ("done", "Passed with this option", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
            "not tested": ("todo", "Not tested", "not tested"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
            "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "In progress", "in progress"), "not judged": ("wip", "In progress", "in progress")}
 
 
 # every verdict counts as passed, failed or in progress (the overview and the summaries have no other bucket)
-BUCKET = {"pass": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "experimental": "fail",
+BUCKET = {"pass": "pass", "pass with option": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "experimental": "fail",
           "not tested": "untested", "under way": "untested", "not judged": "untested"}
 
 
@@ -598,7 +598,8 @@ def verification_table(a, facts):
 
 def verdict_key(items):
     """What the verdicts other than passed and failed mean, for those the table has."""
-    words = {"tested": "<strong>Tested, no mark:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand.",
+    words = {"pass with option": "<strong>Passed with this option:</strong> with a setting that is off by default. Counted as passed; the check without the option is a row of its own, or its result is told in the same row.",
+             "tested": "<strong>Tested, no criterion:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand.",
              "plausibility": "<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.",
              "under way": "<strong>In progress:</strong> no verdict yet: runs, or a further test, are still to come."}
     said = [w for k, w in words.items() if any(it["verdict"] == k for it in items)]
@@ -669,7 +670,7 @@ def verification_tally():
         if not n["rows"]:
             continue
         parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} in progress'] if n["untested"] else [])
-        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparisons" if k in ("paper", "code") else "checks"}: {", ".join(parts)}.</li>\n'
+        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparison" if k in ("paper", "code") else "check"}{"" if n["rows"] == 1 else "s"}: {", ".join(parts)}.</li>\n'
     return (f'<ul class="tally">\n{out}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
 
 
@@ -816,13 +817,16 @@ def scaling_table(m):
         return f'<span class="pill {c}"><span aria-hidden="true">{icon}</span> {word}</span>'
     when = lambda c: "version open" if c["version"] == "open" else c["version"]
     ref = lambda c: f'<a href="roadmap.html#{scale_id(c["item"])}">{when(c).replace(" ", "&nbsp;")}</a>'
+    tests = lambda c: ("tests, " if c["version"] == "open" else "tests ") + ("" if c["version"] == "open" or c["version"].startswith("after") else "in ") + ref(c)
     def detail(r, v):
         """What stands beside a level's status: in part, the version, and the second strategy when its status differs."""
         c, out = r[v["strategies"][0]], []
         if "second" in v and r[v["second"]["key"]]["status"] != c["status"]:
             a = r[v["second"]["key"]]
             assert a["status"] == "planned", (r["evolver"], v["name"])
-            return f'{v["first"]}{", in part" if c.get("partly") else ""}; {v["second"]["name"]}: tests in {ref(a)}'
+            if c["status"] == "not useful":
+                return f'{v["second"]["name"]}: {tests(a)}'
+            return f'{v["first"]}{", in part" if c.get("partly") else ""}; {v["second"]["name"]}: {tests(a)}'
         return "in part" if c.get("partly") else ref(c) if "item" in c else ""
     body, cards = "", ""
     for r in m["rows"]:
@@ -844,7 +848,7 @@ def scaling_table(m):
             c = first(v)
             if "second" in v and r[v["second"]["key"]]["note"] != c["note"]:
                 a = r[v["second"]["key"]]
-                return f'{v["first"]}: {esc(c["note"])} {v["second"]["name"]}: ' + (f"tests in {ref(a)}. " if "item" in a else "") + esc(a["note"])
+                return f'{v["first"]}: {esc(c["note"])} {v["second"]["name"][0].upper() + v["second"]["name"][1:]}: ' + (f"{tests(a)}. " if "item" in a else "") + esc(a["note"])
             return esc(c["note"])
         notes = "".join(f'<li><strong>{v["name"]}.</strong> {note(v)}</li>\n' for v in levels)
         cards += (f'<details class="scale-card">\n<summary><span class="scale-name">{esc(r["evolver"])}</span>{lines}<span class="scale-more">Notes</span></summary>\n'
@@ -856,7 +860,7 @@ def scaling_table(m):
     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
             '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on an NVIDIA RTX 4090 and on a Radeon RX 9070 XT. '
-            'Tested on a Radeon RX 9070 XT with Roemer 0.14: all 156 GPU tests passed, 0 values differ from the processor&rsquo;s.</p>')
+            'Tested on a Radeon RX 9070 XT with Roemer 0.15: 377 of 377 GPU tests passed, 0 values differ from the processor&rsquo;s.</p>')
 
 
 def scaling_roadmap(m):
@@ -875,6 +879,8 @@ def scaling_roadmap(m):
 # the suites every release record has (benchmarks/tools/release_record.py in the code repository)
 SUITES = ["Processor suite", "GPU suite, emulated", "GPU suite on the card", "Golden runs on the card", "Release integration test",
           "Python packages"]
+# suites shown under another name than the record's (the record keeps the name of the tests in the code)
+SUITE_LABEL = {"Golden runs on the card": "Regression tests on the card"}
 # the integration test's simulations and quantities in words (benchmarks/regression/reference.toml); a name not listed is shown as it is
 CASES = {"r1": "Black-hole binary R1 through merger", "star": "Collapse of the unstable neutron star", "headon": "Head-on collision of two black holes",
          "sgb": "A black hole in scalar&ndash;Gauss&ndash;Bonnet gravity", "sigw": "Scalar-induced gravitational waves in an expanding universe"}
@@ -955,7 +961,7 @@ def suite_verdict(v):
 # pinned quantities known to be wrong, and what a pinned number is where it could be taken for another
 PIN_WRONG = {"r1.E_rad": "Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper",
              "r1.J_z_rad": "Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper",
-             "headon.E_rad_r10": "Known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 is too large by (1 + M/2r)<sup>4</sup>, so this energy is about 48&nbsp;% too large"}
+             "headon.E_rad_r10": "In records before 0.15 known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 was too large, so this energy is 41&nbsp;% larger than the one 0.15 gives"}
 PIN_LINK = {"r1.E_rad": "infinity", "r1.J_z_rad": "infinity", "headon.E_rad_r10": "finite-radius"}
 PIN_NOTE = {**dict.fromkeys(("sigw.peak_shell_vs_ning2026", "sigw.peak_vs_ning2026", *(f"r1.cce_r{r}_{k}_vs_extcce0001" for r in (30, 50) for k in ("news", "memory"))),
                                 "Here the test only shows that the number has not moved: the comparison itself is in progress (corrected on 24 December 2026)."),
@@ -1009,12 +1015,12 @@ def release_page(rec, prev, nxt):
         s = next((s for s in ss if s["name"] == name), None)
         if s is None:
             why = dict(missing)[name]
-            rows += (f'<tr><th scope="row">{name}</th><td colspan="5">{htmlmod.escape(why, quote=False)}</td>'
+            rows += (f'<tr><th scope="row">{SUITE_LABEL.get(name, name)}</th><td colspan="5">{htmlmod.escape(why, quote=False).replace("the golden runs", "the regression tests")}</td>'
                      '<td><span class="pill todo">Not recorded</span></td></tr>\n')
             continue
         hw = s["hardware"]
         on = ", ".join(x for x in (hw.get("card"), hw.get("processor"), f'{hw["threads"]} threads' if "threads" in hw else None) if x)
-        rows += (f'<tr><th scope="row">{name}</th><td class="r">{s["passed"]}</td><td class="r">{s["failed"]}</td><td class="r">{s["ignored"]}</td>'
+        rows += (f'<tr><th scope="row">{SUITE_LABEL.get(name, name)}</th><td class="r">{s["passed"]}</td><td class="r">{s["failed"]}</td><td class="r">{s["ignored"]}</td>'
                  f'<td class="r">{seconds(s["wall_time_s"])}</td><td>{on}</td><td>{suite_verdict(s["verdict"])}</td></tr>\n')
     how = ""
     for s in ss:
@@ -1022,7 +1028,7 @@ def release_page(rec, prev, nxt):
                   else "commit not recorded")
         driver = f', driver {s["hardware"]["driver"]}' if "driver" in s["hardware"] else ""
         more = " ".join(htmlmod.escape(x, quote=False) for x in (*(p.rstrip(".") + "." for p in s.get("problems", [])), s.get("note", "")) if x)
-        how += f'<li><strong>{s["name"]}:</strong> <code>{htmlmod.escape(s["command"], quote=False)}</code>; {commit}{driver}.{" " + more if more else ""}</li>\n'
+        how += f'<li><strong>{SUITE_LABEL.get(s["name"], s["name"])}:</strong> <code>{htmlmod.escape(s["command"], quote=False)}</code>; {commit}{driver}.{" " + more if more else ""}</li>\n'
     test = next((s for s in ss if s.get("quantities")), None)
     if test:
         qs = test["quantities"]
@@ -1104,7 +1110,7 @@ def release_page(rec, prev, nxt):
 {rows}</tbody>
 </table>
 </div>
-<p class="small">Numbers of tests; the integration test is one test with many quantities. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+<p class="small">Numbers of tests. A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
 
 <h2 id="integration">The release integration test</h2>
 {integration}
@@ -1212,7 +1218,7 @@ def render(name, prefix, facts):
         v = next((v for v in load("versions.json") if v["status"] == "In progress"), None)
         if v is None:
             return "<p>Nothing is under way between releases at the moment.</p>"
-        return (f'<p><strong>{v["version"]}, {v["theme"].lower()}</strong> (in progress on development branches, not yet on crates.io): '
+        return (f'<p><strong>{v["version"]}, {v["theme"].lower().replace("gpus", "GPUs")}</strong> (in progress on development branches, not yet on crates.io): '
                 f'{v["adds"][0].lower() + v["adds"][1:]} The guide describes the latest release; the details of every change are in the '
                 '<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
     if name == "research_cards":

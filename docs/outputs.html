@@ -32,17 +32,22 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 4 of 28</div>
+		<div class="kicker">User guide for 0.15.0, chapter 4 of 28</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the chi_floor attribute</a></li><li><a href="#the-time-step-of-a-universe-the-background_error-attribute">The time step of a universe: the background_error attribute</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-what-the-output-says">When a run fails: what the output says</a></li><li><a href="#the-failure-snapshot">The failure snapshot</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, checkpoints, fields for pictures, and a record of exactly what ran. This
 chapter says what they hold, so you can turn the numbers into results.</p>
+<p><strong>The format of the HDF5 files.</strong> Every HDF5 file the program writes has the integer attribute <code>output_format</code> at its
+root, now 1. It grows when a program that reads the present files would misunderstand the new ones; new attributes, series
+and columns do not change it, so read what you need by name. <code>roemer</code> and the Python package refuse a file whose number is
+higher than the one they know. A file without this attribute is read as <code>output_format</code> 1. The names of an
+observer’s columns hold no comma and no slash, and no two are the same: a run with others stops before its first step.</p>
 <h2 id="what-exactly-ran"><a class="header" href="#what-exactly-ran">What exactly ran</a></h2>
 <p>The HDF5 file records it in its attributes: <code>run_file</code> is the run file as read, <code>version</code> the program’s version and <code>git_commit</code> the commit it was
 built from (<code>-modified</code> if the source had uncommitted changes). A program built
@@ -79,6 +84,19 @@ since the row before (the first row: zeros). The terms are explained in <a href=
 <p>At the end the attribute <code>fluid_interventions</code> sums up the whole run (cells and rest mass per path, the outflow, the
 regrids, the zeroed fluxes and where the first one was), and the log has the same line. While the run goes on, the
 attribute <code>fluid_budget_pending</code> holds the counters of the last checkpoint, for a resume.</p>
+<h2 id="where-the-floor-of-χ-acts-the-chi_floor-attribute"><a class="header" href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the <code>chi_floor</code> attribute</a></h2>
+<p>The evolution uses χ = 10⁻⁶ wherever χ is smaller. This is meant for the few points next to a black hole’s puncture, where χ = ψ⁻⁴
+goes to 0. In a <a href="cosmology.html">cosmological run</a> the floor is 10⁻⁶/a_ref² and follows the expansion.
+When a point is below the floor the log says so once, and the output has the attribute <code>chi_floor</code>: the floor, when it was first seen to act, at how many of
+the grid points at most (all boxes, their ghost points included) and when, and the smallest χ and when. A run without the
+attribute never met the floor when it was looked at: at the start, at the end and whenever an observer is due.</p>
+<p>A few points at a puncture are normal. Many points, or any in a spacetime without a black hole, mean that the run no longer solves the
+equations from the first time given. <code>roemer testbed</code> writes the
+same line to its provenance file.</p>
+<h2 id="the-time-step-of-a-universe-the-background_error-attribute"><a class="header" href="#the-time-step-of-a-universe-the-background_error-attribute">The time step of a universe: the <code>background_error</code> attribute</a></h2>
+<p>Only in a cosmological run whose time steps do not follow the expansion: when a homogeneous universe stepped as the run passes a
+relative error of 10⁻³ in the scale factor or the Hubble rate, the largest error, and the errors at the end
+(<a href="cosmology.html">cosmology</a>).</p>
 <h2 id="3d-output-and-visualisations-the-fields-observer"><a class="header" href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the <code>fields</code> observer</a></h2>
 <p>Numbers tell you what happened; pictures let you see it. A <code>fields</code> observer in a
 <a href="run-files.html#format-3">format-3 run file</a> writes chosen fields on the grid, every refinement box, at regular
@@ -101,9 +119,9 @@ plane_at = 0.0                         # optional, with plane: where the plane l
 curvature);</li>
 <li><code>H</code> (the Hamiltonian constraint) and <code>M</code> (|M| = (γ^ij M_i M_j)^½, the momentum constraint);</li>
 <li><code>psi4_re</code>, <code>psi4_im</code> and <code>abs_psi4</code>: the Weyl scalar Ψ₄, computed at each point exactly as the <code>waves</code>
-observer computes it (the same Weyl parts and the same tetrad, centred on <code>[grid] centre</code>), so at a grid
+observer computes it (the same Weyl parts and the same tetrad, with angular vectors orthonormal in the grid’s metric, centred on <code>[grid] centre</code>), so at a grid
 point the field is computationally equivalent (identical to the last bit) to what the wave extraction finds there. It is radiation only in the wave zone; near the black holes it is
-just a curvature component. At finite radius it is <a href="validation.html#psi4-finite-radius">too large by (1 + M/2r)⁴</a>, 7 % at r = 30M;</li>
+just a curvature component. On a sphere it differs from its <a href="validation.html#psi4-finite-radius">value at infinity</a>;</li>
 <li>in star runs, <code>rho</code>, <code>press</code> (the pressure) and <code>vel</code> (v^i, a vector);</li>
 <li>with the M1 neutrino transport, <code>nu_E</code> (the radiation’s energy density E of ν_e, ν̄_e, ν_x, code units, three
 components) and <code>nu_flux_factor</code> (|F|/E of each: 0 for trapped radiation at rest, 1 for free streaming).</li>
@@ -201,7 +219,11 @@ t, x, unbound = (f["tracers_0007"][c][...] for c in ("t", "x", "unbound"))
 </code></pre>
 <p>The tracers’ state travels in the checkpoints, so a resumed run writes histories computationally equivalent to one
 that ran straight through, and a GPU run the same as the processor’s.</p>
-<h2 id="when-a-run-fails-the-failure-snapshot"><a class="header" href="#when-a-run-fails-the-failure-snapshot">When a run fails: the failure snapshot</a></h2>
+<h2 id="when-a-run-fails-what-the-output-says"><a class="header" href="#when-a-run-fails-what-the-output-says">When a run fails: what the output says</a></h2>
+<p>A run that ends with an error after its first step has begun, whatever the error is, still writes its output: every
+row observed until then, and the attribute <code>result</code> = “failed at t = …: the error”. Its last checkpoint stays, so
+the run can go on from there when the cause is gone; <code>result</code> is then that of the whole run.</p>
+<h2 id="the-failure-snapshot"><a class="header" href="#the-failure-snapshot">The failure snapshot</a></h2>
 <p><em>For stars on refined grids, on the processor and the GPU.</em></p>
 <p>When a refined star run stops, on a failed primitive recovery or because a value is no longer finite, it writes
 what it was doing before it exits:</p>

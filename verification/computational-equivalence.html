@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Computational equivalence — Verification — Numerical Solution</title>
-	<meta name="description" content="Roemer's results are computationally equivalent, identical to the last bit: the GPU equals the processor on every tested card, a resumed run equals the straight run, and the golden runs keep their digests. The limits: operating systems' maths libraries and the thread count.">
+	<meta name="description" content="Roemer's results are computationally equivalent, identical to the last bit: the GPU equals the processor on every tested card, a resumed run equals the straight run, and the regression tests give their saved numbers. The limits: operating systems' maths libraries and the thread count.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -59,7 +59,7 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The golden runs</a></li><li><a href="#limits">The limits</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The regression tests</a></li><li><a href="#limits">The limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="gpu">The GPU equals the processor</h2>
 <p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all 156 GPU tests passed, 0 values differ from the processor&rsquo;s. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
@@ -83,8 +83,8 @@
 <h2 id="restart">A resumed run equals the straight run</h2>
 <p>A run stopped at a checkpoint and resumed, on either device, gives results computationally equivalent to the straight run&rsquo;s. The tests of checkpoints have their own page: <a href="../verification/checkpoints.html">Checkpoints</a>.</p>
 
-<h2 id="golden">The golden runs</h2>
-<p>A corpus of short recorded runs keeps a digest of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Release 0.14 passed 22 of 22 golden runs on an RTX 4090.</p>
+<h2 id="golden">The regression tests</h2>
+<p>A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. Short runs of every system are saved as a digest, a checksum of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Comparisons with papers are not among these tests. In the code they are called &ldquo;golden&rdquo;. Release 0.15 passed 23 of 23 regression tests on an RTX 4090.</p>
 
 <h2 id="limits">The limits</h2>
 <ul>

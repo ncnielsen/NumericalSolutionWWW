@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 20 of 28</div>
+		<div class="kicker">User guide for 0.15.0, chapter 20 of 28</div>
 		<h1>Magnetic fields: ideal GRMHD</h1>
 	</div>
 </section>
@@ -169,8 +169,9 @@ with the magnetised fluxes. Boxes that move (<code>follow</code>, <code>[grid.ch
 held and prolong the rest from the new parent.</p>
 <p>On level 0 the ghost layers of A_i and Φ̃ are extrapolated linearly from the active region after every stage, as
 IllinoisGRMHD does (Etienne et al. 2015, sec. 3.5, eqs. 39–40: E_{i+1} = 2E_i − E_{i−1}, the innermost ghost layer
-first, in +x, +y, +z, then −x, −y, −z, then the next layer outward). <code>a_outer = "fixed"</code> holds them at their initial
-values instead (the fluid’s ghost cells on level 0 are held at the atmosphere either way). Both have <a href="#keep-the-outer-boundary-far-away">a fault</a>.</p>
+first, in +x, +y, +z, then −x, −y, −z, then the next layer outward). <code>a_outer = "gradient"</code> does the same, but keeps
+the component of A along the normal constant. <code>a_outer = "fixed"</code> holds them at their initial
+values instead. The fluid’s ghost cells on level 0 are held at the atmosphere with all three. The default and <code>"fixed"</code> have <a href="#keep-the-outer-boundary-far-away">a fault</a>, which <code>"gradient"</code> does not have.</p>
 <h2 id="in-a-run-file"><a class="header" href="#in-a-run-file">In a run file</a></h2>
 <pre><code class="language-toml">[fluid]
 mhd = true
@@ -181,7 +182,7 @@ p_cut = 0.4         # P_cut as a fraction of each star's central pressure (Wen e
 # e_mag = 1.399e-5  # instead of b_max: the initial magnetic energy, code units of M_sun c² = 1.787e54 erg
 # w_max = 10.0      # IllinoisGRMHD's limits (the defaults): Lorentz factor cap (0: none), pressure limits,
 # p_limits = true   #   and the level-0 ghosts of A, Φ̃ extrapolated linearly ("fixed": held)
-# a_outer = "extrapolate"
+# a_outer = "extrapolate"  # or "gradient", when the gauge's waves reach the outer boundary (below)
 
 [[observe]]
 kind = "magnetic"   # t, E_mag, divB_max, divB_L2, B_max
@@ -207,13 +208,19 @@ d³x), the largest and the L2 norm of the discrete ∇·B̃ and the largest |B|,
 active cells not covered by a finer box).</p>
 <h2 id="keep-the-outer-boundary-far-away"><a class="header" href="#keep-the-outer-boundary-far-away">Keep the outer boundary far away</a></h2>
 <p><strong>The outer boundary makes a magnetic field that should not exist.</strong> Waves of the vector potential’s gauge travel outward at the speed of light and carry no magnetic field. When they reach the boundary of level 0, they
-leave a spurious field there, with <code>a_outer = "extrapolate"</code> and with <code>"fixed"</code>. This is a fault of the boundary conditions, not physics.</p>
+leave a spurious field there, with <code>a_outer = "extrapolate"</code>, the default, and with <code>"fixed"</code>. This is a fault of the boundary conditions, not physics: the waves are a gradient, A_i = ∂_i φ, and both continue a gradient as something else.
+<strong><code>a_outer = "gradient"</code> continues it as a gradient, so no field is made.</strong></p>
 <ul>
 <li><strong>Who is affected:</strong> every magnetised run that goes on long enough for light to travel from the star to the outer boundary, above all with matter near it.</li>
 <li><strong>What happens (shown):</strong> in runs of a star on one level, with the boundary 1.06 to 1.09 stellar radii from the centre, the spurious field with <code>"extrapolate"</code>, the default, grew until the run stopped (t = 306). With <code>"fixed"</code> it reached
-4 × 10⁻³ of the magnetic energy and did not keep growing.</li>
-<li><strong>What to do:</strong> keep the matter and its field well inside the box. A boundary farther from the star than light travels during the run is safe. If the boundary must be near, use <code>a_outer = "fixed"</code>. The energy
-far outside the star shows whether a field has appeared.</li>
+4 × 10⁻³ of the magnetic energy and did not keep growing. With <code>"gradient"</code> the same run went on to its end (t = 560) without growth, with 5 × 10⁻⁸ of the magnetic energy outside the star
+(finest spacing 0.5; <code>verification/frontier-bns/results/magnetised_star</code>). In a small test, a gas at rest without a field, <code>"gradient"</code> leaves only rounding errors.</li>
+<li><strong>Without a message:</strong> a star of 1.755 solar masses on one level, with the default and the boundary 1.17 stellar radii from the centre (spacing 0.25), ran to t = 560 as if all were well. The field outside the star, nearly all of it in the outermost three cells of the grid, then held
+1.5 % of the magnetic energy; it passed 10⁻⁶ at t = 444 and 10⁻⁴ at t = 528. That this boundary is the cause is likely, not shown for this star.</li>
+<li><strong>What to look for:</strong> a field in the outermost cells of level 0, where there should be none, that grows from one output to the next. <code>kind = "fields"</code> with <code>fields = ["b2", "rho"]</code>, <code>levels = [1]</code> (this observer counts the levels from 1, the coarsest) and a <code>plane</code> through the star shows it.
+Compare the largest <code>b2</code> within three cells of the edge with that inside the star. The series <code>magnetic</code> gives only the total energy and the largest field, which hide it while it is small.</li>
+<li><strong>What to do:</strong> keep the matter and its field well inside the box. A boundary farther from the star than light travels during the run is safe. If the boundary must be near, use <code>a_outer = "gradient"</code>.</li>
+<li><strong>What <code>"gradient"</code> has not been used for yet:</strong> a long run on a real card (a short test gives the processor’s values on an RTX 4090 and on an RX 9070 XT), a star on refined grids over a long time, a binary. So it is not the default.</li>
 <li><strong>With a distant boundary:</strong> in the magnetised neutron-star binary of this repository (boundary at 1024 solar masses, to t = 9800) the field near the outer boundary held at most about 10⁻⁷ of the magnetic energy, estimated from two planes.</li>
 <li><strong>Open:</strong> a longer run, or one with more matter at the boundary, has not been examined.</li>
 </ul>
@@ -263,6 +270,8 @@ metric) and 35 shared by all boxes; <code>roemer check</code> adds them to its e
 <p>Without a card: <code>cargo test --release -p numerical-relativity-gpu --features emulate -- magnetised strongly</code>.
 The GF18–GF21 and GR24 runs use IllinoisGRMHD’s limits and outer boundary (the defaults), so the GPU’s versions of
 those are checked as well.</p>
+<p>Several cards share a magnetised star as they share any other (<code>[device] gpus</code>; see <a href="fluids.html#refined-stars-on-the-gpu">Fluids</a>, “Several cards”), also on
+one level. The cards exchange A and Φ̃ in every stage; each computes B from them, so ∇·B stays zero to round-off across the cuts.</p>
 <h2 id="checks"><a class="header" href="#checks">Checks</a></h2>
 <p>The module passes its tests against exact solutions and published tests (Del Zanna et al. 2007’s Alfvén wave, the
 Brio–Wu shock tube against Giacomazzo &amp; Rezzolla 2006, the field loop, a magnetised TOV star; <code>mhd::tests</code> and

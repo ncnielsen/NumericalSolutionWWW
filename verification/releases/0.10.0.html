@@ -56,13 +56,13 @@
 <tr><th scope="row">Processor suite</th><td colspan="5">No log of this suite was kept.</td><td><span class="pill todo">Not recorded</span></td></tr>
 <tr><th scope="row">GPU suite, emulated</th><td colspan="5">No log of this suite was kept.</td><td><span class="pill todo">Not recorded</span></td></tr>
 <tr><th scope="row">GPU suite on the card</th><td colspan="5">No log of this suite was kept.</td><td><span class="pill todo">Not recorded</span></td></tr>
-<tr><th scope="row">Golden runs on the card</th><td colspan="5">No log of this suite was kept.</td><td><span class="pill todo">Not recorded</span></td></tr>
+<tr><th scope="row">Regression tests on the card</th><td colspan="5">No log of this suite was kept.</td><td><span class="pill todo">Not recorded</span></td></tr>
 <tr><th scope="row">Release integration test</th><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">1&nbsp;h&nbsp;04&nbsp;min&nbsp;28&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">Python packages</th><td colspan="5">No log of this suite was kept.</td><td><span class="pill todo">Not recorded</span></td></tr>
 </tbody>
 </table>
 </div>
-<p class="small">Numbers of tests; the integration test is one test with many quantities. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+<p class="small">Numbers of tests. A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
 
 <h2 id="integration">The release integration test</h2>
 <p>3 complete simulations, 17 measured quantities, 17 within tolerance. The reference is the value recorded earlier with the same run; none of these is a comparison with a paper. A relative difference is a fraction of the reference; a difference of 0 means the same number to the last bit. Units are the code&rsquo;s own (G = c = 1). &ldquo;Unchanged&rdquo;: the value agrees with the one we recorded earlier; that does not say that it is right.</p>
@@ -89,7 +89,7 @@
 <tr class="group"><td colspan="6">Head-on collision of two black holes <span style="font-weight:400">&mdash; 1&nbsp;min&nbsp;59&nbsp;s</span></td></tr>
 <tr><td>Common horizon found from time<br><small><code>headon.common_horizon_from</code></small></td><td class="r">6</td><td class="r">6</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
 <tr><td>Final black hole, irreducible mass<br><small><code>headon.M_irr_final</code></small></td><td class="r">0.9986623999035723</td><td class="r">0.9986623999035723</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
-<tr><td>Radiated energy at r = 10<br><small><code>headon.E_rad_r10</code></small><br><small><strong>Known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 is too large by (1 + M/2r)<sup>4</sup>, so this energy is about 48&nbsp;% too large</strong> (<a href="../waves.html#finite-radius">details</a>)</small></td><td class="r">0.00015941247821533528</td><td class="r">0.00015941247821533528</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Radiated energy at r = 10<br><small><code>headon.E_rad_r10</code></small><br><small><strong>In records before 0.15 known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 was too large, so this energy is 41&nbsp;% larger than the one 0.15 gives</strong> (<a href="../waves.html#finite-radius">details</a>)</small></td><td class="r">0.00015941247821533528</td><td class="r">0.00015941247821533528</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
 </tbody>
 </table>
 </div>

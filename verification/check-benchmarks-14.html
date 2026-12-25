@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Robust stability, with the algebraic constraints imposed — Verification — Numerical Solution</title>
+	<meta name="description" content="Robust stability, with the algebraic constraints imposed: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=79a6d9e377">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-spacetime.html">Spacetime: Z4c and CCZ4</a><a href="area-spacetime-paper.html">Published results</a><span aria-current="page">Robust stability, with the algebraic constraints imposed</span></nav><h1>Robust stability, with the algebraic constraints imposed</h1><p class="verdict"><span class="pill done">Passed with this option</span><span>Published results, in Roemer since 0.15</span></p><p class="lead">Growth 0.77 to 2.39 times (at most 3 allowed), and at most 1.41 times from T = 1 to 10 (1.5 allowed); size and puncture gauge within the criteria</p><h2>The problem</h2><p class="tell">The test “Robust stability” again: empty space filled with tiny noise, for 1000 crossing times. This time Roemer puts two algebraic conditions of the equations right after every step, with the option impose_algebraic_constraints.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>ρ</dt><dd>How fine the grid is: 50ρ points along the box. ρ = 1, 2 and 4 are 50, 100 and 200 points. Three numbers in a row belong to these three grids, two numbers to ρ = 2 and 4.</dd></div><div><dt>T</dt><dd>Time in crossing times: how often light could have crossed the box.</dd></div><div><dt>Z4c, CCZ4, BSSN, Z4cc</dt><dd>Ways of writing Einstein’s equations for a computer. On paper they mean the same; they differ in how they treat numerical errors.</dd></div><div><dt>Harmonic slicing, puncture gauge</dt><dd>Two rules for how the clocks and the grid points of the simulation move. The physics does not depend on the choice, but the numbers and the stability do. The puncture gauge is the one used for black holes.</dd></div><div><dt>κ (damping)</dt><dd>The strength of extra terms that make violations of the constraints die out.</dd></div><div><dt>Constraints</dt><dd>Conditions that Einstein’s equations set at every moment. On a computer they are never met exactly; how far they are missed measures the error.</dd></div></dl><h2>In formulas</h2><dl class="formulas"><div><dt>det γ̃ = 1,  tr Ã = 0</dt><dd>The two algebraic conditions. γ̃ is the shape of space without its volume, Ã the way that shape changes.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Points</th><td>50, 100 and 200 (ρ = 1, 2, 4)</td><td>Along the direction of the wave. The box has length 1 and is periodic: what leaves on the right comes in on the left.</td></tr><tr><th scope="row">Noise</th><td>about 10⁻¹⁰, smaller on finer grids</td><td>Random numbers added to flat space. So small that only the linear behaviour matters.</td></tr><tr><th scope="row">κ</th><td>0 and 1</td><td>Without and with damping of the constraints.</td></tr><tr><th scope="row">Run length</th><td>10 and 1000 crossing times</td><td>The short run is compared with the paper’s figures, the long one with theory.</td></tr><tr><th scope="row">Slicing</th><td>harmonic, and the puncture gauge</td><td>Two rules for the clocks and the grid points.</td></tr><tr><th scope="row">Samples of the noise</th><td>three</td><td>Other random numbers each time. The first sample is that of “Robust stability”.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">The largest deviation of one metric component from its flat value is recorded all the time. Growth is the ratio of two such values, for example at T = 1000 and T = 500.</p><h2>What it had to meet</h2><p class="tell">The criteria of “Robust stability”, unchanged: the noise at most twice as large as the paper’s at T = 10, a growth of at most 1.5 times from T = 1 to 10 and of at most 3 times from T = 500 to 1000 without damping, and no growth in the puncture gauge. Three samples of the noise must all meet them.</p><ul class="marks"><li class="plain">the criteria of robust stability, unchanged: at most 3 times from T = 500 to 1000 and 1.5 times from T = 1 to 10 without damping</li><li class="plain">size at most twice the paper’s</li><li class="plain">no growth in the puncture gauge (all met, for every sample)</li></ul><h2>Why it passed</h2><p class="tell">Passed with this option, which is off by default. The noise grows 0.77 to 2.39 times late in the run, where 3 is allowed, and at most 1.41 times early, where 1.5 is allowed. Without the option the growth is 10.6 to 11.9 times, and the check fails; it stands as “Robust stability”. The results of one of the three samples were known before.</p><h2>The full story</h2><p class="tell">The search for the cause there led to the option. The equations hold only while the two conditions do. The noise breaks them, and without the option nothing puts them right.</p><p class="tell">The new runs were made with the code of 0.15, by the old criteria. From T = 1 to 10, on the coarsest grid, the three samples grow 1.33, 1.20 and 1.41 times. Late in the run theory allows a doubling; the runs give 0.77 to 2.39 times.</p><p class="tell">The option does not help the other checks that failed: the gauge waves in the puncture gauge and the Gowdy universes fail with it as they do without it.</p><h2>What this does not show</h2><p class="tell">Tiny noise on flat space, on the processor. The check does not show that the option helps, or is harmless, in a run with black holes.</p><dl class="facts"><div><dt>Compared</dt><dd>Robust stability with <code>impose_algebraic_constraints</code>: growth of noise on flat space</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou 2018</a>; <a href="https://arxiv.org/abs/1111.2177">Cao &amp; Hilditch 2012</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/7683d41a"><code>7683d41a</code></a>, 23 Dec 2026; the plan of the new runs <a href="https://github.com/ncnielsen/roemer/commit/39f63076"><code>39f63076</code></a>, 24 Dec 2026, before them</dd></div><div><dt>How judged</dt><dd>Judged again after a failed first test, by the same criteria<br><small>new runs, with an option that is off by default</small></dd></div></dl><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><strong>Passes with the option <code>impose_algebraic_constraints</code>, which is off by default; without it the check fails</strong> (<a href="check-benchmarks-1.html">Robust stability</a>). New runs on 24 December 2026 made with the code of 0.15, by the old criteria, each for three samples of the noise, two of them new. Undamped, in harmonic slicing, the noise grows 0.77 to 2.39 times from T = 500 to 1000. From T = 1 to 10 it grows 1.33, 1.20 and 1.41 times at &rho; = 1 (the three samples). CCZ4&rsquo;s noise at T = 10 is at most 11.7 / 3.2 / 0.80&times;10<sup>&minus;10</sup>. With the puncture gauge (Z4c) the constraint falls to 0.7&nbsp;% of its value or less. The first sample&rsquo;s results were known before.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/1810.12346">Daverio, Dirian &amp; Mitsou 2018</a>: 9.9 / 2.6 / 0.66&times;10<sup>&minus;10</sup> at T = 10 (CCZ4), no growth from T = 1 to 10. Linear theory: twofold growth from T = 500 to 1000. <a href="https://arxiv.org/abs/1111.2177">Cao &amp; Hilditch 2012</a>, Fig. 2: no growth in the puncture gauge</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/verification/ten-checks/plan_marks.md">The criteria</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/verification/new-checks-0.15/PLAN.md">The plan of the new runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/verification/new-checks-0.15/README.md">All numbers</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/verification/algebraic-constraints/README.md">The option</a></li></ul><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-benchmarks-5.html"><small>← Previous check</small>Shifted gauge wave, A = 0.01</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

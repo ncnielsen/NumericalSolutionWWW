@@ -1,5 +1,5 @@
 {
- "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, fail, experimental, not judged (in progress: run, but no verdict yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'mark' is the pass mark, or how the row was judged. 'criteria' (where filled) lists the criteria one by one for the check's own page: each with our number and met, missed or open; 'source' is the commit that fixed them. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items, and planned comparisons (data/studies.json 'planned', not original research) join a row by their 'piece' or become rows of their own with the status Planned. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); each subpage lists these items under 'Comparisons with papers' (<!-- gen:verification_comparisons:ID -->), and the count of comparisons on About is the number of such items. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
+ "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, pass with option (passed with a setting that is off by default; the failed row without it stays beside it), fail, experimental, not judged (in progress: run, but no verdict yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'mark' is the pass mark, or how the row was judged. 'criteria' (where filled) lists the criteria one by one for the check's own page: each with our number and met, missed or open; 'source' is the commit that fixed them. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items, and planned comparisons (data/studies.json 'planned', not original research) join a row by their 'piece' or become rows of their own with the status Planned. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); each subpage lists these items under 'Comparisons with papers' (<!-- gen:verification_comparisons:ID -->), and the count of comparisons on About is the number of such items. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
  "areas": [
   {
    "id": "benchmarks",
@@ -10,7 +10,7 @@
      "title": "Robust stability",
      "piece": "spacetime",
      "kind": "paper",
-     "result": "<strong>Stable, but the noise grows faster than the criteria allow.</strong> No run crashes in 1000 crossing times, the noise stays within twice the paper&rsquo;s (CCZ4 at T = 10: 13.6 / 3.7 / 0.85&times;10<sup>&minus;10</sup>) and it grows alike at every &rho;. But without damping, in harmonic slicing, it grows 10.7 / 11.5 / 10.6 times (Z4c) and 10.9 / 11.9 / 10.8 times (CCZ4) from T = 500 to 1000; and at &rho; = 1 it grows 1.63 times from T = 1 to 10. With the puncture gauge (Z4c) the constraint falls to 0.3&nbsp;% of its value or less: that part passes. <strong>Cause</strong>, shown at &rho; = 1: the solver does not enforce the two algebraic constraints (det &gamma;&#771; = 1, tr &Atilde; = 0). With both enforced after every step the growth is 1.99 times. An option that does this comes with 0.15, off by default; with it the check passes.",
+     "result": "<strong>Stable, but the noise grows faster than the criteria allow.</strong> No run crashes in 1000 crossing times, the noise stays within twice the paper&rsquo;s (CCZ4 at T = 10: 13.6 / 3.7 / 0.85&times;10<sup>&minus;10</sup>) and it grows alike at every &rho;. But without damping, in harmonic slicing, it grows 10.7 / 11.5 / 10.6 times (Z4c) and 10.9 / 11.9 / 10.8 times (CCZ4) from T = 500 to 1000; and at &rho; = 1 it grows 1.63 times from T = 1 to 10. With the puncture gauge (Z4c) the constraint falls to 0.3&nbsp;% of its value or less: that part passes. <strong>Cause:</strong> the solver does not impose the two algebraic constraints (det &gamma;&#771; = 1, tr &Atilde; = 0) unless it is told to. With the option that does, the check passes: <a href=\"verification/spacetime-benchmarks.html#benchmarks-14\">a row of its own</a>. Without it the code of 0.15 misses the same criteria, so this row stays failed.",
      "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: 9.9 / 2.6 / 0.66&times;10<sup>&minus;10</sup> at T = 10 (CCZ4), no growth from T = 1 to 10. Linear theory: twofold growth from T = 500 to 1000. <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, Fig. 2: no growth in the puncture gauge",
      "verdict": "fail",
      "mark": "at most 3 times from T = 500 to 1000 and 1.5 times from T = 1 to 10 without damping (both missed); size at most twice the paper&rsquo;s; no growth in the puncture gauge (both met)",
@@ -40,7 +40,7 @@
      "title": "Gauge wave, A = 0.01",
      "piece": "spacetime",
      "kind": "paper",
-     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> Harmonic slicing: all runs last 1000 crossing times at order 4.00, in both formulations; CCZ4&rsquo;s phase error at T = 1000 is 0.695 / 0.0435 rad at &rho; = 2 / 4. Puncture gauge (Z4c): the lapse wave does not die out; at T = 1000 it is 1.34 / 1.17 / 1.37 times its first size. In linear theory a lapse wave cannot die out in this slicing. <strong>What the paper says:</strong> its figure (Fig. 8) shows the metric, whose wave is flat by t = 14, not the lapse. Of the lapse its conclusions say, in words only, that this gauge &ldquo;rapidly pushes the lapse to a constant&rdquo;. A separate program that solves the slicing alone gives the same wave as our run (1.39 against 1.37 times at &rho; = 4). So our criterion asked for something these equations do not do. The row stays failed, by the criterion as it was set. Our metric differs too: with A = 0.1 its wave still reaches 0.056 at t = 14. In these equations it cannot become flat while the wave in the lapse lives; why the paper&rsquo;s does is not known.",
+     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> Harmonic slicing: all runs last 1000 crossing times at order 4.00, in both formulations; CCZ4&rsquo;s phase error at T = 1000 is 0.695 / 0.0435 rad at &rho; = 2 / 4. Puncture gauge (Z4c): the lapse wave does not die out; at T = 1000 it is 1.34 / 1.17 / 1.37 times its first size. In linear theory a lapse wave cannot die out in this slicing. <strong>What the paper says:</strong> its figure (Fig. 8) shows the metric, whose wave is flat by t = 14, not the lapse. Of the lapse its conclusions say, in words only, that this gauge &ldquo;rapidly pushes the lapse to a constant&rdquo;. A separate program that solves the slicing alone gives the same wave as our run (1.39 against 1.37 times at &rho; = 4). So our criterion asked for something these equations do not do. The row stays failed, by the criterion as it was set. Our metric differs too: with A = 0.1 its wave still reaches 0.056 at t = 14. In these equations it cannot become flat while the wave in the lapse lives; why the paper&rsquo;s does is not known. A new check against that program, for stronger waves, fails as well, and at a finer grid it fails at one of two waves: <a href=\"verification/spacetime-benchmarks.html#benchmarks-4\">the next row</a>. Another code, the Einstein Toolkit, keeps the wave in the lapse as well (<a href=\"verification/spacetime-benchmarks.html#benchmarks-15\">a check of its own</a>), and there too the lapse of the strong wave, A = 0.1, collapses in the end (<a href=\"verification/spacetime-benchmarks.html#benchmarks-4\">the next row</a>). That says nothing about this weak wave, whose row stays failed.",
      "expected": "Harmonic slicing: 0.727 / 0.0454 rad, scaled from A = 0.1 in <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>. Puncture gauge: <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, Fig. 8: the metric&rsquo;s wave is flat by t = 14; for the lapse no number is published",
      "verdict": "fail",
      "mark": "harmonic slicing: 1000 crossing times, order 3.5&ndash;4.5, phase at most 1.46 / 0.091 rad (met); puncture gauge: the lapse wave at most 0.1 of its first size (our own number; missed)",
@@ -55,7 +55,7 @@
      "title": "Gauge wave, A = 0.1",
      "piece": "spacetime",
      "kind": "paper",
-     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> CCZ4, harmonic slicing: within 5&nbsp;% of the paper; phase error at &rho; = 4 0.0364 rad at T = 200 and 4.59 rad at T = 1000; order 4.00. Z4c, harmonic slicing: its criteria are met, with an error about 90 times smaller than the paper&rsquo;s at T = 50 (1.14&times;10<sup>&minus;5</sup> at &rho; = 4). It also lasts longer: at &rho; = 1 the error passes 1 at T = 947, at &rho; = 2 and 4 it never does. No published result confirms that. Puncture gauge (Z4c): the lapse falls to zero everywhere at T &asymp; 157 / 140 / 138. <strong>Shown:</strong> in this gauge a strong wave steepens, in a separate program too, until most likely, at T of about 105 to 110, no grid can hold it. <strong>Likely:</strong> that makes the lapse collapse. The metric differs from the paper&rsquo;s figure as well: its wave still reaches 0.056 at t = 14. Our criterion for the lapse has no published number behind it (<a href=\"verification/spacetime-benchmarks.html#benchmarks-3\">the row above</a>).",
+     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> CCZ4, harmonic slicing: within 5&nbsp;% of the paper; phase error at &rho; = 4 0.0364 rad at T = 200 and 4.59 rad at T = 1000; order 4.00. Z4c, harmonic slicing: its criteria are met, with an error about 90 times smaller than the paper&rsquo;s at T = 50 (1.14&times;10<sup>&minus;5</sup> at &rho; = 4). It also lasts longer: at &rho; = 1 the error passes 1 at T = 947, at &rho; = 2 and 4 it never does. No published result confirms that. Puncture gauge (Z4c): the lapse falls to zero everywhere at T &asymp; 157 / 140 / 138. <strong>Shown:</strong> in this gauge a strong wave steepens, in a separate program too, until most likely, at T of about 105 to 110, no grid can hold it. <strong>Likely:</strong> that makes the lapse collapse. <strong>An established code does the same.</strong> In the Einstein Toolkit the lapse of this wave collapses too: it is below 0.5 everywhere first at t = 141.00, in Roemer with the same form of the equations (BSSN) at 142.50, both on 200 points; 1.75 apart was allowed, set before the run (<a href=\"https://github.com/ncnielsen/roemer/blob/73b3ee9b/verification/side-by-side/gauge-wave/PLAN_collapse.md\">numbers</a>). So the collapse is no fault of Roemer alone. This does not show that the exact wave collapses, or that either code is right there: both use differences of fourth order, and in the toolkit the error of the constraints is larger on the finer grid from t = 100 on (seen, not judged). The row stays failed. The metric differs from the paper&rsquo;s figure as well: its wave still reaches 0.056 at t = 14. Our criterion for the lapse has no published number behind it (<a href=\"verification/spacetime-benchmarks.html#benchmarks-3\">the row above</a>). <strong>A new check on 24 December 2026 fails as well.</strong> It compares the lapse with that program for three waves of middle size. The largest difference at &rho; = 4 is 3.2 / 1.6 / 1.1&nbsp;% of the wave for A = 0.06 / 0.07 / 0.08, where 2&nbsp;% is allowed (our own number); the order is 3.47 / 3.75 / 3.71, where 3.5 to 4.5 is asked (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/new-checks-0.15/README.md\">all criteria and numbers</a>). At a finer grid (&rho; = 8), again with criteria set before the runs, the wave comes close to that program&rsquo;s solution (order 3.6 and 4.0) but <strong>misses at one of two amplitudes</strong>: with A = 0.03 it is 3.4&nbsp;% of the wave away, where 2&nbsp;% is allowed, with A = 0.04 1.1&nbsp;% (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/blind-checks-0.15/results/README.md\">numbers</a>).",
      "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: CCZ4 0.037 rad at T = 200, 4.54 rad at T = 1000; Z4c error 1.02&times;10<sup>&minus;3</sup> at T = 50, end at T = 161 / 211 / 333. <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, puncture gauge: the metric&rsquo;s wave is flat by t = 14 (Fig. 8); for the lapse no number is published",
      "verdict": "fail",
      "mark": "harmonic slicing: at most twice the paper&rsquo;s phase and error, order 3.5&ndash;4.5, Z4c not ending before 90&nbsp;% of the paper&rsquo;s time (met); puncture gauge: the lapse wave at most 0.1 of its first size (met only by its letter, since a lapse of zero has no wave: counted as failed)",
@@ -63,7 +63,7 @@
      "quantity": "Gauge wave, A = 0.1: phase, error and survival; the wave in the puncture gauge",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
      "judged": "criteria set after an earlier result was known",
-     "outcome": "Harmonic slicing: CCZ4 0.0364 and 4.59 rad, passed; Z4c&rsquo;s error 90 times smaller than the paper&rsquo;s, passed. Puncture gauge: the lapse collapses to zero, failed"
+     "outcome": "Harmonic slicing: CCZ4 0.0364 and 4.59 rad, passed; Z4c&rsquo;s error 90 times smaller than the paper&rsquo;s, passed. Puncture gauge: the lapse collapses to zero, failed. New check, 24 Dec 2026: 3.2&nbsp;% off at A = 0.06 (2&nbsp;% allowed), order 3.47, failed; at &rho; = 8 3.4&nbsp;% off at A = 0.03, failed"
     },
     {
      "since": "0.2",
@@ -85,7 +85,7 @@
      "title": "Shifted gauge wave, A = 0.1",
      "piece": "spacetime",
      "kind": "paper",
-     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> CCZ4, harmonic slicing: phase error 0.339 rad (&rho; = 2, T = 300) and 0.512 rad (&rho; = 4, T = 900), order 4.01. The second is almost four times the paper&rsquo;s; the limit was set from &rho; = 2. Z4c, harmonic slicing: order 3.99; no published value to judge its survival by. Puncture gauge (Z4c): the lapse falls to zero everywhere at T = 126 / 131 / 135; the likely cause is the one at the wave without a shift, <a href=\"verification/spacetime-benchmarks.html#benchmarks-4\">above</a>. Our criterion for the lapse has no published number behind it (<a href=\"verification/spacetime-benchmarks.html#benchmarks-3\">as for the first gauge wave</a>). Surviving is not being accurate: at &rho; = 1 the error at T = 1000 is 13 (CCZ4) and 25 (Z4c), for a wave of 0.1.",
+     "result": "<strong>Passes in harmonic slicing, fails in the puncture gauge.</strong> CCZ4, harmonic slicing: phase error 0.339 rad (&rho; = 2, T = 300) and 0.512 rad (&rho; = 4, T = 900), order 4.01. The second is almost four times the paper&rsquo;s; the limit was set from &rho; = 2. Z4c, harmonic slicing: order 3.99; no published value to judge its survival by. Puncture gauge (Z4c): the lapse falls to zero everywhere at T = 126 / 131 / 135; the likely cause is the one at the wave without a shift, <a href=\"verification/spacetime-benchmarks.html#benchmarks-4\">above</a>. That wave collapses in the Einstein Toolkit as well; the shifted one has not been run there, and neither code is shown to be right after the collapse. Our criterion for the lapse has no published number behind it (<a href=\"verification/spacetime-benchmarks.html#benchmarks-3\">as for the first gauge wave</a>). <strong>A new check on 24 December 2026 fails as well.</strong> It compares the lapse with an independent program for three waves of middle size. The largest difference at &rho; = 4 is 4.3 / 2.4 / 1.8&nbsp;% of the wave for A = 0.06 / 0.07 / 0.08, where 2&nbsp;% is allowed (our own number); the order is 3.57 / 3.84 / 3.83, where 3.5 to 4.5 is asked (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/new-checks-0.15/README.md\">all criteria and numbers</a>). At a finer grid (&rho; = 8), again with criteria set before the runs, the wave comes close to that program&rsquo;s solution (order 3.6 and 4.0) but <strong>misses at one of two amplitudes</strong>: with A = 0.03 it is 3.7&nbsp;% of the wave away, where 2&nbsp;% is allowed, with A = 0.04 1.2&nbsp;% (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/blind-checks-0.15/results/README.md\">numbers</a>). Surviving is not being accurate: at &rho; = 1 the error at T = 1000 is 13 (CCZ4) and 25 (Z4c), for a wave of 0.1.",
      "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: 0.265 rad (&rho; = 2, T = 300), 0.134 rad (&rho; = 4, T = 900). <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, puncture gauge: the metric&rsquo;s wave is flat by t = 14 (Fig. 8); for the lapse no number is published",
      "verdict": "fail",
      "mark": "CCZ4: 1000 crossing times, phase at most 0.53 and 0.77 rad, order 3.5&ndash;4.5; Z4c: order 3.5&ndash;4.5 (met); puncture gauge: judged as for the gauge wave above (failed)",
@@ -93,14 +93,14 @@
      "quantity": "Shifted gauge wave, A = 0.1: phase and survival; the wave in the puncture gauge",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
      "judged": "criteria set after an earlier result was known",
-     "outcome": "Harmonic slicing: 0.339 and 0.512 rad, order 4.01, passed. Puncture gauge: the lapse collapses to zero, failed"
+     "outcome": "Harmonic slicing: 0.339 and 0.512 rad, order 4.01, passed. Puncture gauge: the lapse collapses to zero, failed. New check, 24 Dec 2026: 4.3 and 2.4&nbsp;% off at A = 0.06 and 0.07 (2&nbsp;% allowed), failed; at &rho; = 8 3.7&nbsp;% off at A = 0.03, failed"
     },
     {
      "since": "0.2",
      "title": "Gowdy, expanding",
      "piece": "spacetime",
      "kind": "paper",
-     "result": "<strong>Our runs end earlier than the paper&rsquo;s:</strong> at t = 14 / 16 / 17, in both formulations. Until t = 10 the error is 1.4 to 30 times smaller than the paper&rsquo;s, and the order is 3.98 (Z4c) and 3.97 (CCZ4). With the exact lapse prescribed, as <code>roemer testbed</code> runs it, they end earlier still: t = 12 to 14. <strong>Cause, shown:</strong> the constraint damping grows with the lapse until it is too strong for the time step. An option that divides the damping by the lapse comes with 0.15; with it Z4c runs longer than the paper&rsquo;s, but CCZ4 still ends too early at &rho; = 1.",
+     "result": "<strong>Our runs end earlier than the paper&rsquo;s:</strong> at t = 14 / 16 / 17, in both formulations. Until t = 10 the error is 1.4 to 30 times smaller than the paper&rsquo;s, and the order is 3.98 (Z4c) and 3.97 (CCZ4). With the exact lapse prescribed, as <code>roemer testbed</code> runs it, they end earlier still: t = 12 to 14. <strong>Cause, shown:</strong> the constraint damping grows with the lapse until it is too strong for the time step. <strong>With the option <code>divide_by_lapse</code>, off by default, the check still fails</strong> (new runs, 24 December 2026): Z4c meets all its criteria and ends at t = 37 / 37 / 38, but CCZ4 ends at 33 / 30 / 35, where 36 is asked at &rho; = 1. The paper&rsquo;s own Z4c, put into our program with its damping as printed, ends at 16 at &rho; = 1, where 18 is asked (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/new-checks-0.15/README.md\">all criteria and numbers</a>).",
      "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: the end at t = 20 / 26 / 27 (Z4c) and at least 40 / 26 / 28 (CCZ4)",
      "verdict": "fail",
      "mark": "not ending before 90&nbsp;% of the paper&rsquo;s time: t = 18 / 23 / 24 (Z4c), 36 / 23 / 25 (CCZ4) (missed); error at most twice the paper&rsquo;s until t = 10, order 3.5&ndash;4.5 (met)",
@@ -108,22 +108,17 @@
      "quantity": "Expanding Gowdy: how long it runs, and the error",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
      "judged": "criteria set after an earlier result was known",
-     "outcome": "End at t = 14 / 16 / 17 in both formulations: failed at every &rho;"
+     "outcome": "End at t = 14 / 16 / 17 in both formulations: failed at every &rho;. With <code>divide_by_lapse</code>, 24 Dec 2026: Z4c 37 / 37 / 38, passed; CCZ4 33 / 30 / 35, failed at &rho; = 1"
     },
     {
      "since": "0.2",
      "title": "Gowdy, collapsing",
      "piece": "spacetime",
-     "kind": "paper",
-     "result": "<strong>CCZ4 passes, Z4c fails.</strong> All runs last 1000 crossing times, at order 3.98 and 3.97. Z4c&rsquo;s largest late error is 6.97&times;10<sup>&minus;3</sup> / 4.72&times;10<sup>&minus;4</sup> / 2.99&times;10<sup>&minus;5</sup>, <strong>2.2 / 2.4 / 2.4 times the paper&rsquo;s</strong>. CCZ4&rsquo;s is 6.85&times;10<sup>&minus;3</sup> / 4.61&times;10<sup>&minus;4</sup> / 2.93&times;10<sup>&minus;5</sup>, 1.3 to 1.4 times the paper&rsquo;s. <strong>Cause, shown:</strong> what the paper calls Z4c is another system of equations than ours, so its error is no measure for ours. With the paper&rsquo;s system in our program the error is 1.2 to 1.35 times the paper&rsquo;s. Why that factor remains is not known.",
-     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: Z4c 3.15&times;10<sup>&minus;3</sup> / 1.96&times;10<sup>&minus;4</sup> / 1.25&times;10<sup>&minus;5</sup>, CCZ4 4.97&times;10<sup>&minus;3</sup> / 3.40&times;10<sup>&minus;4</sup> / 2.19&times;10<sup>&minus;5</sup>; order 3.97 and 3.96",
-     "verdict": "fail",
-     "mark": "1000 crossing times and order 3.5&ndash;4.5 (met); error at most twice the paper&rsquo;s (met by CCZ4, missed by Z4c)",
-     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
-     "quantity": "Collapsing Gowdy: survival and the error",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
-     "judged": "criteria set after an earlier result was known",
-     "outcome": "Z4c 2.2 to 2.4 times the paper&rsquo;s late error, failed; CCZ4 1.3 to 1.4 times, passed"
+     "kind": "exact",
+     "result": "<strong>Both formulations pass</strong>, at three resolutions that had not been computed before (&rho; = 3, 6, 8), over 1000 crossing times: order 3.99 (Z4c) and 3.98 to 3.99 (CCZ4). The largest error over the whole run is 2.94&times;10<sup>&minus;3</sup> / 1.86&times;10<sup>&minus;4</sup> / 5.89&times;10<sup>&minus;5</sup> (Z4c) and 1.97&times;10<sup>&minus;3</sup> / 1.25&times;10<sup>&minus;4</sup> / 3.96&times;10<sup>&minus;5</sup> (CCZ4). At &rho; = 3 CCZ4 has 1.28 to 1.35 times the paper&rsquo;s error, where twice is allowed. <strong>An earlier check failed</strong> (23 and 24 December 2026): it held Z4c to twice the error of the &ldquo;Z4c&rdquo; in the paper, and late in the run ours was 2.2 to 2.4 times as large. The paper&rsquo;s Z4c is another system of equations: one variable that ours damps is not damped there. So that comparison does not show whether ours is solved correctly, and the exact solution took its place (<a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/blind-checks-0.15/results/README.md\">all criteria and numbers</a>).",
+     "expected": "The exact solution, at order 4; for CCZ4 also <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
+     "verdict": "pass",
+     "mark": "set before the runs (<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>): 1000 crossing times; order 3.5&ndash;4.5; error at most what the errors at &rho; = 2 and 4 become at order 3.5; CCZ4 at &rho; = 3 at most twice the paper&rsquo;s"
     },
     {
      "since": "0.10",
@@ -174,6 +169,32 @@
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "10<sup>&minus;13</sup> of the value for the equations, 10<sup>&minus;12</sup> for the time steps; BSSN identical"
+    },
+    {
+     "since": "0.15",
+     "title": "Robust stability, with the algebraic constraints imposed",
+     "piece": "spacetime",
+     "kind": "paper",
+     "result": "<strong>Passes with the option <code>impose_algebraic_constraints</code>, which is off by default; without it the check fails</strong> (<a href=\"verification/spacetime-benchmarks.html#benchmarks-1\">Robust stability</a>). New runs on 24 December 2026 made with the code of 0.15, by the old criteria, each for three samples of the noise, two of them new. Undamped, in harmonic slicing, the noise grows 0.77 to 2.39 times from T = 500 to 1000. From T = 1 to 10 it grows 1.33, 1.20 and 1.41 times at &rho; = 1 (the three samples). CCZ4&rsquo;s noise at T = 10 is at most 11.7 / 3.2 / 0.80&times;10<sup>&minus;10</sup>. With the puncture gauge (Z4c) the constraint falls to 0.7&nbsp;% of its value or less. The first sample&rsquo;s results were known before.",
+     "expected": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: 9.9 / 2.6 / 0.66&times;10<sup>&minus;10</sup> at T = 10 (CCZ4), no growth from T = 1 to 10. Linear theory: twofold growth from T = 500 to 1000. <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>, Fig. 2: no growth in the puncture gauge",
+     "verdict": "pass with option",
+     "mark": "the criteria of robust stability, unchanged: at most 3 times from T = 500 to 1000 and 1.5 times from T = 1 to 10 without damping; size at most twice the paper&rsquo;s; no growth in the puncture gauge (all met, for every sample)",
+     "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
+     "quantity": "Robust stability with <code>impose_algebraic_constraints</code>: growth of noise on flat space",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026; the plan of the new runs <a href=\"https://github.com/ncnielsen/roemer/commit/39f63076\"><code>39f63076</code></a>, 24 Dec 2026, before them",
+     "judged": "judged again after a failed first test, by the same criteria",
+     "judged_note": "new runs, with an option that is off by default",
+     "outcome": "Growth 0.77 to 2.39 times (at most 3 allowed), and at most 1.41 times from T = 1 to 10 (1.5 allowed); size and puncture gauge within the criteria"
+    },
+    {
+     "since": "0.15",
+     "title": "Gauge waves beside the Einstein Toolkit",
+     "piece": "spacetime",
+     "kind": "code",
+     "result": "<strong>Both codes give the same lapse, and both keep its wave.</strong> At 200 points, the finest of three grids, the size of the lapse&rsquo;s wave differs by at most 2.1&times;10<sup>&minus;5</sup> of its first size for A = 0.01 (to t = 100) and by 1.4&times;10<sup>&minus;3</sup> for A = 0.1 (to t = 60), where 10<sup>&minus;2</sup> is allowed. At t = 14 the wave is 1.38 times its first size in both. <strong>Followed further,</strong> in runs of their own with a criterion set before them (<a href=\"https://github.com/ncnielsen/roemer/commit/ced926c2\"><code>ced926c2</code></a>), the strong wave&rsquo;s lapse collapses in both codes: at t = 141.00 in the toolkit and at 142.50 in Roemer (BSSN), where 1.75 apart is allowed (<a href=\"https://github.com/ncnielsen/roemer/blob/73b3ee9b/verification/side-by-side/gauge-wave/PLAN_collapse.md\">numbers</a>). It is the same problem, so it is not counted again; and it does not show that the exact wave collapses or that either code is right there. <strong>Limits:</strong> only the lapse is compared; the runs of the strong wave that are judged here end at t = 60; it was not a blind test; and both codes use centred differences of fourth order with the same dissipation, so part of their error is shared (<a href=\"https://github.com/ncnielsen/roemer/blob/5f00914a/verification/side-by-side/gauge-wave/README.md\">all numbers</a>).",
+     "expected": "Einstein Toolkit, release ET_2026_05, which solves another form of the equations (BSSN; Roemer: Z4c): 1.10640 times the first size at t = 100 for A = 0.01 (Roemer 1.10638), and 1.26424 at t = 60 for A = 0.1 (Roemer 1.26280)",
+     "verdict": "pass",
+     "mark": "set before the runs (<a href=\"https://github.com/ncnielsen/roemer/commit/95cc22d6\"><code>95cc22d6</code></a>): at 200 points and three times for each wave, a difference of at most 1&nbsp;% of the first size; at t = 14 at least half of the wave left in both codes"
     }
    ],
    "page": "verification/spacetime-benchmarks.html"
@@ -425,7 +446,7 @@
      "title": "An unstable star: the collapse passes, the migration fails",
      "piece": "fluid",
      "kind": "paper",
-     "result": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. <strong>The collapse meets both of its criteria:</strong> the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s, the rest mass is kept to 0.001&nbsp;%. <strong>The migration misses six of seven:</strong> the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart, and their heights are 0.32, 0.20, 0.17 and 0.16 of the initial density. The star bounces too weakly. A second judgement by the same criteria, on nested grids at a spacing of 0.2, is not passed either: <strong>the times are now right (0.83, 0.75 and 0.73&nbsp;ms), the heights still too low</strong> (0.36, 0.23, 0.20 and 0.18), and they still change with the grid. In the first run the star lost 11&nbsp;% of its mass; published codes lose between 1&ndash;2&nbsp;% and about 10&nbsp;%, so that loss alone is no sign of a fault. The cause of the low maxima is not known; they rise as the grid is refined. See <a href=\"verification/unstable-star-collapse/\">The unstable star</a>.",
+     "result": "The same unstable star (1.448 solar masses, past the top of the stable sequence) collapses to a black hole when pushed inward and migrates to a stable star when left alone. <strong>The collapse meets both of its criteria:</strong> the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s, the rest mass is kept to 0.001&nbsp;%. <strong>The migration misses six of seven:</strong> the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart, and their heights are 0.32, 0.20, 0.17 and 0.16 of the initial density. The star bounces too weakly. A second judgement by the same criteria, on nested grids at a spacing of 0.2 and with a version before 0.15, is not passed either: <strong>the times are now right (0.83, 0.75 and 0.73&nbsp;ms), the heights still too low</strong> (0.36, 0.23, 0.20 and 0.18), and they still change with the grid. In the first run the star lost 11&nbsp;% of its mass; published codes lose between 1&ndash;2&nbsp;% and about 10&nbsp;%, so that loss alone is no sign of a fault. The cause of the low maxima is not known; they rise as the grid is refined. See <a href=\"verification/unstable-star-collapse/\">The unstable star</a>.",
      "expected": "Font et al. 2002, Fig. 9, and <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>, Fig. 5: intervals 0.84, 0.76, 0.75 &plusmn; 0.035&nbsp;ms, heights 0.42, 0.31, 0.26, 0.23 &plusmn; 0.03; the horizon&rsquo;s mass within 1.7&nbsp;% of the star&rsquo;s, the rest mass within 0.05&nbsp;%",
      "verdict": "fail",
      "mark": "nine criteria, fixed before this judgement; the older results were known",
@@ -511,7 +532,7 @@
      "title": "A single magnetised star at rest: failed",
      "piece": "magnetic",
      "kind": "exact",
-     "result": "At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>, and it stays failed. <strong>Shown since:</strong> the scheme&rsquo;s own loss converges; with a field 100 times weaker the same runs lose 11.3&nbsp;% and 1.7&nbsp;%, order 3.7. <strong>Likely:</strong> the rest is work that the field does on the star, which is not in balance with it. This clears neither moving stars nor a merger. See <a href=\"verification/neutron-stars.html#magnetised-star\">the diagnosis</a>.",
+     "result": "At 2.5 ms the star had lost 24.2% (369 m) and 21.5% (221 m) of its magnetic energy: order 0.22, <strong>FAILED</strong>, and it stays failed. <strong>Shown since:</strong> the scheme&rsquo;s own loss converges; with a field 100 times weaker the same runs lose 11.3&nbsp;% and 1.7&nbsp;%, order 3.7. <strong>Likely:</strong> the rest is work that the field does on the star, which is not in balance with it. <strong>In a new check, with its criteria set before its runs, the half at full strength is met with 0.15 (order 2.93, at least 1.5 asked); the half with the weak field is not computed with 0.15 yet, so this row stays failed.</strong> A development version from before 0.14 met both. <a href=\"verification/neutron-stars.html#stars-28\">A second star, tried blind, fails</a> for another reason. This clears neither moving stars nor a merger. See <a href=\"verification/neutron-stars.html#magnetised-star\">the diagnosis</a>.",
      "expected": "A loss that shrinks with resolution at an order of at least 1.5",
      "verdict": "fail",
      "mark": "order at least 1.5, fixed before the runs",
@@ -656,6 +677,56 @@
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
+    },
+    {
+     "since": "0.15",
+     "title": "A star&rsquo;s twisted field starts in balance",
+     "piece": "magnetic",
+     "kind": "exact",
+     "result": "The star with a ring of twisted field is in equilibrium at the start: the force left over falls with the spacing. The evolution is not tested here.",
+     "expected": "No force left over",
+     "verdict": "pass",
+     "mark": "order above 1.8; left over at most 5&times;10<sup>&minus;3</sup>"
+    },
+    {
+     "since": "0.15",
+     "title": "The outer boundary makes no magnetic field",
+     "piece": "magnetic",
+     "kind": "exact",
+     "result": "<strong>Passes with the option <code>a_outer = \"gradient\"</code>, which is off by default.</strong> A potential without a field stays without one at the outer boundary. The two older boundaries, one of them the default, make a field there that does not vanish with the spacing.",
+     "expected": "No field",
+     "verdict": "pass with option",
+     "mark": "at most 10<sup>&minus;13</sup>, with the option"
+    },
+    {
+     "since": "0.15",
+     "title": "A second magnetised star at rest, tried blind: failed",
+     "piece": "magnetic",
+     "kind": "exact",
+     "result": "A star of 1.755 solar masses. The loss of magnetic energy less the work on the star shrinks at order 3.17. <strong>But outside the star there is up to 1.5&nbsp;% of the magnetic energy</strong> at a spacing of 0.25, in the outermost cells of the grid, <strong>and the run does not say so</strong>. At 0.20 it is 0.006&nbsp;%, still growing. <strong>Likely:</strong> the known fault of the outer boundary. See <a href=\"verification/neutron-stars.html#second-magnetised-star\">the account</a>.",
+     "expected": "A loss, less the work, that shrinks at an order of at least 1.5; no field outside the star",
+     "verdict": "fail",
+     "mark": "order at least 1.5; outside the star below 10<sup>&minus;4</sup> of the magnetic energy; no intervention. Set before the runs",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/main/verification/frontier-bns/results/magnetised_star/PLAN_blind.md",
+      "list": [
+       {
+        "criterion": "The loss less the work shrinks at an order of at least 1.5 from spacing 0.25 to 0.20",
+        "ours": "3.17",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Outside the star less than 10<sup>&minus;4</sup> of the magnetic energy, at both spacings",
+        "ours": "1.5&times;10<sup>&minus;2</sup> at 0.25; 5.6&times;10<sup>&minus;5</sup> at 0.20",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "No intervention",
+        "ours": "none",
+        "verdict": "met"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/neutron-stars.html"
@@ -756,7 +827,7 @@
      "title": "Two boson stars head-on: half the published resolution, not the published test",
      "piece": "collision",
      "kind": "paper",
-     "result": "The published test is <strong>still not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. A step at half that resolution (M/11.5) runs through the merger since 0.14, with the dissipation raised from 0.1 to 0.5: a horizon from t = 112 on, with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.12&nbsp;% until t = 110; the radiated energy is 5.97, 5.97 and 5.66&times;10<sup>&minus;4</sup> M as recorded on spheres at r = 60, 90 and 120, below the published value. <strong>The values at 60 and 120 are too small</strong>, because their spheres lie 4 cells inside a box&rsquo;s face (<a href=\"docs/validation.html#spheres-near-a-face\">a fault of 0.14</a>); only the one at 90 is free of it, and the run is computed again for 0.15. By how much the energy is below is not safe to say: 0.14 reads waves at one radius with an error (<a href=\"verification/waves.html#finite-radius\">what is wrong</a>), and here, where the metric far away is not the usual one, it can act the other way. <strong>One coarse run, no error bar: a step, not a validation.</strong> With the default dissipation the run stopped at t = 194: a grid-scale mode of the field grew inside the horizon. <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md\">The run and its limits</a>.",
+     "result": "The published test is <strong>still not made</strong>: at the paper&rsquo;s coarsest resolution (M/22.9) the merged refinement boxes need about 150 GB (an estimate), more than any single card we can use. A step at half that resolution (M/11.5) runs through the merger since 0.14, with the dissipation raised from 0.1 to 0.5: a horizon from t = 112 on, with an irreducible mass of 0.982 of the total (the paper: 0.99); the boson number stays within 0.12&nbsp;% until t = 110; the radiated energy is 5.97, 5.97 and 5.66&times;10<sup>&minus;4</sup> M as recorded on spheres at r = 60, 90 and 120, below the published value. <strong>The values at 60 and 120 are too small</strong>, because their spheres lie 4 cells inside a box&rsquo;s face (<a href=\"verification/waves.html#near-a-face\">a fault repaired in 0.15</a>); only the one at 90 is free of it, and the run is to be computed again with 0.15. By how much the energy is below is not safe to say: this run, made with 0.14, reads waves at one radius with an error (<a href=\"verification/waves.html#finite-radius\">what is wrong</a>), and here, where the metric far away is not the usual one, it can act the other way. <strong>One coarse run, no error bar: a step, not a validation.</strong> With the default dissipation the run stopped at t = 194: a grid-scale mode of the field grew inside the horizon. <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md\">The run and its limits</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>, Fig. 6 (digitised before any run): radiated energy 6.280&times;10<sup>&minus;4</sup> M; criterion 5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, and a horizon at the merger",
      "verdict": "not tested",
      "mark": "5.990&ndash;6.569&times;10<sup>&minus;4</sup> M at M/22.9, fixed before any run; for the step at M/11.5, the boson number within 1&nbsp;% until the merger and a horizon at the merger: both met",
@@ -861,6 +932,86 @@
      "expected": "The processor&rsquo;s results",
      "verdict": "pass",
      "mark": "computationally equivalent"
+    },
+    {
+     "since": "0.15",
+     "title": "Mini and massive boson stars, a second paper",
+     "piece": "bosonstars",
+     "kind": "paper",
+     "result": "<strong>The published numbers are met, but the check fails on our own accuracy.</strong> All eleven printed numbers of three stars agree within 0.39 units of their last digit (five or six digits). But halving the solver&rsquo;s radial step moves two of the radii by 0.40 and 0.63 units, and a quarter was allowed. One radius in the table was left out beforehand because the paper contradicts itself there.",
+     "expected": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
+     "verdict": "fail",
+     "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
+     "paper": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
+     "quantity": "Mass, radius, frequency and central amplitude of three boson stars",
+     "outcome": "Largest difference 0.39 units; the step moves two radii by 0.40 and 0.63 units: failed",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
+    },
+    {
+     "since": "0.15",
+     "title": "Solitonic boson stars with a very thin wall",
+     "piece": "bosonstars",
+     "kind": "paper",
+     "result": "<strong>The solver returns stars that are no solutions, and does not say so.</strong> It gives a star for every central amplitude asked for, without an error. But halving the radial step changes that star&rsquo;s frequency by 0.15 to 0.26, and nearly all its numbers are far from the published ones. The paper prints the frequency with 28 digits to show how finely it must be tuned; our solver works with 16.",
+     "expected": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
+     "verdict": "fail",
+     "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
+     "paper": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
+     "quantity": "Mass, radius and frequency of two solitonic boson stars (&sigma;<sub>0</sub> = 0.05)",
+     "outcome": "Seven of eight numbers missed: failed",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
+    },
+    {
+     "since": "0.15",
+     "title": "Ultra-compact boson stars",
+     "piece": "bosonstars",
+     "kind": "paper",
+     "result": "Three boson stars so compact that light can circle them: frequency, mass and charge, nine numbers of four digits, all agree within 0.34 units of the last digit.",
+     "expected": "<a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>, Table I",
+     "verdict": "pass",
+     "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
+     "paper": "<a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>, Table I",
+     "quantity": "Frequency, mass and charge of three ultra-compact boson stars",
+     "outcome": "Largest difference 0.34 units of the last digit: passed",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
+    },
+    {
+     "since": "0.15",
+     "title": "Ultra-compact Proca stars",
+     "piece": "bosonstars",
+     "kind": "paper",
+     "result": "<strong>One of three stars agrees</strong>, within 0.34 units of the last digit. For the other two the nearest star found is 10 to 28 units away. It lies at the end of the range that was searched, so the published stars probably lie beyond it; that has not been tested.",
+     "expected": "<a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>, Table I",
+     "verdict": "fail",
+     "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
+     "paper": "<a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>, Table I",
+     "quantity": "Frequency, mass and charge of three ultra-compact Proca stars",
+     "outcome": "PS1 within 0.34 units; PS2 and PS3 10 to 28 units off: failed",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
+    },
+    {
+     "since": "0.15",
+     "title": "Two light Proca stars",
+     "piece": "bosonstars",
+     "kind": "paper",
+     "result": "<strong>The masses agree, the central potentials do not.</strong> Masses 0.5798 and 0.6928 (published 0.580 and 0.693); charges 0.5836 and 0.6994 (0.584 and 0.702); central potentials 0.00480 and 0.00916 (0.0046 and 0.0087). Known: the masses and one of the two charges agree. Not known: whether the paper or our solver is off. That needs the authors&rsquo; method or another code.",
+     "expected": "<a href=\"https://arxiv.org/abs/1806.07779\">arXiv:1806.07779</a>, Table I",
+     "verdict": "fail",
+     "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
+     "paper": "<a href=\"https://arxiv.org/abs/1806.07779\">arXiv:1806.07779</a>, Table I",
+     "quantity": "Mass, charge and central potential of two Proca stars",
+     "outcome": "Central potentials 2.0 and 4.6 units off, one charge 2.6 units: failed",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
     }
    ],
    "page": "verification/fundamental-fields.html"
@@ -990,6 +1141,16 @@
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;6</sup>"
+    },
+    {
+     "since": "0.15",
+     "title": "A universe that grows ten thousandfold",
+     "piece": "cosmology",
+     "kind": "exact",
+     "result": "The scale factor is followed from 1 to 10&nbsp;000. Before 0.15 a limit in the code made this wrong.",
+     "expected": "The exact expansion",
+     "verdict": "pass",
+     "mark": "error at most 3.5&times;10<sup>&minus;4</sup>"
     }
    ],
    "page": "verification/cosmology.html"
@@ -1013,7 +1174,7 @@
      "title": "Waveforms extrapolated to infinity: failed",
      "piece": "psi4",
      "kind": "paper",
-     "result": "The R1 binary&rsquo;s &Psi;<sub>4</sub> on spheres at r = 30 to 50M, extrapolated to infinity by <code>roemer waves</code>. The radiated energy is 0.0362 and 0.0371 (extrapolation of order 1 and 2), the angular momentum 0.2554 and 0.2367: <strong>only the last meets its criterion.</strong> The cause is the analysis, not the evolution: the spheres are too close, the records too sparse, and the initial burst is counted. The characteristic extraction of the same binary (M/32) gives the catalogue&rsquo;s energy. From spheres at r &le; 50M expect an error of about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum. Values at one radius have a further error (<a href=\"verification/waves.html#finite-radius\">details</a>).",
+     "result": "The R1 binary&rsquo;s &Psi;<sub>4</sub> on spheres at r = 30 to 50M, extrapolated to infinity by <code>roemer waves</code>. The radiated energy is 0.0362 and 0.0371 (extrapolation of order 1 and 2), the angular momentum 0.2554 and 0.2367: <strong>only the last meets its criterion.</strong> The cause is the analysis, not the evolution: the spheres are too close, the records too sparse, and the initial burst is counted. The characteristic extraction of the same binary (M/32) gives the catalogue&rsquo;s energy. From spheres at r &le; 50M expect an error of about 5&nbsp;% in the energy and 10&nbsp;% in the angular momentum. Values read at one radius with a version before 0.15 have a further error (<a href=\"verification/waves.html#finite-radius\">details</a>).",
      "expected": "Br&uuml;gmann et al. 2008, Sec. VI.B: energy 0.03506 &plusmn; 2&nbsp;%, angular momentum 0.232 &plusmn; 0.0063",
      "verdict": "fail",
      "mark": "both, at orders 1 and 2, fixed before this judgement; the results were known",
@@ -1113,10 +1274,10 @@
      "title": "Extrapolation of a known wave to infinity",
      "piece": "psi4",
      "kind": "exact",
-     "result": "A wave with known 1/r and 1/r&sup2; parts is carried to infinity by polynomials. On waves from close spheres of a real run the extrapolation still fails (first table).",
+     "result": "A wave with known 1/r and 1/r&sup2; parts is carried to infinity by polynomials, and since 0.15 also from each single sphere by the published formula, bursts included. On waves from close spheres of a real run the extrapolation still fails (first table).",
      "expected": "The known wave",
      "verdict": "pass",
-     "mark": "within 1&nbsp;% (order 1) and 2&times;10<sup>&minus;5</sup> (order 2)"
+     "mark": "within 1&nbsp;% (order 1) and 2&times;10<sup>&minus;5</sup> (order 2); the formula within 0.5&nbsp;%"
     },
     {
      "since": "0.1",
@@ -1167,6 +1328,52 @@
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;5</sup>"
+    },
+    {
+     "since": "0.15",
+     "title": "&Psi;<sub>4</sub> near a hole against &Psi;<sub>4</sub> at infinity",
+     "piece": "psi4",
+     "kind": "exact",
+     "result": "On flat space the code reads the exact wave. Near a hole &Psi;<sub>4</sub> is larger than at infinity by the known factor, and by no more.",
+     "expected": "1/(1 &minus; 2M/R)",
+     "verdict": "pass",
+     "mark": "within 2&times;10<sup>&minus;4</sup>"
+    },
+    {
+     "since": "0.15",
+     "title": "The waveform at infinity beside SpECTRE&rsquo;s",
+     "piece": "cce",
+     "kind": "code",
+     "result": "<strong>From the sphere at r = 50 both codes make the same waveform, from the one at r = 30 they do not.</strong> Both started from the same recorded spheres of the R1 binary (M/32). r = 50, default settings: the news differs by at most 1.3&times;10<sup>&minus;4</sup> and the strain by 5.4&times;10<sup>&minus;4</sup> of the largest (2,2). r = 30: by 3.8&times;10<sup>&minus;2</sup> and 0.35, with both codes on finer settings by 8.5&times;10<sup>&minus;2</sup> and 1.15. There SpECTRE&rsquo;s own finer run leaves its coarser one by 1.0 in the strain, ours by 1.9&times;10<sup>&minus;2</sup>: steadier, but not exact either. <strong>Failed, because both spheres were asked for.</strong> <strong>Likely, not shown:</strong> at r = 30 the record holds strong short waves that the simulation&rsquo;s grid does not resolve. <strong>Limits:</strong> our extraction was written from the papers on SpECTRE&rsquo;s method, so a fault of the method would be in both; it was not a blind test (<a href=\"https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/README.md\">all numbers</a>).",
+     "expected": "SpECTRE, release v2026.11.17 (method: <a href=\"https://arxiv.org/abs/2110.08635\">Moxon et al.</a>), unchanged, on the same recorded spheres, nothing aligned or shifted",
+     "verdict": "fail",
+     "mark": "set before the runs (<a href=\"https://github.com/ncnielsen/roemer/commit/6b53dc59\"><code>6b53dc59</code></a>): at both spheres, in the default and in finer settings, news and strain (l = 2 to 4, from t = 20) within 10<sup>&minus;3</sup> of the largest (2,2), and the growth of h<sub>20</sub> within 1&nbsp;%",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/PLAN.md",
+      "note": "&ldquo;Open&rdquo;: a difference is larger than allowed, but smaller than the two codes&rsquo; own errors together, so it decides nothing. The plan fixed this before the runs.",
+      "list": [
+       {
+        "criterion": "r = 50, default settings: news and strain within 10<sup>&minus;3</sup>, growth of h<sub>20</sub> within 1&nbsp;%",
+        "ours": "1.3&times;10<sup>&minus;4</sup>, 5.4&times;10<sup>&minus;4</sup>, 0.15&nbsp;% from SpECTRE",
+        "verdict": "met"
+       },
+       {
+        "criterion": "r = 50, both codes on finer settings: the same",
+        "ours": "1.2&times;10<sup>&minus;4</sup>, 1.9&times;10<sup>&minus;3</sup>, 0.59&nbsp;%; the strain is not resolved",
+        "verdict": "open"
+       },
+       {
+        "criterion": "r = 30, default settings: the same",
+        "ours": "3.8&times;10<sup>&minus;2</sup>, 0.35, growth 0.011 against &minus;0.053; not resolved",
+        "verdict": "open"
+       },
+       {
+        "criterion": "r = 30, both codes on finer settings: the same",
+        "ours": "8.5&times;10<sup>&minus;2</sup>, 1.15, growth 0.006 against &minus;0.337",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/waves.html"
@@ -1197,10 +1404,10 @@
      "since": "0.9"
     },
     {
-     "title": "Golden checkpoints",
+     "title": "Checkpoints of the regression tests",
      "piece": "checkpoints",
      "kind": "self",
-     "result": "Every fixture checkpoint of the golden corpus resumes to the straight run&rsquo;s recorded digest; every checkpoint written on the processor resumes on the GPU to the same digest.",
+     "result": "A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. Every saved checkpoint of these tests resumes to the straight run&rsquo;s recorded digest (a checksum of its output); every checkpoint written on the processor resumes on the GPU to the same digest.",
      "expected": "The recorded digests",
      "verdict": "pass",
      "mark": "computationally equivalent",
@@ -1275,7 +1482,7 @@
    "piece": "Spacetime: Z4c and CCZ4",
    "page": "verification/spacetime-benchmarks.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
-   "comment": "Judged again on 23 December 2026, by criteria from the papers, set when our older results were known. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed, the expanding Gowdy test ends earlier than in the paper, and in the collapsing one Z4c&rsquo;s error is more than twice the paper&rsquo;s. The tests against exact solutions pass, for all four formulations, but over short times."
+   "comment": "Judged again on 23 December 2026, by criteria from the papers, set when our older results were known. In harmonic slicing all four gauge waves pass; in the puncture gauge three of them fail. Undamped noise grows faster than allowed; with an option that is off by default it passes. The expanding Gowdy test ends earlier than in the paper. The collapsing one passes against the exact solution; before, Z4c failed against the paper, which evolves another system of equations. In the puncture gauge the waves fail again in new runs, also on a finer grid. There another code, the Einstein Toolkit, gives the same lapse as Roemer, and its strong wave collapses at the same time within the criterion. The tests against exact solutions pass, for all four formulations, but over short times."
   },
   {
    "key": "blackholes",
@@ -1296,7 +1503,7 @@
    "piece": "Magnetic fields, nuclear tables and neutrinos",
    "page": "verification/neutron-stars.html#frontier",
    "papers": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>",
-   "comment": "The magnetised merger, run three times, fails two of five criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion but the number of orbits still misses, narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its criterion for convergence; the scheme&rsquo;s own part of the loss does converge. The outer boundary makes a spurious magnetic field, a fault that is not yet repaired. The other tests against exact solutions pass: waves, a shock tube, the nuclear tables and the neutrinos."
+   "comment": "The magnetised merger, run three times, fails two of five criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion but the number of orbits still misses, narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its criterion for convergence; the scheme&rsquo;s own part of the loss does converge. The outer boundary makes a spurious magnetic field, a fault of the default; 0.15 has an option without it. The other tests against exact solutions pass: waves, a shock tube, the nuclear tables and the neutrinos."
   },
   {
    "key": "harmonic",
@@ -1316,8 +1523,8 @@
    "key": "bosonstars",
    "piece": "Boson and Proca stars",
    "page": "verification/fundamental-fields.html",
-   "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>; <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>",
-   "comment": "The equilibrium stars agree with the published values within 0.2&nbsp;%, but two of ten numbers miss the criterion, half a unit of the last printed digit. A second, independent solution agrees with ours."
+   "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>; <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>; <a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>; <a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>; <a href=\"https://arxiv.org/abs/1806.07779\">arXiv:1806.07779</a>",
+   "comment": "The equilibrium stars agree with the published values within 0.2&nbsp;%, but two of ten numbers miss the criterion, half a unit of the last printed digit. A second, independent solution agrees with ours. Of five new comparisons, with criteria set before the runs, one passes (ultra-compact boson stars) and four fail; for solitonic stars with a very thin wall the solver returns stars that are no solutions and does not say so."
   },
   {
    "key": "collision",
@@ -1325,7 +1532,7 @@
    "page": "verification/fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
    "since": "0.12",
-   "comment": "The published test is not made: its resolution needs about 150 GB. At half that resolution the stars merge and form a horizon, and the radiated energy comes out below the published value, by how much is not safe to say: one coarse run, two of whose three wave readings are too small, and not a validation. It is computed again for 0.15."
+   "comment": "The published test is not made: its resolution needs about 150 GB. At half that resolution the stars merge and form a horizon, and the radiated energy comes out below the published value, by how much is not safe to say: one coarse run, two of whose three wave readings are too small, and not a validation. It is to be computed again with 0.15."
   },
   {
    "key": "superradiance",
@@ -1362,7 +1569,7 @@
    "page": "verification/waves.html#cce",
    "papers": "SXS:BBH_ExtCCE:0001; <a href=\"https://arxiv.org/abs/1910.09677\">Barkett et al. 2019</a>",
    "since": "0.12",
-   "comment": "In progress: it meets every criterion, but the measure of the strain was changed after a first miss, with that result known, and three defects in the code were fixed in between. A binary of another mass ratio, against SXS:BBH:2425, will decide, with criteria set before the run. The tests with known answers pass."
+   "comment": "In progress: it meets every criterion, but the measure of the strain was changed after a first miss, with that result known, and three defects in the code were fixed in between. A binary of another mass ratio, against SXS:BBH:2425, will decide, with criteria set before the run. The tests with known answers pass. Beside another code, SpECTRE, the same record gives the same waveform from the sphere at r = 50, but not from the one at r = 30: failed."
   },
   {
    "key": "memory",

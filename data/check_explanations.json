@@ -159,6 +159,137 @@
   ]
  },
  "checks": {
+  "benchmarks-15": {
+   "problem": "The gauge wave again: flat, empty space described in rippling coordinates, here in the puncture gauge. A paper’s figure shows the ripple of the metric gone after 14 crossing times. Roemer keeps the ripple of the lapse. So another group’s code, the Einstein Toolkit, was given the same problem.",
+   "terms": [
+    "A",
+    "slicing",
+    "lapse",
+    "form",
+    "order"
+   ],
+   "criteria": "On the finest grid, and at three times for each of two waves, the size of the lapse’s ripple may differ between the codes by at most 1 % of its first size. That is half of what we allow against our own separate program. And at t = 14 at least half of the ripple must be left in both codes. The criteria were committed before the runs.",
+   "why": "Passed: all six differences are inside, the largest 0.14 %. In both codes the ripple of the lapse is 1.38 times its first size at t = 14. It was not a blind test: we knew that Roemer keeps the ripple, and had seen a short trial of both codes. Followed further, the strong wave’s lapse collapses in both, at t = 141.00 and 142.50; that is the same problem and is not counted again."
+  },
+  "benchmarks-14": {
+   "problem": "The test “Robust stability” again: empty space filled with tiny noise, for 1000 crossing times. This time Roemer puts two algebraic conditions of the equations right after every step, with the option impose_algebraic_constraints.",
+   "terms": [
+    "rho",
+    "T",
+    "form",
+    "slicing",
+    "kappa",
+    "constraints"
+   ],
+   "criteria": "The criteria of “Robust stability”, unchanged: the noise at most twice as large as the paper’s at T = 10, a growth of at most 1.5 times from T = 1 to 10 and of at most 3 times from T = 500 to 1000 without damping, and no growth in the puncture gauge. Three samples of the noise must all meet them.",
+   "why": "Passed with this option, which is off by default. The noise grows 0.77 to 2.39 times late in the run, where 3 is allowed, and at most 1.41 times early, where 1.5 is allowed. Without the option the growth is 10.6 to 11.9 times, and the check fails; it stands as “Robust stability”. The results of one of the three samples were known before."
+  },
+  "fields-12": {
+   "problem": "Three boson stars at rest: one held up only by the mass of its field, called a mini star, and two whose field also repels itself, called massive. A paper prints their frequency, mass, radius and central height with five or six digits.",
+   "terms": [
+    "boson",
+    "omega"
+   ],
+   "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
+   "why": "Failed, by our own accuracy. All eleven printed numbers agree within 0.39 units. But when the solver’s step is halved, two of the radii move by 0.40 and 0.63 units, where a quarter is allowed."
+  },
+  "fields-13": {
+   "problem": "In a solitonic boson star an extra force holds the field at nearly one height inside a thin wall. The thinner the wall, the more finely the frequency must be tuned: the paper prints it with 28 digits to show that. The two stars here have a very thin wall.",
+   "terms": [
+    "boson",
+    "omega",
+    "round"
+   ],
+   "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
+   "why": "Failed: seven of eight numbers are missed, most by far. The solver works with 16 digits and does not find these stars. Worse, it returns a star all the same and does not say that it is no solution. That is a fault of the program, and it is open."
+  },
+  "fields-14": {
+   "problem": "Some boson stars are so compact that light can circle them, as it can around a black hole. A paper prints the frequency, mass and charge of three of them with four digits.",
+   "terms": [
+    "boson",
+    "omega",
+    "charge"
+   ],
+   "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
+   "why": "Passed: all nine numbers agree within 0.34 units of their last digit."
+  },
+  "fields-15": {
+   "problem": "Proca stars, made of a vector field, can also be so compact that light can circle them. A paper prints the frequency, mass and charge of three of them.",
+   "terms": [
+    "boson",
+    "omega",
+    "charge"
+   ],
+   "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
+   "why": "Failed: one star agrees within 0.34 units, two are 10 to 28 units away. For those two the best star found lies at the end of the range that was searched, so the published ones probably lie beyond it. A wider search has not been made."
+  },
+  "fields-16": {
+   "problem": "Two light Proca stars, chosen by their frequencies 0.98 and 0.97. A paper prints their mass, their charge and the potential at their centre.",
+   "terms": [
+    "boson",
+    "omega",
+    "charge"
+   ],
+   "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
+   "why": "Failed: both masses and one charge agree. The central potentials are 2.0 and 4.6 units off, the other charge 2.6 units. Whether the paper or our solver is off is not known; that needs the authors’ method or another code."
+  },
+  "stars-26": {
+   "problem": "A star with a ring of twisted magnetic field can be built so that the field’s push is balanced from the start. If it is not, the star begins to move for no physical reason.",
+   "terms": [
+    "order",
+    "spacing"
+   ],
+   "criteria": "The force left over must shrink with the spacing at an order above 1.8, and be at most 5×10⁻³.",
+   "why": "Passed: the force left over is below the limit and falls as it should. Whether the star stays at rest when it is evolved is not tested here."
+  },
+  "stars-27": {
+   "problem": "At the edge of the grid the magnetic field has to be continued outwards. The two older ways of doing this make a small false field there, even where no field should be. A new way, the option a_outer = \"gradient\", is meant to make none.",
+   "terms": [
+    "round"
+   ],
+   "criteria": "From a potential that belongs to no field, no field may arise at the edge: at most 10⁻¹³, which is rounding error.",
+   "why": "Passed with this option, which is off by default. The two older ways, one of them the default, make a field that does not vanish on finer grids."
+  },
+  "stars-28": {
+   "problem": "A single neutron star with a magnetic field, at rest, as in the check of the first such star. This one is heavier, 1.755 solar masses in place of 1.35, and nobody had tried it before. The field should shrink only by the work it does on the star, and stay inside the star.",
+   "terms": [
+    "mb",
+    "order",
+    "spacing"
+   ],
+   "criteria": "The loss less the work must shrink as the grid is refined, at an order of at least 1.5. Outside the star there may be less than a ten-thousandth of the magnetic energy. The code may not have to step in anywhere. The criteria were fixed before the runs.",
+   "why": "Failed: the loss shrinks at order 3.17, as it should, and the code did not step in. But on the coarser grid a field grows at the edge of the grid, to 1.5 % of the magnetic energy, 150 times what is allowed. The run gives no message. Most likely this is the known fault of the outer boundary, which the option a_outer = \"gradient\" does not have; runs with it are to show whether that is so."
+  },
+  "cosmology-7": {
+   "problem": "An even universe expands by an exact law. Here it grows ten thousandfold, and the code must follow it all the way.",
+   "terms": [
+    "rel"
+   ],
+   "criteria": "The error may be at most 3.5×10⁻⁴, all the way to a scale factor of 10 000.",
+   "why": "Passed. Before 0.15 a limit in the code made such a growth wrong."
+  },
+  "waves-16": {
+   "problem": "Roemer carries the waves of a simulation out to infinity with a second calculation. Another group’s code, SpECTRE, does the same by the same method. Here both get the same recorded data of the R1 binary, on two spheres around it, and should give the same waveform.",
+   "terms": [
+    "M",
+    "tube",
+    "strain",
+    "modes",
+    "inf"
+   ],
+   "criteria": "At both spheres the news and the strain of the two codes may differ by at most a thousandth of the largest wave, and the growth of the slow pattern (2,0) by at most 1 %. This is asked in the default settings and again with both codes on finer settings. The criteria were committed before the runs.",
+   "why": "Failed, because the sphere at r = 30 misses and both were asked for. At r = 50 the codes agree to 0.05 % of the wave in the default settings. At r = 30 they part, by more than the wave’s own height on the finer settings. There the other code’s two runs differ from each other as much; ours differ by 2 %. So r = 30 is too near for a strain good to a thousandth: use the outer sphere."
+  },
+  "waves-15": {
+   "problem": "Near a black hole the wave signal Ψ₄ is larger than far away, by a factor that is known exactly. In flat space the wave itself is known exactly.",
+   "terms": [
+    "psi4",
+    "M",
+    "inf"
+   ],
+   "criteria": "In both cases the code must give the known answer within 2×10⁻⁴.",
+   "why": "Passed: in flat space the exact wave is read, and near a hole Ψ₄ is larger by the known factor and by no more."
+  },
   "benchmarks-1": {
    "problem": "Empty, flat space is filled with random noise far too small to matter. The equations should let it stay small. If a way of writing the equations were unstable, the noise would grow until it ruined the run, and every other simulation with it. The test comes from the community’s standard set and runs for 1000 crossing times.",
    "terms": [
@@ -170,7 +301,7 @@
     "constraints"
    ],
    "criteria": "Four things are asked. The noise may be at most twice as large as the paper’s at T = 10. It may grow at most 1.5 times from T = 1 to 10, where the paper sees no growth. And it may grow at most 3 times from T = 500 to 1000 without damping, where theory allows a slow doubling. With the puncture gauge it must not grow.",
-   "why": "Failed: the size is right and nothing crashes, but without damping the noise grows about 11 times late in the run instead of at most 3, and 1.63 times early on the coarsest grid. The cause has been found: Roemer lets two algebraic conditions of the equations drift that ought to hold exactly. An option that enforces them after every step comes with version 0.15. It is off by default; with it the check passes."
+   "why": "Failed: the size is right and nothing crashes, but without damping the noise grows about 11 times late in the run instead of at most 3, and 1.63 times early on the coarsest grid. The cause has been found: Roemer lets two algebraic conditions of the equations drift that ought to hold exactly. An option, off by default, enforces them after every step. With it the check passes; that is a check of its own."
   },
   "benchmarks-2": {
    "problem": "A gravitational wave so weak that the equations become simple runs round a periodic box 1000 times. After each round it should be back exactly where it was. What is wrong afterwards is the error of the method alone, and theory predicts it.",
@@ -198,7 +329,7 @@
     "form"
    ],
    "criteria": "In harmonic slicing the exact answer is known: the run must last 1000 crossing times, converge at an order of 3.5 to 4.5 and slip by at most twice the paper’s error, scaled to this wave. In the puncture gauge the paper sees the ripple of the metric flatten out. We asked the ripple of the lapse to fall to a tenth. That number is our own: the paper prints none for the lapse.",
-   "why": "Failed, because of the puncture gauge only. In harmonic slicing every criterion is met, with a phase error slightly below the paper’s. In the puncture gauge the ripple of the lapse does not die out but stays at 1.2 to 1.4 times its first size. A separate calculation shows that in this gauge it cannot, so our run is right and the criterion asked for the wrong thing. By that criterion the check stays failed. Why the ripple does fade in the published run is not known."
+   "why": "Failed, because of the puncture gauge only. In harmonic slicing every criterion is met, with a phase error slightly below the paper’s. In the puncture gauge the ripple of the lapse does not die out but stays at 1.2 to 1.4 times its first size. A separate calculation shows that in this gauge it cannot, so our run is right and the criterion asked for the wrong thing. By that criterion the check stays failed. Another code, the Einstein Toolkit, keeps the ripple of the lapse too. Why the ripple does fade in the published run is not known."
   },
   "benchmarks-4": {
    "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. Here the ripple is strong, ten per cent, which brings out the nonlinear parts of the equations. In harmonic slicing the equations themselves have a growing solution, so that errors grow at late times.",
@@ -213,7 +344,7 @@
     "form"
    ],
    "criteria": "In harmonic slicing the slip and the error may be at most twice the paper’s, the order must be 3.5 to 4.5, and a run may not end before 90 % of the time the paper’s lasted. In the puncture gauge the ripple of the lapse must fall to a tenth; that number is our own.",
-   "why": "Failed, because of the puncture gauge only. In harmonic slicing all criteria are met. In the puncture gauge the lapse falls to zero everywhere at T ≈ 140 to 157: time stands still in the whole box. The criterion was then met by its letter, since a lapse of zero has no ripple, and is counted as failed all the same. The likely cause: in this gauge a strong wave steepens until no grid can hold it."
+   "why": "Failed, because of the puncture gauge only. In harmonic slicing all criteria are met. In the puncture gauge the lapse falls to zero everywhere at T ≈ 140 to 157: time stands still in the whole box. The criterion was then met by its letter, since a lapse of zero has no ripple, and is counted as failed all the same. The likely cause: in this gauge a strong wave steepens until no grid can hold it. An established code, the Einstein Toolkit, does the same: its lapse collapses at t = 141.00, ours at 142.50 with the same form of the equations. That does not show that either is right, so the check stays failed."
   },
   "benchmarks-5": {
    "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. In the shifted wave the grid points also slide sideways, so more terms of the equations are tested. The ripple is weak, one per cent.",
@@ -242,7 +373,7 @@
     "form"
    ],
    "criteria": "With CCZ4 the run must last 1000 crossing times, slip by at most 0.53 and 0.77 rad and converge at an order of 3.5 to 4.5. For Z4c only the order is judged. The puncture gauge is judged as for the gauge wave without a shift.",
-   "why": "Failed, because of the puncture gauge only: the lapse falls to zero everywhere at T ≈ 126 to 135, most likely because a strong wave steepens in this gauge until no grid can hold it. In harmonic slicing all criteria are met, though on the finer grid the slip is almost four times the paper’s; the limit had been set from the coarser one."
+   "why": "Failed, because of the puncture gauge only: the lapse falls to zero everywhere at T ≈ 126 to 135, most likely because a strong wave steepens in this gauge until no grid can hold it. Without a shift, the wave of this height collapses in another code too, the Einstein Toolkit; the shifted one has not been tried there. In harmonic slicing all criteria are met, though on the finer grid the slip is almost four times the paper’s; the limit had been set from the coarser one."
   },
   "benchmarks-7": {
    "problem": "The Gowdy universe is an exact solution of Einstein’s equations: a small universe, closed on itself, filled with gravitational waves and expanding. Unlike the gauge waves it has real curvature. As it expands, distances and the lapse grow without limit, and sooner or later the numbers become too large for the calculation.",
@@ -254,7 +385,7 @@
     "kappa"
    ],
    "criteria": "The question is how long a run lasts. It may not end before 90 % of the time the paper’s lasted. Until t = 10 the error may be at most twice the paper’s, at an order of 3.5 to 4.5. Times here start at t = 1.",
-   "why": "Failed: Roemer’s runs end at t = 14, 16 and 17, where at least 18, 23 and 24 was asked of Z4c and more of CCZ4. Until t = 10 they are more accurate than the paper’s. The cause has been shown: the damping becomes too strong for the time step as the lapse grows. Version 0.15 brings an option that divides the damping by the lapse. With it Z4c runs longer than the paper’s, but CCZ4 still ends too early on the coarsest grid."
+   "why": "Failed: Roemer’s runs end at t = 14, 16 and 17, where at least 18, 23 and 24 was asked of Z4c and more of CCZ4. Until t = 10 they are more accurate than the paper’s. The cause has been shown: the damping becomes too strong for the time step as the lapse grows. An option, divide_by_lapse, divides the damping by the lapse. With it Z4c runs longer than the paper’s, but CCZ4 still ends too early on the coarsest grid."
   },
   "benchmarks-8": {
    "problem": "The Gowdy universe again, an exact solution with real curvature and gravitational waves, but run backwards in time, towards its beginning, so that it collapses. The clocks are chosen so that the beginning is never reached, and the run can go on for 1000 crossing times.",
@@ -264,8 +395,8 @@
     "form",
     "order"
    ],
-   "criteria": "Every run must last 1000 crossing times at an order of 3.5 to 4.5, and its largest error over the last 90 crossing times may be at most twice the paper’s.",
-   "why": "Failed, because of Z4c only: its late error is 2.2 to 2.4 times the paper’s, a little over the limit of 2. CCZ4 stays at 1.3 to 1.4 times. All runs last to the end, at orders close to 4. The cause was found afterwards: what the paper calls Z4c is another system than ours, so the two errors were not comparable."
+   "criteria": "Every run must last 1000 crossing times at an order of 3.5 to 4.5. Its error against the exact solution may be at most what the errors of the older grids, ρ = 2 and 4, become at order 3.5. CCZ4 is also held to twice the paper’s error. The criteria were fixed before the runs.",
+   "why": "Passed, on three grids that had not been computed before: the orders are 3.98 to 3.99, and CCZ4 has 1.28 to 1.35 times the paper’s error. An earlier check failed. It held our Z4c to the error of the paper’s Z4c, and ours was 2.2 to 2.4 times as large. But the paper’s Z4c is another system of equations, so the exact solution took its place."
   },
   "benchmarks-9": {
    "problem": "Gauge waves and the Gowdy universe have exact solutions. Each of the four ways of writing the equations that Roemer offers is run on them for a short time and compared with the exact answer.",

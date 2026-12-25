@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.14.0, chapter 5 of 28</div>
+		<div class="kicker">User guide for 0.15.0, chapter 5 of 28</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
@@ -93,7 +93,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 <tr><td><code>roemer run FILE...</code></td><td>run each run file; resumable (finished runs are skipped, interrupted ones continue from their checkpoint); <code>--from CHECKPOINT</code> branches from another run</td></tr>
 <tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it; it says where the run ends when <code>t_end</code> is not a whole number of steps</td></tr>
 <tr><td><code>roemer testbed TEST</code></td><td>a standard “Apples with Apples” testbed</td></tr>
-<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum, extrapolation to infinity, the strain; values at one radius are <a href="validation.html#psi4-finite-radius">too large by (1 + M/2r)⁴</a></td></tr>
+<tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum through each sphere, at infinity from each sphere and by extrapolation, the strain</td></tr>
 <tr><td><code>roemer cce RUN.h5</code></td><td>Cauchy-characteristic extraction: the strain, news and Ψ₄ at null infinity from a <code>cce_worldtube</code> record</td></tr>
 <tr><td><code>roemer cce memory CCE.h5</code></td><td>the displacement memory and the balance-law report of a <code>roemer cce</code> output</td></tr>
 <tr><td><code>roemer fuka-points FILE.toml</code>, <code>roemer lorene-points FILE.toml</code></td><td>the grid points at which FUKA’s or LORENE’s exporter evaluates a binary-neutron-star data set</td></tr>
@@ -117,20 +117,28 @@ pages show which comparisons passed and which failed:</p>
 <tr><th>Module</th><th>What is in it</th></tr>
 </thead>
 <tbody>
-<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>boundary</code>, <code>linear</code>, <code>testbeds</code>, <code>gh</code> (generalized harmonic, excision), <code>sgb</code> (scalar–Gauss–Bonnet), <code>cosmology</code> (its FLRW exterior, <code>FlrwShell</code>, <em>experimental</em>), <code>hyperboloidal</code> (hyperboloidal slices, <em>experimental</em>)</td></tr>
-<tr><td><code>mesh</code></td><td><code>refinement_tree</code> (boxes, moving boxes, <code>adaptive</code> regridding), <code>refinement</code></td></tr>
-<tr><td><code>hydro</code></td><td><code>fluid3d</code>, <code>fluid_cells</code>, <code>fluid_tree</code>, <code>fluid_options</code>, <code>fluid_scheme</code>, <code>eos</code>, <code>mhd</code>, <code>neutrinos</code>, <code>m1</code>, <code>tracers</code>, <code>fluid_budget</code>, <code>failure</code>, <code>fluid</code></td></tr>
-<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code>, <code>superradiance</code> (a Proca field round a Kerr hole; compared with a paper at one configuration: passed, narrowly)</td></tr>
-<tr><td><code>initial_data</code></td><td><code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, <code>boson_star</code>, <code>lorene</code>, <code>fuka</code>, <code>einstein_maxwell</code>, <code>poisson</code>, <code>multigrid</code></td></tr>
-<tr><td><code>analysis</code></td><td><code>horizon</code>, <code>psi4</code>, <code>sphere</code>, <code>waveforms</code>, <code>flux</code>, <code>radiation</code>, <code>fields_output</code></td></tr>
-<tr><td><code>cce</code></td><td>Cauchy-characteristic extraction to null infinity: <code>observer</code> (the <code>cce_worldtube</code> observer), <code>worldtube</code>, <code>boundary</code>, <code>equations</code>, <code>radial</code>, <code>swsh</code>, <code>evolve</code>, <code>analytic</code> (test spacetimes), <code>cli</code> (<code>roemer cce</code>), <code>memory</code> (the memory output), <code>complex</code></td></tr>
-<tr><td><code>convergence</code></td><td>problems with known answers for the convergence tests (<code>EntropyWave</code>, <code>Michel</code>, <code>AlfvenWave</code>), shared by the processor’s and the GPU’s tests</td></tr>
-<tr><td><code>run</code></td><td>the run loop (<code>drive</code>, <code>system</code>, <code>systems</code>, <code>observer</code>, <code>controller</code>, <code>clock</code>), <code>runfile</code>, <code>runner</code>, <code>registry</code>, <code>extension</code>, <code>checkpoint</code>, <code>resume</code>, <code>residency</code>, <code>output</code>, <code>simulation</code></td></tr>
-<tr><td><code>error</code></td><td>the crate’s <code>Error</code> and <code>Result</code> (also at the crate’s root)</td></tr>
 <tr><td><code>prelude</code></td><td>the common types in one import</td></tr>
+<tr><td><code>error</code></td><td>the crate’s <code>Error</code> and <code>Result</code> (also at the crate’s root)</td></tr>
+<tr><td><code>run</code></td><td><code>runfile</code>, <code>runner</code> (<code>run</code>, <code>run_with</code>, <code>RunOptions</code>, <code>validate</code>, <code>check_layout</code>), <code>registry</code> and <code>extension</code>, <code>output</code>, <code>simulation</code>; at its root the observers of run files (<code>Observer</code>, <code>ObserveCx</code>) and what they see (<code>SystemView</code>)</td></tr>
+<tr><td><code>spacetime</code></td><td><code>z4c</code> (variables, formulation, gauge), <code>z4c_grid</code> (the grid), <code>matter</code> (the <code>Matter</code> trait), <code>hyperboloidal</code> (hyperboloidal slices, <em>experimental</em>)</td></tr>
+<tr><td><code>mesh</code></td><td><code>refinement_tree</code> (boxes, moving boxes, adaptive regridding), <code>refinement</code></td></tr>
+<tr><td><code>hydro</code></td><td><code>fluid3d</code> (stars on one grid), <code>fluid_tree</code> (on refined boxes), <code>fluid_options</code>, <code>fluid_scheme</code>, <code>eos</code></td></tr>
+<tr><td><code>fields</code></td><td><code>maxwell</code>, <code>complex_scalar</code>, <code>proca</code></td></tr>
+<tr><td><code>initial_data</code></td><td><code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, <code>boson_star</code></td></tr>
+<tr><td><code>analysis</code></td><td><code>horizon</code>, <code>psi4</code>, <code>sphere</code>, <code>waveforms</code></td></tr>
 </tbody>
 </table></div>
 </div>
+<h3 id="what-you-can-rely-on"><a class="header" href="#what-you-can-rely-on">What you can rely on</a></h3>
+<p>What <a href="https://docs.rs/numerical-relativity">docs.rs</a> shows is what programs are meant to build on; the table above lists its modules. Until 1.0 it can still
+change between versions, and the changelog marks each such change as breaking. Everything else is internal: the kernels, the run loop, checkpoints, the imports of
+LORENE and FUKA (reached through run files), generalized harmonic and scalar–Gauss–Bonnet evolution, cosmology, neutrinos, extraction to null infinity and the testbeds. It
+changes without notice, and only the cargo feature <code>internals</code> opens it:</p>
+<pre><code class="language-toml">[dependencies]
+numerical-relativity = { version = "0.15", features = ["internals"] }
+</code></pre>
+<p>The GPU crate and the program <code>roemer</code> switch this feature on for themselves. Cargo builds the core once for a whole program, so a program that uses them can reach
+internal modules too: go by the documentation, not by what compiles.</p>
 <p>The common types come in one import, the prelude:</p>
 <pre><code class="language-rust">use numerical_relativity::prelude::*;
 
@@ -139,8 +147,11 @@ let grid = Z4cGrid::new(17, 0.5, Z4cBoundary::Sommerfeld);
 </code></pre>
 <h2 id="parameters-of-the-einstein-evolution"><a class="header" href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></h2>
 <p><code>z4c::Z4cParams</code> holds what the right-hand side needs besides the state: the <strong>formulation</strong> (<code>Formulation::Z4c</code>,
-the default, <code>Ccz4</code>, <code>Z4cc</code> or <code>Bssn</code>), the constraint <strong>damping</strong> (<code>Damping { kappa1, kappa2 }</code>, default 0.02 and
-0; BSSN has none), the <strong>gauge</strong> (<code>Gauge { lapse, shift }</code>), and the shift weight of the dissipation. The lapse is
+the default, <code>Ccz4</code>, <code>Z4cc</code> or <code>Bssn</code>), the constraint <strong>damping</strong> (<code>Damping { kappa1, kappa2, divide_by_lapse }</code>, default 0.02,
+0 and false; BSSN has none), the <strong>gauge</strong> (<code>Gauge { lapse, shift }</code>), the shift weight of the dissipation,
+<code>dissipation_weight</code> (<code>DissipationWeight::One</code>, the default, or <code>SqrtChi</code>: its strength times √χ at each point),
+<code>impose_algebraic_constraints</code> (off by default: det γ̃ = 1 and tr Ã = 0 after every step), and <code>ricci_gamma</code> (Z4c only: <code>RicciGamma::Evolved</code>, the default, or <code>FromMetric</code>, the published form
+of one term of the Ricci tensor). The lapse is
 <code>Lapse::OnePlusLog</code> (the default), <code>Harmonic</code> or <code>Frozen</code>; the shift is <code>Shift::GammaDriver { eta, coefficient }</code>
 (the default: η = 2 and the coefficient ¾, <code>Shift::gamma_driver(eta)</code>; <code>DriverCoefficient::One</code> gives
 ∂ₜβⁱ = Γ̃ⁱ − ηβⁱ), <code>Harmonic</code> or <code>Frozen</code>. The <code>with_*</code> methods change one part:</p>
@@ -151,8 +162,8 @@ let ccz4 = Z4cParams::default().with_formulation(Formulation::Ccz4).with_damping
 let gauge_wave = Z4cParams::default().with_gauge(Gauge { lapse: Lapse::Harmonic, shift: Shift::Frozen });
 let slow_driver = Z4cParams::default().with_shift(Shift::gamma_driver(0.5));
 </code></pre>
-<p>In a run file these are <code>[gauge] lapse</code>, <code>shift</code>, <code>eta</code>, <code>[evolution] formulation</code> and <code>[evolution.damping] kappa1</code>,
-<code>kappa2</code>. <code>z4c::Scheme</code> is deprecated: use <code>Formulation</code>.</p>
+<p>In a run file these are <code>[gauge] lapse</code>, <code>shift</code>, <code>eta</code>, <code>[evolution] formulation</code>, <code>ricci_gamma</code> and <code>[evolution.damping] kappa1</code>,
+<code>kappa2</code>, <code>divide_by_lapse</code>.</p>
 <h2 id="fluids"><a class="header" href="#fluids">Fluids</a></h2>
 <p>Every fluid is set up from one <code>fluid_options::FluidOptions</code>: the <strong>equation of state</strong> (<code>eos::Eos</code>: the Γ-law
 <code>eos::GammaLaw</code>, a piecewise polytrope with a thermal part <code>eos::Hybrid</code>, or a table <code>eos::Tabulated</code>), the
@@ -233,12 +244,8 @@ with RAM expansion on the processor.</li>
 <p>Long runs get interrupted, so it’s worth turning checkpoints on. A checkpoint lets a run resume where it
 stopped:</p>
 <pre><code class="language-rust">use numerical_relativity::run::simulation::CheckpointConfig;
-sim.checkpoint(CheckpointConfig {
-    path: "run.ckpt".into(),
-    minutes: 15.0,
-    config: my_config_text,   // a resume under a different configuration is refused
-    meta: vec![],
-}, &amp;mut |l| println!("{l}"))?;
+// every 15 minutes; a resume under a different configuration is refused
+sim.checkpoint(CheckpointConfig::new("run.ckpt", 15.0, my_config_text), &amp;mut |l| println!("{l}"))?;
 sim.run(|l| println!("{l}"))?;
 // write your results, then:
 numerical_relativity::run::simulation::remove_checkpoint(std::path::Path::new("run.ckpt"));
@@ -273,21 +280,22 @@ with a variant for each kind of problem:</p>
 </thead>
 <tbody>
 <tr><td><code>RunFile</code></td><td>a run file that cannot be read or fails its checks (<code>runfile::parse</code>, <code>runner::validate</code>, <code>check_layout</code>, the registry’s checks)</td></tr>
-<tr><td><code>InitialData</code></td><td>initial data that cannot be set up (<code>runner::build</code>, <code>registry.build</code>, the solvers <code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, boson and Proca stars, LORENE and FUKA data)</td></tr>
+<tr><td><code>InitialData</code></td><td>initial data that cannot be set up (building the boxes, the solvers <code>punctures</code>, <code>two_punctures</code>, <code>xcts</code>, boson and Proca stars, LORENE and FUKA data)</td></tr>
 <tr><td><code>Eos</code></td><td>an equation of state that cannot be built or read (a table, piecewise-polytropic parameters)</td></tr>
 <tr><td><code>Checkpoint</code></td><td>a checkpoint that cannot be read, resumed, branched from or written</td></tr>
 <tr><td><code>Device</code></td><td>a GPU that cannot be used (none, the driver, memory, the backend’s steppers)</td></tr>
 <tr><td><code>Output</code>, <code>Waveform</code></td><td>an output that cannot be read or written; a <code>waves</code> series that cannot be analysed</td></tr>
 <tr><td><code>Numerics</code></td><td>a run that failed while evolving (a failed recovery, a state that is not finite), with the box <code>(level, index)</code> where it failed when known (<code>offending_box()</code>)</td></tr>
 <tr><td><code>Extension</code></td><td>an extension that cannot be registered (a kind registered twice)</td></tr>
-<tr><td><code>Io</code>, <code>Config</code>, <code>Unsupported</code>, <code>Other</code></td><td>the operating system; a library <code>Simulation</code>’s configuration; a system a backend cannot run; code that returns <code>String</code></td></tr>
+<tr><td><code>Io</code>, <code>Config</code>, <code>Unsupported</code>, <code>Other</code></td><td>the operating system; a library <code>Simulation</code>’s configuration or a layout of boxes that cannot work; a system a backend cannot run; an error made from a text alone</td></tr>
 </tbody>
 </table></div>
 </div>
 <p>The enum is <code>#[non_exhaustive]</code>: match it with a <code>_</code> arm. <code>Display</code> gives the message
 (<code>e.to_string()</code>, also <code>e.message()</code>); <code>e.prefixed("name")</code> puts <code>name: </code> before it and keeps the kind. <code>From</code>
 conversions go both ways with <code>String</code>, so code that uses <code>Result&lt;_, String&gt;</code> can call the functions with <code>?</code>
-(an <code>Error</code> that passes through a <code>String</code> loses its kind; a <code>String</code> becomes <code>Error::Other</code>). <code>roemer run</code> prints the
+(an <code>Error</code> that passes through a <code>String</code> loses its kind; a <code>String</code> becomes <code>Error::Other</code>). The functions of an extension
+return the same type, and the kind they name arrives with the caller of the run (<a href="extensions.html#errors-of-an-extension">Extending the software</a>). <code>roemer run</code> prints the
 message; the Python package maps each kind to an exception class.</p>
 <pre><code class="language-rust no_run">use numerical_relativity::Error;
 match numerical_relativity::run::runfile::parse("format = 3\n[grid]\npoints = \"many\"\n") {
@@ -313,7 +321,7 @@ match numerical_relativity::run::runfile::parse("format = 3\n[grid]\npoints = \"
 </tbody>
 </table></div>
 </div>
-<p><code>psi4::sample_psi4</code> gives Ψ₄ on a sphere; <code>psi4::Psi4Flux</code> and <code>psi4::ffi_flux</code> give the
+<p><code>psi4::sample_psi4</code> gives Ψ₄ on a sphere from <code>weyl_fields()</code> and <code>metric_fields()</code>; <code>psi4::Psi4Flux</code> and <code>psi4::ffi_flux</code> give the
 radiated energy and angular momentum. The full API is on
 <a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
 <h2 id="extensions"><a class="header" href="#extensions">Extensions</a></h2>

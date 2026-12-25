@@ -31,7 +31,7 @@
    "when": "Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 38 million points on a card with 24&nbsp;GB.",
    "pill": "done",
    "status": "Works today",
-   "status_text": "On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.14: all 156 GPU tests passed, 0 values differ from the processor&rsquo;s.",
+   "status_text": "On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.15: 377 of 377 GPU tests passed, 0 values differ from the processor&rsquo;s.",
    "figure": "The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster.",
    "link": "scalability/gpus.html",
    "link_text": "How it works, and the supported cards"
@@ -70,17 +70,19 @@
    "id": "domain",
    "name": "Domain decomposition",
    "strategies": [
-    "multi_gpu"
-   ],
-   "not_shown": [
     "multi_machine"
    ],
+   "first": "Two computers",
+   "second": {
+    "key": "multi_gpu",
+    "name": "several cards in one computer"
+   },
    "definition": "One run cut into blocks over many GPUs, which exchange the borders of their blocks every step.",
    "when": "One run too large or too slow for a single card.",
-   "pill": "wip",
-   "status": "In progress, for 0.15",
-   "status_text": "Black holes come first.",
-   "figure": "None yet.",
+   "pill": "done",
+   "status": "Works today, for some computations",
+   "status_text": "For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT. Several cards in one computer have run in emulation only.",
+   "figure": "The boxes of a small black-hole binary, 10 coarse steps: 18.5&nbsp;s on both cards, 29.1&nbsp;s on the RTX 4090 alone (24 December 2026, a rough time).",
    "link": "scalability/multi-gpu.html",
    "link_text": "Domain decomposition"
   }

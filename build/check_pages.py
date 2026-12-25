@@ -15,7 +15,7 @@ PAGES = {"benchmarks": "spacetime-benchmarks", "blackholes": "black-holes", "sta
 # sections of an area's page that belong to one check: their tables go on the check's page
 STUDY = {"blackholes-8": ["orbiting-binary"], "blackholes-5": ["head-on"], "stars-2": ["star-at-rest"], "stars-6": ["unstable-star"], "stars-7": ["merger"], "stars-8": ["frontier"],
          "stars-11": ["magnetised-star"], "waves-2": ["infinity", "finite-radius"], "waves-5": ["cce"], "waves-6": ["memory"], "cosmology-3": ["sigw"]}
-VERDICT = {"Passed": ("pass", "Passed", "✔"), "Failed": ("fail", "Failed", "✘"), "Under way": ("progress", "In progress", "⌛"), "Not tested": ("progress", "In progress", "⌛"), "In progress": ("progress", "In progress", "⌛")}
+VERDICT = {"Passed": ("pass", "Passed", "✔"), "Passed with this option": ("pass", "Passed with this option", "✔"), "Failed": ("fail", "Failed", "✘"), "Under way": ("progress", "In progress", "⌛"), "Not tested": ("progress", "In progress", "⌛"), "In progress": ("progress", "In progress", "⌛")}
 
 UP = str.maketrans("0123456789−-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻")
 
@@ -256,7 +256,8 @@ def main():
             got = {}
             for c in checks.values():
                 if c["area"] == name and c["kind"] == k:
-                    got[c["verdict"][1].lower()] = got.get(c["verdict"][1].lower(), 0) + 1
+                    v = {"pass": "passed", "fail": "failed", "progress": "in progress"}[c["verdict"][0]]
+                    got[v] = got.get(v, 0) + 1
             assert want == got, f"{name}, {k}: the site says {want}, found {got}"
     print(f"{len(checks)} checks; every count equals the live overview's")
     assert set(checks) == set(AREA_OF), sorted(set(checks) ^ set(AREA_OF))

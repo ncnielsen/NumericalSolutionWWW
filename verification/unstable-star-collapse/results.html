@@ -51,7 +51,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#summary">The findings so far</a></li><li><a href="#migration">Migration</a></li><li><a href="#collapse">Collapse</a></li><li><a href="#lessons">What we learned</a></li><li><a href="#next">Next</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="summary">The findings so far</h2>
-<div class="callout" id="judgement"><strong>Judged on 23 December 2026, with marks fixed first (<a href="https://github.com/ncnielsen/roemer/commit/5449c4de"><code>5449c4de</code></a>) and the results known: the collapse passes, the migration fails.</strong> Against Font et al. 2002 and Thierfelder et al. 2011. The collapse meets both marks: the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s (1.7&nbsp;% allowed), the rest mass is kept to 0.001&nbsp;% (0.05&nbsp;%). The migration misses six of seven: the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart (0.84, 0.76 and 0.75 &plusmn; 0.035) and reach 0.32, 0.20, 0.17 and 0.16 of the initial density (0.42, 0.31, 0.26 and 0.23 &plusmn; 0.03). The cause is not known. A second judgement, on nested grids at a spacing of 0.2, is not finished. <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">Marks and numbers</a>.</div>
+<div class="callout" id="judgement"><strong>Judged on 23 December 2026, with marks fixed first (<a href="https://github.com/ncnielsen/roemer/commit/5449c4de"><code>5449c4de</code></a>) and the results known: the collapse passes, the migration fails.</strong> Against Font et al. 2002 and Thierfelder et al. 2011. The collapse meets both marks: the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s (1.7&nbsp;% allowed), the rest mass is kept to 0.001&nbsp;% (0.05&nbsp;%). The migration misses six of seven: the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart (0.84, 0.76 and 0.75 &plusmn; 0.035) and reach 0.32, 0.20, 0.17 and 0.16 of the initial density (0.42, 0.31, 0.26 and 0.23 &plusmn; 0.03). A second judgement on 24 December 2026, by the same criteria, on refined grids at a spacing of 0.2 and with a version before 0.15, is not passed either: <strong>the times agree, the heights do not yet, and they still change with the grid</strong> (0.83, 0.75 and 0.73&nbsp;ms; 0.36, 0.23, 0.20 and 0.18). In that run the star lost 7.7&nbsp;% of its rest mass by t = 900, all of it where thin matter is reset to the atmosphere that surrounds the star on the grid, nothing through the outer boundary. <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">Marks and numbers</a>.</div>
 <div class="callout">
 <p><strong>The unstable star does both things the theory predicts, but bounces too weakly when it expands.</strong> Left alone, it migrates: it expands far
 beyond the stable star's size and then oscillates about the stable branch, the oscillation slowly dying out. Pushed
@@ -65,15 +65,15 @@ slicing and a Gamma-driver shift. Results at one resolution are provisional; the
 <figure class="diagram"><img src="img/migration_rho_c.svg" alt="Central density against time, logarithmic scale, for two box sizes. Both curves start at 8 thousandths, fall below 0.3 thousandths by time 130 to 170, then oscillate with decreasing amplitude around 0.7 to 1 thousandth, below a dashed line at 1.35 thousandths marking the stable star of the full rest mass." width="792" height="374" loading="lazy">
 <figcaption>Central density of the unstable star, disturbed only by the numerical error, in boxes of half-width 12 and 24.
 The dashed line is the stable star with the star's full rest mass; the star settles lower because part of its
-matter leaves the box.</figcaption></figure>
+matter is lost.</figcaption></figure>
 <ul>
 <li>The star leaves its equilibrium at t &asymp; 30 and expands to a central density 25 times lower than at the start
 (3.1&middot;10<sup>&minus;4</sup> at t = 127 in the larger box), then oscillates. In the larger box the period settles
 at about 130 and the amplitude decays slowly: maxima of 2.60, 1.57, 1.35, 1.25, 1.18 and 1.15 &middot;10<sup>&minus;3</sup>.</li>
-<li>Matter thrown out at each bounce leaves the box: 11% of the rest mass through the boundary at r = 24, 27% at r = 12.
-The star then oscillates about the stable star of the matter that stayed: 1.368 of rest mass belongs on the stable
+<li>Rest mass is lost, mostly after each bounce: 11% in the box of half-width 24, 27% in that of 12. These runs did not record where; on refined grids it is
+lost where thin matter is reset to the atmosphere. The star then oscillates about the stable star of the matter that stayed: 1.368 of rest mass belongs on the stable
 branch to a central density of about 1.02&middot;10<sup>&minus;3</sup>.</li>
-<li>Whether the matter thrown out escapes for good is not measured yet.</li>
+
 </ul>
 
 <h2 id="collapse">Collapse</h2>
@@ -114,8 +114,8 @@ Run files gained a pressure factor, a velocity kick and a horizon search for sta
 <h2 id="next">Next</h2>
 <ul>
 <li>Resolution study: spacings 0.25 and 0.125 for the collapse (the box of half-width 12 fits one GPU at both).</li>
-<li>The second judgement of the migration, on nested grids at a spacing of 0.2.</li>
-<li>Whether the matter thrown out during the migration escapes.</li>
+<li>The migration at a third, finer spacing: the heights of the bounces still rise from 0.25 to 0.2.</li>
+<li>Whether a lower cut-off for the reset to the atmosphere keeps the rest mass, and what that does to the bounces.</li>
 </ul>
 
 		</div>

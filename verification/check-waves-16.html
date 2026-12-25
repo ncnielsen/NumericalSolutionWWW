@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The waveform at infinity beside SpECTRE’s — Verification — Numerical Solution</title>
+	<meta name="description" content="The waveform at infinity beside SpECTRE’s: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=79a6d9e377">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-cce.html">Waveforms at null infinity (CCE)</a><a href="area-cce-code.html">Other codes</a><span aria-current="page">The waveform at infinity beside SpECTRE’s</span></nav><h1>The waveform at infinity beside SpECTRE’s</h1><p class="verdict"><span class="pill fail">Failed</span><span>Other codes, in Roemer since 0.15</span></p><h2>The problem</h2><p class="tell">Roemer carries the waves of a simulation out to infinity with a second calculation. Another group’s code, SpECTRE, does the same by the same method. Here both get the same recorded data of the R1 binary, on two spheres around it, and should give the same waveform.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>M</dt><dd>The total mass, used as the unit of length and time as well. For one solar mass M is 1.48 km or 0.0049 ms.</dd></div><div><dt>Worldtube</dt><dd>A sphere, followed through time, on which the simulation hands its data to the characteristic extraction, which carries the waves out to infinity.</dd></div><div><dt>Strain and news</dt><dd>The strain h is what a detector measures: how much distances stretch. The news is how fast the strain changes.</dd></div><div><dt>(2,2), l, m</dt><dd>The wave’s pattern over the sky is split into basic shapes, numbered l and m. (2,2) is the strongest for a binary.</dd></div><div><dt>Infinity, null infinity</dt><dd>Very far from the source, where a detector is. Theory defines the waves there; a simulation’s grid ends long before.</dd></div></dl><h2>In formulas</h2><dl class="formulas"><div><dt>N = ∂h/∂u</dt><dd>The news N is the rate of change of the strain h; u is the time at which the wave set out. A small steady error in the news grows in the strain.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Record</th><td>the R1 binary, spacing M/32, spheres at r = 30 and 50</td><td>The same recorded data for both codes, t = 0 to 320, every 0.5, patterns up to l = 16.</td></tr><tr><th scope="row">Roemer, default and finer</th><td>patterns up to l = 24 and 28; 12 and 16 points outward; time step 0.2 and 0.1</td><td></td></tr><tr><th scope="row">SpECTRE, as shipped and finer</th><td>patterns up to l = 20 and 24; 15 and 18 points outward; time step at most 0.1 and 0.05</td><td>Only its starting surface was chosen to match ours.</td></tr><tr><th scope="row">Compared</th><td>l = 2 to 4, t = 20 to the end</td><td>Nothing is aligned, shifted or filtered.</td></tr><tr><th scope="row">Versions</th><td>development version a94cb007 of 0.15, and SpECTRE v2026.11.17</td><td></td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">Each code turns the recorded sphere into news and strain at infinity. The largest difference over all times and patterns is divided by the largest value of the main pattern (2,2). Each code’s own error is the difference between its two runs.</p><h2>What it had to meet</h2><p class="tell">At both spheres the news and the strain of the two codes may differ by at most a thousandth of the largest wave, and the growth of the slow pattern (2,0) by at most 1 %. This is asked in the default settings and again with both codes on finer settings. The criteria were committed before the runs.</p><ul class="marks"><li class="met">r = 50, default settings: news and strain within 10<sup>&minus;3</sup>, growth of h<sub>20</sub> within 1&nbsp;%<span class="got">Roemer: 1.3&times;10<sup>&minus;4</sup>, 5.4&times;10<sup>&minus;4</sup>, 0.15&nbsp;% from SpECTRE</span></li><li class="open">r = 50, both codes on finer settings: the same<span class="got">Roemer: 1.2&times;10<sup>&minus;4</sup>, 1.9&times;10<sup>&minus;3</sup>, 0.59&nbsp;%; the strain is not resolved</span></li><li class="open">r = 30, default settings: the same<span class="got">Roemer: 3.8&times;10<sup>&minus;2</sup>, 0.35, growth 0.011 against &minus;0.053; not resolved</span></li><li class="missed">r = 30, both codes on finer settings: the same<span class="got">Roemer: 8.5&times;10<sup>&minus;2</sup>, 1.15, growth 0.006 against &minus;0.337</span></li></ul><p class="small">&ldquo;Open&rdquo;: a difference is larger than allowed, but smaller than the two codes&rsquo; own errors together, so it decides nothing. The plan fixed this before the runs. <a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/PLAN.md">The criteria as they were committed</a></p><h2>Why it failed</h2><p class="tell">Failed, because the sphere at r = 30 misses and both were asked for. At r = 50 the codes agree to 0.05 % of the wave in the default settings. At r = 30 they part, by more than the wave’s own height on the finer settings. There the other code’s two runs differ from each other as much; ours differ by 2 %. So r = 30 is too near for a strain good to a thousandth: use the outer sphere.</p><h2>The full story</h2><p class="tell">At r = 50 the news differs by 1.3×10⁻⁴ and the strain by 5.4×10⁻⁴. On finer settings the strain differs by 1.9×10⁻³. That is more than allowed but less than the two codes’ own errors together, 1.4×10⁻³ each, so it decides nothing.</p><p class="tell">At r = 30 the strain differs by 0.35 and, on finer settings, by 1.15. The other code’s own two runs differ by 1.0 there, ours by 0.019. Looked at afterwards, not judged: the news of the two codes agrees to a thousandth until t ≈ 120 to 150 and then parts.</p><p class="tell">Why r = 30 goes wrong is not shown. Likely it is the short waves in the record that the simulation’s grid does not resolve; they are strong there. SpECTRE’s guide advises against spheres inside r = 100 altogether.</p><p class="tell">The strain (2,2) has a slow part that does not belong to the wave. From the same start both codes give the same slow part at r = 50, so it does not come from our program.</p><p class="tell">We had expected a pass at both spheres, and said so before the runs. That was wrong.</p><h2>What this does not show</h2><p class="tell">Our extraction was written from the papers that describe SpECTRE’s method. The check shows that our program does what the method says, not that the method is right. It was not a blind test: a trial on the first 40 time units at r = 50 had agreed before the criteria were written. One binary, patterns up to l = 4.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><strong>From the sphere at r = 50 both codes make the same waveform, from the one at r = 30 they do not.</strong> Both started from the same recorded spheres of the R1 binary (M/32). r = 50, default settings: the news differs by at most 1.3&times;10<sup>&minus;4</sup> and the strain by 5.4&times;10<sup>&minus;4</sup> of the largest (2,2). r = 30: by 3.8&times;10<sup>&minus;2</sup> and 0.35, with both codes on finer settings by 8.5&times;10<sup>&minus;2</sup> and 1.15. There SpECTRE&rsquo;s own finer run leaves its coarser one by 1.0 in the strain, ours by 1.9&times;10<sup>&minus;2</sup>: steadier, but not exact either. <strong>Failed, because both spheres were asked for.</strong> <strong>Likely, not shown:</strong> at r = 30 the record holds strong short waves that the simulation&rsquo;s grid does not resolve. <strong>Limits:</strong> our extraction was written from the papers on SpECTRE&rsquo;s method, so a fault of the method would be in both; it was not a blind test (<a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/README.md">all numbers</a>).</p></section><section><h3>Expected</h3><p>SpECTRE, release v2026.11.17 (method: <a href="https://arxiv.org/abs/2110.08635">Moxon et al.</a>), unchanged, on the same recorded spheres, nothing aligned or shifted</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/README.md">The result</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/docs/guide/src/null-infinity.md">The guide: null infinity</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

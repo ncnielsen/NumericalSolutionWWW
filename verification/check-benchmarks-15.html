@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gauge waves beside the Einstein Toolkit — Verification — Numerical Solution</title>
+	<meta name="description" content="Gauge waves beside the Einstein Toolkit: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=79a6d9e377">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-spacetime.html">Spacetime: Z4c and CCZ4</a><a href="area-spacetime-code.html">Other codes</a><span aria-current="page">Gauge waves beside the Einstein Toolkit</span></nav><h1>Gauge waves beside the Einstein Toolkit</h1><p class="verdict"><span class="pill done">Passed</span><span>Other codes, in Roemer since 0.15</span></p><h2>The problem</h2><p class="tell">The gauge wave again: flat, empty space described in rippling coordinates, here in the puncture gauge. A paper’s figure shows the ripple of the metric gone after 14 crossing times. Roemer keeps the ripple of the lapse. So another group’s code, the Einstein Toolkit, was given the same problem.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>A</dt><dd>The amplitude, the height of the wave. A = 0.01 is a ripple of one per cent, A = 0.1 a strong one.</dd></div><div><dt>Harmonic slicing, puncture gauge</dt><dd>Two rules for how the clocks and the grid points of the simulation move. The physics does not depend on the choice, but the numbers and the stability do. The puncture gauge is the one used for black holes.</dd></div><div><dt>Lapse</dt><dd>How fast the clocks at a grid point run, compared with the time of the simulation. At zero, time stands still there.</dd></div><div><dt>Z4c, CCZ4, BSSN, Z4cc</dt><dd>Ways of writing Einstein’s equations for a computer. On paper they mean the same; they differ in how they treat numerical errors.</dd></div><div><dt>Order (of convergence)</dt><dd>How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly.</dd></div></dl><h2>In formulas</h2><dl class="formulas"><div><dt>∂α/∂t = −2αK</dt><dd>The rule for the lapse α in the puncture gauge, but for the terms that carry it along with the shift. K says how fast space contracts.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Points</th><td>50, 100 and 200</td><td>Along the wave. The box has length 1 and is periodic. The finest grid is judged.</td></tr><tr><th scope="row">A</th><td>0.01 and 0.1</td><td>A ripple of one per cent and one of ten per cent.</td></tr><tr><th scope="row">Run length</th><td>t = 100 and t = 60</td><td>In crossing times. The strong wave most likely becomes singular near 105, so its run ends well before.</td></tr><tr><th scope="row">Equations</th><td>Z4c in Roemer, BSSN in the Einstein Toolkit</td><td>Two forms of Einstein’s equations. For the exact answer the form makes no difference; on a grid it does.</td></tr><tr><th scope="row">Time step, dissipation</th><td>a quarter of the spacing, 0.02</td><td>The same in both codes.</td></tr><tr><th scope="row">Versions</th><td>development version a94cb007 of 0.15, and release ET_2026_05</td><td>Of the Einstein Toolkit only settings were changed.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">At every whole crossing time the smallest value of the lapse on the grid is taken from the largest. This range is divided by its value at the start, and the two codes’ numbers are compared.</p><h2>What it had to meet</h2><p class="tell">On the finest grid, and at three times for each of two waves, the size of the lapse’s ripple may differ between the codes by at most 1 % of its first size. That is half of what we allow against our own separate program. And at t = 14 at least half of the ripple must be left in both codes. The criteria were committed before the runs.</p><ul class="marks"><li class="plain">set before the runs (<a href="https://github.com/ncnielsen/roemer/commit/95cc22d6"><code>95cc22d6</code></a>): at 200 points and three times for each wave, a difference of at most 1 % of the first size</li><li class="plain">at t = 14 at least half of the wave left in both codes</li></ul><h2>Why it passed</h2><p class="tell">Passed: all six differences are inside, the largest 0.14 %. In both codes the ripple of the lapse is 1.38 times its first size at t = 14. It was not a blind test: we knew that Roemer keeps the ripple, and had seen a short trial of both codes. Followed further, the strong wave’s lapse collapses in both, at t = 141.00 and 142.50; that is the same problem and is not counted again.</p><h2>The full story</h2><p class="tell">For the weak wave the codes differ by 8.5×10⁻⁹, 1.1×10⁻⁶ and 2.1×10⁻⁵ of the first size at t = 14, 50 and 100. For the strong wave it is 2.0×10⁻⁶, 5.3×10⁻⁵ and 1.4×10⁻³ at t = 14, 30 and 60.</p><p class="tell">On coarser grids they differ more: by 15 % for the strong wave at t = 60 on 50 points, by 1.9 % on 100. The difference shrinks at about the fourth order, as it should when both solve the same problem. That was not a criterion.</p><p class="tell">So two codes, and our separate program for the lapse alone, agree that the lapse’s wave does not fade in this gauge. The paper shows the metric in its figure and says of the lapse, in words, that it is pushed to a constant. Why its figure looks as it does we do not know. The failed check of the weak gauge wave stays failed.</p><p class="tell">Later both codes followed the strong wave to t = 200, with a criterion of its own set first: the moment when the lapse is below 0.5 everywhere may differ by 1.75. On 200 points it comes at t = 141.00 there and at 142.50 in Roemer, both with BSSN. So the collapse is not a fault of our program alone. It does not show that the exact wave collapses, or that either code is right. Both use differences of fourth order. And in the toolkit the constraints are violated more on the finer grid than on the coarser one from t = 100 on, 0.18 against 0.11, so by then neither grid follows the exact wave. That was seen, not judged. It is the same problem, so it is not counted as another check.</p><h2>What this does not show</h2><p class="tell">Only the lapse is compared, not the metric, the shift or the constraints. The judged runs of the strong wave end at t = 60; its later collapse was compared apart. Both codes use centred differences of fourth order and the same dissipation: part of their error is shared, and they can agree better with each other than with the exact answer.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><strong>Both codes give the same lapse, and both keep its wave.</strong> At 200 points, the finest of three grids, the size of the lapse&rsquo;s wave differs by at most 2.1&times;10<sup>&minus;5</sup> of its first size for A = 0.01 (to t = 100) and by 1.4&times;10<sup>&minus;3</sup> for A = 0.1 (to t = 60), where 10<sup>&minus;2</sup> is allowed. At t = 14 the wave is 1.38 times its first size in both. <strong>Followed further,</strong> in runs of their own with a criterion set before them (<a href="https://github.com/ncnielsen/roemer/commit/ced926c2"><code>ced926c2</code></a>), the strong wave&rsquo;s lapse collapses in both codes: at t = 141.00 in the toolkit and at 142.50 in Roemer (BSSN), where 1.75 apart is allowed (<a href="https://github.com/ncnielsen/roemer/blob/73b3ee9b/verification/side-by-side/gauge-wave/PLAN_collapse.md">numbers</a>). It is the same problem, so it is not counted again; and it does not show that the exact wave collapses or that either code is right there. <strong>Limits:</strong> only the lapse is compared; the runs of the strong wave that are judged here end at t = 60; it was not a blind test; and both codes use centred differences of fourth order with the same dissipation, so part of their error is shared (<a href="https://github.com/ncnielsen/roemer/blob/5f00914a/verification/side-by-side/gauge-wave/README.md">all numbers</a>).</p></section><section><h3>Expected</h3><p>Einstein Toolkit, release ET_2026_05, which solves another form of the equations (BSSN; Roemer: Z4c): 1.10640 times the first size at t = 100 for A = 0.01 (Roemer 1.10638), and 1.26424 at t = 60 for A = 0.1 (Roemer 1.26280)</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/5f00914a/verification/side-by-side/gauge-wave/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5f00914a/verification/side-by-side/gauge-wave/README.md">The result</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5f00914a/verification/side-by-side/gauge-wave/results/tables.txt">The table</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/73b3ee9b/verification/side-by-side/gauge-wave/PLAN_collapse.md">The collapse of the strong wave: criterion and result</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

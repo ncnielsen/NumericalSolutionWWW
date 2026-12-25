@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Domain decomposition — Scalability and performance — Numerical Solution</title>
-	<meta name="description" content="Domain decomposition in Roemer: one run cut into blocks over many GPUs, which exchange the borders of their blocks every step. Planned from 0.15, black holes first.">
+	<meta name="description" content="Domain decomposition in Roemer: one run cut into blocks over many GPUs, which exchange the borders of their blocks every step. Since 0.15 for black holes on two computers; measured with an NVIDIA and an AMD card.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>Domain decomposition</h1>
-		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. In progress, for 0.15.</p>
+		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Since 0.15 for black holes on two computers.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -280,10 +280,10 @@
 <table class="data">
 <thead><tr><th>Physics</th><th>What is different</th><th style="width:130px">Version</th></tr></thead>
 <tbody>
-<tr><td>Black holes as punctures (Z4c, CCZ4, Z4cc, BSSN)</td><td>Nothing: this is the case described above. 22 values per point, 3 layers.</td><td><span class="pill todo">Planned, 0.15</span></td></tr>
-<tr><td>Boson stars, Proca stars and light</td><td>More values per point.</td><td><span class="pill todo">Planned, 0.15</span></td></tr>
-<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill todo">Planned, 0.16</span></td></tr>
-<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill todo">Planned, 0.16</span></td></tr>
+<tr><td>Black holes as punctures (Z4c, CCZ4, Z4cc, BSSN)</td><td>Nothing: this is the case described above. 22 values per point, 3 layers.</td><td><span class="pill done">Two computers, 0.15</span></td></tr>
+<tr><td>Boson stars, Proca stars and light</td><td>More values per point.</td><td><span class="pill wip">In 0.15, emulated only</span></td></tr>
+<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill wip">In 0.15, emulated only; on real cards in 0.16</span></td></tr>
+<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill wip">In 0.15, emulated only; on real cards in 0.16</span></td></tr>
 <tr><td>Black holes with the inside cut out (generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, superradiance)</td><td>The same 3 layers. The values at the edge of the cut-out region may come from another block.</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
 </tbody>
 </table>
@@ -359,7 +359,7 @@
 <tr><td><strong>GPU memory</strong></td><td>The cards together cannot hold the grid. The finer the grid and the larger the finest boxes, the more memory.</td><td>More GPUs, or cards with more memory.</td></tr>
 <tr><td><strong>GPU speed</strong></td><td>The borders arrive before the inside of the blocks is computed. This is so for large boxes.</td><td>More or faster GPUs. A faster network does not help.</td></tr>
 <tr><td><strong>Network</strong></td><td>The inside is finished first and the GPUs wait. This is so for small boxes, fast GPUs or a slow network.</td><td>A faster network. Faster GPUs do not help.</td></tr>
-<tr><td><strong>RAM</strong></td><td>The computer keeps a copy of the grid for output and checkpoints, about 350 bytes per point: 18&nbsp;GB for 53 million points. Today that is the whole grid, also on a computer that computes only a part.</td><td>More RAM. Keeping only each computer&rsquo;s own part is planned for the first version.</td></tr>
+<tr><td><strong>RAM</strong></td><td>The computer keeps a copy of the grid for output and checkpoints, about 350 bytes per point: 18&nbsp;GB for 53 million points. The first computer keeps the whole grid, also when it computes only a part. The second keeps only the buffers of the cable, under 0.5&nbsp;GB in our largest run.</td><td>More RAM in the first computer.</td></tr>
 </tbody>
 </table>
 </div>
@@ -453,7 +453,7 @@
 <!-- /dd:network -->
 
 <p>Covering the horizons themselves at 0.0039&nbsp;M is a question of memory first: one hole at rest needs about 100&nbsp;GB on the cards, and two holes that merge about four times as much.</p>
-<p class="small">All times are calculated by the part of Roemer that plans the cuts; <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/multi_gpu/planned_times.json">its numbers</a> and <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/tools/domain_decomposition_model.py">the program that adds them up</a> are in the repository. On one RTX 4090 they are checked: <a href="#measured">the measured times</a> are 3 to 5&nbsp;% shorter. With several cards nothing is measured yet. For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for the program planned for 0.15; today&rsquo;s takes about half as long again on one card. Assumed: a message takes 0.1&nbsp;ms on a network, the network reaches its full nominal speed, the RX 9070 XT and the H100 gain as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out. Corrected on 23 December 2026: the first version of these tables, online for an evening, gave times that were too long: 1.4 to 2 times on fast connections, and more on slow ones. It also gave too much memory, 35&nbsp;GB instead of 25 for the larger run.</p>
+<p class="small">All times are calculated by the part of Roemer that plans the cuts; <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/multi_gpu/planned_times.json">its numbers</a> and <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/tools/domain_decomposition_model.py">the program that adds them up</a> are in the repository. On one RTX 4090 they are checked: <a href="#measured">the measured times</a> are 3 to 5&nbsp;% shorter. On two computers other runs are <a href="#two-computers">measured</a>, not this one. For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for a run in blocks; a run on one card without blocks takes longer. Assumed: a message takes 0.1&nbsp;ms on a network, the network reaches its full nominal speed, the RX 9070 XT and the H100 gain as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out. Corrected on 23 December 2026: the first version of these tables, online for an evening, gave times that were too long: 1.4 to 2 times on fast connections, and more on slow ones. It also gave too much memory, 35&nbsp;GB instead of 25 for the larger run.</p>
 
 <h2 id="short-run">The shortest run that gives the whole time</h2>
 <p>Nobody needs to compute for days to know how long a run takes. The work per time step is the same until boxes merge, so each phase is measured once and multiplied by its length:</p>
@@ -482,13 +482,13 @@
 </div>
 <!-- /dd:phases_table -->
 <p><strong>The method is tested before it is used.</strong> A run whose whole time is known, 3043&nbsp;s on one RTX 4090, had to be predicted from its short pieces within 10&nbsp;%. It was: the pieces give 2785&nbsp;s, 8.5&nbsp;% less. Part of the difference is output, which the pieces leave out.</p>
-<p>The measurements on several cards are planned for 0.15. Measured times will then stand beside the calculated ones, with the program, so that anyone can repeat them on their own GPUs and network.</p>
+<p>These pieces have not been run on two computers yet. The <a href="#two-computers">runs that have</a> show how good the calculated times are.</p>
 
 <h2 id="measured">Measured so far</h2>
 <h3>Black holes at 0.004&nbsp;M on one RTX 4090</h3>
 <p>23 December 2026, with the method of short pieces. &ldquo;Blocks&rdquo; is the program for domain decomposition, here with one card.</p>
 <div class="table-responsive"><table>
-<thead><tr><th>Run</th><th>Today&rsquo;s program</th><th>Blocks</th></tr></thead>
+<thead><tr><th>Run</th><th>Without blocks (before 0.14)</th><th>Blocks</th></tr></thead>
 <tbody>
 <tr><td>Smaller run, holes apart, per&nbsp;M</td><td>39.9&nbsp;s</td><td><strong>25.3&nbsp;s</strong></td></tr>
 <tr><td>Smaller run, all levels merged, per&nbsp;M</td><td>145&nbsp;s</td><td><strong>106&nbsp;s</strong></td></tr>
@@ -498,18 +498,36 @@
 <tr><td>Larger run, all levels merged</td><td>does not fit</td><td>does not fit: needs 25.4&nbsp;GB, and 24.5 were free</td></tr>
 </tbody></table></div>
 <p>Wherever both programs ran, their results are identical in every bit. The times are for the evolution alone, without output and checkpoints.</p>
+<h3 id="two-computers">Two computers over a cable</h3>
+<p>An RTX 4090 in the first computer and a Radeon RX 9070 XT in the second, 23 and 24 December 2026.</p>
+<ul>
+<li><strong>Same results.</strong> A black-hole binary&rsquo;s boxes at a finest spacing of M/32, with a merge of boxes on the way: five runs on both cards, and 0 bytes of 1.18&nbsp;GB differ from the RTX 4090 alone. Also equal: a run in which the cards moved boxes themselves, and a plain grid of 289&sup3; points.</li>
+<li><strong>The cable pulled out by hand.</strong> Both computers ended their runs, after 10.0 and 9.7&nbsp;s, and each said what it was waiting for. The run went on from its checkpoint on the RTX 4090 alone and gave the values of the run that was not interrupted.</li>
+<li><strong>Too large for one.</strong> 62.3 million points ran on both for three coarse steps, 32.1&nbsp;s each. On the RTX 4090 alone the program refuses them: 78.5&nbsp;GB needed, 24.5 free.</li>
+</ul>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Run</th><th>RTX 4090 alone</th><th>Both cards</th><th>How many times as fast</th></tr></thead>
+<tbody>
+<tr><td>Plain grid, 97&sup3;, 40 steps</td><td>2.8&nbsp;s</td><td>3.5&nbsp;s</td><td>0.8</td></tr>
+<tr><td>Plain grid, 193&sup3;, 40 steps</td><td>27.1&nbsp;s</td><td>15.2&nbsp;s</td><td>about 1.5 (see below)</td></tr>
+<tr><td>Plain grid, 289&sup3;, 40 steps, in blocks</td><td>62.7&nbsp;s</td><td>39.7&nbsp;s</td><td>1.6</td></tr>
+<tr><td>Binary&rsquo;s boxes, M/32, 10 coarse steps</td><td>29.1&nbsp;s</td><td>18.5&nbsp;s</td><td>1.6</td></tr>
+</tbody></table></div>
+<p>At 193&sup3; the two times give 1.8, but the RTX 4090 alone was slowed by other work: on an idle computer, in blocks, its step takes 0.56&nbsp;s instead of 0.68, and that gives 1.5.</p>
+<p>The last three rows count the time steps. Whole runs of the five compared above, start and output included, took 49 to 57&nbsp;s on both cards and 56&nbsp;s on one: so short a run gains little or nothing.</p>
+<p><strong>These times are rough,</strong> because the first computer&rsquo;s processor was busy with other work. The cable carried 0.24 to 0.33&nbsp;GB/s. The program predicts the time of a step before it starts: for the large grids and for the 62.3 million points it was 3 to 4&nbsp;% too short, for the small grid 26&nbsp;%. The numbers are in the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_multi_gpu.md">plan and its log</a> (sections 4k and 4u).</p>
 <h3>Earlier tests</h3>
 <p>With the development version on one RTX 4090, 22 December 2026:</p>
 <ul>
 <li><strong>Same results.</strong> A grid cut into 1 to 64 blocks on one card: no value differs from the uncut grid&rsquo;s.</li>
 <li><strong>Small blocks are slower.</strong> A plain grid of 97&sup3; points needs 12.3&nbsp;ns per point and stage uncut, and 16.3&nbsp;ns in blocks of about 48&sup3;: 32&nbsp;% more, where the aim was at most 5&nbsp;%. That is why blocks are chosen as large as possible.</li>
 </ul>
-<p>Several GPUs have so far only been emulated in tests. Nothing has been measured on two real cards. Computing while the borders travel is built and tested that way; the way over a network is being built.</p>
+<p><strong>Not run on real cards:</strong> several cards in one computer, and stars, boson and Proca stars, light and cosmology on several cards. In tests with emulated cards no value differs.</p>
 
 <h2 id="status">Status</h2>
-<p>In progress, for 0.15, with black holes first: see <a href="#physics">which physics it covers</a>.</p>
-<p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. The first version is developed and tested on two computers, one with an NVIDIA and one with an AMD card.</p>
-<p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. <a href="../roadmap.html#scale-m1">The cost of the network is measured</a> for 0.15. The internet is too slow.</p>
+<p>In release 0.15, for black holes on two computers: see <a href="#physics">which physics it covers</a>. How to use it: <a href="../docs/gpu.html#several-cards-and-two-computers">the guide</a>.</p>
+<p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. Tested on real cards: two computers, one with an NVIDIA and one with an AMD card. The connection is not encrypted: use a direct cable or a network you trust.</p>
+<p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. The internet is too slow.</p>
 <p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>
 		</div>
 	</div>
