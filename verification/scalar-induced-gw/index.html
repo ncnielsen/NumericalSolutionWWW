@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Scalar-induced gravitational waves, overview — Numerical Solution</title>
-	<meta name="description" content="The gravitational waves that density waves of the early universe induce, in full general relativity, compared with a published calculation. In progress: one of two comparisons missed; two new runs met a criterion set after the miss.">
+	<meta name="description" content="The gravitational waves that density waves of the early universe induce, in full general relativity, compared with a published calculation. For strong density waves the comparison fails.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
@@ -34,7 +34,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalar-induced gravitational waves reproduction</div>
 		<h1>Gravitational waves from the waves of the early universe</h1>
-		<p class="lead">Strong density waves in the early universe shake spacetime and make gravitational waves. Does <a href="../../software.html">Roemer</a> find the same ones as the first published calculation in full general relativity? <strong>In progress.</strong> One of two comparisons missed its criterion. Two new runs then met a new one, set before they ran, but with the first results known. The frontier reproduction of release 0.11; last updated 24 December 2026.</p>
+		<p class="lead">Strong density waves in the early universe shake spacetime and make gravitational waves. Does <a href="../../software.html">Roemer</a> find the same ones as the first published calculation in full general relativity? <strong>For weak waves nearly, for strong waves not.</strong> The comparison fails: at the largest strength our waves are 24&nbsp;% too weak at the peak. The frontier reproduction of release 0.11; last updated 25 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Scalar-induced gravitational waves reproduction">
@@ -46,12 +46,13 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#visualisation">The visualisation</a></li><li><a href="#question">The question</a></li><li><a href="#setup">The calculation</a></li><li><a href="#results">The first comparison: one missed</a></li><li><a href="#new">The new criterion: met, still in progress</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#visualisation">The visualisation</a></li><li><a href="#question">The question</a></li><li><a href="#setup">The calculation</a></li><li><a href="#results">The first comparison: one missed</a></li><li><a href="#new">The new criterion: met</a></li><li><a href="#blind">The run that decided: failed</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <div class="callout">
-<p><strong>One of the two comparisons with the paper missed.</strong> For the stronger waves the peak of our spectrum lies 10.1&nbsp;% below the paper&rsquo;s curve on the same grid, where 7.5&nbsp;% was allowed. For the
+<p><strong>The run that decided has failed.</strong> At the strength A<sub>&zeta;</sub> = 0.01 the peak of our spectrum is 24&nbsp;% and its total 20&nbsp;% too low, where 7.5 and 7&nbsp;% were allowed. At 0.004 the peak is 5.7&nbsp;% low, which is inside (<a href="#blind">details</a>).</p>
+<p><strong>Before that, one of the first two comparisons with the paper missed.</strong> For the stronger waves the peak of our spectrum lies 10.1&nbsp;% below the paper&rsquo;s curve on the same grid, where 7.5&nbsp;% was allowed. For the
 weaker waves it lies 9.9&nbsp;% below, where 10.1&nbsp;% was allowed.</p>
-<p><strong>Two new runs met a new criterion, but the comparison is still in progress.</strong> The new criterion is the paper&rsquo;s finest curves: they lie 2.0&nbsp;% below (10.1&nbsp;% allowed) and 4.6&nbsp;% below (7.5&nbsp;% allowed). It was fixed before these runs, but with the first results known. By the old
+<p><strong>Two new runs then met a new criterion.</strong> The new criterion is the paper&rsquo;s finest curves: they lie 2.0&nbsp;% below (10.1&nbsp;% allowed) and 4.6&nbsp;% below (7.5&nbsp;% allowed). It was fixed before these runs, but with the first results known. By the old
 criterion the new runs would have missed too, so the miss stays on record.</p>
 </div>
 
@@ -91,8 +92,8 @@ spread between its coarsest and its finest grid.</p>
 <p>The peak lies at 1.15 k<sub>&#8902;</sub>, as in the paper, for both strengths. The two right-hand columns, against the paper&rsquo;s finest grid, were not the criterion. The paper&rsquo;s random field is not published, so part
 of any difference is chance.</p>
 
-<h2 id="new">The new criterion: met, still in progress</h2>
-<p><strong>In progress again since 24 December 2026.</strong> Both new runs meet the criterion, and this page called that passed. But after a miss against the paper&rsquo;s curves for the same grid, the criterion was changed to its finest curves, with the first results known. A run at a strength of the density waves that nobody here has computed will decide, its method and criteria fixed beforehand; no date is set.</p>
+<h2 id="new">The new criterion: met</h2>
+<p>Both new runs meet the criterion. But it was changed after a miss, from the paper&rsquo;s curves for the same grid to its finest curves, with the first results known. So these runs do not count as a pass, and <a href="#blind">a run at new strengths</a> had to decide.</p>
 <p><strong>Why it was changed.</strong> For the weak waves there is an independent check, second-order theory. It indicates that the paper&rsquo;s curves for 256 points carry an error of the grid, which our corrected method no longer shares (<a href="#learned">more below</a>). Such a
 curve is a poor yardstick; the paper&rsquo;s finest curves are the best published ones.</p>
 <p><strong>What was fixed, after the miss and before the new runs:</strong></p>
@@ -110,6 +111,27 @@ curve is a poor yardstick; the paper&rsquo;s finest curves are the best publishe
 </tbody></table></div>
 <p>The peak again lies at 1.15 k<sub>&#8902;</sub>. <strong>All four runs lie below the finest curves.</strong> Whether that is chance, our grid or a small bias is open. The runs were made on 20 December 2026 with a development build, not with the released program.</p>
 
+<h2 id="blind">The run that decided: failed</h2>
+<p><strong>Judged on 25 December 2026.</strong> Two strengths of the density waves that nobody here had computed, with the criteria fixed before the runs. Each number is a fraction of what second-order theory, good for weak waves, gives. A lower fraction means that strong waves make weaker gravitational waves than the simple theory says.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Strength A<sub>&zeta;</sub></th><th>Quantity</th><th>Ours, N&nbsp;=&nbsp;256</th><th>Paper</th><th>Difference</th><th>Allowed</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>0.01</td><td>peak</td><td>0.411</td><td>0.54</td><td>&minus;24&nbsp;%</td><td>7.5&nbsp;%</td><td><span class="v-bad">missed</span></td></tr>
+<tr><td>0.01</td><td>total strength</td><td>0.669</td><td>0.84</td><td>&minus;20&nbsp;%</td><td>7&nbsp;%</td><td><span class="v-bad">missed</span></td></tr>
+<tr><td>0.004</td><td>peak</td><td>0.625</td><td>0.662</td><td>&minus;5.7&nbsp;%</td><td>7.5&nbsp;%</td><td>met</td></tr>
+</tbody></table></div>
+<p><strong>The gap grows steadily with the strength.</strong> Two more runs were made to see how, without a criterion:</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Strength A<sub>&zeta;</sub></th><th>Peak, against the paper&rsquo;s figure</th><th>Total strength</th></tr></thead>
+<tbody>
+<tr><td>0.001</td><td>&minus;3.8&nbsp;%</td><td>&minus;5.5&nbsp;%</td></tr>
+<tr><td>0.002</td><td>&minus;3.4&nbsp;%</td><td>&minus;7.6&nbsp;%</td></tr>
+<tr><td>0.004</td><td>&minus;5.7&nbsp;%</td><td>&minus;11.5&nbsp;%</td></tr>
+<tr><td>0.01</td><td>&minus;24.3&nbsp;%</td><td>&minus;20.1&nbsp;%</td></tr>
+</tbody></table></div>
+<p class="small">The criteria used the paper&rsquo;s values rounded to two digits; this table uses its figure as read, hence small differences at 0.01.</p>
+<p><strong>The cause is not known yet.</strong> The first suspect is our grid. The paper used up to 1024 points a side for its strong waves, and its own strongest run did not reach the end on 256. A run on 192 points shows how our numbers change with the grid, and that is being worked out now. The <a href="https://github.com/ncnielsen/roemer/commit/856f882c">verdict</a> stays, whatever it shows.</p>
+
 <h2 id="learned">What we learned, and how the software changed</h2>
 <p><strong>The first runs agreed better, for the wrong reason.</strong> On 19 December the peaks were 2.863 and 2.471, within 0.33&nbsp;% and 0.75&nbsp;% of the paper&rsquo;s curves for the same grid, and both passed.</p>
 <p>Then a test with a known answer, a single weak density wave, showed that one part of the method was less accurate than it should be: the error fell at second order instead of fourth. (At second order, half the
@@ -121,7 +143,7 @@ field, gives 2.613. Our peak was 9.6&nbsp;% above that before the correction and
 
 <h2 id="pending">What is still to come</h2>
 <ul>
-<li><strong>The run that decides.</strong> A run at a strength of the density waves that nobody here has computed will decide, its method and criteria fixed beforehand; no date is set.</li>
+<li><strong>What our grid does to strong waves.</strong> A run on 192 points is finished; the simple theory for the same grid is being computed. Together they show whether the grid can explain the gap.</li>
 <li><strong>A finer grid.</strong> We have not computed one ourselves. It could show whether the small difference that remains is our grid&rsquo;s doing.</li>
 </ul>
 

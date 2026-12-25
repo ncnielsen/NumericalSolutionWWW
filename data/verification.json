@@ -1094,19 +1094,18 @@
     },
     {
      "since": "0.11",
-     "title": "Gravitational waves from density waves",
+     "title": "Gravitational waves from density waves: failed",
      "piece": "cosmology",
      "kind": "paper",
-     "result": "The peak of the spectrum on a grid of 256&sup3; points, against the paper&rsquo;s finest curves. Weak waves (A = 10<sup>&minus;6</sup>): 2.539, 2.0% low. Stronger waves (A = 10<sup>&minus;3</sup>): 2.209, 4.6% low. <strong>Both meet the new criterion; the comparison is in progress</strong>, because after a miss against the paper&rsquo;s curves for the same grid, the criterion was changed to its finest curves, with the first results known. A run at a strength of the density waves that nobody here has computed will decide, its method and criteria fixed beforehand; no date is set. The history: on 19 December 2026 both runs passed against the paper&rsquo;s curves for the same grid (within 0.33% and 0.75%). Then an error in our code was corrected. That moved the weak waves nearer to second-order theory, and both nearer to the paper&rsquo;s finest curves, but away from its curves for the same grid: 9.9% low (10.1% allowed) and 10.1% low (7.5% allowed, missed). The new criterion keeps the tolerances and was set before two new runs with another random field. By the old one these would have missed as well (11.0% and 11.3% low). All four runs lie below the finest curves; whether that is chance, our grid or a small bias is open. Made with a development build. See <a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>.",
-     "expected": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>, 1024 points a side: 2.591 within 10.1%, and 2.316 within 7.5%. First criterion, 256 points a side: 2.853 within 10.1%, and 2.490 within 7.5%",
-     "verdict": "not judged",
-     "mark": "within 10.1&nbsp;% and 7.5&nbsp;%; against the paper&rsquo;s finest curves after a first miss against its curves for the same grid",
+     "result": "<strong>Fails for strong density waves.</strong> The run that decided was made at strengths nobody here had computed, by criteria set before it (25 December 2026). At A = 0.01 the peak of the spectrum is 0.411 of the value of the simple (second-order) theory, where the paper has 0.54: 24% low. The total strength is 0.669 against 0.84: 20% low. At A = 0.004 the peak is 0.625 against 0.662, 5.7% low: met. The gap grows steadily with the strength of the waves. Whether our grid of 256&sup3; points explains it is being worked out. <strong>Weaker waves agree better:</strong> two earlier runs lie 2.0% (A = 10<sup>&minus;6</sup>) and 4.6% (A = 10<sup>&minus;3</sup>) below the paper&rsquo;s finest curves. They met a criterion that was changed after a miss against the paper&rsquo;s curves for the same grid (9.9% low with 10.1% allowed, and 10.1% low with 7.5% allowed), so they do not count as a pass. Made with a development build. See <a href=\"verification/scalar-induced-gw/index.html#blind\">Scalar-induced waves</a>.",
+     "expected": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>, Fig. 4: at A = 0.01 peak 0.54 within 7.5% and total 0.84 within 7%; at A = 0.004 peak 0.662 within 7.5%",
+     "verdict": "fail",
+     "mark": "within 7.5&nbsp;% (peak) and 7&nbsp;% (total), the paper&rsquo;s own change between its coarsest and its finest grid",
      "paper": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-     "quantity": "Peak of the wave spectrum, weak and stronger waves",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/1f52c8e\"><code>1f52c8e</code></a>, 19 Dec 2026; the new one <a href=\"https://github.com/ncnielsen/roemer/commit/d262e2e\"><code>d262e2e</code></a>, 20 Dec 2026",
-     "judged": "criteria changed after a first miss, before the runs judged",
-     "judged_note": "set before the new runs, with the first results known",
-     "outcome": "&minus;2.0&nbsp;% and &minus;4.6&nbsp;%: new criterion met. First criterion: &minus;9.9&nbsp;% met, &minus;10.1&nbsp;% missed",
+     "quantity": "Peak and total strength of the wave spectrum, against second-order theory",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f89d4cc1\"><code>f89d4cc1</code></a>, 24 Dec 2026",
+     "judged": "criteria set before the result was known",
+     "outcome": "A = 0.01: &minus;24&nbsp;% and &minus;20&nbsp;%, missed; A = 0.004: &minus;5.7&nbsp;%, met",
      "no": 3,
      "also": [
       2
@@ -1554,7 +1553,7 @@
    "piece": "Cosmology",
    "page": "verification/cosmology.html",
    "papers": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-   "comment": "The comparison with the paper is in progress: two runs met a new criterion, but it was set after a first miss, with the first results known. The exact solutions and the GPU runs pass."
+   "comment": "The comparison with the paper fails for strong density waves: at A = 0.01 the peak is 24&nbsp;% low, where 7.5&nbsp;% is allowed. Weaker waves agree better. The exact solutions and the GPU runs pass."
   },
   {
    "key": "psi4",
