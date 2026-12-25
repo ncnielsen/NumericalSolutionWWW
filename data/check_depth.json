@@ -1780,5 +1780,313 @@
     "docs/guide/src/null-infinity.md"
    ]
   ]
+ },
+ "waves-17": {
+  "equations": [
+   [
+    "Mω = 0.3737 − 0.0890i",
+    "The first number is the frequency, the second the damping, for the slowest-fading tone of a hole of mass M without spin."
+   ]
+  ],
+  "setup": [
+   [
+    "Holes",
+    "two of mass 0.5 at rest, 2M apart",
+    "They fall straight into each other. The final hole does not spin."
+   ],
+   [
+    "Spheres",
+    "r = 20, 25 and 30M",
+    "Where the waves are recorded, every 0.25M in time."
+   ],
+   [
+    "Outer edge of the grid",
+    "72M",
+    "Nothing reflected there reaches r = 30M before t = 114M; the run ends at 100M."
+   ],
+   [
+    "Stretch of time read",
+    "20M to 50M after the peak",
+    "Late enough for the fainter tones to have faded."
+   ]
+  ],
+  "how": "One fading wave is fitted to the recorded one: its frequency, its damping and two amplitudes are free. The search covers frequencies from 0.2 to 0.6 and does not start from the expected value.",
+  "story": [
+   "The run was made for the radiated energy. Nobody had read its ringing, so the criteria could still be set without knowing the answer. The published value was worked out a second time by a separate program, which gives 0.373672 − 0.088962i.",
+   "A related check of an orbiting pair is of another kind: that hole spins, and the wave has another shape."
+  ],
+  "limits": "The run is from an older development version, so the check speaks for the code of that day. It says nothing about the radiated energy, which is too high in a sister check that fails.",
+  "sources": [
+   [
+    "The criteria, committed before the record was opened",
+    "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/results/check1/verdict.txt"
+   ],
+   [
+    "The run file",
+    "benchmarks/runs/black_holes/head_on_waves_far.toml"
+   ]
+  ]
+ },
+ "stars-29": {
+  "equations": [],
+  "setup": [
+   [
+    "Matter",
+    "MPA1, H4, ENG and MS1",
+    "Four published laws for the pressure, each in pieces joined together. H4 and MS1 make stars 2 to 3 km larger."
+   ],
+   [
+    "Greatest mass",
+    "the heaviest star that can exist",
+    "Heavier ones collapse to a black hole."
+   ],
+   [
+    "Radius",
+    "at 1.4 solar masses",
+    "The usual mass for comparing radii."
+   ]
+  ],
+  "how": "Stars are computed one after another with rising density at the centre. The heaviest is searched for, and then the one of 1.4 solar masses.",
+  "story": [
+   "Two other laws, SLy and AP4, were known to agree. For these four no mass or radius had been computed with Roemer before the criteria were set."
+  ],
+  "limits": "These are stars at rest, one at a time. The check says nothing about how such matter moves in a merger.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/results/check2/verdict.txt"
+   ],
+   [
+    "The numbers",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/results/check2/laws.csv"
+   ]
+  ]
+ },
+ "benchmarks-16": {
+  "equations": [],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 150 each way",
+    "ρ = 1, 2 and 3."
+   ],
+   [
+    "A",
+    "0.01 and 0.1",
+    "A ripple of one per cent and one of ten per cent."
+   ],
+   [
+    "Equations",
+    "Z4c, harmonic slicing, no shift",
+    "The coordinates for which the wave is an exact solution."
+   ],
+   [
+    "Dissipation, damping",
+    "1 and κ₁ = 1",
+    "The values our guide recommends for gauge waves."
+   ]
+  ],
+  "how": "At T = 100 the metric is compared with the exact one at every point. The root mean square of the difference is divided by the height of the wave.",
+  "story": [
+   "For the weak wave all parts of the metric agree, and the error falls 16-fold for half the spacing. So the parts of the equations that only a diagonal wave uses are right.",
+   "For the strong wave the error is 141 % of the wave on 50 points, 14 % on 100 and 2.8 % on 150. Along an axis it is 8.4, 0.62 and 0.13 %. The diagonal wave is 1.4 times shorter, and a false growing solution may then grow faster. That is a likely explanation, not a proven one."
+  ],
+  "limits": "The finest grid was 150 points; the paper asks for 200, which would have taken more than twice as long. At order 4 the error there would be about 0.9 %, but that was not computed.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check3/verdict.txt"
+   ]
+  ]
+ },
+ "stars-30": {
+  "equations": [],
+  "setup": [
+   [
+    "Field",
+    "B₀ = 11.39 and 5.7",
+    "At the horizon the field holds 25 and 6 times the energy of the gas."
+   ],
+   [
+    "Spacing",
+    "0.11M, and 0.073M for the strong field",
+    "The same as in the paper."
+   ],
+   [
+    "Gas",
+    "Γ = 4/3, falling faster than sound inside 8M",
+    "The flow is known exactly."
+   ],
+   [
+    "Where the error is taken",
+    "outside r = 2M, at t = 100M",
+    "The horizon is at 2M."
+   ],
+   [
+    "Method",
+    "MC reconstruction, HLLE fluxes",
+    "MC smears less than the method of the paper."
+   ]
+  ],
+  "how": "The density is compared with the exact flow at every point outside the hole. The largest relative difference counts.",
+  "story": [
+   "No flow with a field had been run with Roemer before the criteria were set. The danger was that the program fails to find the gas’s pressure where the field is so strong. In the coarser run with the strong field 67 cells were reset, all inside the horizon; in the others none.",
+   "Three things differ from the paper and could help us: our box is smaller, so the exact flow at its edge is nearer; the gas is held at a thin remnant inside 1.5M instead of 1M; and our reconstruction smears less.",
+   "Without a field our error is 0.29 %, and the paper has 0.0097 %. Why is not known. This run was reported and not judged, because the flow without a field is a check of its own."
+  ],
+  "limits": "The hole and the flow stand still, and the field is smooth. The check does not cover discs, jets or a star’s field.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check4/verdict.txt"
+   ]
+  ]
+ },
+ "harmonic-7": {
+  "equations": [],
+  "setup": [
+   [
+    "Points",
+    "50, 100 and 200",
+    "ρ = 1, 2 and 4."
+   ],
+   [
+    "A",
+    "0.01 and 0.1",
+    "A ripple of one per cent and one of ten per cent."
+   ],
+   [
+    "Dissipation, constraint damping",
+    "0.1 and γ₀ = 1",
+    "The values our guide recommends."
+   ],
+   [
+    "Order of the method",
+    "4; the paper’s is 2",
+    "At the same spacing ours should therefore err less."
+   ]
+  ],
+  "how": "Every ten crossings the largest error of the metric along the box is compared with the paper’s curve at that time. The curves were read from the drawing files of the paper.",
+  "story": [
+   "Before this check only two crossings had been computed. The paper says that programs which do not write the equations in a special form (conservative) excite a false solution that grows with time. Ours does not use that form.",
+   "For the weak wave nothing of the kind is seen in 1000 crossings. A strong wave that is only out of step errs by 0.2 at most. Ours errs by 3.25 on the coarsest grid, so something grows. That it is the paper’s false solution is likely, not shown."
+  ],
+  "limits": "One dimension only, and no black hole. The check does not tell whether the growth matters in a run with holes.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/results/check8/verdict.txt"
+   ],
+   [
+    "The published curves as read",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/reference/babiuc_fig7.csv"
+   ]
+  ]
+ },
+ "beyond-gr-6": {
+  "equations": [
+   [
+    "□φ = −λ𝒢",
+    "The curvature 𝒢 of the hole feeds the field φ; λ says how strongly."
+   ]
+  ],
+  "setup": [
+   [
+    "Spin",
+    "0.5 and 0",
+    "As a fraction of the greatest possible spin."
+   ],
+   [
+    "Finest spacing",
+    "0.1M and 0.067M",
+    "The finer one at spin 0.5 only."
+   ],
+   [
+    "Coupling",
+    "λ = 0.001 M²",
+    "So weak that the field does not change the hole, and the exact value holds."
+   ],
+   [
+    "Inside of the hole",
+    "cut out at 1.05M at spin 0.5",
+    "The horizon is at 1.87M there."
+   ]
+  ],
+  "how": "The field is averaged over the hole’s horizon during the run. Its exact course without spin comes from a separate small program in one dimension; it shows that settling accounts for 0.05 % at 100M.",
+  "story": [
+   "At spin 0.7 we knew our value to be 0.8 to 0.9 % low, so that spin was not used, and a failure was thought more likely than a pass. For spin 0.5 and 0 no value had been computed.",
+   "It failed in another way than expected. At spin 0.7 two spacings had given nearly the same deficit. Here the finer grid removes it."
+  ],
+  "limits": "Two spacings with opposite signs show no order. A third one at spin 0.5 and a second one without spin are planned. The check is for a weak coupling only.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/results/check9/verdict.txt"
+   ],
+   [
+    "A run file",
+    "https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/runs/sgb_weak_a05_h010.toml"
+   ]
+  ]
+ },
+ "waves-18": {
+  "equations": [],
+  "setup": [
+   [
+    "A",
+    "0.01 and 0.1",
+    "How deformed the hole is at the start."
+   ],
+   [
+    "Angular grid",
+    "up to l = 8, 10, 12, 14 and 16",
+    "How fine a pattern over the sphere can be carried."
+   ],
+   [
+    "Largest news",
+    "0.032 and 0.32",
+    "The rate of change of the wave at infinity. The strong case is several times the strongest in the paper."
+   ]
+  ],
+  "how": "The exact solution gives the data on a sphere at every moment. The program carries them to infinity, and the largest difference from the exact news and strain is divided by the largest value.",
+  "story": [
+   "While preparing this check we found a misprint in a paper: an equation for this solution lacks a factor of 1/12. With the printed form Einstein’s equations are not met; with the factor they are. The check uses the right form.",
+   "We expected an error that stops falling somewhere, and exempted everything below 10⁻⁹. It stops a little higher, between 1 and 6×10⁻⁹. So the check failed by a small margin, and the verdict stays."
+  ],
+  "limits": "What sets that floor is not known. One part of the metric, called J, is zero in this solution, though it carries the waves of a real merger near the sphere; the check says nothing about it.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check10/verdict.txt"
+   ]
+  ]
  }
 }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>A gauge wave along the diagonal — Verification — Numerical Solution</title>
+	<meta name="description" content="A gauge wave along the diagonal: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-spacetime.html">Spacetime: Z4c and CCZ4</a><a href="area-spacetime-exact.html">Exact solutions</a><span aria-current="page">A gauge wave along the diagonal</span></nav><h1>A gauge wave along the diagonal</h1><p class="verdict"><span class="pill fail">Failed</span><span>Exact solutions, on the main branch, for 0.16</span></p><h2>The problem</h2><p class="tell">Flat, empty space can look like a strong wave when it is described with moving coordinates. The right answer is then known exactly. Here the wave runs along the diagonal of the grid. That uses parts of the equations that do nothing when it runs along an axis, and which every pair of black holes needs.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>A</dt><dd>The amplitude, the height of the wave. A = 0.01 is a ripple of one per cent, A = 0.1 a strong one.</dd></div><div><dt>ρ</dt><dd>How fine the grid is: 50ρ points along the box. ρ = 1, 2 and 4 are 50, 100 and 200 points. Three numbers in a row belong to these three grids, two numbers to ρ = 2 and 4.</dd></div><div><dt>T</dt><dd>Time in crossing times: how often light could have crossed the box.</dd></div><div><dt>Order (of convergence)</dt><dd>How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Points</th><td>50, 100 and 150 each way</td><td>ρ = 1, 2 and 3.</td></tr><tr><th scope="row">A</th><td>0.01 and 0.1</td><td>A ripple of one per cent and one of ten per cent.</td></tr><tr><th scope="row">Equations</th><td>Z4c, harmonic slicing, no shift</td><td>The coordinates for which the wave is an exact solution.</td></tr><tr><th scope="row">Dissipation, damping</th><td>1 and κ₁ = 1</td><td>The values our guide recommends for gauge waves.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">At T = 100 the metric is compared with the exact one at every point. The root mean square of the difference is divided by the height of the wave.</p><h2>What it had to meet</h2><p class="tell">All runs must reach T = 100. The error must shrink at order 3.5 to 4.5, and on the finest grid be at most 1 % of the wave. That last limit is our own; no paper gives one.</p><ul class="marks"><li class="met">All six runs reach T = 100<span class="got">Roemer: all six</span></li><li class="met">Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.01<span class="got">Roemer: 4.01</span></li><li class="met">Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.01<span class="got">Roemer: at most 0.019&nbsp;%</span></li><li class="met">Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.1<span class="got">Roemer: 3.97</span></li><li class="missed">Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.1<span class="got">Roemer: 2.8&nbsp;%</span></li></ul><p class="small"> <a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria as they were committed</a></p><h2>Why it failed</h2><p class="tell">Failed for the strong wave: 2.8 % on the finest grid. The error shrinks as it should, so the equations are most likely programmed correctly. The likely cause is a known one: with this choice of coordinates a false growing solution exists besides the wave.</p><h2>The full story</h2><p class="tell">For the weak wave all parts of the metric agree, and the error falls 16-fold for half the spacing. So the parts of the equations that only a diagonal wave uses are right.</p><p class="tell">For the strong wave the error is 141 % of the wave on 50 points, 14 % on 100 and 2.8 % on 150. Along an axis it is 8.4, 0.62 and 0.13 %. The diagonal wave is 1.4 times shorter, and a false growing solution may then grow faster. That is a likely explanation, not a proven one.</p><h2>What this does not show</h2><p class="tell">The finest grid was 150 points; the paper asks for 200, which would have taken more than twice as long. At order 4 the error there would be about 0.9 %, but that was not computed.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>The weak wave (A = 0.01) passes: order 4.01, and an error of at most 0.02&nbsp;% of the wave after 100 crossings on the finest grid. <strong>The strong wave (A = 0.1) misses:</strong> its error is 2.8&nbsp;%, where 1&nbsp;% is allowed. It does shrink at order 3.97. The same strong wave along an axis has an error of 0.13&nbsp;%.</p></section><section><h3>Expected</h3><p>The exact solution, turned by 45 degrees as in <a href="https://arxiv.org/abs/0709.3559">Babiuc et al. 2008</a></p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check3/verdict.txt">The result</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><a class="next" href="check-benchmarks-8.html"><small>Next check →</small>Gowdy, collapsing</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

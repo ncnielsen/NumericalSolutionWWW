@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>The ringing after a head-on collision — Verification — Numerical Solution</title>
+	<meta name="description" content="The ringing after a head-on collision: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-psi4.html">Gravitational waves (Ψ4)</a><a href="area-psi4-paper.html">Published results</a><span aria-current="page">The ringing after a head-on collision</span></nav><h1>The ringing after a head-on collision</h1><p class="verdict"><span class="pill done">Passed</span><span>Published results, on the main branch, for 0.16</span></p><p class="lead">Frequency within 0.42&nbsp;% (2&nbsp;% allowed), damping within 5.3&nbsp;% (7&nbsp;% allowed)</p><h2>The problem</h2><p class="tell">When two black holes have merged, the new hole shakes for a moment and sends out waves that fade, like a struck bell. Pitch and fading depend only on the hole’s mass and spin, and theory gives them exactly. So the wave of a computed collision must have this pitch.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Ψ₄</dt><dd>The part of the curvature that describes outgoing gravitational waves. The simulation records it on spheres around the source.</dd></div><div><dt>r</dt><dd>The radius of the sphere on which the waves are recorded.</dd></div><div><dt>M</dt><dd>The total mass, used as the unit of length and time as well. For one solar mass M is 1.48 km or 0.0049 ms.</dd></div></dl><h2>In formulas</h2><dl class="formulas"><div><dt>Mω = 0.3737 − 0.0890i</dt><dd>The first number is the frequency, the second the damping, for the slowest-fading tone of a hole of mass M without spin.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Holes</th><td>two of mass 0.5 at rest, 2M apart</td><td>They fall straight into each other. The final hole does not spin.</td></tr><tr><th scope="row">Spheres</th><td>r = 20, 25 and 30M</td><td>Where the waves are recorded, every 0.25M in time.</td></tr><tr><th scope="row">Outer edge of the grid</th><td>72M</td><td>Nothing reflected there reaches r = 30M before t = 114M; the run ends at 100M.</td></tr><tr><th scope="row">Stretch of time read</th><td>20M to 50M after the peak</td><td>Late enough for the fainter tones to have faded.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">One fading wave is fitted to the recorded one: its frequency, its damping and two amplitudes are free. The search covers frequencies from 0.2 to 0.6 and does not start from the expected value.</p><h2>What it had to meet</h2><p class="tell">On three spheres the pitch must be within 2 % and the fading within 7 % of the published values. The limits come from a trial on invented data: a hole has fainter, faster-fading tones besides the main one, and they disturb the reading by up to 2.1 and 6.4 %.</p><ul class="marks"><li class="met">Frequency within 2&nbsp;% of 0.3737/M at r = 20, 25 and 30M<span class="got">Roemer: &minus;0.42, &minus;0.31 and &minus;0.39&nbsp;%</span></li><li class="met">Damping within 7&nbsp;% of 0.0890/M at the same radii<span class="got">Roemer: &minus;4.9, +3.2 and &minus;5.3&nbsp;%</span></li></ul><p class="small"> <a href="https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md">The criteria as they were committed</a></p><h2>Why it passed</h2><p class="tell">Passed: on all three spheres the pitch is within half a per cent and the fading within 5.4 %. The closer spheres, 10 and 15M, were reported and not judged; they give similar values.</p><h2>The full story</h2><p class="tell">The run was made for the radiated energy. Nobody had read its ringing, so the criteria could still be set without knowing the answer. The published value was worked out a second time by a separate program, which gives 0.373672 − 0.088962i.</p><p class="tell">A related check of an orbiting pair is of another kind: that hole spins, and the wave has another shape.</p><h2>What this does not show</h2><p class="tell">The run is from an older development version, so the check speaks for the code of that day. It says nothing about the radiated energy, which is too high in a sister check that fails.</p><dl class="facts"><div><dt>Compared</dt><dd>Frequency and damping of the ringing after a head-on collision</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/0905.2975">Berti, Cardoso &amp; Starinets 2009</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/ac928132"><code>ac928132</code></a>, 24 Dec 2026, before the record was read</dd></div><div><dt>How judged</dt><dd>Criteria set before the result was known</dd></div></dl><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>Two holes of half the mass each fall together and the new one rings like a struck bell. On spheres at r = 20, 25 and 30M the frequency is 0.42, 0.31 and 0.39&nbsp;% low, and the damping is off by &minus;4.9, +3.2 and &minus;5.3&nbsp;%. The run is of 13 December 2026, made with an older version; its ringing was read for this check, on 24 December.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/0905.2975">Berti, Cardoso &amp; Starinets 2009</a>: M&omega; = 0.3737 &minus; 0.0890i for a hole without spin</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/ac928132/verification/new-checks-0.16/PLAN.md">The criteria, committed before the record was opened</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/7dfc3912/verification/new-checks-0.16/results/check1/verdict.txt">The result</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/benchmarks/runs/black_holes/head_on_waves_far.toml">The run file</a></li></ul><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-waves-2.html"><small>← Previous check</small>Waveforms extrapolated to infinity</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

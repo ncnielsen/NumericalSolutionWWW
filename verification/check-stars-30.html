@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Magnetised gas falling into a black hole — Verification — Numerical Solution</title>
+	<meta name="description" content="Magnetised gas falling into a black hole: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-magnetic.html">Magnetic fields, nuclear tables and neutrinos</a><a href="area-magnetic-paper.html">Published results</a><span aria-current="page">Magnetised gas falling into a black hole</span></nav><h1>Magnetised gas falling into a black hole</h1><p class="verdict"><span class="pill done">Passed</span><span>Published results, on the main branch, for 0.16</span></p><p class="lead">3.7, 1.7 and 1.3&nbsp;% (at most 7.4, 3.9 and 2.2&nbsp;%); order 2.00</p><h2>The problem</h2><p class="tell">Gas falls evenly into a black hole from all sides. A magnetic field that points straight outwards must not change this, however strong it is. On a computer it is a hard test: near the hole the field holds 25 times the energy of the gas, and small errors of the field become large ones of the gas.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>M</dt><dd>The total mass, used as the unit of length and time as well. For one solar mass M is 1.48 km or 0.0049 ms.</dd></div><div><dt>Order (of convergence)</dt><dd>How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly.</dd></div><div><dt>Spacing, such as M/16 or 369 m</dt><dd>The distance between neighbouring grid points, given for the finest part of the grid. Smaller is more accurate and costs much more.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Field</th><td>B₀ = 11.39 and 5.7</td><td>At the horizon the field holds 25 and 6 times the energy of the gas.</td></tr><tr><th scope="row">Spacing</th><td>0.11M, and 0.073M for the strong field</td><td>The same as in the paper.</td></tr><tr><th scope="row">Gas</th><td>Γ = 4/3, falling faster than sound inside 8M</td><td>The flow is known exactly.</td></tr><tr><th scope="row">Where the error is taken</th><td>outside r = 2M, at t = 100M</td><td>The horizon is at 2M.</td></tr><tr><th scope="row">Method</th><td>MC reconstruction, HLLE fluxes</td><td>MC smears less than the method of the paper.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">The density is compared with the exact flow at every point outside the hole. The largest relative difference counts.</p><h2>What it had to meet</h2><p class="tell">All three runs with a field must last to 100M, and the largest error of the density outside r = 2M must not exceed that of a published code at the same spacing. The error must shrink at an order of at least 1.5.</p><ul class="marks"><li class="met">The three runs with a field reach t = 100M<span class="got">Roemer: all three</span></li><li class="met">Strong field, spacing 0.11M: error at most 7.42&nbsp;%<span class="got">Roemer: 3.71&nbsp;%</span></li><li class="met">Strong field, spacing 0.073M: at most 3.92&nbsp;%<span class="got">Roemer: 1.65&nbsp;%</span></li><li class="met">Weaker field, spacing 0.11M: at most 2.21&nbsp;%<span class="got">Roemer: 1.34&nbsp;%</span></li><li class="met">Order at least 1.5 from the coarser to the finer grid<span class="got">Roemer: 2.00</span></li></ul><p class="small"> <a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria as they were committed</a></p><h2>Why it passed</h2><p class="tell">Passed: with a field our errors are 42 to 61 % of the published ones, at order 2.00.</p><h2>The full story</h2><p class="tell">No flow with a field had been run with Roemer before the criteria were set. The danger was that the program fails to find the gas’s pressure where the field is so strong. In the coarser run with the strong field 67 cells were reset, all inside the horizon; in the others none.</p><p class="tell">Three things differ from the paper and could help us: our box is smaller, so the exact flow at its edge is nearer; the gas is held at a thin remnant inside 1.5M instead of 1M; and our reconstruction smears less.</p><p class="tell">Without a field our error is 0.29 %, and the paper has 0.0097 %. Why is not known. This run was reported and not judged, because the flow without a field is a check of its own.</p><h2>What this does not show</h2><p class="tell">The hole and the flow stand still, and the field is smooth. The check does not cover discs, jets or a star’s field.</p><dl class="facts"><div><dt>Compared</dt><dd>Error of the density when magnetised gas falls into a black hole</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/1304.5544">M&ouml;sta et al. 2014</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/f0196c9c"><code>f0196c9c</code></a>, 24 Dec 2026, before the runs</dd></div><div><dt>How judged</dt><dd>Criteria set before the result was known</dd></div></dl><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>After 100M the density differs from the exact flow by at most 3.7&nbsp;% and 1.7&nbsp;% with a strong field on two grids, and by 1.3&nbsp;% with a weaker one. That is about half of the published errors at the same spacing. It shrinks at order 2.00. <strong>Without a field</strong> the error is 0.29&nbsp;%, 30 times the published one; this was reported, not judged.</p></section><section><h3>Published</h3><p>The exact flow; errors at most those of <a href="https://arxiv.org/abs/1304.5544">M&ouml;sta et al. 2014</a>: 7.4, 3.9 and 2.2&nbsp;%</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check4/verdict.txt">The result</a></li></ul><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-stars-8.html"><small>← Previous check</small>A published magnetised merger</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
