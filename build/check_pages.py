@@ -41,7 +41,7 @@ def formula(x):
 
 EXPLAIN = json.loads((LIVE / "data/check_explanations.json").read_text())
 DEPTH = {k: v for k, v in json.loads((LIVE / "data/check_depth.json").read_text()).items() if not k.startswith("_")}
-SOURCES = "https://github.com/ncnielsen/roemer/blob/64405277d6fbb6724c2a39dd4225f6c68c168efe/"      # the version of the files the texts were checked against
+SOURCES = "https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/"      # the version of the files the texts were checked against
 DATA = json.loads((LIVE / "data/verification.json").read_text())
 AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)
 NAMES = {r["key"]: text(r["piece"]) for r in DATA["physics"]}

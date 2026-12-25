@@ -131,12 +131,12 @@
 
 <h2 id="how">How each suite was run</h2>
 <ul>
-<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/1f36868"><code>1f36868</code></a>.</li>
-<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/1f36868"><code>1f36868</code></a>.</li>
-<li><strong>GPU suite on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/1f36868"><code>1f36868</code></a>.</li>
-<li><strong>Golden runs on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/1f36868"><code>1f36868</code></a>.</li>
-<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/10791239f51e06ab68064a8cd15688e858ebdb4c"><code>1079123</code></a>, driver 580.196.07.</li>
-<li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/df1fb3b"><code>df1fb3b</code></a>.</li>
+<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/6a0249d"><code>6a0249d</code></a>.</li>
+<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/6a0249d"><code>6a0249d</code></a>.</li>
+<li><strong>GPU suite on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/6a0249d"><code>6a0249d</code></a>.</li>
+<li><strong>Golden runs on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/6a0249d"><code>6a0249d</code></a>.</li>
+<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/7228c667ac371ef6fd86252abb38b7b9191a91a5"><code>7228c66</code></a>, driver 580.196.07.</li>
+<li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/dbe79f9"><code>dbe79f9</code></a>.</li>
 </ul>
 <p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.13.0.json"><code>benchmarks/release_records/0.13.0.json</code></a> in the repository.</p>
 		</div>

@@ -133,14 +133,14 @@
 
 <h2 id="how">How each suite was run</h2>
 <ul>
-<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>.</li>
-<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>.</li>
-<li><strong>GPU suite on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>.</li>
-<li><strong>Golden runs on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>.</li>
-<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>, driver 580.196.07.</li>
-<li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/eeea3e3f1369e170450ce9dcf44a9f63c4ac762a"><code>eeea3e3</code></a>.</li>
-<li><strong>Run files on both devices:</strong> <code>cargo test --release -p numerical-relativity-gpu --test run_files_on_both_devices -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>.</li>
-<li><strong>GPU suite on an AMD card:</strong> <code>gpu/amd/test_day.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/882b7e782d609c8d64171d810fde022e25b76f43"><code>882b7e7</code></a>.</li>
+<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>.</li>
+<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>.</li>
+<li><strong>GPU suite on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>.</li>
+<li><strong>Golden runs on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>.</li>
+<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>, driver 580.196.07.</li>
+<li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/d19644c4958c5ff017c3e3be2463c4852d22961f"><code>d19644c</code></a>.</li>
+<li><strong>Run files on both devices:</strong> <code>cargo test --release -p numerical-relativity-gpu --test run_files_on_both_devices -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>.</li>
+<li><strong>GPU suite on an AMD card:</strong> <code>gpu/amd/test_day.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/3dbdbdc8f843209fa17ec623503a8a0f81531a91"><code>3dbdbdc</code></a>.</li>
 </ul>
 <p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.14.0.json"><code>benchmarks/release_records/0.14.0.json</code></a> in the repository.</p>
 		</div>

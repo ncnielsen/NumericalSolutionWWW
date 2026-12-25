@@ -187,7 +187,7 @@ Two causes are shown. First, the outer boundary condition does not hold the laps
 the areal radius, or divide the lapse by its value at the edge. Second, the default reconstruction of the fluid (MC) makes an entropy error inside the star, which swells by 2.8 % in 4.4 ms while its central density falls.
 At t = 900 (4.4 ms) the density has fallen by 3.28 % with the software as it is, by 2.53 % with another boundary condition, and by 0.49 % with both corrected in a trial; 15 % of the fall is left, and at most 20 % was allowed.
 At t = 400 the same rule was missed for the density: 34 % of its fall was removed. No repair is in the software; one is planned for 0.16. A finer spacing lowers the entropy error. WENO-Z does not swell the star, but at spacing 0.5 it
-loses 1 % of the rest mass in 4.4 ms (<a href="https://github.com/ncnielsen/roemer/blob/dec1a770/verification/soft-checks/star_drift/README.md">all numbers</a>).</li>
+loses 1 % of the rest mass in 4.4 ms (<a href="https://github.com/ncnielsen/roemer/blob/c0782fd4/verification/soft-checks/star_drift/README.md">all numbers</a>).</li>
 <li><strong>An unstable star that expands (migrates) bounces too weakly:</strong> on refined grids at spacing 0.2 the times between its density maxima agree with the published ones, but the maxima are 15 to 26 % too low, and they
 still rise as the grid is refined. The collapse to a black hole meets its marks.</li>
 <li><strong>Binary neutron stars: the merger time and frequency miss their pass marks.</strong> The benchmark binary merges at 7.92 ms (published limit: 7.80) with a frequency of 1309 Hz at the coarsest

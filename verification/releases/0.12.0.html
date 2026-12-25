@@ -108,12 +108,12 @@
 
 <h2 id="how">How each suite was run</h2>
 <ul>
-<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/9817f11"><code>9817f11</code></a>.</li>
-<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/9817f11"><code>9817f11</code></a>.</li>
-<li><strong>GPU suite on the card:</strong> <code>NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/62452c17ad48df4059d0d84da9be3d1c7a4dae41"><code>62452c1</code></a>.</li>
-<li><strong>Golden runs on the card:</strong> <code>NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/62452c17ad48df4059d0d84da9be3d1c7a4dae41"><code>62452c1</code></a>.</li>
-<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/62452c17ad48df4059d0d84da9be3d1c7a4dae41"><code>62452c1</code></a>, driver 580.196.07.</li>
-<li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/955035e4237a50cb3b574391a500a45f8c544edc"><code>955035e</code></a>. The ignored test compares with the program roemer, which was not installed beside the package.</li>
+<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude numerical-relativity-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/1359ea4"><code>1359ea4</code></a>.</li>
+<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p numerical-relativity-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/1359ea4"><code>1359ea4</code></a>.</li>
+<li><strong>GPU suite on the card:</strong> <code>NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/14c5c29419c484830a41d97c289f5b47e0884b61"><code>14c5c29</code></a>.</li>
+<li><strong>Golden runs on the card:</strong> <code>NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/14c5c29419c484830a41d97c289f5b47e0884b61"><code>14c5c29</code></a>.</li>
+<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/14c5c29419c484830a41d97c289f5b47e0884b61"><code>14c5c29</code></a>, driver 580.196.07.</li>
+<li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/fb42bdf6ad4c3f423f07cd8ede96b9f238400552"><code>fb42bdf</code></a>. The ignored test compares with the program roemer, which was not installed beside the package.</li>
 </ul>
 <p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.12.0.json"><code>benchmarks/release_records/0.12.0.json</code></a> in the repository.</p>
 		</div>
