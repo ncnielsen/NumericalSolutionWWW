@@ -1456,22 +1456,47 @@
     },
     {
      "since": "0.11",
-     "title": "Gravitational waves from density waves: failed",
+     "title": "Gravitational waves from density waves",
      "piece": "cosmology",
      "kind": "paper",
-     "result": "<strong>Fails for strong density waves.</strong> The run that decided was made at strengths nobody here had computed, by criteria set before it (25 December 2026). At A = 0.01 the peak of the spectrum is 0.411 of the value of the simple (second-order) theory, where the paper has 0.54: 24% low. The total strength is 0.669 against 0.84: 20% low. At A = 0.004 the peak is 0.625 against 0.662, 5.7% low: met. The gap grows steadily with the strength of the waves. Our grid of 256&sup3; points can explain it: on 192&sup3; points the peak is only 0.262. That is likely, not shown; a finer grid must decide. <strong>Weaker waves agree better:</strong> two earlier runs lie 2.0% (A = 10<sup>&minus;6</sup>) and 4.6% (A = 10<sup>&minus;3</sup>) below the paper&rsquo;s finest curves. They met a criterion that was changed after a miss against the paper&rsquo;s curves for the same grid (9.9% low with 10.1% allowed, and 10.1% low with 7.5% allowed), so they do not count as a pass. Made with a development build. See <a href=\"verification/scalar-induced-gw/index.html#blind\">Scalar-induced waves</a>.",
+     "result": "<strong>Passes on the paper&rsquo;s own grid, after failing on a coarser one.</strong> With 512&sup3; points and strong density waves (A = 0.01) the peak of the spectrum is 0.563 of the value of the simple (second-order) theory, where the paper has 0.54: 4.2&nbsp;% high. The total strength is 0.848 against 0.84: 0.9&nbsp;% high. From 384 to 512 points the peak still moves by 3.9&nbsp;% and the total by 3.6&nbsp;% of the paper&rsquo;s value, which is less than the allowed difference, so by a rule set before the runs the values have settled. The error falls at order 4.1 for the peak and 3.5 for the total. Carried on to an infinitely fine grid, an estimate, they would be 6.0 and 3.1&nbsp;% high. <strong>The failure before it:</strong> with 256&sup3; points the peak was 0.411 (24&nbsp;% low) and the total 0.669 (20&nbsp;% low). The criteria were the same for both and set before either run, so the coarse grid was the cause. At A = 0.004 the peak on 256&sup3; points is 0.625 against 0.662, 5.7&nbsp;% low: met. Two earlier runs with weaker waves met a criterion that was changed after a miss; they do not count. Made with a development build. See <a href=\"verification/scalar-induced-gw/index.html#blind\">Scalar-induced waves</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>, Fig. 4: at A = 0.01 peak 0.54 within 7.5% and total 0.84 within 7%; at A = 0.004 peak 0.662 within 7.5%",
-     "verdict": "fail",
+     "verdict": "pass",
      "mark": "within 7.5&nbsp;% (peak) and 7&nbsp;% (total), the paper&rsquo;s own change between its coarsest and its finest grid",
      "paper": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
      "quantity": "Peak and total strength of the wave spectrum, against second-order theory",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f89d4cc1\"><code>f89d4cc1</code></a>, 24 Dec 2026",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f89d4cc1\"><code>f89d4cc1</code></a>, 24 Dec 2026; unchanged for the finer grid (<a href=\"https://github.com/ncnielsen/roemer/commit/d5c39714a768\"><code>d5c39714</code></a>, 25 Dec 2026)",
      "judged": "criteria set before the result was known",
-     "outcome": "A = 0.01: &minus;24&nbsp;% and &minus;20&nbsp;%, missed; A = 0.004: &minus;5.7&nbsp;%, met",
+     "outcome": "512&sup3; points, A = 0.01: +4.2&nbsp;% and +0.9&nbsp;%, met. Before, on 256&sup3; points: &minus;24&nbsp;% and &minus;20&nbsp;%, missed. A = 0.004: &minus;5.7&nbsp;%, met",
      "no": 3,
      "also": [
       2
-     ]
+     ],
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/d5c39714a768/verification/cosmology-fine-grid/PLAN.md",
+      "list": [
+       {
+        "criterion": "A = 0.01, 512&sup3; points: the run reaches the end with finite values",
+        "ours": "yes",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.01, 512&sup3; points: peak within 7.5&nbsp;% of 0.54",
+        "ours": "0.563, +4.2&nbsp;% (on 256&sup3; points 0.411, missed)",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.01, 512&sup3; points: total strength within 7&nbsp;% of 0.84",
+        "ours": "0.848, +0.9&nbsp;% (on 256&sup3; points 0.669, missed)",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A = 0.004, 256&sup3; points: peak within 7.5&nbsp;% of 0.662",
+        "ours": "0.625, &minus;5.7&nbsp;%",
+        "verdict": "met"
+       }
+      ]
+     }
     },
     {
      "since": "0.11",
@@ -2012,7 +2037,7 @@
    "piece": "Cosmology",
    "page": "verification/cosmology.html",
    "papers": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-   "comment": "The comparison with the paper fails for strong density waves: at A = 0.01 the peak is 24&nbsp;% low, where 7.5&nbsp;% is allowed. Weaker waves agree better. The exact solutions and the GPU runs pass."
+   "comment": "The comparison with the paper passes for strong density waves on the paper&rsquo;s own grid of 512&sup3; points: the peak is 4.2&nbsp;% high, where 7.5&nbsp;% is allowed. On 256&sup3; points it failed, 24&nbsp;% low. The exact solutions and the GPU runs pass."
   },
   {
    "key": "psi4",

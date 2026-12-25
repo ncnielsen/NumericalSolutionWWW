@@ -1521,7 +1521,7 @@
   "setup": [
    [
     "Grid",
-    "256³ points, periodic",
+    "512³ points, periodic; before it 256³",
     "The paper’s goes to 1024³."
    ],
    [
@@ -1549,10 +1549,19 @@
   "story": [
    "The first runs agreed with the paper’s 256-point curves to 0.33 and 0.75 %. Then we corrected an error in our own code. The peak for weak waves fell by 10 %, much nearer to second-order theory (1.6 % off instead of 9.6 %), and farther from those curves.",
    "The likely reason: the earlier agreement was largely a shared error. The paper’s 256-point curves seem to carry the same grid error that we had removed. Its 1024-point curves carry less. The first two runs lie 0.7 and 3.3 % below them. Two new runs with another random field, made to be judged by the new criterion, lie 2.0 and 4.6 % below.",
-   "That is a good reason to change the reference, but it was found by looking at the answer. By the first criterion one number missed: 10.1 % low where 7.5 % was allowed. The new runs would have missed it with both numbers. So a run at other strengths, with its criteria fixed first, had to decide. It was judged on 25 December 2026 and failed."
+   "That is a good reason to change the reference, but it was found by looking at the answer. By the first criterion one number missed: 10.1 % low where 7.5 % was allowed. The new runs would have missed it with both numbers. So a run at other strengths, with its criteria fixed first, had to decide. On 256³ points it failed on 25 December 2026.",
+   "On 192³ points the numbers were lower still, so the grid could be the cause. The same waves were then run on 512³ points, on four rented graphics cards, with the same criteria. That run passed on the evening of the same day. The peak at A = 0.01 is 0.262, 0.411, 0.542 and 0.563 on 192³, 256³, 384³ and 512³ points; the total 0.415, 0.669, 0.818 and 0.848."
   ],
-  "limits": "All our runs lie below the paper’s finest curves, and the gap grows with the strength: in the peak 3.8 % at A = 0.001, 5.7 % at 0.004, 24 % at 0.01. The grid of 256³ points can explain it: from 192³ to 256³ the peak at A = 0.01 rises from 0.262 to 0.411, and the paper’s 0.543 lies about as far again. Two grids are no proof; a finer one must decide. The paper’s own strongest run did not reach the end on that grid.",
+  "limits": "From 384 to 512 points the peak still moves by 3.9 % and the total by 3.6 % of the paper’s value, which is less than the allowed difference, so by a rule set before the runs the values have settled. The error falls at order 4.1 for the peak and 3.5 for the total. Carried on to an infinitely fine grid, an estimate, they would be 6.0 and 3.1 % high. One random field, not the paper’s. At A = 0.004 only the coarser grid was run.",
   "sources": [
+   [
+    "The criteria for the finer grid, committed before the run",
+    "https://github.com/ncnielsen/roemer/blob/d5c39714a768/verification/cosmology-fine-grid/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/cosmology-fine-grid/results"
+   ],
    [
     "The account",
     "verification/scalar-induced-gw/README.md"

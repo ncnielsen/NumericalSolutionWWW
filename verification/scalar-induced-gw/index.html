@@ -77,7 +77,7 @@ strength is a single number, A<sub>&zeta;</sub>: 10<sup>&minus;6</sup> for weak 
 the waves have passed through many cycles.</p>
 <p>What comes out is a spectrum: the energy in gravitational waves at each wave number, as a fraction &Omega;<sub>GW</sub> of all energy. We compare the height of its main
 peak, divided by A<sub>&zeta;</sub><sup>2</sup>, because the second-order theory predicts that this ratio does not depend on the strength.</p>
-<p>Our grid has N&nbsp;=&nbsp;256 points along each side, and a run takes about an hour on an RTX&nbsp;4090, a consumer graphics card. The paper shows spectra for 256, 512 and 1024 points.</p>
+<p>Our first grids have N&nbsp;=&nbsp;256 points along each side, and a run takes about an hour on an RTX&nbsp;4090, a consumer graphics card. The run that passed has 512 and took two hours on four rented A100 cards. The paper shows spectra for 256, 512 and 1024 points.</p>
 
 <h2 id="results">The first comparison: one missed</h2>
 <p>The very first runs, on 19 December, passed. Then we corrected an error in our code and repeated them (<a href="#learned">more below</a>); this table shows the repeated runs.</p>
@@ -111,8 +111,8 @@ curve is a poor yardstick; the paper&rsquo;s finest curves are the best publishe
 </tbody></table></div>
 <p>The peak again lies at 1.15 k<sub>&#8902;</sub>. <strong>All four runs lie below the finest curves.</strong> Whether that is chance, our grid or a small bias is open. The runs were made on 20 December 2026 with a development build, not with the released program.</p>
 
-<h2 id="blind">The run that decided: failed</h2>
-<p><strong>Judged on 25 December 2026.</strong> Two strengths of the density waves that nobody here had computed, with the criteria fixed before the runs. Each number is a fraction of what second-order theory, good for weak waves, gives. A lower fraction means that strong waves make weaker gravitational waves than the simple theory says.</p>
+<h2 id="blind">The run that decided: failed on 256 points, passed on 512</h2>
+<p><strong>First on 256 points a side: failed.</strong> Judged on 25 December 2026. Two strengths of the density waves that nobody here had computed, with the criteria fixed before the runs. Each number is a fraction of what second-order theory, good for weak waves, gives. A lower fraction means that strong waves make weaker gravitational waves than the simple theory says.</p>
 <div class="table-responsive"><table class="data">
 <thead><tr><th>Strength A<sub>&zeta;</sub></th><th>Quantity</th><th>Ours, N&nbsp;=&nbsp;256</th><th>Paper</th><th>Difference</th><th>Allowed</th><th>Result</th></tr></thead>
 <tbody>
@@ -130,14 +130,14 @@ curve is a poor yardstick; the paper&rsquo;s finest curves are the best publishe
 <tr><td>0.01</td><td>&minus;24.3&nbsp;%</td><td>&minus;20.1&nbsp;%</td></tr>
 </tbody></table></div>
 <p class="small">The criteria used the paper&rsquo;s values rounded to two digits; this table uses its figure as read, hence small differences at 0.01.</p>
-<p><strong>Likely cause: our grid is too coarse for strong waves.</strong> At A<sub>&zeta;</sub> = 0.01 a coarser grid gives far less:</p>
+<p id="fine"><strong>Then on 512 points, the paper&rsquo;s own grid: passed.</strong> A coarser grid had given far less, so the grid could be the cause. The same waves were run again on 512 points a side, with the <a href="https://github.com/ncnielsen/roemer/blob/d5c39714a768/verification/cosmology-fine-grid/PLAN.md">same criteria</a>, on four rented A100 cards. It was judged once, on the evening of 25 December 2026:</p>
 <div class="table-responsive"><table class="data">
-<thead><tr><th>At A<sub>&zeta;</sub> = 0.01</th><th>Ours, 192&sup3; points</th><th>Ours, 256&sup3;</th><th>Paper, up to 1024&sup3;</th></tr></thead>
+<thead><tr><th>At A<sub>&zeta;</sub> = 0.01</th><th>Ours, 192&sup3; points</th><th>Ours, 256&sup3;</th><th>Ours, 384&sup3;</th><th>Ours, 512&sup3;: judged</th><th>Paper</th><th>Difference</th><th>Allowed</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>Peak</td><td>0.262</td><td>0.411</td><td>0.543</td></tr>
-<tr><td>Total strength</td><td>0.415</td><td>0.669</td><td>0.837</td></tr>
+<tr><td>Peak</td><td>0.262</td><td>0.411</td><td>0.542</td><td><strong>0.563</strong></td><td>0.54</td><td>+4.2&nbsp;%</td><td>7.5&nbsp;%</td><td><span class="v-good">met</span></td></tr>
+<tr><td>Total strength</td><td>0.415</td><td>0.669</td><td>0.818</td><td><strong>0.848</strong></td><td>0.84</td><td>+0.9&nbsp;%</td><td>7&nbsp;%</td><td><span class="v-good">met</span></td></tr>
 </tbody></table></div>
-<p>By a rule set before the runs, a change this large means that the grid can explain the gap. It is no proof: two grids do not show how fast the error shrinks. A run on 384 or 512 points a side must decide. The <a href="https://github.com/ncnielsen/roemer/blob/33152c54/verification/blind-cosmology/PLAN.md">verdict</a> stays failed.</p>
+<p>So the coarse grid was the cause of the failure. From 384 to 512 points the peak still moves by 3.9&nbsp;% and the total by 3.6&nbsp;% of the paper&rsquo;s value, which is less than the allowed difference, so by a rule set before the runs the values have settled. The error falls at order 4.1 for the peak and 3.5 for the total. Carried on to an infinitely fine grid, an estimate, they would be 6.0 and 3.1&nbsp;% high. The run on 384 points was made for this question and is not judged.</p>
 
 <h2 id="learned">What we learned, and how the software changed</h2>
 <p><strong>The first runs agreed better, for the wrong reason.</strong> On 19 December the peaks were 2.863 and 2.471, within 0.33&nbsp;% and 0.75&nbsp;% of the paper&rsquo;s curves for the same grid, and both passed.</p>
