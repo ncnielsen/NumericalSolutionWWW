@@ -2148,5 +2148,55 @@
     "https://github.com/ncnielsen/roemer/blob/da8c1998/verification/new-checks-0.16c/results/check6/verdict.txt"
    ]
   ]
+ },
+ "blackholes-15": {
+  "equations": [
+   [
+    "(∂t − βⁱ∂i) α = −2αK",
+    "The rule for the lapse α that all our binaries use. K is the trace of the extrinsic curvature. A hole at rest settles to the one slice that this rule leaves unchanged."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "one of mass M, no spin, at rest",
+    "It begins with a slice of another shape, a wormhole."
+   ],
+   [
+    "Grids",
+    "finest spacing M/21.3, M/32 and M/42.7",
+    "The paper’s own three grids: eight nested boxes, outer edge at 192M."
+   ],
+   [
+    "End",
+    "100M",
+    "The finest run ends at the first step after it, 100.5M."
+   ],
+   [
+    "Equations",
+    "Z4c; the paper uses BSSN",
+    "The final shape is the same for both."
+   ]
+  ],
+  "how": "No coordinate enters. A place is named by its areal radius, the radius that belongs to the area of a sphere round the hole. Lapse and curvature are read where that radius is 2M, the horizon. The throat is found by continuing the radius to where the lapse is zero.",
+  "story": [
+   "The known values were worked out a second time by a separate program, with the same result.",
+   "The finest run had to be made twice. The first ended just before its last output, because of a mistake in the run file, and so gave no verdict. Nobody looked at its numbers. The second was judged by the same criteria."
+  ],
+  "limits": "A hole without spin and at rest only. The throat hardly changes from the middle to the finest grid; the way we read it is itself good to about 0.1 %, so a smaller error there would not be seen. The check says nothing about gravitational waves.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/new-checks-0.16b/results"
+   ],
+   [
+    "The run file",
+    "verification/new-checks-0.16b/runs/trumpet_high_100.toml"
+   ]
+  ]
  }
 }

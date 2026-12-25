@@ -430,6 +430,46 @@
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;5</sup> (binary) and 10<sup>&minus;6</sup> (head-on)"
+    },
+    {
+     "since": "0.16",
+     "title": "The final shape of a single hole",
+     "piece": "blackholes",
+     "kind": "paper",
+     "result": "In the coordinates of all our binaries a hole without spin settles to one definite shape, a &ldquo;trumpet&rdquo;. After 100M on the finest of three grids, M/42.7, the lapse on the horizon is 0.376179, the trace of the extrinsic curvature there 0.066805, and the throat has an areal radius of 1.3107M.",
+     "expected": "<a href=\"https://arxiv.org/abs/0804.0628\">Hannam et al. 2008</a>: 0.376179, 0.066811 and 1.31241M",
+     "verdict": "pass",
+     "mark": "lapse within 0.2&nbsp;%, curvature and throat within 1&nbsp;%; lapse and curvature converge at order 2 or are already below a tenth of that",
+     "paper": "<a href=\"https://arxiv.org/abs/0804.0628\">Hannam et al. 2008</a>",
+     "quantity": "Lapse and curvature on the horizon, and the throat, of a hole that has settled",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/f0196c9c\"><code>f0196c9c</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "Lapse the same to six digits, curvature 0.009&nbsp;% low, throat 0.13&nbsp;% low",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md",
+      "list": [
+       {
+        "criterion": "Lapse on the horizon within 0.2&nbsp;% of 0.376179",
+        "ours": "0.376179",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Trace of the extrinsic curvature on the horizon within 1&nbsp;% of 0.066811",
+        "ours": "0.066805, &minus;0.009&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Throat within 1&nbsp;% of 1.31241M",
+        "ours": "1.31068M, &minus;0.13&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Lapse and curvature: order at least 2, unless the error is below a tenth of what is allowed",
+        "ours": "both below a tenth on every grid",
+        "verdict": "met"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/black-holes.html"
