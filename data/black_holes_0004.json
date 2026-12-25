@@ -1,0 +1,342 @@
+{
+ "_about": "Black holes with a finest spacing of 0.0039 M: everything on scalability/black-holes-0.004.html comes from here (build/build.py, bh0004). A new measurement is one edit: in its set-up, step_s = the seconds of a coarse step per phase in the order of the layout's phases (mean of the counted steps; null: that phase was not measured), memory_gb likewise, date, version, commit, source. Seconds per M, ns per point and stage, the whole run and its price are worked out by the build. status 'no-fit' with a reason: refused or too large. Never put a calculated time into step_s; those belong in 'predictions'.",
+ "finest_M": 0.00390625,
+ "layouts": {
+  "C": {
+   "name": "C: one hole, horizon covered",
+   "what": "One hole of mass M at rest, with three large fine boxes.",
+   "coarse_step_M": 0.25,
+   "phases": [
+    {"merged": 0, "lasts_M": null, "points": 200304681, "point_steps": 20423775071}
+   ],
+   "memory": "about 100&nbsp;GB in blocks (calculated)",
+   "where": "A cube 1.4&nbsp;M wide round the centre. <strong>The whole horizon is covered at the start.</strong>",
+   "across": "256 at the start; about 205 at t = 4&nbsp;M, then at 1/128&nbsp;M"
+  },
+  "A": {
+   "name": "A: a pair, smaller grid",
+   "what": "Two holes. The grid of a run that resolves 1/32&nbsp;M, with three finer levels added.",
+   "coarse_step_M": 0.5,
+   "phases": [
+    {"merged": 0, "lasts_M": 13, "points": 3219264, "point_steps": 191679615},
+    {"merged": 1, "lasts_M": 125, "points": 3949687, "point_steps": 203366383},
+    {"merged": 2, "lasts_M": 20, "points": 4680110, "point_steps": 226739919},
+    {"merged": 3, "lasts_M": 4, "points": 5410533, "point_steps": 273486991},
+    {"merged": 4, "lasts_M": 0, "points": 6140956, "point_steps": 366981135},
+    {"merged": 5, "lasts_M": 0, "points": 6871379, "point_steps": 553969423},
+    {"merged": 6, "lasts_M": 88, "points": 7601802, "point_steps": 927945999}
+   ],
+   "memory": "1.6 to 3.6&nbsp;GB in blocks (calculated); 4.4 to 9.7&nbsp;GB the ordinary way (measured)",
+   "where": "Only a cube 0.17&nbsp;M wide round the centre of each hole. <strong>The horizon is not covered.</strong>",
+   "across": "about 29, at 1/64&nbsp;M at the start and 1/32&nbsp;M later"
+  },
+  "B": {
+   "name": "B: a pair, larger grid",
+   "what": "Two holes. Twice as fine everywhere outside the centres: 1/64&nbsp;M with two finer levels added.",
+   "coarse_step_M": 0.25,
+   "phases": [
+    {"merged": 0, "lasts_M": 13, "points": 23742814, "point_steps": 761928463},
+    {"merged": 1, "lasts_M": 125, "points": 29521933, "point_steps": 854394367},
+    {"merged": 2, "lasts_M": 20, "points": 35301052, "point_steps": 1039326175},
+    {"merged": 3, "lasts_M": 4, "points": 41080171, "point_steps": 1409189791},
+    {"merged": 4, "lasts_M": 0, "points": 46859290, "point_steps": 2148917023},
+    {"merged": 5, "lasts_M": 88, "points": 52638409, "point_steps": 3628371487}
+   ],
+   "memory": "12.0 to 22.9&nbsp;GB in blocks (measured); 25.4&nbsp;GB with everything merged (calculated)",
+   "where": "Only a cube 0.34&nbsp;M wide round the centre of each hole. <strong>The horizon is not covered.</strong>",
+   "across": "about 59, at 1/128&nbsp;M at the start and 1/64&nbsp;M later"
+  }
+ },
+ "setups": [
+  {
+   "id": "a-4090-one",
+   "layout": "A",
+   "cards": "1 &times; RTX 4090",
+   "n": 1,
+   "where": "own",
+   "way": "the ordinary way, each box whole",
+   "step_s": [19.941, 20.823, 22.517, 25.891, 32.689, 46.18, 72.706],
+   "memory_gb": [4.4, 5.4, 6.3, 7.2, 8.1, 9.0, 9.7],
+   "date": "23 Dec 2026",
+   "version": "0.13.0 (development)",
+   "commit": "62dabdb",
+   "source": "benchmarks/runs/multi_gpu/results_night1/README.md",
+   "note": "Measured before 0.14, which made the ordinary way faster. Not repeated since."
+  },
+  {
+   "id": "a-4090-blocks",
+   "layout": "A",
+   "cards": "1 &times; RTX 4090",
+   "n": 1,
+   "where": "own",
+   "way": "in blocks",
+   "step_s": [12.654, 13.288, 14.564, 17.142, 22.235, 32.429, 52.958],
+   "memory_gb": null,
+   "date": "23 Dec 2026",
+   "version": "0.13.0 (development)",
+   "commit": "62dabdb",
+   "source": "benchmarks/runs/multi_gpu/results_night1/README.md",
+   "note": "Identical to the ordinary way in every bit, in all seven phases."
+  },
+  {
+   "id": "a-pair",
+   "layout": "A",
+   "cards": "RTX 4090 + RX 9070 XT",
+   "where": "own, two computers",
+   "step_s": null,
+   "n": 2
+  },
+  {
+   "id": "a-a100-1",
+   "layout": "A",
+   "cards": "1 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 1
+  },
+  {
+   "id": "a-a100-2",
+   "layout": "A",
+   "cards": "2 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 2
+  },
+  {
+   "id": "a-a100-4",
+   "layout": "A",
+   "cards": "4 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 4
+  },
+  {
+   "id": "b-4090-blocks",
+   "layout": "B",
+   "cards": "1 &times; RTX 4090",
+   "n": 1,
+   "where": "own",
+   "way": "in blocks",
+   "step_s": [43.822, 48.838, 58.868, 78.937, 119.183, null],
+   "memory_gb": [12.0, 15.5, 18.0, 20.4, 22.9, null],
+   "date": "23 Dec 2026",
+   "version": "0.13.0 (development)",
+   "commit": "62dabdb",
+   "source": "benchmarks/runs/multi_gpu/results_night1/README.md",
+   "full": "no whole run: the last phase does not fit",
+   "note": "With all levels merged it was refused: 25.42&nbsp;GB needed, 24.49&nbsp;GB free."
+  },
+  {
+   "id": "b-pair",
+   "layout": "B",
+   "cards": "RTX 4090 + RX 9070 XT",
+   "where": "own, two computers",
+   "step_s": null,
+   "n": 2
+  },
+  {
+   "id": "b-a100-1",
+   "layout": "B",
+   "cards": "1 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 1
+  },
+  {
+   "id": "b-a100-2",
+   "layout": "B",
+   "cards": "2 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 2
+  },
+  {
+   "id": "b-a100-4",
+   "layout": "B",
+   "cards": "4 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 4
+  },
+  {
+   "id": "c-own",
+   "layout": "C",
+   "cards": "RTX 4090, alone or with RX 9070 XT",
+   "n": 2,
+   "where": "own",
+   "step_s": null,
+   "status": "no-fit",
+   "note": "About 100&nbsp;GB needed (calculated); the two cards have 40&nbsp;GB together."
+  },
+  {
+   "id": "c-a100-1",
+   "layout": "C",
+   "cards": "1 &times; A100 80&nbsp;GB",
+   "n": 1,
+   "where": "rented",
+   "step_s": null,
+   "status": "no-fit",
+   "note": "About 100&nbsp;GB needed (calculated); the card has 80."
+  },
+  {
+   "id": "c-a100-2",
+   "layout": "C",
+   "cards": "2 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 2
+  },
+  {
+   "id": "c-a100-4",
+   "layout": "C",
+   "cards": "4 &times; A100 80&nbsp;GB",
+   "where": "rented",
+   "step_s": null,
+   "n": 4
+  }
+ ],
+ "rent": {
+  "per_card_hour_usd": 1.39,
+  "what": "A100 SXM 80&nbsp;GB, four in one computer",
+  "read": "24 December 2026"
+ },
+ "two_computers": {
+  "about": "Runs on both computers, on grids that are NOT at 0.004 M",
+  "date": "24 Dec 2026",
+  "version": "0.15.0 (development)",
+  "commit": "a5cfd3e4",
+  "source": "context_ai_assisted_development/08_documentation/plan_multi_gpu.md",
+  "runs": [
+   {
+    "name": "One box of 289&sup3; points",
+    "points": 24137569,
+    "point_steps": 24137569,
+    "alone_s": 1.5675000000000001,
+    "both_s": 0.9925,
+    "alone_text": null
+   },
+   {
+    "name": "A pair on seven levels, 62.3 million points, finest spacing 1/64&nbsp;M",
+    "points": 62337011,
+    "point_steps": 820215359,
+    "alone_s": null,
+    "both_s": 32.1,
+    "alone_text": "does not fit: 78.5&nbsp;GB needed"
+   }
+  ]
+ },
+ "predictions": {
+  "source": "benchmarks/results/multi_gpu/planned_times.json",
+  "a100_over_4090": "8.8/13.3",
+  "rows": [
+   {
+    "layout": "A",
+    "cards": "RTX 4090 + RX 9070 XT, 2.5&nbsp;Gbit/s",
+    "n": 2,
+    "rented": false,
+    "step_s": [11.06567, 11.82957, 13.38665, 16.50082, 22.72915, 34.15904, 55.91617]
+   },
+   {
+    "layout": "B",
+    "cards": "RTX 4090 + RX 9070 XT, 2.5&nbsp;Gbit/s",
+    "n": 2,
+    "rented": false,
+    "step_s": [38.83449, 42.39218, 49.90805, 65.33591, 97.28001, 156.17061]
+   },
+   {
+    "layout": "A",
+    "cards": "1 &times; A100",
+    "n": 1,
+    "rented": true,
+    "step_s": [8.66, 9.11, 10.01, 11.81, 15.41, 22.61, 37.0]
+   },
+   {
+    "layout": "A",
+    "cards": "2 &times; A100",
+    "n": 2,
+    "rented": true,
+    "step_s": [4.34, 4.57, 5.05, 5.99, 7.88, 11.65, 19.19]
+   },
+   {
+    "layout": "A",
+    "cards": "4 &times; A100",
+    "n": 4,
+    "rented": true,
+    "step_s": [2.59, 2.71, 2.95, 3.44, 4.41, 6.35, 10.23]
+   },
+   {
+    "layout": "B",
+    "cards": "1 &times; A100",
+    "n": 1,
+    "rented": true,
+    "step_s": [30.58, 34.05, 40.99, 54.88, 82.66, 138.22]
+   },
+   {
+    "layout": "B",
+    "cards": "2 &times; A100",
+    "n": 2,
+    "rented": true,
+    "step_s": [15.31, 17.07, 20.6, 27.65, 41.75, 69.96]
+   },
+   {
+    "layout": "B",
+    "cards": "4 &times; A100",
+    "n": 4,
+    "rented": true,
+    "step_s": [7.98, 8.87, 10.65, 14.21, 21.32, 35.56]
+   },
+   {
+    "layout": "C",
+    "cards": "2 &times; A100",
+    "n": 2,
+    "rented": true,
+    "step_s": [383.38]
+   },
+   {
+    "layout": "C",
+    "cards": "4 &times; A100",
+    "n": 4,
+    "rented": true,
+    "step_s": [192.99]
+   }
+  ]
+ },
+ "covered": {
+  "coarse_step_M": 0.25,
+  "_about": "Calculated with the planner on 25 December 2026, A100 = RTX 4090 x 8.8/13.3, 0.25 M per coarse step; grids not in planned_times.json. Pair D: 161 points on four levels, then 89, 89, 117, 201, 353 per hole. E: the same four, 89 per hole on two levels, then 89 round the small hole on three. lasts_M: the part of the run the row's hours are for (null: per M only).",
+  "rows": [
+   {
+    "name": "One hole of mass M, as C but with smaller outer boxes",
+    "points": "109 million",
+    "cards": "4 &times; A100",
+    "n": 4,
+    "step_s": [126.53],
+    "lasts_M": null
+   },
+   {
+    "name": "One hole of 1/8&nbsp;M with a partner of 7/8&nbsp;M; only the small one covered",
+    "points": "22 to 27 million",
+    "cards": "1 &times; A100",
+    "n": 1,
+    "step_s": [17.88, 21.35],
+    "lasts_M": null
+   },
+   {
+    "name": "Two equal holes, both covered, until they merge",
+    "points": "127 to 138 million",
+    "cards": "4 &times; A100",
+    "n": 4,
+    "step_s": [234.66, 235.49, 237.34],
+    "lasts_M": [13, 125, 20]
+   },
+   {
+    "name": "The same after the merger, one box round both",
+    "points": "585 million",
+    "cards": "8 &times; A100",
+    "n": 8,
+    "step_s": [597.05],
+    "lasts_M": [92]
+   }
+  ]
+ }
+}
