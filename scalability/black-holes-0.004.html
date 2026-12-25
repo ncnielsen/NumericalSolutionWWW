@@ -55,9 +55,9 @@
 <div class="prose">
 <p><strong>In short.</strong> It depends on what must have that spacing.</p>
 <ul>
-<li><strong>The horizon itself:</strong> one hole of mass <i>M</i> takes 109&nbsp;million points, more than our own cards hold. 1&nbsp;M takes about 29&nbsp;minutes on one rented A100, 15 on two and 7 on four. It costs about a dollar each time.</li>
 <li><strong>Only the centre of each hole in a pair, smaller grid:</strong> 25 to 106&nbsp;s per&nbsp;M on one RTX 4090, about 3.8&nbsp;hours for a whole run.</li>
 <li><strong>The same with a larger grid:</strong> about 16&nbsp;hours for a whole run on one A100, about 8 on two, for about $35 either way. An RTX 4090 does not hold it to the end.</li>
+<li><strong>The horizon itself:</strong> one hole of mass <i>M</i> takes 109&nbsp;million points, more than our own cards hold. 1&nbsp;M takes about 29&nbsp;minutes on one rented A100, 15 on two and 7 on four. It costs about a dollar each time.</li>
 <li><strong>More cards change the time, not the result:</strong> every value was the same on one to four cards.</li>
 </ul>
 
@@ -66,14 +66,6 @@
 </div>
 <!-- gen:bh0004:layouts -->
 <div class="prose">
-<h3>C: one hole, horizon covered</h3>
-<p>One hole of mass M at rest, on nine levels: eight boxes of 201 points per side and a finest one of 353.</p>
-<ul>
-<li><strong>What has 0.0039&nbsp;M:</strong> a cube 1.4&nbsp;M wide round the centre. <strong>The whole horizon is covered at the start.</strong></li>
-<li><strong>Points across a horizon:</strong> 256 at the start, when its radius is 0.5&nbsp;M.</li>
-<li><strong>Points in all:</strong> 109&nbsp;million.</li>
-<li><strong>Memory on the cards:</strong> 62 to 67&nbsp;GB in blocks (measured).</li>
-</ul>
 <h3>A: a pair, smaller grid</h3>
 <p>Two holes. The grid of a run that resolves 1/32&nbsp;M, with three finer levels added.</p>
 <ul>
@@ -90,6 +82,14 @@
 <li><strong>Points in all:</strong> 24 to 53&nbsp;million.</li>
 <li><strong>Memory on the cards:</strong> 12 to 25&nbsp;GB in blocks on one card (measured).</li>
 </ul>
+<h3>C: one hole, horizon covered</h3>
+<p>One hole of mass M at rest, on nine levels: eight boxes of 201 points per side and a finest one of 353.</p>
+<ul>
+<li><strong>What has 0.0039&nbsp;M:</strong> a cube 1.4&nbsp;M wide round the centre. <strong>The whole horizon is covered at the start.</strong></li>
+<li><strong>Points across a horizon:</strong> 256 at the start, when its radius is 0.5&nbsp;M.</li>
+<li><strong>Points in all:</strong> 109&nbsp;million.</li>
+<li><strong>Memory on the cards:</strong> 62 to 67&nbsp;GB in blocks (measured).</li>
+</ul>
 </div>
 <!-- /gen:bh0004:layouts -->
 <div class="prose">
@@ -103,11 +103,6 @@
 <table class="data compact lines bh0004">
 <thead><tr><th scope="col">Cards</th><th scope="col">Own or rented</th><th scope="col">Time per M</th><th scope="col" class="r">Whole run, 250&nbsp;M (estimated)</th><th scope="col" class="r">Price</th></tr></thead>
 <tbody>
-<tr class="group"><td colspan="5"><strong>C: one hole, horizon covered</strong></td></tr>
-<tr><td><details><summary>RTX 4090, alone or with RX 9070 XT</summary><dl><dt>Note</dt><dd>About 62&nbsp;GB needed (calculated); the two cards have 40&nbsp;GB together.</dd></dl></details></td><td>own</td><td>&mdash;</td><td class="r">does not fit</td><td class="r">&mdash;</td></tr>
-<tr><td><details><summary>1 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>433&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>8.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>62.5&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>1731&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.05 per&nbsp;M</td></tr>
-<tr><td><details><summary>2 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>220&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>4.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>32.4&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>878&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.07 per&nbsp;M</td></tr>
-<tr><td><details><summary>4 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>110&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>2.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>16.9&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>439&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.07 per&nbsp;M</td></tr>
 <tr class="group"><td colspan="5"><strong>A: a pair, smaller grid</strong></td></tr>
 <tr><td><details><summary>1 &times; RTX 4090<br><small>the ordinary way, each box whole</small></summary><dl><dt>Time per coarse step</dt><dd>19.9 to 72.7&nbsp;s (a step is 0.5&nbsp;M)</dd><dt>Time per point and stage</dt><dd>19.6 to 26.0&nbsp;ns</dd><dt>Memory on each card</dt><dd>4.4 to 9.7&nbsp;GB</dd><dt>Date</dt><dd>23 Dec 2026</dd><dt>Version</dt><dd>0.13.0 (development)</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/62dabdb">62dabdb</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/multi_gpu/results_night1/README.md">record of the runs</a></dd><dt>Note</dt><dd>Measured before 0.14, which made the ordinary way faster. Not repeated since.</dd></dl></details></td><td>own</td><td>39.9 to 145&nbsp;s per&nbsp;M</td><td class="r">about 5&nbsp;h&nbsp;27&nbsp;min</td><td class="r">own card</td></tr>
 <tr><td><details><summary>1 &times; RTX 4090<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>12.7 to 53.0&nbsp;s (a step is 0.5&nbsp;M)</dd><dt>Time per point and stage</dt><dd>14.3 to 16.5&nbsp;ns</dd><dt>Memory on each card</dt><dd>not recorded</dd><dt>Date</dt><dd>23 Dec 2026</dd><dt>Version</dt><dd>0.13.0 (development)</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/62dabdb">62dabdb</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/multi_gpu/results_night1/README.md">record of the runs</a></dd><dt>Note</dt><dd>Identical to the ordinary way in every bit, in all seven phases.</dd></dl></details></td><td>own</td><td>25.3 to 106&nbsp;s per&nbsp;M</td><td class="r">about 3&nbsp;h&nbsp;48&nbsp;min</td><td class="r">own card</td></tr>
@@ -121,6 +116,11 @@
 <tr><td><details><summary>1 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>21.9 to 116&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>7.2 to 8.0&nbsp;ns</dd><dt>Memory on each card</dt><dd>12.1 to 25.4&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>87.5 to 462&nbsp;s per&nbsp;M</td><td class="r">about 15&nbsp;h&nbsp;57&nbsp;min</td><td class="r">$35 a run</td></tr>
 <tr><td><details><summary>2 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>11.0 to 58.9&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>3.6 to 4.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>6.5 to 13.5&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>43.9 to 236&nbsp;s per&nbsp;M</td><td class="r">about 8&nbsp;h&nbsp;06&nbsp;min</td><td class="r">$35 a run</td></tr>
 <tr><td><details><summary>4 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>6.1 to 29.0&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>1.9 to 2.0&nbsp;ns</dd><dt>Memory on each card</dt><dd>3.7 to 7.3&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd><dt>Note</dt><dd>No whole run is given: on four cards the test of adding up missed its limit.</dd></dl></details></td><td>rented</td><td>24.3 to 116&nbsp;s per&nbsp;M</td><td class="r">not added up</td><td class="r">$8.76 an hour</td></tr>
+<tr class="group"><td colspan="5"><strong>C: one hole, horizon covered</strong></td></tr>
+<tr><td><details><summary>RTX 4090, alone or with RX 9070 XT</summary><dl><dt>Note</dt><dd>About 62&nbsp;GB needed (calculated); the two cards have 40&nbsp;GB together.</dd></dl></details></td><td>own</td><td>&mdash;</td><td class="r">does not fit</td><td class="r">&mdash;</td></tr>
+<tr><td><details><summary>1 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>433&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>8.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>62.5&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>1731&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.05 per&nbsp;M</td></tr>
+<tr><td><details><summary>2 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>220&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>4.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>32.4&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>878&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.07 per&nbsp;M</td></tr>
+<tr><td><details><summary>4 &times; A100 80&nbsp;GB<br><small>in blocks</small></summary><dl><dt>Time per coarse step</dt><dd>110&nbsp;s (a step is 0.25&nbsp;M)</dd><dt>Time per point and stage</dt><dd>2.1&nbsp;ns</dd><dt>Memory on each card</dt><dd>16.9&nbsp;GB</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Version</dt><dd>0.15.0</dd><dt>Commit</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/a6137c5b1948">a6137c5b1948</a></dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the runs</a></dd></dl></details></td><td>rented</td><td>439&nbsp;s per&nbsp;M</td><td class="r">&mdash;</td><td class="r">$1.07 per&nbsp;M</td></tr>
 </tbody>
 </table>
 <p class="small">Open a line for its time per step and per point, memory, date, version and commit. A step gets slower from the first phase to the last, hence two numbers. Price: A100 SXM 80&nbsp;GB, four in one computer, in the provider&rsquo;s own data centre, $2.19 per card and hour, read on 25 December 2026.</p>
