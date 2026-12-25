@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>A boson star crossing the grid — Verification — Numerical Solution</title>
+	<meta name="description" content="A boson star crossing the grid: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-bosonstars.html">Boson and Proca stars</a><a href="area-bosonstars-exact.html">Exact solutions</a><span aria-current="page">A boson star crossing the grid</span></nav><h1>A boson star crossing the grid</h1><p class="verdict"><span class="pill fail">Failed</span><span>Exact solutions, on the main branch, for 0.16</span></p><h2>The problem</h2><p class="tell">A boson star is a ball made of a field instead of ordinary matter. At rest it stays as it is for ever, and by relativity a moving one is the same star seen from another frame. So a star that crosses the grid must arrive unchanged, and at the speed it was given.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Boson star, Proca star</dt><dd>A star made not of ordinary matter but of a field: a boson star of a complex scalar field, a Proca star of a vector field like the electromagnetic one, but with mass. No such star has been observed.</dd></div><div><dt>Boson number, charge</dt><dd>The amount of the field in the star, the counterpart of a number of particles. It cannot change.</dd></div><div><dt>Order (of convergence)</dt><dd>How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly.</dd></div><div><dt>Spacing, such as M/16 or 369 m</dt><dd>The distance between neighbouring grid points, given for the finest part of the grid. Smaller is more accurate and costs much more.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Star</th><td>mini boson star, field 0.05 at the centre</td><td>Mass 0.610; 99 % of it lies within a radius of 10.2.</td></tr><tr><th scope="row">Velocity</th><td>0.08 and 0.06 along two axes</td><td>A speed of 0.1, along no axis of the grid.</td></tr><tr><th scope="row">Time</th><td>384</td><td>The star moves 38.4, almost four of its radii.</td></tr><tr><th scope="row">Spacing</th><td>0.4, 0.3 and 0.24</td><td>The two finest boxes move with the star.</td></tr><tr><th scope="row">Outer edge</th><td>192</td><td>Far from the star.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">The place of the star is recorded 80 times. A straight line through the second half of the records gives the velocity. The first half is left out, because the coordinates need time to adjust.</p><h2>What it had to meet</h2><p class="tell">On the finest of three grids the boson number must stay within 0.1 %, the largest value of the field within 1 %, and the velocity over the second half of the path within 1 % of a tenth of the speed of light. The error of the boson number must fall at an order of at least 3.</p><ul class="marks"><li class="met">All three runs reach t = 384<span class="got">Roemer: all three</span></li><li class="met">Boson number within 0.1&nbsp;% of the exact one, on the finest grid<span class="got">Roemer: 0.0030&nbsp;%</span></li><li class="met">Largest field within 1&nbsp;% of 0.05, on the finest grid<span class="got">Roemer: 0.17&nbsp;%</span></li><li class="missed">Velocity over the second half of the path within 1&nbsp;% of 0.1, direction included<span class="got">Roemer: 6.1&nbsp;% too small; the direction is right</span></li><li class="met">The error of the boson number falls at order 3 or more<span class="got">Roemer: 4.21</span></li></ul><p class="small"> <a href="https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md">The criteria as they were committed</a></p><h2>Why it failed</h2><p class="tell">Failed on one point of five: the velocity is 6.1 % too small. Three grids give the same, so a finer one does not help. The direction is right. The star is still speeding up when the run ends.</p><h2>The full story</h2><p class="tell">The speed rises through the whole run: 0.075 over the first 24, 0.087 from 48 to 96, 0.092 from 144 to 192, and 0.095 over the last 48. The coordinates were expected to be quiet in the second half.</p><p class="tell">The place is read in the coordinates of the grid, and these can move by themselves. A speed that creeps towards the right value, with an undisturbed star, would fit that. It is not shown. A mistake in how the field is carried along is not excluded either.</p><p class="tell">One more thing was seen, and not judged: the error in one of Einstein’s equations grows in the second half, by a factor of about 100 on the finest grid. The cause is not known.</p><h2>What this does not show</h2><p class="tell">One light star at one speed, for less than four of its radii. The verdict on the velocity depends on the coordinates; the other criteria hardly do.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>A boson star moves at a tenth of the speed of light, obliquely to the grid, for almost four of its radii. It keeps its boson number within 0.003&nbsp;% and its largest field within 0.17&nbsp;%. <strong>But its velocity is 6.1&nbsp;% too small</strong>, on all three grids alike. It starts slow, at 0.075, and is still speeding up at the end, at 0.095. The cause is not known.</p></section><section><h3>Expected</h3><p>The same star at rest, seen from a moving frame: speed 0.1 (<a href="https://arxiv.org/abs/2108.11995">Helfer et al. 2021</a>, Sec. 2.4)</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/da8c1998/verification/new-checks-0.16c/results/README.md">The result</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/da8c1998/verification/new-checks-0.16c/results/check6/verdict.txt">The judge’s words</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><a class="next" href="check-fields-4.html"><small>Next check →</small>Star data satisfy Einstein’s equations</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -44,7 +44,7 @@
    "For the weak wave the codes differ by 8.5×10⁻⁹, 1.1×10⁻⁶ and 2.1×10⁻⁵ of the first size at t = 14, 50 and 100. For the strong wave it is 2.0×10⁻⁶, 5.3×10⁻⁵ and 1.4×10⁻³ at t = 14, 30 and 60.",
    "On coarser grids they differ more: by 15 % for the strong wave at t = 60 on 50 points, by 1.9 % on 100. The difference shrinks at about the fourth order, as it should when both solve the same problem. That was not a criterion.",
    "So two codes, and our separate program for the lapse alone, agree that the lapse’s wave does not fade in this gauge. The paper shows the metric in its figure and says of the lapse, in words, that it is pushed to a constant. Why its figure looks as it does we do not know. The failed check of the weak gauge wave stays failed.",
-    "Later both codes followed the strong wave to t = 200, with a criterion of its own set first: the moment when the lapse is below 0.5 everywhere may differ by 1.75. On 200 points it comes at t = 141.00 there and at 142.50 in Roemer, both with BSSN. So the collapse is not a fault of our program alone. It does not show that the exact wave collapses, or that either code is right. Both use differences of fourth order. And in the toolkit the constraints are violated more on the finer grid than on the coarser one from t = 100 on, 0.18 against 0.11, so by then neither grid follows the exact wave. That was seen, not judged. It is the same problem, so it is not counted as another check."
+   "Later both codes followed the strong wave to t = 200, with a criterion of its own set first: the moment when the lapse is below 0.5 everywhere may differ by 1.75. On 200 points it comes at t = 141.00 there and at 142.50 in Roemer, both with BSSN. So the collapse is not a fault of our program alone. It does not show that the exact wave collapses, or that either code is right. Both use differences of fourth order. And in the toolkit the constraints are violated more on the finer grid than on the coarser one from t = 100 on, 0.18 against 0.11, so by then neither grid follows the exact wave. That was seen, not judged. It is the same problem, so it is not counted as another check."
   ],
   "limits": "Only the lapse is compared, not the metric, the shift or the constraints. The judged runs of the strong wave end at t = 60; its later collapse was compared apart. Both codes use centred differences of fourth order and the same dissipation: part of their error is shared, and they can agree better with each other than with the exact answer.",
   "sources": [
@@ -2086,6 +2086,57 @@
    [
     "The result",
     "https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check10/verdict.txt"
+   ]
+  ]
+ },
+ "fields-17": {
+  "equations": [],
+  "setup": [
+   [
+    "Star",
+    "mini boson star, field 0.05 at the centre",
+    "Mass 0.610; 99 % of it lies within a radius of 10.2."
+   ],
+   [
+    "Velocity",
+    "0.08 and 0.06 along two axes",
+    "A speed of 0.1, along no axis of the grid."
+   ],
+   [
+    "Time",
+    "384",
+    "The star moves 38.4, almost four of its radii."
+   ],
+   [
+    "Spacing",
+    "0.4, 0.3 and 0.24",
+    "The two finest boxes move with the star."
+   ],
+   [
+    "Outer edge",
+    "192",
+    "Far from the star."
+   ]
+  ],
+  "how": "The place of the star is recorded 80 times. A straight line through the second half of the records gives the velocity. The first half is left out, because the coordinates need time to adjust.",
+  "story": [
+   "The speed rises through the whole run: 0.075 over the first 24, 0.087 from 48 to 96, 0.092 from 144 to 192, and 0.095 over the last 48. The coordinates were expected to be quiet in the second half.",
+   "The place is read in the coordinates of the grid, and these can move by themselves. A speed that creeps towards the right value, with an undisturbed star, would fit that. It is not shown. A mistake in how the field is carried along is not excluded either.",
+   "One more thing was seen, and not judged: the error in one of Einstein’s equations grows in the second half, by a factor of about 100 on the finest grid. The cause is not known."
+  ],
+  "limits": "One light star at one speed, for less than four of its radii. The verdict on the velocity depends on the coordinates; the other criteria hardly do.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/blob/da8c1998/verification/new-checks-0.16c/results/README.md"
+   ],
+   [
+    "The judge’s words",
+    "https://github.com/ncnielsen/roemer/blob/da8c1998/verification/new-checks-0.16c/results/check6/verdict.txt"
    ]
   ]
  }
