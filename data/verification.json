@@ -285,35 +285,45 @@
     },
     {
      "since": "0.2",
-     "title": "Head-on collision: failed",
+     "title": "Head-on collisions, equal and unequal holes",
      "piece": "blackholes",
      "kind": "paper",
-     "result": "Two equal black holes fall together from rest, 12.74M apart as in the paper. <strong>They radiate 5.2&nbsp;% more energy than published;</strong> 3&nbsp;% is allowed. The check was judged with 0.13.0, at 8.2&nbsp;%. About three of those eight points came from waves that were read too large on near spheres, a fault repaired in 0.15. The rest does not come from the outer edge, the spacing at the holes or the way the waves are taken to infinity: each was changed, and the main wave stays about 5&nbsp;% too strong. About two of the five points come from reading the waves at <a href=\"verification/open-problems.html#wave-spheres\">too few points</a>, found beside another code, GR-Athena++; most of the rest seems to come from reading them too near the hole. <strong>New runs of 26 December, read at more points and farther out, give 0.9&nbsp;% too much, inside the 3&nbsp;%.</strong> We knew coarse numbers of this collision before, so the row changes only when a collision of unequal holes, which nobody here has seen a number for, has been judged by the same criteria. See <a href=\"verification/black-holes.html#head-on\">A head-on collision</a>.",
-     "expected": "<a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a>, Table I, for a separation of 12.74M: radiated energy 5.39&times;10<sup>&minus;4</sup> M",
-     "verdict": "fail",
-     "mark": "energy within 3&nbsp;% (missed); a common horizon forms (met); set before the result was known",
+     "result": "Two black holes fall together from rest, 12.74M apart as in the paper. Equal holes radiate 0.9&nbsp;% more energy than published. Holes of mass ratio 1/2, run blind, radiate 0.6&nbsp;% less, and the share of the wave&rsquo;s third multipole is 1.33&nbsp;% against 1.28&nbsp;%. <strong>The first two judgements did not pass:</strong> 8.2&nbsp;% too much with 0.13.0 (5.2&nbsp;% with 0.15), then not resolved. Beside another code, GR-Athena++, we found that we read the waves at <a href=\"verification/open-problems.html#wave-spheres\">too few points</a>; most of the rest seems to come from reading them too near the hole. The weakest part is still the way to infinity: another formula moves the energy by 2.5&nbsp;%, where 3&nbsp;% is allowed. See <a href=\"verification/black-holes.html#head-on\">A head-on collision</a>.",
+     "expected": "<a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a>, Table I, for a separation of 12.74M: radiated energy 5.39&times;10<sup>&minus;4</sup> M for equal holes, 4.33&times;10<sup>&minus;4</sup> M for a mass ratio of 1/2",
+     "verdict": "pass",
+     "mark": "energy within 3&nbsp;% (met); mass of the final hole within 0.003 (met); both hold on a coarser grid, with half the points and with another way to infinity (met)",
      "criteria": {
-      "source": "https://github.com/ncnielsen/roemer/blob/5449c4de/verification/soft-checks/plan_marks.md",
-      "note": "The numbers are those of the finer run. The coarser one differs by 0.3&nbsp;%; more than 3&nbsp;% would have left the check undecided.",
+      "source": "https://github.com/ncnielsen/roemer/blob/19269e8d/verification/soft-checks/head-on-third/PLAN.md",
+      "note": "The numbers are those of the finer runs. On the coarser grid the energy differs by 0.2&nbsp;% (equal) and 1.7&nbsp;% (unequal), with half the points by less than 0.1&nbsp;%, with another formula for the way to infinity by 2.6 and 2.5&nbsp;%; more than 3&nbsp;% would have left the check undecided. The final mass lies 0.0006 and 0.0017 low; the second is not explained.",
       "list": [
        {
-        "criterion": "Radiated energy, extrapolated to infinity: 5.39&times;10<sup>&minus;4</sup> M&nbsp;&plusmn;&nbsp;3&nbsp;%",
-        "ours": "5.83&times;10<sup>&minus;4</sup> M, 8.2&nbsp;% more (repeated with 0.15: 5.2&nbsp;% more)",
-        "verdict": "missed"
+        "criterion": "Radiated energy, equal holes: 5.39&times;10<sup>&minus;4</sup> M&nbsp;&plusmn;&nbsp;3&nbsp;%",
+        "ours": "0.9&nbsp;% more (8.2&nbsp;% at the first judgement, 24 December)",
+        "verdict": "met"
        },
        {
-        "criterion": "A common horizon forms",
-        "ours": "found from t = 80M to the end",
+        "criterion": "Radiated energy, mass ratio 1/2, blind: 4.33&times;10<sup>&minus;4</sup> M&nbsp;&plusmn;&nbsp;3&nbsp;%",
+        "ours": "0.6&nbsp;% less",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Mass of the final hole, equal holes, from t = 100M to 180M: 0.99946&nbsp;&plusmn;&nbsp;0.003",
+        "ours": "0.9988 to 0.9989",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Mass of the final hole, mass ratio 1/2: 0.99957&nbsp;&plusmn;&nbsp;0.003",
+        "ours": "0.9978 to 0.9979",
         "verdict": "met"
        }
       ]
      },
      "paper": "<a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a>",
-     "quantity": "Radiated energy of a head-on collision from 12.74M apart",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5449c4de\"><code>5449c4de</code></a>, 23 Dec 2026",
+     "quantity": "Radiated energy of head-on collisions from 12.74M apart, equal holes and mass ratio 1/2",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/c47b1fc8\"><code>c47b1fc8</code></a>, 26 Dec 2026",
      "judged": "criteria set before the result was known",
-     "judged_note": "before the runs from the published separation",
-     "outcome": "8.2&nbsp;% too much with 0.13.0, 5.2&nbsp;% with 0.15: failed. New runs, read at more points and farther out, give 0.9&nbsp;%: inside. The row changes when a blind run of unequal holes has been judged too"
+     "judged_note": "before the runs; the unequal holes blind, coarse numbers of the equal ones were known",
+     "outcome": "0.9&nbsp;% too much for equal holes, 0.6&nbsp;% too little for unequal ones, run blind: passed at the third judgement. The first failed with 8.2&nbsp;%, the second was not resolved"
     },
     {
      "since": "0.5",

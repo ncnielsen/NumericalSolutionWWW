@@ -780,8 +780,8 @@
   "setup": [
    [
     "Masses",
-    "0.5 and 0.5",
-    "Bare masses of the two holes; their sum is M = 1."
+    "0.5 and 0.5; 1/3 and 2/3",
+    "Two collisions. In each the masses add up to M = 1."
    ],
    [
     "Distance",
@@ -790,34 +790,40 @@
    ],
    [
     "Finest spacing",
-    "M/16",
-    "8 cells for each hole’s mass. The paper has 21."
+    "1/32 M, and 1.25 times as wide in the coarser runs",
+    "1 M at the spheres."
    ],
    [
     "Outer wall",
-    "96 M",
+    "264 M",
     "Half the side of the box. The paper has 512 M."
    ],
    [
     "Spheres",
-    "r = 25, 30, 35, 40, 45 M",
-    "Where the waves are read. The paper reads between 40 and 90 M."
+    "r = 25 to 60 M, every 5 M",
+    "The energy is taken from 40 to 60 M. Each sphere has 96 rings of points. The paper reads between 40 and 90 M."
    ],
    [
     "Run length",
-    "180 M",
-    "The holes meet at t ≈ 68 M; the waves pass the outer sphere at about 128 M."
+    "200 M",
+    "The final hole’s mass is read from t = 100 to 180 M."
    ]
   ],
-  "how": "Ψ₄ is recorded on five spheres. At each moment of the wave a straight line in 1/r through the five values gives the value at infinity, as in the paper. Adding up once in time gives the news, and its square, added up again, the energy. The first 20 M are left out, because the start data contain a false burst.",
+  "how": "Ψ₄ is recorded on eight spheres. At each moment of the wave a straight line in 1/r through the values of the outer five gives the value at infinity, as in the paper. Adding up once in time gives the news, and its square, added up again, the energy. The first 20 M are left out, because the start data contain a false burst.",
   "story": [
-   "Both runs, at two spacings, agree to 0.3 %. That looks convincing but is not, because they share the same spheres. With the inner three spheres alone the energy is 15 % too high, with the outer three 16 %, and with a curve instead of a straight line 83 %. An answer that moves so much with the method cannot be trusted to 3 %.",
-   "The evolution is not cleared either. The final hole’s mass falls from 0.992 to 0.981 and rises again to 0.986, where an energy loss of 0.0005 should leave 0.999. The coarser run found the final horizon at one moment only.",
+   "The first judgement, 24 December: failed with 8.2 % too much. Both runs, at two spacings, agree to 0.3 %. That looks convincing but is not, because they share the same spheres. With the inner three spheres alone the energy is 15 % too high, with the outer three 16 %, and with a curve instead of a straight line 83 %. An answer that moves so much with the method cannot be trusted to 3 %.",
+   "We first held the final hole’s mass against the evolution, because it seemed to fall and rise again. That was wrong: we had read the horizon where only 2.7 grid cells cover its radius. Read on a finer box the mass is steady.",
    "In planning the next attempt we found two weaknesses in the set-up. The wall was so near that a disturbance from it could reach the outermost sphere before the waves’ peak did, and the grid at the holes was coarser than our own check of run files recommends. Whether they explain the excess is not known. We also found that the analysis read between recorded times by straight lines. With smooth curves the excess is 9 %, not 8 %; the verdict is the same.",
-   "On the evening of 25 December the old run was made again with version 0.15. The holes moved exactly as before, but the excess fell from 8.2 to 5.2 %. The difference is a repair in how the waves are read on near spheres. We had written that this repair explains nothing of the excess. That was wrong: we had judged it by a formula that corrects too much close to the holes. Next, one change at a time: the wall farther out, and a finer grid at the holes. After that comes a new judgement, at two spacings, with spheres to 60 M and the waves carried to infinity by characteristic extraction. The limit stays at 3 %."
+   "On the evening of 25 December the old run was made again with version 0.15. The holes moved exactly as before, but the excess fell from 8.2 to 5.2 %. The difference is a repair in how the waves are read on near spheres. We had written that this repair explains nothing of the excess. That was wrong: we had judged it by a formula that corrects too much close to the holes. The second judgement, that night, was not resolved.",
+   "Then the same collision was computed with another code, GR-Athena++, on a coarse grid. It gave 1.006 of the published energy, ours 1.037. Looking for the difference we found that our spheres had only 12 rings of points, so short ripples in the fields were counted as waves. With 48 rings, and spheres farther out, the excess is gone.",
+   "The third judgement, 26 December: we knew coarse numbers of the equal holes, so a pair of unequal holes was run blind beside them. Both passed. A finer comparison with the other code is under way."
   ],
-  "limits": "One separation out of three in the paper. The energy only: neither the shape of the wave nor its timing is compared.",
+  "limits": "One distance out of three in the paper, and mass ratios 1 and 1/2. Only the energy, its share in the third multipole and the final mass are compared, not the shape of the wave. The way to infinity is the weakest part: with a parabola instead of a line the energy is 2.5 % lower.",
   "sources": [
+   [
+    "The criteria, committed before the runs, and all three results",
+    "https://github.com/ncnielsen/roemer/blob/19269e8d/verification/soft-checks/head-on-third/PLAN.md"
+   ],
    [
     "The criteria, committed before the judgement",
     "verification/soft-checks/plan_marks.md"

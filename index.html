@@ -79,7 +79,7 @@
 		<h2>What it does today</h2>
 		<!-- gen:verification_tally -->
 <ul class="tally">
-<li><strong>Compared with published results:</strong> 35 comparisons: 14 passed, 18 failed, 3 in progress.</li>
+<li><strong>Compared with published results:</strong> 35 comparisons: 15 passed, 17 failed, 3 in progress.</li>
 <li><strong>Tested against exact solutions:</strong> 54 checks: 47 passed, 7 failed.</li>
 <li><strong>Compared with other codes on the same problem:</strong> 3 comparisons: 2 passed, 1 failed.</li>
 <li><strong>Regression tests:</strong> 30 checks: 30 passed, 0 failed.</li>
@@ -118,7 +118,7 @@ roemer run --out results my_run.toml</code></pre>
 <ul class="log">
 			<li><strong>26 December 2026: a hole that starts in its final shape stays there, but its error shrinks too slowly.</strong> The metric is off by at most 0.0027&nbsp;% after 50M, where 0.12&nbsp;% is allowed. On finer grids the error should fall at order 3 and falls at 1.2, so the comparison failed. Why is not known. The criteria were set before the runs. Of the 35 comparisons with papers 14 have passed, 18 failed and 3 are in progress. <a href="verification/check-blackholes-16.html">The check</a>.</li>
 			<li><strong>26 December 2026: a fast-spinning black hole from FUKA keeps its mass and spin.</strong> A hole of spin 0.84, computed by the initial-data code FUKA, is evolved for 98M. Its spin stays within 0.033&nbsp;% of the start. A first reading failed, because our search lost the horizon; the second, with the same criteria, passed. The reader for such holes comes with 0.16. <a href="verification/check-blackholes-17.html">The check</a>.</li>
-			<li><strong>25 December 2026, release 0.15: one black-hole run on two computers.</strong> Computationally equivalent to one card; waves read at one radius are repaired.</li>
+			<li><strong>26 December 2026: head-on collisions of black holes give the published energy.</strong> Equal holes radiate 0.9&nbsp;% more than published, and holes of mass ratio 1/2, run blind, 0.6&nbsp;% less; 3&nbsp;% is allowed. This check had failed on 24 December with 8.2&nbsp;%. Beside another code, GR-Athena++, we found that we read the waves at too few points and too near the hole. <a href="verification/check-blackholes-5.html">The check</a>.</li>
 		</ul>
 <!-- /gen:news_latest -->
 	</div>
