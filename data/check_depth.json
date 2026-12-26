@@ -2295,5 +2295,45 @@
     "https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole"
    ]
   ]
+ },
+ "harmonic-8": {
+  "equations": [
+   [
+    "√∫|Cₐ|² / √∫(∂i gₐb)²",
+    "The measured error. Cₐ is the constraint of this formulation, zero for an exact solution; gₐb is the metric of spacetime. Both sums run over the points outside r = 2.1M."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "spin (0.1, 0.2, 0.3)M, 0.374M in all, at rest",
+    "The exact Kerr solution in Kerr–Schild coordinates. The spin points along no axis of the grid."
+   ],
+   [
+    "Grids",
+    "four nested cubes of 41, 61 and 81 points a side; finest spacing 0.2M, 0.133M and 0.1M",
+    "The outer face is at 32M and holds the exact values. The inside is cut out at r = 1.5M."
+   ],
+   [
+    "End",
+    "1000M",
+    "A tenth of the published time. A pass would have been a pass to 1000M only."
+   ]
+  ],
+  "how": "The constraint error is added up over all points outside r = 2.1M and divided by the size of the metric’s slopes there. Its mean from 900M to 1000M is compared with its mean from 100M to 200M.",
+  "story": [
+   "The plan predicted this failure: at spin 0.7M the error had grown by about 30 % in 200M, and nothing had been changed since."
+  ],
+  "limits": "The paper’s method converges exponentially and ours at fourth order, so only the behaviour of the errors is compared, not their size. The paper’s outer boundary is another one too.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/new-checks-0.16c/results"
+   ]
+  ]
  }
 }

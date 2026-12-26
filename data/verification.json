@@ -1204,6 +1204,41 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.16",
+     "title": "A spinning hole, cut out of the grid, for a long time: failed",
+     "piece": "excision",
+     "kind": "paper",
+     "result": "A hole of spin 0.374M, tilted against the grid, is left alone for 1000M on three grids. All three runs reach the end and the error falls at order 4.8 with a finer grid. <strong>But the error keeps growing</strong>: to 2.5, 4.6 and 3.6 times its early value, where 1&nbsp;% of growth is allowed. On the finest grid the hole&rsquo;s mass is 0.16&nbsp;% too large at the end. The cause is not known.",
+     "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0512093\">Lindblom et al. 2006</a>, second test: a constraint error that changes by at most 0.7&nbsp;% in 10&nbsp;000M",
+     "verdict": "fail",
+     "mark": "three runs to 1000M (met); constraint error at 900M to 1000M at most 1&nbsp;% above that at 100M to 200M (missed); order 3.5 or more (met)",
+     "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0512093\">Lindblom et al. 2006</a>",
+     "quantity": "How much the constraint error of a resting, spinning hole grows in 1000M",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/9930d534\"><code>9930d534</code></a>, 24 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "All runs reach 1000M and converge, but the error grows to between 2.5 and 4.6 times its early value: failed. Why is not known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md",
+      "list": [
+       {
+        "criterion": "All three runs reach 1000M",
+        "ours": "all three",
+        "verdict": "met"
+       },
+       {
+        "criterion": "In each run the mean constraint error over 900M to 1000M is at most 1&nbsp;% above the mean over 100M to 200M",
+        "ours": "+148&nbsp;%, +361&nbsp;% and +256&nbsp;% (0.2M, 0.133M, 0.1M)",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "The error at 900M to 1000M falls from 0.133M to 0.1M at order 3.5 or more",
+        "ours": "order 4.81",
+        "verdict": "met"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/harmonic-excision.html"

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>A spinning hole, cut out of the grid, for a long time — Verification — Numerical Solution</title>
+	<meta name="description" content="A spinning hole, cut out of the grid, for a long time: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-excision.html">Excision (cutting black holes out of the grid)</a><a href="area-excision-paper.html">Published results</a><span aria-current="page">A spinning hole, cut out of the grid, for a long time</span></nav><h1>A spinning hole, cut out of the grid, for a long time</h1><p class="verdict"><span class="pill fail">Failed</span><span>Published results, on the main branch, for 0.16</span></p><p class="lead">All runs reach 1000M and converge, but the error grows to between 2.5 and 4.6 times its early value: failed. Why is not known</p><h2>The problem</h2><p class="tell">A spinning hole that is left alone does not change, however long one waits. Its inside is cut out of the grid here. If the outside slowly changes all the same, that is an error of our own, and in a long run it adds up.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>M</dt><dd>The total mass, used as the unit of length and time as well. For one solar mass M is 1.48 km or 0.0049 ms.</dd></div></dl><h2>In formulas</h2><dl class="formulas"><div><dt>√∫|Cₐ|² / √∫(∂i gₐb)²</dt><dd>The measured error. Cₐ is the constraint of this formulation, zero for an exact solution; gₐb is the metric of spacetime. Both sums run over the points outside r = 2.1M.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Hole</th><td>spin (0.1, 0.2, 0.3)M, 0.374M in all, at rest</td><td>The exact Kerr solution in Kerr–Schild coordinates. The spin points along no axis of the grid.</td></tr><tr><th scope="row">Grids</th><td>four nested cubes of 41, 61 and 81 points a side; finest spacing 0.2M, 0.133M and 0.1M</td><td>The outer face is at 32M and holds the exact values. The inside is cut out at r = 1.5M.</td></tr><tr><th scope="row">End</th><td>1000M</td><td>A tenth of the published time. A pass would have been a pass to 1000M only.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">The constraint error is added up over all points outside r = 2.1M and divided by the size of the metric’s slopes there. Its mean from 900M to 1000M is compared with its mean from 100M to 200M.</p><h2>What it had to meet</h2><p class="tell">Three grids must all reach 1000M. The error of the constraints may grow by at most 1 % between the first and the last hundreds of M; in the published runs it grows by at most 0.7 % in ten times that time. And it must shrink at order 3.5 or more on a finer grid.</p><ul class="marks"><li class="met">All three runs reach 1000M<span class="got">Roemer: all three</span></li><li class="missed">In each run the mean constraint error over 900M to 1000M is at most 1&nbsp;% above the mean over 100M to 200M<span class="got">Roemer: +148&nbsp;%, +361&nbsp;% and +256&nbsp;% (0.2M, 0.133M, 0.1M)</span></li><li class="met">The error at 900M to 1000M falls from 0.133M to 0.1M at order 3.5 or more<span class="got">Roemer: order 4.81</span></li></ul><p class="small"> <a href="https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md">The criteria as they were committed</a></p><h2>Why it failed</h2><p class="tell">Failed on the growth. The error is between 2.5 and 4.6 times as large at the end as early on. It does shrink at order 4.8 on a finer grid, so finer grids put the trouble off but do not remove it. Slow growth was known at spin 0.7M; now it is shown at half that spin too. The outer edge and the points at the cut are the suspects. Neither is shown.</p><h2>The full story</h2><p class="tell">The plan predicted this failure: at spin 0.7M the error had grown by about 30 % in 200M, and nothing had been changed since.</p><h2>What this does not show</h2><p class="tell">The paper’s method converges exponentially and ours at fourth order, so only the behaviour of the errors is compared, not their size. The paper’s outer boundary is another one too.</p><dl class="facts"><div><dt>Compared</dt><dd>How much the constraint error of a resting, spinning hole grows in 1000M</dd></div><div><dt>With</dt><dd><a href="https://arxiv.org/abs/gr-qc/0512093">Lindblom et al. 2006</a></dd></div><div><dt>Criteria set</dt><dd><a href="https://github.com/ncnielsen/roemer/commit/9930d534"><code>9930d534</code></a>, 24 Dec 2026, before the runs</dd></div><div><dt>How judged</dt><dd>Criteria set before the result was known</dd></div></dl><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>A hole of spin 0.374M, tilted against the grid, is left alone for 1000M on three grids. All three runs reach the end and the error falls at order 4.8 with a finer grid. <strong>But the error keeps growing</strong>: to 2.5, 4.6 and 3.6 times its early value, where 1&nbsp;% of growth is allowed. On the finest grid the hole&rsquo;s mass is 0.16&nbsp;% too large at the end. The cause is not known.</p></section><section><h3>Published</h3><p><a href="https://arxiv.org/abs/gr-qc/0512093">Lindblom et al. 2006</a>, second test: a constraint error that changes by at most 0.7&nbsp;% in 10&nbsp;000M</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/9930d534/verification/new-checks-0.16c/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/tree/main/verification/new-checks-0.16c/results">The result</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
