@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 17 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 17 of 28</div>
 		<h1>Initial data: the extended conformal thin sandwich</h1>
 	</div>
 </section>
@@ -106,7 +106,8 @@ is the lapse of maximal slicing, ∂_tK = 0, which comes with the data.</p>
 <h2 id="matter"><a class="header" href="#matter">Matter</a></h2>
 <p>Matter enters through the trait <code>XctsMatter</code>. It returns ρ, S and S_i at a position, optionally as
 ψ^p times the physical values (the conformally rescaled sources of some matter models). <code>TovMatter</code> is a
-TOV star. Boson stars and other fields implement the same trait.</p>
+TOV star. It gives ψ⁸ρ and ψ⁸S with the star’s own ψ. That matters: with the physical ρ the equation for ψ has two solutions, and for a compact star
+the solver finds the wrong one; with ψ⁸ρ there is one. A matter model of your own should do the same. Boson stars and other fields implement the same trait.</p>
 <h2 id="in-a-run-file"><a class="header" href="#in-a-run-file">In a run file</a></h2>
 <pre><code class="language-toml">[initial_data]
 kind = "xcts"
@@ -131,6 +132,7 @@ rho_c = 1.28e-3
 [fluid.atmosphere]
 rho_atm = 1e-10          # the atmosphere's density
 </code></pre>
+<p>The run stops before it begins if the star found is not the one asked for (ψ more than 2 % from the TOV star’s at any point).</p>
 <p>The run files use a flat conformal metric, K = 0, ∂_tK = 0 and ū = 0. For other free data, use the library.
 Black holes and a star together are not available yet. <code>roemer check</code> describes the data and the solver.</p>
 <h2 id="from-the-library"><a class="header" href="#from-the-library">From the library</a></h2>

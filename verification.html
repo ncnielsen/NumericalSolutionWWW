@@ -96,7 +96,7 @@
 <!-- gen:verification_status -->
 <div class="table-responsive">
 <table class="data status-summary">
-<caption>Verification status today. 12 of the 123 checks were added after the latest release, 0.15.0 of 25 Dec 2026, and speak for the development version.</caption>
+<caption>Verification status today. 0 of the 123 checks were added after the latest release, 0.16.0 of 26 Dec 2026, and speak for the development version.</caption>
 <thead><tr><th scope="col">Compared with</th><th scope="col" class="num">All</th><th scope="col" class="num"><span class="cc-pass"><span class="cc-icon" aria-hidden="true">&#10004;</span></span> Passed</th><th scope="col" class="num"><span class="cc-fail"><span class="cc-icon" aria-hidden="true">&#10008;</span></span> Failed</th><th scope="col" class="num"><span class="cc-untested"><span class="cc-icon" aria-hidden="true">&#8987;</span></span> In progress</th></tr></thead>
 <tbody>
 <tr><th scope="row">Published results</th><td class="num"><a href="verification/list-paper.html">36</a></td><td class="num"><a href="verification/list-paper-pass.html">15</a> (42&nbsp;%)</td><td class="num"><a href="verification/list-paper-fail.html">18</a> (50&nbsp;%)</td><td class="num"><a href="verification/list-paper-progress.html">3</a> (8&nbsp;%)</td></tr>
@@ -111,7 +111,7 @@
 
 <h2 id="verification">Verification by physics area</h2>
 <p>Each area of physics against each kind of comparison. &ldquo;None yet&rdquo; marks a gap we want to fill.</p>
-<p>Items marked &ldquo;on the main branch&rdquo; are in the development version, not yet in the released <!-- gen:fact:version -->0.15.0<!-- /gen:fact:version -->.</p>
+<p>Items marked &ldquo;on the main branch&rdquo; are in the development version, not yet in the released <!-- gen:fact:version -->0.16.0<!-- /gen:fact:version -->.</p>
 <!-- gen:verification_overview -->
 <div class="table-responsive">
 <table class="data area-matrix">
@@ -157,7 +157,7 @@
 <p>A run can stop at a checkpoint and continue later, on another device or another machine. The tests require that the continued run is computationally equivalent to the straight run, and that a damaged checkpoint, or one written by a different run, is refused rather than resumed. The tests and their results: <a href="verification/checkpoints.html">Checkpoints</a>.</p>
 
 <h2 id="automated">Automated tests</h2>
-<p><!-- gen:fact:tests_total -->1197<!-- /gen:fact:tests_total --> tests (ignored slow tests included) are listed by <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the cluster tool and the research projects&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
+<p><!-- gen:fact:tests_total -->1357<!-- /gen:fact:tests_total --> tests (ignored slow tests included) are listed by <code>cargo test --release</code> on the released version, in the core, the tensor library, the GPU crate, the program, the cluster tool and the research projects&rsquo; crates; the GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
 <ul>
 <li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the pages of each area of physics list them.</li>
 <li><strong>Computational equivalence.</strong> A run stopped at a checkpoint and resumed equals the straight run; the GPU equals the processor; a one-point-wide benchmark channel equals the line of a full cube.</li>

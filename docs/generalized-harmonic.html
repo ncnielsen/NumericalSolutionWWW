@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 15 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 15 of 28</div>
 		<h1>The generalized harmonic formulation and excision</h1>
 	</div>
 </section>
@@ -111,7 +111,7 @@ the two have not been tested together, and one-sided differences grow in the 3D 
 spacing = 0.4
 points = 41
 levels = 3
-boundary = "radiative"   # or "fixed": level 0's band keeps its values (stationary data)
+boundary = "fixed"       # level 0's outer band keeps its values (the default for a hole at rest); or "radiative" (below)
 follow = true
 [initial_data]
 kind = "kerr_schild"     # also "flat", "gauge_wave", "linear_wave" (amplitude)
@@ -143,6 +143,11 @@ every = 1.0
 kind = "horizon"
 every = 2.0
 </code></pre>
+<p><strong>The outer boundary.</strong> <code>"fixed"</code> keeps the outer band of level 0 at the initial values. For a black hole at rest these are exact, so this is the default there.
+<code>"radiative"</code> applies an outgoing-wave condition to every field; it is the default for all other data: flat space, waves and a moving hole. Do not use it for a hole at rest.
+It treats the fields as waves on flat space that fall off like 1/r, but the stored gauge source of a Kerr–Schild hole falls off like 1/r². The condition moves it at the
+edge although nothing happens there, and the disturbance travels inward: with 33 points at h = 0.4M on one level the irreducible mass is 2 % too small at t = 15M. With
+<code>"fixed"</code> a wave that reaches the edge is reflected, so a disturbed hole needs an edge far enough away. A checkpoint goes on with the boundary its run was begun with.</p>
 <p><code>roemer run</code> and <code>roemer check</code> read these files (<code>formulation = "gh"</code> sends them to the GH reader); runs write
 <code>&lt;name&gt;.h5</code> and resume from <code>checkpoints/&lt;name&gt;.ckpt</code>. The Hamiltonian and momentum constraints and the horizon are
 measured by the Z4c code’s own measurements on the same spacetime (the GH state converted to ADM data).</p>
@@ -167,8 +172,10 @@ only, and on fine grids (0.2M and finer) the run becomes non-finite, with the sh
 converge at fourth order but grow on Kerr–Schild slices after about 10M. A treatment for moving holes is open.</li>
 <li><strong>At h = 0.1M and finer keep the shift term on</strong> (the default with <code>scheme = "copy"</code>): without it a Schwarzschild
 hole becomes non-finite within the first 15M.</li>
-<li><strong>Spinning holes are tested up to a = 0.7M, to 300M.</strong> Their constraint drifts upwards about linearly in time; the
-cause has not been found (the outer boundary is one candidate). Watch the <code>constraints</code> observer in long runs.</li>
+<li><strong>The error of a spinning hole grows with time.</strong> At a = 0.7M, tested to 300M, the constraint drifts upwards about
+linearly. At a = 0.37M, tested to 1000M, it grows to 2.5 to 4.6 times its early value on three grids, and the hole’s
+mass is 0.16 % too large at the end on the finest (0.1M). A finer grid makes the error smaller but does not stop the
+growth. The cause has not been found (the outer boundary is one candidate). Watch the <code>constraints</code> observer in long runs.</li>
 </ul>
 <h2 id="other-systems-on-these-grids"><a class="header" href="#other-systems-on-these-grids">Other systems on these grids</a></h2>
 <p><code>gh::grid::PointKernel</code> is the right-hand side at a point (field count, the leading fields with second derivatives,

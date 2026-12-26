@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 5 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 5 of 28</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
@@ -96,7 +96,7 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 <tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum through each sphere, at infinity from each sphere and by extrapolation, the strain</td></tr>
 <tr><td><code>roemer cce RUN.h5</code></td><td>Cauchy-characteristic extraction: the strain, news and Ψ₄ at null infinity from a <code>cce_worldtube</code> record</td></tr>
 <tr><td><code>roemer cce memory CCE.h5</code></td><td>the displacement memory and the balance-law report of a <code>roemer cce</code> output</td></tr>
-<tr><td><code>roemer fuka-points FILE.toml</code>, <code>roemer lorene-points FILE.toml</code></td><td>the grid points at which FUKA’s or LORENE’s exporter evaluates a binary-neutron-star data set</td></tr>
+<tr><td><code>roemer fuka-points FILE.toml</code>, <code>roemer lorene-points FILE.toml</code></td><td>the grid points at which FUKA’s or LORENE’s exporter evaluates a data set (a binary of neutron stars, or one black hole from FUKA)</td></tr>
 <tr><td><code>roemer convert FILE...</code></td><td>write a format-3 run file for each file an extension converts</td></tr>
 <tr><td><code>roemer upgrade FILE...</code></td><td>rewrite format-2 run files in format 3, comments kept</td></tr>
 <tr><td><code>roemer extensions</code></td><td>list the extensions built in and the run-file pieces they add</td></tr>
@@ -135,7 +135,7 @@ change between versions, and the changelog marks each such change as breaking. E
 LORENE and FUKA (reached through run files), generalized harmonic and scalar–Gauss–Bonnet evolution, cosmology, neutrinos, extraction to null infinity and the testbeds. It
 changes without notice, and only the cargo feature <code>internals</code> opens it:</p>
 <pre><code class="language-toml">[dependencies]
-numerical-relativity = { version = "0.15", features = ["internals"] }
+numerical-relativity = { version = "0.16", features = ["internals"] }
 </code></pre>
 <p>The GPU crate and the program <code>roemer</code> switch this feature on for themselves. Cargo builds the core once for a whole program, so a program that uses them can reach
 internal modules too: go by the documentation, not by what compiles.</p>

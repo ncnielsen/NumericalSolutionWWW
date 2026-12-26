@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 14 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 14 of 28</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
@@ -57,7 +57,7 @@ extrinsic curvature is the Bowen–York solution. The conformal factor is ψ = 1
 with u from the puncture equation, solved by fixed-point iteration of the 4th-order Poisson
 solver. On refined grids (run files), the coarsest box is solved with far-field boundary values and every
 finer box with boundary values interpolated from its parent’s solution (<code>BowenYorkData::solve_with_boundary</code>),
-so the data do not depend on the boxes’ sizes.</li>
+so the data do not depend on the boxes’ sizes. Run files with one or two such holes use the spectral solver below instead.</li>
 </ul>
 <p>Here’s a single spinning black hole, solved and loaded onto a grid:</p>
 <pre><code class="language-rust no_run">use numerical_relativity::initial_data::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
@@ -107,9 +107,14 @@ let data = TwoPunctures::solve(&amp;p, SpectralResolution::default())?;
 println!("M_ADM = {}", data.adm_mass());
 tree.fill_from_adm(data.adm(InitialLapse::PreCollapsed)); // any grid or RefinedTree
 </code></pre>
-<p>In run files, <code>solver = "spectral"</code> under <code>[initial_data]</code> (with <code>kind = "punctures"</code>) selects it;
+<p>In run files it is the default for one or two punctures with a momentum or a spin (<code>kind = "punctures"</code>);
 the optional keys <code>n_a</code>, <code>n_b</code>, <code>n_phi</code> set the resolution (4–64 each; the preconditioner needs
-8 (n_a n_b)² (n_phi/2 + 1) bytes, 180 MB at the default). The default stays <code>"finite-difference"</code>.</p>
+8 (n_a n_b)² (n_phi/2 + 1) bytes, 180 MB at the default). Three or more such punctures are solved with finite
+differences on the run’s own boxes, and <code>solver = "finite-difference"</code> selects that for one or two as well.</p>
+<p>Finite differences need a fine coarsest level: it alone fixes the mass seen far away, because the finer boxes take their edge from it and
+give nothing back. On the grids of the R1 binary, with a coarsest spacing of 2, 5/3 and 4/3, the ADM mass comes out as 0.9913, 1.0014 and 0.9919 instead of
+0.9957. For three or more holes, make the coarsest spacing small compared with the mass of the smallest hole where the far field matters, or compare two spacings.
+Holes at rest need no solver.</p>
 <h3 id="thin-sandwich-data-xcts"><a class="header" href="#thin-sandwich-data-xcts">Thin-sandwich data (<code>xcts</code>)</a></h3>
 <p><code>numerical_relativity::initial_data::xcts</code> solves the extended conformal thin-sandwich equations for the
 same punctures, or for general free data and matter. It returns the lapse and shift of a quasi-equilibrium
@@ -240,6 +245,30 @@ residual expansion, a measure of the accuracy.</li>
 puncture away from the search centre. For two Brill–Lindquist holes it finds the common horizon and
 agrees with an independent axisymmetric solver (<code>benchmarks/tools/bl_common_horizon.py</code>) to 10⁻⁴ in
 shape.</p>
+<p><strong>Give the horizon a box that reaches at least twice its radius.</strong> The horizon grows in coordinate radius as the gauge settles, the search starts from a sphere 1.3 times the last radius, and every surface needs three
+cells to the box’s faces. In a tighter box the search starts closer to the horizon, or from the last surface. A horizon that does not fit its box is not found: the row stays empty, and the log says once why and which level
+would do. The observer never changes its level by itself. <code>roemer check</code> warns beforehand, with 0.8 of the mass as the radius the horizon will reach.
+In the library <code>search_horizon</code> returns the reason why there is no horizon (<code>NoHorizon</code>): the start does not fit, the surface left the grid, shrank to nothing, did not converge, or has a large expansion left.</p>
+<p><strong>Give the horizon at least 5 cells to its radius</strong>, better 8 or more. These are the errors of M_irr on known horizons of mass 1 (<code>l_max</code> = 6, the
+worst of three places between the grid points):</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Cells to the mean radius</th><th>Schwarzschild, isotropic</th><th>Kerr, a = 0.6</th><th>Kerr, a = 0.9</th><th>Largest residual × 2 M_irr</th></tr>
+</thead>
+<tbody>
+<tr><td>2.7</td><td>not found, or a smaller surface</td><td>4 × 10⁻²</td><td>9 × 10⁻²</td><td>0.8</td></tr>
+<tr><td>4</td><td>2 × 10⁻³</td><td>4 × 10⁻³</td><td>4 × 10⁻²</td><td>0.13</td></tr>
+<tr><td>5.3</td><td>5 × 10⁻⁴</td><td>1 × 10⁻³</td><td>8 × 10⁻³</td><td>0.07</td></tr>
+<tr><td>8</td><td>8 × 10⁻⁵</td><td>1 × 10⁻⁴</td><td>5 × 10⁻⁴</td><td>0.008</td></tr>
+<tr><td>10.7</td><td>3 × 10⁻⁵</td><td>4 × 10⁻⁵</td><td>3 × 10⁻⁴</td><td>0.003</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>(Kerr in Kerr–Schild coordinates.) A run warns of a horizon with fewer than 5 cells and of a surface whose residual times 2 M_irr is above 0.1, and marks them in the
+<a href="outputs.html">output</a>; in Rust ask <code>Horizon::cells</code> and <code>Horizon::keeps_expansion</code>. The second can also be a correct common horizon that is deeply
+waisted, just after it forms: its harmonics up to <code>l_max</code> do not represent it. The horizon of a puncture that does not spin has a radius of half its mass at the
+start and of about 0.8 of its mass once the gauge has settled, so a hole with 10 cells per mass can be warned of in the first moments only: the attribute gives the last time.</p>
 <p>Mind the units if you compare with the literature: a common horizon exists for equal bare
 masses m only below a separation of 1.532 m, that is 0.766 for a total mass of 1. Near that separation
 the common horizon is deeply waisted. <code>horizon::find_common_horizon</code> starts

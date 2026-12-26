@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 18 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 18 of 28</div>
 		<h1>Neutron stars: the perfect fluid</h1>
 	</div>
 </section>
@@ -397,7 +397,7 @@ t = 1000 with the spacetime evolving alongside the fluid:</p>
 <pre><code class="language-toml">format = 3
 [grid]
 spacing = 0.5
-points = 49            # the box must hold 1.2 times the star's isotropic radius
+points = 49            # the box must hold 1.2 times the star's isotropic radius; farther out is better (below)
 [initial_data]
 kind = "tov"
 k = 100.0
@@ -417,6 +417,10 @@ every = 10.0
 </code></pre>
 <p><code>roemer check</code> describes the file, and <code>roemer run</code> writes the series into one HDF5 file and checkpoints
 as for every run (a resumed star run is computationally equivalent to an uninterrupted one).</p>
+<p><strong>Keep the outer edge well away from the star.</strong> This small box is quick to run, but its edge makes the star drift once a
+signal from there has reached it: with the edge at 2.6 times the star’s radius the central density changed by 0.4 to 2 %
+within t = 50 (<a href="validation.html#star-near-the-edge">numbers</a>). Compare with a larger box, or put the star on
+<a href="#stars-on-refined-grids">refined grids</a>.</p>
 <p>The star itself is the solution of the Tolman–Oppenheimer–Volkoff equations, integrated from the centre and
 transformed to isotropic coordinates (<code>fluid3d::Tov</code>). For the standard test star (K = 100, Γ = 2,
 ρ_c = 1.28 × 10⁻³, units G = c = M_☉ = 1) it gives a gravitational mass 1.400, an areal radius 9.586 and a
@@ -563,7 +567,7 @@ something replaces the conserved variables. Each such thing is a term of its bud
 <tr><td>covered-cell reset</td><td><code>covered</code></td><td>a failed recovery under a finer box (above)</td><td>none on the composite grid (the restriction replaces the cell)</td></tr>
 <tr><td>strong-field reset</td><td><code>strong_field</code></td><td>a failed recovery where √γ &gt; 30 or within 1.2 horizon radii</td><td>the cell’s D replaced by the atmosphere’s</td></tr>
 <tr><td>excision</td><td><code>excised</code></td><td>inside the horizon where α &lt; <code>excision_lapse</code>, or a failed recovery there</td><td>the matter falling in</td></tr>
-<tr><td>τ ≤ 0</td><td><code>tau_nonpositive</code></td><td>a cell with τ ≤ 0 above the floor’s threshold, taken as atmosphere at any density</td><td>the cell’s D</td></tr>
+<tr><td>τ too low</td><td><code>tau_nonpositive</code></td><td>a cell above the floor’s threshold with τ at or below the lowest value the equation of state allows, taken as atmosphere at any density. That value is 0, and −s D with a nuclear table, s being its energy shift: bound matter has a negative specific energy, and cold matter at rest a negative τ</td><td>the cell’s D</td></tr>
 <tr><td>failure below <code>reset_below</code></td><td><code>reset_below</code></td><td>a failed recovery with D below <code>reset_below</code></td><td>the cell’s D; none with <code>failed_recovery = "keep_density"</code> (D kept, S and τ recomputed)</td></tr>
 <tr><td>cold recovery</td><td><code>cold</code></td><td>a failed recovery with D below <code>cold_below</code>: D and S kept, a cold pressure</td><td>none (the pressure changes)</td></tr>
 <tr><td>cold recovery, α &lt; 0.2</td><td><code>cold_collapsed</code></td><td>the same at any density where the lapse is below 0.2</td><td>none</td></tr>
@@ -640,7 +644,7 @@ value:</p>
 60, 100, 200, 300), and the constraint norms match to 0.2 %. None became unstable. The two variants that keep D
 remove 20 to 600 times less rest mass through interventions. What they keep partly reaches the outer boundary
 later, so the outflow grows by about 30 %. The cold recovery changes only the primitives. Its cells keep their
-too-small τ, so some of them later meet τ ≤ 0 and are reset there. <code>keep_density</code> raises τ to the cold value,
+too-small τ, so some of them later meet the lowest τ allowed and are reset there. <code>keep_density</code> raises τ to the cold value,
 which leaves almost nothing for those resets. The same cell is corrected again in many steps: at ε = 10⁻⁶ the Newton
 recovery of the corrected state is at its round-off. That is why there are more corrections than resets. <code>keep_density</code> is the default (above). The
 merger benchmark’s coarse run with it lost 275 times less rest mass to the merger
@@ -798,7 +802,8 @@ magnetic field, neutrinos, excision and the rest-mass budget, and a checkpoint r
 table, which another code evolves. <code>roemer</code> says so by name.</li>
 <li>A failed recovery is reported in the same cell as on one card. The failure snapshot is the same too unless the box that fails has a
 sibling that one card would have stepped before it: then the snapshot shows a somewhat later state.</li>
-<li>So far this is tested with emulated cards only; its speed on real ones has not been measured.</li>
+<li>Tested on up to four NVIDIA A100 cards in one computer: no value differs from one card’s, and a pair of stars ran 3.10 times as fast on
+four cards as on one. One comparison, neutrino transport with a magnetic field on four cards, has not been completed.</li>
 </ul>
 <p>These are the GPU’s checks (<code>fluid_tree</code> tests of the GPU crate), each comparing every value with the processor:</p>
 <div class="table-wrapper">

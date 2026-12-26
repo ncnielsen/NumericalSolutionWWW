@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 26 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 26 of 28</div>
 		<h1>Waveforms at null infinity: Cauchy-characteristic extraction</h1>
 	</div>
 </section>
@@ -57,6 +57,7 @@ kind = "cce_worldtube"
 every = 0.5          # time between samples (the characteristic evolution interpolates in time)
 radius = 50.0        # the worldtube's coordinate radius
 l_max = 16           # angular resolution of the record (default 16)
+# n_theta = 48       # rings of the sphere it is read from, 2 n_theta points on each (default 48, or 2 (l_max + 1) if that is more)
 # centre = [0.0, 0.0, 0.0]   # default: [grid] centre
 </code></pre>
 <p>The observer works on refinement boxes of vacuum spacetime (black holes, the fundamental fields) and of stars. It
@@ -67,6 +68,9 @@ recorded: <code>roemer cce</code> interpolates the coefficients in time (an 8-po
 that polynomial, so any gauge and any formulation can supply data. Sample often enough to resolve the waves in
 time: <code>every</code> at most about a tenth of the shortest period you care about. <code>roemer cce</code> warns of a gap in the samples, which it
 interpolates across.</p>
+<p>The sphere has more rings than the l_max + 1 that its coefficients need, so that <a href="outputs.html#waves-short-waves">short waves in the fields</a> are not taken for low modes;
+<code>n_theta</code> changes neither the number of coefficients nor the size of the file. <code>roemer check</code> and the start of a run warn of an <code>n_theta</code> below 48, and the
+attribute <code>&lt;series&gt;_rings</code> of the output says how many there were.</p>
 <p>Choose a radius that is outside the strong field and well inside the outer boundary, with a few cells of margin
 on the level that holds it. Larger is not always better: the level holding a large sphere is coarse. For the R1
 binary (outer boundary at 80 M), record two radii (two observers), 30 and 50 M on levels 0–1, to check that the result does not depend on the choice, and take the waveform from the outer one.

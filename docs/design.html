@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.15.0, chapter 12 of 28</div>
+		<div class="kicker">User guide for 0.16.0, chapter 12 of 28</div>
 		<h1>Design</h1>
 	</div>
 </section>
@@ -75,7 +75,7 @@ rebuilt from an error criterion, on the processor and the GPU.</li>
 </li>
 <li><strong>Time:</strong> the method of lines with classical RK4, or the low-storage 5-stage 4th-order scheme
 of Carpenter and Kennedy, which halves the memory.</li>
-<li><strong>Boundaries:</strong> periodic, or a Sommerfeld radiative condition with the NewRad correction.</li>
+<li><strong>Boundaries:</strong> periodic, or a Sommerfeld radiative condition with the NewRad correction, or without it (<code>[evolution] outer_edge</code>, <a href="run-files.html">Run files</a>).</li>
 <li><strong>Initial data:</strong> the elliptic equations (Bowen–York punctures, conformally flat matter data) are
 solved with the same 4th-order Laplacian by conjugate gradients preconditioned with one multigrid
 V-cycle of the 2nd-order Laplacian, which works on any grid size; it stops at the same residual as
