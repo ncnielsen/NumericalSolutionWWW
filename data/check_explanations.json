@@ -1314,6 +1314,14 @@
    ],
    "criteria": "After 100M the lapse on the horizon must be within 0.2 % of the known value, and the curvature there and the size of the throat within 1 %. The errors of the first two must also shrink on finer grids, unless they are already tiny.",
    "why": "Passed: the lapse agrees to six digits, the curvature to 0.01 % and the throat to 0.13 %. On all three grids the first two were far inside the limits."
+  },
+  "blackholes-16": {
+   "problem": "A hole at rest settles into one definite shape. If we start it in exactly that shape, nothing should change. So whatever does change is an error of our own, and it can be measured directly.",
+   "terms": [
+    "M"
+   ],
+   "criteria": "After 50M the metric outside the hole may be off by at most 0.12 %, the largest error in the published run on the same grid. And on a grid twice as fine the error must be at least 8 times smaller.",
+   "why": "Failed on the second point. The error is 0.0027 %, far below the limit, but on the grid twice as fine it is only 2.3 times smaller. So something other than the grid’s main error is left. It is smooth, and on the finer grids largest between the ends of two refinement boxes, so the joins between boxes are the first suspect. That is not shown yet."
   }
  }
 }

@@ -470,6 +470,36 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.16",
+     "title": "A hole that starts in its final shape: failed",
+     "piece": "blackholes",
+     "kind": "paper",
+     "result": "A hole that starts on its final slice should stay as it is, so every change is the code&rsquo;s own error. After 50M the metric is off by at most 0.0027&nbsp;%, where 0.12&nbsp;% is allowed. But on finer grids the error shrinks far too slowly: at order 1.2, where 3 was asked for. <strong>Why is not known.</strong> What is left is smooth and, on the finer grids, largest between the ends of two refinement boxes.",
+     "expected": "<a href=\"https://arxiv.org/abs/0804.0628\">Hannam et al. 2008</a>, Sec. V.A: an error of at most 0.12&nbsp;%, converging at fourth order",
+     "verdict": "fail",
+     "mark": "error of the metric from the horizon to 100M at most 0.12&nbsp;% (met); it falls at order 3 or more from M/21.3 to M/42.7 (missed)",
+     "paper": "<a href=\"https://arxiv.org/abs/0804.0628\">Hannam et al. 2008</a>",
+     "quantity": "How far a hole drifts from the final shape it starts in, on three grids",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/93c4779f\"><code>93c4779f</code></a>, 25 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "Error 45 times smaller than allowed, but it shrinks at order 1.2 instead of 3: failed. Why is not known",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/93c4779f/verification/stationary-trumpet/PLAN.md",
+      "list": [
+       {
+        "criterion": "Largest error of the metric (&gamma;&#771;<sub>xx</sub>) from the horizon to 100M, after 50M on the grid M/21.3, at most 0.12&nbsp;%",
+        "ours": "0.0027&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "The same error falls from M/21.3 to M/42.7 at order 3 or more",
+        "ours": "order 1.21 (0.0027, 0.0017, 0.0012&nbsp;%)",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/black-holes.html"

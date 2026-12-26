@@ -2198,5 +2198,50 @@
     "verification/new-checks-0.16b/runs/trumpet_high_100.toml"
    ]
   ]
+ },
+ "blackholes-16": {
+  "equations": [
+   [
+    "(∂t − βⁱ∂i) α = −2αK",
+    "The rule for the lapse α. The hole’s final slice is the one that this rule leaves unchanged."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "one of mass M, no spin, at rest",
+    "It starts on its final slice, in the coordinates in which our rule for the shift is at rest too."
+   ],
+   [
+    "Grids",
+    "finest spacing M/21.3, M/32 and M/42.7",
+    "The paper’s three grids: eight nested boxes, outer edge at 192M."
+   ],
+   [
+    "End",
+    "50M",
+    "The first whole step at or after it."
+   ]
+  ],
+  "how": "The exact slice is computed by a second program. Its metric is subtracted from the run’s along a line through the hole, from the horizon to 100M.",
+  "story": [
+   "The first plan used the paper’s coordinates. Before any run we found that our rule for the shift does not keep those, and the plan was changed.",
+   "One point of the test of the start data was missed by a hair (order 3.49 instead of 3.5), and a finer pair of grids was added. Both are told in the plan, and both came before any run."
+  ],
+  "limits": "One hole without spin, at rest. The check says nothing about gravitational waves. The limit of 0.12 % was found in other coordinates than ours.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/93c4779f/verification/stationary-trumpet/PLAN.md"
+   ],
+   [
+    "The result",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/stationary-trumpet/results"
+   ],
+   [
+    "The run files",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/stationary-trumpet/runs"
+   ]
+  ]
  }
 }
