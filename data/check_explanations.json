@@ -344,7 +344,7 @@
     "form"
    ],
    "criteria": "In harmonic slicing the slip and the error may be at most twice the paper’s, the order must be 3.5 to 4.5, and a run may not end before 90 % of the time the paper’s lasted. In the puncture gauge the ripple of the lapse must fall to a tenth; that number is our own.",
-   "why": "Failed, because of the puncture gauge only. In harmonic slicing all criteria are met. In the puncture gauge the lapse falls to zero everywhere at T ≈ 140 to 157: time stands still in the whole box. The criterion was then met by its letter, since a lapse of zero has no ripple, and is counted as failed all the same. The likely cause: in this gauge a strong wave steepens until no grid can hold it. An established code, the Einstein Toolkit, does the same: its lapse collapses at t = 141.00, ours at 142.50 with the same form of the equations. That does not show that either is right, so the check stays failed."
+   "why": "Failed, mainly because of the puncture gauge. In harmonic slicing all criteria are met but one: on the coarsest grid the error of CCZ4 exceeds 1 from T = 677 on, which our plan counts as a crash. In the puncture gauge the lapse falls to zero everywhere at T ≈ 140 to 157: time stands still in the whole box. The criterion was then met by its letter, since a lapse of zero has no ripple, and is counted as failed all the same. The likely cause: in this gauge a strong wave steepens until no grid can hold it. An established code, the Einstein Toolkit, does the same: its lapse collapses at t = 141.00, ours at 142.50 with the same form of the equations. That does not show that either is right, so the check stays failed."
   },
   "benchmarks-5": {
    "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. In the shifted wave the grid points also slide sideways, so more terms of the equations are tested. The ripple is weak, one per cent.",
@@ -358,7 +358,7 @@
     "form"
    ],
    "criteria": "With CCZ4 the run must last 1000 crossing times and slip by at most twice the paper’s error, scaled to this wave. With Z4c only the order is judged, because no published value exists. In the puncture gauge the run must not crash.",
-   "why": "Passed: the slip is about 1.3 times the paper’s, inside the factor of 2, and the order is 4.00."
+   "why": "Passed: the slip is about 1.3 times the paper’s, inside the factor of 2, and the order is 4.00. With the puncture gauge no run crashes, which is all that was asked; the wave in the lapse does not die out there, as in the check without a shift."
   },
   "benchmarks-6": {
    "problem": "A gauge wave is flat, empty space described in rippling coordinates. Nothing physical happens, so the exact answer is known at every moment; yet the equations have to work hard, because the coordinates move. In the shifted wave the grid points also slide sideways. The ripple is strong, ten per cent.",
@@ -373,7 +373,7 @@
     "form"
    ],
    "criteria": "With CCZ4 the run must last 1000 crossing times, slip by at most 0.53 and 0.77 rad and converge at an order of 3.5 to 4.5. For Z4c only the order is judged. The puncture gauge is judged as for the gauge wave without a shift.",
-   "why": "Failed, because of the puncture gauge only: the lapse falls to zero everywhere at T ≈ 126 to 135, most likely because a strong wave steepens in this gauge until no grid can hold it. Without a shift, the wave of this height collapses in another code too, the Einstein Toolkit; the shifted one has not been tried there. In harmonic slicing all criteria are met, though on the finer grid the slip is almost four times the paper’s; the limit had been set from the coarser one."
+   "why": "Failed, mainly because of the puncture gauge: the lapse falls to zero everywhere at T ≈ 126 to 135, most likely because a strong wave steepens in this gauge until no grid can hold it. Without a shift, the wave of this height collapses in another code too, the Einstein Toolkit; the shifted one has not been tried there. In harmonic slicing all criteria are met but one: on the coarsest grid the error of CCZ4 exceeds 1 from T = 463 on, which our plan counts as a crash. On the finer grid the slip is almost four times the paper’s; the limit had been set from the coarser one."
   },
   "benchmarks-7": {
    "problem": "The Gowdy universe is an exact solution of Einstein’s equations: a small universe, closed on itself, filled with gravitational waves and expanding. Unlike the gauge waves it has real curvature. As it expands, distances and the lapse grow without limit, and sooner or later the numbers become too large for the calculation.",
