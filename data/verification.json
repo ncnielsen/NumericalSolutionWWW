@@ -288,7 +288,7 @@
      "title": "Head-on collision: failed",
      "piece": "blackholes",
      "kind": "paper",
-     "result": "Two equal black holes fall together from rest, 12.74M apart as in the paper. <strong>They radiate 5.2&nbsp;% more energy than published;</strong> 3&nbsp;% is allowed. The check was judged with 0.13.0, at 8.2&nbsp;%. About three of those eight points came from waves that were read too large on near spheres, a fault repaired in 0.15. The rest does not come from the outer edge, the spacing at the holes or the way the waves are taken to infinity: each was changed, and the main wave stays about 5&nbsp;% too strong. About two of the five points come from reading the waves at <a href=\"verification/open-problems.html#wave-spheres\">too few points</a>, found beside another code, GR-Athena++; about three stay, and their cause is not known. New runs will be judged. See <a href=\"verification/black-holes.html#head-on\">A head-on collision</a>.",
+     "result": "Two equal black holes fall together from rest, 12.74M apart as in the paper. <strong>They radiate 5.2&nbsp;% more energy than published;</strong> 3&nbsp;% is allowed. The check was judged with 0.13.0, at 8.2&nbsp;%. About three of those eight points came from waves that were read too large on near spheres, a fault repaired in 0.15. The rest does not come from the outer edge, the spacing at the holes or the way the waves are taken to infinity: each was changed, and the main wave stays about 5&nbsp;% too strong. About two of the five points come from reading the waves at <a href=\"verification/open-problems.html#wave-spheres\">too few points</a>, found beside another code, GR-Athena++; most of the rest seems to come from reading them too near the hole. <strong>New runs of 26 December, read at more points and farther out, give 0.9&nbsp;% too much, inside the 3&nbsp;%.</strong> We knew coarse numbers of this collision before, so the row changes only when a collision of unequal holes, which nobody here has seen a number for, has been judged by the same criteria. See <a href=\"verification/black-holes.html#head-on\">A head-on collision</a>.",
      "expected": "<a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a>, Table I, for a separation of 12.74M: radiated energy 5.39&times;10<sup>&minus;4</sup> M",
      "verdict": "fail",
      "mark": "energy within 3&nbsp;% (missed); a common horizon forms (met); set before the result was known",
@@ -313,7 +313,7 @@
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5449c4de\"><code>5449c4de</code></a>, 23 Dec 2026",
      "judged": "criteria set before the result was known",
      "judged_note": "before the runs from the published separation",
-     "outcome": "8.2&nbsp;% too much with 0.13.0, 5.2&nbsp;% with 0.15: failed. About two of the five points come from reading the waves at too few points; the cause of the rest is not known"
+     "outcome": "8.2&nbsp;% too much with 0.13.0, 5.2&nbsp;% with 0.15: failed. New runs, read at more points and farther out, give 0.9&nbsp;%: inside. The row changes when a blind run of unequal holes has been judged too"
     },
     {
      "since": "0.5",
@@ -497,6 +497,44 @@
         "criterion": "The same error falls from M/21.3 to M/42.7 at order 3 or more",
         "ours": "order 1.21 (0.0027, 0.0017, 0.0012&nbsp;%)",
         "verdict": "missed"
+       }
+      ]
+     }
+    },
+    {
+     "since": "0.16",
+     "title": "A fast-spinning hole from FUKA keeps its mass and spin",
+     "piece": "blackholes",
+     "kind": "code",
+     "result": "A single hole of spin 0.84, computed by the initial-data code FUKA, is evolved for 98M. Roemer reads mass and spin off its horizon. On the finer grid the spin stays within 0.033&nbsp;% of 0.84, and the horizon never shrinks by more than 0.003&nbsp;%. The hole takes up 0.6&nbsp;% of mass in the first 20M, about as much as FUKA&rsquo;s data hold outside it. <strong>The first reading failed:</strong> the evolution was the same, but our search lost the horizon after the start. The second reading, with the same criteria, looks for it in a larger box.",
+     "expected": "FUKA 3.0.0: angular momentum 0.84, irreducible mass 0.878233 at the start, total mass 1.00616",
+     "verdict": "pass",
+     "mark": "mass within 0.05&nbsp;% and spin within 0.1&nbsp;% at the start; spin within 0.5&nbsp;% to the end; the horizon shrinks by at most 0.05&nbsp;%; how the inside is filled changes nothing outside",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/ceb2cf33\"><code>ceb2cf33</code></a>, 26 Dec 2026, before the runs",
+     "judged": "criteria set before the result was known",
+     "outcome": "Spin within 0.033&nbsp;% for 98M: passed at the second reading; the first failed because our search lost the horizon",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/ceb2cf33/verification/fuka-hole/PLAN.md",
+      "list": [
+       {
+        "criterion": "At the start: irreducible mass within 0.05&nbsp;%, spin within 0.1&nbsp;%",
+        "ours": "0.0025&nbsp;% and 0.0030&nbsp;% on the coarse grid, 0.0002&nbsp;% and 0.0007&nbsp;% on the finer",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Spin within 0.5&nbsp;% of 0.84 at every output, and closer on the finer grid",
+        "ours": "0.089&nbsp;% and 0.033&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "The irreducible mass never falls by more than 0.05&nbsp;%; the hole&rsquo;s mass at most 1.00717",
+        "ours": "0.003&nbsp;%; 1.00577",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Two ways of filling the inside: mass within 0.02&nbsp;%, spin 0.05&nbsp;%, wave 1&nbsp;%, violation of the constraints 10&nbsp;%",
+        "ours": "0.003&nbsp;%, 0.001&nbsp;%, 0.36&nbsp;%, 2.7&nbsp;%",
+        "verdict": "met"
        }
       ]
      }

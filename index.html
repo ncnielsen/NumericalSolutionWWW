@@ -81,7 +81,7 @@
 <ul class="tally">
 <li><strong>Compared with published results:</strong> 35 comparisons: 14 passed, 18 failed, 3 in progress.</li>
 <li><strong>Tested against exact solutions:</strong> 54 checks: 47 passed, 7 failed.</li>
-<li><strong>Compared with other codes on the same problem:</strong> 2 comparisons: 1 passed, 1 failed.</li>
+<li><strong>Compared with other codes on the same problem:</strong> 3 comparisons: 2 passed, 1 failed.</li>
 <li><strong>Regression tests:</strong> 30 checks: 30 passed, 0 failed.</li>
 </ul>
 <p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>
@@ -117,8 +117,8 @@ roemer run --out results my_run.toml</code></pre>
 		<!-- gen:news_latest -->
 <ul class="log">
 			<li><strong>26 December 2026: a hole that starts in its final shape stays there, but its error shrinks too slowly.</strong> The metric is off by at most 0.0027&nbsp;% after 50M, where 0.12&nbsp;% is allowed. On finer grids the error should fall at order 3 and falls at 1.2, so the comparison failed. Why is not known. The criteria were set before the runs. Of the 35 comparisons with papers 14 have passed, 18 failed and 3 are in progress. <a href="verification/check-blackholes-16.html">The check</a>.</li>
+			<li><strong>26 December 2026: a fast-spinning black hole from FUKA keeps its mass and spin.</strong> A hole of spin 0.84, computed by the initial-data code FUKA, is evolved for 98M. Its spin stays within 0.033&nbsp;% of the start. A first reading failed, because our search lost the horizon; the second, with the same criteria, passed. The reader for such holes comes with 0.16. <a href="verification/check-blackholes-17.html">The check</a>.</li>
 			<li><strong>25 December 2026, release 0.15: one black-hole run on two computers.</strong> Computationally equivalent to one card; waves read at one radius are repaired.</li>
-			<li><strong>25 December 2026: gravitational waves of the early universe pass on the paper&rsquo;s own grid.</strong> Strong density waves in the young universe make gravitational waves. With 512&sup3; points, on four rented graphics cards, Roemer&rsquo;s peak is 4.2&nbsp;% and its total strength 0.9&nbsp;% above a published calculation (<a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>); 7.5 and 7&nbsp;% were allowed. <strong>The same comparison had failed on 256&sup3; points</strong>, 24 and 20&nbsp;% too low. The criteria were set before both runs. Of the 33 comparisons with papers 13 have now passed, 17 failed and 3 are in progress. <a href="verification/scalar-induced-gw/index.html#fine">The numbers &rarr;</a></li>
 		</ul>
 <!-- /gen:news_latest -->
 	</div>

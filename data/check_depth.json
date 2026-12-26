@@ -2243,5 +2243,51 @@
     "https://github.com/ncnielsen/roemer/tree/main/verification/stationary-trumpet/runs"
    ]
   ]
+ },
+ "blackholes-17": {
+  "equations": [
+   [
+    "M² = M_irr² + J²/(4 M_irr²)",
+    "The mass of a spinning hole from its horizon’s area (the irreducible mass) and its angular momentum J."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "mass 1, spin 0.84, at rest",
+    "FUKA 3.0.0’s data at 17 points."
+   ],
+   [
+    "Grids",
+    "finest spacing 0.024 and 0.016",
+    "Nine nested boxes, outer edge at 197M."
+   ],
+   [
+    "End",
+    "98M",
+    "The horizon is read every 3.07M."
+   ]
+  ],
+  "how": "The horizon is found on the box with twice the finest spacing. Its area gives the irreducible mass, and its angular momentum the spin. Runs with the inside filled in two ways are compared.",
+  "story": [
+   "The first plan searched the horizon on the finest box only. The search lost it after the first outputs, and the check failed.",
+   "The plan of the second reading first named the wrong cause and counted the boxes wrongly. Both were corrected, in the open, before the finer run began.",
+   "The criteria are the same in both readings."
+  ],
+  "limits": "One hole, at rest, for 98M. It says nothing about finer spacings, much longer runs, moving holes or gravitational waves far away.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/ceb2cf33/verification/fuka-hole/PLAN.md"
+   ],
+   [
+    "Both verdicts and the results",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole/results"
+   ],
+   [
+    "The run files",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole"
+   ]
+  ]
  }
 }
