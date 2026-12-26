@@ -169,7 +169,7 @@
  },
  {
   "version": "0.17",
-  "theme": "The rebuild, and the last breaking changes",
+  "theme": "The rebuild, and a new run-file format",
   "status": "Planned",
   "ids": "",
   "adds": "The same physics on a simpler structure. Today each equation is written twice, for processors and for graphics cards, and the order of work in a time step many times over. In 0.17 each equation is written once and the time step is one list of operations that every kind of hardware works through. It is done in steps, and <strong>no result may change by a single bit</strong>. The aim: faster runs on processors, and every kind of physics on several cards. Where a graphics card would become slower, today&rsquo;s version stays. <strong>Breaking:</strong> a new format for run files, and files in older formats are no longer read; checkpoints and extensions change too.",
