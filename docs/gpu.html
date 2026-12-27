@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 9 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 9 of 28</div>
 		<h1>GPU and RAM expansion</h1>
 	</div>
 </section>
@@ -272,7 +272,7 @@ For one uniform grid evolved through the library:</p>
 compiled as C++ by the system’s <code>g++</code>, with <code>-ffp-contract=off</code> so that no multiply and add are fused into one
 rounding (what <code>fmad = false</code> does for NVRTC), and the rest of the crate is the code that runs on a card. The GPU
 tests then run on any machine:</p>
-<pre><code class="language-sh">cargo test --release -p numerical-relativity-gpu --features emulate
+<pre><code class="language-sh">cargo test --release -p roemer-gpu --features emulate
 </code></pre>
 <p>That checks the kernels’ arithmetic and the order of the host’s launches against the processor’s Rust, for computational equivalence.
 It also behaves like a card where the host can get it wrong: copies to and from pinned host memory are

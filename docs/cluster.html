@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 10 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 10 of 28</div>
 		<h1>Running on several machines</h1>
 	</div>
 </section>
@@ -49,8 +49,7 @@ SSH.</p>
 rented graphics card, joined over SSH (and a VPN, if they are in different places).</p>
 <pre><code class="language-sh">cargo install roemer     # `roemer cluster …` is part of the program
 </code></pre>
-<p>Its state folder is <code>~/.roemer-cluster</code> (or <code>$ROEMER_CLUSTER_DIR</code>), and its code is the library crate
-<code>numerical-relativity-cluster</code>.</p>
+<p>Its state folder is <code>~/.roemer-cluster</code> (or <code>$ROEMER_CLUSTER_DIR</code>). Its code is in the crate <code>roemer</code> (feature <code>cluster</code>, on by default).</p>
 <h2 id="how-it-works"><a class="header" href="#how-it-works">How it works</a></h2>
 <p>Three ideas keep it simple and the results trustworthy:</p>
 <ul>
@@ -170,7 +169,7 @@ writes its HDF5 file every 5 minutes and at each checkpoint, so a segment should
 come out inconclusive).</p>
 <h2 id="a-private-network"><a class="header" href="#a-private-network">A private network</a></h2>
 <p>The workers only need to be reachable by SSH. That’s easy on one home network; for machines in different
-places, <code>cluster/vpn/</code> in the
+places, <code>tools/vpn/</code> in the
 repository sets up a self-hosted WireGuard network (Headscale) with SSH keys only:</p>
 <ul>
 <li><code>setup_server.sh</code> on the machine that coordinates the network: it needs one TCP port reachable from

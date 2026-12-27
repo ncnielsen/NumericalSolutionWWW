@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 5 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 5 of 28</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
@@ -76,9 +76,8 @@ fn main() -&gt; numerical_relativity::Result&lt;()&gt; {
 <tr><th>Crate</th><th>What it is</th><th>Main entry points</th><th>API</th></tr>
 </thead>
 <tbody>
-<tr><td><code>numerical-relativity</code></td><td>the core: every system, the mesh, initial data, measurements, run files, the CPU code</td><td><code>prelude</code>, <code>run::simulation::Simulation</code>, <code>run::runfile::parse</code> and <code>run::runner::run</code>, <code>Error</code></td><td><a href="https://docs.rs/numerical-relativity">docs.rs</a></td></tr>
-<tr><td><code>numerical-relativity-gpu</code></td><td>the NVIDIA (CUDA) and AMD (HIP, <code>--features hip</code>) backends, computationally equivalent (identical to the last bit) to the processor’s results</td><td><code>GpuBackend</code> and <code>gpu_options()</code> for run files, <code>evolvers</code> for a <code>Simulation</code>, <code>GpuMatter</code> for your own matter, <code>gpu_available()</code></td><td><a href="https://docs.rs/numerical-relativity-gpu">docs.rs</a></td></tr>
-<tr><td><code>numerical-relativity-cluster</code></td><td><code>roemer cluster</code>: independent runs on several machines over SSH</td><td><code>main_with</code></td><td><a href="https://docs.rs/numerical-relativity-cluster">docs.rs</a></td></tr>
+<tr><td><code>roemer-core</code></td><td>the core, in Rust code <code>numerical_relativity</code>: every system, the mesh, initial data, measurements, run files, the CPU code</td><td><code>prelude</code>, <code>run::simulation::Simulation</code>, <code>run::runfile::parse</code> and <code>run::runner::run</code>, <code>Error</code></td><td><a href="https://docs.rs/roemer-core">docs.rs</a></td></tr>
+<tr><td><code>roemer-gpu</code></td><td>the NVIDIA (CUDA) and AMD (HIP, <code>--features hip</code>) backends, computationally equivalent (identical to the last bit) to the processor’s results</td><td><code>GpuBackend</code> and <code>gpu_options()</code> for run files, <code>evolvers</code> for a <code>Simulation</code>, <code>GpuMatter</code> for your own matter, <code>gpu_available()</code></td><td><a href="https://docs.rs/roemer-gpu">docs.rs</a></td></tr>
 <tr><td><code>roemer</code></td><td>the program <code>roemer</code>; as a library it re-exports the core unchanged (<code>roemer::run</code> is <code>numerical_relativity::run</code>)</td><td><code>cli::main_with</code>, <code>cli::builtin_extensions</code></td><td><a href="https://docs.rs/roemer">docs.rs</a></td></tr>
 </tbody>
 </table></div>
@@ -130,12 +129,12 @@ pages show which comparisons passed and which failed:</p>
 </table></div>
 </div>
 <h3 id="what-you-can-rely-on"><a class="header" href="#what-you-can-rely-on">What you can rely on</a></h3>
-<p>What <a href="https://docs.rs/numerical-relativity">docs.rs</a> shows is what programs are meant to build on; the table above lists its modules. Until 1.0 it can still
+<p>What <a href="https://docs.rs/roemer-core">docs.rs</a> shows is what programs are meant to build on; the table above lists its modules. Until 1.0 it can still
 change between versions, and the changelog marks each such change as breaking. Everything else is internal: the kernels, the run loop, checkpoints, the imports of
 LORENE and FUKA (reached through run files), generalized harmonic and scalar–Gauss–Bonnet evolution, cosmology, neutrinos, extraction to null infinity and the testbeds. It
 changes without notice, and only the cargo feature <code>internals</code> opens it:</p>
 <pre><code class="language-toml">[dependencies]
-numerical-relativity = { version = "0.16", features = ["internals"] }
+roemer-core = { version = "0.16", features = ["internals"] }
 </code></pre>
 <p>The GPU crate and the program <code>roemer</code> switch this feature on for themselves. Cargo builds the core once for a whole program, so a program that uses them can reach
 internal modules too: go by the documentation, not by what compiles.</p>
@@ -323,7 +322,7 @@ match numerical_relativity::run::runfile::parse("format = 3\n[grid]\npoints = \"
 </div>
 <p><code>psi4::sample_psi4</code> gives Ψ₄ on a sphere from <code>weyl_fields()</code> and <code>metric_fields()</code>; <code>psi4::Psi4Flux</code> and <code>psi4::ffi_flux</code> give the
 radiated energy and angular momentum. The full API is on
-<a href="https://docs.rs/numerical-relativity">docs.rs</a>.</p>
+<a href="https://docs.rs/roemer-core">docs.rs</a>.</p>
 <h2 id="extensions"><a class="header" href="#extensions">Extensions</a></h2>
 <p>If your research needs its own initial data, matter or measurements in ordinary run files, or has grown run files of
 its own, you can add it to <code>roemer</code> as an extension rather than writing a separate program: see

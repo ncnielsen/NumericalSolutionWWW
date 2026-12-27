@@ -62,7 +62,7 @@
 <p>Which cards are tested: <a href="scalability/gpus.html">supported GPUs</a>.</p>
 
 <h2 id="install">Install</h2>
-<pre><code>cargo install --git https://github.com/ncnielsen/roemer --tag v0.16.0 --locked roemer</code></pre>
+<pre><code>cargo install --git https://github.com/ncnielsen/roemer --tag v0.16.1 --locked roemer</code></pre>
 <p>Until 28 December 2026 this installs it from GitHub, because the package is being registered anew on crates.io. After that, <code>cargo install roemer</code> is enough.</p>
 <p>This installs the program <code>roemer</code>, which runs and checks run files.</p>
 
@@ -87,10 +87,10 @@ roemer run --out results first.toml</code></pre>
 
 <h2 id="library">As a library</h2>
 <pre><code>[dependencies]
-numerical-relativity = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->"
-numerical-relativity-gpu = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
-<p>The API is documented on <a href="https://docs.rs/numerical-relativity">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model.</p>
-<p>The core crate is also published under the software&rsquo;s name: <code>roemer = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->"</code> gives the same crate (a facade that re-exports <code>numerical-relativity</code>, same version), and Cargo can rename it in your own code: <code>roemer = { package = "numerical-relativity", version = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
+roemer-core = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->"
+roemer-gpu = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
+<p>The API is documented on <a href="https://docs.rs/roemer-core">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model. In Rust code the crates are called <code>numerical_relativity</code> and <code>numerical_relativity_gpu</code>.</p>
+<p>The core crate is also published under the software&rsquo;s name: <code>roemer = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->"</code> gives the same crate (a facade that re-exports <code>roemer-core</code>, same version), and Cargo can rename it in your own code: <code>roemer = { package = "roemer-core", version = "<!-- gen:fact:version_short -->0.16<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
 
 <h2 id="python">From Python</h2>
 <pre><code>pip install roemer              # or: pip install numerical-relativity (the same package)</code></pre>

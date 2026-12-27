@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 26 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 26 of 28</div>
 		<h1>Waveforms at null infinity: Cauchy-characteristic extraction</h1>
 	</div>
 </section>
@@ -215,7 +215,7 @@ with exact answers: passed. The memory: passed at the worldtube r = 30 only. Bes
 From r = 50 the two agree in the default settings (news 1.3 × 10⁻⁴, strain 5.4 × 10⁻⁴); from r = 30 they do not, and there SpECTRE’s own two resolutions differ by as much as the wave is high (<a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/README.md">the numbers</a>).
 Both programs use the same method, so this says nothing about the method. Results and pass marks:
 <a href="https://numericalsolution.com/verification/waves.html">Waves and null infinity</a>. The tests are in
-<code>solver/src/cce/tests.rs</code> (<code>cargo test --release -p numerical-relativity cce::</code>).</p>
+<code>solver/src/cce/tests.rs</code> (<code>cargo test --release -p roemer-core cce::</code>).</p>
 <h2 id="diagnostic-options"><a class="header" href="#diagnostic-options">Diagnostic options</a></h2>
 <p>Diagnostic options of <code>roemer cce</code> (for checks, not routine use): <code>--l-filter L</code> (default l_max − 2), <code>--l-record L</code>
 (the recorded modes used, default l ≤ l_filter: modes the filtered evolution cannot follow spoil the memory), <code>--n-phi N</code>

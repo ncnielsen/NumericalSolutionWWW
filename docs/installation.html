@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 1 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 1 of 28</div>
 		<h1>Installation</h1>
 	</div>
 </section>
@@ -44,18 +44,19 @@
 libraries, if you want to call the software from your own Rust code. If you’re not sure, start with the program.
 Neither needs a GPU or anything beyond stable Rust; the GPU and nightly parts below are optional.</p>
 <h2 id="the-program"><a class="header" href="#the-program">The program</a></h2>
-<pre><code class="language-sh">cargo install roemer
+<pre><code class="language-sh">cargo install roemer                   # for NVIDIA cards and for computers without a card
+cargo install roemer --features hip    # for AMD cards
 </code></pre>
 <p>You’ll need <a href="https://rustup.rs">Rust</a> (stable, 1.88 or newer). <code>roemer</code> runs on the CPU anywhere; for the
 GPU, see below.</p>
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <p>To use the software from your own program, add it to your <code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-numerical-relativity = "0.16"
-numerical-relativity-gpu = "0.16"     # optional: GPU backend (CUDA and HIP)
+roemer-core = "0.16"    # in your code: numerical_relativity
+roemer-gpu = "0.16"     # optional: GPU backend (CUDA and HIP); in your code: numerical_relativity_gpu
 </code></pre>
 <p>The core crate is also available under the software’s name, <strong>Roemer</strong>: the crate <code>roemer</code> (the program’s
-crate) is a facade that re-exports <code>numerical-relativity</code> unchanged, with the same version. Without its default
+crate) is a facade that re-exports <code>roemer-core</code> unchanged, with the same version. Without its default
 feature <code>cli</code> it is the bare library, without the program and the GPU crate:</p>
 <pre><code class="language-toml">[dependencies]
 roemer = { version = "0.16", default-features = false }
@@ -64,7 +65,7 @@ roemer = { version = "0.16", default-features = false }
 extensions (see <a href="extensions.html">Extensions</a>). To write <code>roemer::…</code> in your code while depending on the core crate
 itself, let Cargo rename it:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { package = "numerical-relativity", version = "0.16" }
+roemer = { package = "roemer-core", version = "0.16" }
 </code></pre>
 <h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
 <p>You don’t need a graphics card, but if you want to use one, here’s what it takes:</p>

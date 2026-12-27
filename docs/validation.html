@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 28 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 28 of 28</div>
 		<h1>Running the tests</h1>
 	</div>
 </section>
@@ -48,17 +48,17 @@ run, the results and the status of each area of physics, failures included) is o
 physics.</p>
 <h2 id="the-test-suite"><a class="header" href="#the-test-suite">The test suite</a></h2>
 <pre><code class="language-sh">cargo test --release                                     # the whole suite
-cargo test --release -p numerical-relativity z4c_grid    # one module
+cargo test --release -p roemer-core z4c_grid    # one module
 cargo test --release -- --ignored                        # only the longer tests (`--include-ignored`: all)
 </code></pre>
 <p>Most tests take seconds; the longer versions (three resolutions instead of two, long runs) are <code>#[ignore]</code>d.
 Each physics module has tests on problems with known answers (an exact solution, or a high-precision
 reference): the error must fall at the order the scheme promises as the grid is refined, and the tests assert
 that order with a margin. They print the errors and orders they measure (add <code>-- --nocapture</code>). For example:</p>
-<pre><code class="language-sh">cargo test --release -p numerical-relativity --test convergence_formulations --test convergence_boson_star --test convergence_refinement
-cargo test --release -p numerical-relativity --test convergence_fluid_wave --test convergence_michel --test convergence_tabulated_eos
-cargo test --release -p numerical-relativity --lib m1::convergence_tests
-cargo test --release -p numerical-relativity --test convergence_puncture -- --ignored   # single black hole, hours on 4 threads
+<pre><code class="language-sh">cargo test --release -p roemer-core --test convergence_formulations --test convergence_boson_star --test convergence_refinement
+cargo test --release -p roemer-core --test convergence_fluid_wave --test convergence_michel --test convergence_tabulated_eos
+cargo test --release -p roemer-core --lib m1::convergence_tests
+cargo test --release -p roemer-core --test convergence_puncture -- --ignored   # single black hole, hours on 4 threads
 </code></pre>
 <p>The chapters name the tests of their module (<code>gh::</code>, <code>sgb::</code>, <code>cce::</code>, <code>cosmology::</code> and so on).</p>
 <p>When a graphics card is in the machine, <code>cargo test</code> also runs the GPU tests on it. To keep the card out of a
@@ -68,18 +68,18 @@ test run (for example while it runs a simulation), hide it: <code>CUDA_VISIBLE_D
 <p>Every GPU path has a processor twin, and its tests require the GPU’s results to be computationally equivalent
 (identical to the last bit) to the processor’s: every value is compared, and the count of differing values must
 be zero. On a machine with a card:</p>
-<pre><code class="language-sh">NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --lib -- --include-ignored --test-threads 1
-NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --test run_files_on_both_devices -- --test-threads 1
+<pre><code class="language-sh">NR_REQUIRE_GPU=1 cargo test --release -p roemer-gpu --lib -- --include-ignored --test-threads 1
+NR_REQUIRE_GPU=1 cargo test --release -p roemer-gpu --test run_files_on_both_devices -- --test-threads 1
 </code></pre>
 <p><code>NR_REQUIRE_GPU</code> makes a missing device an error instead of a quiet skip, so a run on a GPU machine cannot pass by
 skipping. <code>--test-threads 1</code> keeps the tests from competing for the card’s memory. The second command runs whole run files on both
 devices, stopped on one and resumed on the other. For an AMD card, build with
 <code>--features hip</code>: <code>gpu/test_on_amd.sh</code> installs what is missing and runs the suite; <code>gpu/amd/test_day.sh</code> runs it test by test and goes on where
 it was stopped. AMD’s compiler alone checks all kernels without a card
-(<code>cargo test -p numerical-relativity-gpu --features hip kernel_programs</code>; <code>gpu/amd/README.md</code> says how to get it without installing it).</p>
+(<code>cargo test -p roemer-gpu --features hip kernel_programs</code>; <code>gpu/amd/README.md</code> says how to get it without installing it).</p>
 <p>Without a card, the feature <code>emulate</code> runs the GPU code on the processor, with the kernels compiled as C++ by the
 system’s <code>g++</code> (see <a href="gpu.html#checking-kernels-without-a-card">Checking kernels without a card</a>):</p>
-<pre><code class="language-sh">cargo test --release -p numerical-relativity-gpu --features emulate
+<pre><code class="language-sh">cargo test --release -p roemer-gpu --features emulate
 </code></pre>
 <p><a id="the-golden-runs"></a></p>
 <h2 id="the-regression-tests"><a class="header" href="#the-regression-tests">The regression tests</a></h2>
@@ -88,9 +88,9 @@ branching, failure snapshots, checkpoints), each reduced to a digest of its outp
 recorded digests; on the GPU every case must give the processor’s digests, and every checkpoint written on the
 processor must resume on the GPU to the straight run’s digest. A change that moves any bit of these runs shows at
 once. Comparisons with papers are not among them. In the code these tests are called “golden”, as in the commands here.</p>
-<pre><code class="language-sh">cargo test --release -p numerical-relativity --test golden_runs                    # on the processor
-NR_REQUIRE_GPU=1 cargo test --release -p numerical-relativity-gpu --test golden_gpu -- --test-threads 1   # on a card
-cargo test --release -p numerical-relativity-gpu --features emulate --test golden_gpu                   # without a card
+<pre><code class="language-sh">cargo test --release -p roemer-core --test golden_runs                    # on the processor
+NR_REQUIRE_GPU=1 cargo test --release -p roemer-gpu --test golden_gpu -- --test-threads 1   # on a card
+cargo test --release -p roemer-gpu --features emulate --test golden_gpu                   # without a card
 </code></pre>
 <p>After an intended change of results, record new digests with <code>ROEMER_GOLDEN_RECORD=1</code> (on the processor test),
 check them, and commit them with the change that explains them. The digests are described in

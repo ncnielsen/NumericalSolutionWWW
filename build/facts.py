@@ -13,7 +13,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.environ.get("CODE_REPO") or os.path.join(os.path.dirname(ROOT), "tensor")  # CODE_REPO: a preview from another worktree (deploy.sh)
-CRATES = {"tests_core": "numerical-relativity", "tests_gpu": "numerical-relativity-gpu"}
+CRATES = {"tests_core": "roemer-core", "tests_gpu": "roemer-gpu"}
 
 path = os.path.join(ROOT, "data", "facts.json")
 facts = json.load(open(path)) if os.path.exists(path) else {}
@@ -43,8 +43,8 @@ if os.path.exists(record):
 # kernels (.cu) outside test code. Tests: non-blank lines in test modules (#[cfg(test)] mod …), tests.rs files and the
 # crates' tests/ folders. Documentation: comment lines in the code (/// //! //) and the guide's Markdown. Blank lines
 # are not counted.
-STAT_CRATES = [("solver", "numerical-relativity"), ("gpu", "numerical-relativity-gpu"),
-               ("roemer", "roemer"), ("cluster", "numerical-relativity-cluster")]
+STAT_CRATES = [("solver", "roemer-core"), ("gpu", "roemer-gpu"),
+               ("roemer", "roemer")]
 
 
 def line_counts(text, is_test_file):

@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 19 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 19 of 28</div>
 		<h1>Neutrinos: leakage and M1 transport</h1>
 	</div>
 </section>
@@ -108,7 +108,7 @@ together. L is the energy lost as Eulerian observers measure it, so ∫ L dt is 
 test checks it); the redshift to infinity is not applied.</p>
 <h2 id="checks"><a class="header" href="#checks">Checks</a></h2>
 <p>The leakage is checked against NRPyLeakage’s tests, Ruffert et al.’s rates written out independently, and on
-LS220 (<code>NR_EOS_TABLE=… cargo test --release -p numerical-relativity leakage_with_a_real_table -- --ignored</code>); with every
+LS220 (<code>NR_EOS_TABLE=… cargo test --release -p roemer-core leakage_with_a_real_table -- --ignored</code>); with every
 process off a run is computationally equivalent (identical to the last bit) to the run without neutrinos. Results:
 <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>.</p>
 <h2 id="not-yet-leakage"><a class="header" href="#not-yet-leakage">Not yet (leakage)</a></h2>
@@ -171,7 +171,7 @@ The <code>fields</code> observer writes <code>nu_E</code> and <code>nu_flux_fact
 a step (on the GPU too).</p>
 <h3 id="how-it-is-checked"><a class="header" href="#how-it-is-checked">How it is checked</a></h3>
 <p>The M1 transport is checked on the tests of Radice et al. 2022 (sec. 4), the homogeneous sphere of Smit et al. 1997,
-conservation and refluxing on refined grids, and on LS220 (<code>NR_EOS_TABLE=… cargo test --release -p numerical-relativity m1_hot_star_with_a_real_table -- --ignored</code>). Results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>.</p>
+conservation and refluxing on refined grids, and on LS220 (<code>NR_EOS_TABLE=… cargo test --release -p roemer-core m1_hot_star_with_a_real_table -- --ignored</code>). Results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>.</p>
 <p><strong>M1 against the leakage.</strong> The two give luminosities that agree in order of magnitude, not more: the leakage’s
 emission is the matter’s, damped by an estimated diffusion time along city-block paths, while M1 measures what
 actually crosses a sphere after transport, absorption and re-emission. Where matter sits at a table’s lowest Y_e, the

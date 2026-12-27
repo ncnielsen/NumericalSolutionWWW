@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 18 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 18 of 28</div>
 		<h1>Neutron stars: the perfect fluid</h1>
 	</div>
 </section>
@@ -190,7 +190,7 @@ example LS220 (<code>https://stellarcollapse.org/EOS/LS220_234r_136t_50y_analmu_
 compressed, SHA-256 of the <code>.h5</code> d8c4d4f1315942a663e96fc6452f66d90fc87f283e0ed552c8141d1ddba34c19), the tables’
 licence is CC BY-NC-SA 3.0.</p>
 <p>The tables are checked on synthetic tables with exact answers, on LS220 and on SFHo’s hot stars against Cheong &amp; Rosswog
-2026 (the real tables with <code>NR_EOS_TABLE=… cargo test --release -p numerical-relativity real_table sfho_hot_stars -- --ignored</code>;
+2026 (the real tables with <code>NR_EOS_TABLE=… cargo test --release -p roemer-core real_table sfho_hot_stars -- --ignored</code>;
 results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
 <h2 id="higher-order-numerics"><a class="header" href="#higher-order-numerics">Higher-order numerics</a></h2>
 <p><em>On the processor and the GPU, on one level and on refined grids.</em></p>
@@ -436,7 +436,7 @@ mark). A published merger with magnetic fields and neutrinos fails too. All numb
 <p><strong>Oscillation frequencies.</strong> Even a star in equilibrium doesn’t sit perfectly still on a grid: the
 truncation error excites its radial modes, and their frequencies are a standard test. The example
 <code>tov_oscillation</code> records the central density, and <code>benchmarks/tools/tov_frequency.py</code> takes the spectrum:</p>
-<pre><code class="language-sh">cargo run --release -p numerical-relativity --example tov_oscillation -- cowling 49 0.5 1000 1 &gt; cowling.txt
+<pre><code class="language-sh">cargo run --release -p roemer-core --example tov_oscillation -- cowling 49 0.5 1000 1 &gt; cowling.txt
 python3 benchmarks/tools/tov_frequency.py cowling.txt 50
 </code></pre>
 <p>Reference values for this star with the spacetime fixed: F-mode 2.686 kHz and first overtone H1 4.549 kHz, from the linear equation of
@@ -829,7 +829,7 @@ four cards as on one. One comparison, neutrino transport with a magnetic field o
 </div>
 <p>On one level, GF11 (in the <code>fluid</code> tests) does the same for all 16 combinations with the spacetime fixed, one per
 reconstruction coupled to Z4c, and a slab running into the atmosphere where the positivity limiter acts. Without a
-card, <code>cargo test --release -p numerical-relativity-gpu --features emulate -- schemes_match</code> runs both.</p>
+card, <code>cargo test --release -p roemer-gpu --features emulate -- schemes_match</code> runs both.</p>
 <h2 id="tracer-particles"><a class="header" href="#tracer-particles">Tracer particles</a></h2>
 <p>The fluid is a field: it tells you how much matter is where, but not where a given piece of matter came from or
 where it goes. Tracers answer that. They are massless markers carried along by the fluid, and each one keeps a
@@ -898,7 +898,7 @@ let z = gz.download_z4c()?;              // the spacetime, as Z4cGrid::raw
 </code></pre>
 <p>The example <code>tov_oscillation_gpu</code> runs the oscillating star with the same arguments and output as
 <code>tov_oscillation</code>:</p>
-<pre><code class="language-sh">cargo run --release -p numerical-relativity-gpu --example tov_oscillation_gpu -- z4c 49 0.5 1000 1 &gt; z4c.txt
+<pre><code class="language-sh">cargo run --release -p roemer-gpu --example tov_oscillation_gpu -- z4c 49 0.5 1000 1 &gt; z4c.txt
 </code></pre>
 <p>On an RTX 4090 a step of the coupled star at n = 49 takes 10.7 ms, about 40 times faster than eight
 processor threads; with the spacetime fixed, it takes 3.0 ms. Under the hood, the coupling uses the matter

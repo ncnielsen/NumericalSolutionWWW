@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 21 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 21 of 28</div>
 		<h1>Binary neutron stars: importing LORENE data</h1>
 	</div>
 </section>
@@ -244,7 +244,7 @@ the constants it used, and the reader refuses values made with different ones.</
 <p>The import is checked on the benchmark binary at three spacings (masses, constraints, conversions, a short
 evolution): <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>. The test <code>lorene::tests::lorene_benchmark_on_grids</code> (ignored in the
 suite, as it needs the evaluated files) reproduces those numbers:
-<code>NR_LORENE_RUNS=bns_h1.0.toml,bns_h0.75.toml,… cargo test --release -p numerical-relativity lorene_benchmark -- --ignored --nocapture</code>.</p>
+<code>NR_LORENE_RUNS=bns_h1.0.toml,bns_h0.75.toml,… cargo test --release -p roemer-core lorene_benchmark -- --ignored --nocapture</code>.</p>
 <p>What to check in your own run:</p>
 <ul>
 <li><strong>Masses.</strong> The baryon mass ∫D d³x on the grid should equal the data set’s to the truncation error of the stars’

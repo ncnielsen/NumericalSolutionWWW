@@ -32,7 +32,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.0, chapter 15 of 28</div>
+		<div class="kicker">User guide for 0.16.1, chapter 15 of 28</div>
 		<h1>The generalized harmonic formulation and excision</h1>
 	</div>
 </section>
@@ -88,7 +88,7 @@ difference never larger than the square of the first; Calabrese’s own cure (hi
 on a wider stencil. With it a point needs three evolved points on every side, not two, to be evolved and not copied.
 <code>shift_term = false</code> switches it off; in the library (<code>GhGrid</code>) it is off unless set.</p>
 <p>The wider layer is part of the cure. In a 1D model (the shifted wave equation with constant shift w, light speed 1, an excised
-region at an outflow surface; <code>cargo run --release -p numerical-relativity --example excision_1d</code>), the growth per step
+region at an outflow surface; <code>cargo run --release -p roemer-core --example excision_1d</code>), the growth per step
 with dissipation 0.1 on 256 points is</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -163,7 +163,7 @@ excision mask is made on the processor and uploaded.</p>
 <p>The equations are validated against the constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767) and against
 exact solutions; excision passes for holes at rest and fails for moving holes. Results:
 <a href="https://numericalsolution.com/verification/harmonic-excision.html">Generalized harmonic and excision</a>. The tests are in
-<code>solver/src/spacetime/gh/tests.rs</code> (<code>cargo test --release -p numerical-relativity gh::</code>).</p>
+<code>solver/src/spacetime/gh/tests.rs</code> (<code>cargo test --release -p roemer-core gh::</code>).</p>
 <h2 id="limits-of-excision"><a class="header" href="#limits-of-excision">Limits of excision</a></h2>
 <ul>
 <li><strong>Holes at rest only.</strong> A run file with an excised hole and a velocity runs with a warning. Simple excision copies
