@@ -154,7 +154,8 @@
   "story": [
    "The paper’s numbers are met. What is missed is our own demand that the result must not depend on the solver’s step.",
    "The radius here is the one that holds 99 % of the mass. With half the step it moves by about 4 and 6×10⁻⁵, as much as the paper’s last digit. Where in the solver this comes from has not been looked into.",
-   "After the solver was repaired, six more stars from two papers were compared for the first time, with criteria set before the runs: failed. In arXiv:2506.06442 none of three stars agrees; a radius is 0.3 to 2.1 % off, one mass 20 %, and that star’s printed row contradicts itself. arXiv:2303.17296 prints two sets of equations that differ by a factor of 2, and with neither do we get its table, so it says nothing about our solver."
+   "After the solver was repaired, six more stars from two papers were compared for the first time, with criteria set before the runs: failed. In arXiv:2506.06442 none of three stars agrees; a radius is 0.3 to 2.1 % off, one mass 20 %, and that star’s printed row contradicts itself. arXiv:2303.17296 prints two sets of equations that differ by a factor of 2, and with neither do we get its table, so it says nothing about our solver.",
+   "The three stars of arXiv:2506.06442 were then computed with another author’s public code, on two resolutions. It agrees with us, not with the paper: at the same frequency mass, charge and radii are ours to 10⁻⁷. Why the paper differs is not known. The check stays failed."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -169,6 +170,10 @@
    [
     "The new comparisons of 27 December 2026: plan, criteria and results",
     "https://github.com/ncnielsen/roemer/tree/main/verification/blind-stars-0.16"
+   ],
+   [
+    "The same stars in another code",
+    "https://github.com/ncnielsen/roemer/blob/main/verification/blind-stars-0.16/OTHER_CODE.md"
    ]
   ]
  },
@@ -195,7 +200,8 @@
   "story": [
    "Trouble was expected: a frequency that needs 28 digits cannot be hit with 16. Not expected was that the solver gives no warning.",
    "For star I it returns a frequency of 0.988 where the paper has 0.487, and a mass of 0.81 instead of 1.85. Halving the step changes the frequency by 0.26. A true solution would hardly move.",
-   "The solver has been repaired since and no longer returns stars that are no solutions: none of 17,272 stars in the new comparisons was one. Those comparisons, with three papers and criteria set before the runs, still failed. In arXiv:2602.16916 none of 16 stars agrees; the frequency is 0.4 to 2.5 % off. In arXiv:2201.06113 two of five agree. The cause is not known.",
+   "The solver has been repaired since and no longer returns stars that are no solutions: none of 17,272 stars in the new comparisons was one. Those comparisons, with three papers and criteria set before the runs, still failed. In arXiv:2602.16916 none of 16 stars agrees; the frequency is 0.4 to 2.5 % off. In arXiv:2201.06113 two of five agree.",
+   "The stars were then computed with another author’s public code, on two resolutions. For all 16 stars of arXiv:2602.16916 it agrees with us, not with the paper: at the same frequency every other number is ours within half a unit of the last printed digit. For arXiv:2201.06113 it agrees with us on one star. On another it agrees with the paper: there our solver had returned a different star. On the third it does not agree with the paper, and our solver had again returned a different star. Why the papers differ is not known. The check stays failed.",
    "They also showed a new fault: near the smallest or largest central height that a family of stars can have, the solver can leave out a star without saying so."
   ],
   "limits": "Solitonic stars with a thicker wall are found; one is compared in another check. Check your own star by halving the step.",
@@ -211,6 +217,10 @@
    [
     "The new comparisons of 27 December 2026: plan, criteria and results",
     "https://github.com/ncnielsen/roemer/tree/main/verification/blind-stars-0.16"
+   ],
+   [
+    "The same stars in another code",
+    "https://github.com/ncnielsen/roemer/blob/main/verification/blind-stars-0.16/OTHER_CODE.md"
    ]
   ]
  },
@@ -262,7 +272,8 @@
   "story": [
    "PS1 agrees in all three numbers. For PS2 and PS3 the search returned the same star, at the upper end of the range for the central height that the plan allowed. Its frequency is 0.8896, where 0.8911 and 0.8914 are printed.",
    "A wider search would be a new check, made with these numbers known, and would have to say so.",
-   "After the repair, two more papers were compared, with criteria set before the runs: failed. Of 28 stars in arXiv:2006.11083, 25 agree to the fifth decimal in frequency, mass and radius; one is 4.6 units off, and two lay outside the range that the plan searched. The one star in arXiv:2109.12345, compact enough for light to circle it, is not met: frequency 0.900 where 0.890 is printed."
+   "After the repair, two more papers were compared, with criteria set before the runs: failed. Of 28 stars in arXiv:2006.11083, 25 agree to the fifth decimal in frequency, mass and radius; one is 4.6 units off, and two lay outside the range that the plan searched. The one star in arXiv:2109.12345, compact enough for light to circle it, is not met: frequency 0.900 where 0.890 is printed.",
+   "Another author’s public code gives our numbers for the star of arXiv:2109.12345, not the printed ones. Why the paper differs is not known. The check stays failed."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -277,6 +288,10 @@
    [
     "The new comparisons of 27 December 2026: plan, criteria and results",
     "https://github.com/ncnielsen/roemer/tree/main/verification/blind-stars-0.16"
+   ],
+   [
+    "The same stars in another code",
+    "https://github.com/ncnielsen/roemer/blob/main/verification/blind-stars-0.16/OTHER_CODE.md"
    ]
   ]
  },
