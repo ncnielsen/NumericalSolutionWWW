@@ -1492,6 +1492,16 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.16",
+     "title": "Twenty boson and Proca stars beside another code",
+     "piece": "bosonstars",
+     "kind": "code",
+     "result": "<strong>Both codes give the same stars.</strong> Taken at Roemer&rsquo;s frequency, the 16 solitonic stars of arXiv:2602.16916 have the same mass, charge, radius and central field within 0.4 units of the paper&rsquo;s last printed digit, and the three mini and massive stars of arXiv:2506.06442 the same mass, charge and radii to 10<sup>&minus;7</sup>. The Proca star of arXiv:2109.12345 has the same central potential and the same light ring. <strong>The printed numbers of these papers are met by neither code;</strong> why is not known, and the three checks against them stay failed (<a href=\"verification/fundamental-fields.html#fields-12\">below</a>). <strong>Limits:</strong> both solvers used are by one author. Roemer&rsquo;s numbers were known before the other code ran. The finer interpolation between its stars was chosen after its first results; it changed the outcome of one star, which then agreed with either interpolation when computed with twice as many stars. Three more stars, of arXiv:2201.06113, are not counted here: on two of them Roemer&rsquo;s solver had returned another star than the one asked for (<a href=\"https://github.com/ncnielsen/roemer/blob/690acd46/verification/blind-stars-0.16/OTHER_CODE.md\">all numbers</a>).",
+     "expected": "Two public solvers by one author, on two resolutions: Rotating_BS_solver (relaxation) for the boson stars, Spherical_BS_Evolver (shooting) for the Proca star. Both first met the printed numbers of seven stars that are not in dispute",
+     "verdict": "pass",
+     "mark": "set before the other code ran (<a href=\"https://github.com/ncnielsen/roemer/commit/05d94da3\"><code>05d94da3</code></a>): at Roemer&rsquo;s frequency every other number within one printed unit of Roemer&rsquo;s, or within 5&nbsp;% of the difference between the paper and Roemer"
     }
    ],
    "page": "verification/fundamental-fields.html"

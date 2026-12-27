@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Twenty boson and Proca stars beside another code — Verification — Numerical Solution</title>
+	<meta name="description" content="Twenty boson and Proca stars beside another code: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-bosonstars.html">Boson and Proca stars</a><a href="area-bosonstars-code.html">Other codes</a><span aria-current="page">Twenty boson and Proca stars beside another code</span></nav><h1>Twenty boson and Proca stars beside another code</h1><p class="verdict"><span class="pill done">Passed</span><span>Other codes, in Roemer since 0.16</span></p><h2>The problem</h2><p class="tell">For twenty boson and Proca stars our numbers and those printed in three papers disagree. So the same stars were computed with public solvers written by somebody else.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Boson star, Proca star</dt><dd>A star made not of ordinary matter but of a field: a boson star of a complex scalar field, a Proca star of a vector field like the electromagnetic one, but with mass. No such star has been observed.</dd></div><div><dt>ω</dt><dd>The frequency with which the field turns inside the star.</dd></div><div><dt>Boson number, charge</dt><dd>The amount of the field in the star, the counterpart of a number of particles. It cannot change.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Stars</th><td>16 solitonic, 3 mini and massive, 1 Proca</td><td>All the stars of three papers on which Roemer and the paper disagree.</td></tr><tr><th scope="row">Resolutions</th><td>two</td><td>The second with half the spacing of the first.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">The other solvers work in other coordinates and by other methods. Their results are converted with rules written down before the runs, and compared at the same frequency.</p><h2>What it had to meet</h2><p class="tell">A star is fixed by its frequency. At Roemer’s frequency the other code’s mass, charge, radius and central field must be Roemer’s, within one step of the paper’s last printed digit or within a twentieth of the disagreement with the paper. The other code must first reproduce stars that nobody disputes. The criteria were fixed before it ran.</p><ul class="marks"><li class="plain">set before the other code ran (<a href="https://github.com/ncnielsen/roemer/commit/05d94da3"><code>05d94da3</code></a>): at Roemer’s frequency every other number within one printed unit of Roemer’s, or within 5 % of the difference between the paper and Roemer</li></ul><h2>Why it passed</h2><p class="tell">Passed: the two codes agree on all twenty stars. That does not explain why the papers print other numbers.</p><h2>The full story</h2><p class="tell">The rule here is to ask another code before looking for a cause. None of the papers’ authors has published a solver, so public ones by another author were used.</p><p class="tell">For the solitonic stars of largest mass the other code finds the printed mass to 5×10⁻⁴ or better without using any printed number, but a frequency 0.6 to 3.3 % lower than printed.</p><h2>What this does not show</h2><p class="tell">Two codes that agree can still share a misreading of the papers’ conventions. Stars at rest only.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><strong>Both codes give the same stars.</strong> Taken at Roemer&rsquo;s frequency, the 16 solitonic stars of arXiv:2602.16916 have the same mass, charge, radius and central field within 0.4 units of the paper&rsquo;s last printed digit, and the three mini and massive stars of arXiv:2506.06442 the same mass, charge and radii to 10<sup>&minus;7</sup>. The Proca star of arXiv:2109.12345 has the same central potential and the same light ring. <strong>The printed numbers of these papers are met by neither code;</strong> why is not known, and the three checks against them stay failed (<a href="check-fields-12.html">below</a>). <strong>Limits:</strong> both solvers used are by one author. Roemer&rsquo;s numbers were known before the other code ran. The finer interpolation between its stars was chosen after its first results; it changed the outcome of one star, which then agreed with either interpolation when computed with twice as many stars. Three more stars, of arXiv:2201.06113, are not counted here: on two of them Roemer&rsquo;s solver had returned another star than the one asked for (<a href="https://github.com/ncnielsen/roemer/blob/690acd46/verification/blind-stars-0.16/OTHER_CODE.md">all numbers</a>).</p></section><section><h3>Expected</h3><p>Two public solvers by one author, on two resolutions: Rotating_BS_solver (relaxation) for the boson stars, Spherical_BS_Evolver (shooting) for the Proca star. Both first met the printed numbers of seven stars that are not in dispute</p></section></div><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/690acd46/verification/blind-stars-0.16/OTHER_CODE.md">Plan, criteria and results</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/690acd46/verification/blind-stars-0.16/other-code/A1.md">The numbers of all solitonic stars</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
