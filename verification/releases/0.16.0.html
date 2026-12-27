@@ -62,6 +62,7 @@
 <tr><th scope="row">Run files on both devices</th><td class="r">6</td><td class="r">0</td><td class="r">0</td><td class="r">4&nbsp;min&nbsp;37&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">Options on the card</th><td class="r">48</td><td class="r">0</td><td class="r">0</td><td class="r">1&nbsp;h&nbsp;17&nbsp;min&nbsp;49&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">GPU suite, emulated, with the address checker</th><td class="r">402</td><td class="r">0</td><td class="r">44</td><td class="r">53&nbsp;min&nbsp;38&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 24 threads</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">GPU suite on an AMD card</th><td class="r">410</td><td class="r">0</td><td class="r">0</td><td class="r">4&nbsp;h&nbsp;12&nbsp;min&nbsp;37&nbsp;s</td><td>AMD Radeon RX 9070 XT</td><td><span class="pill done">Passed</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -143,6 +144,7 @@
 <li><strong>Run files on both devices:</strong> <code>cargo test --release -p numerical-relativity-gpu --test run_files_on_both_devices -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/bcd4dea26f6d08ac9691b1dcfa0824945eb7b29a"><code>bcd4dea</code></a>.</li>
 <li><strong>Options on the card:</strong> <code>cargo test --release -p numerical-relativity-gpu --test '*_on_the_card' -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/bcd4dea26f6d08ac9691b1dcfa0824945eb7b29a"><code>bcd4dea</code></a>.</li>
 <li><strong>GPU suite, emulated, with the address checker:</strong> <code>tools/memory-check.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/bcd4dea26f6d08ac9691b1dcfa0824945eb7b29a"><code>bcd4dea</code></a>.</li>
+<li><strong>GPU suite on an AMD card:</strong> <code>gpu/amd/test_day.sh (each test of cargo test --release -p numerical-relativity-gpu --features hip in its own process)</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/d1cd073c38920557e510e8e5ea88262a7a67519b"><code>d1cd073</code></a>. Run on 26 and 27 December, after the release, on a commit whose program is that of the release. whoever_is_left_ends_within_15_seconds failed at first and passed when repeated: the test waited for a message between two computers that its run no longer sends, since black holes are followed second order in time; the software was right, and the test starts one hole elsewhere now (golden_computers.rs on branch fix/moving-case-0.17).</li>
 </ul>
 <p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.16.0.json"><code>benchmarks/release_records/0.16.0.json</code></a> in the repository.</p>
 		</div>
