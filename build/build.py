@@ -811,6 +811,7 @@ def verification_tally():
 def verification_status(facts):
     """Overview, Roemer verification status: the counts of kind_counts() as a table, never added up to one share."""
     released = next((v["status"].replace("Released ", "") for v in load("versions.json") if v["version"] == facts["version_short"]), "")
+    released = next((re.sub(r"(\w{3})\w*( \d{4})", r"\1\2", day(d)) for v, d in released_versions() if v == facts["version"]), released)  # a patch release has its own day
     c = kind_counts()
     items = [i for a in load("verification.json")["areas"] for i in a["items"]]
     done = tuple(int(x) for x in facts["version_short"].split("."))
