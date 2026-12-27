@@ -153,7 +153,8 @@
   "how": "These stars form families: each central height of the field gives one star. A paper prints rounded numbers. So of each family the star is taken whose largest difference from the printed numbers is smallest.",
   "story": [
    "The paper’s numbers are met. What is missed is our own demand that the result must not depend on the solver’s step.",
-   "The radius here is the one that holds 99 % of the mass. With half the step it moves by about 4 and 6×10⁻⁵, as much as the paper’s last digit. Where in the solver this comes from has not been looked into."
+   "The radius here is the one that holds 99 % of the mass. With half the step it moves by about 4 and 6×10⁻⁵, as much as the paper’s last digit. Where in the solver this comes from has not been looked into.",
+   "After the solver was repaired, six more stars from two papers were compared for the first time, with criteria set before the runs: failed. In arXiv:2506.06442 none of three stars agrees; a radius is 0.3 to 2.1 % off, one mass 20 %, and that star’s printed row contradicts itself. arXiv:2303.17296 prints two sets of equations that differ by a factor of 2, and with neither do we get its table, so it says nothing about our solver."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -164,6 +165,10 @@
    [
     "All numbers",
     "verification/blind-checks-0.15/results/README.md"
+   ],
+   [
+    "The new comparisons of 27 December 2026: plan, criteria and results",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/blind-stars-0.16"
    ]
   ]
  },
@@ -189,7 +194,9 @@
   "how": "These stars form families: each central height of the field gives one star. A paper prints rounded numbers. So of each family the star is taken whose largest difference from the printed numbers is smallest.",
   "story": [
    "Trouble was expected: a frequency that needs 28 digits cannot be hit with 16. Not expected was that the solver gives no warning.",
-   "For star I it returns a frequency of 0.988 where the paper has 0.487, and a mass of 0.81 instead of 1.85. Halving the step changes the frequency by 0.26. A true solution would hardly move."
+   "For star I it returns a frequency of 0.988 where the paper has 0.487, and a mass of 0.81 instead of 1.85. Halving the step changes the frequency by 0.26. A true solution would hardly move.",
+   "The solver has been repaired since and no longer returns stars that are no solutions: none of 17,272 stars in the new comparisons was one. Those comparisons, with three papers and criteria set before the runs, still failed. In arXiv:2602.16916 none of 16 stars agrees; the frequency is 0.4 to 2.5 % off. In arXiv:2201.06113 two of five agree. The cause is not known.",
+   "They also showed a new fault: near the smallest or largest central height that a family of stars can have, the solver can leave out a star without saying so."
   ],
   "limits": "Solitonic stars with a thicker wall are found; one is compared in another check. Check your own star by halving the step.",
   "sources": [
@@ -200,6 +207,10 @@
    [
     "All numbers",
     "verification/blind-checks-0.15/results/README.md"
+   ],
+   [
+    "The new comparisons of 27 December 2026: plan, criteria and results",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/blind-stars-0.16"
    ]
   ]
  },
@@ -250,7 +261,8 @@
   "how": "These stars form families: each central height of the field gives one star. A paper prints rounded numbers. So of each family the star is taken whose largest difference from the printed numbers is smallest.",
   "story": [
    "PS1 agrees in all three numbers. For PS2 and PS3 the search returned the same star, at the upper end of the range for the central height that the plan allowed. Its frequency is 0.8896, where 0.8911 and 0.8914 are printed.",
-   "A wider search would be a new check, made with these numbers known, and would have to say so."
+   "A wider search would be a new check, made with these numbers known, and would have to say so.",
+   "After the repair, two more papers were compared, with criteria set before the runs: failed. Of 28 stars in arXiv:2006.11083, 25 agree to the fifth decimal in frequency, mass and radius; one is 4.6 units off, and two lay outside the range that the plan searched. The one star in arXiv:2109.12345, compact enough for light to circle it, is not met: frequency 0.900 where 0.890 is printed."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -261,6 +273,10 @@
    [
     "All numbers",
     "verification/blind-checks-0.15/results/README.md"
+   ],
+   [
+    "The new comparisons of 27 December 2026: plan, criteria and results",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/blind-stars-0.16"
    ]
   ]
  },
@@ -1726,7 +1742,7 @@
    "Why r = 30 goes wrong is not shown. Likely it is the short waves in the record that the simulation’s grid does not resolve; they are strong there. SpECTRE’s guide advises against spheres inside r = 100 altogether.",
    "The strain (2,2) has a slow part that does not belong to the wave. From the same start both codes give the same slow part at r = 50, so it does not come from our program.",
    "We had expected a pass at both spheres, and said so before the runs. That was wrong.",
-  "On 27 December 2026 both codes read the record of another run of a known binary, from r = 50 and 70 in a larger box. In the main pattern they agree: both miss the published wave by 2.8×10⁻³ (news) where 10⁻³ is allowed, so that miss does not come from our way to infinity. In weaker patterns they differ by up to a third of the main one. On finer settings ours moves by at most 0.1 and SpECTRE’s by up to 1. Two equal holes have no patterns with odd m: from r = 70 the (3,3) reaches 0.007 in ours and 1.1 in theirs. Why is not known, and we use only the main pattern of that record."
+   "On 27 December 2026 both codes read the record of another run of a known binary, from r = 50 and 70 in a larger box. In the main pattern they agree: both miss the published wave by 2.8×10⁻³ (news) where 10⁻³ is allowed, so that miss does not come from our way to infinity. In weaker patterns they differ by up to a third of the main one. On finer settings ours moves by at most 0.1 and SpECTRE’s by up to 1. Two equal holes have no patterns with odd m: from r = 70 the (3,3) reaches 0.007 in ours and 1.1 in theirs. Why is not known, and we use only the main pattern of that record."
   ],
   "limits": "Our extraction was written from the papers that describe SpECTRE’s method. The check shows that our program does what the method says, not that the method is right. It was not a blind test: a trial on the first 40 time units at r = 50 had agreed before the criteria were written. One binary, patterns up to l = 4.",
   "sources": [
@@ -2280,7 +2296,7 @@
    "The first plan searched the horizon on the finest box only. The search lost it after the first outputs, and the check failed.",
    "The plan of the second reading first named the wrong cause and counted the boxes wrongly. Both were corrected, in the open, before the finer run began.",
    "The criteria are the same in both readings.",
-  "Afterwards both runs went on to 399M, as a look and not judged. On the finer grid the mass falls by 0.008 % from its largest value and the angular momentum ends 0.02 % above its start; on the coarser grid they lose 0.22 % and 0.59 %. The constraint error near the hole rises after 250M to 300M on both grids. The cause is not known."
+   "Afterwards both runs went on to 399M, as a look and not judged. On the finer grid the mass falls by 0.008 % from its largest value and the angular momentum ends 0.02 % above its start; on the coarser grid they lose 0.22 % and 0.59 %. The constraint error near the hole rises after 250M to 300M on both grids. The cause is not known."
   ],
   "limits": "One hole, at rest, for 98M. It says nothing about finer spacings, much longer runs, moving holes or gravitational waves far away.",
   "sources": [
