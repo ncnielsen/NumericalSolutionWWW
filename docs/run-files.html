@@ -443,7 +443,7 @@ filling_order = 6          # derivatives at the horizon that the filling continu
 <a href="benchmarks.html">benchmarks</a>, with the constraint damping <code>[evolution.damping] kappa1</code> (0.02) and <code>kappa2</code> (0). BSSN is
 there to compare with published runs that used it (see <a href="black-holes.html#bssn">black holes</a>). It has no Θ and so no
 constraint damping, which is why a run file with <code>formulation = "bssn"</code> can’t also set <code>kappa1</code>, <code>kappa2</code> or <code>divide_by_lapse</code>, nor <code>ricci_gamma</code>: you’d
-get an error rather than a setting that silently does nothing. Two more values are systems of their own, with their own
+get an error rather than a setting that silently does nothing. Do not use <code>"ccz4"</code> for spinning black holes for now: one was lost with it (<a href="validation.html#ccz4-spin">known limitations</a>). Two more values are systems of their own, with their own
 tables and an excised black hole: <code>"gh"</code> (<a href="generalized-harmonic.html">the generalized harmonic formulation</a>) and <code>"sgb"</code>
 (<a href="scalar-gauss-bonnet.html">scalar–Gauss–Bonnet gravity</a>).</p>
 <p>The notes below explain the behaviours that don’t fit in a table.</p>
