@@ -131,6 +131,12 @@
   "status": "Released 26 Dec 2026"
  },
  {
+  "step": "Release 0.17",
+  "what": "The rebuild: every equation of the spacetime written once for processors and cards, and the time step as one checked list of operations, with the same results to the last bit. Faster, and with less memory. Run-file format 4; matter of your own written once for processors and cards (<a href=\"docs/validation.html#known-limitations\">Known limitations</a>).",
+  "pill": "done",
+  "status": "Released TO FILL SHORT"
+ },
+ {
   "step": "AMD GPUs",
   "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.",
   "pill": "done",
@@ -168,9 +174,9 @@
  },
  {
   "step": "Verification to 100 %",
-  "what": "Every check on the <a href=\"verification.html\">Verification</a> pages decided, with a known cause for any failure, and every &ldquo;passed&rdquo; judged against a pass mark fixed before the judgement. Done: the memory at one worldtube and superradiance at one configuration (0.13); eighteen checks that had no mark fixed beforehand judged again with one, of which five pass, eleven fail and two are in progress, and the magnetised star&rsquo;s diagnosis (0.14). 0.15 repairs what stood in the way of several of these checks: noise on flat space passes with a new option that is off by default, and still fails without it; the collapsing Gowdy test passes against the exact solution; the expanding one and the waves in the puncture gauge failed again in new runs. 0.16 mended the head-on collisions; the rest goes on in 0.17, and the mergers of neutron stars in 0.18: a consistent series of the neutron-star merger at three resolutions, the waves at infinity at a finer grid, the drift of the star in equilibrium, the heights of the migrating star&rsquo;s bounces at a finer grid, and two magnetised stars at rest: the new check of the first is half met with 0.15, and the second, tried blind, failed because a field grows at the edge of the grid. From 0.16 failed checks and faults come before new features. The boson-star collision at the published resolution, the magnetised merger near the paper&rsquo;s own grid, and moving excision come with domain decomposition (after 1.0). A failure is fixed in the code, never by changing a mark.",
+  "what": "Every check on the <a href=\"verification.html\">Verification</a> pages decided, with a known cause for any failure, and every &ldquo;passed&rdquo; judged against a pass mark fixed before the judgement. Done: the memory at one worldtube and superradiance at one configuration (0.13); eighteen checks that had no mark fixed beforehand judged again with one, of which five pass, eleven fail and two are in progress, and the magnetised star&rsquo;s diagnosis (0.14). 0.15 repairs what stood in the way of several of these checks: noise on flat space passes with a new option that is off by default, and still fails without it; the collapsing Gowdy test passes against the exact solution; the expanding one and the waves in the puncture gauge failed again in new runs. 0.16 mended the head-on collisions; 0.17 rebuilt the program without changing its results, so it decides no check; the rest goes on in 0.18, with the mergers of neutron stars: a consistent series of the neutron-star merger at three resolutions, the waves at infinity at a finer grid, the drift of the star in equilibrium, the heights of the migrating star&rsquo;s bounces at a finer grid, and two magnetised stars at rest: the new check of the first is half met with 0.15, and the second, tried blind, failed because a field grows at the edge of the grid. From 0.16 failed checks and faults come before new features. The boson-star collision at the published resolution, the magnetised merger near the paper&rsquo;s own grid, and moving excision come with domain decomposition (after 1.0). A failure is fixed in the code, never by changing a mark.",
   "pill": "wip",
-  "status": "In progress (0.14 and 0.16 done in part, 0.17, 0.18, after 1.0)",
+  "status": "In progress (0.14 and 0.16 done in part, 0.18, after 1.0)",
   "versions": [
    "0.13",
    "0.14",
@@ -182,7 +188,7 @@
  },
  {
   "step": "Domain decomposition",
-  "what": "One run over many GPUs: every box of the grid is cut into blocks, and neighbouring blocks exchange their boundary layers at every stage of a step. Since 0.15 black holes run on two computers, tested with an NVIDIA and an AMD card (see <a href=\"scalability/multi-gpu.html\">Domain decomposition</a>). Black holes, neutron stars, boson and Proca stars and cosmology have run on four A100 cards in one computer, with no value different. Since 0.16 NVIDIA cards joined by NVLink copy directly to each other. Next: neutron stars and cosmology on two computers (0.18).",
+  "what": "One run over many GPUs: every box of the grid is cut into blocks, and neighbouring blocks exchange their boundary layers at every stage of a step. Since 0.15 black holes run on two computers, tested with an NVIDIA and an AMD card (see <a href=\"scalability/multi-gpu.html\">Domain decomposition</a>). Black holes, neutron stars, boson and Proca stars and cosmology have run on four A100 cards in one computer, with no value different. Since 0.16 NVIDIA cards joined by NVLink copy directly to each other. A development version of 0.17 ran black holes, one large grid and a universe on two and four RTX 4090s, with no value different. Next: neutron stars and cosmology on two computers (0.18).",
   "pill": "wip",
   "status": "Black holes on two computers (0.15); the rest in progress",
   "versions": [
@@ -324,9 +330,9 @@
  },
  {
   "step": "Extensions",
-  "what": "A research project&rsquo;s or reproduction&rsquo;s own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a project without changing Roemer. Since 0.10 a registry lets extensions add initial data, sources and observers to the general run files.",
+  "what": "A research project&rsquo;s or reproduction&rsquo;s own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a project without changing Roemer. Since 0.10 a registry lets extensions add initial data, sources and observers to the general run files. Since 0.17 an extension&rsquo;s matter is written once and runs on cards too.",
   "pill": "done",
-  "status": "Done (0.6); registry (0.10)",
+  "status": "Done (0.6); registry (0.10); matter on cards (0.17)",
   "versions": [
    "0.10",
    "1.0"

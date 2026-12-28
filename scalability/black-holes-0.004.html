@@ -279,7 +279,7 @@ benchmarks/runs/multi_gpu/night1.sh results
 
 # one grid, first and last phase
 # (four cards: add --cards 4 --paths blocks)
-cargo run --release -p numerical-relativity-gpu \
+cargo run --release -p numerical-relativity-gpu \      # called roemer-gpu since 0.16.1
     --example decomposition_speed -- \
     --layout A --phases 0,6 --out times.jsonl
 
