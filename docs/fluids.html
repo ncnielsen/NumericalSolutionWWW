@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Neutron stars: the perfect fluid — numerical-relativity user guide — Numerical Solution</title>
+	<title>Neutron stars: the perfect fluid — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Neutron stars: the perfect fluid.">
+	<meta name="description" content="Roemer user guide: Neutron stars: the perfect fluid.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 18 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 19 of 29</div>
 		<h1>Neutron stars: the perfect fluid</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html" aria-current="page">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#equations-and-numerics">Equations and numerics</a></li><li><a href="#equations-of-state">Equations of state</a></li><li><a href="#tabulated-nuclear-equations-of-state">Tabulated nuclear equations of state</a></li><li><a href="#higher-order-numerics">Higher-order numerics</a></li><li><a href="#atmosphere">Atmosphere</a></li><li><a href="#a-star-in-a-run-file">A star in a run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#when-the-star-collapses-to-a-black-hole">When the star collapses to a black hole</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#stars-on-refined-grids">Stars on refined grids</a></li><li><a href="#tracer-particles">Tracer particles</a></li><li><a href="#on-the-gpu">On the GPU</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html" aria-current="page">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#equations-and-numerics">Equations and numerics</a></li><li><a href="#equations-of-state">Equations of state</a></li><li><a href="#tabulated-nuclear-equations-of-state">Tabulated nuclear equations of state</a></li><li><a href="#higher-order-numerics">Higher-order numerics</a></li><li><a href="#atmosphere">Atmosphere</a></li><li><a href="#a-star-in-a-run-file">A star in a run file</a></li><li><a href="#checks">Checks</a></li><li><a href="#when-the-star-collapses-to-a-black-hole">When the star collapses to a black hole</a></li><li><a href="#interventions">Interventions</a></li><li><a href="#stars-on-refined-grids">Stars on refined grids</a></li><li><a href="#tracer-particles">Tracer particles</a></li><li><a href="#on-the-gpu">On the GPU</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>On the processor and the GPU, computationally equivalent (identical to the last bit), on one level and on refined grids with boxes that
 follow the stars. AMD cards: tested on one card (<a href="validation.html#amd-cards">known limitations</a>).</em></p>
@@ -95,8 +95,9 @@ part. You can also give the pieces yourself, in units G = c = M_☉ = 1, where a
 <pre><code class="language-toml">[initial_data]
 kind = "tov"
 rho_c = 1.45e-3          # about 1.4 solar masses with SLy
-[fluid]
-eos = "sly"              # a built-in name
+[fluid.eos]
+kind = "piecewise"
+name = "sly"             # a built-in fit
 gamma_th = 1.75
 </code></pre>
 <p>or, with pieces of your own:</p>
@@ -106,8 +107,8 @@ k0 = 100.0
 gammas = [2.0, 3.0]
 densities = [1e-3]       # one fewer than gammas
 </code></pre>
-<p>Leave <code>eos</code> out (or write <code>eos = "polytrope"</code>) and you get the single polytrope with <code>k</code> and <code>gamma</code> of
-<code>[initial_data]</code>, evolved as a Γ-law gas. With an <code>eos</code> leave <code>k</code> and <code>gamma</code> out. <code>[fluid]</code> holds the equation of state of every fluid run:
+<p>The single polytrope is <code>kind = "gamma_law"</code> with <code>gamma</code>, and each star then gives its own <code>k</code>; it is evolved as a Γ-law gas. With the other kinds a
+star has no <code>k</code>. <code>[fluid.eos]</code> holds the equation of state of every fluid run:
 the star of <code>kind = "tov"</code>, all stars of <code>kind = "stars"</code>, and the XCTS star. <code>roemer check</code> lists the pieces.</p>
 <p>The equations of state are checked against Read et al.’s tables, and on the GPU against the processor (tests in
 <code>eos</code>; results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
@@ -129,7 +130,7 @@ as GRHayL’s reader, the code family of the frontier reproduction). The frontie
 arXiv:2605.30548) uses the APR equation of state as a table made with SROEOS (Schneider et al. 2017, 2019), extended
 to low densities with the Timmes EOS; any table in this layout can be used.</p>
 <pre><code class="language-toml">[initial_data]
-kind = "tov"             # or "stars"; no k or gamma with a table
+kind = "tov"             # or "stars"; no k with a table
 rho_c = 1.3e-3
 
 [fluid.atmosphere]
@@ -137,9 +138,9 @@ rho_atm = 1e-10          # must lie inside the table (roemer check says so)
 
 [fluid.eos]
 kind = "tabulated"
-table = "LS220_234r_136t_50y_analmu_20091212_SVNr26.h5"   # relative to where roemer runs
-cold_temperature = 0.01  # MeV: the stars are the table's cold slice in β-equilibrium (default 0.01, as Wen et al.)
-atm_temperature = 0.01   # MeV: the atmosphere's temperature (default 0.01)
+table = "LS220_234r_136t_50y_analmu_20091212_SVNr26.h5"   # relative to the run file's folder
+cold_temperature_mev = 0.01  # the stars are the table's cold slice in β-equilibrium (default 0.01, as Wen et al.)
+atm_temperature_mev = 0.01   # the atmosphere's temperature (default 0.01)
 # atm_ye = 0.4           # the atmosphere's Y_e (default: β-equilibrium of the cold slice at its density)
 </code></pre>
 <p>Where the table holds no Y_e in β-equilibrium at a density of the cold slice, the slice takes the Y_e nearest to it; the log and
@@ -167,7 +168,7 @@ value of Y_e (the consistent advection of a mass fraction, Plewa &amp; Müller 1
 density is; on refined grids it is prolonged, restricted and refluxed like D, so ∫ D Y_e d³x is conserved to
 round-off. Its source is the neutrinos’ (<a href="neutrinos.html">Neutrinos</a>: leakage or M1 transport). The cell’s Y_e is
 D Y_e / D clamped to the table’s range; the atmosphere has its own Y_e.</li>
-<li><em>Initial data</em>: a TOV star of the table’s cold slice: at the temperature <code>cold_temperature</code> and at every density
+<li><em>Initial data</em>: a TOV star of the table’s cold slice: at the temperature <code>cold_temperature_mev</code> and at every density
 node the Y_e where μ_ν = μ_e + μ_p − μ_n vanishes (the first sign change along Y_e, solved linearly, as GRHayL’s
 routine; stellarcollapse.org advises μ_e + μ_p − μ_n over the <code>munu</code> column), linear in ln ρ between the nodes.
 Wen et al. start from such a slice at T = 0.01 MeV.</li>
@@ -297,11 +298,11 @@ the grid; with a power of 3 it grows only with the logarithm of the grid’s siz
 <li><code>rho_floor</code> bounds the profile below: beyond <code>r0</code> the floor is max(<code>rho_atm</code> (r0/r)^power,
 <code>rho_floor</code>). With a tabulated equation of state <code>rho_floor = "table"</code> takes the table’s lowest density, as Wen et
 al. 2026 (arXiv:2605.30548, eq. 4) write ρ_atm = max(ρ* (r*/r)⁶, min ρ_EOS). With a table, a profile that falls
-below the table’s lowest density inside level 0 (at its farthest corner) and has no <code>rho_floor</code> is refused: the
+below the table’s lowest density inside level 1 (at its farthest corner) and has no <code>rho_floor</code> is refused: the
 equation of state would be evaluated off its edge there. Default: no bound.</li>
 <li><code>temperature_power</code> (a table only) lowers the atmosphere’s temperature with the profile:
 T_atm (r0/r)^temperature_power beyond <code>r0</code>, never below the table’s lowest temperature (Wen et al. 2026, eq. 6,
-with 0.4). <code>[fluid.eos] atm_temperature</code> is T_atm within <code>r0</code>. The atmosphere’s pressure, the cold recovery and
+with 0.4). <code>[fluid.eos] atm_temperature_mev</code> is T_atm within <code>r0</code>. The atmosphere’s pressure, the cold recovery and
 the keep-density correction all take the local temperature. Why: at fixed T a table’s trapped photons give
 ε_rad = 4σT⁴/(cρ), which grows without bound as the floor falls. Default: T_atm everywhere.</li>
 </ul>
@@ -309,7 +310,7 @@ the keep-density correction all take the local temperature. Why: at fixed T a ta
 rho_atm = 9.99e-14                     # rho* = 6.17e4 g/cm³
 profile = { r0 = 50.11, power = 6.0 }  # r* = 74 km
 rho_floor = "table"
-temperature_power = 0.4                # with [fluid.eos] atm_temperature = 0.01 (T* in MeV)
+temperature_power = 0.4                # with [fluid.eos] atm_temperature_mev = 0.01 (T* in MeV)
 </code></pre>
 <p>Both are the same operations on the processor and the GPU (<code>fl_atm_rho</code>, <code>fl_atm_lt</code>), computationally equivalent.</p>
 <ul>
@@ -329,13 +330,10 @@ and leaves the other variables untouched (Cook et al. 2023, app. A). The other w
 below the floor’s threshold (100 <code>rho_atm</code>), and every such failure takes the cold recovery, which keeps D, S and
 τ and changes only the primitives. The comparison is under <a href="#interventions">Interventions</a>.</p>
 <p><code>"keep_density"</code> is the default because of the merger benchmark’s coarse run: with it the rest mass lost to the
-merger is 275 times smaller (<code>verification/neutron-star-merger/results/README.md</code>). A run file without the key
-that resumes a checkpoint of 0.9 continues with
-<code>"atmosphere"</code>, the treatment it was started with, and says so in the log; <code>roemer run --from</code> (a branch) takes
-the run file’s treatment. With the magnetic field (<code>[fluid] mhd = true</code>) the default is
+merger is 275 times smaller (<code>verification/neutron-star-merger/results/README.md</code>). With a magnetic field (<code>[fluid.magnetic]</code>) the default is
 <code>"atmosphere"</code> and <code>"keep_density"</code> is refused: the magnetised recovery has no such correction yet.</p>
 <p>With a tabulated equation of state the correction is the same at the cell’s own Y_e: ε and p of the
-table at ρ = D/W, the atmosphere’s temperature (<code>[fluid.eos] atm_temperature</code>, default 0.01 MeV, clamped into the
+table at ρ = D/W, the atmosphere’s temperature (<code>[fluid.eos] atm_temperature_mev</code>, default 0.01 MeV, clamped into the
 table; the same temperature the cold recovery and the atmosphere take) and Y_e = (D Y_e)/D. D Y_e is kept with D, so the cell
 keeps its lepton number, and its temperature becomes the atmosphere’s. The table’s recovery (Palenzuela et al.,
 with ε held inside the table) rarely fails, though: a surface cell with too little energy is usually recovered at
@@ -394,20 +392,28 @@ profile is there for when you want a higher floor near the stars and a negligibl
 <h2 id="a-star-in-a-run-file"><a class="header" href="#a-star-in-a-run-file">A star in a run file</a></h2>
 <p>In practice, you’ll usually set up a star in a run file. This one evolves the standard test star to
 t = 1000 with the spacetime evolving alongside the fluid:</p>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "fluid"
 [grid]
 spacing = 0.5
 points = 49            # the box must hold 1.2 times the star's isotropic radius; farther out is better (below)
 [initial_data]
 kind = "tov"
 k = 100.0
-gamma = 2.0
 rho_c = 1.28e-3
+[gauge]
+eta = 2.0
 [evolution]
 t_end = 1000.0
 cowling = false        # true: the spacetime stays fixed
+[evolution.damping]
+kappa1 = 0.02
 [fluid.atmosphere]
 rho_atm = 1e-10
+[fluid.eos]
+kind = "gamma_law"
+gamma = 2.0
 [[observe]]
 kind = "fluid"         # t, rho_c, rho_max, rest_mass, alpha_c
 every = 1.0
@@ -573,7 +579,7 @@ something replaces the conserved variables. Each such thing is a term of its bud
 <tr><td>cold recovery, α &lt; 0.2</td><td><code>cold_collapsed</code></td><td>the same at any density where the lapse is below 0.2</td><td>none</td></tr>
 <tr><td>momentum cap</td><td><code>momentum_cap</code></td><td>|S| ≥ τ + D capped just below; counted apart from what follows it (mostly a failed recovery, since a capped state needs W of order 10⁵, so the cell counts under that path too)</td><td>none (its D change is the following path’s)</td></tr>
 <tr><td>atmosphere floor</td><td><code>floor</code></td><td>D at or below the threshold (100 ρ_atm), or a recovered ρ below ρ_atm: density set to ρ_atm(x), velocity zeroed</td><td>the difference</td></tr>
-<tr><td>outflow</td><td><code>outflow</code></td><td>matter crossing the faces of level 0’s active region, positive outwards</td><td>minus it</td></tr>
+<tr><td>outflow</td><td><code>outflow</code></td><td>matter crossing the faces of level 1’s active region, positive outwards</td><td>minus it</td></tr>
 <tr><td>regrid</td><td><code>regrid</code></td><td>boxes moved, merged or rebuilt (M after minus M before)</td><td>as measured</td></tr>
 </tbody>
 </table></div>
@@ -705,32 +711,45 @@ are those of the one-level star, on every box.</p>
 Gamma driver’s damping removes the shift that comes with the boost, and the coordinate speed depends on the shift.
 That’s the gauge, not the star, and the box follows it all the same.</p>
 <p>A star on refined levels in a run file is a <code>tov</code> star with <code>levels &gt; 1</code>:</p>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "fluid"
 [grid]
 spacing = 1.0
-points = 25            # level 0 must hold 1.2 times the star's isotropic radius
+points = 25            # level 1 must hold 1.2 times the star's isotropic radius
 levels = 3             # boxes of half the spacing each, about the star
 [initial_data]
 kind = "tov"
 rho_c = 1.28e-3
+k = 100.0
+[fluid.eos]
+kind = "gamma_law"
+gamma = 2.0
+[fluid.atmosphere]
+rho_atm = 1e-10
+[gauge]
+eta = 2.0
 [evolution]
 t_end = 500.0
+[evolution.damping]
+kappa1 = 0.02
 [[observe]]
 kind = "fluid"
 every = 1.0
 </code></pre>
 <p>Two stars, each with its own chain of boxes, are <code>kind = "stars"</code>:</p>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "fluid"
 [grid]
 spacing = 1.0
 points = 65
 levels = 3
 [grid.chains]
-from = 1        # levels 1.. hold one box per star, following it; boxes merge when they meet
+first_level = 2 # levels 2, 3, … hold one box per star, following it; boxes merge when they meet
 points = 33
 [initial_data]
 kind = "stars"
-gamma = 2.0
 [[initial_data.star]]
 k = 100.0
 rho_c = 1.28e-3
@@ -741,10 +760,17 @@ k = 100.0
 rho_c = 1.28e-3
 position = [10.0, 0.0, 0.0]
 velocity = [0.0, -0.1, 0.0]
+[gauge]
+eta = 2.0
 [evolution]
 t_end = 300.0
+[evolution.damping]
+kappa1 = 0.02
 [fluid.atmosphere]
 rho_atm = 1e-10
+[fluid.eos]
+kind = "gamma_law"
+gamma = 2.0
 [[observe]]
 kind = "track"         # each star's centre of rest mass
 every = 1.0
@@ -758,7 +784,7 @@ at the order of one star’s field at the other, and the stars are not on a quas
 trying out the machinery. For a real merger, start from a quasi-equilibrium binary imported from LORENE: the
 chains then follow those stars in just the same way (see <a href="lorene.html">Binary neutron stars</a>).</p>
 <p>Two keys help with a merger. The chains have to sit inside the last single box above them, and that box is also
-where they merge once the stars come close; <code>common_points</code> (under <code>[grid.chains]</code>, with <code>from</code> of 2 or more) gives
+where they merge once the stars come close; <code>common_points</code> (under <code>[grid.chains]</code>, with <code>first_level</code> of 3 or more) gives
 that common region its own size, so the coarser boxes can stay small. And the <code>waves</code> observer works for stars as
 it does for black holes: Ψ₄’s modes on spheres about the grid centre, each taken on the finest box that holds the
 sphere. The spheres should lie well outside the matter, where only the thin atmosphere is left.</p>
@@ -775,21 +801,21 @@ processor finds the stars’ centres of rest mass, in its own fixed order; that�
 the stars are tracked. When a box has to move, the whole state comes back, the processor moves the boxes and
 rebuilds their fluids as above, and the result goes back up; that happens when a star has moved half a parent cell,
 not every step. And observers and checkpoints read a copy of the state, as for every other GPU run.</p>
-<p>In code, <code>numerical_relativity_gpu::GpuFluidTree</code> does the same for a <code>FluidTree</code> you’ve set up yourself:</p>
-<pre><code class="language-rust no_run">use numerical_relativity_gpu::GpuFluidTree;
+<p>In code, <code>roemer_gpu::GpuFluidTree</code> does the same for a <code>FluidTree</code> you’ve set up yourself:</p>
+<pre><code class="language-rust no_run">use roemer_gpu::GpuFluidTree;
 let mut g = GpuFluidTree::new(&amp;ft)?;      // ft: a FluidTree as on the processor
 for _ in 0..steps { g.step(dt)?; }
 g.download_into(&amp;mut ft)?;               // every box's spacetime, time history and fluid
 </code></pre>
-<p><code>roemer check</code> gives the card’s memory for such a run. Per point of the boxes it’s about 2.8 kB coupled to Z4c
-(the spacetime with the fluid’s stress-energy, its Runge–Kutta states and the parent’s states for the boundary
-points, then the fluid on the cells with its metric, states and flux registers) and 0.9 kB with the spacetime
-fixed. On a 24 GB card that’s around 8 million points coupled, for example two stars with chains of 97³ boxes on
+<p><code>roemer check</code> gives the card’s memory for such a run. Per point of the boxes it’s about 1.7 kB coupled to Z4c
+(the spacetime and the parent’s states for the boundary points, then the fluid on the cells with its metric, states
+and flux registers, and the arrays that the boxes share) and 0.8 kB with the spacetime
+fixed. On a 24 GB card that’s around 13 million points coupled, for example two stars with chains of 121³ boxes on
 three levels below a 129³ root.
 The magnetic field, a table’s Y_e and temperature, and M1 neutrinos add their own buffers (M1 alone about 1.2 kB
 per cell with its registers and work arrays); <code>roemer check</code> counts each of them, the table and the driver’s
-context, at the start and after the chains’ boxes merge. RAM expansion (<code>[device] ram_expansion = "auto"</code>) shares the work arrays
-between the boxes and, if that is not enough, keeps the coarse boxes in host memory (see
+context, at the start and after the chains’ boxes merge. RAM expansion (<code>[device] ram_expansion = true</code>) shares more
+of the buffers between the boxes and, if that is not enough, keeps the coarse boxes in host memory (see
 <a href="gpu.html#refinement-trees-larger-than-the-card">GPU and RAM expansion</a>).</p>
 <p><strong>Several cards.</strong> <code>gpus</code> under <code>[device]</code>, or <code>roemer run --gpus</code>, spreads stars on refinement trees over several cards of one
 computer: a number of cards, <code>"all"</code>, or a list such as <code>[0, 1]</code>. Every box is cut into blocks along x and y, and blocks exchange
@@ -847,7 +873,7 @@ velocity in the atmosphere that isn’t there. A trilinear value always lies bet
 coarse steps: k₁ = V(tₙ, xₙ), a trial position xₙ + Δ k₁, k₂ = V(tₙ₊₁, trial), then xₙ₊₁ = xₙ + Δ (k₁ + k₂)/2.
 Each step needs only the state at its own time, so nothing is stored between steps and nothing reaches into the
 Runge–Kutta stages of the evolution: the tracers sit entirely outside it and never change it. By default they
-step with every coarse step; <code>integrate_every = k</code> makes it every k-th step, and the error then grows as k²
+step with every coarse step; <code>integrate_every_steps = k</code> makes it every k-th step, and the error then grows as k²
 (the tests measure exactly 4 per doubling).</p>
 <p><strong>Unbound matter.</strong> Both usual criteria are computed from u_t = W(−α + β^i v_i), following the review of Foucart
 et al. 2021 (Phys. Rev. D 104, 123010, arXiv:2109.00565, sec. II): the <em>geodesic</em> criterion −u_t &gt; 1 (matter
@@ -879,7 +905,7 @@ in later rows.</p>
 GPU run copies the state back at those steps, as it does for any observer. The GPU evolution equals the processor’s
 computationally equivalent, so the tracer histories are too, for the same run file, on one level and on refined levels (tests GF3
 and GR11). With every step that is one copy per step; a
-larger <code>integrate_every</code> makes the copies rarer at the cost of the accuracy above.</p>
+larger <code>integrate_every_steps</code> makes the copies rarer at the cost of the accuracy above.</p>
 <p>The integration is checked against exact flows (second order in the step) and on static and boosted stars (<code>tracers</code>
 tests; results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
 <p>The static star is a fair picture of what tracers can tell you: they stay put exactly as well as the star does.
@@ -887,10 +913,10 @@ The velocities they pick up are the star’s own truncation error at its surface
 refined.</p>
 <h2 id="on-the-gpu"><a class="header" href="#on-the-gpu">On the GPU</a></h2>
 <p>A long oscillation run is where a graphics card pays off.
-<code>numerical_relativity_gpu::GpuFluid</code> (the spacetime fixed) and <code>GpuFluidZ4c</code> (coupled to Z4c) evolve
+<code>roemer_gpu::GpuFluid</code> (the spacetime fixed) and <code>GpuFluidZ4c</code> (coupled to Z4c) evolve
 the same star on the graphics card, computationally equivalent to <code>Fluid3d</code> and <code>FluidZ4c</code>: they start from the
 processor objects and return the same arrays.</p>
-<pre><code class="language-rust no_run">use numerical_relativity_gpu::GpuFluidZ4c;
+<pre><code class="language-rust no_run">use roemer_gpu::GpuFluidZ4c;
 let mut gz = GpuFluidZ4c::new(&amp;fz)?;      // fz: a FluidZ4c set up as on the processor
 for _ in 0..steps { gz.step(dt)?; }
 let (u, q) = gz.download_fluid()?;       // conserved and primitive variables, as Fluid3d::u and ::q

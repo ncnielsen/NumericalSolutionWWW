@@ -75,7 +75,7 @@
 
 <section class="section">
 	<div class="wrap">
-		<div class="kicker">Roemer <!-- gen:fact:version -->0.16.1<!-- /gen:fact:version --></div>
+		<div class="kicker">Roemer <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --></div>
 		<h2>What it does today</h2>
 		<!-- gen:verification_tally -->
 <ul class="tally">
@@ -86,7 +86,7 @@
 </ul>
 <p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>
 <!-- /gen:verification_tally -->
-		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.16.1<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
+		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
 		<!-- gen:features_cards -->
 <div class="cards three">
 			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are run on all the community &ldquo;Apples with Apples&rdquo; tests: two of the eight checks pass, six miss at least one mark (<a href="verification/spacetime-benchmarks.html">results</a>); a linear partner isolates what is nonlinear.</p></div>
@@ -116,9 +116,9 @@ roemer run --out results my_run.toml</code></pre>
 		<h2>News</h2>
 		<!-- gen:news_latest -->
 <ul class="log">
+			<li><strong>28 December 2026, release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">What changed</a>.</li>
 			<li><strong>27 December 2026: a hole that starts in its final shape now stays there as well as it should.</strong> The error falls at order 4.1 on finer grids, where 3 was asked for, and is at most 0.0024&nbsp;% on the coarsest. Two days earlier this check had failed at order 1.2. The start of a run was wrong at the edges of the refinement boxes, which a comparison with the Einstein Toolkit showed and 0.16 repaired. Of the 36 comparisons with papers 16 have passed, 17 failed and 3 are in progress. <a href="verification/check-blackholes-16.html">The check</a>.</li>
 			<li><strong>26 December 2026: a hole that starts in its final shape stays there, but its error shrinks too slowly.</strong> The metric is off by at most 0.0027&nbsp;% after 50M, where 0.12&nbsp;% is allowed. On finer grids the error should fall at order 3 and falls at 1.2, so the comparison failed. Why is not known. The criteria were set before the runs. Of the 35 comparisons with papers 14 have passed, 18 failed and 3 are in progress. <a href="verification/check-blackholes-16.html">The check</a>.</li>
-			<li><strong>26 December 2026: a fast-spinning black hole from FUKA keeps its mass and spin.</strong> A hole of spin 0.84, computed by the initial-data code FUKA, is evolved for 98M. Its spin stays within 0.033&nbsp;% of the start. A first reading failed, because our search lost the horizon; the second, with the same criteria, passed. The reader for such holes comes with 0.16. <a href="verification/check-blackholes-17.html">The check</a>.</li>
 		</ul>
 <!-- /gen:news_latest -->
 	</div>

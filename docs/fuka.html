@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Binary neutron stars: importing FUKA data — numerical-relativity user guide — Numerical Solution</title>
+	<title>Binary neutron stars: importing FUKA data — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Binary neutron stars: importing FUKA data.">
+	<meta name="description" content="Roemer user guide: Binary neutron stars: importing FUKA data.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 22 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 23 of 29</div>
 		<h1>Binary neutron stars: importing FUKA data</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html" aria-current="page">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-origin">The origin</a></li><li><a href="#the-equation-of-state">The equation of state</a></li><li><a href="#building-fuka">Building FUKA</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#a-single-black-hole">A single black hole</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html" aria-current="page">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#the-origin">The origin</a></li><li><a href="#the-equation-of-state">The equation of state</a></li><li><a href="#building-fuka">Building FUKA</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#a-single-black-hole">A single black hole</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>On the processor and the GPU. The exporter, <code>tools/fuka-export</code>, builds against FUKA 3.0’s
 exporter-only library and against FUKA 2.4.5. The frontier reproduction’s coarse
@@ -111,9 +111,9 @@ checks that FUKA’s data agree with it. The choices, matching FUKA’s <code>eo
 <tr><th>FUKA’s <code>eostype</code></th><th>the run file</th></tr>
 </thead>
 <tbody>
-<tr><td><code>Cold_PWPoly</code> (a piecewise polytrope)</td><td><code>[fluid] eos = "…"</code> (a built-in fit) or <code>[fluid.eos] kind = "piecewise"</code> with <code>k0</code>, <code>gammas</code>, <code>densities</code>; <code>[fluid] gamma_th</code></td></tr>
-<tr><td><code>Cold_PWPoly</code> with one piece</td><td><code>gamma</code> in <code>[initial_data]</code> (a Γ-law gas)</td></tr>
-<tr><td><code>grhayl_eos_tabulated</code> (a stellarcollapse table, FUKA built with GRHayL)</td><td><code>[fluid.eos] kind = "tabulated"</code> with the same table, <code>cold_temperature</code> = FUKA’s <code>T_beta</code></td></tr>
+<tr><td><code>Cold_PWPoly</code> (a piecewise polytrope)</td><td><code>[fluid.eos] kind = "piecewise"</code> with <code>name</code> (a built-in fit) or <code>k0</code>, <code>gammas</code>, <code>densities</code>; and <code>gamma_th</code></td></tr>
+<tr><td><code>Cold_PWPoly</code> with one piece</td><td><code>[fluid.eos] kind = "gamma_law"</code> with <code>gamma</code></td></tr>
+<tr><td><code>grhayl_eos_tabulated</code> (a stellarcollapse table, FUKA built with GRHayL)</td><td><code>[fluid.eos] kind = "tabulated"</code> with the same table, <code>cold_temperature_mev</code> = FUKA’s <code>T_beta</code></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -175,18 +175,20 @@ version from FUKA’s headers and writes it into the values.</p>
 <p><strong>A single black hole</strong> (FUKA 3.0’s <code>codes/FUKA/BH</code>, files <code>BH_TOTAL_BC.*</code>): <code>fuka-export</code> recognises it and writes the lapse, the shift, the metric and the curvature at the points outside the excision sphere, and for each point
 inside it a flag and no value. The format is described in <code>tools/fuka-export/single_hole.cpp</code>; <code>check_single_hole.py</code> beside it checks an export against Einstein’s equations. How a run starts from it: <a href="#a-single-black-hole">A single black hole</a>.</p>
 <h2 id="a-run-file"><a class="header" href="#a-run-file">A run file</a></h2>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "fluid"
 [grid]
 spacing = 6.0
 points = 49
 levels = 5
 [grid.chains]
-from = 4
+first_level = 5
 common_points = 81
 points = 57
 [initial_data]
 kind = "fuka"
-file = "bns.values"        # what fuka-export writes (relative to where roemer runs)
+file = "bns.values"        # what fuka-export writes (relative to the run file's folder)
 eos_tolerance = 0.01       # the largest relative difference of FUKA's pressure from the evolution's
 # the stars' centres, as `fuka-export --centres ID.info` prints them
 [[initial_data.star_centre]]
@@ -194,21 +196,24 @@ position = [-15.2, 0.0, 0.0]
 [[initial_data.star_centre]]
 position = [15.2, 0.0, 0.0]
 [gauge]
-initial = "from-data"      # the default: lapse and shift from the data set; "one" or "pre-collapsed": that lapse, zero shift
+initial = "from_data"      # the default: lapse and shift from the data set; "one" or "pre_collapsed": that lapse, zero shift
 eta = 0.25                 # η·Δt ≤ 2 on the coarsest level (roemer check refuses the default 2 at this spacing)
-[fluid]
-eos = "sly"                # FUKA's Cold_PWPoly with the same pieces
-gamma_th = 1.8
 [fluid.atmosphere]
 rho_atm = 1e-11
+[fluid.eos]
+kind = "piecewise"
+name = "sly"               # FUKA's Cold_PWPoly with the same pieces
+gamma_th = 1.8
 [evolution]
 t_end = 5000.0
+[evolution.damping]
+kappa1 = 0.02
 </code></pre>
-<p>With FUKA’s <code>grhayl_eos_tabulated</code> data (the frontier reproduction’s), <code>[fluid]</code> names the table instead:</p>
+<p>With FUKA’s <code>grhayl_eos_tabulated</code> data (the frontier reproduction’s), <code>[fluid.eos]</code> names the table instead:</p>
 <pre><code class="language-toml">[fluid.eos]
 kind = "tabulated"
 table = "APRLDP.h5"        # the table FUKA used
-cold_temperature = 0.01    # FUKA's T_beta
+cold_temperature_mev = 0.01  # FUKA's T_beta
 </code></pre>
 <p>Then:</p>
 <pre><code class="language-sh">fuka-export --centres ID.info                    # the [[initial_data.star_centre]] lines
@@ -225,9 +230,11 @@ FUKA’s “total mass” M_inf).</p>
 about z, at the origin. It runs on refinement boxes of vacuum spacetime, on the processor and the GPU. It is tested with
 values made from known solutions, on the processor and on an emulated card, and with FUKA’s own data for a hole of spin 0.84 on an AMD card: for 98 times
 the hole’s mass the spin stays within 0.033 % at a finest spacing of 0.016
-(<a href="https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole">the check</a>). Spacings near 0.006 and much longer runs are not tested.
+(<a href="https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole">the check</a>). In runs four times as long the errors of the constraints rise again, on two grids; the reason is not known. Spacings near 0.006 are not tested.
 Read the horizon on a <code>level</code> whose box reaches at least 1.5 times as far as the horizon: the search starts from a sphere larger than the horizon and finds nothing if that does not fit.</p>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "vacuum"
 [grid]
 spacing = 6.144
 points = 65
@@ -237,14 +244,16 @@ kind = "fuka_hole"
 file = "hole.values"       # what fuka-export writes
 horizon_radius = 0.541624  # the radius of FUKA's excision sphere (a wrong one is refused, and the right one named)
 mass = 1.0                 # optional: refuse a file with another Christodoulou mass ...
-spin = 0.84                # ... or another dimensionless spin (both to 1 part in 10⁴)
+dimensionless_spin = 0.84  # ... or another dimensionless spin (both to 1 part in 10⁴)
 # filling_order = 6        # see below
 [gauge]
-initial = "from-data"      # the default: FUKA's lapse and shift; "one" or "pre-collapsed": that lapse, zero shift
+initial = "from_data"      # the default: FUKA's lapse and shift; "one" or "pre_collapsed": that lapse, zero shift
 eta = 1.0
 [evolution]
 t_end = 100.0
 courant = 0.25
+[evolution.damping]
+kappa1 = 0.02
 [[observe]]
 kind = "horizon"
 every = 1.0
@@ -307,7 +316,6 @@ larger constraints than LORENE’s benchmark.</p>
 both (the frontier reproduction’s <code>data_recipe</code>).</li>
 <li>FUKA’s <code>Cold_Table</code> (one-dimensional tables in LORENE’s format) and the hybrid <code>grhayl_eos_hybrid</code>.</li>
 <li>Black-hole–neutron-star and binary-black-hole data from FUKA.</li>
-<li>A run from FUKA’s own single hole: the reader is there, but tested with synthetic values only.</li>
 </ul>
 		</div>
 	</div>

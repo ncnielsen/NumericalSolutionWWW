@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Extending the software: extensions — numerical-relativity user guide — Numerical Solution</title>
+	<title>Extending the software: extensions — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Extending the software: extensions.">
+	<meta name="description" content="Roemer user guide: Extending the software: extensions.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,21 +32,21 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 8 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 9 of 29</div>
 		<h1>Extending the software: extensions</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></aside>
 		<div class="content prose guide">
 <p>Sooner or later a research project outgrows what a run file can say. When that happens, you shouldn’t have to fork the
 software to carry on: it’s built to be extended without changing it. Two extension points cover most needs:</p>
 <ul>
-<li><strong>Your own matter</strong> plugs into the evolution through the <code>Matter</code> trait, on the processor and the GPU
+<li><strong>Your own matter</strong> plugs into the evolution as functions of a point, <code>PointMatter</code>, on the processor and the GPU
 (<a href="matter.html">Your own matter</a>).</li>
 <li><strong>Your own code</strong> plugs into the <code>roemer</code> program as an <em>extension</em>. An extension can add <strong>pieces
-to ordinary format-3 run files</strong> (an initial-data kind, a top-level table that puts matter on the boxes, an
+to ordinary run files</strong> (an initial-data kind, a table that puts matter on the boxes, an
 observer) through the <em>registry</em>, and it can bring <strong>whole run files</strong> of its own (its own format, runner
 and measurements). This chapter describes both.</li>
 </ul>
@@ -62,26 +62,26 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 <tr><th>Your runs need</th><th>Use</th></tr>
 </thead>
 <tbody>
-<tr><td>Grids, black holes, stars, the built-in observers</td><td>a format-3 run file; no extension</td></tr>
-<tr><td>Your own initial data, matter on the boxes, or measurements, in otherwise ordinary runs</td><td>an extension that registers pieces of format-3 files (<a href="#pieces-of-run-files-the-registry">below</a>)</td></tr>
-<tr><td>A new kind of matter in your own program</td><td>the <code>Matter</code> trait (<a href="matter.html">Your own matter</a>)</td></tr>
+<tr><td>Grids, black holes, stars, the built-in observers</td><td>a run file; no extension</td></tr>
+<tr><td>Your own initial data, matter on the boxes, or measurements, in otherwise ordinary runs</td><td>an extension that registers pieces of run files (<a href="#pieces-of-run-files-the-registry">below</a>)</td></tr>
+<tr><td>A new kind of matter in your own program</td><td>the <code>PointMatter</code> trait (<a href="matter.html">Your own matter</a>)</td></tr>
 <tr><td>Their own run files, runner or measurements, run by <code>roemer</code> like any other file</td><td>an extension that claims its files</td></tr>
 <tr><td>Full control in your own program</td><td>the library directly (<a href="library.html">Using the library</a>)</td></tr>
 </tbody>
 </table></div>
 </div>
 <h2 id="the-interface"><a class="header" href="#the-interface">The interface</a></h2>
-<p>The whole interface is one trait. An extension implements <code>numerical_relativity::run::extension::Extension</code>:</p>
+<p>The whole interface is one trait. An extension implements <code>roemer_core::run::extension::Extension</code>:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
 <tr><th>Method</th><th>What it does</th></tr>
 </thead>
 <tbody>
-<tr><td><code>name()</code></td><td>a short name (for example <code>my_project</code>)</td></tr>
+<tr><td><code>name()</code></td><td>a short name (for example <code>my_project</code>): lower-case letters, digits and <code>_</code>. Run files name the extension’s pieces with it</td></tr>
 <tr><td><code>about()</code></td><td>one line for <code>roemer extensions</code></td></tr>
-<tr><td><code>register(registry)</code></td><td>optional: add pieces of format-3 run files (<a href="#pieces-of-run-files-the-registry">the registry</a>)</td></tr>
-<tr><td><code>claims(text)</code></td><td>optional: whether the extension reads a whole run file with this text; asked only for files that are not format 3 or 2. Two extensions that claim the same file are an error</td></tr>
+<tr><td><code>register(registry)</code></td><td>optional: add pieces of run files (<a href="#pieces-of-run-files-the-registry">the registry</a>)</td></tr>
+<tr><td><code>claims(text)</code></td><td>optional: whether the extension reads a whole run file with this text; asked only for files of another format than the software’s own. Two extensions that claim the same file are an error</td></tr>
 <tr><td><code>check(name, text)</code></td><td>parse and check the file: a one-line description, or what is wrong</td></tr>
 <tr><td><code>run(name, text, out, log)</code></td><td>run the file, write the results into the folder <code>out</code>, report progress through <code>log</code></td></tr>
 <tr><td><code>convert(text)</code></td><td>optional: the file rewritten in the extension’s current format, for <code>roemer convert</code></td></tr>
@@ -92,24 +92,23 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 </table></div>
 </div>
 <p>Only <code>name</code> and <code>about</code> are required. An extension that reads its own files implements <code>claims</code>, <code>check</code> and
-<code>run</code>; one that adds pieces of format-3 files implements <code>register</code>. The last three are there for speed: they let <code>roemer</code> solve the next
+<code>run</code>; one that adds pieces of run files implements <code>register</code>. The last three are there for speed: they let <code>roemer</code> solve the next
 file’s initial data on the processor while the GPU evolves the current one
 (<a href="gpu.html#several-runs-in-a-row-initial-data-prepared-ahead">GPU: several runs in a row</a>). <code>prepare</code> must compute
 exactly what <code>run</code> would compute itself, so the results do not change.</p>
 <p>You get one thing for free: <code>roemer</code> reads and checks every file before it runs any of them, so a mistake in the
-tenth file is found before hours of computing on the first nine. Format-2 files are always read by the software
-itself.</p>
+tenth file is found before hours of computing on the first nine.</p>
 <h2 id="writing-one"><a class="header" href="#writing-one">Writing one</a></h2>
 <p>Here’s the skeleton of an extension. Most of the work is in your own parser and runner; the extension just
 connects them to <code>roemer</code>:</p>
-<pre><code class="language-rust">use numerical_relativity::run::extension::Extension;
-use numerical_relativity::Result;
+<pre><code class="language-rust">use roemer_core::run::extension::Extension;
+use roemer_core::Result;
 use std::path::Path;
 
 pub struct MyProject;
 
 impl Extension for MyProject {
-    fn name(&amp;self) -&gt; &amp;'static str { "my-project" }
+    fn name(&amp;self) -&gt; &amp;'static str { "my_project" }
     fn about(&amp;self) -&gt; &amp;'static str { "my project: its run files (format my-1)" }
     fn claims(&amp;self, text: &amp;str) -&gt; bool { text.contains("format = \"my-1\"") }
     fn check(&amp;self, _name: &amp;str, text: &amp;str) -&gt; Result&lt;String&gt; {
@@ -147,15 +146,17 @@ time, and keeps the guarantees of the rest of the code: GPU support and computat
 prepares initial data ahead, test also that the results have the same bytes with and without that.</p>
 <h2 id="pieces-of-run-files-the-registry"><a class="header" href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></h2>
 <p>Often a research project needs only one new piece in otherwise ordinary runs: its own initial data, matter on the boxes, or a
-measurement. An extension adds such pieces to format-3 run files, which then check, run, checkpoint,
+measurement. An extension adds such pieces to run files, which then check, run, checkpoint,
 resume and branch like any other: there is one run loop, and the pieces plug into it.</p>
-<p>The pieces a program knows are held in a <strong>registry</strong> (<code>numerical_relativity::run::registry::Registry</code>). The built-in
+<p>The pieces a program knows are held in a <strong>registry</strong> (<code>roemer_core::run::registry::Registry</code>). The built-in
 ones (the tables <code>[grid]</code>, <code>[gauge]</code>, …, the initial-data kinds <code>flat</code>, <code>punctures</code>, <code>tov</code>, …, the observers
-<code>constraints</code>, <code>horizon</code>, …) are entries in it too. An extension adds its own in <code>register</code>; a name that the
-software or another extension already registered stops the program at start with both owners named:</p>
-<pre><code class="language-text">roemer: extension clash: initial data kind 'light_pulse' is registered twice: by pulses and by clash
+<code>constraints</code>, <code>horizon</code>, …) are entries in it too. An extension adds its own in <code>register</code>.
+A run file names them after the extension, so that no name can be taken twice: an initial-data kind or an observer is <code>"EXTENSION:PIECE"</code>
+(<code>kind = "my_light:div_e"</code>), and a table is <code>[extension.EXTENSION]</code> if it has the extension’s name, else <code>[extension.EXTENSION.TABLE]</code>.
+A piece that one extension registers twice stops the program at start:</p>
+<pre><code class="language-text">roemer: extension pulses: initial data kind 'pulses:light_pulse' is registered twice: by pulses and by pulses
 </code></pre>
-<p>Three kinds of entry:</p>
+<p>Four kinds of entry:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -163,40 +164,140 @@ software or another extension already registered stops the program at start with
 </thead>
 <tbody>
 <tr><td><code>InitialDataEntry</code></td><td><code>[initial_data] kind = "…"</code></td><td><code>InitialData</code></td><td>fills the boxes (<code>fill_tree</code>), may say which matter they carry (<code>matter</code>) and where its objects are (<code>positions</code>, for chains of boxes), describes itself for <code>roemer check</code></td></tr>
-<tr><td><code>SectionEntry</code></td><td>a top-level table <code>[…]</code></td><td><code>Physics</code></td><td>supplies the boxes’ matter (<code>matter</code>), adjusts the tree after the initial data (<code>setup_tree</code>, its note stored in the output); checks the whole file (<code>check</code>), adds to the memory estimate (<code>memory_doubles_per_point</code>); for stars on refinement boxes switches its physics on in the fluid tree (<code>setup_fluid</code>) and keeps its state in named checkpoint sections (<code>save_fluid</code>, <code>restore_fluid</code>, <code>note_fluid</code>, <code>fields</code>)</td></tr>
+<tr><td><code>MatterEntry</code></td><td>a table <code>[extension.…]</code></td><td><code>Matter</code></td><td>gives every box its matter</td></tr>
+<tr><td><code>SectionEntry</code></td><td>a table <code>[extension.…]</code></td><td><code>Physics</code></td><td>supplies the boxes’ matter (<code>matter</code>), adjusts the tree after the initial data (<code>setup_tree</code>, its note stored in the output); checks the whole file (<code>check</code>), adds to the memory estimate (<code>memory_doubles_per_point</code>); for stars on refinement boxes switches its physics on in the fluid tree (<code>setup_fluid</code>) and keeps its state in named checkpoint sections (<code>save_fluid</code>, <code>restore_fluid</code>, <code>note_fluid</code>, <code>fields</code>)</td></tr>
 <tr><td><code>ObserverEntry</code></td><td><code>[[observe]] kind = "…"</code></td><td><code>BuiltObserver</code></td><td>the columns of its series and an <code>Observer</code> of the run loop; its state goes into checkpoints (<code>save</code>, <code>restore</code>)</td></tr>
 </tbody>
 </table></div>
 </div>
-<p>An entry is made with <code>new</code> (its name and its build function) and what differs from the defaults: <code>keys</code>, <code>doc</code>, <code>gpu</code> (default: not on the GPU),
+<p>An entry is made with <code>new</code> (its name and its build function) and what differs from the defaults: <code>keys</code>, <code>doc</code>,
 <code>systems</code> (default: vacuum spacetime on refinement boxes) and, for observers, <code>requires</code>. Entries can therefore gain settings without breaking an extension. The
 methods for stars (<code>setup_fluid</code>, <code>save_fluid</code>, <code>restore_fluid</code>, <code>note_fluid</code>, <code>fields</code>) and <code>memory_doubles_per_point</code> need the feature <code>internals</code> and
 <a href="library.html#what-you-can-rely-on">carry no promise</a>.</p>
-<p>Every entry lists its keys with their types (<code>KeySpec</code>, <code>KeyType</code>), so a misspelt or mistyped key is refused when
-the file is read, with the nearest name suggested. The entry’s build function then checks the values; it runs when
+<p>Every entry lists its keys (<code>KeySpec</code>) with their types (<code>KeyType</code>), so a misspelt or mistyped key is refused when
+the file is read, with the nearest name suggested. A key can say more of itself, and the file is then checked against it
+before your build function is called: <code>required()</code>, the range of a number (<code>above</code>, <code>from</code>, <code>below</code>, <code>to</code>), the <code>words</code> a text may be, and
+the <code>keys</code> of a nested table. Its default (<code>or</code>, <code>or_whole</code>, <code>or_flag</code>, <code>or_word</code>, <code>or_zeros</code>) stands in the
+table that your build function gets when the file leaves the key out; one described in words with <code>or_computed</code> is worked out by the build function itself. <code>unit</code> is documentation. Numbers that are not finite are always refused.
+The build function checks what takes several values together; it runs when
 the file is read, so it must only check, not solve: solving belongs in <code>fill_tree</code>. An observer entry names the
 systems it observes and, if it needs them, the initial-data kinds it requires (<code>requires</code>; a top-level table it
-needs is written there as <code>"[name]"</code>, as the built-in <code>neutrinos</code> observer requires <code>"[neutrinos]"</code>).</p>
-<p>Here is a complete extension that registers a table, an initial-data kind and an observer:</p>
-<pre><code class="language-rust no_run">use numerical_relativity::run::extension::Extension;
-use numerical_relativity::spacetime::matter::{Matter, Maxwell};
-use numerical_relativity::mesh::refinement_tree::RefinedTree;
-use numerical_relativity::run::registry::*;
-use numerical_relativity::run::{ObserveCx, Observer, SystemView};
+needs is written there as <code>"[name]"</code>, as the built-in <code>neutrinos</code> observer requires <code>"[neutrinos]"</code>).
+A required name that your extension has registered means its own piece, without the extension’s name before it; any other name means a built-in one.</p>
+<h3 id="matter-of-your-own-in-run-files"><a class="header" href="#matter-of-your-own-in-run-files">Matter of your own in run files</a></h3>
+<p>This is a whole program: a scalar field with mass, a table that puts it on the boxes, and initial data for it. <code>roemer::extension</code> holds what an extension needs. The model’s two functions are
+explained in <a href="matter.html">Your own matter</a>.</p>
+<pre><code class="language-rust no_run">//! A real scalar field with mass, for ordinary run files, on the processor and on cards.
+use roemer::extension::*;
 use std::sync::Arc;
 
-/// `[light]`: electromagnetic fields on every box.
+/// ∇²φ = m²φ, with Π = (∂_t φ − β^a ∂_a φ)/α.
+struct Scalar { m: f64 }
+
+impl PointMatter for Scalar {
+    fn name(&amp;self) -&gt; &amp;str { "massive-scalar" }
+    fn field_names(&amp;self) -&gt; &amp;[&amp;'static str] { &amp;["phi", "pi"] }
+
+    fn stress_energy&lt;T: Real&gt;(&amp;self, at: &amp;Near&lt;T&gt;) -&gt; StressEnergy&lt;T&gt; {
+        let (phi, pi, dphi) = (at.f(0), at.f(1), at.d(0));
+        let half = T::c(0.5);
+        let potential = T::c(self.m * self.m) * phi * phi;
+        let (kinetic, gradient) = (pi * pi, at.dot(&amp;dphi, &amp;dphi));
+        let l = half * (kinetic - gradient - potential);
+        let rho = half * (kinetic + gradient + potential);
+        at.stress_energy(rho, dphi.map(|d| -pi * d), |a, b| dphi[a] * dphi[b] + at.gamma(a, b) * l)
+    }
+
+    fn rates&lt;T: Real&gt;(&amp;self, at: &amp;Near&lt;T&gt;, out: &amp;mut [T]) {
+        let (phi, pi, dphi, dpi) = (at.f(0), at.f(1), at.d(0), at.d(1));
+        out[0] = at.along_shift(&amp;dphi) + at.alpha * pi;
+        out[1] = at.along_shift(&amp;dpi)
+            + at.alpha * (at.k * pi + at.laplacian(0) - T::c(self.m * self.m) * phi)
+            + at.dot(&amp;at.dalpha, &amp;dphi);
+    }
+}
+
+/// φ = A exp(−r²), at rest, in flat space.
+struct Pulse { amplitude: f64 }
+
+impl InitialData for Pulse {
+    fn describe(&amp;self) -&gt; String { format!("a pulse of the scalar field, A = {}", self.amplitude) }
+    fn fill_tree(&amp;self, r: &amp;mut RefinedTree, _cx: &amp;FillCx) -&gt; Result&lt;()&gt; {
+        r.fill_flat();
+        r.fill_matter(|x, f| f[0] = self.amplitude * (-(x[0] * x[0] + x[1] * x[1] + x[2] * x[2])).exp());
+        Ok(())
+    }
+}
+
+const MASS: &amp;[KeySpec] = &amp;[KeySpec::new("mass", KeyType::Number).from(0.0).required().doc("m, in 1/M")];
+const AMPLITUDE: &amp;[KeySpec] = &amp;[KeySpec::new("amplitude", KeyType::Number).or(1e-3).doc("A")];
+
+pub struct ScalarField;
+
+impl Extension for ScalarField {
+    fn name(&amp;self) -&gt; &amp;'static str { "scalar" }
+    fn about(&amp;self) -&gt; &amp;'static str { "a real scalar field with mass" }
+    fn register(&amp;self, r: &amp;mut Registry) -&gt; Result&lt;()&gt; {
+        r.matter(MatterEntry::new("scalar", |t| Ok(Arc::new(Scalar { m: number(t, "mass") }))).keys(MASS))?;
+        r.initial_data(InitialDataEntry::new("pulse", |t| Ok(Box::new(Pulse { amplitude: number(t, "amplitude") }))).keys(AMPLITUDE))
+    }
+}
+
+fn main() -&gt; std::process::ExitCode {
+    roemer::cli::main_with(std::env::args().skip(1).collect(), &amp;[&amp;ScalarField])
+}</code></pre>
+<p>Its <code>Cargo.toml</code> needs <code>roemer</code> and nothing else. A run file says which matter the boxes carry, and nothing about the hardware beyond <code>[device]</code>, as every run file:</p>
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "vacuum"
+[grid]
+spacing = 0.5
+points = 49
+levels = 2
+[extension.scalar]
+mass = 0.5
+[initial_data]
+kind = "scalar:pulse"
+amplitude = 1e-3
+[gauge]
+eta = 2.0
+[evolution]
+t_end = 10.0
+[evolution.damping]
+kappa1 = 0.02
+[device]
+kind = "gpu"
+[[observe]]
+kind = "constraints"
+every = 0.5
+</code></pre>
+<p><code>fill_flat</code> makes the spacetime flat on every box, and <code>fill_matter</code> sets the matter’s fields, with the place in the coordinates of the run. For other spacetimes there is <code>fill_from_adm</code>. <code>number(t, "mass")</code> takes a number from the table that a build
+function gets; the key’s row makes sure that it is there. The matter can stand beside built-in initial data too, for example <code>kind = "punctures"</code>: its fields are then 0 at the start. One piece of a run file brings matter; two are refused.</p>
+<p>A run on a card needs matter that is built in or a <code>PointMatter</code>. A <code>Matter</code> with functions of its own runs on the processor, and <code>roemer check</code> says so if the file asks for a card:</p>
+<pre><code class="language-text">roemer: my.toml: [device] kind = "gpu": the matter "own-light" of [extension.light] is a `Matter` with functions of its own, which run on the
+processor only. Write it as a `PointMatter` to run on a card, or choose kind = "cpu"
+</code></pre>
+<h3 id="a-table-initial-data-and-an-observer"><a class="header" href="#a-table-initial-data-and-an-observer">A table, initial data and an observer</a></h3>
+<p>Here is an extension that registers one of each:</p>
+<pre><code class="language-rust no_run">use roemer_core::run::extension::Extension;
+use roemer_core::spacetime::matter::{Matter, Maxwell};
+use roemer_core::mesh::refinement_tree::RefinedTree;
+use roemer_core::run::registry::*;
+use roemer_core::run::{ObserveCx, Observer, SystemView};
+use std::sync::Arc;
+
+/// `[extension.my_light]`: electromagnetic fields on every box.
 struct Light;
 impl Physics for Light {
     fn describe(&amp;self) -&gt; String { "Maxwell's equations on every box".into() }
     fn matter(&amp;self) -&gt; Option&lt;Arc&lt;dyn Matter&gt;&gt; { Some(Arc::new(Maxwell)) }
 }
 
-/// `kind = "toroidal_pulse"`: a divergence-free electric field in flat space.
+/// `kind = "my_light:toroidal_pulse"`: a divergence-free electric field in flat space.
 struct Pulse { amplitude: f64 }
 impl InitialData for Pulse {
     fn describe(&amp;self) -&gt; String { format!("a toroidal electric field, A = {}", self.amplitude) }
-    fn fill_tree(&amp;self, r: &amp;mut RefinedTree, _cx: &amp;FillCx) -&gt; numerical_relativity::Result&lt;()&gt; {
+    fn fill_tree(&amp;self, r: &amp;mut RefinedTree, _cx: &amp;FillCx) -&gt; roemer_core::Result&lt;()&gt; {
         r.fill_from_adm(|_| ([1.0, 0.0, 0.0, 1.0, 0.0, 1.0], [0.0; 6], 1.0, [0.0; 3]));
         let a = self.amplitude;
         r.fill_em(|x| {
@@ -207,34 +308,33 @@ impl InitialData for Pulse {
     }
 }
 
-/// `kind = "div_e"`: the divergence of E inside a ball, on the coarsest box.
+/// `kind = "my_light:div_e"`: the divergence of E inside a ball, on the coarsest box.
 struct DivE { radius: f64 }
 impl Observer for DivE {
-    fn observe(&amp;mut self, cx: &amp;mut ObserveCx) -&gt; numerical_relativity::Result&lt;Option&lt;Vec&lt;f64&gt;&gt;&gt; {
+    fn observe(&amp;mut self, cx: &amp;mut ObserveCx) -&gt; roemer_core::Result&lt;Option&lt;Vec&lt;f64&gt;&gt;&gt; {
         let SystemView::Tree(v) = cx.view else { return Err("div_e observes refinement boxes".into()) };
-        let c = numerical_relativity::fields::maxwell::em_constraints(&amp;v.r.levels[0][0].grid, [0.0; 3], self.radius);
+        let c = roemer_core::fields::maxwell::em_constraints(&amp;v.r.levels[0][0].grid, [0.0; 3], self.radius);
         Ok(Some(vec![cx.t, c.div_e_rms, c.div_e_max]))
     }
 }
 
-const PULSE_KEYS: &amp;[KeySpec] = &amp;[KeySpec::new("amplitude", KeyType::Number).doc("A")];
-fn pulse(t: &amp;toml::Table) -&gt; numerical_relativity::Result&lt;Box&lt;dyn InitialData&gt;&gt; {
-    let amplitude = t.get("amplitude").and_then(|v| v.as_float()).unwrap_or(1e-3);
-    if amplitude &lt; 0.0 { return Err(format!("amplitude = {amplitude}: use A ≥ 0").into()); }
+const PULSE_KEYS: &amp;[KeySpec] = &amp;[KeySpec::new("amplitude", KeyType::Number).from(0.0).or(1e-3).doc("A")];
+fn pulse(t: &amp;toml::Table) -&gt; roemer_core::Result&lt;Box&lt;dyn InitialData&gt;&gt; {
+    let amplitude = t["amplitude"].as_float().unwrap(); // a number: the key's row says so, with its default
     Ok(Box::new(Pulse { amplitude }))
 }
 
-const DIV_E_KEYS: &amp;[KeySpec] = &amp;[KeySpec::new("radius", KeyType::Number).doc("the ball")];
-fn div_e(a: &amp;ObserverArgs) -&gt; numerical_relativity::Result&lt;BuiltObserver&gt; {
-    Ok(BuiltObserver::new(["t", "div_e_rms", "div_e_max"], DivE { radius: a.spec.number("radius").unwrap_or(4.0) }))
+const DIV_E_KEYS: &amp;[KeySpec] = &amp;[KeySpec::new("radius", KeyType::Number).above(0.0).or(4.0).doc("the ball")];
+fn div_e(a: &amp;ObserverArgs) -&gt; roemer_core::Result&lt;BuiltObserver&gt; {
+    Ok(BuiltObserver::new(["t", "div_e_rms", "div_e_max"], DivE { radius: a.spec.number("radius").unwrap() }))
 }
 
 pub struct MyLight;
 impl Extension for MyLight {
-    fn name(&amp;self) -&gt; &amp;'static str { "my-light" }
-    fn about(&amp;self) -&gt; &amp;'static str { "light on the boxes of format-3 runs" }
-    fn register(&amp;self, r: &amp;mut Registry) -&gt; numerical_relativity::Result&lt;()&gt; {
-        r.section(SectionEntry::new("light", |_t| Ok(Box::new(Light))).gpu(true).doc("Maxwell on every box"))?;
+    fn name(&amp;self) -&gt; &amp;'static str { "my_light" }
+    fn about(&amp;self) -&gt; &amp;'static str { "light on the boxes" }
+    fn register(&amp;self, r: &amp;mut Registry) -&gt; roemer_core::Result&lt;()&gt; {
+        r.section(SectionEntry::new("my_light", |_t| Ok(Box::new(Light))).doc("Maxwell on every box"))?;
         r.initial_data(InitialDataEntry::new("toroidal_pulse", pulse).keys(PULSE_KEYS).doc("a toroidal electric field"))?;
         r.observer(ObserverEntry::new("div_e", div_e).keys(DIV_E_KEYS).doc("div E inside a ball"))
     }
@@ -244,25 +344,33 @@ fn main() -&gt; std::process::ExitCode {
     roemer::cli::main_with(std::env::args().skip(1).collect(), &amp;[&amp;MyLight])
 }</code></pre>
 <p>A run file of this program then reads:</p>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "vacuum"
 [grid]
 spacing = 0.5
 points = 49
 levels = 3
 [initial_data]
-kind = "toroidal_pulse"
+kind = "my_light:toroidal_pulse"
 amplitude = 1e-3
-[light]
+[extension.my_light]
+[gauge]
+eta = 2.0
 [evolution]
 t_end = 10.0
+[evolution.damping]
+kappa1 = 0.02
 [[observe]]
-kind = "div_e"
+kind = "my_light:div_e"
 every = 0.5
 radius = 4.0
 </code></pre>
+<p><strong>Coordinates.</strong> What the program gives your code as a place is in the coordinates of the run: <code>fill_from_adm</code> and <code>fill_em</code> of the tree, <code>MatterPoint::x</code> in a <code>Matter</code>, and <code>positions</code>. What you read from a box
+yourself is not: <code>node.grid.point(ix, iy, iz)</code> and the centre of <code>grid.constraints</code> count from the middle of the box, which lies at <code>node.origin</code> in the run.</p>
 <p><code>roemer extensions</code> lists each extension’s pieces with their keys, <code>roemer check</code> describes and checks the file
-(the memory counts the matter’s fields), and <code>roemer run</code> runs, checkpoints and resumes it. The extension’s table
-and initial-data keys are part of the checkpoint’s identity, so a resume with other values is refused.</p>
+(the memory counts the matter’s fields), and <code>roemer run</code> runs, checkpoints and resumes it. The keys of the extension’s table and
+initial data, their defaults included, are part of the checkpoint’s identity, so a resume with other values is refused.</p>
 <p><strong>Observers that work at every step, or end a run.</strong> An <code>Observer</code> of the run loop can do more than push rows at
 its times:</p>
 <div class="table-wrapper">
@@ -284,17 +392,17 @@ its times:</p>
 <p>Test an extension’s pieces like this: the checks of their keys, the observers against exact solutions, and that a
 resumed run and a run on the GPU give computationally equivalent results.</p>
 <p>From your own Rust code, parse with the program’s registry and pass it to the runner:</p>
-<pre><code class="language-rust no_run">use numerical_relativity::run::registry::Registry;
-use numerical_relativity::run::runner::{run_with, RunOptions};
+<pre><code class="language-rust no_run">use roemer_core::run::registry::Registry;
+use roemer_core::run::runner::{run_with, RunOptions};
 let reg = std::sync::Arc::new(Registry::with(exts)?);
-let rf = numerical_relativity::run::runfile::parse_with(text, &amp;reg)?;
+let rf = roemer_core::run::runfile::parse_with(text, &amp;reg)?;
 println!("{}", reg.describe(&amp;rf));
 run_with(&amp;rf, "run", std::path::Path::new("results"), &amp;[], &amp;RunOptions::default().registry(reg.clone()), |l| println!("{l}"))?;
 </code></pre>
 <p><code>runfile::parse</code> and the runner’s functions without a registry know the built-in pieces only, and so do the Python
 packages on PyPI.</p>
 <h3 id="errors-of-an-extension"><a class="header" href="#errors-of-an-extension">Errors of an extension</a></h3>
-<p>The functions of an extension return <code>numerical_relativity::Result</code>. <code>Err("a text".into())</code> is enough: the error gets the kind
+<p>The functions of an extension return <code>roemer_core::Result</code>. <code>Err("a text".into())</code> is enough: the error gets the kind
 of the place that called the function.</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -319,8 +427,7 @@ an extension writes its own: <code>kind = "boson_star"</code> and <code>kind = "
 <code>InitialData</code> (<code>boson_star::BosonStarSpec</code>, <code>proca::star::ProcaStarSpec</code>) gives the boxes’ matter
 (<code>ComplexScalarField</code>, <code>ProcaField</code>), the stars’ positions (for <code>[grid.chains]</code>), the description and <code>fill_tree</code>;
 <code>noether</code> is one <code>ObserverEntry</code> that <code>requires</code> either kind. They are built in rather than an extension because
-their matter lives in the core crates, where the GPU crate knows its device functions (so the entries say
-<code>gpu: true</code>), and because every program, the Python module and <code>roemer cluster</code> should read these files without a
+their matter lives in the core crates, whose kernels for graphics cards are built in, and because every program, the Python module and <code>roemer cluster</code> should read these files without a
 list of extensions. Their code (<code>solver/src/run/registry/builtin.rs</code>, <code>fields</code>) is a good second example after the one
 above.</p>
 <p>FUKA’s binary-neutron-star data (<code>kind = "fuka"</code>) are the one built-in entry with a build function that is
@@ -350,16 +457,14 @@ and the run-file reader contain no neutrino code. Its <code>Physics</code>:</p>
 </table></div>
 </div>
 <p>The operator-split sources act inside the core crates’ fluid tree and the GPU’s fluid-tree stepper, which is
-why the entries are built in (with <code>gpu: true</code>): a plug-in cannot yet bring a processor and a GPU half of its own.</p>
+why the entries are built in: a source that acts inside a step of the fluid cannot come from an extension.</p>
 <p><strong>Limits.</strong></p>
 <ul>
 <li>An extension’s initial data and tables run on refinement boxes of vacuum spacetime (the <code>vacuum_tree</code> system:
 any matter, no fluid). Observers may also be registered for the fluid systems (<code>point_star</code>, <code>fluid_tree</code>).</li>
-<li>On the GPU, an extension’s initial data and tables run only if their entries say <code>gpu: true</code>, which is right when
-the GPU crate knows the matter they put on the boxes (vacuum, <code>Maxwell</code>, <code>MaxwellCleaning</code>, and the built-in
-<code>ComplexScalarField</code> and <code>ProcaField</code>). New matter on the GPU needs
-its device functions in the GPU crate.</li>
-<li>Boxes that follow objects (<code>[grid] follow</code>) follow punctures and stars; an extension’s objects get chains of
+<li>On a graphics card run vacuum, the built-in matter and every <code>PointMatter</code>. A <code>Matter</code> with functions of its own runs on the
+processor only; a file that asks for a card with it is refused, with the name of the matter and of its table.</li>
+<li>Boxes that follow objects (<code>[grid.follow]</code>) follow punctures and stars; an extension’s objects get chains of
 boxes (<code>[grid.chains]</code>) at their <code>positions</code>, which stay where they started.</li>
 <li>An extension’s <code>Physics</code> on vacuum boxes keeps no state of its own in checkpoints (the matter’s fields are part of
 the boxes’ state). The hooks for stars on refinement boxes (<code>setup_fluid</code>, <code>save_fluid</code>, <code>restore_fluid</code>,

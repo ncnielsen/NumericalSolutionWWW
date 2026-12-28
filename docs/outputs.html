@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Output reference — numerical-relativity user guide — Numerical Solution</title>
+	<title>Output reference — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Output reference.">
+	<meta name="description" content="Roemer user guide: Output reference.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 4 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 5 of 29</div>
 		<h1>Output reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the chi_floor attribute</a></li><li><a href="#horizons-to-be-careful-with-the-attributes-series_too_coarse-and-series_large_expansion">Horizons to be careful with: the attributes &lt;series&gt;_too_coarse and &lt;series&gt;_large_expansion</a></li><li><a href="#the-spheres-of-ψ₄-and-adm-the-attributes-series_rings-and-series_short_waves">The spheres of Ψ₄ and adm: the attributes &lt;series&gt;_rings and &lt;series&gt;_short_waves</a></li><li><a href="#outputs-without-a-horizon">Outputs without a horizon</a></li><li><a href="#the-time-step-of-a-universe-the-background_error-attribute">The time step of a universe: the background_error attribute</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-what-the-output-says">When a run fails: what the output says</a></li><li><a href="#the-failure-snapshot">The failure snapshot</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the chi_floor attribute</a></li><li><a href="#horizons-to-be-careful-with-the-attributes-series_too_coarse-series_large_expansion-and-series_shrinks">Horizons to be careful with: the attributes &lt;series&gt;_too_coarse, &lt;series&gt;_large_expansion and &lt;series&gt;_shrinks</a></li><li><a href="#the-spheres-of-ψ₄-and-adm-the-attributes-series_rings-and-series_short_waves">The spheres of Ψ₄ and adm: the attributes &lt;series&gt;_rings and &lt;series&gt;_short_waves</a></li><li><a href="#outputs-without-a-horizon">Outputs without a horizon</a></li><li><a href="#the-time-step-of-a-universe-the-background_error-attribute">The time step of a universe: the background_error attribute</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-what-the-output-says">When a run fails: what the output says</a></li><li><a href="#the-failure-snapshot">The failure snapshot</a></li></ol></aside>
 		<div class="content prose guide">
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, checkpoints, fields for pictures, and a record of exactly what ran. This
@@ -72,7 +72,7 @@ since the row before (the first row: zeros). The terms are explained in <a href=
 <tr><td><code>t</code></td><td>Time</td></tr>
 <tr><td><code>rest_mass</code></td><td>The rest mass Σ D h³ over the composite grid (the <code>fluid</code> observer’s <code>rest_mass</code>)</td></tr>
 <tr><td><code>change</code></td><td>Its change since the row before</td></tr>
-<tr><td><code>outflow</code></td><td>Rest mass that left through the faces of level 0’s active region (negative: entered)</td></tr>
+<tr><td><code>outflow</code></td><td>Rest mass that left through the faces of level 1’s active region (negative: entered)</td></tr>
 <tr><td><code>regrid</code></td><td>Rest mass added when boxes moved, merged or were rebuilt</td></tr>
 <tr><td><code>&lt;path&gt;_cells</code></td><td>Cells where the path acted, for each path: <code>covered</code>, <code>strong_field</code>, <code>excised</code>, <code>tau_nonpositive</code>, <code>reset_below</code>, <code>cold</code>, <code>cold_collapsed</code>, <code>momentum_cap</code>, <code>floor</code></td></tr>
 <tr><td><code>&lt;path&gt;_mass</code></td><td>Rest mass the path added (negative: removed); zero for <code>covered</code>, <code>cold</code>, <code>cold_collapsed</code> and <code>momentum_cap</code></td></tr>
@@ -87,19 +87,23 @@ attribute <code>fluid_budget_pending</code> holds the counters of the last check
 <h2 id="where-the-floor-of-χ-acts-the-chi_floor-attribute"><a class="header" href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the <code>chi_floor</code> attribute</a></h2>
 <p>The evolution uses χ = 10⁻⁶ wherever χ is smaller. This is meant for the few points next to a black hole’s puncture, where χ = ψ⁻⁴
 goes to 0. In a <a href="cosmology.html">cosmological run</a> the floor is 10⁻⁶/a_ref² and follows the expansion.
+The observers divide by the same χ, except for the constraints of a periodic box, which take χ as it is.
 When a point is below the floor the log says so once, and the output has the attribute <code>chi_floor</code>: the floor, when it was first seen to act, at how many of
 the grid points at most (all boxes, their ghost points included) and when, and the smallest χ and when. A run without the
 attribute never met the floor when it was looked at: at the start, at the end and whenever an observer is due.</p>
 <p>A few points at a puncture are normal. Many points, or any in a spacetime without a black hole, mean that the run no longer solves the
 equations from the first time given. <code>roemer testbed</code> writes the
 same line to its provenance file.</p>
-<h2 id="horizons-to-be-careful-with-the-attributes-series_too_coarse-and-series_large_expansion"><a class="header" href="#horizons-to-be-careful-with-the-attributes-series_too_coarse-and-series_large_expansion">Horizons to be careful with: the attributes <code>&lt;series&gt;_too_coarse</code> and <code>&lt;series&gt;_large_expansion</code></a></h2>
-<p>A <code>horizon</code> observer writes every surface it finds. Two attributes, each named after the observer’s series, count the rows that need care, and the log says each
+<h2 id="horizons-to-be-careful-with-the-attributes-series_too_coarse-series_large_expansion-and-series_shrinks"><a class="header" href="#horizons-to-be-careful-with-the-attributes-series_too_coarse-series_large_expansion-and-series_shrinks">Horizons to be careful with: the attributes <code>&lt;series&gt;_too_coarse</code>, <code>&lt;series&gt;_large_expansion</code> and <code>&lt;series&gt;_shrinks</code></a></h2>
+<p>A <code>horizon</code> observer writes every surface it finds. Three attributes, each named after the observer’s series, count the rows that need care, and the log says each
 once when it first happens:</p>
 <ul>
 <li><strong><code>horizon_too_coarse</code>:</strong> the mean radius has fewer than 5 cells of the level the surface was read from. The mass can then be wrong by some per cent.</li>
 <li><strong><code>horizon_large_expansion</code>:</strong> the expansion, which vanishes on a horizon, is still large on the surface: its largest value (the column <code>residual</code>) times 2 M_irr is
 above 0.1. Do not rely on that row’s mass and spin.</li>
+<li><strong><code>horizon_shrinks</code>:</strong> the irreducible mass is below 0.99 of the largest that this observer wrote before. In general relativity a black hole’s area does not fall, so the run no longer
+describes this hole: use a finer grid, and Z4c if you chose another formulation. Rows that one of the other two attributes counts are left out of the comparison. After two holes have merged, the old
+horizon of each may shrink inside the common one. In scalar–Gauss–Bonnet gravity an area may fall, and the rule is not applied.</li>
 </ul>
 <p>Each holds the rule, the number of rows, the first and the last time, and the worst value with its time. To find the rows themselves, apply the rule to the columns
 <code>mean_radius</code>, <code>residual</code> and <code>M_irr</code>. An output without these attributes has no such row. <a href="black-holes.html#apparent-horizons">Apparent horizons</a> says what the
@@ -131,7 +135,7 @@ relative error of 10⁻³ in the scale factor or the Hubble rate, the largest er
 (<a href="cosmology.html">cosmology</a>).</p>
 <h2 id="3d-output-and-visualisations-the-fields-observer"><a class="header" href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the <code>fields</code> observer</a></h2>
 <p>Numbers tell you what happened; pictures let you see it. A <code>fields</code> observer in a
-<a href="run-files.html#format-3">format-3 run file</a> writes chosen fields on the grid, every refinement box, at regular
+<a href="run-files.html">run file</a> writes chosen fields on the grid, every refinement box, at regular
 times, in a form ParaView and VisIt open directly (XDMF + HDF5). Here is one with every key:</p>
 <pre><code class="language-toml">[[observe]]
 kind = "fields"
@@ -157,13 +161,13 @@ just a curvature component. On a sphere it differs from its <a href="validation.
 <li>in star runs, <code>rho</code>, <code>press</code> (the pressure) and <code>vel</code> (v^i, a vector);</li>
 <li>with the M1 neutrino transport, <code>nu_E</code> (the radiation’s energy density E of ν_e, ν̄_e, ν_x, code units, three
 components) and <code>nu_flux_factor</code> (|F|/E of each: 0 for trapped radiation at rest, 1 for free streaming).</li>
-<li>in magnetised runs (<code>[fluid] mhd = true</code>), <code>B</code> (B^i, a vector, code units of 8.35 × 10¹⁹ G), <code>b2</code>
+<li>in magnetised runs (<code>[fluid.magnetic]</code>), <code>B</code> (B^i, a vector, code units of 8.35 × 10¹⁹ G), <code>b2</code>
 (b² = b^μ b_μ of the comoving field, twice the magnetic pressure) and <code>divB</code> (the discrete ∇·B̃ of the cells, to
 check that it stays at round-off), each the mean of the eight cells about a point.</li>
 <li>in boson-star and Proca-star runs, <code>phi_re</code>, <code>phi_im</code> and <code>abs_phi</code>: the complex field φ of a boson star,
 or the scalar potential Φ of a Proca star (NaN on boxes that carry no matter).</li>
 </ul>
-<p>Scalar–Gauss–Bonnet runs (<code>formulation = "sgb"</code>) have a <code>fields</code> observer of their own, with the same keys and files:
+<p>Scalar–Gauss–Bonnet runs (<code>system = "scalar_gauss_bonnet"</code>) have a <code>fields</code> observer of their own, with the same keys and files:
 <code>phi</code> (the scalar) and <code>alpha</code> (the lapse of g_ab), NaN at excised points; several <code>fields</code> observers write
 <code>&lt;name&gt;_fields_1.xmf</code>, <code>&lt;name&gt;_fields_2.xmf</code>, …</p>
 <p><code>H</code> and <code>M</code> are NaN within four points of a box’s faces, and the Ψ₄ fields within five, where their stencils
@@ -225,7 +229,7 @@ kind = "tracers"
 every = 1.0              # output interval
 count = 1000             # placed by rest mass (or points + box_min + box_max, or positions)
 rho_min = 1e-8           # optional: only matter denser than this (default 100 × rho_atm)
-integrate_every = 1      # coarse steps per tracer step
+integrate_every_steps = 1  # steps of level 1 per tracer step
 unbound = "bernoulli"    # or "geodesic"
 </code></pre>
 <p>For an observer whose series is <code>tracers</code> (or <code>tracers_&lt;k&gt;</code> when a file has several):</p>
@@ -282,7 +286,7 @@ horizon exists, and then a copy of the finest boxes per fine step.</p>
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="run-files.html"><small>&larr; Previous</small>Run-file reference</a>
+	<a class="prev" href="run-file-keys.html"><small>&larr; Previous</small>Every key of a run file</a>
 	<a class="next" href="library.html"><small>Next &rarr;</small>Using the library</a>
 </nav>
 

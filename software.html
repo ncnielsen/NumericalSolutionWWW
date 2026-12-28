@@ -35,7 +35,7 @@
 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
 		<div class="kicker">The software</div>
 		<h1>Roemer</h1>
-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Version <!-- gen:fact:version -->0.16.1<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
+		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Version <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="The software">
@@ -76,16 +76,16 @@
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
-<p>Release 0.16.1: 1,247 test cases in the crates below, and for every 100 lines of program code there are 57 lines of test code.</p>
+<p>Release 0.17.0: 1,339 test cases in the crates below, and for every 100 lines of program code there are 57 lines of test code.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th><th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>
 <tbody>
-<tr><td>roemer-core</td><td class="r">828</td><td class="r">51,822</td><td class="r">29,949</td><td class="r">11,073</td></tr>
-<tr><td>roemer-gpu</td><td class="r">385</td><td class="r">27,783</td><td class="r">14,195</td><td class="r">3,926</td></tr>
-<tr><td>roemer</td><td class="r">34</td><td class="r">1,958</td><td class="r">2,204</td><td class="r">360</td></tr>
-<tr><td>The guide</td><td></td><td></td><td></td><td class="r">5,572</td></tr>
-<tr><th>Total</th><th class="r">1,247</th><th class="r">81,563</th><th class="r">46,348</th><th class="r">20,931</th></tr>
+<tr><td>roemer-core</td><td class="r">879</td><td class="r">57,278</td><td class="r">32,772</td><td class="r">11,841</td></tr>
+<tr><td>roemer-gpu</td><td class="r">413</td><td class="r">28,749</td><td class="r">15,128</td><td class="r">4,119</td></tr>
+<tr><td>roemer</td><td class="r">47</td><td class="r">1,956</td><td class="r">2,642</td><td class="r">356</td></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">6,479</td></tr>
+<tr><th>Total</th><th class="r">1,339</th><th class="r">87,983</th><th class="r">50,542</th><th class="r">22,795</th></tr>
 </tbody>
 </table>
 </div>
@@ -95,7 +95,7 @@
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
 <ul>
-<li><strong>0.16.1, 2026-12-27:</strong> <strong>New names for the crates.</strong> The libraries of Roemer are <code>roemer-core</code> and <code>roemer-gpu</code> on crates.io, and <code>roemer cluster</code> is part of the crate <code>roemer</code>. No result and no run file changes.</li>
+<li><strong>0.17.0, 2026-12-28:</strong> <strong>The equations and the time step are written once.</strong> The processor, NVIDIA and AMD cards now take the equations of Z4c, CCZ4, Z4cc and BSSN from one text and carry out one checked list of operations. Runs are faster and need less memory, and their values are the same to the last bit, but for the repairs and the two new defaults below. Run files have a new format, 4, and no older one is read. Matter of your own is written once, in Rust, and runs on cards too. The names in Rust code and the Python package are <code>roemer…</code>. A black hole with a field no longer ends in values that are not numbers beside its puncture.</li>
 </ul>
 <!-- /gen:releases_latest -->
 <p><strong>Release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside, and its results are the same to the last bit, but for repairs and two new defaults. It is faster and needs less memory. It reads run files of format 4 only and does not continue checkpoints of older versions (<a href="docs/run-files.html">Run files</a>). The comparisons with papers that failed still fail (<a href="verification.html">Verification</a>).</p>

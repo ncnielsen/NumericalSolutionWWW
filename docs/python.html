@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Python — numerical-relativity user guide — Numerical Solution</title>
+	<title>Python — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Python.">
+	<meta name="description" content="Roemer user guide: Python.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,19 +32,19 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 6 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 7 of 29</div>
 		<h1>Python</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html" aria-current="page">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#installation">Installation</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#an-example">An example</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html" aria-current="page">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#installation">Installation</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#an-example">An example</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The software can be used from Python and from notebooks: check and run run files, read their results as NumPy
 arrays, and analyse gravitational waveforms. The simulations run in the same compiled code as with <code>roemer</code>, on
 the processor or on a GPU, and give results that are computationally equivalent (identical to the last bit). Setting up a simulation in Python itself (an
 evolver, its grid and observers as Python objects) is not available: a simulation is
-described by a <a href="run-files.html">run file</a> (format 3; format 2 is read too).</p>
+described by a <a href="run-files.html">run file</a>.</p>
 <h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
 <p>The Python module installs with pip (Linux, Python 3.9 or newer; one wheel for every Python
 version):</p>
@@ -52,14 +52,17 @@ version):</p>
 </code></pre>
 <pre><code class="language-python">import roemer as nr
 </code></pre>
-<p>The package <code>numerical-relativity</code> is the same software under the library’s name (<code>pip install numerical-relativity</code>,
-<code>import numerical_relativity</code>); <code>roemer</code> and <code>numerical_relativity</code> are the same module.</p>
+<p>If the package <code>numerical-relativity</code> is installed too, remove it, and install <code>roemer</code> again afterwards: both hold the folder <code>roemer</code>,
+and removing one takes files of the other with it. <code>import roemer</code> warns when it finds that package.</p>
+<pre><code class="language-text">pip uninstall numerical-relativity
+pip install --force-reinstall --no-deps roemer
+</code></pre>
 <p>To build it yourself from the repository, use <a href="https://www.maturin.rs">maturin</a> (needs Rust, see
 <a href="installation.html">Installation</a>):</p>
 <pre><code class="language-text">pip install maturin
 cd python
 maturin build --release          # a wheel in target/wheels/
-pip install ../target/wheels/numerical_relativity-*.whl
+pip install ../target/wheels/roemer-*.whl
 </code></pre>
 <p>or <code>maturin develop --release</code> inside a virtual environment. GPU runs need the same as <code>roemer</code>: an NVIDIA
 driver (CUDA is loaded at run time) or, in a build with <code>--features hip</code>, ROCm. Without a GPU everything runs on
@@ -74,7 +77,7 @@ the processor.</p>
 </thead>
 <tbody>
 <tr><td><code>nr.check(path)</code>, <code>nr.check(text=...)</code></td><td>Parses and checks a run file as <code>roemer check</code> does, without running it, and returns a <code>Check</code> (below). <code>data=True</code> also sets up the initial data, as <code>roemer check --data</code>.</td></tr>
-<tr><td><code>nr.run(path, *, out="results", device=None, progress=None, name=None)</code>, <code>nr.run(text=..., name=...)</code></td><td>Runs a run file (format 3, or 2) as <code>roemer run</code> does and returns the path of its output, <code>out/&lt;name&gt;.h5</code>. Resumable: started again, a run continues from its checkpoint in <code>out/checkpoints/</code>.</td></tr>
+<tr><td><code>nr.run(path, *, out="results", device=None, progress=None, name=None)</code>, <code>nr.run(text=..., name=...)</code></td><td>Runs a run file as <code>roemer run</code> does and returns the path of its output, <code>out/&lt;name&gt;.h5</code>. Resumable: started again, a run continues from its checkpoint in <code>out/checkpoints/</code>.</td></tr>
 <tr><td><code>nr.load(path)</code></td><td>Reads a run’s output into a <code>Results</code>: <code>.series</code> (series name → column name → NumPy array), <code>.attrs</code> (version, git commit, the run file’s text, the result).</td></tr>
 <tr><td><code>nr.waves(results, *, mass, order=2, series="waves", omega0=None)</code></td><td>The waveform analysis of <code>roemer waves</code>, with the same numbers, of a <code>Results</code> or an output’s path: radiated energy and J_z per radius and extrapolated to infinity, and the extrapolated modes and strain.</td></tr>
 <tr><td><code>nr.version()</code>, <code>nr.extensions()</code>, <code>nr.gpu_available()</code></td><td>The software’s version, the extensions built in, whether a GPU can be opened.</td></tr>
@@ -89,7 +92,7 @@ files; run those with the program <code>roemer</code> (<code>nr.load</code> read
 refused as the first argument.</p>
 <p><strong>What <code>check</code> returns.</strong> A <code>Check</code> with</p>
 <ul>
-<li><code>kind</code>: the initial data’s kind (<code>"tov"</code>, <code>"punctures"</code>, <code>"boson_star"</code>, …); <code>format</code>: <code>"format 3"</code>, <code>"format 2"</code> or the
+<li><code>kind</code>: the initial data’s kind (<code>"tov"</code>, <code>"punctures"</code>, <code>"boson_star"</code>, …); <code>format</code>: <code>"format 4"</code>, or the
 extension that reads the file;</li>
 <li><code>grid</code>: levels, points, spacing (coarsest and finest), centre, and whether the boxes follow the punctures, are
 adaptive or hold chains;</li>
@@ -98,8 +101,8 @@ adaptive or hold chains;</li>
 <li><code>warnings</code>: problems that do not stop the check (more memory than the machine has, then the boxes are not laid
 out; a GPU file on a machine without a GPU, which <code>nr.run</code> then runs on the processor; a constraint damping too strong
 for the time step); <code>notes</code>: what the
-reader says about the file (that it is format 2, for example);</li>
-<li><code>description</code>: what <code>roemer check</code> prints; <code>str(c)</code> is <code>"format 3: "</code> (or <code>"format 2: "</code>) and the description. <code>c.as_dict()</code> gives every field as a <code>dict</code>.</li>
+reader says about the file (a default that a later version has changed, for example);</li>
+<li><code>description</code>: what <code>roemer check</code> prints; <code>str(c)</code> is <code>"format 4: "</code> and the description. <code>c.as_dict()</code> gives every field as a <code>dict</code>.</li>
 </ul>
 <p><strong>Errors.</strong> A wrong run file raises <code>RunFileError</code> with the parser’s or the checks’ message. The errors of the
 software are subclasses of <code>RoemerError</code>:</p>
@@ -120,7 +123,7 @@ software are subclasses of <code>RoemerError</code>:</p>
 </tbody>
 </table></div>
 </div>
-<p>A missing file is <code>FileNotFoundError</code>. The class is the kind of the core’s error (<code>numerical_relativity::Error</code>, see
+<p>A missing file is <code>FileNotFoundError</code>. The class is the kind of the core’s error (<code>roemer_core::Error</code>, see
 <a href="library.html#errors">Using the library</a>), not read from its message: <code>RunFile</code> (and <code>Eos</code>) is <code>RunFileError</code>,
 <code>InitialData</code> <code>InitialDataError</code>, <code>Checkpoint</code> <code>CheckpointError</code>, <code>Device</code> <code>DeviceError</code>, <code>Output</code> <code>OutputError</code>,
 <code>Waveform</code> <code>WaveformError</code>, <code>Extension</code> <code>ExtensionError</code>; a failure while evolving (<code>Numerics</code>) and anything else is a <code>RunError</code>.</p>
@@ -128,7 +131,7 @@ software are subclasses of <code>RoemerError</code>:</p>
 runs on the processor when no GPU is present (a progress line says so; the results are the same, only slower).
 <code>device="cpu"</code> or <code>device="gpu"</code> overrides the file; <code>"gpu"</code> without a GPU is an error.</p>
 <p><strong>Progress.</strong> The run’s progress lines (one per output time, and the summary at the end) go to the logger
-<code>"numerical_relativity"</code> at level INFO; to see them in a notebook, <code>logging.basicConfig(level=logging.INFO)</code>. Or
+<code>"roemer"</code> at level INFO; to see them in a notebook, <code>logging.basicConfig(level=logging.INFO)</code>. Or
 pass a function, <code>progress=print</code>. The run releases Python’s global interpreter lock, so other threads keep
 running. Ctrl-C (or an exception raised in <code>progress</code>) stops the run at its next progress line; the run resumes
 from its last checkpoint when started again.</p>

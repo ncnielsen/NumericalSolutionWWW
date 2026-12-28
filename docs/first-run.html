@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Your first run — numerical-relativity user guide — Numerical Solution</title>
+	<title>Your first run — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Your first run.">
+	<meta name="description" content="Roemer user guide: Your first run.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 2 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 2 of 29</div>
 		<h1>Your first run</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html" aria-current="page">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#1-write-a-run-file">1. Write a run file</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-run-it">3. Run it</a></li><li><a href="#4-the-results">4. The results</a></li><li><a href="#5-on-a-gpu">5. On a GPU</a></li></ol></aside>
 		<div class="content prose guide">
 <p>The quickest way to get a feel for the software is to run something real. Here you’ll evolve a neutron
 star, a relativistic fluid coupled to Einstein’s equations, at a coarse resolution on the CPU. It takes
@@ -47,18 +47,32 @@ run it, and read the results.</p>
 <h2 id="1-write-a-run-file"><a class="header" href="#1-write-a-run-file">1. Write a run file</a></h2>
 <p>A run file says what to set up, how long to evolve it and what to measure along the way. Save this as
 <code>first.toml</code>:</p>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "fluid"         # a star: matter and the spacetime about it
 
 [grid]
 spacing = 0.5            # grid spacing (units G = c = M☉ = 1)
 points = 41              # per side: the box is [-10, 10]³
 
 [initial_data]
-kind = "tov"             # an equilibrium star, polytrope p = K ρ^Γ (K = 100, Γ = 2 by default)
+kind = "tov"             # an equilibrium star, polytrope p = K ρ^Γ
 rho_c = 1.28e-3          # its central density: mass 1.40
+k = 100.0                # K
+
+[fluid.eos]
+kind = "gamma_law"
+gamma = 2.0              # Γ
+[fluid.atmosphere]
+rho_atm = 1e-10          # the thin gas that fills the empty space
+
+[gauge]
+eta = 2.0                # damping of the shift
 
 [evolution]
 t_end = 50.0
+[evolution.damping]
+kappa1 = 0.02            # damping of the constraints
 
 [[observe]]
 kind = "fluid"           # central density, rest mass, central lapse
@@ -69,7 +83,7 @@ kind = "constraints"     # how well Einstein's constraints hold
 every = 5.0
 r_out = 8.0
 </code></pre>
-<p>Any key you leave out keeps its default (see the <a href="run-files.html#format-3">run-file reference</a>).</p>
+<p>Any key you leave out keeps its default (see the <a href="run-files.html">run-file reference</a>).</p>
 <h2 id="2-check-it"><a class="header" href="#2-check-it">2. Check it</a></h2>
 <p>Before you spend time on a run, it’s worth letting <code>roemer</code> look over the file:</p>
 <pre><code class="language-sh">roemer check first.toml
@@ -78,7 +92,9 @@ r_out = 8.0
 up the initial data, so a file meant for a larger computer can be checked on a laptop. It warns when the memory
 estimate exceeds what this machine has available (and then doesn’t lay out the boxes either), and when the file
 asks for the GPU (<code>[device] kind = "gpu"</code>) and no usable card is found, with the driver’s reason. It ends with exit code 1 if anything is wrong, such as a
-box too small for the star. <code>roemer check --data first.toml</code> also sets up the initial data, as the run will.</p>
+box too small for the star. <code>roemer check --data first.toml</code> also sets up the initial data, as the run will.
+It then says, as the run’s log does before the first step, which mass was asked for and which was obtained: here the star’s
+rest mass and that of its matter on the grid. A star whose mass differs from the one asked for by more than 1 % gives a warning.</p>
 <h2 id="3-run-it"><a class="header" href="#3-run-it">3. Run it</a></h2>
 <pre><code class="language-sh">roemer run --out results first.toml
 </code></pre>

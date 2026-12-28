@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Installation — numerical-relativity user guide — Numerical Solution</title>
+	<title>Installation — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Installation.">
+	<meta name="description" content="Roemer user guide: Installation.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 1 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 1 of 29</div>
 		<h1>Installation</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-program">The program</a></li><li><a href="#the-libraries">The libraries</a></li><li><a href="#gpu-requirements">GPU requirements</a></li><li><a href="#from-source">From source</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-program">The program</a></li><li><a href="#the-libraries">The libraries</a></li><li><a href="#gpu-requirements">GPU requirements</a></li><li><a href="#from-source">From source</a></li></ol></aside>
 		<div class="content prose guide">
 <p>There are two ways in: the <code>roemer</code> program, if you want to run simulations from run files, and the
 libraries, if you want to call the software from your own Rust code. If you’re not sure, start with the program.
@@ -52,20 +52,20 @@ GPU, see below.</p>
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <p>To use the software from your own program, add it to your <code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-roemer-core = "0.16"    # in your code: numerical_relativity
-roemer-gpu = "0.16"     # optional: GPU backend (CUDA and HIP); in your code: numerical_relativity_gpu
+roemer-core = "0.17"    # in your code: roemer_core
+roemer-gpu = "0.17"     # optional: GPU backend (CUDA and HIP); in your code: roemer_gpu
 </code></pre>
 <p>The core crate is also available under the software’s name, <strong>Roemer</strong>: the crate <code>roemer</code> (the program’s
 crate) is a facade that re-exports <code>roemer-core</code> unchanged, with the same version. Without its default
 feature <code>cli</code> it is the bare library, without the program and the GPU crate:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { version = "0.16", default-features = false }
+roemer = { version = "0.17", default-features = false }
 </code></pre>
 <p>With the feature (the default), <code>roemer::cli::main_with</code> is the whole program, for building your own copy with
 extensions (see <a href="extensions.html">Extensions</a>). To write <code>roemer::…</code> in your code while depending on the core crate
 itself, let Cargo rename it:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { package = "roemer-core", version = "0.16" }
+roemer = { package = "roemer-core", version = "0.17" }
 </code></pre>
 <h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
 <p>You don’t need a graphics card, but if you want to use one, here’s what it takes:</p>
@@ -79,8 +79,8 @@ loader’s path, in <code>$ROCM_PATH/lib</code> and under <code>/opt/rocm</code>
 the CUDA driver is loaded at run time.</li>
 <li><strong>Memory:</strong>
 <ul>
-<li>with the whole grid on the card, about 1 kB per grid point with classical RK4, half that with the low-storage
-integrator;</li>
+<li>with the whole grid on the card, 0.7 to 0.85 kB per grid point in vacuum with classical RK4, about half that with the
+low-storage integrator;</li>
 <li>with RAM expansion, about 770 bytes per point of <em>host</em> memory (pinned), with the GPU holding
 only slabs.</li>
 </ul>

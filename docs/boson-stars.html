@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Boson stars: the complex scalar field — numerical-relativity user guide — Numerical Solution</title>
+	<title>Boson stars: the complex scalar field — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Boson stars: the complex scalar field.">
+	<meta name="description" content="Roemer user guide: Boson stars: the complex scalar field.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 23 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 24 of 29</div>
 		<h1>Boson stars: the complex scalar field</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html" aria-current="page">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#conventions">Conventions</a></li><li><a href="#equilibrium-stars">Equilibrium stars</a></li><li><a href="#run-files">Run files</a></li><li><a href="#binaries-the-adjusted-superposition">Binaries: the adjusted superposition</a></li><li><a href="#in-code">In code</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html" aria-current="page">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#conventions">Conventions</a></li><li><a href="#equilibrium-stars">Equilibrium stars</a></li><li><a href="#run-files">Run files</a></li><li><a href="#binaries-the-adjusted-superposition">Binaries: the adjusted superposition</a></li><li><a href="#in-code">In code</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A complex scalar field is built-in matter, and boson stars, its self-gravitating
 equilibrium solutions, are a kind of initial data: single stars, boosted stars and binaries, on the processor
@@ -67,7 +67,7 @@ Units: G = c = ħ = 1 and the boson mass μ = 1, so lengths are in 1/μ and mass
 </thead>
 <tbody>
 <tr><td><code>"mini"</code></td><td>|φ|²</td><td>L&amp;P eq. 12</td></tr>
-<tr><td><code>"self-interacting"</code> (<code>lambda</code>)</td><td>|φ|² + ½ λ |φ|⁴</td><td>L&amp;P eq. 50, Colpi, Shapiro &amp; Wasserman 1986 (their Λ = λ/4π)</td></tr>
+<tr><td><code>"self_interacting"</code> (<code>lambda</code>)</td><td>|φ|² + ½ λ |φ|⁴</td><td>L&amp;P eq. 50, Colpi, Shapiro &amp; Wasserman 1986 (their Λ = λ/4π)</td></tr>
 <tr><td><code>"solitonic"</code> (<code>sigma0</code>)</td><td>|φ|² (1 − 2|φ|²/σ₀²)²</td><td>Helfer et al. eq. 2 (L&amp;P eq. 52 with φ₀² = σ₀²/2)</td></tr>
 </tbody>
 </table></div>
@@ -101,16 +101,19 @@ stops with an error that says what to try.</p>
 <li><em>Time:</em> below a second for most stars, a few seconds where the family is followed, about a minute at σ₀ = 0.03.</li>
 </ul>
 <p><strong>Several stars can have the same central amplitude.</strong> With σ₀ = 0.0707 and A_ctr = 0.0525 there are three, of mass 0.0775, 0.383 and 7.37. A run file and <code>BosonStar::solve</code> take the first,
-counted along the family from weak stars on; it is the lightest of these three. <code>BosonStar::solve_all</code> returns all of them, with one exception.</p>
-<p><em>Known limitation:</em> with a thin wall (small σ₀), <code>solve_all</code> can leave out stars, without an error, where two stars of the same central amplitude lie close together on the family. Measured for σ₀ = 0.0707 with <code>dr</code> = 0.001:
-at every amplitude tried from 0.05124 to 0.05133 one or both of the heavier stars are missing. At 0.05351 and 0.053515 one star is returned twice and the lightest is missing; a run file then gets the second-lightest star. Other values of σ₀ have not been measured.</p>
+counted along the family from weak stars on; it is the lightest of these three. <code>BosonStar::solve_all</code> returns all of them.</p>
+<p>Such stars come in pairs, which begin or end where the central amplitude turns back along the family. Next to such a place two stars differ little in amplitude but clearly in radius and frequency, and the solver tells them apart by those.
+Where that is impossible, it stops with an error that says so: with the amplitude within 10⁻⁷ of the turning point, relative, and with a very thin wall (seen at σ₀ = 0.03) already somewhat further from it. The remedy is a slightly different amplitude.
+<em>Range tested:</em> both turning points at σ₀ = 0.03, 0.042, 0.071, 0.099 and 0.127.</p>
 <p>The stable branch lies at amplitudes below the maximum mass, the unstable branch above it.</p>
 <h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
-<pre><code class="language-toml">[initial_data]
-kind = "boson_star"
-potential = "mini"           # "mini", "self-interacting" (with lambda) or "solitonic" (with sigma0)
+<p>With <code>system = "complex_scalar"</code> at the top of the <a href="run-files.html">run file</a>:</p>
+<pre><code class="language-toml">[complex_scalar]
+potential = "mini"           # "mini", "self_interacting" (with lambda) or "solitonic" (with sigma0)
 # lambda = 40.0
 # sigma0 = 0.2
+[initial_data]
+kind = "boson_star"
 superposition = "adjusted"   # two stars: "adjusted" (Helfer et al. 2021 eq. 45, the default) or "plain" (eq. 43)
 dr = 0.001                   # radial step of the equilibrium solve
 [[initial_data.star]]
@@ -138,9 +141,9 @@ those binaries. The metric then does not tend to δ far away; as in Helfer et al
 assumes δ there, a difference well below the discretisation error. For unequal stars use <code>"plain"</code> (the
 generalisation of Evstafyeva et al. 2023 is an open item).</p>
 <h2 id="in-code"><a class="header" href="#in-code">In code</a></h2>
-<pre><code class="language-rust no_run">use numerical_relativity::initial_data::boson_star::{BosonStar, BosonStarData, PlacedStar, SolveOptions, Superposition};
-use numerical_relativity::fields::complex_scalar::{ComplexScalarField, Potential, noether_charge};
-use numerical_relativity::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
+<pre><code class="language-rust no_run">use roemer_core::initial_data::boson_star::{BosonStar, BosonStarData, PlacedStar, SolveOptions, Superposition};
+use roemer_core::fields::complex_scalar::{ComplexScalarField, Potential, noether_charge};
+use roemer_core::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
 use std::sync::Arc;
 
 let star = Arc::new(BosonStar::solve(Potential::Mini, 0.05, SolveOptions::default()).unwrap());
@@ -150,7 +153,7 @@ let mut g = Z4cGrid::new_with_matter(49, 0.5, Z4cBoundary::Sommerfeld, Arc::new(
 data.fill_grid(&amp;mut g, [0.0; 3]);
 println!("N on the grid = {}", noether_charge(&amp;g));
 </code></pre>
-<p>On the GPU the field’s kernels come with the grid (<code>numerical_relativity_gpu::GpuZ4c::for_grid</code>, or
+<p>On the GPU the field’s kernels come with the grid (<code>roemer_gpu::GpuZ4c::for_grid</code>, or
 <code>complex_scalar::complex_scalar_cuda</code> for your own use); tests GF26, GF27 and GR28 compare every value with the
 processor’s.</p>
 		</div>

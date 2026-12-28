@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Cosmology: curvature perturbations and their gravitational waves — numerical-relativity user guide — Numerical Solution</title>
+	<title>Cosmology: curvature perturbations and their gravitational waves — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Cosmology: curvature perturbations and their gravitational waves.">
+	<meta name="description" content="Roemer user guide: Cosmology: curvature perturbations and their gravitational waves.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 25 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 26 of 29</div>
 		<h1>Cosmology: curvature perturbations and their gravitational waves</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#what-to-check-in-your-own-run">What to check in your own run</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#verification">Verification</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#what-to-check-in-your-own-run">What to check in your own run</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#verification">Verification</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>Runs on the processor and on the GPU (kernels for NVIDIA and AMD), computationally equivalent, identical to the last bit (the FLRW
 exterior on the processor only). See the <a href="validation.html#known-limitations-of-release-011">known limitations</a>.</em></p>
@@ -108,11 +108,14 @@ the papers’ realization-matched second-order reference (SM Eqs. S18–S20: the
 on the FLRW background, Φ = 2ζ/3 initially) on the same lattice with the same steps, and its spectrum uses h′_ij/a_ref
 and H_ref.</p>
 <h2 id="a-run-file"><a class="header" href="#a-run-file">A run file</a></h2>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "cosmology"
 [grid]
 points = 256
 spacing = 0.02454369260617026  # Δx = L/N with L = 2π
-boundary = "periodic"
+[boundary]
+kind = "periodic"
 [initial_data]
 kind = "curvature_perturbation" # "curvature_bump": a compact ζ; "flrw": the homogeneous universe (only h0)
 h0 = 100.0
@@ -120,13 +123,13 @@ a_zeta = 1e-6
 sigma = 0.05
 k_star = 20.0
 seed = 1
-[cosmology]                     # optional: μ_L, C_H, the exterior
-mu_l = 4.0
-hubble_courant = 0.01
+[gauge]
+mu_l = 4.0                     # μ_L of the lapse (the default)
 [evolution]
 t_end = 6.283185307179586      # final τ: k⋆τ = 40π, the papers' final epoch
 dissipation = 0.0
 formulation = "bssn"
+hubble_courant = 0.01          # C_H: the time step against the expansion
 [device]
 kind = "gpu"
 [[observe]]
@@ -140,10 +143,10 @@ kind = "constraints"
 every = 0.1
 </code></pre>
 <p>The pieces are entries of the registry like any other (<code>roemer extensions</code> lists them under <code>roemer</code>): the
-initial-data kinds <code>curvature_perturbation</code>, <code>curvature_bump</code> and <code>flrw</code>, the table <code>[cosmology]</code> and the observers
+initial-data kinds <code>curvature_perturbation</code>, <code>curvature_bump</code> and <code>flrw</code>, and the observers
 <code>gw_spectrum</code> and <code>flrw</code>; the built-in observers <code>constraints</code> and <code>fields</code> are measured on the periodic box. They run on the system
 <code>cosmology</code> of the one run loop, with its checkpoints (resumed on either device) and output. The lapse and the shift
-are the cosmological ones, so <code>[gauge]</code> takes no <code>lapse</code>, <code>shift</code> or <code>eta</code>; there is no <code>[fluid]</code> table.
+are the cosmological ones, so <code>[gauge]</code> takes only <code>mu_l</code>; there is no <code>[fluid]</code> table.
 <code>[evolution] dissipation</code> defaults to 0.1 as in every run file: the papers use none, so write 0.
 The keys are in the <a href="run-files.html#cosmology">run-file reference</a>. <code>roemer check</code> prints the box, the number of
 steps and the memory. The observers write:</p>
@@ -170,7 +173,7 @@ periodic boundary) and needs 872 bytes per padded point: 256³ takes 15.7 GB (an
 cards, <code>"all"</code>, or a list such as <code>[0, 1]</code>. The box is cut into blocks, and each block exchanges three layers of points with its neighbours
 before every stage of a step, across the faces of the periodic box too. The results are computationally equivalent to one card’s, and a
 checkpoint resumes on any number of cards or on the processor. <code>roemer check --gpus 8 FILE</code> prints the blocks and the memory on each card,
-also on a computer without those cards. For the papers’ 512³ it gives 31.1 GB per card on four cards, 21.3 GB on six and 15.8 GB on eight.
+also on a computer without those cards. For the papers’ 512³ it gives 31.1 GB per card on four cards, 21.2 GB on six and 15.8 GB on eight.
 The spectra and averages are computed on the processor, which holds the whole box as well (<code>roemer check</code> prints how much: about 195 GB
 for 512³). Tested on up to four NVIDIA A100 cards in one computer: no value
 differs from one card’s, and a box of 384³ points ran 3.30 times as fast on four cards as on one. The FLRW exterior does not run on the GPU.</p>
@@ -188,7 +191,7 @@ instant also moves with the waves’ phase.</li>
 <h2 id="beyond-the-periodic-box-the-flrw-exterior"><a class="header" href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></h2>
 <p>A periodic box is a universe of copies: a perturbation sees its images, and the box’s mean expansion responds to
 its contents. For a localized perturbation (an overdensity that may collapse, say) the natural setting is a region
-surrounded by the homogeneous universe. <code>[cosmology] exterior = "flrw"</code> gives the simplest form of that: the
+surrounded by the homogeneous universe. <code>[boundary] kind = "flrw"</code> gives the simplest form of that: the
 outer three layers of points on every face (the reach of every stencil: the fourth-order differences, the upwind
 advection, Kreiss–Oliger and WENO-Z5 with its flux difference) are set to the exact radiation background at every
 Runge–Kutta stage (α = a = H₀τ, χ = a⁻², γ̃ = δ, K̂ = K_ref, Ã = Θ = Γ̃ = β = 0, Ẽ = a³ρ_ref, S̃ = 0). No interior point

@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Black holes and mesh refinement — numerical-relativity user guide — Numerical Solution</title>
+	<title>Black holes and mesh refinement — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Black holes and mesh refinement.">
+	<meta name="description" content="Roemer user guide: Black holes and mesh refinement.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,21 +32,21 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 14 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 15 of 29</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></aside>
 		<div class="content prose guide">
 <p>A black-hole simulation has four parts, and this chapter takes them in order: initial data that put the
 black holes on the grid, an evolution with a gauge that copes with them, mesh refinement so the grid is fine
 near the holes and coarse far away, and a horizon finder that tells you where the black holes are and how
 massive they are. Each section shows the library calls; in a run file the same things are a few keys (see
-<a href="run-files.html#format-3">Format 3</a>).</p>
+<a href="run-files.html">Run files</a>).</p>
 <h2 id="initial-data-punctures"><a class="header" href="#initial-data-punctures">Initial data: punctures</a></h2>
-<p>Black holes start out as punctures. <code>numerical_relativity::initial_data::punctures</code> provides conformally flat black-hole
+<p>Black holes start out as punctures. <code>roemer_core::initial_data::punctures</code> provides conformally flat black-hole
 data for the moving-puncture method, in two kinds:</p>
 <ul>
 <li><strong>Brill–Lindquist</strong> (<code>brill_lindquist</code>): black holes at rest, γ_ij = ψ⁴δ_ij with
@@ -60,8 +60,8 @@ finer box with boundary values interpolated from its parent’s solution (<code>
 so the data do not depend on the boxes’ sizes. Run files with one or two such holes use the spectral solver below instead.</li>
 </ul>
 <p>Here’s a single spinning black hole, solved and loaded onto a grid:</p>
-<pre><code class="language-rust no_run">use numerical_relativity::initial_data::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
-use numerical_relativity::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
+<pre><code class="language-rust no_run">use roemer_core::initial_data::punctures::{BowenYork, BowenYorkData, InitialLapse, staggered};
+use roemer_core::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
 
 let (n, h) = (97, 1.0 / 10.0); // 10 cells per mass
 let p = vec![BowenYork { mass: 1.0, position: staggered([0.0; 3], h), momentum: [0.0; 3], spin: [0.0, 0.0, 0.2] }];
@@ -78,7 +78,7 @@ the grid.</li>
 away from the punctures, and the Komar angular momentum equals S.</li>
 </ul>
 <h3 id="spectral-puncture-data-two_punctures"><a class="header" href="#spectral-puncture-data-two_punctures">Spectral puncture data (<code>two_punctures</code>)</a></h3>
-<p><code>numerical_relativity::initial_data::two_punctures::TwoPunctures</code> solves the same puncture equation for one or
+<p><code>roemer_core::initial_data::two_punctures::TwoPunctures</code> solves the same puncture equation for one or
 two Bowen–York punctures (any masses, momenta and spins) once, on all of space, to round-off,
 independently of the evolution grid. It follows Ansorg, Brügmann &amp; Tichy 2004 (the “TwoPunctures”
 method):</p>
@@ -96,8 +96,8 @@ finite-difference solver the difference is that solver’s error and falls with 
 <li><strong>Evaluation:</strong> u, ψ and the ADM data at any point (<code>adm(lapse)</code>), so every box of every refinement
 level gets the same solution. Brill–Lindquist data give u = 0 exactly.</li>
 </ul>
-<pre><code class="language-rust no_run">use numerical_relativity::initial_data::punctures::{BowenYork, InitialLapse};
-use numerical_relativity::initial_data::two_punctures::{SpectralResolution, TwoPunctures};
+<pre><code class="language-rust no_run">use roemer_core::initial_data::punctures::{BowenYork, InitialLapse};
+use roemer_core::initial_data::two_punctures::{SpectralResolution, TwoPunctures};
 
 let p = [
     BowenYork { mass: 0.483, position: [3.257, 0.0, 0.0], momentum: [0.0, 0.133, 0.0], spin: [0.0; 3] },
@@ -110,13 +110,13 @@ tree.fill_from_adm(data.adm(InitialLapse::PreCollapsed)); // any grid or Refined
 <p>In run files it is the default for one or two punctures with a momentum or a spin (<code>kind = "punctures"</code>);
 the optional keys <code>n_a</code>, <code>n_b</code>, <code>n_phi</code> set the resolution (4–64 each; the preconditioner needs
 8 (n_a n_b)² (n_phi/2 + 1) bytes, 180 MB at the default). Three or more such punctures are solved with finite
-differences on the run’s own boxes, and <code>solver = "finite-difference"</code> selects that for one or two as well.</p>
+differences on the run’s own boxes, and <code>solver = "finite_difference"</code> selects that for one or two as well.</p>
 <p>Finite differences need a fine coarsest level: it alone fixes the mass seen far away, because the finer boxes take their edge from it and
 give nothing back. On the grids of the R1 binary, with a coarsest spacing of 2, 5/3 and 4/3, the ADM mass comes out as 0.9913, 1.0014 and 0.9919 instead of
 0.9957. For three or more holes, make the coarsest spacing small compared with the mass of the smallest hole where the far field matters, or compare two spacings.
 Holes at rest need no solver.</p>
 <h3 id="thin-sandwich-data-xcts"><a class="header" href="#thin-sandwich-data-xcts">Thin-sandwich data (<code>xcts</code>)</a></h3>
-<p><code>numerical_relativity::initial_data::xcts</code> solves the extended conformal thin-sandwich equations for the
+<p><code>roemer_core::initial_data::xcts</code> solves the extended conformal thin-sandwich equations for the
 same punctures, or for general free data and matter. It returns the lapse and shift of a quasi-equilibrium
 slice together with the constraint-satisfying data. See <a href="initial-data.html">Initial data</a>.</p>
 <h2 id="evolution-the-moving-puncture-gauge"><a class="header" href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></h2>
@@ -133,7 +133,7 @@ max(χ, <code>CHI_FLOOR</code> = 10⁻⁶), which leaves everything above that u
 (<code>roemer check</code> and the run’s log warn of it): in our tests spinning holes at rest with 12 cells drift by 0.0006 to t = 100, with 10 by 0.01 to 0.02, with 8 by 0.18,
 and with 5.7 or fewer they run away. Take more for long runs. The cure is more cells, not less dissipation; more dissipation makes it worse. Look at the <code>track</code> of a hole that should be at rest
 (<a href="validation.html#cells-per-mass">Validation</a>). Put a single hole at the middle of the grid: one off the centre <a href="validation.html#off-centre-hole">moves towards it</a>.</p>
-<p><strong>Dissipation.</strong> Every evolved variable gets sixth-order Kreiss–Oliger dissipation of strength σ₀ (<code>[evolution] dissipation</code>, 0.1 by default). As an option, <code>[evolution] dissipation_shift_weight = "8/3"</code> weights it by the
+<p><strong>Dissipation.</strong> Every evolved variable gets sixth-order Kreiss–Oliger dissipation of strength σ₀ (<code>[evolution] dissipation</code>, 0.1 by default). As an option, <code>[evolution] dissipation_shift_weight = 2.6666666666666665</code> (8/3) weights it by the
 shift, σᵢ = σ₀ + c_p |βⁱ| along each axis xⁱ (arXiv:2612.25040, Eq. 45, per direction as its Sec. V.5.3 says for
 three dimensions), which adds dissipation where the shift is large, around the horizon, and leaves the far zone,
 where β falls off, as it was. It is off by default; see <a href="run-files.html">Run files</a> for the details, and note there
@@ -141,7 +141,7 @@ that our upwinded advection already carries an equal amount of the same kind of 
 <h3 id="resolution-of-a-black-hole"><a class="header" href="#resolution-of-a-black-hole">Resolution of a black hole</a></h3>
 <p>Give each hole at least 10 cells of the finest spacing per mass (mass ÷ spacing; for a binary, each hole’s own mass), and look at its <code>track</code>. A hole with fewer can start to move by itself: in our tests with the
 default dissipation, spinning holes at rest with 8 cells drifted by 0.18 in t = 100, and with 5.7 or fewer they ran away. More dissipation makes it worse: with 0.5 a hole with 10 cells drifted by 0.22.
-The dissipation of χ and γ̃ᵢⱼ inside the hole drives this. <code>[evolution] dissipation_weight = "sqrt-chi"</code> takes most of it away there (<a href="run-files.html">Run files</a>): in the same tests the
+The dissipation of χ and γ̃ᵢⱼ inside the hole drives this. <code>[evolution] dissipation_weight = "sqrt_chi"</code> takes most of it away there (<a href="run-files.html">Run files</a>): in the same tests the
 hole with 8 cells then moved by 0.004 in t = 100, the one with 10 cells and dissipation 0.5 by 0.014, and one with 6.4 cells and 0.5, which had moved by 1.8 at t = 40, by 0.006. It weakens the
 drive and does not remove the instability: with 4 cells the hole still starts (0.07 at t = 40). So the advice of at least 10 cells stays, with the key too. What the key does to the waves, to the noise at the edges of the boxes and
 to a binary is not measured yet, so it is off by default. <code>roemer check</code>, and the log of a run at its start, warn of a hole with fewer than 10 cells per mass, and of a dissipation above 0.1 without the key.</p>
@@ -156,7 +156,7 @@ as with Z4c.</li>
 <li>There’s no constraint damping, so a BSSN run file can’t set <code>kappa1</code>, <code>kappa2</code> or <code>divide_by_lapse</code>.</li>
 <li>As in their code, where Γ̃ⁱ appears undifferentiated, the one computed from γ̃ is used. In our equations that
 touches a single term of the Ricci tensor; the Γ̃ⁱ equation already takes the computed Γ̃ⁱ in its shift terms.
-(With Z4c, <code>[evolution] ricci_gamma = "from-metric"</code> does the same to that term, see <a href="run-files.html">Run files</a>.)</li>
+(With Z4c, <code>[evolution] ricci_gamma = "from_metric"</code> does the same to that term, see <a href="run-files.html">Run files</a>.)</li>
 </ul>
 <p>The gauge is the same moving-puncture gauge as above. Brügmann et al. imposed det γ̃ = 1 and a trace-free Ã at
 every step; we do so only on request, in BSSN as in Z4c (<code>[evolution] impose_algebraic_constraints</code>, see <a href="run-files.html">Run files</a>).</p>
@@ -169,7 +169,7 @@ BSSN and 0.04 M with Z4c (less than a cell of the finest grid). <code>verificati
 runs the R1 binary of that paper this way.</p>
 <h2 id="mesh-refinement"><a class="header" href="#mesh-refinement">Mesh refinement</a></h2>
 <p>Nested boxes let the grid be fine near the black holes and coarse far away.
-<code>numerical_relativity::mesh::refinement::Refined</code> evolves them:</p>
+<code>roemer_core::mesh::refinement::Refined</code> evolves them:</p>
 <ul>
 <li><strong>Geometry:</strong> concentric cubes, each with half its parent’s spacing and n ≡ 1 (mod 4) points.
 The coarsest level has the outer radiative boundary.</li>
@@ -178,8 +178,8 @@ The coarsest level has the outer radiative boundary.</li>
 (4th-order Lagrange in space, quadratic in time). The parent takes the child’s values where
 they overlap.</li>
 </ul>
-<pre><code class="language-rust no_run">use numerical_relativity::mesh::refinement::{nested_cubes, Refined};
-use numerical_relativity::initial_data::punctures::{brill_lindquist, InitialLapse, Puncture};
+<pre><code class="language-rust no_run">use roemer_core::mesh::refinement::{nested_cubes, Refined};
+use roemer_core::initial_data::punctures::{brill_lindquist, InitialLapse, Puncture};
 
 let mut r = Refined::new(nested_cubes(61, 0.4, 3)); // h = 0.4, 0.2, 0.1: 10 cells per mass
 r.fill_from_adm(brill_lindquist(vec![Puncture { mass: 1.0, position: [0.05; 3] }], InitialLapse::PreCollapsed));
@@ -189,19 +189,19 @@ for _ in 0..400 {
 </code></pre>
 <p>How well does it work? A pulse crossing a refinement interface agrees with a uniform fine grid, converging
 at 4th order. Refinement also runs on the GPU (<code>[device] kind = "gpu"</code> in run files, or
-<code>numerical_relativity_gpu::GpuRefined</code> in code), computationally equivalent (identical to the last bit) to the processor and 40–50 times
+<code>roemer_gpu::GpuRefined</code> in code), computationally equivalent (identical to the last bit) to the processor and 40–50 times
 faster than eight processor threads on an RTX 4090.</p>
 <p>For several black holes, you’ll want boxes around each one, and that’s what
-<code>numerical_relativity::mesh::refinement_tree::RefinedTree</code> does: it holds several boxes per level.
+<code>roemer_core::mesh::refinement_tree::RefinedTree</code> does: it holds several boxes per level.
 <code>RefinedTree::puncture_layout</code> builds single boxes down to a chosen level and one chain of boxes per puncture
 below it, and <code>follow</code> moves each box toward the punctures it contains and merges boxes that would overlap.
 Stepping is the same Berger–Oliger scheme (a tree with one box per level is computationally equivalent to <code>Refined</code>), and the
-GPU version <code>numerical_relativity_gpu::GpuRefinedTree</code> is computationally equivalent to it, merges included. On the GPU a box
+GPU version <code>roemer_gpu::GpuRefinedTree</code> is computationally equivalent to it, merges included. On the GPU a box
 that shifts is moved in GPU memory, with only the new layer filled from its parent; only the rare moves in which
 boxes merge copy the state to the processor and back. A pulse through
 two fine boxes converges to a uniform fine grid at third order.</p>
 <p><strong>Adaptive refinement.</strong> <code>RefinedTree::regrid</code> rebuilds the boxes of the finer levels from an error indicator and
-from tags (the table <code>[grid.adaptive]</code> in run files, see <a href="run-files.html#format-3">Run files</a>):</p>
+from tags (the table <code>[grid.adaptive]</code> in run files, see <a href="run-files.html#a-run-file">Run files</a>):</p>
 <ul>
 <li><strong>Indicator:</strong> the undivided centred difference of χ or the lapse (first, h|∂u|, or second, h²|∂²u|, the
 largest over the axes) on every box of level l − 1; a point above <code>threshold</code> needs level l. χ marks black holes
@@ -218,7 +218,7 @@ at most <code>max_boxes</code> per level.</li>
 cells of the interpolation stencils, lies in one box; new boxes copy the old boxes’ values where they overlap and
 are interpolated from their parent elsewhere (as when boxes move or merge).</li>
 </ul>
-<pre><code class="language-rust">use numerical_relativity::mesh::refinement_tree::{RefineCriterion, RegridSettings};
+<pre><code class="language-rust">use roemer_core::mesh::refinement_tree::{RefineCriterion, RegridSettings};
 
 let s = RegridSettings { criterion: RefineCriterion::ChiGradient, threshold: 0.05, ..Default::default() };
 let star = |_level: usize, x: [f64; 3], _h: f64| x[0].hypot(x[1]).hypot(x[2]) &lt; 2.0; // a user's tags
@@ -231,7 +231,7 @@ black holes get one box each on the finest level, merged into one as they approa
 through the processor (the state is copied there and back), so the results are computationally equivalent to the processor’s.</p>
 <h2 id="apparent-horizons"><a class="header" href="#apparent-horizons">Apparent horizons</a></h2>
 <p>The apparent horizon is how you know a black hole is there, and how big it is.
-<code>numerical_relativity::analysis::horizon::find_horizon(grid, centre, r0, settings)</code> finds the outermost
+<code>roemer_core::analysis::horizon::find_horizon(grid, centre, r0, settings)</code> finds the outermost
 surface of zero expansion around <code>centre</code>. Start it outside the horizon, with radius <code>r0</code>.</p>
 <ul>
 <li><strong>Method:</strong> the surface is star-shaped and expanded in spherical harmonics up to <code>l_max</code>; a

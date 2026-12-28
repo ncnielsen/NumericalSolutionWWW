@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>The generalized harmonic formulation and excision — numerical-relativity user guide — Numerical Solution</title>
+	<title>The generalized harmonic formulation and excision — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: The generalized harmonic formulation and excision.">
+	<meta name="description" content="Roemer user guide: The generalized harmonic formulation and excision.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,13 +32,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 15 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 16 of 29</div>
 		<h1>The generalized harmonic formulation and excision</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html" aria-current="page">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#excision">Excision</a></li><li><a href="#run-files">Run files</a></li><li><a href="#gpu">GPU</a></li><li><a href="#verification">Verification</a></li><li><a href="#limits-of-excision">Limits of excision</a></li><li><a href="#other-systems-on-these-grids">Other systems on these grids</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html" aria-current="page">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#excision">Excision</a></li><li><a href="#run-files">Run files</a></li><li><a href="#gpu">GPU</a></li><li><a href="#verification">Verification</a></li><li><a href="#limits-of-excision">Limits of excision</a></li><li><a href="#other-systems-on-these-grids">Other systems on these grids</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
 		<div class="content prose guide">
 <p><em>For black holes at rest (see the
 <a href="validation.html#known-limitations-of-release-011">known limitations</a>).</em> Next to Z4c, CCZ4, Z4cc and BSSN, Roemer evolves the Einstein
@@ -106,30 +106,37 @@ with dissipation 0.1 on 256 points is</p>
 speed, 1.33 at r = 1.5M and 2 at r = M. <code>scheme = "one_sided"</code> is refused with the shift term:
 the two have not been tested together, and one-sided differences grow in the 3D runs without it (see <a href="#limits-of-excision">Limits of excision</a>).</p>
 <h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
-<pre><code class="language-toml">format = 3
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "vacuum"
 [grid]
 spacing = 0.4
 points = 41
 levels = 3
-boundary = "fixed"       # level 0's outer band keeps its values (the default for a hole at rest); or "radiative" (below)
-follow = true
+[grid.follow]
+body = 1
+[boundary]
+kind = "fixed"           # level 1's outer band keeps its values (the default for a hole at rest); or "sommerfeld" (below)
 [initial_data]
 kind = "kerr_schild"     # also "flat", "gauge_wave", "linear_wave" (amplitude)
 mass = 1.0
-spin = 0.0
+kerr_a = 0.0             # a = J/M, a length
 velocity = [0.0, 0.0, 0.0] # excision is supported for holes at rest; a moving one gives a warning (below)
+position = [0.0, 0.0, 0.0]
+[gauge]
+source = "initial"       # or "harmonic"
+mu_l = 0.0               # damped-wave gauge
+mu_s = 0.0
 [evolution]
 formulation = "gh"
 t_end = 50.0
 courant = 0.25
 dissipation = 0.1
-[evolution.gh]
-gamma0 = 1.0             # constraint damping, about 1/M
-gauge_source = "initial" # or "harmonic"
-mu_l = 0.0               # damped-wave gauge
-mu_s = 0.0
 shift_term = true        # the default with scheme = "copy"; needed at h = 0.1M and finer
-[excision]
+[evolution.damping]
+gamma0 = 1.0             # constraint damping (the default with a hole: 1/M)
+[[excision]]
+body = 1
 radius = 1.5
 from_horizon = true
 buffer = 0.75
@@ -143,12 +150,12 @@ every = 1.0
 kind = "horizon"
 every = 2.0
 </code></pre>
-<p><strong>The outer boundary.</strong> <code>"fixed"</code> keeps the outer band of level 0 at the initial values. For a black hole at rest these are exact, so this is the default there.
-<code>"radiative"</code> applies an outgoing-wave condition to every field; it is the default for all other data: flat space, waves and a moving hole. Do not use it for a hole at rest.
+<p><strong>The outer boundary.</strong> <code>"fixed"</code> keeps the outer band of level 1 at the initial values. For a black hole at rest these are exact, so this is the default there.
+<code>"sommerfeld"</code> applies an outgoing-wave condition to every field; it is the default for all other data: flat space, waves and a moving hole. Do not use it for a hole at rest.
 It treats the fields as waves on flat space that fall off like 1/r, but the stored gauge source of a Kerr–Schild hole falls off like 1/r². The condition moves it at the
 edge although nothing happens there, and the disturbance travels inward: with 33 points at h = 0.4M on one level the irreducible mass is 2 % too small at t = 15M. With
 <code>"fixed"</code> a wave that reaches the edge is reflected, so a disturbed hole needs an edge far enough away. A checkpoint goes on with the boundary its run was begun with.</p>
-<p><code>roemer run</code> and <code>roemer check</code> read these files (<code>formulation = "gh"</code> sends them to the GH reader); runs write
+<p><code>roemer run</code> and <code>roemer check</code> read these files (<code>formulation = "gh"</code> selects this formulation); runs write
 <code>&lt;name&gt;.h5</code> and resume from <code>checkpoints/&lt;name&gt;.ckpt</code>. The Hamiltonian and momentum constraints and the horizon are
 measured by the Z4c code’s own measurements on the same spacetime (the GH state converted to ADM data).</p>
 <p>Values that make no sense are refused when the file is read, with the key, its value and what is allowed. <code>courant</code> is above

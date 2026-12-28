@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Every key of a run file — Roemer user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="Roemer user guide: Every key of a run file.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.17.0, chapter 4 of 29</div>
+		<h1>Every key of a run file</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html" aria-current="page">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-first-lines">The first lines</a></li><li><a href="#the-blocks">The blocks</a></li><li><a href="#the-generalized-harmonic-formulation">The generalized harmonic formulation</a></li><li><a href="#scalargaussbonnet-gravity">Scalar–Gauss–Bonnet gravity</a></li></ol></aside>
+		<div class="content prose guide">
+<p>Every table and key of a run file, with the values it may have, its default and its unit. How they work together is told in the
+<a href="run-files.html">run-file reference</a>. The program prints a message that names the key when a file has one that is unknown, has a value that is not
+allowed, contradicts another key, or would change nothing in the run.</p>
+<p>Units: G = c = 1, with a length L of your choice (for stars with a named equation of state or a table, the mass of the Sun: 1.4766 km). A key
+in another unit has the unit in its name. A key without a default is required or, with a dash, may be left out: then what it is for is not
+done. Numbers are finite, whole numbers 0 or more. The path of a file counts from the folder of the run file.</p>
+<h2 id="the-first-lines"><a class="header" href="#the-first-lines">The first lines</a></h2>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>format</code></td><td>a whole number ≥ 0</td><td>required</td><td></td><td>how the file is written: 4</td></tr>
+<tr><td><code>defaults</code></td><td>a string</td><td>required</td><td></td><td>the version of the program whose defaults hold, such as “0.17”</td></tr>
+<tr><td><code>system</code></td><td>“vacuum”, “fluid”, “complex_scalar”, “proca”, “cosmology” or “scalar_gauss_bonnet”</td><td>required</td><td></td><td>what is evolved</td></tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="the-blocks"><a class="header" href="#the-blocks">The blocks</a></h2>
+<h3 id="grid"><a class="header" href="#grid"><code>[grid]</code></a></h3>
+<p>The boxes.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>spacing</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>spacing of the coarsest level</td></tr>
+<tr><td><code>points</code></td><td>a whole number ≥ 9</td><td>required</td><td></td><td>points per side of a box; 4k + 1 with refined levels</td></tr>
+<tr><td><code>levels</code></td><td>a whole number ≥ 1</td><td><code>1</code></td><td></td><td>nested boxes, the spacing halved from each to the next</td></tr>
+<tr><td><code>centre</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>L</td><td>centre of the boxes. Only with refined levels, for a star; with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+<tr><td><code>follow</code></td><td>a table</td><td>–</td><td></td><td>the refined boxes, one per level, follow a body</td></tr>
+<tr><td><code>chains</code></td><td>a table</td><td>–</td><td></td><td>one box per body on the finer levels, each following it</td></tr>
+<tr><td><code>adaptive</code></td><td>a table</td><td>–</td><td></td><td>adaptive refinement: the boxes of the finer levels are laid out anew from a criterion</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gridfollow"><a class="header" href="#gridfollow"><code>[grid.follow]</code></a></h3>
+<p>The refined boxes, one per level, follow a body.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>body</code></td><td>a whole number ≥ 1, or “mean”</td><td>required</td><td></td><td>the puncture or star that is followed, counted from 1 in the order of the file; or the mean of all</td></tr>
+<tr><td><code>first_level</code></td><td>a whole number ≥ 2</td><td><code>2</code></td><td></td><td>the first level that moves</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gridchains"><a class="header" href="#gridchains"><code>[grid.chains]</code></a></h3>
+<p>One box per body on the finer levels, each following it.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>first_level</code></td><td>a whole number ≥ 2</td><td>required</td><td></td><td>from this level on one box per body</td></tr>
+<tr><td><code>points</code></td><td>a whole number ≥ 9 of the form 4k + 1</td><td>[grid] points</td><td></td><td>points per side of those boxes</td></tr>
+<tr><td><code>common_points</code></td><td>a whole number ≥ 9 of the form 4k + 1</td><td>[grid] points</td><td></td><td>points per side of the last single box, on the level before first_level. Only with <code>first_level</code> above 2</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gridadaptive"><a class="header" href="#gridadaptive"><code>[grid.adaptive]</code></a></h3>
+<p>Adaptive refinement: the boxes of the finer levels are laid out anew from a criterion.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>every_steps</code></td><td>a whole number ≥ 1</td><td><code>4</code></td><td></td><td>steps of level 1 between two regrids</td></tr>
+<tr><td><code>criterion</code></td><td>“chi_gradient”, “lapse_gradient”, “chi_second”, “lapse_second” or “none”</td><td><code>"chi_gradient"</code></td><td></td><td>what tags a point</td></tr>
+<tr><td><code>threshold</code></td><td>a number &gt; 0</td><td><code>0.02</code></td><td></td><td>a point whose undivided difference exceeds this needs the next finer level. Only without <code>[grid.adaptive] criterion</code> = <code>"none"</code></td></tr>
+<tr><td><code>first_level</code></td><td>a whole number ≥ 2</td><td>that of [grid.chains], else 2</td><td></td><td>the coarsest level rebuilt</td></tr>
+<tr><td><code>buffer</code></td><td>a whole number ≥ 0</td><td><code>2</code></td><td></td><td>parent cells added around every cluster of tagged points</td></tr>
+<tr><td><code>min_box</code></td><td>a whole number ≥ 9 of the form 4k + 1</td><td><code>9</code></td><td></td><td>fewest points per side of a box</td></tr>
+<tr><td><code>max_box</code></td><td>a whole number ≥ 0</td><td><code>0</code></td><td></td><td>most points per side of a cluster before it is cut (0: no limit)</td></tr>
+<tr><td><code>max_boxes</code></td><td>a whole number ≥ 1</td><td><code>8</code></td><td></td><td>most boxes per level</td></tr>
+<tr><td><code>efficiency</code></td><td>a number &gt; 0 and ≤ 1</td><td><code>0.7</code></td><td></td><td>least fraction of tagged points in a box</td></tr>
+<tr><td><code>puncture_points</code></td><td>a whole number ≥ 9 of the form 4k + 1, or 0</td><td>[grid.chains] points, else 0</td><td></td><td>each puncture also tags a box of this many points</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data"><a class="header" href="#initial_data"><code>[initial_data]</code></a></h3>
+<p>The initial data (kind and its keys).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>a string</td><td>required</td><td></td><td>what the run starts from</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--flat"><a class="header" href="#initial_data-with-kind--flat"><code>[initial_data]</code> with <code>kind = "flat"</code></a></h3>
+<p>Flat space.</p>
+<p>No keys of its own.</p>
+<h3 id="initial_data-with-kind--punctures"><a class="header" href="#initial_data-with-kind--punctures"><code>[initial_data]</code> with <code>kind = "punctures"</code></a></h3>
+<p>Black holes as punctures (Brill–Lindquist or Bowen–York).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>puncture</code></td><td>a list of tables ([[…]])</td><td>required</td><td></td><td>the black holes, one table each</td></tr>
+<tr><td><code>solver</code></td><td>“finite_difference” or “spectral”</td><td>“spectral” for one or two such holes, else “finite_difference”</td><td></td><td>how the constraint of holes with momentum or spin is solved</td></tr>
+<tr><td><code>n_a</code></td><td>a whole number from 4 to 64</td><td><code>40</code></td><td></td><td>spectral: collocation points in A. Only with the spectral solver</td></tr>
+<tr><td><code>n_b</code></td><td>a whole number from 4 to 64</td><td><code>40</code></td><td></td><td>spectral: collocation points in B. Only with the spectral solver</td></tr>
+<tr><td><code>n_phi</code></td><td>a whole number from 1 to 64</td><td><code>16</code></td><td></td><td>spectral: collocation points in φ. Only with the spectral solver</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_datapuncture"><a class="header" href="#initial_datapuncture"><code>[[initial_data.puncture]]</code></a></h3>
+<p>The black holes, one table each.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>bare_mass</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the bare mass</td></tr>
+<tr><td><code>position</code></td><td>three numbers [x, y, z]</td><td>required</td><td>L</td><td>its place at the start</td></tr>
+<tr><td><code>momentum</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>L</td><td>the Bowen–York momentum</td></tr>
+<tr><td><code>spin</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>L²</td><td>the Bowen–York spin, an angular momentum</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--tov"><a class="header" href="#initial_data-with-kind--tov"><code>[initial_data]</code> with <code>kind = "tov"</code></a></h3>
+<p>A TOV star.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>k</code></td><td>a number &gt; 0</td><td>required</td><td></td><td>K of the star’s p = K ρ^Γ at the start. Only with <code>[fluid.eos] kind</code> = <code>"gamma_law"</code></td></tr>
+<tr><td><code>rho_c</code></td><td>a number &gt; 0</td><td>required</td><td>L⁻²</td><td>the central rest-mass density</td></tr>
+<tr><td><code>pressure_factor</code></td><td>a number &gt; 0.5 and &lt; 1.5</td><td><code>1.0</code></td><td></td><td>the initial pressure times this</td></tr>
+<tr><td><code>radial_velocity</code></td><td>a number &gt; -0.5 and &lt; 0.5</td><td><code>0.0</code></td><td>c</td><td>a radial velocity a·r/R inside the star, a at its surface</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--stars"><a class="header" href="#initial_data-with-kind--stars"><code>[initial_data]</code> with <code>kind = "stars"</code></a></h3>
+<p>Moving TOV stars, superposed.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>star</code></td><td>a list of tables ([[…]])</td><td>required</td><td></td><td>the stars, one table each</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_datastar"><a class="header" href="#initial_datastar"><code>[[initial_data.star]]</code></a></h3>
+<p>The stars, one table each.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>k</code></td><td>a number &gt; 0</td><td>required</td><td></td><td>K of the star’s p = K ρ^Γ at the start. Only with <code>[fluid.eos] kind</code> = <code>"gamma_law"</code></td></tr>
+<tr><td><code>rho_c</code></td><td>a number &gt; 0</td><td>required</td><td>L⁻²</td><td>the central rest-mass density</td></tr>
+<tr><td><code>position</code></td><td>three numbers [x, y, z]</td><td>required</td><td>L</td><td>its place at the start</td></tr>
+<tr><td><code>velocity</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>c</td><td>its velocity, below 0.9 of light’s</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--xcts"><a class="header" href="#initial_data-with-kind--xcts"><code>[initial_data]</code> with <code>kind = "xcts"</code></a></h3>
+<p>Extended conformal thin sandwich: black holes or a star.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>puncture</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>black holes, one table each</td></tr>
+<tr><td><code>star</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>or one star at the centre</td></tr>
+<tr><td><code>omega</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>1/L</td><td>angular velocity of the frame: the shift becomes Ω × r far away</td></tr>
+<tr><td><code>lapse_at_puncture</code></td><td>a number from 0 to 1</td><td><code>0.0</code></td><td></td><td>the lapse at the punctures. Only without <code>[initial_data] star</code>; without <code>[gauge] initial</code> = <code>"one"</code> or <code>"pre_collapsed"</code></td></tr>
+<tr><td><code>tolerance</code></td><td>a number &gt; 0 and &lt; 0.001</td><td><code>1e-10</code></td><td></td><td>Newton’s method ends when the largest update is below this</td></tr>
+</tbody>
+</table></div>
+</div>
+<p><code>[[initial_data.puncture]]</code>: as above.</p>
+<h3 id="initial_datastar-1"><a class="header" href="#initial_datastar-1"><code>[[initial_data.star]]</code></a></h3>
+<p>Or one star at the centre.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>k</code></td><td>a number &gt; 0</td><td>required</td><td></td><td>K of the star’s p = K ρ^Γ at the start. Only with <code>[fluid.eos] kind</code> = <code>"gamma_law"</code></td></tr>
+<tr><td><code>rho_c</code></td><td>a number &gt; 0</td><td>required</td><td>L⁻²</td><td>the central rest-mass density</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--lorene"><a class="header" href="#initial_data-with-kind--lorene"><code>[initial_data]</code> with <code>kind = "lorene"</code></a></h3>
+<p>A binary neutron star imported from LORENE.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>file</code></td><td>a file’s path</td><td>required</td><td></td><td>the values of lorene-export</td></tr>
+<tr><td><code>star_centre</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>the two stars’ centres, for boxes that follow them</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_datastar_centre"><a class="header" href="#initial_datastar_centre"><code>[[initial_data.star_centre]]</code></a></h3>
+<p>The two stars’ centres, for boxes that follow them.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>position</code></td><td>three numbers [x, y, z]</td><td>required</td><td>L</td><td>the centre of a star</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--boson_star"><a class="header" href="#initial_data-with-kind--boson_star"><code>[initial_data]</code> with <code>kind = "boson_star"</code></a></h3>
+<p>Boson stars of a complex scalar field: solved, boosted and superposed.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>superposition</code></td><td>“adjusted” or “plain”</td><td>“adjusted” for two stars, else “plain”</td><td></td><td>how two stars are put together (“adjusted”: Helfer et al. 2021, eq. 45)</td></tr>
+<tr><td><code>dr</code></td><td>a number &gt; 0 and ≤ 0.05</td><td><code>0.001</code></td><td></td><td>radial step of the equilibrium solve</td></tr>
+<tr><td><code>star</code></td><td>a list of tables ([[…]])</td><td>required</td><td></td><td>the stars, one table each</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_datastar-2"><a class="header" href="#initial_datastar-2"><code>[[initial_data.star]]</code></a></h3>
+<p>The stars, one table each.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>central_amplitude</code></td><td>a number &gt; 0</td><td>required</td><td></td><td>A(0) of φ = A(r) e^{i(ωt + phase)}</td></tr>
+<tr><td><code>position</code></td><td>three numbers [x, y, z]</td><td>required</td><td>L</td><td>its place at the start</td></tr>
+<tr><td><code>velocity</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>c</td><td>its velocity, below 0.9 of light’s</td></tr>
+<tr><td><code>phase</code></td><td>a number</td><td><code>0.0</code></td><td></td><td>the phase of the field at the start</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--proca_star"><a class="header" href="#initial_data-with-kind--proca_star"><code>[initial_data]</code> with <code>kind = "proca_star"</code></a></h3>
+<p>Proca stars of a complex massive vector field: solved, boosted and superposed.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>dr</code></td><td>a number &gt; 0 and ≤ 0.05</td><td><code>0.001</code></td><td></td><td>radial step of the equilibrium solve</td></tr>
+<tr><td><code>star</code></td><td>a list of tables ([[…]])</td><td>required</td><td></td><td>the stars, one table each</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_datastar-3"><a class="header" href="#initial_datastar-3"><code>[[initial_data.star]]</code></a></h3>
+<p>The stars, one table each.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>frequency</code></td><td>a number &gt; 0.8 and &lt; 1</td><td>–</td><td></td><td>ω, on the branch from the Newtonian limit</td></tr>
+<tr><td><code>central_potential</code></td><td>a number &gt; 0</td><td>–</td><td></td><td>… or |Φ| at the centre</td></tr>
+<tr><td><code>position</code></td><td>three numbers [x, y, z]</td><td>required</td><td>L</td><td>its place at the start</td></tr>
+<tr><td><code>velocity</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>c</td><td>its velocity, below 0.9 of light’s</td></tr>
+<tr><td><code>phase</code></td><td>a number</td><td><code>0.0</code></td><td></td><td>the phase of the field at the start</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--fuka_hole"><a class="header" href="#initial_data-with-kind--fuka_hole"><code>[initial_data]</code> with <code>kind = "fuka_hole"</code></a></h3>
+<p>A single black hole imported from FUKA (evaluated by fuka-export), its inside filled smoothly.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>file</code></td><td>a file’s path</td><td>required</td><td></td><td>the values of fuka-export (at the points of roemer fuka-points)</td></tr>
+<tr><td><code>horizon_radius</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the coordinate radius of FUKA’s excision sphere, the apparent horizon</td></tr>
+<tr><td><code>mass</code></td><td>a number &gt; 0</td><td>not checked</td><td>L</td><td>the Christodoulou mass the file must have</td></tr>
+<tr><td><code>dimensionless_spin</code></td><td>a number &gt; -1 and &lt; 1</td><td>not checked</td><td></td><td>the dimensionless spin the file must have</td></tr>
+<tr><td><code>filling_order</code></td><td>a whole number from 2 to 7</td><td><code>6</code></td><td></td><td>derivatives of the filling inside that are the data’s at the horizon</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--fuka"><a class="header" href="#initial_data-with-kind--fuka"><code>[initial_data]</code> with <code>kind = "fuka"</code></a></h3>
+<p>A binary neutron star imported from FUKA (evaluated by fuka-export), checked against the evolution’s equation of state.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>file</code></td><td>a file’s path</td><td>required</td><td></td><td>the values of fuka-export (at the points of roemer fuka-points)</td></tr>
+<tr><td><code>star_centre</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>the two stars’ centres, as fuka-export –centres prints them</td></tr>
+<tr><td><code>eos_tolerance</code></td><td>a number &gt; 0 and &lt; 1</td><td><code>0.01</code></td><td></td><td>the largest relative difference of FUKA’s pressure from the evolution’s</td></tr>
+</tbody>
+</table></div>
+</div>
+<p><code>[[initial_data.star_centre]]</code>: as above.</p>
+<h3 id="initial_data-with-kind--curvature_perturbation"><a class="header" href="#initial_data-with-kind--curvature_perturbation"><code>[initial_data]</code> with <code>kind = "curvature_perturbation"</code></a></h3>
+<p>A radiation universe with a Gaussian curvature perturbation ζ (lognormal spectrum), long-wavelength CMC data.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>h0</code></td><td>a number &gt; 0</td><td>required</td><td>1/L</td><td>H₀, the Hubble rate at τ_ini = 1/H₀ (a_ref = 1 there)</td></tr>
+<tr><td><code>a_zeta</code></td><td>a number ≥ 0</td><td>required</td><td></td><td>A_ζ, the integrated amplitude of the lognormal spectrum</td></tr>
+<tr><td><code>sigma</code></td><td>a number &gt; 0</td><td><code>0.05</code></td><td></td><td>σ_ζ, its logarithmic width</td></tr>
+<tr><td><code>k_star</code></td><td>a number &gt; 0</td><td>required</td><td>1/L</td><td>k⋆, its peak</td></tr>
+<tr><td><code>seed</code></td><td>a whole number ≥ 0</td><td>required</td><td></td><td>the realization; each mode is drawn from the seed and its wave vector</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--curvature_bump"><a class="header" href="#initial_data-with-kind--curvature_bump"><code>[initial_data]</code> with <code>kind = "curvature_bump"</code></a></h3>
+<p>A radiation universe with a compact curvature perturbation ζ = A exp(−r²/(2w²)), long-wavelength data (for the FLRW exterior).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>h0</code></td><td>a number &gt; 0</td><td>required</td><td>1/L</td><td>H₀, the Hubble rate at τ_ini = 1/H₀ (a_ref = 1 there)</td></tr>
+<tr><td><code>amplitude</code></td><td>a number</td><td>required</td><td></td><td>A of ζ = A exp(−r²/(2w²)) about the box’s centre</td></tr>
+<tr><td><code>width</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>w, comoving</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--flrw"><a class="header" href="#initial_data-with-kind--flrw"><code>[initial_data]</code> with <code>kind = "flrw"</code></a></h3>
+<p>The homogeneous radiation-dominated FLRW universe.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>h0</code></td><td>a number &gt; 0</td><td>required</td><td>1/L</td><td>H₀, the Hubble rate at τ_ini = 1/H₀ (a_ref = 1 there)</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="boundary"><a class="header" href="#boundary"><code>[boundary]</code></a></h3>
+<p>The outer edge.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“interior_rate”, “sommerfeld”, “periodic” or “flrw”</td><td><code>"interior_rate"</code></td><td></td><td>the outer edge: outgoing waves with the interior’s own rate of change, or alone; repeating after points × spacing; or, for a universe, its outer three layers homogeneous. Required with <code>system</code> = <code>"cosmology"</code>. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gauge"><a class="header" href="#gauge"><code>[gauge]</code></a></h3>
+<p>The gauge and the initial gauge.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>lapse</code></td><td>“1+log”, “harmonic” or “frozen”</td><td><code>"1+log"</code></td><td></td><td>the slicing condition. Only without <code>[evolution] cowling</code> = <code>true</code>; with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+<tr><td><code>shift</code></td><td>“gamma_driver”, “harmonic” or “frozen”</td><td><code>"gamma_driver"</code></td><td></td><td>the shift condition. Only without <code>[evolution] cowling</code> = <code>true</code>; with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+<tr><td><code>eta</code></td><td>a number</td><td>required</td><td>1/L</td><td>damping of the Gamma driver; 1 to 2 over the mass is usual. Only with <code>[gauge] shift</code> = <code>"gamma_driver"</code>; without <code>[evolution] cowling</code> = <code>true</code>; with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+<tr><td><code>initial</code></td><td>“one”, “pre_collapsed” or “from_data”</td><td><code>"from_data"</code> for data that have a lapse and shift, <code>"pre_collapsed"</code> for punctures, else <code>"one"</code></td><td></td><td>the lapse at the start, with zero shift; or the data’s own lapse and shift (xcts, lorene, fuka, fuka_hole). With <code>defaults</code> before 0.17: <code>"from_data"</code> for data that have a lapse and shift, else <code>"one"</code>. Only for initial data whose lapse and shift are not fixed</td></tr>
+<tr><td><code>mu_l</code></td><td>a number ≥ 0</td><td><code>4.0</code></td><td></td><td>μ_L of the lapse ∂_τα = ℋ_ref α − μ_L a_ref α (K − K_ref). Only with <code>system</code> = <code>"cosmology"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="evolution"><a class="header" href="#evolution"><code>[evolution]</code></a></h3>
+<p>Time, Courant factor, dissipation, the formulation and its damping.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>t_end</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the run ends here</td></tr>
+<tr><td><code>courant</code></td><td>a number &gt; 0 and ≤ 0.5</td><td><code>0.25</code></td><td></td><td>time step / spacing, both of the coarsest level</td></tr>
+<tr><td><code>dissipation</code></td><td>a number from 0 to 1</td><td><code>0.1</code></td><td></td><td>the Kreiss–Oliger factor of the dissipation. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>dissipation_shift_weight</code></td><td>a number from 0 to 10</td><td><code>0.0</code></td><td></td><td>adds this times |βⁱ| to the dissipation along xⁱ (0: off). Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>cowling</code></td><td>true or false</td><td><code>false</code></td><td></td><td>stars: the spacetime stays fixed, only the fluid evolves. Only with <code>system</code> = <code>"fluid"</code></td></tr>
+<tr><td><code>formulation</code></td><td>“z4c”, “ccz4”, “z4cc” or “bssn”</td><td><code>"z4c"</code></td><td></td><td>the form of Einstein’s equations. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>damping</code></td><td>a table</td><td>–</td><td></td><td>the damping of the constraints; positive values damp. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>impose_algebraic_constraints</code></td><td>true or false</td><td><code>false</code></td><td></td><td>det γ̃ = 1 and tr Ã = 0 after every step. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>ricci_gamma</code></td><td>“evolved” or “from_metric”</td><td><code>"evolved"</code></td><td></td><td>which Γ stands without a derivative in the conformal Ricci tensor (“from_metric”: as published). Only with <code>[evolution] formulation</code> = <code>"z4c"</code>; without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>dissipation_weight</code></td><td>“one” or “sqrt_chi”</td><td><code>"one"</code></td><td></td><td>“sqrt_chi”: the dissipation times √χ at each point. Only with <code>[evolution] dissipation</code> other than 0 or with <code>[evolution] dissipation_shift_weight</code> other than 0 or with <code>[evolution] cowling</code> = <code>true</code>; without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>join_order</code></td><td>a whole number from 4 to 6</td><td><code>4</code></td><td></td><td>runs without a fluid: points per axis of the interpolation by which a finer box takes its edge from its parent, 4 or 6. Only with <code>[grid] levels</code> above 1</td></tr>
+<tr><td><code>hubble_courant</code></td><td>a number &gt; 0</td><td><code>0.01</code></td><td></td><td>C_H of Δτ = min(C_CFL Δx, C_H/ℋ_ref). Only with <code>system</code> = <code>"cosmology"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="evolutiondamping"><a class="header" href="#evolutiondamping"><code>[evolution.damping]</code></a></h3>
+<p>The damping of the constraints; positive values damp.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kappa1</code></td><td>a number ≥ 0</td><td>required</td><td>1/L</td><td>κ₁ of the constraint damping; 0.02 over the mass is usual. Only without <code>[evolution] formulation</code> = <code>"bssn"</code></td></tr>
+<tr><td><code>kappa2</code></td><td>a number</td><td><code>0.0</code></td><td></td><td>κ₂ of the constraint damping. Only without <code>[evolution] formulation</code> = <code>"bssn"</code></td></tr>
+<tr><td><code>divide_by_lapse</code></td><td>true or false</td><td><code>false</code></td><td></td><td>κ₁/α in the place of κ₁. Only without <code>[evolution] formulation</code> = <code>"bssn"</code>; with <code>[evolution.damping] kappa1</code> other than 0</td></tr>
+<tr><td><code>gauss</code></td><td>a number ≥ 0</td><td><code>1.0</code></td><td></td><td>damping rate of the Proca field’s Gauss constraint. Only with <code>system</code> = <code>"proca"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="device"><a class="header" href="#device"><code>[device]</code></a></h3>
+<p>Where the run is computed (not part of the checkpoint identity).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“cpu” or “gpu”</td><td><code>"cpu"</code></td><td></td><td>where the run is computed</td></tr>
+<tr><td><code>ram_expansion</code></td><td>true or false</td><td><code>false</code></td><td></td><td>stars on refinement trees: the work arrays pooled, and the coarse boxes in host memory when the tree does not fit the card. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>memory_budget_gb</code></td><td>a number &gt; 0</td><td>–</td><td>GB</td><td>the card’s memory to plan the tree for, in place of its free memory less 1 GB. Only with <code>[device] ram_expansion</code> = <code>true</code></td></tr>
+<tr><td><code>gpus</code></td><td>a whole number, “all” or a list of whole numbers</td><td><code>1</code></td><td></td><td>how many cards, “all” of them, or a list of their numbers. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>block_points</code></td><td>a whole number ≥ 8</td><td>chosen for the cards</td><td></td><td>about how many points per side a block of a box has on several cards. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes and Maxwell fields: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>machine</code></td><td>a table</td><td>–</td><td></td><td>numbers of the cards and connections given in place of measured ones. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>machine_file</code></td><td>a file’s path</td><td>–</td><td></td><td>… or a file with those tables. Only with <code>[device] kind</code> = <code>"gpu"</code>; without <code>[device] machine</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="devicemachine"><a class="header" href="#devicemachine"><code>[device.machine]</code></a></h3>
+<p>Numbers of the cards and connections given in place of measured ones.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>computer</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>the computers: first the one with the run</td></tr>
+<tr><td><code>card</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>the cards in their order, first those of the computer with the run</td></tr>
+<tr><td><code>link</code></td><td>a list of tables ([[…]])</td><td>–</td><td></td><td>the connections</td></tr>
+<tr><td><code>fields</code></td><td>a whole number ≥ 22</td><td><code>22</code></td><td></td><td>fields per point for which the times were measured</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="devicemachinecomputer"><a class="header" href="#devicemachinecomputer"><code>[[device.machine.computer]]</code></a></h3>
+<p>The computers: first the one with the run.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>free_memory_gb</code></td><td>a number &gt; 0</td><td>–</td><td>GB</td><td>free memory of the processor</td></tr>
+<tr><td><code>cores</code></td><td>a number &gt; 0</td><td>–</td><td></td><td>cores of the processor (reported only)</td></tr>
+<tr><td><code>threads</code></td><td>a number &gt; 0</td><td>–</td><td></td><td>threads of the processor (reported only)</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="devicemachinecard"><a class="header" href="#devicemachinecard"><code>[[device.machine.card]]</code></a></h3>
+<p>The cards in their order, first those of the computer with the run.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>computer</code></td><td>a whole number from 0 to 1</td><td><code>0</code></td><td></td><td>0: of the computer with the run, 1: of the other one</td></tr>
+<tr><td><code>name</code></td><td>a string</td><td>–</td><td></td><td>the card’s name</td></tr>
+<tr><td><code>scatter</code></td><td>a number &gt; 0</td><td>–</td><td></td><td>how far the timings scattered</td></tr>
+<tr><td><code>free_memory_gb</code></td><td>a number &gt; 0</td><td>–</td><td>GB</td><td>what the run may take of the card’s memory</td></tr>
+<tr><td><code>launch_us</code></td><td>a number ≥ 0</td><td>–</td><td>µs</td><td>for every launch of a stage, beyond the time of its points</td></tr>
+<tr><td><code>point_ns</code></td><td>a number &gt; 0</td><td>–</td><td>ns</td><td>per point and stage</td></tr>
+<tr><td><code>halo_point_ns</code></td><td>a number &gt; 0</td><td>–</td><td>ns</td><td>per point of a border packed and unpacked</td></tr>
+<tr><td><code>band_point_ns</code></td><td>a number &gt; 0</td><td>–</td><td>ns</td><td>per point of a box’s outer band filled from its parent</td></tr>
+<tr><td><code>outer_point_ns</code></td><td>a number ≥ 0</td><td>–</td><td>ns</td><td>more per point and stage at the outer boundary</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="devicemachinelink"><a class="header" href="#devicemachinelink"><code>[[device.machine.link]]</code></a></h3>
+<p>The connections.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>between</code></td><td>any value</td><td>required</td><td></td><td>two cards such as [0, 1], “cards” (any two of one computer) or “computers”</td></tr>
+<tr><td><code>scatter</code></td><td>a number &gt; 0</td><td>–</td><td></td><td>how far the timings scattered</td></tr>
+<tr><td><code>delay_us</code></td><td>a number ≥ 0</td><td>–</td><td>µs</td><td>the delay of a copy</td></tr>
+<tr><td><code>gb_per_s</code></td><td>a number &gt; 0</td><td>–</td><td>GB/s</td><td>the speed, each way</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="checkpoint"><a class="header" href="#checkpoint"><code>[checkpoint]</code></a></h3>
+<p>How often the state is saved, and what a completed run keeps (not part of the checkpoint identity).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>)</td></tr>
+<tr><td><code>minutes</code></td><td>a number &gt; 0</td><td><code>15.0</code></td><td>min</td><td>the time between two checkpoints</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="fluid"><a class="header" href="#fluid"><code>[fluid]</code></a></h3>
+<p>The fluid’s numerics and equation of state.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>eos</code></td><td>a table</td><td>required</td><td></td><td>the equation of state</td></tr>
+<tr><td><code>reconstruction</code></td><td>“mc”, “wenoz”, “ppm” or “mp5”</td><td><code>"mc"</code></td><td></td><td>reconstruction at the cell faces</td></tr>
+<tr><td><code>riemann</code></td><td>“hlle” or “hllc”</td><td><code>"hlle"</code></td><td></td><td>the Riemann solver (with a magnetic field “hlle” only)</td></tr>
+<tr><td><code>positivity</code></td><td>true or false</td><td><code>false</code></td><td></td><td>the positivity-preserving flux limiter of the rest-mass density</td></tr>
+<tr><td><code>prolongation</code></td><td>“mc” or “minmod”</td><td><code>"mc"</code></td><td></td><td>refined grids: how a box’s ghost cells come from its parent. Only with refined levels, for a star</td></tr>
+<tr><td><code>excision_lapse</code></td><td>a number ≥ 0 and &lt; 1</td><td><code>0.2</code></td><td></td><td>inside an apparent horizon the fluid is held at the atmosphere where the lapse is below this (0: off)</td></tr>
+<tr><td><code>atmosphere</code></td><td>a table</td><td>–</td><td></td><td>how the atmosphere is held</td></tr>
+<tr><td><code>magnetic</code></td><td>a table</td><td>–</td><td></td><td>the magnetic field (ideal GRMHD); without this table there is none</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="fluideos"><a class="header" href="#fluideos"><code>[fluid.eos]</code></a></h3>
+<p>The equation of state.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“gamma_law”, “piecewise”, “tabulated” or “from_data”</td><td>required</td><td></td><td>a gas p = (Γ − 1) ρ ε; a piecewise polytrope with a thermal part; a table; or that of the initial data (lorene)</td></tr>
+<tr><td><code>gamma</code></td><td>a number &gt; 1</td><td>required</td><td></td><td>Γ of the gas. Only with <code>kind</code> = <code>"gamma_law"</code></td></tr>
+<tr><td><code>name</code></td><td>“sly”, “apr4”, “fps”, “wff1”, “eng”, “mpa1”, “ms1”, “ms1b”, “h4”, “alf2” or “gamma2”</td><td>–</td><td></td><td>a piecewise polytrope that the program knows (Read et al. 2009). Only with <code>kind</code> = <code>"piecewise"</code></td></tr>
+<tr><td><code>k0</code></td><td>a number</td><td>–</td><td></td><td>K of the first piece. Only with <code>kind</code> = <code>"piecewise"</code>. Required without <code>name</code>. Only without <code>name</code></td></tr>
+<tr><td><code>gammas</code></td><td>a list of numbers</td><td>–</td><td></td><td>Γ of each piece. Only with <code>kind</code> = <code>"piecewise"</code>. Required without <code>name</code>. Only without <code>name</code></td></tr>
+<tr><td><code>densities</code></td><td>a list of numbers</td><td>–</td><td>L⁻²</td><td>the densities between the pieces. Only with <code>kind</code> = <code>"piecewise"</code>. Only without <code>name</code></td></tr>
+<tr><td><code>gamma_th</code></td><td>a number &gt; 1 and &lt; 3</td><td><code>1.75</code></td><td></td><td>Γ of the thermal part. Only with <code>kind</code> = <code>"piecewise"</code></td></tr>
+<tr><td><code>table</code></td><td>a file’s path</td><td>required</td><td></td><td>a stellarcollapse.org table (HDF5). Only with <code>kind</code> = <code>"tabulated"</code></td></tr>
+<tr><td><code>cold_temperature_mev</code></td><td>a number &gt; 0</td><td><code>0.01</code></td><td>MeV</td><td>the stars’ temperature. Only with <code>kind</code> = <code>"tabulated"</code></td></tr>
+<tr><td><code>atm_temperature_mev</code></td><td>a number &gt; 0</td><td><code>0.01</code></td><td>MeV</td><td>the atmosphere’s temperature. Only with <code>kind</code> = <code>"tabulated"</code></td></tr>
+<tr><td><code>atm_ye</code></td><td>a number</td><td>β-equilibrium at its density</td><td></td><td>the atmosphere’s electron fraction. Only with <code>kind</code> = <code>"tabulated"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="fluidatmosphere"><a class="header" href="#fluidatmosphere"><code>[fluid.atmosphere]</code></a></h3>
+<p>How the atmosphere is held.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>rho_atm</code></td><td>a number &gt; 0</td><td>required</td><td>L⁻²</td><td>the atmosphere’s density, of every star</td></tr>
+<tr><td><code>threshold</code></td><td>a number ≥ 1</td><td><code>100.0</code></td><td></td><td>a cell with D at or below this × rho_atm is reset</td></tr>
+<tr><td><code>reset_below</code></td><td>a number &gt; 0</td><td>1e4 rho_atm</td><td>L⁻²</td><td>failed recoveries below this density become atmosphere</td></tr>
+<tr><td><code>cold_below</code></td><td>a number &gt; 0</td><td>1e6 rho_atm</td><td>L⁻²</td><td>failed recoveries below this density take the cold recovery</td></tr>
+<tr><td><code>pressure_floor</code></td><td>a number &gt; 0</td><td><code>1e-16</code></td><td>L⁻²</td><td>the lowest pressure of the recovery</td></tr>
+<tr><td><code>profile</code></td><td>a table</td><td>–</td><td></td><td>a floor that falls off as (r0/r)^power beyond r0</td></tr>
+<tr><td><code>failed_recovery</code></td><td>“keep_density” or “atmosphere”</td><td>“atmosphere” with a magnetic field, else “keep_density”</td><td></td><td>what a failed recovery below reset_below keeps</td></tr>
+<tr><td><code>rho_floor</code></td><td>a number &gt; 0, or “table”</td><td>–</td><td>L⁻²</td><td>the profile never falls below this density, or the table’s lowest. Only with <code>[fluid.atmosphere] profile</code></td></tr>
+<tr><td><code>temperature_power</code></td><td>a number &gt; 0</td><td>–</td><td></td><td>with a table: the atmosphere’s temperature falls as (r0/r)^this beyond r0. Only with <code>[fluid.atmosphere] profile</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="fluidatmosphereprofile"><a class="header" href="#fluidatmosphereprofile"><code>[fluid.atmosphere.profile]</code></a></h3>
+<p>A floor that falls off as (r0/r)^power beyond r0.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>r0</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>where the fall begins</td></tr>
+<tr><td><code>power</code></td><td>a number ≥ 0</td><td>required</td><td></td><td>its power</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="fluidmagnetic"><a class="header" href="#fluidmagnetic"><code>[fluid.magnetic]</code></a></h3>
+<p>The magnetic field (ideal GRMHD); without this table there is none.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>a_b</code></td><td>a number</td><td>–</td><td></td><td>the initial field by its amplitude A_b</td></tr>
+<tr><td><code>b_max</code></td><td>a number ≥ 0</td><td>–</td><td>1/L</td><td>… or by its largest |B|</td></tr>
+<tr><td><code>e_mag</code></td><td>a number ≥ 0</td><td>–</td><td>L</td><td>… or by its energy</td></tr>
+<tr><td><code>p_cut</code></td><td>a number ≥ 0 and &lt; 1</td><td><code>0.04</code></td><td></td><td>P_cut of the initial field / the star’s central pressure. Only with <code>a_b</code> or <code>b_max</code> or <code>e_mag</code></td></tr>
+<tr><td><code>n_s</code></td><td>a number ≥ 1</td><td><code>2.0</code></td><td></td><td>the exponent of A_φ ∝ max(P − P_cut, 0)^n_s. Only with <code>a_b</code> or <code>b_max</code> or <code>e_mag</code></td></tr>
+<tr><td><code>xi</code></td><td>a number ≥ 0</td><td>1.5 / the coarsest time step</td><td>1/L</td><td>damping of the generalised Lorenz gauge</td></tr>
+<tr><td><code>w_max</code></td><td>a number &gt; 1, or 0</td><td><code>10.0</code></td><td></td><td>cap of the Lorentz factor after the recovery (0: none)</td></tr>
+<tr><td><code>p_limits</code></td><td>true or false</td><td><code>true</code></td><td></td><td>the limits of the pressure after the recovery</td></tr>
+<tr><td><code>outer_boundary</code></td><td>“extrapolate”, “gradient” or “fixed”</td><td><code>"extrapolate"</code></td><td></td><td>the vector potential in the outermost ghost cells</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="complex_scalar"><a class="header" href="#complex_scalar"><code>[complex_scalar]</code></a></h3>
+<p>The equation of the complex scalar field.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>potential</code></td><td>“mini”, “self_interacting” or “solitonic”</td><td><code>"mini"</code></td><td></td><td>V(|φ|²): |φ|², with ½λ|φ|⁴ added, or |φ|²(1 − 2|φ|²/σ₀²)²</td></tr>
+<tr><td><code>lambda</code></td><td>a number</td><td>required</td><td></td><td>λ of the self-interacting potential. Only with <code>potential</code> = <code>"self_interacting"</code></td></tr>
+<tr><td><code>sigma0</code></td><td>a number &gt; 0</td><td>required</td><td></td><td>σ₀ of the solitonic potential. Only with <code>potential</code> = <code>"solitonic"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe"><a class="header" href="#observe"><code>[[observe]]</code></a></h3>
+<p>The observers ([[observe]]).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>a string</td><td>required</td><td></td><td>what is measured</td></tr>
+<tr><td><code>name</code></td><td>a string</td><td>the kind</td><td></td><td>the name of its series in the output; needed with two observers of one kind</td></tr>
+<tr><td><code>every</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the time between two outputs</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--constraints"><a class="header" href="#observe-with-kind--constraints"><code>[[observe]]</code> with <code>kind = "constraints"</code></a></h3>
+<p>Hamiltonian and momentum constraints (RMS).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>level</code></td><td>a whole number ≥ 0</td><td>the finest</td><td></td><td>the level that is read (1: the coarsest). Only with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+<tr><td><code>r_in</code></td><td>a number</td><td><code>0.0</code></td><td>L</td><td>inner radius of the shell. Only with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+<tr><td><code>r_out</code></td><td>a number, or inf</td><td>0.8 × the level’s half-width</td><td>L</td><td>its outer radius. Only with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--adm"><a class="header" href="#observe-with-kind--adm"><code>[[observe]]</code> with <code>kind = "adm"</code></a></h3>
+<p>ADM mass and angular momentum.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>radius</code></td><td>a number</td><td>0.8 × the coarsest half-width, at most 4 cells from its face</td><td>L</td><td>radius of the sphere</td></tr>
+<tr><td><code>n_theta</code></td><td>a whole number ≥ 0</td><td>48</td><td></td><td>rings of the sphere, 2 n_theta points on each</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--horizon"><a class="header" href="#observe-with-kind--horizon"><code>[[observe]]</code> with <code>kind = "horizon"</code></a></h3>
+<p>Apparent horizons.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>level</code></td><td>a whole number ≥ 0</td><td>the finest</td><td></td><td>the level that is read (1: the coarsest)</td></tr>
+<tr><td><code>body</code></td><td>a whole number ≥ 0, or “common”</td><td>about the centre</td><td></td><td>the black hole about which it is searched, as it moves, counted from 1; or “common”, the surface round all of them. Required with two or more punctures</td></tr>
+<tr><td><code>r0</code></td><td>a number</td><td>required</td><td>L</td><td>the first search starts at 1.3 × this radius</td></tr>
+<tr><td><code>l_max</code></td><td>a whole number ≥ 0</td><td>6; in runs of a fluid 4</td><td></td><td>the highest l of the surface</td></tr>
+<tr><td><code>max_separation</code></td><td>a number, or inf</td><td>3 × their total mass</td><td>L</td><td>a common horizon is searched once the holes are closer than this. Only with <code>body</code> = <code>"common"</code></td></tr>
+<tr><td><code>retry_shrink</code></td><td>a number</td><td>–</td><td></td><td>a failed search for it is repeated once the separation has fallen by this factor. Only with <code>body</code> = <code>"common"</code></td></tr>
+<tr><td><code>centre</code></td><td>three numbers [x, y, z]</td><td>[grid] centre</td><td>L</td><td>where the first search is centred. Only for a fluid on refined levels</td></tr>
+<tr><td><code>fast_below_lapse</code></td><td>a number</td><td><code>0.3</code></td><td></td><td>with the lapse at the centre below this the searches come every fast_every (0: off). Only for a fluid on refined levels</td></tr>
+<tr><td><code>fast_every</code></td><td>a number</td><td>every / 4</td><td>L</td><td>… at least one coarse step. Only for a fluid on refined levels</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--track"><a class="header" href="#observe-with-kind--track"><code>[[observe]]</code> with <code>kind = "track"</code></a></h3>
+<p>Punctures’ or stars’ positions.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--psi4"><a class="header" href="#observe-with-kind--psi4"><code>[[observe]]</code> with <code>kind = "psi4"</code></a></h3>
+<p>Ψ₄ and the radiated energy.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>radius</code></td><td>a number</td><td>0.8 × the coarsest half-width, at most 6 cells from its face</td><td>L</td><td>radius of the sphere</td></tr>
+<tr><td><code>n_theta</code></td><td>a whole number ≥ 0</td><td>48</td><td></td><td>rings of the sphere, 2 n_theta points on each</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--waves"><a class="header" href="#observe-with-kind--waves"><code>[[observe]]</code> with <code>kind = "waves"</code></a></h3>
+<p>Ψ₄ modes at extraction radii.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>radii</code></td><td>a list of numbers</td><td>one, as psi4’s radius</td><td>L</td><td>radii of the spheres</td></tr>
+<tr><td><code>l_max</code></td><td>a whole number ≥ 0</td><td><code>4</code></td><td></td><td>the highest l of the modes</td></tr>
+<tr><td><code>n_theta</code></td><td>a whole number ≥ 0</td><td>48, or 2 l_max + 4 if that is more</td><td></td><td>rings of the sphere, 2 n_theta points on each</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--fluid"><a class="header" href="#observe-with-kind--fluid"><code>[[observe]]</code> with <code>kind = "fluid"</code></a></h3>
+<p>The fluid’s central and total values.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--fields"><a class="header" href="#observe-with-kind--fields"><code>[[observe]]</code> with <code>kind = "fields"</code></a></h3>
+<p>3D output (XDMF + HDF5).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>fields</code></td><td>a list of strings</td><td>alpha, chi, K, H, and with a fluid rho; phi and alpha in scalar–Gauss–Bonnet runs</td><td></td><td>the fields written</td></tr>
+<tr><td><code>levels</code></td><td>“all” or a list of whole numbers</td><td><code>"all"</code></td><td></td><td>the levels written</td></tr>
+<tr><td><code>stride</code></td><td>a whole number ≥ 1</td><td><code>1</code></td><td></td><td>every so many points</td></tr>
+<tr><td><code>precision</code></td><td>“double” or “single”</td><td><code>"double"</code></td><td></td><td>of the numbers in the file</td></tr>
+<tr><td><code>plane</code></td><td>“xy”, “xz” or “yz”</td><td>the volume</td><td></td><td>only the points on this plane</td></tr>
+<tr><td><code>plane_at</code></td><td>a number</td><td>the grid’s centre</td><td>L</td><td>where the plane crosses the third axis. Only with <code>plane</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--tracers"><a class="header" href="#observe-with-kind--tracers"><code>[[observe]]</code> with <code>kind = "tracers"</code></a></h3>
+<p>Tracer particles.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>count</code></td><td>a whole number ≥ 1</td><td>–</td><td></td><td>how many tracers, placed by rest mass</td></tr>
+<tr><td><code>points</code></td><td>three whole numbers [nx, ny, nz]</td><td>–</td><td></td><td>… or on a lattice: its points along each axis</td></tr>
+<tr><td><code>positions</code></td><td>a list of [x, y, z]</td><td>–</td><td>L</td><td>… or where you say</td></tr>
+<tr><td><code>rho_min</code></td><td>a number</td><td>100 rho_atm by rest mass, none on a lattice</td><td>L⁻²</td><td>only where the density is above this. Only with <code>count</code> or <code>points</code></td></tr>
+<tr><td><code>box_min</code></td><td>three numbers [x, y, z]</td><td>–</td><td>L</td><td>a corner of the lattice. Required with <code>points</code>. Only with <code>points</code></td></tr>
+<tr><td><code>box_max</code></td><td>three numbers [x, y, z]</td><td>–</td><td>L</td><td>the opposite corner. Required with <code>points</code>. Only with <code>points</code></td></tr>
+<tr><td><code>integrate_every_steps</code></td><td>a whole number ≥ 1</td><td><code>1</code></td><td></td><td>steps of level 1 between two moves of the tracers</td></tr>
+<tr><td><code>unbound</code></td><td>“bernoulli” or “geodesic”</td><td><code>"bernoulli"</code></td><td></td><td>when a tracer counts as unbound: −h u_t &gt; 1 or −u_t &gt; 1</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--magnetic"><a class="header" href="#observe-with-kind--magnetic"><code>[[observe]]</code> with <code>kind = "magnetic"</code></a></h3>
+<p>The magnetic field: E_mag, div B, max |B| ([fluid.magnetic]).</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--noether"><a class="header" href="#observe-with-kind--noether"><code>[[observe]]</code> with <code>kind = "noether"</code></a></h3>
+<p>The Noether charge of the complex scalar field (N, max |φ|) or the Proca field (Q, max |Φ|).</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--neutrinos"><a class="header" href="#observe-with-kind--neutrinos"><code>[[observe]]</code> with <code>kind = "neutrinos"</code></a></h3>
+<p>The neutrino luminosities, number rates and mean energies.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>radii</code></td><td>a list of numbers</td><td>0.8 × the coarsest half-width</td><td>L</td><td>radii of the spheres, inside the coarsest level. Only with <code>[neutrinos] scheme</code> = <code>"m1"</code></td></tr>
+<tr><td><code>n_theta</code></td><td>a whole number ≥ 0</td><td><code>16</code></td><td></td><td>rings of a sphere, 2 n_theta points on each. Only with <code>[neutrinos] scheme</code> = <code>"m1"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--flrw"><a class="header" href="#observe-with-kind--flrw"><code>[[observe]]</code> with <code>kind = "flrw"</code></a></h3>
+<p>The proper-volume scale factor, Hubble rate, lapse and density against the FLRW reference.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--gw_spectrum"><a class="header" href="#observe-with-kind--gw_spectrum"><code>[[observe]]</code> with <code>kind = "gw_spectrum"</code></a></h3>
+<p>Ω_GW(k): the metric estimator, and the Ã_ij variant in its series ending in _at.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--cce_worldtube"><a class="header" href="#observe-with-kind--cce_worldtube"><code>[[observe]]</code> with <code>kind = "cce_worldtube"</code></a></h3>
+<p>The metric on a worldtube for Cauchy-characteristic extraction (roemer cce).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>radius</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the worldtube’s radius</td></tr>
+<tr><td><code>l_max</code></td><td>a whole number from 4 to 48</td><td><code>16</code></td><td></td><td>angular resolution of the record</td></tr>
+<tr><td><code>n_theta</code></td><td>a whole number from 0 to 512</td><td>48, or 2 (l_max + 1) if that is more</td><td></td><td>rings of the sphere the record is read from, 2 n_theta points on each; at least l_max + 1</td></tr>
+<tr><td><code>centre</code></td><td>three numbers [x, y, z]</td><td>[grid] centre</td><td>L</td><td>the sphere’s centre</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="neutrinos"><a class="header" href="#neutrinos"><code>[neutrinos]</code></a></h3>
+<p>Neutrinos: leakage or M1 transport (a tabulated equation of state).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>scheme</code></td><td>“leakage” or “m1”</td><td>required</td><td></td><td>leakage, or the two-moment transport (M1)</td></tr>
+<tr><td><code>processes</code></td><td>a list of “beta”, “pair”, “plasmon” or “bremsstrahlung”</td><td>all four</td><td></td><td>the reactions counted. Only with <code>scheme</code> = <code>"leakage"</code> or <code>"m1"</code></td></tr>
+<tr><td><code>nucleon_blocking</code></td><td>“one” or “both”</td><td><code>"one"</code></td><td></td><td>the beta processes are slowed by the final states of one nucleon, or of both, as Ruffert et al. 1996 have it (A13, A14). Only with <code>scheme</code> = <code>"leakage"</code> or <code>"m1"</code></td></tr>
+<tr><td><code>sweeps</code></td><td>a whole number ≥ 1</td><td><code>1</code></td><td></td><td>optical-depth sweeps per box step. Only with <code>scheme</code> = <code>"leakage"</code></td></tr>
+<tr><td><code>initial_sweeps</code></td><td>a whole number ≥ 0</td><td><code>2048</code></td><td></td><td>at most this many sweeps at the start. Only with <code>scheme</code> = <code>"leakage"</code></td></tr>
+<tr><td><code>initial_tolerance</code></td><td>a number &gt; 0</td><td><code>1e-8</code></td><td></td><td>the sweeps at the start end when the relative change is below this. Only with <code>scheme</code> = <code>"leakage"</code></td></tr>
+<tr><td><code>diffusion_factor</code></td><td>a number &gt; 0</td><td><code>6.0</code></td><td></td><td>D in t_diff = D τ²/(c κ). Only with <code>scheme</code> = <code>"leakage"</code></td></tr>
+<tr><td><code>closure</code></td><td>“minerbo” or “eddington”</td><td><code>"minerbo"</code></td><td></td><td>the closure of the moments (“eddington”: χ = 1/3). Only with <code>scheme</code> = <code>"m1"</code></td></tr>
+<tr><td><code>opacity_correction</code></td><td>true or false</td><td><code>true</code></td><td></td><td>κ times (mean energy / equilibrium mean energy)². Only with <code>scheme</code> = <code>"m1"</code></td></tr>
+<tr><td><code>correction_max</code></td><td>a number ≥ 1</td><td><code>100.0</code></td><td></td><td>… within [1/this, this]. Only with <code>scheme</code> = <code>"m1"</code>. Only with <code>[neutrinos] opacity_correction</code> = <code>true</code></td></tr>
+<tr><td><code>tolerance</code></td><td>a number &gt; 0 and &lt; 0.01</td><td><code>1e-10</code></td><td></td><td>Newton’s method for the implicit sources: its relative tolerance. Only with <code>scheme</code> = <code>"m1"</code></td></tr>
+<tr><td><code>iterations</code></td><td>a whole number ≥ 1</td><td><code>30</code></td><td></td><td>… and at most this many iterations, then χ = 1/3. Only with <code>scheme</code> = <code>"m1"</code></td></tr>
+<tr><td><code>initial</code></td><td>“zero” or “equilibrium”</td><td><code>"zero"</code></td><td></td><td>the radiation at the start (“equilibrium”: trapped, with the matter). Only with <code>scheme</code> = <code>"m1"</code></td></tr>
+<tr><td><code>weak_equilibrium</code></td><td>true or false</td><td><code>true</code></td><td></td><td>where equilibration is faster than the step, the blackbody at the weak equilibrium of matter and trapped neutrinos (Radice et al. 2022). Only with <code>scheme</code> = <code>"m1"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="the-generalized-harmonic-formulation"><a class="header" href="#the-generalized-harmonic-formulation">The generalized harmonic formulation</a></h2>
+<p>With <code>system = "vacuum"</code> and <code>[evolution] formulation = "gh"</code>.</p>
+<h3 id="grid-1"><a class="header" href="#grid-1"><code>[grid]</code></a></h3>
+<p>The boxes.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>spacing</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>spacing of the coarsest level</td></tr>
+<tr><td><code>points</code></td><td>a whole number from 11 to 100000</td><td>required</td><td></td><td>points per side of every box; 4k + 1 with refined levels</td></tr>
+<tr><td><code>levels</code></td><td>a whole number from 1 to 60</td><td><code>1</code></td><td></td><td>nested boxes, the spacing halved from each to the next</td></tr>
+<tr><td><code>centre</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>L</td><td>centre of the boxes</td></tr>
+<tr><td><code>follow</code></td><td>a table</td><td>–</td><td></td><td>the refined boxes follow the black hole. Only with <code>[grid] levels</code> above 1; with <code>[initial_data] kind</code> = <code>"kerr_schild"</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gridfollow-1"><a class="header" href="#gridfollow-1"><code>[grid.follow]</code></a></h3>
+<p>The refined boxes follow the black hole.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>body</code></td><td>a whole number from 1 to 1</td><td>required</td><td></td><td>the black hole, counted from 1</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-1"><a class="header" href="#initial_data-1"><code>[initial_data]</code></a></h3>
+<p>The initial data (kind and its keys).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>a string</td><td>required</td><td></td><td>what the run starts from</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--flat-1"><a class="header" href="#initial_data-with-kind--flat-1"><code>[initial_data]</code> with <code>kind = "flat"</code></a></h3>
+<p>Flat space.</p>
+<p>No keys of its own.</p>
+<h3 id="initial_data-with-kind--kerr_schild"><a class="header" href="#initial_data-with-kind--kerr_schild"><code>[initial_data]</code> with <code>kind = "kerr_schild"</code></a></h3>
+<p>A black hole in Kerr–Schild coordinates.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>mass</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the mass</td></tr>
+<tr><td><code>kerr_a</code></td><td>a number</td><td><code>0.0</code></td><td>L</td><td>the spin’s length a = J/M, along z; below the mass</td></tr>
+<tr><td><code>position</code></td><td>three numbers [x, y, z]</td><td>required</td><td>L</td><td>its place at the start</td></tr>
+<tr><td><code>velocity</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>c</td><td>its velocity, below light’s</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--gauge_wave"><a class="header" href="#initial_data-with-kind--gauge_wave"><code>[initial_data]</code> with <code>kind = "gauge_wave"</code></a></h3>
+<p>The gauge wave, a test.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>amplitude</code></td><td>a number &gt; -1 and &lt; 1</td><td>required</td><td></td><td>the wave’s amplitude</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--linear_wave"><a class="header" href="#initial_data-with-kind--linear_wave"><code>[initial_data]</code> with <code>kind = "linear_wave"</code></a></h3>
+<p>A linear wave, a test.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>amplitude</code></td><td>a number &gt; -1 and &lt; 1</td><td>required</td><td></td><td>the wave’s amplitude</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="boundary-1"><a class="header" href="#boundary-1"><code>[boundary]</code></a></h3>
+<p>The outer edge.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“sommerfeld” or “fixed”</td><td><code>"fixed"</code> for a black hole at rest, else <code>"sommerfeld"</code></td><td></td><td>the outer edge: outgoing waves, or its first values kept</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gauge-1"><a class="header" href="#gauge-1"><code>[gauge]</code></a></h3>
+<p>The gauge source.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>source</code></td><td>“initial” or “harmonic”</td><td><code>"initial"</code></td><td></td><td>H_a: that of the data, kept, or zero</td></tr>
+<tr><td><code>mu_l</code></td><td>a number</td><td><code>0.0</code></td><td>1/L</td><td>μ_L of the damped-wave gauge (Lindblom &amp; Szilágyi 2009)</td></tr>
+<tr><td><code>mu_s</code></td><td>a number</td><td><code>0.0</code></td><td>1/L</td><td>μ_S of the damped-wave gauge</td></tr>
+<tr><td><code>exponent</code></td><td>a number</td><td><code>0.5</code></td><td></td><td>the power of det γ in μ_L’s term. Only with <code>[gauge] mu_l</code> other than 0</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="evolution-1"><a class="header" href="#evolution-1"><code>[evolution]</code></a></h3>
+<p>Time, Courant factor, dissipation and the constraint damping.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>formulation</code></td><td>“gh”</td><td>required</td><td></td><td>the form of Einstein’s equations</td></tr>
+<tr><td><code>t_end</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the run ends here</td></tr>
+<tr><td><code>courant</code></td><td>a number &gt; 0 and ≤ 0.75</td><td><code>0.25</code></td><td></td><td>time step / spacing, both of the coarsest level</td></tr>
+<tr><td><code>dissipation</code></td><td>a number ≥ 0</td><td><code>0.1</code></td><td></td><td>the Kreiss–Oliger factor of the dissipation</td></tr>
+<tr><td><code>shift_term</code></td><td>true or false</td><td>true with [[excision]] scheme = “copy”, else false</td><td></td><td>a term against the growth of the shortest waves inside the horizon</td></tr>
+<tr><td><code>damping</code></td><td>a table</td><td>–</td><td></td><td>the damping of the constraints</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="evolutiondamping-1"><a class="header" href="#evolutiondamping-1"><code>[evolution.damping]</code></a></h3>
+<p>The damping of the constraints.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>gamma0</code></td><td>a number ≥ 0</td><td>1/mass of the black hole</td><td>1/L</td><td>the constraint damping γ₀, about 1/M. Required without <code>[initial_data] kind</code> = <code>"kerr_schild"</code>. With <code>defaults</code> before 0.17: <code>0.0</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="excision"><a class="header" href="#excision"><code>[[excision]]</code></a></h3>
+<p>The sphere cut out inside the horizon; needed by a black hole.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>body</code></td><td>a whole number from 1 to 1</td><td>required</td><td></td><td>the black hole, counted from 1</td></tr>
+<tr><td><code>radius</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>radius of the excised sphere about the black hole</td></tr>
+<tr><td><code>from_horizon</code></td><td>true or false</td><td><code>false</code></td><td></td><td>each horizon found sets the radius, to buffer × its mean radius, and the centre. Only with an <code>[[observe]]</code> of kind = <code>"horizon"</code></td></tr>
+<tr><td><code>buffer</code></td><td>a number &gt; 0 and &lt; 1</td><td><code>0.75</code></td><td></td><td>the excised radius / the horizon’s mean radius. Only with <code>from_horizon</code> = <code>true</code></td></tr>
+<tr><td><code>scheme</code></td><td>“copy” or “one_sided”</td><td><code>"copy"</code></td><td></td><td>copied time derivatives (Alcubierre &amp; Brügmann 2001), or one-sided differences</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="device-1"><a class="header" href="#device-1"><code>[device]</code></a></h3>
+<p>Where the run is computed (on one card).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“cpu” or “gpu”</td><td><code>"cpu"</code></td><td></td><td>where the run is computed</td></tr>
+<tr><td><code>gpus</code></td><td>a whole number, “all” or a list of whole numbers</td><td><code>1</code></td><td></td><td>how many cards, “all” of them, or a list of their numbers. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>block_points</code></td><td>a whole number ≥ 8</td><td>chosen for the cards</td><td></td><td>about how many points per side a block of a box has on several cards. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes and Maxwell fields: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>machine</code></td><td>a table</td><td>–</td><td></td><td>numbers of the cards and connections given in place of measured ones. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>machine_file</code></td><td>a file’s path</td><td>–</td><td></td><td>… or a file with those tables. Only with <code>[device] kind</code> = <code>"gpu"</code>; without <code>[device] machine</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p><code>[device.machine]</code>: as above.</p>
+<h3 id="checkpoint-1"><a class="header" href="#checkpoint-1"><code>[checkpoint]</code></a></h3>
+<p>How often the state is saved, and what a completed run keeps.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>)</td></tr>
+<tr><td><code>minutes</code></td><td>a number &gt; 0</td><td><code>15.0</code></td><td>min</td><td>the time between two checkpoints</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-1"><a class="header" href="#observe-1"><code>[[observe]]</code></a></h3>
+<p>The observers ([[observe]]).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>a string</td><td>required</td><td></td><td>what is measured</td></tr>
+<tr><td><code>name</code></td><td>a string</td><td>the kind</td><td></td><td>the name of its series in the output; needed with two observers of one kind</td></tr>
+<tr><td><code>every</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the time between two outputs</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--constraints-1"><a class="header" href="#observe-with-kind--constraints-1"><code>[[observe]]</code> with <code>kind = "constraints"</code></a></h3>
+<p>The constraints outside the horizon.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--horizon-1"><a class="header" href="#observe-with-kind--horizon-1"><code>[[observe]]</code> with <code>kind = "horizon"</code></a></h3>
+<p>The apparent horizon, on the finest box.</p>
+<p>No keys of its own.</p>
+<h2 id="scalargaussbonnet-gravity"><a class="header" href="#scalargaussbonnet-gravity">Scalar–Gauss–Bonnet gravity</a></h2>
+<p>With <code>system = "scalar_gauss_bonnet"</code>.</p>
+<h3 id="grid-2"><a class="header" href="#grid-2"><code>[grid]</code></a></h3>
+<p>The boxes, about the origin.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>spacing</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>spacing of the coarsest level</td></tr>
+<tr><td><code>points</code></td><td>a whole number from 13 to 100000 of the form 4k + 1</td><td>required</td><td></td><td>points per side of every box; 4k + 1 with refined levels</td></tr>
+<tr><td><code>levels</code></td><td>a whole number from 1 to 60</td><td><code>1</code></td><td></td><td>nested boxes, the spacing halved from each to the next</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-2"><a class="header" href="#initial_data-2"><code>[initial_data]</code></a></h3>
+<p>The initial data (kind and its keys).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>a string</td><td>required</td><td></td><td>what the run starts from</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="initial_data-with-kind--kerr_schild-1"><a class="header" href="#initial_data-with-kind--kerr_schild-1"><code>[initial_data]</code> with <code>kind = "kerr_schild"</code></a></h3>
+<p>A black hole at rest at the origin, without a scalar.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>mass</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the mass</td></tr>
+<tr><td><code>kerr_a</code></td><td>a number</td><td><code>0.0</code></td><td>L</td><td>the spin’s length a = J/M, along z; below the mass</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="scalar_gauss_bonnet"><a class="header" href="#scalar_gauss_bonnet"><code>[scalar_gauss_bonnet]</code></a></h3>
+<p>The theory: the scalar’s coupling, and where it is switched off.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>lambda</code></td><td>a number</td><td>required</td><td>L²</td><td>λ of the coupling β(φ) = λφ</td></tr>
+<tr><td><code>switch_off</code></td><td>a list of numbers</td><td>required</td><td>L</td><td>the coupling falls to 0 between these two radii, both inside the horizon</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="boundary-2"><a class="header" href="#boundary-2"><code>[boundary]</code></a></h3>
+<p>The outer edge.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“sommerfeld”</td><td><code>"sommerfeld"</code></td><td></td><td>the outer edge: outgoing waves</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="gauge-2"><a class="header" href="#gauge-2"><code>[gauge]</code></a></h3>
+<p>The modified harmonic gauge.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>a_tilde</code></td><td>a number ≥ 0</td><td><code>0.2</code></td><td></td><td>Ã of the auxiliary metrics of the modified gauge</td></tr>
+<tr><td><code>a_hat</code></td><td>a number ≥ 0</td><td><code>0.4</code></td><td></td><td>Â of the auxiliary metrics</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="evolution-2"><a class="header" href="#evolution-2"><code>[evolution]</code></a></h3>
+<p>Time, Courant factor, dissipation and the constraint damping.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>t_end</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the run ends here</td></tr>
+<tr><td><code>courant</code></td><td>a number &gt; 0 and ≤ 0.75</td><td><code>0.25</code></td><td></td><td>time step / spacing, both of the coarsest level</td></tr>
+<tr><td><code>dissipation</code></td><td>a number ≥ 0</td><td><code>0.5</code></td><td></td><td>the Kreiss–Oliger factor of the dissipation</td></tr>
+<tr><td><code>shift_term</code></td><td>true or false</td><td><code>true</code></td><td></td><td>a term against the growth of the shortest waves inside the horizon</td></tr>
+<tr><td><code>damping</code></td><td>a table</td><td>–</td><td></td><td>the damping of the constraints</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="evolutiondamping-2"><a class="header" href="#evolutiondamping-2"><code>[evolution.damping]</code></a></h3>
+<p>The damping of the constraints.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kappa</code></td><td>a number ≥ 0</td><td>1 / mass</td><td>1/L</td><td>the constraint damping</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="excision-1"><a class="header" href="#excision-1"><code>[[excision]]</code></a></h3>
+<p>The sphere cut out inside the horizon.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>body</code></td><td>a whole number from 1 to 1</td><td>required</td><td></td><td>the black hole, counted from 1</td></tr>
+<tr><td><code>radius</code></td><td>a number</td><td>required</td><td>L</td><td>radius of the excised sphere, between the ring singularity and the horizon</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="device-2"><a class="header" href="#device-2"><code>[device]</code></a></h3>
+<p>Where the run is computed (on one card).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>“cpu” or “gpu”</td><td><code>"cpu"</code></td><td></td><td>where the run is computed</td></tr>
+<tr><td><code>gpus</code></td><td>a whole number, “all” or a list of whole numbers</td><td><code>1</code></td><td></td><td>how many cards, “all” of them, or a list of their numbers. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>block_points</code></td><td>a whole number ≥ 8</td><td>chosen for the cards</td><td></td><td>about how many points per side a block of a box has on several cards. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes and Maxwell fields: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>machine</code></td><td>a table</td><td>–</td><td></td><td>numbers of the cards and connections given in place of measured ones. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>machine_file</code></td><td>a file’s path</td><td>–</td><td></td><td>… or a file with those tables. Only with <code>[device] kind</code> = <code>"gpu"</code>; without <code>[device] machine</code></td></tr>
+</tbody>
+</table></div>
+</div>
+<p><code>[device.machine]</code>: as above.</p>
+<h3 id="checkpoint-2"><a class="header" href="#checkpoint-2"><code>[checkpoint]</code></a></h3>
+<p>How often the state is saved, and what a completed run keeps.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>)</td></tr>
+<tr><td><code>minutes</code></td><td>a number &gt; 0</td><td><code>15.0</code></td><td>min</td><td>the time between two checkpoints</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-2"><a class="header" href="#observe-2"><code>[[observe]]</code></a></h3>
+<p>The observers ([[observe]]).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>kind</code></td><td>a string</td><td>required</td><td></td><td>what is measured</td></tr>
+<tr><td><code>name</code></td><td>a string</td><td>the kind</td><td></td><td>the name of its series in the output; needed with two observers of one kind</td></tr>
+<tr><td><code>every</code></td><td>a number &gt; 0</td><td>required</td><td>L</td><td>the time between two outputs</td></tr>
+</tbody>
+</table></div>
+</div>
+<h3 id="observe-with-kind--horizon-2"><a class="header" href="#observe-with-kind--horizon-2"><code>[[observe]]</code> with <code>kind = "horizon"</code></a></h3>
+<p>The scalar on the horizon, its area, masses and angular momentum.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--constraints-2"><a class="header" href="#observe-with-kind--constraints-2"><code>[[observe]]</code> with <code>kind = "constraints"</code></a></h3>
+<p>The constraint C_a on the finest box outside the horizon.</p>
+<p>No keys of its own.</p>
+<h3 id="observe-with-kind--fields-1"><a class="header" href="#observe-with-kind--fields-1"><code>[[observe]]</code> with <code>kind = "fields"</code></a></h3>
+<p>3D output (XDMF + HDF5).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>fields</code></td><td>a list of strings</td><td>alpha, chi, K, H, and with a fluid rho; phi and alpha in scalar–Gauss–Bonnet runs</td><td></td><td>the fields written</td></tr>
+<tr><td><code>levels</code></td><td>“all” or a list of whole numbers</td><td><code>"all"</code></td><td></td><td>the levels written</td></tr>
+<tr><td><code>stride</code></td><td>a whole number ≥ 1</td><td><code>1</code></td><td></td><td>every so many points</td></tr>
+<tr><td><code>precision</code></td><td>“double” or “single”</td><td><code>"double"</code></td><td></td><td>of the numbers in the file</td></tr>
+<tr><td><code>plane</code></td><td>“xy”, “xz” or “yz”</td><td>the volume</td><td></td><td>only the points on this plane</td></tr>
+<tr><td><code>plane_at</code></td><td>a number</td><td>the grid’s centre</td><td>L</td><td>where the plane crosses the third axis. Only with <code>plane</code></td></tr>
+</tbody>
+</table></div>
+</div>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="run-files.html"><small>&larr; Previous</small>Run-file reference</a>
+	<a class="next" href="outputs.html"><small>Next &rarr;</small>Output reference</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h4>Numerical Solution</h4>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h4>Software</h4>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>Contact &amp; legal</h4>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

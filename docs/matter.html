@@ -3,11 +3,11 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Your own matter — numerical-relativity user guide — Numerical Solution</title>
+	<title>Your own matter — Roemer user guide — Numerical Solution</title>
 	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
 	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
 	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
-	<meta name="description" content="numerical-relativity user guide: Your own matter.">
+	<meta name="description" content="Roemer user guide: Your own matter.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
@@ -32,91 +32,116 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.16.1, chapter 7 of 28</div>
+		<div class="kicker">User guide for 0.17.0, chapter 8 of 29</div>
 		<h1>Your own matter</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#on-the-cpu-the-matter-trait">On the CPU: the Matter trait</a></li><li><a href="#on-the-gpu-gpumatter">On the GPU: GpuMatter</a></li></ol></aside>
+		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html" aria-current="page">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#functions-of-a-point-pointmatter">Functions of a point: PointMatter</a></li><li><a href="#functions-of-your-own-the-matter-trait">Functions of your own: the Matter trait</a></li></ol></aside>
 		<div class="content prose guide">
 <p>If you want to put a kind of matter into spacetime that the software doesn’t have yet, you can write it
 yourself. Gravity sees matter only through its stress-energy in
 the 3+1 split: ρ, S_i, S_ij and S. So a matter model provides that, plus its own evolution equations on the
 curved slice.</p>
-<p>A massless scalar field is built in: <code>numerical_relativity::spacetime::matter::ScalarField</code> (CPU) with
-its CUDA through <code>numerical_relativity_gpu::GpuMatter::cuda_source</code> (GPU, computationally equivalent, identical to the last bit), and so is a complex scalar field with
-a potential, the matter of boson stars (<code>numerical_relativity::fields::complex_scalar</code>, see <a href="boson-stars.html">Boson stars</a>),
-and a complex massive vector field, the matter of Proca stars (<code>numerical_relativity::fields::proca</code>, see
+<p>Built in are Maxwell’s field, a massless scalar field (<code>roemer_core::spacetime::matter::ScalarField</code>), a complex scalar field with
+a potential, the matter of boson stars (<code>roemer_core::fields::complex_scalar</code>, see <a href="boson-stars.html">Boson stars</a>),
+and a complex massive vector field, the matter of Proca stars (<code>roemer_core::fields::proca</code>, see
 <a href="proca-stars.html">Proca stars</a>).
-The rest of this
-chapter shows how to write your own model, first for the processor and then for the graphics card, using
-that scalar field as the running example.</p>
-<h2 id="on-the-cpu-the-matter-trait"><a class="header" href="#on-the-cpu-the-matter-trait">On the CPU: the <code>Matter</code> trait</a></h2>
-<p>On the processor, a matter model is a Rust type that implements <code>Matter</code>. You name it, name its fields, and
-write two functions: its stress-energy at a point, and the right-hand side of its evolution equations.</p>
-<pre><code class="language-rust">use numerical_relativity::spacetime::matter::{Matter, MatterDerivs, MatterPoint, StressEnergy};
+The rest of this chapter shows how to write your own model, with a scalar field with mass as the example. To use it in run files, see
+<a href="extensions.html">extensions</a>.</p>
+<h2 id="functions-of-a-point-pointmatter"><a class="header" href="#functions-of-a-point-pointmatter">Functions of a point: <code>PointMatter</code></a></h2>
+<p>You name the model and its fields, and write two functions: its stress-energy at a point, and the time derivatives of its fields there. You write them
+once. The processor and graphics cards (NVIDIA and AMD) then run the same operations, and give the same results to the last bit.</p>
+<pre><code class="language-rust">use roemer_core::spacetime::matter::{Near, PointMatter, Real, StressEnergy};
 
-struct ScalarField; // fields: φ, Π, Ψ_x, Ψ_y, Ψ_z
+/// ∇²φ = m²φ, with Π = (∂_t φ − β^a ∂_a φ)/α.
+struct Scalar { m: f64 }
 
-impl Matter for ScalarField {
-    fn name(&amp;self) -&gt; &amp;str { "scalar-field" }
-    fn field_names(&amp;self) -&gt; &amp;[&amp;'static str] { &amp;["phi", "pi", "psi_x", "psi_y", "psi_z"] }
+impl PointMatter for Scalar {
+    fn name(&amp;self) -&gt; &amp;str { "massive-scalar" }
+    fn field_names(&amp;self) -&gt; &amp;[&amp;'static str] { &amp;["phi", "pi"] }
+
+    fn stress_energy&lt;T: Real&gt;(&amp;self, at: &amp;Near&lt;T&gt;) -&gt; StressEnergy&lt;T&gt; {
+        let (phi, pi, dphi) = (at.f(0), at.f(1), at.d(0));
+        let half = T::c(0.5);
+        let potential = T::c(self.m * self.m) * phi * phi;
+        let (kinetic, gradient) = (pi * pi, at.dot(&amp;dphi, &amp;dphi));
+        let l = half * (kinetic - gradient - potential);
+        let rho = half * (kinetic + gradient + potential);
+        at.stress_energy(rho, dphi.map(|d| -pi * d), |a, b| dphi[a] * dphi[b] + at.gamma(a, b) * l)
+    }
+
+    fn rates&lt;T: Real&gt;(&amp;self, at: &amp;Near&lt;T&gt;, out: &amp;mut [T]) {
+        let (phi, pi, dphi, dpi) = (at.f(0), at.f(1), at.d(0), at.d(1));
+        out[0] = at.along_shift(&amp;dphi) + at.alpha * pi;
+        out[1] = at.along_shift(&amp;dpi)
+            + at.alpha * (at.k * pi + at.laplacian(0) - T::c(self.m * self.m) * phi)
+            + at.dot(&amp;at.dalpha, &amp;dphi);
+    }
+}
+
+// a grid with this matter
+use roemer_core::spacetime::z4c_grid::{Z4cBoundary, Z4cGrid};
+let grid = Z4cGrid::new_with_matter(17, 0.5, Z4cBoundary::Sommerfeld, std::sync::Arc::new(Scalar { m: 0.5 }));
+</code></pre>
+<p>Everything the model knows of the point comes in <code>at</code>:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>at.f(i)</code>, <code>at.d(i)</code>, <code>at.dd(i, a, b)</code></td><td>field i, its first derivatives ∂_a, its second derivatives ∂_a∂_b</td></tr>
+<tr><td><code>at.alpha</code>, <code>at.beta</code>, <code>at.k</code>, <code>at.gamma(a, b)</code></td><td>lapse α, shift β^a, K, metric γ_ab</td></tr>
+<tr><td><code>at.dalpha</code>, <code>at.dbeta</code>, <code>at.dgamma(c, a, b)</code></td><td>their first derivatives: ∂_a α, ∂_a β^b as <code>[a][b]</code>, ∂_c γ_ab</td></tr>
+<tr><td><code>at.up(a, b)</code>, <code>at.sqrt_det()</code>, <code>at.christoffel(c, a, b)</code></td><td>γ^ab, √γ, Γ^c_ab</td></tr>
+<tr><td><code>at.dot(&amp;v, &amp;w)</code>, <code>at.along_shift(&amp;v)</code>, <code>at.laplacian(i)</code></td><td>γ^ab v_a w_b, β^a v_a, γ^ab D_aD_b of field i</td></tr>
+<tr><td><code>at.stress_energy(rho, s_a, s_ab)</code></td><td>the sources of gravity, with the trace S worked out from S_ab</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>What you do not use costs nothing.</p>
+<p><strong>How it works.</strong> When a grid gets the model, both functions are run once with a number type <code>T</code> that writes down the operations. That list is what runs: on
+the processor for many points at a time, together with the spacetime’s equations, and on a card as part of its kernels. So</p>
+<ul>
+<li>a constant and a parameter of the model enter through <code>T::c</code>;</li>
+<li>what depends on a field’s value is decided with <code>T::choose(mask, a, b)</code>, with a mask from <code>gt</code>, <code>ge</code> or <code>ne</code>. An <code>if</code> on a field does not compile;</li>
+<li>loops over indices, functions of your own and an <code>if</code> on a parameter are as usual;</li>
+<li>the operations are + − × ÷, <code>sqrt</code>, <code>exp</code>, <code>ln</code>, <code>abs</code>, <code>max</code> and <code>choose</code>;</li>
+<li>the functions must do the same whenever they are called: no clock, no random numbers, no files.</li>
+</ul>
+<p>The matter fields are stored after the 22 fields of the spacetime at every point, at most 32 of them. <code>radiative(f)</code> sets a field’s data at the outer boundary: the
+value it tends to and the speed of its waves; by default 0 and the speed of light.</p>
+<p>All boxes of a refinement tree have one model with the same parameters. A box with another is refused when the tree is made.</p>
+<p>On a card there is nothing more to do: <code>GpuZ4c::for_grid</code>, <code>GpuRefinedTree::new</code> and the evolvers of <code>roemer_gpu</code> take the grid or the tree as it is.
+For a model with more than 10 fields (measured with 22, on 65³ and 129³ points) the first step takes about 13 s on an RTX 4090 and 29 s on an RX 9070 XT, as the kernels are compiled then, and every later step takes 9 to 14 % longer on the RTX 4090, and 12 to 13 % less time on the RX 9070 XT, than with functions written by hand for the card.
+A run on two computers evolves vacuum or Maxwell’s field only.</p>
+<h2 id="functions-of-your-own-the-matter-trait"><a class="header" href="#functions-of-your-own-the-matter-trait">Functions of your own: the <code>Matter</code> trait</a></h2>
+<p>What a list of operations at a point cannot say (a table, a loop that ends by the data, the place) can be written as a <code>Matter</code> itself, with functions of <code>f64</code> that may do
+anything. They are called at every point, which takes longer, and they run on the processor only: a card refuses the model by its name before the run begins. Every
+<code>PointMatter</code> is a <code>Matter</code> too.</p>
+<pre><code class="language-rust">use roemer_core::spacetime::matter::{Matter, MatterDerivs, MatterPoint, StressEnergy};
+
+struct Decaying;
+
+impl Matter for Decaying {
+    fn name(&amp;self) -&gt; &amp;str { "decaying" }
+    fn field_names(&amp;self) -&gt; &amp;[&amp;'static str] { &amp;["f"] }
     fn stress_energy(&amp;self, p: &amp;MatterPoint) -&gt; StressEnergy {
         // p.fields (this model's fields), p.gamma (γ_ij), p.alpha, p.beta, p.ktr (K), p.x
-        todo!()
+        StressEnergy { rho: 0.0, s_i: [0.0; 3], s_ij: [0.0; 6], s: 0.0 }
     }
     fn rhs(&amp;self, p: &amp;MatterPoint, d: &amp;MatterDerivs, out: &amp;mut [f64]) {
         // d.dgamma (∂_k γ_ij), d.dalpha, d.dbeta, d.dfields[f][k] = ∂_k of field f
-        todo!()
+        out[0] = -p.fields[0];
     }
 }
 </code></pre>
-<p>Then hand it to the grid:</p>
-<pre><code class="language-rust">let grid = Z4cGrid::new_with_matter(n, h, Z4cBoundary::Sommerfeld, std::sync::Arc::new(ScalarField));
-</code></pre>
-<p>The matter fields are stored after the 22 Z4c fields at every point. Only first
-derivatives are provided, so you’ll need to write second-order equations in first-order form.
-<code>radiative(f)</code> sets a field’s outer-boundary data (asymptotic value and speed; by default
-it falls off to 0 at the speed of light).</p>
-<p>You don’t have to start from a blank page: a complete, tested example is in the repository:
+<p><code>p.x</code> is the point in the coordinates of the run, the same on every box: with <code>[grid] centre</code>, on refinement boxes, and after a box has moved. (A grid’s own <code>point(ix, iy, iz)</code> counts from the middle of its box.)</p>
+<p>Only first derivatives are given here, so second-order equations have to be written in first-order form. A complete, tested example is in the repository:
 <a href="https://github.com/ncnielsen/roemer/blob/main/solver/tests/user_matter_scalar_field.rs"><code>solver/tests/user_matter_scalar_field.rs</code></a>.
-At weak amplitude the scalar field reproduces the exact spherical wave
-φ = [F(t − r) − F(t + r)]/r, converging at 4th order.</p>
-<h2 id="on-the-gpu-gpumatter"><a class="header" href="#on-the-gpu-gpumatter">On the GPU: <code>GpuMatter</code></a></h2>
-<p>To run your matter on a graphics card as well, you write the same physics once more in CUDA C. The GPU
-kernels are compiled at run time, and your matter’s CUDA C is compiled in with them. Implement <code>GpuMatter</code>
-by returning device functions with these exact signatures:</p>
-<pre><code class="language-c">__device__ void matter_stress_energy(const MatterPoint* p, Matter* out);
-__device__ void matter_rhs(const MatterPoint* p, const MatterDerivs* d, double* out);
-__device__ void matter_radiative(int f, double* asym, double* speed);
-</code></pre>
-<ul>
-<li><code>MatterPoint</code> has <code>f</code> (your fields), <code>gamma[6]</code>, <code>alpha</code>, <code>beta[3]</code>, <code>ktr</code> and <code>x[3]</code>.</li>
-<li><code>MatterDerivs</code> has <code>dgamma[3][6]</code>, <code>dalpha[3]</code>, <code>dbeta[3][3]</code>, and <code>df[field][3]</code>.</li>
-<li><code>Matter</code> (the output) has <code>rho</code>, <code>s_i[3]</code>, <code>s_ij[6]</code> and <code>s</code>.</li>
-</ul>
-<p>The same struct is used without and with RAM expansion.</p>
-<pre><code class="language-rust no_run">use numerical_relativity_gpu::{GpuMatter, verify_matter};
-
-impl GpuMatter for ScalarField {
-    // the device functions above, e.g. include_str!("scalar_field.cu")
-    fn cuda_source(&amp;self) -&gt; String { SCALAR_FIELD_CU.to_string() }
-}
-
-// in your tests: CPU and GPU right-hand sides on a test state
-let (max_diff, scale) = verify_matter(&amp;ScalarField, &amp;grid, &amp;params, eps_ko)?;
-assert!(max_diff &lt;= 1e-12 * scale);
-</code></pre>
-<p>Kernels are compiled without fused multiply-add. That means if your CUDA performs the same operations
-in the same order as your Rust, CPU and GPU are computationally equivalent, as they are for the built-in
-Maxwell and for the repository’s scalar-field test (GPU test GP13). So write the physics in
-both languages, and let <code>verify_matter</code> keep them in step.</p>
-<p>The GPU part is optional: a model without <code>GpuMatter</code> runs on the CPU. A GPU evolver refuses it by its name when the
-simulation is built, never mid-run, so you won’t lose a run to it. On refinement trees the built-in models are recognised;
-for your own, build the tree with its <code>GpuMatter</code>: <code>GpuRefinedTree::with_matter(&amp;tree, &amp;model)</code>. All boxes of a tree have one
-matter model; a box with another is refused. For a model of your own the evolver compares its name and its fields with the
-grid’s, not its parameters: give both the same.</p>
+At weak amplitude its scalar field reproduces the exact spherical wave φ = [F(t − r) − F(t + r)]/r, converging at 4th order.</p>
 		</div>
 	</div>
 </div>
