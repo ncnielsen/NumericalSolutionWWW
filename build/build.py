@@ -237,10 +237,10 @@ def comparison():
     """From data/comparison.json, this software's cells from data/capabilities.json ("cap:<area>")."""
     caps = {c["area"]: c["short"] for c in load("capabilities.json")}
     cmp = load("comparison.json")
-    head = "<thead><tr><th></th><th>This software</th>" + "".join(f"<th>{c}</th>" for c in cmp["codes"]) + "</tr></thead>"
+    head = "<thead><tr><th></th><th style=\"min-width:11.5rem\">This software</th>" + "".join(f"<th>{c}</th>" for c in cmp["codes"]) + "</tr></thead>"
     body = ""
     for r in cmp["rows"]:
-        ours = caps[r["ours"][4:]] if r["ours"].startswith("cap:") else r["ours"]
+        ours = caps[r["ours"][4:]] if r["ours"].startswith("cap:") else r["ours"].replace("{{gpu_models_tested}}", str(gpu_models_tested()))
         body += f'<tr><td>{r["row"]}</td><td>{ours}</td>' + "".join(f"<td>{o}</td>" for o in r["others"]) + "</tr>\n"
     return '<div class="table-responsive">\n<table class="data">\n' + head + "\n<tbody>\n" + body + "</tbody>\n</table>\n</div>"
 

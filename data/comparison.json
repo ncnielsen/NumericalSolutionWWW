@@ -1,14 +1,110 @@
 {
- "codes": ["Einstein Toolkit", "SpECTRE", "GRChombo"],
+ "codes": [
+  "Einstein Toolkit",
+  "GR-Athena++",
+  "SpECTRE",
+  "GRChombo"
+ ],
  "rows": [
-  {"row": "Language", "ours": "Rust", "others": ["C, C++, Fortran", "C++", "C++"]},
-  {"row": "Method", "ours": "cap:Spacetime", "others": ["BSSN and Z4c, finite differences", "Generalized harmonic, discontinuous Galerkin", "CCZ4, finite differences"]},
-  {"row": "Black holes", "ours": "cap:Black holes", "others": ["Yes", "Yes", "Yes"]},
-  {"row": "Mesh refinement", "ours": "cap:Mesh refinement", "others": ["Yes", "Yes", "Yes (adaptive)"]},
-  {"row": "Matter", "ours": "cap:Neutron stars and matter", "others": ["Many modules (fluids, MHD, neutrinos)", "Fluids, MHD", "Scalar and vector fields"]},
-  {"row": "GPU", "ours": "cap:GPUs", "others": ["Partly, in newer modules", "In development", "Through a newer port"]},
-  {"row": "Clusters", "ours": "Not yet for one run (domain decomposition is planned); a distributed cluster of independent runs with <code>roemer cluster</code>", "others": ["Yes", "Yes", "Yes"]},
-  {"row": "Main focus", "ours": "Computational equivalence, hardware anyone can buy, open research", "others": ["Community framework, many physics modules", "Binary black holes at high accuracy", "Fundamental fields, cosmology"]},
-  {"row": "Licence", "ours": "MIT OR Apache-2.0", "others": ["GPL / LGPL (per module)", "MIT", "BSD-3-Clause"]}
+  {
+   "row": "Language",
+   "ours": "Rust",
+   "others": [
+    "C, C++, Fortran",
+    "C++",
+    "C++",
+    "C++"
+   ]
+  },
+  {
+   "row": "Method",
+   "ours": "cap:Spacetime",
+   "others": [
+    "BSSN and Z4c, finite differences",
+    "Z4c, finite differences (matter: finite volumes)",
+    "Generalized harmonic, discontinuous Galerkin",
+    "CCZ4, finite differences"
+   ]
+  },
+  {
+   "row": "Black holes",
+   "ours": "cap:Black holes",
+   "others": [
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes"
+   ]
+  },
+  {
+   "row": "Mesh refinement",
+   "ours": "cap:Mesh refinement",
+   "others": [
+    "Yes",
+    "Yes (adaptive, a tree of equal blocks)",
+    "Yes",
+    "Yes (adaptive)"
+   ]
+  },
+  {
+   "row": "Matter",
+   "ours": "cap:Neutron stars and matter",
+   "others": [
+    "Many modules (fluids, MHD, neutrinos)",
+    "Fluids, MHD, nuclear tables, neutrinos (M1)",
+    "Fluids, MHD",
+    "Scalar and vector fields"
+   ]
+  },
+  {
+   "row": "GPU",
+   "ours": "Yes, for everything that evolves the equations: black holes, moving and adaptive refinement, fluids, magnetic fields, neutrinos, boson and Proca stars, cosmology. NVIDIA and AMD, {{gpu_models_tested}} models tested. Results identical to the processor&rsquo;s to the last bit. Several cards in one run; RAM expansion for grids larger than the card",
+   "others": [
+    "Yes, in its newer modules (CarpetX): spacetime and magnetised fluids, run on AMD and NVIDIA cards",
+    "No: processors only. Its re-implementation AthenaK, a separate code, runs on AMD and NVIDIA cards",
+    "Experimental",
+    "Through its successor GRTeclyn: NVIDIA, AMD and Intel cards; black holes and scalar fields so far"
+   ]
+  },
+  {
+   "row": "Several computers",
+   "ours": "Small ones: one run on up to four cards in one computer, or, for black holes, on the cards of two computers joined by a cable, NVIDIA and AMD together. Not yet tried on a supercomputer. Many independent runs: <code>roemer cluster</code>",
+   "others": [
+    "Yes",
+    "Yes",
+    "Yes",
+    "Yes"
+   ]
+  },
+  {
+   "row": "Performance",
+   "ours": "One A100: 31 to 35 million points per second, black holes on refined grids. Four A100: 3.99 times as fast as one. One RTX 4090: 15 to 18 million",
+   "others": [
+    "One die of an AMD MI250X (it has two): 9.5 million, with a magnetised fluid. Run on up to 32,768 dies",
+    "On processors: more than 80&nbsp;% strong-scaling efficiency beyond 100,000 cores. AthenaK: one A100, 13.6 million; run on up to 65,536 GPUs",
+    "No comparable figure found",
+    "No comparable figure found"
+   ]
+  },
+  {
+   "row": "Main focus",
+   "ours": "Computational equivalence, hardware anyone can buy, open research",
+   "others": [
+    "Community framework, many physics modules",
+    "Mergers of black holes and neutron stars on supercomputers",
+    "Binary black holes at high accuracy",
+    "Fundamental fields, cosmology"
+   ]
+  },
+  {
+   "row": "Licence",
+   "ours": "MIT OR Apache-2.0",
+   "others": [
+    "GPL / LGPL (per module)",
+    "BSD-3-Clause",
+    "MIT",
+    "BSD-3-Clause"
+   ]
+  }
  ]
 }
