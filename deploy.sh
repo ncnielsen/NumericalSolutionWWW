@@ -18,6 +18,7 @@ python3 -I build/facts.py ${TESTS:+--tests}
 python3 -I build/build.py
 python3 -I build/check_pages.py
 python3 -I build/sitemap.py
+cp 404.html error.html      # visitors get 404.html (CloudFront); the storage itself answers with error.html
 # The guide describes the latest release: it is built from a worktree of the code repository's branch
 # guide-release (the release tag plus documentation fixes, which are merged into main as well). At a release:
 #   git -C ../tensor branch -f guide-release vX.Y.Z   (after merging any fixes on it into main)
@@ -38,7 +39,7 @@ if [ -n "$FILL" ]; then
 fi
 [ "${1:-}" = "--dry-run" ] && { echo "dry run: nothing uploaded"; exit 0; }
 # What is online but no longer here is removed. More than 20 files at once is more likely a mistake: then nothing is
-# uploaded until the list has been read (REMOVE=1 ./deploy.sh). error.html is what a wrong address shows.
+# uploaded until the list has been read (REMOVE=1 ./deploy.sh).
 upload() {
   aws s3 sync . s3://numericalsolution.com --region eu-north-1 --delete "$@" \
     --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
