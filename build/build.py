@@ -255,13 +255,17 @@ def devices():
     pill = {"expected": ("todo", "Expected to work"), "planned": ("todo", "Planned"), "no": ("todo", "Not supported")}
     cats = [("consumer", "Consumer cards"), ("workstation", "Workstation cards"), ("datacentre", "Data-centre cards"), ("unsupported", "Not supported")]
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
+    survey = [c for c in cards.values() if c["x"]["tested"].get("survey")]
     out = ['<div class="callout">\n<p><strong>What the labels mean.</strong> Every card listed as tested ran every GPU test that existed at the time, and every result was '
            'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
            + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} <a href=\"verification.html#regression\">regression tests</a>" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
                      + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
-           + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
+           + (f'<li><strong>Basic tests passed with 0.17.1 ({len(survey)} rented cards, 29 December 2026):</strong> 30 tests chosen from the full suite, which cover black holes, stars with magnetic fields and neutrinos, cosmology and the other '
+              'theories of gravity, and all 23 <a href="verification.html#regression">regression tests</a>. The 30 tests passed on every card. On the AMD Instinct MI350X all 23 regression tests gave exactly the values that our own computer had stored. On the NVIDIA cards 18 did, and in the other five each card gave exactly the values of '
+              f'the processor in one of the rented computers. The cause is the system&rsquo;s mathematics library, which is older on those computers: with that version our own processor gives the same values too. <a href="{GH}benchmarks/results/gpu_devices/survey_0.17.1_20261229/README.md">The record of the survey</a> has each card&rsquo;s results.</li>\n' if survey else '')
+           + '<li><strong>Basic tests passed, expected to work (the NVIDIA cards that were not for rent on 29 December):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
-           '<li><strong>Basic tests passed (the other AMD cards):</strong> two models, last run on 12 and 13 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
+           '<li><strong>Basic tests passed (AMD Instinct MI300X):</strong> last run on 12 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
            'so run the tests on your card first.</li>\n</ul>\n</div>']
     body = ""
     for key, title in cats:
@@ -274,6 +278,7 @@ def devices():
                 c = cards[d["devices"]]
                 x, t = c["x"], c["x"]["tested"]
                 status = (f'<span class="pill done">Tested with {t["code"].replace("Roemer ", "")}</span>' if t.get("current") else
+                          '<span class="pill wip">Basic tests passed with 0.17.1, expected to work</span>' if t.get("survey") else
                           '<span class="pill wip">Basic tests passed</span>' if d["vendor"] == "AMD" else
                           '<span class="pill wip">Basic tests passed, expected to work</span>')
                 version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;regression tests" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
@@ -282,21 +287,23 @@ def devices():
                     note += " Under Windows 11: the tests of 11 December 2026."
                 more += [("Wave equation", f'{x["gp2_ns"]:.2f}&nbsp;ns per point' if "gp2_ns" in x else "not recorded"),
                          ("Speed measured", c["date"]), ("Own or rented", ("rented" if c["rented"] else "own") + (f', {x["price"]}' if x.get("price") else "")),
-                         ("GPU tests, time", x.get("suite", "not recorded")), ("Note", note),
+                         *([] if t.get("survey") else [("GPU tests, time", x.get("suite", "not recorded"))]), ("Note", note),
+                         *([("A whole step", f'{x["whole_step_s"]:.2f}&nbsp;s for two black holes on four levels of 65&sup3; points')] if "whole_step_s" in x else []),
+                         *([("In December", f'{x["december"]["z4c_ns"]:.1f}&nbsp;ns per point, Roemer {x["december"]["code"]}{f", {x['december']['tests']}&nbsp;tests" if x["december"].get("tests") else ""} ({src_link(x["december"]["source"], "record")})')] if "december" in x else []),
                          ("Other", "".join(f'<li>{o["text"]} ({src_link(o["source"], "source")})</li>' for o in x.get("other", []))),
                          ("Record", src_link(x["source"]) if "source" in x else "")]
-                speed, memory = f'{d["z4c_ns"]:.1f}<span class="u">&nbsp;ns</span>' + (f'<br><small>0.17:&nbsp;{x["z4c_ns_017"]:.1f}</small>' if "z4c_ns_017" in x else ""), x.get("memory", "not recorded")
+                speed, memory = f'{d["z4c_ns"]:.1f}<span class="u">&nbsp;ns</span>' + (f'<br><small>0.17:&nbsp;{x["z4c_ns_017"]:.1f}</small>' if "z4c_ns_017" in x else f'<br><small>December:&nbsp;{x["december"]["z4c_ns"]:.1f}</small>' if "december" in x else ""), x.get("memory", "not recorded")
             else:
                 status, version, speed, memory = f'<span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span>', *['<span class="wide">&mdash;</span>'] * 3
                 more.append(("Note", d["note"]))
             body += line(f'<strong>{d["vendor"]} {d["devices"]}</strong>', more, status, version, speed, memory)
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
-    out.append(f'<p class="small">{len(cards)} models tested, {len(cards) - len(current)} of them with the basic tests of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
-               '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster, measured from 11 to 13 December 2026 with versions 0.2 to 0.6. '
-               f'&ldquo;0.17&rdquo;: the same with the kernels of release 0.17, on 129&sup3; and 193&sup3; points, <a href="{GH}context_ai_assisted_development/08_documentation/rebuild_equations_card.md">measured on 27 December 2026</a>; only two cards were measured again, so the order of the cards may have changed. '
+    out.append(f'<p class="small">{len(cards)} models tested: {len(current)} with a full suite, {len(survey)} with the basic tests of release 0.17.1 and {len(cards) - len(current) - len(survey)} with those of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
+               '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster. The RTX 4090 and the cards labelled with 0.17.1 were measured on 29 December 2026 with that release, the others from 11 to 13 December with versions 0.2 to 0.6, so compare only cards measured with the same version. '
+               f'&ldquo;0.17&rdquo;, for the RX 9070 XT, is the same with the kernels of release 0.17, on 129&sup3; and 193&sup3; points, <a href="{GH}context_ai_assisted_development/08_documentation/rebuild_equations_card.md">measured on 27 December 2026</a>. '
                'The wave equation is the scalar one on a 256&sup3; grid (GP2). &ldquo;GPU tests, time&rdquo; is the whole GPU test suite of that day, with its number of tests. '
                'What sets the speed on an RTX 4090 is its throughput in double precision, not its memory (same record). Most consumer and workstation cards compute much slower in double than in single precision, so look at that number first; on data-centre cards with full double precision the speed of the memory matters more. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
-               f'Sources: {src_link("gpu/devices.json", "gpu/devices.json")} in the repository, <a href="{GH}benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a> and each card&rsquo;s record.</p>')
+               f'Sources: {src_link("gpu/devices.json", "gpu/devices.json")} in the repository, <a href="{GH}benchmarks/results/gpu_devices/survey_0.17.1_20261229/README.md">the survey of 29 December 2026</a>, <a href="{GH}benchmarks/results/gpu_devices/runpod_survey_20261212.md">that of 12 December</a> and each card&rsquo;s record.</p>')
     return "\n".join(out)
 
 
@@ -659,7 +666,7 @@ def measurements_overview_gpus():
     own = next(c for c in cards if c["x"]["tested"].get("current"))
     say = lambda c: f'{c["z4c_ns"]:.1f}&nbsp;ns on the {c["vendor"]} {c["devices"]}'
     new = [c for c in cards if "z4c_ns_017" in c["x"]]
-    return (f'<p>One evaluation of Einstein&rsquo;s equations takes, per grid point, from {say(cards[0])} to {say(cards[-1])}; {say(own)} (11 to 13 December 2026, versions 0.2 to 0.6). '
+    return (f'<p>One evaluation of Einstein&rsquo;s equations takes, per grid point, from {say(cards[0])} to {say(cards[-1])}; {say(own)}. Most cards were measured with release 0.17.1 on 29 December 2026, the others from 11 to 13 December with versions 0.2 to 0.6. '
             'With the kernels of release 0.17 it takes ' + " and ".join(f'{c["x"]["z4c_ns_017"]:.1f}&nbsp;ns on the {c["devices"]}' for c in new) + '. '
             f'The table of supported GPUs has <a href="scalability/gpus.html#devices">all {len(cards)} tested models</a>, with their speed, memory and the version tested.</p>')
 
