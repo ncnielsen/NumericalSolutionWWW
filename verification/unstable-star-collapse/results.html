@@ -51,7 +51,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#summary">The findings so far</a></li><li><a href="#migration">Migration</a></li><li><a href="#collapse">Collapse</a></li><li><a href="#lessons">What we learned</a></li><li><a href="#next">Next</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="summary">The findings so far</h2>
-<div class="callout" id="judgement"><strong>Judged on 23 December 2026, with marks fixed first (<a href="https://github.com/ncnielsen/roemer/commit/5449c4de"><code>5449c4de</code></a>) and the results known: the collapse passes, the migration fails.</strong> Against Font et al. 2002 and Thierfelder et al. 2011. The collapse meets both marks: the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s (1.7&nbsp;% allowed), the rest mass is kept to 0.001&nbsp;% (0.05&nbsp;%). The migration misses six of seven: the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart (0.84, 0.76 and 0.75 &plusmn; 0.035) and reach 0.32, 0.20, 0.17 and 0.16 of the initial density (0.42, 0.31, 0.26 and 0.23 &plusmn; 0.03). A second judgement on 24 December 2026, by the same criteria, on refined grids at a spacing of 0.2 and with a version before 0.15, is not passed either: <strong>the times agree, the heights do not yet, and they still change with the grid</strong> (0.83, 0.75 and 0.73&nbsp;ms; 0.36, 0.23, 0.20 and 0.18). In that run the star lost 7.7&nbsp;% of its rest mass by t = 900, all of it where thin matter is reset to the atmosphere that surrounds the star on the grid, nothing through the outer boundary. <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">Marks and numbers</a>.</div>
+<div class="callout" id="judgement"><strong>Judged on 23 December 2026, with criteria fixed first (<a href="https://github.com/ncnielsen/roemer/commit/5449c4de"><code>5449c4de</code></a>) and the results known: the collapse passes, the migration fails.</strong> Against Font et al. 2002 and Thierfelder et al. 2011. The collapse meets both criteria: the horizon&rsquo;s mass is 0.6&nbsp;% above the star&rsquo;s (1.7&nbsp;% allowed), the rest mass is kept to 0.001&nbsp;% (0.05&nbsp;%). The migration misses six of seven: the maxima of the density come 0.82, 0.66 and 0.66&nbsp;ms apart (0.84, 0.76 and 0.75 &plusmn; 0.035) and reach 0.32, 0.20, 0.17 and 0.16 of the initial density (0.42, 0.31, 0.26 and 0.23 &plusmn; 0.03). A second judgement on 24 December 2026, by the same criteria, on refined grids at a spacing of 0.2 and with a version before 0.15, is not passed either: <strong>the times agree, the heights do not yet, and they still change with the grid</strong> (0.83, 0.75 and 0.73&nbsp;ms; 0.36, 0.23, 0.20 and 0.18). In that run the star lost 7.7&nbsp;% of its rest mass by t = 900, all of it where thin matter is reset to the atmosphere that surrounds the star on the grid, nothing through the outer boundary. <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">Criteria and numbers</a>.</div>
 <div class="callout">
 <p><strong>The unstable star does both things the theory predicts, but bounces too weakly when it expands.</strong> Left alone, it migrates: it expands far
 beyond the stable star's size and then oscillates about the stable branch, the oscillation slowly dying out. Pushed
@@ -59,7 +59,7 @@ inward by a small enough kick, it collapses: the lapse at its centre falls towar
 and grows to the star's mass, and almost all the matter falls in.</p>
 </div>
 <p>All runs at a grid spacing of 0.25 (the star's radius is 17 grid points), on the GPU, coupled to Z4c with 1+log
-slicing and a Gamma-driver shift. Results at one resolution are provisional; the convergence study comes next.</p>
+slicing and a Gamma-driver shift. Results at one resolution are provisional; no convergence study of the collapse has been judged.</p>
 
 <h2 id="migration">Migration</h2>
 <figure class="diagram"><img src="img/migration_rho_c.svg" alt="Central density against time, logarithmic scale, for two box sizes. Both curves start at 8 thousandths, fall below 0.3 thousandths by time 130 to 170, then oscillate with decreasing amplitude around 0.7 to 1 thousandth, below a dashed line at 1.35 thousandths marking the stable star of the full rest mass." width="792" height="374" loading="lazy">
@@ -91,12 +91,12 @@ dashed line is the star's mass.</figcaption></figure>
 </tbody></table></div>
 <ul>
 <li>The horizon grows from 1.26 to its final mass within about six time units; the final mass is 0.6% above the
-star's mass, 1.4476. Some excess is expected at this resolution; the convergence study will show how much is error.</li>
+star's mass, 1.4476. How much of the excess is error only a finer run can show.</li>
 <li>The threshold lies between kicks of 0.003 and 0.006: below it the numerical error's push towards expansion wins and the
 star migrates.</li>
 <li>Each collapse run ends a few time units after the horizon forms, when the matter deep inside the black hole can no
-longer be evolved. Nothing there can affect the outside, but following the black hole longer needs excision, the
-removal of its interior from the grid (on the <a href="../../roadmap.html">roadmap</a>).</li>
+longer be evolved. Nothing there can affect the outside, but following the black hole longer needs the matter
+deep inside to be removed. Roemer does that by itself since 0.7; these runs are older.</li>
 </ul>
 
 <h2 id="lessons">What we learned, and how the software changed</h2>
