@@ -60,7 +60,7 @@
 	<div class="wrap">
 		<blockquote class="motto-quote"><p>&ldquo;I admire the elegance of your method of calculation. It must be nice to ride through these fields upon the horse of true mathematics, while the like of us have to make our way laboriously on foot.&rdquo;</p>
 		<footer>Albert Einstein to Tullio Levi-Civita, co-inventor of tensor calculus, Lucerne, 2 August 1917 (<em>The Collected Papers of Albert Einstein</em>, volume 8, document 368)</footer></blockquote>
-		<p class="motto-line">Today the horse is a graphics card: Einstein&rsquo;s equations, written in the tensor calculus he admired, solved by software anyone can run. <a href="docs/design.html#why-tensors">Why tensors</a></p>
+		<p class="motto-line">Today the horse is a graphics card: Einstein&rsquo;s equations, written in <a href="docs/design.html#why-tensors">the tensor calculus he admired</a>, solved by software anyone can run.</p>
 	</div>
 </section>
 
@@ -71,11 +71,11 @@
 		<p class="section-intro">Pictures made from Roemer&rsquo;s own results, with the scripts in the repository, so anyone can make them from the published data.</p>
 		<div class="examples">
 			<figure><video controls autoplay muted loop playsinline preload="metadata" poster="verification/neutron-star-merger/img/merger_film_poster.webp" aria-label="Two neutron stars orbit, merge and collapse to a black hole"><source src="verification/neutron-star-merger/img/merger_film.mp4" type="video/mp4"><source src="verification/neutron-star-merger/img/merger_film.webm" type="video/webm"></video>
-			<figcaption><strong>Two neutron stars merge and collapse to a black hole.</strong> Two stars of 1.5 solar masses each orbit about three times, merge into a spinning remnant that throws out spiral arms, and the remnant collapses to a black hole (the white circle). Left, the density of the matter; right, how fast time runs, slowing to a near halt at the centre. <a href="verification/neutron-star-merger/index.html#film-merger">The neutron-star merger</a></figcaption></figure>
+			<figcaption><strong>Two neutron stars merge and collapse to a black hole.</strong> <a href="verification/neutron-star-merger/index.html#film-merger">Two stars of 1.5 solar masses each</a> orbit about three times, merge into a spinning remnant that throws out spiral arms, and the remnant collapses to a black hole (the white circle). Left, the density of the matter; right, how fast time runs, slowing to a near halt at the centre.</figcaption></figure>
 			<figure><video controls autoplay muted loop playsinline preload="metadata" poster="img/r1/r1_closeup_merger.webp" aria-label="Two black holes orbit and merge"><source src="img/r1/r1_closeup.mp4" type="video/mp4"><source src="img/r1/r1_closeup.webm" type="video/webm"></video>
-			<figcaption><strong>Two black holes merge.</strong> Two black holes of equal mass circle each other about twice and merge into one: the dark spheres are their horizons, the trails their recent paths. <a href="verification/orbiting-binary/index.html#film-close-up">The orbiting binary</a></figcaption></figure>
+			<figcaption><strong>Two black holes merge.</strong> <a href="verification/orbiting-binary/index.html#film-close-up">Two black holes of equal mass</a> circle each other about twice and merge into one: the dark spheres are their horizons, the trails their recent paths. At our coarsest resolution a pair like this takes <!-- gen:fact:quoted_pair_minutes -->63<!-- /gen:fact:quoted_pair_minutes --> minutes on one RTX 4090, from the last two orbits through the merger to the ringing of the hole that is left.</figcaption></figure>
 			<figure><video controls autoplay muted loop playsinline preload="metadata" poster="img/r1/r1_surface_merger.webp" aria-label="Gravitational waves spiral outward from the merger"><source src="img/r1/r1_surface.mp4" type="video/mp4"><source src="img/r1/r1_surface.webm" type="video/webm"></video>
-			<figcaption><strong>&hellip; and send out gravitational waves.</strong> The waves from the same merger spiral outward at the speed of light, strongest at the moment of merger. <a href="verification/orbiting-binary/index.html#film-waves-3d">The orbiting binary</a></figcaption></figure>
+			<figcaption><strong>&hellip; and send out gravitational waves.</strong> The <a href="verification/orbiting-binary/index.html#film-waves-3d">waves from the same merger</a> spiral outward at the speed of light, strongest at the moment of merger.</figcaption></figure>
 		</div>
 		<p class="more"><a href="animations.html">See more animations &rarr;</a></p>
 	</div>
@@ -85,6 +85,7 @@
 	<div class="wrap">
 		<div class="kicker">Roemer <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --></div>
 		<h2>What it does today</h2>
+		<p class="section-intro">Roemer is in development, before version 1.0. A comparison counts as failed when it misses a criterion, even narrowly, and it stays on the list until a new run passes.</p>
 		<!-- gen:verification_tally -->
 <ul class="tally">
 <li><strong>Compared with published results:</strong> 36 comparisons: 17 passed, 16 failed, 2 in progress, 1 not tested.</li>
@@ -97,11 +98,11 @@
 		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
 		<!-- gen:features_cards -->
 <div class="cards three">
-			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are run on all the community &ldquo;Apples with Apples&rdquo; tests: three of the eight comparisons pass, one of them only with an option that is off by default; five miss at least one criterion (<a href="verification/spacetime-benchmarks.html">results</a>); a linear partner isolates what is nonlinear.</p></div>
+			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are run on all the community <a href="verification/spacetime-benchmarks.html">&ldquo;Apples with Apples&rdquo; tests</a>: three of the eight comparisons pass, one of them only with an option that is off by default; five miss at least one criterion; a linear partner isolates what is nonlinear.</p></div>
 			<div class="card"><h3>Black holes and mesh refinement</h3><p>Punctures with momenta and spins, refinement boxes that follow each black hole and merge with it, horizons with spin and multipoles, and binaries through merger and ringdown.</p></div>
-			<div class="card"><h3>Neutron stars and matter</h3><p>A relativistic fluid coupled to Einstein&rsquo;s equations: single stars, mergers and collapse, with nuclear tables, neutrinos and magnetic fields. <span data-check="stars-2:fail stars-6:fail stars-7:fail stars-8:fail"><strong>Three of its comparisons with papers fail, and the magnetised merger too</strong></span> (<a href="verification/neutron-stars.html">what failed</a>). Your own matter plugs in through a small interface.</p></div>
+			<div class="card"><h3>Neutron stars and matter</h3><p>A relativistic fluid coupled to Einstein&rsquo;s equations: single stars, mergers and collapse, with nuclear tables, neutrinos and magnetic fields. <span data-check="stars-2:fail stars-6:fail stars-7:fail stars-8:fail"><strong>Three of its <a href="verification/neutron-stars.html">comparisons with papers</a> fail, and the magnetised merger too</strong></span>. Your own matter plugs in through a small interface.</p></div>
 			<div class="card"><h3>Waves and measurements</h3><p>Gravitational waves on extraction spheres with the radiated energy and angular momentum, ADM and Komar integrals, horizon masses, and the constraints.</p></div>
-			<div class="card"><h3>NVIDIA and AMD graphics cards</h3><p>Hardware acceleration: the whole evolution on one card, with RAM expansion for grids larger than its memory. Every result computationally equivalent to the processor&rsquo;s (identical to the last bit); 33 models tested: the whole suite ran on an RTX 4090 with 0.17 and on a Radeon RX 9070 XT with 0.16, and the others ran the basic tests of December 2026. <a href="verification.html">Verification &rarr;</a></p></div>
+			<div class="card"><h3>NVIDIA and AMD graphics cards</h3><p>Hardware acceleration: the whole evolution on one card, with RAM expansion for grids larger than its memory. Every result is <a href="verification/computational-equivalence.html">computationally equivalent</a> to the processor&rsquo;s (identical to the last bit); 33 models tested: the whole suite ran on an RTX 4090 with 0.17 and on a Radeon RX 9070 XT with 0.16, and the others ran the basic tests of December 2026.</p></div>
 			<div class="card"><h3>Reproducible runs</h3><p>Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and <code>roemer cluster</code> for many runs over many machines.</p></div>
 		</div>
 <!-- /gen:features_cards -->
@@ -114,7 +115,7 @@
 		<h2>Install and run</h2>
 <pre><code>cargo install roemer
 roemer run --out results my_run.toml</code></pre>
-		<p class="section-intro">From Python: <code>pip install roemer</code>. Or add <code>roemer-core</code> to your own Rust project. Step by step: <a href="get-started.html">Get started</a>. The <a href="docs/index.html">user guide</a> starts with a first run; the Software pages list <a href="features.html">what it can and cannot do yet</a> and <a href="comparison.html">how it compares with the established codes</a>.</p>
+		<p class="section-intro">From Python: <code>pip install roemer</code>. Or add <code>roemer-core</code> to your own Rust project. <a href="get-started.html">Get started</a> explains every step. The <a href="docs/index.html">user guide</a> starts with a first run; the Software pages list <a href="features.html">what it can and cannot do yet</a> and <a href="comparison.html">how it compares with the established codes</a>.</p>
 	</div>
 </section>
 
@@ -124,9 +125,9 @@ roemer run --out results my_run.toml</code></pre>
 		<h2>News</h2>
 		<!-- gen:news_latest -->
 <ul class="log">
-			<li><strong>28 December 2026, release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">What changed</a>.</li>
-			<li><strong>27 December 2026: a hole that starts in its final shape now stays there as well as it should.</strong> The error falls at order 4.1 on finer grids, where 3 was asked for, and is at most 0.0024&nbsp;% on the coarsest. Two days earlier this check had failed at order 1.2. The start of a run was wrong at the edges of the refinement boxes, which a comparison with the Einstein Toolkit showed and 0.16 repaired. Of the 36 comparisons with papers 16 have passed, 17 failed and 3 are in progress. <a href="verification/check-blackholes-16.html">The check</a>.</li>
-			<li><strong>26 December 2026: head-on collisions of black holes give the published energy.</strong> Equal holes radiate 0.9&nbsp;% more than published, and holes of mass ratio 1/2, run blind, 0.6&nbsp;% less; 3&nbsp;% is allowed. This check had failed on 24 December with 8.2&nbsp;%. Beside another code, GR-Athena++, we found that we read the waves at too few points and too near the hole. <a href="verification/check-blackholes-5.html">The check</a>.</li>
+			<li><strong>28 December 2026, release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. The <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">changelog</a> lists everything that changed.</li>
+			<li><strong>27 December 2026: a hole that starts in its final shape now stays there as well as it should.</strong> The error falls at order 4.1 on finer grids, where 3 was asked for, and is at most 0.0024&nbsp;% on the coarsest. Two days earlier <a href="verification/check-blackholes-16.html">this check</a> had failed at order 1.2. The start of a run was wrong at the edges of the refinement boxes, which a comparison with the Einstein Toolkit showed and 0.16 repaired. Of the 36 comparisons with papers 16 have passed, 17 failed and 3 are in progress.</li>
+			<li><strong>26 December 2026: head-on collisions of black holes give the published energy.</strong> Equal holes radiate 0.9&nbsp;% more than published, and holes of mass ratio 1/2, run blind, 0.6&nbsp;% less; 3&nbsp;% is allowed. <a href="verification/check-blackholes-5.html">This check</a> had failed on 24 December with 8.2&nbsp;%. Beside another code, GR-Athena++, we found that we read the waves at too few points and too near the hole.</li>
 		</ul>
 <!-- /gen:news_latest -->
 	</div>
