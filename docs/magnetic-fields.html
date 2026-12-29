@@ -10,11 +10,19 @@
 	<meta name="description" content="Roemer user guide: Magnetic fields: ideal GRMHD.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/docs/magnetic-fields.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Magnetic fields: ideal GRMHD — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Magnetic fields: ideal GRMHD.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/magnetic-fields.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -38,8 +46,8 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html" aria-current="page">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#why-these-methods">Why these methods</a></li><li><a href="#variables-and-equations">Variables and equations</a></li><li><a href="#the-staggered-grid">The staggered grid</a></li><li><a href="#primitive-recovery">Primitive recovery</a></li><li><a href="#refined-boxes">Refined boxes</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#keep-the-outer-boundary-far-away">Keep the outer boundary far away</a></li><li><a href="#does-a-star-at-rest-keep-its-field">Does a star at rest keep its field?</a></li><li><a href="#on-the-gpu">On the GPU</a></li><li><a href="#checks">Checks</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
-		<div class="content prose guide">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html" aria-current="page">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#why-these-methods">Why these methods</a></li><li><a href="#variables-and-equations">Variables and equations</a></li><li><a href="#the-staggered-grid">The staggered grid</a></li><li><a href="#primitive-recovery">Primitive recovery</a></li><li><a href="#refined-boxes">Refined boxes</a></li><li><a href="#in-a-run-file">In a run file</a></li><li><a href="#keep-the-outer-boundary-far-away">Keep the outer boundary far away</a></li><li><a href="#does-a-star-at-rest-keep-its-field">Does a star at rest keep its field?</a></li><li><a href="#on-the-gpu">On the GPU</a></li><li><a href="#checks">Checks</a></li><li><a href="#not-yet">Not yet</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>The cell-centred fluid of <a href="fluids.html#stars-on-refined-grids">refined runs</a> can carry a magnetic field:
 ideal general-relativistic magnetohydrodynamics (GRMHD), with the field kept divergence-free to round-off on every
 box of the refinement tree. It is turned on in the run file with the table <code>[fluid.magnetic]</code>.</p>
@@ -215,12 +223,13 @@ leave a spurious field there, with <code>outer_boundary = "extrapolate"</code>, 
 4 × 10⁻³ of the magnetic energy and did not keep growing. With <code>"gradient"</code> the same run went on to its end (t = 560) without growth, with 5 × 10⁻⁸ of the magnetic energy outside the star
 (finest spacing 0.5; <code>verification/frontier-bns/results/magnetised_star</code>). In a small test, a gas at rest without a field, <code>"gradient"</code> leaves only rounding errors.</li>
 <li><strong>Without a message:</strong> a star of 1.755 solar masses on one level, with the default and the boundary 1.17 stellar radii from the centre (spacing 0.25), ran to t = 560 as if all were well. The field outside the star, nearly all of it in the outermost three cells of the grid, then held
-1.5 % of the magnetic energy; it passed 10⁻⁶ at t = 444 and 10⁻⁴ at t = 528. That this boundary is the cause is likely, not shown for this star.</li>
+1.5 % of the magnetic energy; it passed 10⁻⁶ at t = 444 and 10⁻⁴ at t = 528. This boundary is the cause: the same star, on one level at the same spacing on an RTX 4090, had at most 1.4 × 10⁻¹⁶ of its magnetic energy outside with <code>"gradient"</code>, and 0.59 at t = 560 with the default.</li>
 <li><strong>What to look for:</strong> a field in the outermost cells of level 1, where there should be none, that grows from one output to the next. <code>kind = "fields"</code> with <code>fields = ["b2", "rho"]</code>, <code>levels = [1]</code> (the coarsest) and a <code>plane</code> through the star shows it.
 Compare the largest <code>b2</code> within three cells of the edge with that inside the star. The series <code>magnetic</code> gives only the total energy and the largest field, which hide it while it is small.</li>
 <li><strong>What to do:</strong> keep the matter and its field well inside the box. A boundary farther from the star than light travels during the run is safe. If the boundary must be near, use <code>outer_boundary = "gradient"</code>.</li>
-<li><strong>Why <code>"gradient"</code> is not the default:</strong> for one star near the edge it is the right choice. On an RTX 4090, to t = 560 and with the edge close to the star, the default left a field outside it with 0.59 of the star’s own magnetic energy, <code>"gradient"</code> 1.4 × 10⁻¹⁶.
-In a neutron-star binary to t = 1600 the two edges give a largest field that differs by 0.5 %, 5.5 times what a tiny change of the start makes; which of the two is right is not known (<code>verification/frontier-bns/results/magnetised_star/gradient</code> on the branch <code>verify/gradient-edge-0.16</code>).</li>
+<li><strong>Why <code>"gradient"</code> is not the default:</strong> for one star near the edge it is the right choice, but it failed its test in a neutron-star binary with the edge at 128 solar masses, to t = 1600. Four criteria, set before the runs, asked that the two edges give the same values inside,
+and all four were missed: the magnetic energy differs by 2.2 × 10⁻³ (10⁻⁴ allowed), the largest field by 4.6 × 10⁻³ (10⁻³), the rest mass by 9.3 × 10⁻⁶ (10⁻⁶) and the largest density by 1.8 × 10⁻⁴ (10⁻⁴).
+A tiny change of the start also grows in this binary, but the largest field differs by 5.5 times what that makes. Which of the two edges is right is not known (<code>verification/frontier-bns/results/magnetised_star/gradient</code> on the branch <code>verify/gradient-edge-0.16</code>).</li>
 <li><strong>With a distant boundary:</strong> in the magnetised neutron-star binary of this repository (boundary at 1024 solar masses, to t = 9800) the field near the outer boundary held at most about 10⁻⁷ of the magnetic energy, estimated from two planes.</li>
 <li><strong>Open:</strong> a longer run, or one with more matter at the boundary, has not been examined.</li>
 </ul>
@@ -250,9 +259,9 @@ through the scheme. For the star of 5 × 10¹⁶ G, by 2.5 ms:</p>
 operation as on the processor (no fused multiply-add), so the output is computationally equivalent to a processor run’s: the
 curl and the cell fields, the recovery with Brent’s method, the faces with the field, the electric fields at the
 edges, the gauge, the prolongation and restriction of A and Φ̃ between levels. Boxes that move are rebuilt on the
-processor between a download and an upload, as for the hydrodynamics. The card holds per point of the boxes about
-31 more doubles (the magnetic state, its Runge–Kutta states, the states before and after a step, the points’
-metric) and 35 shared by all boxes; <code>roemer check</code> adds them to its estimate.</p>
+processor between a download and an upload, as for the hydrodynamics. The card also holds the magnetic
+state, its Runge–Kutta states, the states before and after a step and the points’ metric; <code>roemer check</code> counts them
+(<a href="gpu.html#how-much-memory-a-run-needs">examples</a>).</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -310,11 +319,11 @@ here are linear in time between the parent’s states, as the fluid’s ghost ce
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -323,7 +332,7 @@ here are linear in time between the parent’s states, as the fluid’s ghost ce
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

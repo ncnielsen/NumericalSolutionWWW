@@ -10,11 +10,19 @@
 	<meta name="description" content="Roemer user guide: The generalized harmonic formulation and excision.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/docs/generalized-harmonic.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="The generalized harmonic formulation and excision — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: The generalized harmonic formulation and excision.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/generalized-harmonic.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -38,8 +46,8 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html" aria-current="page">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#the-equations">The equations</a></li><li><a href="#excision">Excision</a></li><li><a href="#run-files">Run files</a></li><li><a href="#gpu">GPU</a></li><li><a href="#verification">Verification</a></li><li><a href="#limits-of-excision">Limits of excision</a></li><li><a href="#other-systems-on-these-grids">Other systems on these grids</a></li><li><a href="#not-yet">Not yet</a></li></ol></aside>
-		<div class="content prose guide">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html" aria-current="page">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#the-equations">The equations</a></li><li><a href="#excision">Excision</a></li><li><a href="#run-files">Run files</a></li><li><a href="#gpu">GPU</a></li><li><a href="#verification">Verification</a></li><li><a href="#limits-of-excision">Limits of excision</a></li><li><a href="#other-systems-on-these-grids">Other systems on these grids</a></li><li><a href="#not-yet">Not yet</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p><em>For black holes at rest (see the
 <a href="validation.html#known-limitations-of-release-011">known limitations</a>).</em> Next to Z4c, CCZ4, Z4cc and BSSN, Roemer evolves the Einstein
 equations in the generalized harmonic (GH) formulation, with black holes excised instead of punctured. It is the
@@ -167,7 +175,7 @@ the radiative band, RK4, the refill, the band of refined boxes and their restric
 computationally equivalent (identical to the last bit) to the processor’s (tests GH1–GH4, checked without a card with <code>--features emulate</code>). A box move or a new
 excision mask is made on the processor and uploaded.</p>
 <h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
-<p>The equations are validated against the constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767) and against
+<p>The equations are compared with the constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767) and tested against
 exact solutions; excision passes for holes at rest and fails for moving holes. Results:
 <a href="https://numericalsolution.com/verification/harmonic-excision.html">Generalized harmonic and excision</a>. The tests are in
 <code>solver/src/spacetime/gh/tests.rs</code> (<code>cargo test --release -p roemer-core gh::</code>).</p>
@@ -189,7 +197,8 @@ growth. The cause has not been found (the outer boundary is one candidate). Watc
 the dissipated fields); <code>GhGrid::with_fields</code>, <code>GhTree::nested_with</code>, <code>fill_with</code> and <code>step_kernel_with</code> evolve any
 such kernel with the same stencils, excision, refinement and RK4. Scalar–Gauss–Bonnet keeps the 24 GH fields first
 (so the constraint, ADM and horizon measurements apply) and adds its own; its kernel builds the GH terms from
-<code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. The GPU kernels are the GH system’s.</p>
+<code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. On the GPU it has kernels of its own (<code>sgb.cu</code>), which use
+the stencils, boxes and copies of the GH system’s (<code>gh.cu</code>).</p>
 <h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
 <p>Moving excision for moving black holes (above), merging boxes (binary black holes need it), constraint-preserving outer boundaries, adaptive
 refinement, initial data other than the built-in kinds, Ψ₄ extraction from GH runs, and the coalesced (structure of
@@ -208,11 +217,11 @@ arrays) layout on the GPU.</p>
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -221,7 +230,7 @@ arrays) layout on the GPU.</p>
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

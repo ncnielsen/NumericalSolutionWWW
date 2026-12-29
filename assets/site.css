@@ -8,7 +8,7 @@
   --blue-600: #1d5f8a;
   --blue-100: #e6eff6;
   --orange-500: #e8832a;
-  --orange-600: #b85a12;   /* text/links on white: AA contrast */
+  --orange-600: #a34f0f;   /* text/links on white: AA contrast */
   --ink: #1b2733;
   --ink-soft: #4a5866;
   --line: #d9e1e8;
@@ -494,7 +494,7 @@ blockquote footer { font-style: normal; margin-top: .6rem; color: #a9bccb; font-
 .site-footer a { color: #f0a25c; }
 .site-footer a:hover { color: #fff; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-.footer-grid h4 { color: #fff; margin: 0 0 .6rem; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.footer-grid h2 { color: #fff; margin: 0 0 .6rem; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; }
 .footer-grid li { margin-bottom: .3rem; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 2rem; padding-top: 1rem; color: #8ea2b3; }
@@ -547,6 +547,15 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 /* ------------------------------------------------------------ user guide (docs/) */
 .toc a[aria-current="page"] { color: var(--navy-800); font-weight: 700; }
 .toc .toc-sub { margin-top: 1.4rem; }
+.toc summary { cursor: pointer; color: var(--navy-800); font-weight: 700; margin-bottom: .5rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+/* wide screens: the two lists always stand open (a browser without ::details-content shows them closed, to be opened) */
+@media (min-width: 961px) {
+  @supports selector(::details-content) {
+    .toc details::details-content { content-visibility: visible; display: block; height: auto; }
+    .toc summary { pointer-events: none; list-style: none; }
+    .toc summary::-webkit-details-marker { display: none; }
+  }
+}
 .prose a.header { color: inherit; text-decoration: none; }
 .prose a.header:hover { color: var(--orange-600); }
 .guide pre { overflow-x: auto; }
@@ -740,3 +749,15 @@ table.data.scale-wide thead a { color: inherit; }
 .tell{max-width:70ch}.formulas{margin:0}.formulas div{padding:12px 0;border-bottom:1px solid var(--line)}.formulas dt{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:1.15rem;overflow-wrap:anywhere}.formulas dd{margin:4px 0 0;color:var(--ink-soft);max-width:70ch}.setup th[scope=row]{font-weight:600}.tell+.marks{margin-top:1em}
 .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px 32px;margin:0}.words dt{font-weight:600}.words dd{margin:0;color:var(--ink-soft)}
 @media(max-width:600px){.checks a{grid-template-columns:minmax(0,1fr) 1rem}.checks .pill{grid-column:1}.checks .what{grid-column:1}.go{grid-column:2;grid-row:1/3;align-self:center}.cp table{font-size:.85rem}}
+
+/* names of keys in the dark head of a table, and links there */
+table thead th code { background: none; border: 0; padding: 0; color: inherit; }
+table.data thead th a { color: #f5b26b; }
+/* long words (paths, names of tests) break on a narrow screen, so that no page is wider than it */
+@media (max-width: 900px) { main { overflow-wrap: anywhere; } }
+/* for a keyboard: seen only when it has the focus */
+.skip { position: absolute; left: -999rem; top: 0; z-index: 20; padding: .6rem 1rem; background: var(--navy-900); color: #fff; }
+.skip:focus { left: 0; color: #fff; }
+#text:focus { outline: none; }
+/* white numbers on orange: the darker orange, for contrast */
+.site-nav a[aria-current="page"] .num, .page-tabs a[aria-current] .num { background: var(--orange-600); }

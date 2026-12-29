@@ -10,11 +10,19 @@
 	<meta name="description" content="Roemer user guide: Run-file reference.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/docs/run-files.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Run-file reference — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Run-file reference.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/run-files.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -38,8 +46,8 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#a-run-file">A run file</a></li><li><a href="#format-and-versions">Format and versions</a></li></ol></aside>
-		<div class="content prose guide">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#a-run-file">A run file</a></li><li><a href="#format-and-versions">Format and versions</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>This is the chapter you’ll keep coming back to. A run file is a short TOML file that tells <code>roemer</code> what to
 set up, how to evolve it and what to measure. This chapter lists the keys it can contain, with their defaults.</p>
 <blockquote>
@@ -500,8 +508,8 @@ moved); without it, a binary gets boxes around both black holes from the χ crit
 On the GPU the regrid goes through the processor (the state is copied to the processor at every regrid and back
 when the boxes changed); stepping stays on the GPU and the results are computationally equivalent to the processor’s.</p>
 <p><strong>GPU.</strong> <code>[device] kind = "gpu"</code> runs flat, puncture, neutron-star, XCTS, boson-star, Proca-star, generalized harmonic, scalar–Gauss–Bonnet and cosmological runs on the graphics card, CUDA or HIP (XCTS data are solved on the processor first; the <a href="validation.html#the-regression-tests">regression tests</a> on the card, which repeat saved runs and must give exactly the same numbers, include XCTS black holes; an XCTS star has no test there).
-Every observer, checkpoint and resume gives results computationally equivalent to the processor’s. An extension’s initial-data
-kinds run on the processor unless their entry declares GPU support. For stars on refinement trees, RAM expansion (<code>ram_expansion = true</code>) shares
+Every observer, checkpoint and resume gives results computationally equivalent to the processor’s. An extension’s initial
+data run on the card when their matter is vacuum, built in or a <code>PointMatter</code> (<a href="extensions.html">Extensions</a>). For stars on refinement trees, RAM expansion (<code>ram_expansion = true</code>) shares
 more of the buffers between the boxes and lets a tree that is larger than the card keep its coarse boxes in host memory, with the same
 results; <code>memory_budget_gb</code> sets the card’s memory to plan the tree for (see
 <a href="gpu.html#refinement-trees-larger-than-the-card">GPU and RAM expansion</a>).</p>
@@ -685,7 +693,8 @@ the run’s time to <code>resumed_by</code>. Once a run has completed, running t
 other values or input files, or one that cannot be read, is replaced, and <code>roemer run</code> says so. A completed output that does not say its values (0.16 and older) is not replaced without <code>--rerun</code>.</p>
 <p>A completed run removes its checkpoints, unless the run file says <code>[checkpoint] keep_last = true</code>: then it keeps one
 checkpoint, of its last step (at <code>t_end</code>), as <code>checkpoints/&lt;name&gt;.ckpt</code>, and removes the earlier ones. Continue it to a
-later time with a run file whose <code>t_end</code> is later, as a branch (below):</p>
+later time with a run file whose <code>t_end</code> is later, as a branch (below). This does not work for a universe (<code>system = "cosmology"</code>): such a run cannot be branched, so do not set the key there, although
+<code>roemer check</code> accepts it and the run’s last line names <code>roemer run --from</code>. For every other run:</p>
 <pre><code class="language-sh">roemer run --out results bns.toml                          # t_end = 1000, [checkpoint] keep_last = true
 roemer run --out results_2000 --from results/checkpoints/bns.ckpt bns.toml   # the same file with t_end = 2000
 </code></pre>
@@ -790,11 +799,11 @@ stays in the format it was run with.</li>
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -803,7 +812,7 @@ stays in the format it was run with.</li>
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

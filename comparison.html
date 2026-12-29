@@ -10,11 +10,19 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/comparison.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Comparison — Numerical Solution">
+	<meta property="og:description" content="How Roemer compares with the established numerical-relativity codes: language, method, black holes, mesh refinement, matter, GPU, clusters, focus and licence.">
+	<meta property="og:url" content="https://numericalsolution.com/comparison.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="index.html"><img src="img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">The software</div>
@@ -62,10 +70,10 @@
 <tr><td>Method</td><td>Z4c, CCZ4 and Z4cc, finite differences; BSSN (0.8.1); generalized harmonic (0.11)</td><td>BSSN and Z4c, finite differences</td><td>Z4c, finite differences (matter: finite volumes)</td><td>Generalized harmonic, discontinuous Galerkin</td><td>CCZ4, finite differences</td></tr>
 <tr><td>Black holes</td><td>Punctures, horizons with spin and multipoles, head-on collisions, orbiting binaries through merger; excision for holes at rest (0.11)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Mesh refinement</td><td>Nested, moving and adaptive boxes, one chain per black hole, on the processor and the GPU</td><td>Yes</td><td>Yes (adaptive, a tree of equal blocks)</td><td>Yes</td><td>Yes (adaptive)</td></tr>
-<tr><td>Matter</td><td>Perfect fluid, magnetic fields (0.10; not validated against a published merger), nuclear tables, neutrinos, boson and Proca stars, Maxwell, your own matter</td><td>Many modules (fluids, MHD, neutrinos)</td><td>Fluids, MHD, nuclear tables, neutrinos (M1)</td><td>Fluids, MHD</td><td>Scalar and vector fields</td></tr>
-<tr><td>GPU</td><td>Yes, for everything that evolves the equations: black holes, moving and adaptive refinement, fluids, magnetic fields, neutrinos, boson and Proca stars, cosmology. NVIDIA and AMD, 33 models tested. Results identical to the processor&rsquo;s to the last bit. Several cards in one run; RAM expansion for grids larger than the card</td><td>Yes, in its newer modules (CarpetX): spacetime and magnetised fluids, run on AMD and NVIDIA cards</td><td>No: processors only. Its re-implementation AthenaK, a separate code, runs on AMD and NVIDIA cards</td><td>Experimental</td><td>Through its successor GRTeclyn: NVIDIA, AMD and Intel cards; black holes and scalar fields so far</td></tr>
+<tr><td>Matter</td><td>Perfect fluid, magnetic fields (0.10; the comparison with a published merger fails), nuclear tables, neutrinos, boson and Proca stars, Maxwell, your own matter</td><td>Many modules (fluids, MHD, neutrinos)</td><td>Fluids, MHD, nuclear tables, neutrinos (M1)</td><td>Fluids, MHD</td><td>Scalar and vector fields</td></tr>
+<tr><td>GPU</td><td>Yes, for everything but two experimental parts (hyperboloidal slices, and an expanding exterior for cosmology): black holes, moving and adaptive refinement, fluids, magnetic fields, neutrinos, boson and Proca stars, cosmology. NVIDIA and AMD, 33 models tested. Results identical to the processor&rsquo;s to the last bit. Several cards in one run; RAM expansion for grids larger than the card</td><td>Yes, in its newer modules (CarpetX): spacetime and magnetised fluids, run on AMD and NVIDIA cards</td><td>No: processors only. Its re-implementation AthenaK, a separate code, runs on AMD and NVIDIA cards</td><td>Experimental</td><td>Through its successor GRTeclyn: NVIDIA, AMD and Intel cards; black holes and scalar fields so far</td></tr>
 <tr><td>Several computers</td><td>Small ones: one run on up to four cards in one computer, or, for black holes, on the cards of two computers joined by a cable, NVIDIA and AMD together. Not yet tried on a supercomputer. Many independent runs: <code>roemer cluster</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Performance</td><td>One A100: 31 to 35 million points per second, black holes on refined grids. Four A100: 3.99 times as fast as one. One RTX 4090: 15 to 18 million</td><td>One die of an AMD MI250X (it has two): 9.5 million, with a magnetised fluid. Run on up to 32,768 dies</td><td>On processors: more than 80&nbsp;% strong-scaling efficiency beyond 100,000 cores. AthenaK: one A100, 13.6 million; run on up to 65,536 GPUs</td><td>No comparable figure found</td><td>No comparable figure found</td></tr>
+<tr><td>Performance</td><td>One A100: 31 to 35 million points per second, black holes on refined grids. Four A100: 3.99 times as fast as one. One RTX 4090: 15 to 18 million. All with versions before 0.17</td><td>One die of an AMD MI250X (it has two): 9.5 million, with a magnetised fluid. Run on up to 32,768 dies</td><td>On processors: more than 80&nbsp;% strong-scaling efficiency beyond 100,000 cores. AthenaK: one A100, 13.6 million; run on up to 65,536 GPUs</td><td>No comparable figure found</td><td>No comparable figure found</td></tr>
 <tr><td>Main focus</td><td>Computational equivalence, hardware anyone can buy, open research</td><td>Community framework, many physics modules</td><td>Mergers of black holes and neutron stars on supercomputers</td><td>Binary black holes at high accuracy</td><td>Fundamental fields, cosmology</td></tr>
 <tr><td>Licence</td><td>MIT OR Apache-2.0</td><td>GPL / LGPL (per module)</td><td>BSD-3-Clause</td><td>MIT</td><td>BSD-3-Clause</td></tr>
 </tbody>
@@ -98,11 +106,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -111,7 +119,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="key/ns.public.txt">Public GPG key</a></li>

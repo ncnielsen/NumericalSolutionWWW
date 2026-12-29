@@ -10,11 +10,19 @@
 	<meta name="description" content="Roemer user guide: Standard benchmarks.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/docs/benchmarks.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Standard benchmarks — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Standard benchmarks.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/benchmarks.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -38,8 +46,8 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#settings-that-matter">Settings that matter</a></li><li><a href="#what-to-expect-and-what-fails">What to expect, and what fails</a></li><li><a href="#which-z4c">Which Z4c</a></li><li><a href="#ccz4-and-z4cc">CCZ4 and Z4cc</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#the-algebraic-constraints">The algebraic constraints</a></li><li><a href="#with-the-algebraic-constraints-imposed">With the algebraic constraints imposed</a></li><li><a href="#results">Results</a></li></ol></aside>
-		<div class="content prose guide">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html" aria-current="page">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#settings-that-matter">Settings that matter</a></li><li><a href="#what-to-expect-and-what-fails">What to expect, and what fails</a></li><li><a href="#which-z4c">Which Z4c</a></li><li><a href="#ccz4-and-z4cc">CCZ4 and Z4cc</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#the-algebraic-constraints">The algebraic constraints</a></li><li><a href="#with-the-algebraic-constraints-imposed">With the algebraic constraints imposed</a></li><li><a href="#results">Results</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>How do you know an evolution code is right? One good way is to run the problems everyone else runs, where
 the answers are known. The community “Apples with Apples” testbeds (Alcubierre et al., <em>Toward standard testbeds for
 numerical relativity</em>, Class. Quantum Grav. 21, 589 (2004)) compare evolution codes on simple
@@ -92,7 +100,7 @@ grows on top, faster at higher resolution. To get settings that work, follow the
 the A = 0.1 gauge wave passes with damped CCZ4 (as in the paper) and, at ρ ≥ 2, with damped Z4c.
 <code>benchmarks/runs/testbeds/run_paper_settings.sh</code> runs the whole matrix this way.</p>
 <h2 id="what-to-expect-and-what-fails"><a class="header" href="#what-to-expect-and-what-fails">What to expect, and what fails</a></h2>
-<p>Judged against marks taken from the published runs, not every test passes. Know these four before you read your own output:</p>
+<p>Judged against criteria taken from the published runs, not every test passes. Know these four before you read your own output:</p>
 <ul>
 <li><strong>Robust stability: the noise does grow.</strong> No run crashes and the growth is not exponential, but without damping and
 dissipation the error of γ_xx rises from 1.4·10⁻⁹ at t = 10 to 1.6·10⁻⁶ at t = 1000 (Z4c, ρ = 1), eleven-fold between
@@ -179,7 +187,7 @@ data that violate the two on purpose, as the robust-stability test’s noise doe
 </code></pre>
 <p>The short runs converge at fourth order with the option as they do without it, for all four formulations (<code>solver/tests/convergence_algebraic.rs</code>).
 In the long run the noise then grows only linearly or less: without damping and dissipation the error of γ_xx at t = 1000 is 2.7·10⁻⁸ instead of 1.6·10⁻⁶ (Z4c, ρ = 1), and between
-t = 500 and 1000 it grows at most two-fold instead of eleven-fold, at ρ = 1, 2 and 4, with Z4c and CCZ4. In new runs with three samples of the noise the test meets all its marks with the option, and misses eight without it (<code>verification/new-checks-0.15/README.md</code>). The other failures named above stay as they are with the option: expanding
+t = 500 and 1000 it grows at most two-fold instead of eleven-fold, at ρ = 1, 2 and 4, with Z4c and CCZ4. In new runs with three samples of the noise the test meets all its criteria with the option, and misses eight without it (<code>verification/new-checks-0.15/README.md</code>). The other failures named above stay as they are with the option: expanding
 Gowdy ends at the same times, the gauge waves in the puncture gauge behave the same, and the errors of collapsing Gowdy change by 3 % at most (<code>verification/algebraic-constraints/README.md</code>).</p>
 <h2 id="results"><a class="header" href="#results">Results</a></h2>
 <p>The results, compared with the published ones (Alcubierre et al. 2004; Daverio, Dirian &amp; Mitsou 2018), are on
@@ -199,11 +207,11 @@ Gowdy ends at the same times, the gauge waves in the puncture gauge behave the s
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -212,7 +220,7 @@ Gowdy ends at the same times, the gauge waves in the puncture gauge behave the s
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

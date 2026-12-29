@@ -10,11 +10,19 @@
 	<meta name="description" content="Roemer user guide: Output reference.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/docs/outputs.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Output reference — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Output reference.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/outputs.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -38,8 +46,8 @@
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>User guide</strong><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol><strong class="toc-sub">On this page</strong><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the chi_floor attribute</a></li><li><a href="#horizons-to-be-careful-with-the-attributes-series_too_coarse-series_large_expansion-and-series_shrinks">Horizons to be careful with: the attributes &lt;series&gt;_too_coarse, &lt;series&gt;_large_expansion and &lt;series&gt;_shrinks</a></li><li><a href="#the-spheres-of-ψ₄-and-adm-the-attributes-series_rings-and-series_short_waves">The spheres of Ψ₄ and adm: the attributes &lt;series&gt;_rings and &lt;series&gt;_short_waves</a></li><li><a href="#outputs-without-a-horizon">Outputs without a horizon</a></li><li><a href="#the-time-step-of-a-universe-the-background_error-attribute">The time step of a universe: the background_error attribute</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-what-the-output-says">When a run fails: what the output says</a></li><li><a href="#the-failure-snapshot">The failure snapshot</a></li></ol></aside>
-		<div class="content prose guide">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html" aria-current="page">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#what-exactly-ran">What exactly ran</a></li><li><a href="#checkpointsnameckpt-after-the-end">checkpoints/&lt;name&gt;.ckpt after the end</a></li><li><a href="#the-rest-mass-budget-the-fluid_interventions-series">The rest-mass budget: the fluid_interventions series</a></li><li><a href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the chi_floor attribute</a></li><li><a href="#horizons-to-be-careful-with-the-attributes-series_too_coarse-series_large_expansion-and-series_shrinks">Horizons to be careful with: the attributes &lt;series&gt;_too_coarse, &lt;series&gt;_large_expansion and &lt;series&gt;_shrinks</a></li><li><a href="#the-spheres-of-ψ₄-and-adm-the-attributes-series_rings-and-series_short_waves">The spheres of Ψ₄ and adm: the attributes &lt;series&gt;_rings and &lt;series&gt;_short_waves</a></li><li><a href="#outputs-without-a-horizon">Outputs without a horizon</a></li><li><a href="#the-time-step-of-a-universe-the-background_error-attribute">The time step of a universe: the background_error attribute</a></li><li><a href="#3d-output-and-visualisations-the-fields-observer">3D output and visualisations: the fields observer</a></li><li><a href="#tracer-histories-the-tracers-observer">Tracer histories: the tracers observer</a></li><li><a href="#when-a-run-fails-what-the-output-says">When a run fails: what the output says</a></li><li><a href="#the-failure-snapshot">The failure snapshot</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>These are the files a run writes to its output folder: the time series of what was
 measured, checkpoints, fields for pictures, and a record of exactly what ran. This
 chapter says what they hold, so you can turn the numbers into results.</p>
@@ -82,8 +90,8 @@ since the row before (the first row: zeros). The terms are explained in <a href=
 </table></div>
 </div>
 <p>At the end the attribute <code>fluid_interventions</code> sums up the whole run (cells and rest mass per path, the outflow, the
-regrids, the zeroed fluxes and where the first one was), and the log has the same line. While the run goes on, the
-attribute <code>fluid_budget_pending</code> holds the counters of the last checkpoint, for a resume.</p>
+regrids, the zeroed fluxes and where the first one was), and the log has the same line. Checkpoints keep
+the counters (section <code>fluid.budget</code>), so a resumed run writes the rows of one run straight through.</p>
 <h2 id="where-the-floor-of-χ-acts-the-chi_floor-attribute"><a class="header" href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the <code>chi_floor</code> attribute</a></h2>
 <p>The evolution uses χ = 10⁻⁶ wherever χ is smaller. This is meant for the few points next to a black hole’s puncture, where χ = ψ⁻⁴
 goes to 0. In a <a href="cosmology.html">cosmological run</a> the floor is 10⁻⁶/a_ref² and follows the expansion.
@@ -168,8 +176,7 @@ check that it stays at round-off), each the mean of the eight cells about a poin
 or the scalar potential Φ of a Proca star (NaN on boxes that carry no matter).</li>
 </ul>
 <p>Scalar–Gauss–Bonnet runs (<code>system = "scalar_gauss_bonnet"</code>) have a <code>fields</code> observer of their own, with the same keys and files:
-<code>phi</code> (the scalar) and <code>alpha</code> (the lapse of g_ab), NaN at excised points; several <code>fields</code> observers write
-<code>&lt;name&gt;_fields_1.xmf</code>, <code>&lt;name&gt;_fields_2.xmf</code>, …</p>
+<code>phi</code> (the scalar) and <code>alpha</code> (the lapse of g_ab), NaN at excised points.</p>
 <p><code>H</code> and <code>M</code> are NaN within four points of a box’s faces, and the Ψ₄ fields within five, where their stencils
 would leave the box. The derived fields are computed on the processor when they are written; on the GPU the
 state is copied back for every observer step anyway, so they work the same there.</p>
@@ -182,16 +189,18 @@ what you see is exactly what the simulation held. The levels overlap: the coarse
 waves travel, and the fine ones hold the black holes. To make one picture, paint the levels from coarsest to
 finest, so each point shows the finest level that has it; <code>benchmarks/tools/render_fields.py</code> does exactly
 that (and in ParaView you can show one level at a time, or put the finer blocks on top).</p>
-<p><strong>Files.</strong> For a run <code>&lt;name&gt;</code> and the observer’s series <code>fields</code> (or <code>fields_&lt;k&gt;</code> when a file has several):</p>
+<p><strong>Files.</strong> For a run <code>&lt;name&gt;</code> and an observer without a name of its own, whose series is <code>fields</code>:</p>
 <pre><code class="language-text">&lt;name&gt;_fields.xmf            the XDMF file: every output so far, a temporal collection
 &lt;name&gt;_fields/000000.h5      one HDF5 file per output time (000001.h5, …)
     /level&lt;L&gt;_box&lt;B&gt;/&lt;field&gt;   [nz][ny][nx] (vectors [nz][ny][nx][3]), float64 or float32; on a plane one of
                                the three sizes is 1
 </code></pre>
 <p>Each block is a uniform grid (XDMF <code>3DCoRectMesh</code>, geometry <code>ORIGIN_DXDYDZ</code> in the global coordinates), so
-nested levels and boxes that move or merge (<code>follow</code>, <code>[grid.chains]</code>) appear exactly as they were. The run’s main
+nested levels and boxes that move or merge (<code>[grid.follow]</code>, <code>[grid.chains]</code>) appear exactly as they were. The run’s main
 file <code>&lt;name&gt;.h5</code> records the outputs too: series <code>fields</code> (t, blocks) and <code>fields_blocks</code> (output, level, box,
 origin x0/y0/z0, spacing dx, points nx/ny/nz).</p>
+<p><strong>Several <code>fields</code> observers.</strong> A second observer of the same kind needs a <code>name</code>, and its files and series carry it. With <code>name = "whole"</code> they are
+<code>&lt;name&gt;_whole.xmf</code>, <code>&lt;name&gt;_whole/000000.h5</code>, …, and the series <code>whole</code> and <code>whole_blocks</code>.</p>
 <p><strong>Opening the files.</strong></p>
 <ul>
 <li><em>ParaView:</em> File → Open → <code>&lt;name&gt;_fields.xmf</code>, choose “XDMF Reader” (or “Xdmf3 Reader S”), Apply. The times
@@ -232,7 +241,7 @@ rho_min = 1e-8           # optional: only matter denser than this (default 100 �
 integrate_every_steps = 1  # steps of level 1 per tracer step
 unbound = "bernoulli"    # or "geodesic"
 </code></pre>
-<p>For an observer whose series is <code>tracers</code> (or <code>tracers_&lt;k&gt;</code> when a file has several):</p>
+<p>For an observer without a <code>name</code> of its own (with one, that name stands in place of <code>tracers</code> at the start of each series):</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -294,11 +303,11 @@ horizon exists, and then a copy of the finest boxes per fine step.</p>
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -307,7 +316,7 @@ horizon exists, and then a copy of the finest boxes per fine step.</p>
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

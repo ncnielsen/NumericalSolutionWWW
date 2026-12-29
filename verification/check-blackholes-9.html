@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/verification/check-blackholes-9.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Initial data on refinement boxes — Verification — Numerical Solution">
+	<meta property="og:description" content="Initial data on refinement boxes: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/check-blackholes-9.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,17 +37,17 @@
 		</nav>
 	</div>
 </header>
-<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-blackholes.html">Black holes, horizons and mesh refinement</a><a href="area-blackholes-self.html">Roemer’s own results</a><span aria-current="page">Initial data on refinement boxes</span></nav><h1>Initial data on refinement boxes</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.6</span></p><h2>The problem</h2><p class="tell">The data for two moving black holes are computed on nested boxes. The holes do not know how large we made the boxes, so the result should not depend on it.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Relative difference</dt><dd>The difference divided by the value itself: 10⁻⁶ is one part in a million.</dd></div></dl><h2>What it had to meet</h2><p class="tell">Data for two different box sizes must agree. The test exists because they once did not.</p><ul class="marks"><li class="plain">a test requires the same data for two box sizes</li></ul><h2>Why it passed</h2><p class="tell">Passed: the difference is 7×10⁻⁶. Before a repair in 0.6 it was 6×10⁻⁴.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>Bowen&ndash;York data no longer depend on the boxes' sizes: the difference between two box sizes is 7&middot;10<sup>&minus;6</sup>, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6.</p></section><section><h3>Expected</h3><p>No dependence on the boxes</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-blackholes-6.html"><small>← Previous check</small>On the GPU</a><a class="next" href="check-blackholes-11.html"><small>Next check →</small>Adaptive refinement</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+<main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-blackholes.html">Black holes, horizons and mesh refinement</a><a href="area-blackholes-self.html">Roemer’s own results</a><span aria-current="page">Initial data on refinement boxes</span></nav><h1>Initial data on refinement boxes</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.6</span></p><h2>The problem</h2><p class="tell">The data for two moving black holes are computed on nested boxes. The holes do not know how large we made the boxes, so the result should not depend on it.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Relative difference</dt><dd>The difference divided by the value itself: 10⁻⁶ is one part in a million.</dd></div></dl><h2>What it had to meet</h2><p class="tell">Data for two different box sizes must agree. The test exists because they once did not.</p><ul class="marks"><li class="plain">a test requires the same data for two box sizes</li></ul><h2>Why it passed</h2><p class="tell">Passed: the difference is 7×10⁻⁶. Before a repair in 0.6 it was 6×10⁻⁴.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>Bowen&ndash;York data no longer depend on the boxes' sizes: the difference between two box sizes is 7&middot;10<sup>&minus;6</sup>, against 6&middot;10<sup>&minus;4</sup> before the fix in 0.6.</p></section><section><h3>Expected</h3><p>No dependence on the boxes</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-blackholes-6.html"><small>← Previous check</small>On the GPU</a><a class="next" href="check-blackholes-11.html"><small>Next check →</small>Adaptive refinement</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 
 <footer class="site-footer">
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -48,7 +56,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

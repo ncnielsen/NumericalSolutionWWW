@@ -283,16 +283,17 @@ def devices():
                          ("GPU tests, time", x.get("suite", "not recorded")), ("Note", note),
                          ("Other", "".join(f'<li>{o["text"]} ({src_link(o["source"], "source")})</li>' for o in x.get("other", []))),
                          ("Record", src_link(x["source"]) if "source" in x else "")]
-                speed, memory = f'{d["z4c_ns"]:.1f}<span class="u">&nbsp;ns</span>', x.get("memory", "not recorded")
+                speed, memory = f'{d["z4c_ns"]:.1f}<span class="u">&nbsp;ns</span>' + (f'<br><small>0.17:&nbsp;{x["z4c_ns_017"]:.1f}</small>' if "z4c_ns_017" in x else ""), x.get("memory", "not recorded")
             else:
                 status, version, speed, memory = f'<span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span>', *['<span class="wide">&mdash;</span>'] * 3
                 more.append(("Note", d["note"]))
             body += line(f'<strong>{d["vendor"]} {d["devices"]}</strong>', more, status, version, speed, memory)
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
     out.append(f'<p class="small">{len(cards)} models tested, {len(cards) - len(current)} of them with the basic tests of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
-               '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster, measured on the date of the test. '
+               '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster, measured from 11 to 13 December 2026 with versions 0.2 to 0.6. '
+               f'&ldquo;0.17&rdquo;: the same with the kernels of release 0.17, on 129&sup3; and 193&sup3; points, 27 December 2026 (<a href="{GH}context_ai_assisted_development/08_documentation/rebuild_equations_card.md">record</a>); only two cards were measured again, so the order of the cards may have changed. '
                'The wave equation is the scalar one on a 256&sup3; grid (GP2). &ldquo;GPU tests, time&rdquo; is the whole GPU test suite of that day, with its number of tests. '
-               'The code is mostly limited by memory speed, so double-precision throughput alone does not rank the cards. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
+               'What sets the speed on an RTX 4090 is its throughput in double precision, not its memory (same record). Most consumer and workstation cards compute much slower in double than in single precision, so look at that number first; on data-centre cards with full double precision the speed of the memory matters more. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
                f'Sources: {src_link("gpu/devices.json", "gpu/devices.json")} in the repository, <a href="{GH}benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a> and each card&rsquo;s record.</p>')
     return "\n".join(out)
 
@@ -645,7 +646,7 @@ def measurements_overview_problems():
     for key in ("r1", "bns", "sigw"):
         p = next(p for p in d["problems"] if p["id"] == key)
         r = next(r for r in runs if r["problem"] == key and r.get("main"))
-        body += f'<li><a href="{places[key]}">{p["name"]}</a>: <strong>{run_cells(r)[1]}</strong> on one {r["hardware"]}; {r["grid"]}.</li>\n'
+        body += f'<li><a href="{places[key]}">{p["name"]}</a>: <strong>{run_cells(r)[1]}</strong> on {"" if r["hardware"][0].isdigit() else "one "}{r["hardware"]}; {r["grid"]}.</li>\n'
     return ("<ul>\n" + body + "</ul>\n"
             f'<p>All {len(d["problems"])} problems and their {len(runs)} runs, with hardware, grid, wall time and cost: <a href="scalability/measurements.html">Measured performance</a>.</p>')
 
@@ -655,7 +656,9 @@ def measurements_overview_gpus():
     cards = sorted(measured_cards(), key=lambda c: c["z4c_ns"])
     own = next(c for c in cards if c["x"]["tested"].get("current"))
     say = lambda c: f'{c["z4c_ns"]:.1f}&nbsp;ns on the {c["vendor"]} {c["devices"]}'
-    return (f'<p>One evaluation of Einstein&rsquo;s equations takes, per grid point, from {say(cards[0])} to {say(cards[-1])}; {say(own)}, the card that runs every release&rsquo;s tests. '
+    new = [c for c in cards if "z4c_ns_017" in c["x"]]
+    return (f'<p>One evaluation of Einstein&rsquo;s equations takes, per grid point, from {say(cards[0])} to {say(cards[-1])}; {say(own)} (11 to 13 December 2026, versions 0.2 to 0.6). '
+            'With the kernels of release 0.17 it takes ' + " and ".join(f'{c["x"]["z4c_ns_017"]:.1f}&nbsp;ns on the {c["devices"]}' for c in new) + '. '
             f'All {len(cards)} tested models, with their speed, memory and the version tested: <a href="scalability/gpus.html#devices">Supported GPUs</a>.</p>')
 
 
@@ -1298,15 +1301,11 @@ def render(name, prefix, facts):
         # the stylesheet's address carries a fingerprint of its content, so browsers fetch every new version
         import hashlib
         v = hashlib.sha256(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:10]
-        return partial("head.html").replace("assets/site.css", f"assets/site.css?v={v}").replace("{{prefix}}", prefix)
+        return partial("head.html").replace("assets/site.css", f"assets/site.css?v={v}").replace("{{prefix}}", prefix).replace("{{url}}", CURRENT["url"]).replace("{{title}}", CURRENT["title"]).replace("{{description}}", CURRENT["description"])
     if name == "features_cards":
         # Home: the card form of data/capabilities.json (the Features tab's table is the long form)
         cards = "".join(f'\t\t\t<div class="card"><h3>{c["card"]["title"]}</h3><p>{c["card"]["text"]}</p></div>\n' for c in load("capabilities.json") if "card" in c)
         return '<div class="cards three">\n' + cards + "\t\t</div>"
-    if name == "roadmap_table":
-        rows = "".join(f'<tr><td>{s["step"]}</td><td>{s["what"]}</td><td><span class="pill {s["pill"]}">{s["status"]}</span></td></tr>\n' for s in steps)
-        return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th>Milestone</th><th>What it adds</th>'
-                '<th style="width:150px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
     if name in ("versions_plan", "versions_released"):
         # data/versions.json: the versions under way and planned first (versions_plan), the released ones apart (versions_released)
         vs = [v for v in load("versions.json") if v["status"].startswith("Released") == (name == "versions_released")]
@@ -1321,13 +1320,6 @@ def render(name, prefix, facts):
                        f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th>'
                 '<th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
-    if name == "roadmap_status":
-        now = [s for s in steps if s["pill"] == "wip"]
-        later = [s for s in steps if s["pill"] == "todo"]
-        li = "".join(f'<li><strong>{s["step"]}:</strong> {s["what"]}</li>\n' for s in now)
-        return (f"<p>Under way on the main branch:</p>\n<ul>\n{li}</ul>\n<p>Planned next: "
-                + "; ".join(s["step"] for s in later)
-                + f'. The details and the order are on the <a href="{prefix}roadmap.html">roadmap</a>.</p>')
     if name == "news_latest":
         latest = sorted([n for n in news if "summary" in n], key=lambda n: n["date"], reverse=True)[:3]
         return '<ul class="log">\n' + "".join(f'\t\t\t<li><strong>{n["headline"]}</strong> {n["summary"]}</li>\n' for n in latest) + "\t\t</ul>"
@@ -1435,6 +1427,16 @@ def build(check=False):
     facts["research_count"] = words[n] if n < len(words) else str(n)
     n = sum(1 for a in load("verification.json")["areas"] for it in a["items"] if it.get("paper"))  # comparisons with published papers
     facts["comparisons_count"] = words[n] if n < len(words) else str(n)
+    papers = [it for a in load("verification.json")["areas"] for it in a["items"] if it.get("paper")]
+    facts["criteria_before"] = sum(it["judged"] == "criteria set before the result was known" for it in papers)
+    # Home: the "Apples with Apples" comparisons with papers, counted
+    v = [it["verdict"] for a in load("verification.json")["areas"] if a["id"] == "benchmarks" for it in a["items"] if it.get("paper")]
+    won, opt, lost = sum(x.startswith("pass") for x in v), v.count("pass with option"), v.count("fail")
+    facts["apples"] = (f"{words[won]} of the {words[len(v)]} comparisons pass" + (f", {words[opt]} of them only with an option that is off by default" if opt else "")
+                       + f"; {words[lost]} miss at least one criterion" + (f"; {words[len(v) - won - lost]} in progress" if len(v) > won + lost else ""))
+    # the version whose whole GPU suite last ran on our two cards (data/measurements.json, from the release records)
+    for key, card in (("suite_nvidia", "GeForce RTX 4090"), ("suite_amd", "Radeon RX 9070 XT")):
+        facts[key] = load("measurements.json")["gpus"][card]["tested"]["code"].rsplit(".", 1)[0]
     if not os.path.exists(MATRIX):
         print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
     header, footer = partial("header.html"), partial("footer.html")
@@ -1448,10 +1450,17 @@ def build(check=False):
         cur = section(p)
         CURRENT["page"] = p.replace(os.sep, "/")
         s = written.get(p, old)
+        # canonical address and link preview (partials/head.html), from the page's own title and description
+        CURRENT["url"] = "https://numericalsolution.com/" + ("" if CURRENT["page"] == "index.html" else CURRENT["page"])
+        CURRENT["title"] = re.search(r"<title>(.*?)</title>", s, flags=re.S)[1].strip()
+        found = re.search(r'<meta name="description" content="([^"]*)"', s)
+        CURRENT["description"] = found[1] if found else CURRENT["title"]
         h = header.replace("{{prefix}}", prefix)
         for label in LABELS:
             h = h.replace(f"{{{{cur:{label}}}}}", ' aria-current="page"' if label == cur else "")
         s = re.sub(r'<header class="site-header">.*?</header>', lambda m: h, s, count=1, flags=re.S)
+        s = re.sub(r'(<main[^>]*>)(<a id="text" tabindex="-1"></a>)?', r'\1<a id="text" tabindex="-1"></a>', s, count=1)  # where "Skip to the text" leads
+        s = re.sub(r"<video (?![^>]*\bcontrols\b)", "<video controls ", s)  # every film can be stopped
         s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer.replace("{{prefix}}", prefix), s, count=1, flags=re.S)
 
         def gen(m):
