@@ -1,13 +1,11 @@
 [
  {
   "step": "Release 0.1",
-  "what": "Roemer as installable Rust crates (<a href=\"https://crates.io/crates/roemer-core\">crates.io</a>, <a href=\"https://docs.rs/roemer-core\">docs.rs</a>): user-defined matter on CPU and GPU, TOML run files, the <code>nr-run</code> program.",
   "pill": "done",
   "status": "Released 11 Dec 2026"
  },
  {
   "step": "Standard benchmarks",
-  "what": "The community &ldquo;Apples with Apples&rdquo; tests and comparisons with published results (<a href=\"verification.html#benchmarks\">results</a>). All tests of the specification now run, the shifted gauge wave and Gowdy waves included.",
   "pill": "done",
   "status": "Done (0.2)",
   "versions": [
@@ -16,7 +14,6 @@
  },
  {
   "step": "Black holes",
-  "what": "Puncture initial data (Brill&ndash;Lindquist, Bowen&ndash;York), an apparent-horizon finder that also catches common horizons near the critical separation, head-on collisions with their waveform. Orbiting binaries through merger and ringdown (0.6). Next: unequal masses and spins, recoil kicks, spectral-accuracy initial data (0.7).",
   "pill": "done",
   "status": "Done (0.6)",
   "cap": "Yes: punctures, apparent horizons, head-on collisions (0.2); orbiting pairs <a href=\"{{prefix}}roadmap.html\">in development</a>",
@@ -26,7 +23,6 @@
  },
  {
   "step": "Mesh refinement",
-  "what": "Fixed and moving nested boxes, on the processor and the GPU (computationally equivalent), boxes that follow the black holes (0.5), one chain of boxes per black hole merged as they meet (0.6), moved on the GPU itself (0.7), and adaptive refinement by an error criterion and by tags from users and matter models (0.8). Later, without a date: adaptive refinement with fluids.",
   "pill": "done",
   "status": "Adaptive done (0.8)",
   "cap": "Fixed (box-in-box), on the processor (0.2); on the GPU <a href=\"{{prefix}}roadmap.html\">planned</a>",
@@ -36,109 +32,91 @@
  },
  {
   "step": "Release 0.2",
-  "what": "Standard benchmarks with CCZ4 as an option next to Z4c, black holes (punctures, apparent horizons, a head-on collision with its common horizon), fixed mesh refinement on the CPU, and run-file format 2 with HDF5 output (<a href=\"https://crates.io/crates/roemer-core\">crates.io</a>).",
   "pill": "done",
   "status": "Released 12 Dec 2026"
  },
  {
   "step": "Release 0.3",
-  "what": "Neutron stars: a relativistic perfect fluid coupled to Einstein's equations (Valencia formulation, shock capturing), TOV stars in run files, validated by the exact shock tube and the published oscillation frequencies (within 1%); on the processor, on uniform grids. AMD GPUs through the HIP backend, tested on an RX 9070 XT (<a href=\"https://crates.io/crates/roemer-core\">crates.io</a>).",
   "pill": "done",
   "status": "Released 12 Dec 2026"
  },
  {
   "step": "Release 0.4",
-  "what": "Neutron stars on the GPU: the fluid kernels in CUDA and HIP, alone or coupled to Z4c, computationally equivalent to the processor on NVIDIA and AMD (RTX 4090, MI300X), about 40 times faster than eight processor threads; <code>device = \"gpu\"</code> for stars in run files (<a href=\"https://crates.io/crates/roemer-core\">crates.io</a>).",
   "pill": "done",
   "status": "Released 12 Dec 2026"
  },
  {
   "step": "Release 0.5",
-  "what": "Black holes on the GPU: mesh refinement in GPU kernels (computationally equivalent to the processor), refinement boxes that follow the black holes, every run file on the GPU, and a horizon finder that catches the common horizon as soon as it forms. Also the run farm <code>nr-farm</code>, which sends independent runs to several machines over a private network. Star runs gain perturbations and a horizon search (neutron-star collapse) (<a href=\"https://crates.io/crates/roemer-core\">crates.io</a>).",
   "pill": "done",
   "status": "Released 13 Dec 2026"
  },
  {
   "step": "Release 0.6",
-  "what": "Orbiting black-hole binaries: one chain of refinement boxes per black hole, followed and merged on the GPU; every &Psi;<sub>4</sub> mode extrapolated to infinity and the strain; horizon spin with an approximate Killing vector and horizon multipoles; the R1 binary at three resolutions against the catalogue (<a href=\"verification/orbiting-binary/index.html\">The orbiting binary</a>); study plugins; a fix of the black holes' initial data on refinement boxes (<a href=\"https://crates.io/crates/roemer-core\">crates.io</a>).",
   "pill": "done",
   "status": "Released 13 Dec 2026"
  },
  {
   "step": "Release 0.7",
-  "what": "Precise initial data and speed: spectral-accuracy binary initial data, multigrid for the initial-data solves, refinement boxes moved on the GPU, horizon diagnostics 6&ndash;9 times cheaper, fused RK4 stages on the GPU, 3D and orbital-plane output with visualisations, and an integration test before every release; the R1 binary&rsquo;s waveform converges to the SXS catalogue&rsquo;s.",
   "pill": "done",
   "status": "Released 14 Dec 2026"
  },
  {
   "step": "Release 0.8",
-  "what": "Adaptive refinement and general initial data: refinement by an error criterion and by tags from users and matter models, initial data in the extended conformal thin-sandwich formulation, a constraint solve on the GPU, farm runs verified by duplicates, and the Python interface on PyPI.",
   "pill": "done",
   "status": "Released 14 Dec 2026"
  },
  {
   "step": "Release 0.8.1",
-  "what": "BSSN as a fourth formulation, for comparisons with published BSSN runs (the R1 merger-time question).",
   "pill": "done",
   "status": "Released 15 Dec 2026"
  },
  {
   "step": "Release 0.9",
-  "what": "Neutron-star mergers: fluids on refined grids (on the processor and the GPU), higher-order fluid numerics, piecewise-polytropic equations of state with a thermal part, imported binary-neutron-star initial data (LORENE), tracer particles; a benchmark merger against published runs.",
   "pill": "done",
   "status": "Released 16 Dec 2026"
  },
  {
   "step": "Release 0.10",
-  "what": "Magnetic fields, tabulated nuclear equations of state, neutrinos, FUKA initial data, boson and Proca stars, refinement trees larger than the card&rsquo;s memory (RAM expansion), one run loop and checkpoint format, run-file format 3 and the extension registry. The release failed two of the five criteria of its reproduction test, a published magnetised neutron-star merger (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>).",
   "pill": "done",
   "status": "Released 20 Dec 2026"
  },
  {
   "step": "Release 0.11",
-  "what": "The generalized harmonic formulation with excision for black holes at rest, scalar&ndash;Gauss&ndash;Bonnet gravity, and cosmology: an expanding universe filled with radiation and its gravitational waves. One of two cosmology comparisons with a published calculation missed its criterion; two new runs passed a new one (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.11</a>). <strong>Corrected on 24 December:</strong> this comparison is in progress, because the new criterion was set with the first results known.",
   "pill": "done",
   "status": "Released 20 Dec 2026"
  },
  {
   "step": "Release 0.12",
-  "what": "Waveforms at null infinity by Cauchy-characteristic extraction, compared with a published simulation (in progress; until 24 December called passed); visualisations of cosmology runs. The gravitational-wave memory (its validation failed), superradiance (missed its mark) and hyperboloidal slices ship as experimental; the collision of two boson stars was not run (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations, as of the latest release</a>).",
   "pill": "done",
   "status": "Released 21 Dec 2026"
  },
  {
   "step": "Release 0.13",
-  "what": "The gravitational-wave memory validated at the worldtube r = 30 (one mark missed at r = 50) and superradiance at one configuration, narrowly; refinement boxes that follow boson stars; completed runs that can be continued; three more comparisons with papers in the release integration test. Still open: the boson-star collision against its paper, and two criteria of the magnetised merger (<a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations, as of the latest release</a>).",
   "pill": "done",
   "status": "Released 22 Dec 2026"
  },
  {
   "step": "Release 0.14",
-  "what": "Eight comparisons with papers judged again, with marks fixed first: three pass, four fail (a star in equilibrium, the migration of an unstable star, the binary neutron-star merger, the waves extrapolated to infinity), and one, the head-on collision, was still running. Corrected on 24 December: the black-hole binary, one of the three, is in progress, and the head-on collision fails. Two silent errors on the GPU repaired; keys that change nothing refused; RAM expansion as the one name for grids larger than the card&rsquo;s memory (<a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.14</a>).",
   "pill": "done",
   "status": "Released 23 Dec 2026"
  },
  {
   "step": "Release 0.15",
-  "what": "One black-hole run on the graphics cards of two computers joined by a cable, computationally equivalent to one card: about 1.5 to 1.6 times as fast as the faster card alone for large grids, slower for a small one. &Psi;<sub>4</sub> at a finite radius repaired; faults that gave a wrong result without a message mended, refused or warned of; four options for the evolution, off by default; a smaller Rust library that can stay stable. Several cards in one computer have run in emulation only (<a href=\"docs/validation.html#known-limitations\">Known limitations of release 0.15</a>).",
   "pill": "done",
   "status": "Released 25 Dec 2026"
  },
  {
   "step": "Release 0.16",
-  "what": "Repairs of faults that gave wrong numbers without a message: waves read on enough points, the recorded path of black holes, the search for horizons, boson and Proca stars. Direct copies between NVIDIA cards joined by NVLink; a spinning black hole from FUKA 3.0 (<a href=\"docs/validation.html#known-limitations\">Known limitations</a>).",
   "pill": "done",
   "status": "Released 26 Dec 2026"
  },
  {
   "step": "Release 0.17",
-  "what": "The rebuild: every equation of the spacetime written once for processors and cards, and the time step as one checked list of operations, with the same results to the last bit. Faster, and with less memory. Run-file format 4; matter of your own written once for processors and cards (<a href=\"docs/validation.html#known-limitations\">Known limitations</a>).",
   "pill": "done",
   "status": "Released 28 Dec 2026"
  },
  {
   "step": "AMD GPUs",
-  "what": "A second GPU backend, HIP (ROCm), next to CUDA: the same kernels, compiled for AMD cards at start-up, and the same tests of computational equivalence with the processor. First test on a Radeon RX 9070 XT under Linux. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.",
   "pill": "done",
   "status": "Tested with 0.16 (RX 9070 XT)",
   "versions": [
@@ -147,7 +125,6 @@
  },
  {
   "step": "Data-centre GPUs",
-  "what": "The GPU code tested on data-centre cards (NVIDIA A100, H100 and others, AMD Instinct MI300X) rented by the hour from a cloud provider: the tests of computational equivalence with the processor and speed measurements, listed on the <a href=\"scalability/gpus.html\">supported GPUs</a> page.",
   "pill": "done",
   "status": "Tested (A100, H100, MI300X …)",
   "versions": [
@@ -156,7 +133,6 @@
  },
  {
   "step": "Distributed computing",
-  "what": "Machines in different places working as one: <code>roemer cluster</code>, which hands independent runs (the strengths, protocols and resolutions of a research project or a reproduction) to whatever is free, graphics cards and processors alike, moves runs between machines through their checkpoints, and checks that the results of different machines are computationally equivalent. Connected through a self-hosted WireGuard network, SSH keys only. One run is not split across the internet: the data exchanged at every step would take far longer than the computation.",
   "pill": "wip",
   "status": "Several machines since 0.5 (roemer cluster since 0.9)",
   "versions": [
@@ -165,7 +141,6 @@
  },
  {
   "step": "Performance",
-  "what": "Where the time goes, measured per phase and with a profiler; a multigrid solver for the initial data; fewer kernel launches for the refinement boxes and fewer memory passes per time step. Without fast-math or lower precision: the GPU stays computationally equivalent to the processor.",
   "pill": "done",
   "status": "Done for now (0.7)",
   "versions": [
@@ -174,7 +149,6 @@
  },
  {
   "step": "Verification to 100 %",
-  "what": "Every check on the <a href=\"verification.html\">Verification</a> pages decided, with a known cause for any failure, and every &ldquo;passed&rdquo; judged against a pass mark fixed before the judgement. Done: the memory at one worldtube and superradiance at one configuration (0.13); eighteen checks that had no mark fixed beforehand judged again with one, of which five pass, eleven fail and two are in progress, and the magnetised star&rsquo;s diagnosis (0.14). 0.15 repairs what stood in the way of several of these checks: noise on flat space passes with a new option that is off by default, and still fails without it; the collapsing Gowdy test passes against the exact solution; the expanding one and the waves in the puncture gauge failed again in new runs. 0.16 mended the head-on collisions; 0.17 rebuilt the program without changing its results, so it decides no check; the rest goes on in 0.18, with the mergers of neutron stars: a consistent series of the neutron-star merger at three resolutions, the waves at infinity at a finer grid, the drift of the star in equilibrium, the heights of the migrating star&rsquo;s bounces at a finer grid, and two magnetised stars at rest: the new check of the first is half met with 0.15, and the second, tried blind, failed because a field grows at the edge of the grid. From 0.16 failed checks and faults come before new features. The boson-star collision at the published resolution, the magnetised merger near the paper&rsquo;s own grid, and moving excision come with domain decomposition (after 1.0). A failure is fixed in the code, never by changing a mark.",
   "pill": "wip",
   "status": "In progress (0.14 and 0.16 done in part, 0.18, after 1.0)",
   "versions": [
@@ -188,7 +162,6 @@
  },
  {
   "step": "Domain decomposition",
-  "what": "One run over many GPUs: every box of the grid is cut into blocks, and neighbouring blocks exchange their boundary layers at every stage of a step. Since 0.15 black holes run on two computers, tested with an NVIDIA and an AMD card (see <a href=\"scalability/multi-gpu.html\">Domain decomposition</a>). Black holes, neutron stars, boson and Proca stars and cosmology have run on four A100 cards in one computer, with no value different. Since 0.16 NVIDIA cards joined by NVLink copy directly to each other. A development version of 0.17 ran black holes, one large grid and a universe on two and four RTX 4090s, with no value different. Next: neutron stars and cosmology on two computers (0.18).",
   "pill": "wip",
   "status": "Black holes on two computers (0.15); the rest in progress",
   "versions": [
@@ -199,7 +172,6 @@
  },
  {
   "step": "Waveforms",
-  "what": "All &Psi;<sub>4</sub> modes, extraction at several radii and extrapolation to infinity, the strain from &Psi;<sub>4</sub>, comparison with catalogue waveforms; later Cauchy-characteristic extraction (waveforms at null infinity).",
   "pill": "done",
   "status": "Done (0.6)",
   "versions": [
@@ -208,7 +180,6 @@
  },
  {
   "step": "Waveforms at null infinity",
-  "what": "Cauchy-characteristic extraction, and hyperboloidal slices as an experiment: gravitational waves where an observer far away receives them, without extrapolation. Matching, which also sends waves back in, comes after 1.0.",
   "pill": "done",
   "status": "Done: CCE (0.12), the memory at r = 30 (0.13); hyperboloidal slices experimental",
   "versions": [
@@ -218,7 +189,6 @@
  },
  {
   "step": "Horizon diagnostics",
-  "what": "Spin and multipoles of apparent horizons (quasi-local measures, approximate Killing vector); the final black hole's mass and spin against the radiated energy and angular momentum (the orbiting binary: the mass balances to 0.1%).",
   "pill": "done",
   "status": "Done (0.6)",
   "versions": [
@@ -227,7 +197,6 @@
  },
  {
   "step": "Binary initial data",
-  "what": "Spectral-accuracy initial data for black-hole binaries with momenta and spins; import of binary neutron-star data from standard solvers.",
   "pill": "done",
   "status": "Done: spectral data (0.7), LORENE (0.9), FUKA (0.10)",
   "versions": [
@@ -236,7 +205,6 @@
  },
  {
   "step": "Fluid numerics",
-  "what": "Higher-order reconstruction (PPM, WENO), the HLLC Riemann solver, piecewise-polytropic and tabulated nuclear equations of state, fluids on refined grids.",
   "pill": "done",
   "status": "Done (0.9; tabulated equations of state 0.10)",
   "versions": [
@@ -245,7 +213,6 @@
  },
  {
   "step": "Magnetohydrodynamics",
-  "what": "Ideal general-relativistic magnetohydrodynamics with the standard tests. Its one full comparison with a published magnetised merger failed (<a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10</a>).",
   "pill": "done",
   "status": "Done (0.10); not validated against a published merger",
   "versions": [
@@ -254,7 +221,6 @@
  },
  {
   "step": "Neutrino transport",
-  "what": "A leakage scheme, then a two-moment (M1) scheme, for neutron-star mergers.",
   "pill": "done",
   "status": "Done (0.10): leakage and M1",
   "versions": [
@@ -263,7 +229,6 @@
  },
  {
   "step": "High-order methods",
-  "what": "A discontinuous Galerkin discretisation with a finite-volume fallback where shocks form, for long and very accurate waveforms.",
   "pill": "todo",
   "status": "Planned",
   "versions": [
@@ -272,7 +237,6 @@
  },
  {
   "step": "Formulations and boundaries",
-  "what": "The generalized harmonic formulation next to Z4c and CCZ4, with excision for black holes at rest (0.11); excision for moving black holes (<a href=\"research/moving-excision/index.html\">Moving excision</a>); outer boundaries (constraint-preserving conditions on the edge of a box were unstable in our model tests, so today&rsquo;s boundary stays and is moved further out; a spherical boundary perhaps after 1.0); characteristic matching to null infinity; hyperboloidal slices that reach null infinity directly, with moving excision for long evolutions around black holes.",
   "pill": "wip",
   "status": "BSSN done (0.8.1); generalized harmonic with excision for holes at rest done (0.11); the rest later",
   "versions": [
@@ -282,7 +246,6 @@
  },
  {
   "step": "Initial data solver",
-  "what": "A general elliptic solver (extended conformal thin sandwich) for spinning black holes, boson stars and superposed objects.",
   "pill": "done",
   "status": "Done (0.8)",
   "versions": [
@@ -291,7 +254,6 @@
  },
  {
   "step": "Fundamental fields",
-  "what": "Complex scalar fields (boson stars, self-interaction) and massive vector fields as built-in matter, on the processor and the GPU; superradiance round a spinning black hole (0.13); refinement boxes that follow boson stars (0.13). The collision of two boson stars runs through the merger at half the published resolution (0.14); the published test is still to be made.",
   "pill": "done",
   "status": "Done: boson and Proca stars (0.10), superradiance at one configuration and following boson stars (0.13)",
   "versions": [
@@ -302,7 +264,6 @@
  },
  {
   "step": "Modified gravity",
-  "what": "Scalar&ndash;Gauss&ndash;Bonnet type theories in a well-posed formulation, to test general relativity with mergers.",
   "pill": "done",
   "status": "Done (0.11): one black hole at rest, weak coupling",
   "versions": [
@@ -311,7 +272,6 @@
  },
  {
   "step": "Cosmology",
-  "what": "Expanding backgrounds and cosmological initial data: a universe filled with radiation and the gravitational waves of its density waves (<a href=\"verification/scalar-induced-gw/index.html\">Scalar-induced waves</a>). A boundary beyond the periodic box is experimental.",
   "pill": "done",
   "status": "Done (0.11); visualisations (0.12)",
   "versions": [
@@ -321,7 +281,6 @@
  },
  {
   "step": "Scaling",
-  "what": "Task-based parallelism with load balancing for many nodes; refinement criteria set by users and matter models.",
   "pill": "todo",
   "status": "Planned",
   "versions": [
@@ -330,7 +289,6 @@
  },
  {
   "step": "Extensions",
-  "what": "A research project&rsquo;s or reproduction&rsquo;s own code as an extension of <code>roemer</code> (called study plugins until 0.9): its run files, runner and measurements, compiled in only when wanted, so the general tool stays small and anyone can add a project without changing Roemer. Since 0.10 a registry lets extensions add initial data, sources and observers to the general run files. Since 0.17 an extension&rsquo;s matter is written once and runs on cards too.",
   "pill": "done",
   "status": "Done (0.6); registry (0.10); matter on cards (0.17)",
   "versions": [
@@ -340,7 +298,6 @@
  },
  {
   "step": "Tools",
-  "what": "Tracer particles, standard 3D output for ParaView and VisIt, and a Python interface for setting up, running and analysing. (Tags to filter the research projects by: done in 0.6.)",
   "pill": "wip",
   "status": "3D output (0.7), Python (0.8); tracers in 0.9",
   "versions": [

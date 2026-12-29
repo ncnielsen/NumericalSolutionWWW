@@ -10,11 +10,19 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/get-started.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Get started — Numerical Solution">
+	<meta property="og:description" content="Install Roemer (the program roemer from crates.io, or from source), the requirements for NVIDIA and AMD graphics cards, a first run, and where to go next in the guide.">
+	<meta property="og:url" content="https://numericalsolution.com/get-started.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="index.html"><img src="img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">The software</div>
@@ -101,7 +109,7 @@ roemer run --out results first.toml</code></pre>
 roemer-core = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"
 roemer-gpu = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
 <p>The API is documented on <a href="https://docs.rs/roemer-core">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model. In Rust code the crates are called <code>roemer_core</code> and <code>roemer_gpu</code>.</p>
-<p>The core crate is also published under the software&rsquo;s name: <code>roemer = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"</code> gives the same crate (a facade that re-exports <code>roemer-core</code>, same version), and Cargo can rename it in your own code: <code>roemer = { package = "roemer-core", version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
+<p>The core crate is also published under the software&rsquo;s name: <code>roemer = { version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->", default-features = false }</code> gives the same library in the same version. Without that setting it brings the program and the GPU crate too. Cargo can rename it in your own code: <code>roemer = { package = "roemer-core", version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
 
 <h2 id="python">From Python</h2>
 <pre><code>pip install roemer</code></pre>
@@ -115,23 +123,18 @@ print(res.series["fluid"]["rho_c"])</code></pre>
 <h2 id="source">From source</h2>
 <pre><code>git clone https://github.com/ncnielsen/roemer
 cd roemer
-cargo test --release            # GPU tests are skipped without a GPU
-cargo build --release -p roemer # the program: target/release/roemer</code></pre>
+cargo build --release -p roemer # the program: target/release/roemer
+cargo test --release            # optional, and long; GPU tests are skipped without a GPU</code></pre>
+<p>You do not need the tests to use the program. For release 0.17.0 they took 50 minutes on a desktop processor (Ryzen 9 7950X3D, 12 threads), and building them comes on top.</p>
 <p>To test a graphics card completely: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) runs every GPU test and the speed measurement and writes one log file.</p>
 
 <h2 id="next">Next</h2>
 <ul>
 <li><a href="docs/run-files.html">Run files</a>: every key, black holes, neutron stars, observers.</li>
-<li><a href="docs/black-holes.html">Black holes and mesh refinement</a> and <a href="docs/fluids.html">Fluids</a>: the physics modules and their validation.</li>
-<li>New in 0.17: <a href="docs/run-files.html">run-file format 4</a>, the only one that is read, with <a href="docs/run-file-keys.html">every key on one page</a>; <a href="docs/extensions.html">matter of your own</a>, written once for processors and cards; <code>roemer check --full</code> prints a file with every default.</li>
-<li>New in 0.15: <a href="docs/gpu.html#several-cards-and-two-computers">one black-hole run on two computers</a>; <code>roemer waves</code> gives the waves at infinity from each single sphere; <code>roemer check</code> warns of black holes with too few cells and of too little memory. Unknown options are refused.</li>
-<li>New in 0.14: <a href="docs/gpu.html">RAM expansion</a> as the one name for grids larger than the card&rsquo;s memory (<code>[device] ram_expansion</code>); <a href="docs/null-infinity.html#which-modes-to-trust">which modes to trust</a> in a waveform; <code>roemer --help</code>.</li>
-<li>New in 0.13: <a href="docs/boson-stars.html">refinement boxes that follow boson stars</a>; <a href="docs/run-files.html">completed runs that can be continued</a> (<code>[checkpoint] keep_last</code>).</li>
-<li>New in 0.12: <a href="docs/null-infinity.html">waveforms at null infinity</a> (CCE; the memory validated at one worldtube since 0.13); <a href="docs/hyperboloidal.html">hyperboloidal slices</a> (experimental).</li>
-<li>New in 0.11: the <a href="docs/generalized-harmonic.html">generalized harmonic formulation and excision</a>, for black holes at rest; <a href="docs/scalar-gauss-bonnet.html">scalar&ndash;Gauss&ndash;Bonnet gravity</a>; <a href="docs/cosmology.html">cosmology</a>.</li>
+<li><a href="docs/black-holes.html">Black holes and mesh refinement</a> and <a href="docs/fluids.html">Fluids</a>: the physics modules and what they were compared with.</li>
 <li><a href="docs/gpu.html">GPU and RAM expansion</a>, <a href="docs/cluster.html">Running on several machines</a>.</li>
 <li><a href="docs/outputs.html">Output reference</a>.</li>
-<li>What the next version adds: <a href="releases.html#next">Coming next</a>.</li>
+<li><a href="releases.html">Releases</a>: what each version added. What comes next: the <a href="roadmap.html">Roadmap</a>.</li>
 </ul>
 		</div>
 	</div>
@@ -147,11 +150,11 @@ cargo build --release -p roemer # the program: target/release/roemer</code></pre
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -160,7 +163,7 @@ cargo build --release -p roemer # the program: target/release/roemer</code></pre
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="key/ns.public.txt">Public GPG key</a></li>
