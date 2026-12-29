@@ -1,0 +1,20 @@
+Tests of roemer-core v0.17.0 behind rows of the verification page, run on 28 December 2026 (4 cores, no card)
+==============================================================================================================
+cargo test --release -p roemer-core --lib -- NAME --include-ignored --nocapture --test-threads 1       (all passed)
+
+Row            Test                                                                Measured with 0.17.0                                       On the page
+blackholes-1   brill_lindquist_satisfies_the_constraints                           order 4.19                                                  "4th order"
+blackholes-1   bowen_york_spin_satisfies_the_constraints_and_carries_its_spin      orders 4.04 (H), 4.03 (M); spin 0.20000 of 0.2              "4th order", "five digits"
+blackholes-2   schwarzschild_horizon_mass                                          order 3.96; mass 0.999967 (3.3e-5 off)                      "3.96", "3e-5"
+blackholes-3   pulse_through_the_interface_converges       (#[ignore], 103 s)      order 4.60 against a uniform fine grid                      "4th order"
+blackholes-7   two_boxes_converge_to_a_uniform_grid        (#[ignore], 125 s)      order 3.24                                          "order 3.2"
+blackholes-9   bowen_york_data_do_not_depend_on_the_box_size                       difference 0.00e0: the same data                            "7e-6" (old: since 0.16 such data are
+                                                                                                                                               solved spectrally by default)
+blackholes-10  schwarzschild_isotropic_converges_at_fourth_order                   orders 5.39 (psi), 5.32 (lapse)                             "4th order"
+blackholes-10  kerr_schild_free_data_reproduce_schwarzschild                       orders 4.29 (psi), 4.59 (lapse), 4.18 (shift)               "4.2-4.6"
+blackholes-10  tov_star_reproduces_the_tov_solution                                orders 3.18, 3.17; far-field boundary 3.10, 3.11            "3.1"
+stars-5        plane_waves_converge_at_fourth_order                                orders 3.97 (light), 3.94 (gravitational wave)              "4th order"
+stars-5        maxwell_plane_wave_on_z4c_grid                                      order 3.88                                                  "4th order"
+
+So the numbers on the pages hold for 0.17.0, or are too modest (blackholes-3, -9, -10). What the tests assert is weaker: see WV-4.
+Building these tests took 36 minutes here with two jobs (WP-11).

@@ -1,0 +1,14 @@
+The missing test for the four kinds of neutron-star matter (WV-33)
+Roemer 0.17.0, processor, 29 December 2026
+
+The body of the regular test sly_mass_and_radius_match_read_et_al (solver/src/hydro/fluid3d.rs:1187-1222), compiled as a small
+program against the library of 0.17.0. The only change: the list ["sly", "apr4"] became
+["sly", "apr4", "mpa1", "h4", "eng", "ms1"]. The test's own assertions (0.2 % for the greatest mass and for the radius at 1.4 solar
+masses, the criterion of the check stars-29) stayed in and held for all six. Time for all six: 0m52.267s
+
+sly: M_max = 2.0484 M_sun at rho_c = 3.2490e-3 (2.007e15 g/cm^3), Read et al. fit 2.0494 (-0.05 %); R(1.4) = 11.705 km (M = 1.4000, rho_c = 1.4482e-3), fit 11.711 km (-0.05 %)
+apr4: M_max = 2.1880 M_sun at rho_c = 3.1019e-3 (1.916e15 g/cm^3), Read et al. fit 2.1891 (-0.05 %); R(1.4) = 11.319 km (M = 1.4000, rho_c = 1.4861e-3), fit 11.325 km (-0.05 %)
+mpa1: M_max = 2.4564 M_sun at rho_c = 2.4108e-3 (1.489e15 g/cm^3), Read et al. fit 2.4571 (-0.03 %); R(1.4) = 12.433 km (M = 1.4000, rho_c = 1.0995e-3), fit 12.441 km (-0.06 %)
+h4: M_max = 2.0139 M_sun at rho_c = 2.6207e-3 (1.618e15 g/cm^3), Read et al. fit 2.0147 (-0.04 %); R(1.4) = 13.951 km (M = 1.4000, rho_c = 9.4316e-4), fit 13.959 km (-0.05 %)
+eng: M_max = 2.2380 M_sun at rho_c = 2.8860e-3 (1.782e15 g/cm^3), Read et al. fit 2.2389 (-0.04 %); R(1.4) = 11.969 km (M = 1.4000, rho_c = 1.2791e-3), fit 11.976 km (-0.06 %)
+ms1: M_max = 2.7528 M_sun at rho_c = 1.8419e-3 (1.138e15 g/cm^3), Read et al. fit 2.7521 (+0.03 %); R(1.4) = 14.925 km (M = 1.4000, rho_c = 6.9804e-4), fit 14.927 km (-0.01 %)

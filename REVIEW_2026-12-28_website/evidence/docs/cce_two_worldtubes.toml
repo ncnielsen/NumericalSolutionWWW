@@ -1,0 +1,29 @@
+format = 4
+defaults = "0.17"
+system = "vacuum"
+[grid]
+spacing = 1.0
+points = 41
+[initial_data]
+kind = "punctures"
+[[initial_data.puncture]]
+bare_mass = 1.0
+position = [0.5, 0.5, 0.5]
+[gauge]
+eta = 1.0
+[evolution]
+t_end = 6.0
+[evolution.damping]
+kappa1 = 0.02
+[[observe]]
+kind = "cce_worldtube"
+name = "inner"
+every = 0.5
+radius = 10.0
+l_max = 8
+[[observe]]
+kind = "cce_worldtube"
+name = "outer"
+every = 0.5
+radius = 14.0
+l_max = 8

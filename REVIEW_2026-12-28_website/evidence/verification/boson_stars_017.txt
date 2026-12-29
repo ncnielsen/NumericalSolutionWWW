@@ -1,0 +1,58 @@
+Boson stars of arXiv:1307.4812 with Roemer 0.17.0 (v0.17.0, d9e78ffe), 28 December 2026
+
+1. The programs of the repository, unchanged:
+   cargo run --release -p roemer-core --example blind_stars -- NAME          (the program of the check of 24 December, version 0.15)
+   cargo run --release -p roemer-core --example blind_stars_2 -- known NAME  (the program of 27 December; it knows that a family can turn back)
+   units: difference in units of the last printed digit; half step: how far half the radial step moves the number
+   criteria of verification/blind-checks-0.15/PLAN.md: at most 0.5 units (up to 1.5: undecided); half the step at most 0.25 units
+
+2. Mini and massive stars (row fields-12, shown as failed). Every number within 0.5 units, half the step moves nothing: all criteria met.
+
+star,quantity,printed,ours,units,units_half_step
+mini-II,centre,0.4101,0.410098620,-0.0138,-0.0138
+mini-II,omega,0.773453,0.773453276,0.2756,0.2756
+mini-II,M,0.53421,0.534207244,-0.2756,-0.2756
+# R99 = 4.825859, solver's central amplitude 0.163605678811
+
+star,quantity,printed,ours,units,units_half_step
+massive-I,centre,0.094,0.093999800,-0.0002,-0.0002
+massive-I,omega,0.8263,0.826300167,0.1674,0.1674
+massive-I,M,2.25721,2.257208460,-0.1540,-0.1540
+massive-I,R99,15.6565,15.656483267,-0.1673,-0.1681
+# R99 = 15.656483, solver's central amplitude 0.026516854063
+
+star,quantity,printed,ours,units,units_half_step
+massive-II,centre,0.155,0.155000533,0.0005,0.0005
+massive-II,omega,0.795451,0.795450622,-0.3778,-0.3778
+massive-II,M,1.92839,1.928394635,0.4635,0.4635
+massive-II,R99,11.3739,11.373853650,-0.4635,-0.4638
+# R99 = 11.373854, solver's central amplitude 0.043724843207
+
+3. Stars with a very thin wall (row fields-13, shown as failed, "returns stars that are no solutions").
+
+   Star II with blind_stars: found; two numbers at 0.59 units, a little over the 0.5 allowed:
+star,quantity,printed,ours,units,units_half_step
+solitonic-II,centre,1.1,1.100000102,0.0000,0.0000
+solitonic-II,omega,0.493162,0.493162473,0.4732,0.4732
+solitonic-II,M,1.698627,1.698627588,0.5880,0.5880
+solitonic-II,R99,5.08654,5.086534090,-0.5910,-0.5978
+# R99 = 5.086534, solver's central amplitude 0.055000005095
+
+   Star I with blind_stars: its search goes to another star of the same family (the family turns back near this amplitude):
+star,quantity,printed,ours,units,units_half_step
+solitonic-I,centre,1.05,1.070409586,2.0410,2.0410
+solitonic-I,omega,0.48684,0.482522950,-4317.0497,-4317.0497
+solitonic-I,M,1.847287,1.808518789,-38768.2106,-38768.2106
+solitonic-I,R99,5.72982,5.452404762,-27741.5238,-27741.5249
+# R99 = 5.452405, solver's central amplitude 0.053520479299
+
+   Star I with blind_stars_2: found; every number within 0.3 units, half the step moves nothing:
+star,quantity,printed,unit,ours,difference,half_step
+known-solitonic-I,centre,1.05,1e-2,1.0500000951,0.0000,0.0000
+known-solitonic-I,omega,0.48684,1e-6,0.4868397124,-0.2876,-0.0000
+known-solitonic-I,M,1.847287,1e-6,1.8472870062,0.0062,0.0000
+known-solitonic-I,R99,5.72982,1e-5,5.7298228762,0.2876,-0.0062
+# known-solitonic-I: p = 0.05250000475695, all values [1.0500000951390278, 0.4868397123832922, 1.8472870061549196, 2.450842149591008, 5.729822876165701, 5.6752008756923065, 5.5079961141360085, 3.6494307735288243, NaN]
+# returned,640,no_solution,0
+
+The two printed frequencies are 0.486840 (star I) and 0.493162 (star II).

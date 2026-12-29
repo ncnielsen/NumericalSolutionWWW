@@ -1,0 +1,11 @@
+$ roemer run cce_two_worldtubes.toml   (0.17.0; the two worldtubes are named "inner" and "outer")
+$ roemer cce cce_two_worldtubes.h5
+roemer cce: cce_two_worldtubes.h5: no worldtube series in the file (a run with a [[observe]] kind = "cce_worldtube" writes one)
+$ roemer cce cce_two_worldtubes.h5 --radius 10
+roemer cce: cce_two_worldtubes.h5: no worldtube series in the file (a run with a [[observe]] kind = "cce_worldtube" writes one)
+$ roemer cce cce_two_worldtubes.h5 --series outer      writes cce_two_worldtubes_outer.h5
+
+$ roemer check xcts_star.toml   (with [initial_data.star], as on the page)
+xcts_star.toml: [initial_data] star must be a list of tables ([[…]]) (got { k = 100.0, rho_c = 0.00128 })
+$ roemer check xcts_star.toml   (with [[initial_data.star]])
+xcts_star: format 4: 1 level(s) of 49³, spacing 0.5000 … 0.5000, half-width 12.000 … 12.000, 0.118 M points, about 0.19 GB; equation of state: ideal gas p = (Gamma - 1) rho eps, Gamma = 2; t_end 1, dt 0.125; observers: ; initial data: extended conformal thin sandwich (flat conformal metric, K =

@@ -1,0 +1,25 @@
+The command of scalability/black-holes-0.004.html, section "Repeat it", copied from the page; 28 December 2026
+
+1. In a shell, with a stand-in for cargo that prints its arguments:
+
+# one grid, first and last phase
+# (four cards: add --cards 4 --paths blocks)
+cargo run --release -p numerical-relativity-gpu \      # called roemer-gpu since 0.16.1
+    --example decomposition_speed -- \
+    --layout A --phases 0,6 --out times.jsonl
+
+# seconds per M, and whole runs
+
+cargo gets 5 arguments:
+  [run]
+  [--release]
+  [-p]
+  [numerical-relativity-gpu]
+  [ ]
+block0.sh: line 7: --example: command not found
+("[ ]": a space escaped by the backslash; the rest of the line is a comment, the next line a command of its own)
+
+2. With cargo in the source of v0.17.0:
+
+$ cargo run --release -p numerical-relativity-gpu --example decomposition_speed
+error: package(s) `numerical-relativity-gpu` not found in workspace

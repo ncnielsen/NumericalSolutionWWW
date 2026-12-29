@@ -1,0 +1,22 @@
+Two moving Proca stars with [grid.chains]: do the fine boxes follow them? (WD-26)
+Roemer 0.17.0, processor, 29 December 2026; run file: proca_chains.toml (137 s on 4 cores)
+
+1. roemer check proca_chains.toml
+
+proca_chains: format 4: 3 level(s) of 33³, spacing 4.0000 … 1.0000, half-width 64.000 … 16.000, 0.136 M points, about 0.43 GB; level 2 (the common region) 41³, half-width 40.000; levels 3.. one box of 25³ per puncture; t_end 30, dt 1; observers: noether, track, fields; 3D output (observer 3): about 1.1 MB per output × 2 outputs = 0.00 GB; initial data: 2 Proca star(s) (plain superposition), Gauss-constraint damping κ = 1; matter on every box: proca-field (22 fields)
+
+   It lays out one box per star and warns of nothing.
+
+2. roemer run proca_chains.toml. The centre of each star (centroid of |Phi|^2 on level 2) and the corners of the two boxes of level 3,
+   both read from the 3D output:
+
+   t = 0     star at (-17.00,  0.00, 0)     its box: x -30 to -6, y -12 to 12, z -12 to 12
+             star at ( 17.00,  0.00, 0)     its box: x   6 to 30, y -12 to 12, z -12 to 12
+   t = 30    star at (-16.65,  6.48, 0)     its box: the same as at t = 0
+             star at ( 16.65, -6.48, 0)     its box: the same as at t = 0
+
+   The stars have moved by 6.5, the boxes not at all. The observer "track" wrote seven times and nothing else (no positions);
+   the program's own summary gives 0.0 s for "tracking and moving boxes". No message.
+
+3. In the source: solver/src/run/systems/vacuum_tree.rs:341-346 follows matter only if the data have a tracking density;
+   only the complex scalar field has one (solver/src/run/registry/boson_star.rs:57).

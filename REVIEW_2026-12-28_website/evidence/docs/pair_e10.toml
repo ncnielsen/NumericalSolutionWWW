@@ -1,0 +1,32 @@
+format = 4
+defaults = "0.17"
+system = "fluid"
+[grid]
+spacing = 0.75
+points = 73
+[initial_data]
+kind = "stars"
+[[initial_data.star]]
+k = 123.6
+rho_c = 9.4e-4
+position = [-13.0, 0.0, 0.0]
+velocity = [0.0, 0.13, 0.0]
+[[initial_data.star]]
+k = 123.6
+rho_c = 9.4e-4
+position = [13.0, 0.0, 0.0]
+velocity = [0.0, -0.13, 0.0]
+[gauge]
+eta = 2.0
+[evolution]
+t_end = 6.0
+[evolution.damping]
+kappa1 = 0.02
+[fluid.atmosphere]
+rho_atm = 1e-10
+[fluid.eos]
+kind = "gamma_law"
+gamma = 2.0
+[[observe]]
+kind = "fluid"
+every = 0.75

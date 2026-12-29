@@ -1,0 +1,21 @@
+A universe with [checkpoint] keep_last = true, release 0.17.0, processor, 28 December 2026
+==========================================================================================
+
+universe_a.toml: the run file of docs/guide/src/cosmology.md:95 with these changes, to make it small: points = 24, spacing = 0.2618, k_star = 3.0,
+t_end = 0.1, [device] kind = "cpu", shorter intervals of the observers, and
+    [checkpoint]
+    keep_last = true
+universe_b.toml: the same with t_end = 0.2
+
+$ roemer check universe_a.toml
+universe_a: format 4: cosmology: periodic 24^3 box ...                                   (accepted, no word on keep_last)
+
+$ roemer run --out r1 universe_a.toml
+...
+universe_a: the checkpoint at t = 0.1 kept: r1/checkpoints/universe_a.ckpt (roemer run --from continues it)
+== universe_a: completed in 36 s, r1/universe_a.h5
+
+$ roemer run --out r2 --from r1/checkpoints/universe_a.ckpt universe_b.toml
+== universe_b failed: roemer run --from: branching is not available for cosmological runs; start a new run from the run file
+
+The refusal: solver/src/spacetime/cosmology/run.rs:602.

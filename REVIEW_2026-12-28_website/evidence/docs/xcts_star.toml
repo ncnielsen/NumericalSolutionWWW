@@ -1,0 +1,22 @@
+format = 4
+defaults = "0.17"
+system = "fluid"
+[grid]
+spacing = 0.5
+points = 49
+[initial_data]
+kind = "xcts"
+[initial_data.star]      # a TOV star at the centre, the matter source; one level, evolved like kind = "tov"
+k = 100.0
+rho_c = 1.28e-3
+[fluid.eos]
+kind = "gamma_law"
+gamma = 2.0
+[fluid.atmosphere]
+rho_atm = 1e-10          # the atmosphere's density
+[gauge]
+eta = 2.0
+[evolution]
+t_end = 1.0
+[evolution.damping]
+kappa1 = 0.02

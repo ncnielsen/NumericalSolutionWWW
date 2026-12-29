@@ -1,0 +1,71 @@
+The page's tables of calculated run times (scalability/multi-gpu.html:457-486), calculated again with release 0.17.0
+====================================================================================================================
+
+How: gpu/examples/planned_times.rs of v0.17.0 was built and run here (it plans, it needs no card; about 8 minutes on 4 cores), and
+benchmarks/tools/domain_decomposition_model.py adds the phases up. With the stored file of planner 0.13.0 (benchmarks/results/multi_gpu/planned_times.json)
+the same script gives the numbers of the page digit for digit: that is the column "0.13.0". Nothing here is measured on a card.
+
+The H100 is taken as 22.5/5.2 = 4.33 RTX 4090 in both versions (gpu/examples/planned_times.rs:30).
+"no" in the column "fits": the run does not fit on that card.
+
+The smaller run (3.2 to 7.6 million points, 250 M)
+
+cards                    Gbit/s  where         fits    0.13.0   0.17.0  share   network costs, 0.13.0 / 0.17.0
+1 x RTX 4090                120                yes     3.99 h   3.07 h   0.77   0 % / 0 %
+RTX 4090 + RX 9070 XT         1  network       yes     3.87 h   2.98 h   0.77   33 % / 32 %
+RTX 4090 + RX 9070 XT       2.5  network       yes     3.82 h   2.93 h   0.77   32 % / 31 %
+RTX 4090 + RX 9070 XT        10  network       yes     2.70 h   2.22 h   0.82   4 % / 9 %
+2 x RTX 4090                  1  network       yes     3.50 h   2.68 h   0.77   42 % / 42 %
+2 x RTX 4090                2.5  network       yes     3.45 h   2.63 h   0.76   41 % / 41 %
+2 x RTX 4090                  5  network       yes     2.72 h   2.55 h   0.94   25 % / 39 %
+2 x RTX 4090                 10  network       yes     2.05 h   1.71 h   0.83   1 % / 9 %
+2 x RTX 4090                 25  network       yes     2.05 h   1.58 h   0.77   1 % / 1 %
+2 x RTX 4090                120  one computer  yes     2.05 h   1.58 h   0.77   1 % / 1 %
+4 x RTX 4090                120  one computer  yes     1.13 h   0.90 h   0.80   6 % / 9 %
+1 x H100                    120                yes     0.92 h   0.71 h   0.77   0 % / 0 %
+2 x H100                    2.5  network       yes     0.82 h   0.63 h   0.77   43 % / 43 %
+2 x H100                     10  network       yes     0.80 h   0.61 h   0.76   41 % / 41 %
+2 x H100                     25  network       yes     0.59 h   0.55 h   0.93   21 % / 35 %
+2 x H100                    100  network       yes     0.47 h   0.37 h   0.79   1 % / 1 %
+4 x H100                    2.5  network       yes     0.83 h   0.64 h   0.77   70 % / 70 %
+4 x H100                     10  network       yes     0.80 h   0.61 h   0.76   69 % / 69 %
+4 x H100                     25  network       yes     0.57 h   0.54 h   0.95   57 % / 65 %
+4 x H100                    100  network       yes     0.29 h   0.27 h   0.93   16 % / 30 %
+2 x H100                   1600  NVLink        yes     0.47 h   0.37 h   0.79   1 % / 1 %
+4 x H100                    120  one computer  yes     0.27 h   0.22 h   0.81   7 % / 14 %
+4 x H100                   1600  NVLink        yes     0.26 h   0.21 h   0.81   6 % / 9 %
+8 x H100                   1600  NVLink        yes     0.16 h   0.13 h   0.81   16 % / 22 %
+
+The larger run (23.7 to 52.6 million points, 250 M)
+
+cards                    Gbit/s  where         fits    0.13.0   0.17.0  share   network costs, 0.13.0 / 0.17.0
+1 x RTX 4090                120                no     29.99 h  21.97 h   0.73   0 % / 0 %
+RTX 4090 + RX 9070 XT         1  network       yes    29.44 h  25.72 h   0.87   36 % / 46 %
+RTX 4090 + RX 9070 XT       2.5  network       yes    23.12 h  21.04 h   0.91   18 % / 34 %
+RTX 4090 + RX 9070 XT        10  network       yes    19.23 h  14.23 h   0.74   1 % / 2 %
+2 x RTX 4090                  1  network       yes    30.60 h  23.68 h   0.77   51 % / 53 %
+2 x RTX 4090                2.5  network       yes    19.54 h  18.36 h   0.94   23 % / 40 %
+2 x RTX 4090                  5  network       yes    15.13 h  11.39 h   0.75   0 % / 3 %
+2 x RTX 4090                 10  network       yes    15.13 h  11.08 h   0.73   0 % / 0 %
+2 x RTX 4090                 25  network       yes    15.13 h  11.08 h   0.73   0 % / 0 %
+2 x RTX 4090                120  one computer  yes    15.13 h  11.08 h   0.73   0 % / 0 %
+4 x RTX 4090                120  one computer  yes     7.74 h   5.69 h   0.74   1 % / 1 %
+1 x H100                    120                yes     6.93 h   5.08 h   0.73   0 % / 0 %
+2 x H100                    2.5  network       yes     6.33 h   4.71 h   0.74   45 % / 46 %
+2 x H100                     10  network       yes     4.80 h   4.47 h   0.93   27 % / 43 %
+2 x H100                     25  network       yes     3.50 h   2.57 h   0.73   0 % / 1 %
+2 x H100                    100  network       yes     3.50 h   2.56 h   0.73   0 % / 0 %
+4 x H100                    2.5  network       yes     6.42 h   4.81 h   0.75   72 % / 73 %
+4 x H100                     10  network       yes     4.73 h   4.48 h   0.95   63 % / 71 %
+4 x H100                     25  network       yes     2.36 h   2.30 h   0.97   25 % / 44 %
+4 x H100                    100  network       yes     1.79 h   1.32 h   0.74   1 % / 1 %
+2 x H100                   1600  NVLink        yes     3.50 h   2.56 h   0.73   0 % / 0 %
+4 x H100                    120  one computer  yes     1.79 h   1.32 h   0.74   1 % / 1 %
+4 x H100                   1600  NVLink        yes     1.79 h   1.32 h   0.74   1 % / 1 %
+8 x H100                   1600  NVLink        yes     0.93 h   0.69 h   0.74   3 % / 5 %
+
+What a second RTX 4090 brings in the larger run: over a cable of 2.5 Gbit/s 1.53 times (0.13.0), 1.20 times (0.17.0);
+over 25 Gbit/s 1.98 and 1.98 times.
+
+With the H100 at 2.9 RTX 4090 (4.6 against 13.3 ns per point, the site's own table of cards) one H100 would need, with 0.17.0,
+1.1 h for the smaller and 7.6 h for the larger run, not 0.7 and 5.1 h.

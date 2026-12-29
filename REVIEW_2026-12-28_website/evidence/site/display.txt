@@ -1,0 +1,54 @@
+Display of the website at commit 58353a9, 28 and 29 December 2026
+=================================================================
+Every page (297) was opened in Chromium from a local server at three widths: desktop 1366 x 900, tablet 820 x 1180,
+phone 390 x 844. A script read the width of the page, the headings, the pictures, the ids and the contrast of every text.
+
+Right: no script error; no missing picture (docs/index.html loads its logo from the live site by its full address, which was
+not reachable here); no picture without a description; one main heading and one <main> on every page; no double id.
+
+1. Pages wider than the phone, and their width after the rule
+       @media (max-width: 900px) { main { overflow-wrap: anywhere; } }
+
+   docs/fluids.html                          914 -> 390   (also on the tablet: 914 instead of 820)
+   verification/releases/0.17.0.html         696 -> 390
+   verification/releases/0.15.0.html         640 -> 390
+   docs/fuka.html                            583 -> 390
+   docs/black-holes.html                     549 -> 390
+   docs/benchmarks.html                      495 -> 390
+   docs/lorene.html                          480 -> 390
+   docs/matter.html                          438 -> 390
+   verification/fundamental-fields.html      415 -> 390
+   docs/validation.html                      409 -> 390
+   docs/library.html                         406 -> 390
+   verification/releases/0.16.1.html         405 -> 390
+   verification.html                         398 -> 390
+   docs/gpu.html                             394 -> 390
+
+2. Where the text of a chapter of the guide begins on the phone, in points from the top of the page
+   (one screen is 844): docs/index.html 1494, docs/matter.html 1508, ... docs/cosmology.html 1886, docs/outputs.html 1984.
+   All 30 chapters lie between these.
+
+3. Contrast (4.5 to 1 is the usual limit for text of this size)
+   names of keys in the head of a table, white on near-white   1.07   10 names on 5 pages
+   with the rule
+       table thead th code { background: none; border: 0; padding: 0; color: inherit; }
+                                                               14.87  all ten (picture: table_heading_before_after.png)
+   orange links on light grey, rgb(184,90,18) on rgb(245,248,250)   4.37   80 pages
+   orange code on light grey, the same colours                      4.37   70 pages
+   the label "In progress", rgb(184,90,18) on rgb(253,233,214)      3.95   17 pages
+   white numbers on orange, rgb(232,131,42)                         2.72    4 pages
+   an orange link on dark blue in features.html                     3.19    1 page
+
+4. Headings: 213 of 297 pages jump from the first or second level to the fourth; it is the footer's <h4>
+   (partials/footer.html).
+
+5. The same title on several pages: "On the GPU" (8 check pages); "Checkpoints", "Cosmology", "Boson and Proca stars",
+   "Hyperboloidal slices", "Gravitational-wave memory", "A whole run, repeated before every release", "Exact solutions"
+   (2 each).
+
+6. Films: 22 on 13 pages, all start by themselves and run in a loop.
+   With a script that stops them for readers who ask for less motion: index.html and the five reproductions.
+   Without the script, but with controls: research/moving-excision/shells.html, research/outer-boundaries/index.html,
+   verification/cosmology.html.
+   Without either: verification/beyond-gr.html (1), verification/black-holes.html (1),
+   verification/fundamental-fields.html (2), verification/neutron-stars.html (2 of 3).

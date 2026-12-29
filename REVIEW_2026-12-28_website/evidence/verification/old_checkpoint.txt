@@ -1,0 +1,13 @@
+A checkpoint of 0.16.1 given to 0.17.0 (28 December 2026, processor).
+
+$ roemer --version
+roemer 0.16.1 (git commit unknown)
+roemer 0.17.0 (git commit d9e78ffe5f94)
+
+$ roemer 0.16.1 run --out o16 v16.toml        (one puncture, 25 points, [checkpoint] keep_last = true)
+v16: the checkpoint at t = 4 kept: o16/checkpoints/v16.ckpt (roemer run --from continues it)
+== v16: completed in 6 s, o16/v16.h5
+
+$ roemer 0.17.0 run --out o17 --from o16/checkpoints/v16.ckpt v17.toml
+== v17 failed: o16/checkpoints/v16.ckpt: a checkpoint of roemer 0.16 or older, from which this program cannot go on: finish the run with that version, or remove the checkpoint to start again
+== failed: v17

@@ -1,0 +1,37 @@
+format = 4
+defaults = "0.17"
+system = "proca"
+[grid]
+spacing = 4.0
+points = 33
+levels = 3
+[grid.chains]
+first_level = 3
+common_points = 41
+points = 25
+[initial_data]
+kind = "proca_star"
+[[initial_data.star]]
+frequency = 0.9
+position = [-17.0, 0.0, 0.0]
+velocity = [0.0, 0.4, 0.0]
+[[initial_data.star]]
+frequency = 0.9
+position = [17.0, 0.0, 0.0]
+velocity = [0.0, -0.4, 0.0]
+[gauge]
+eta = 0.25
+[evolution]
+t_end = 30.0
+[evolution.damping]
+kappa1 = 0.02
+[[observe]]
+kind = "noether"
+every = 5.0
+[[observe]]
+kind = "track"
+every = 5.0
+[[observe]]
+kind = "fields"
+every = 30.0
+fields = ["abs_phi"]
