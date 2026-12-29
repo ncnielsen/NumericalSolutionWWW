@@ -108,7 +108,7 @@ def pages():
         if rel.split(os.sep)[0] in (".git", "docs", "build", "partials", "data", "papers", "img", "assets", "key", "logo", "zohoverify"):
             continue
         for f in files:
-            if f.endswith(".html"):
+            if f.endswith(".html") and f != "error.html":      # (a copy of 404.html, made by deploy.sh)
                 p = os.path.normpath(os.path.join(rel, f))
                 with open(os.path.join(ROOT, p), encoding="utf-8") as fh:
                     if 'http-equiv="refresh"' in fh.read():
