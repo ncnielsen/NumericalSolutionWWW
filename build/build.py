@@ -998,7 +998,7 @@ def scaling_table(m):
             vs = [v for v in levels if first(r, v)["status"] == st]
             if vs:
                 lines += (f'<span class="scale-line">{badge(st)} <span>' + "".join(
-                    f'<span class="scale-level">{v["name"]}' + (f" ({detail(r, v)})" if detail(r, v) else "") + "</span>" for v in vs) + "</span></span>")
+                    f'<span class="scale-level">{v["name"]}' + (f" ({detail(r, v)[0].lower() + detail(r, v)[1:]})" if detail(r, v) else "") + "</span>" for v in vs) + "</span></span>")
         def note(v):
             c = r[v["strategies"][0]]
             if "second" in v and r[v["second"]["key"]]["note"] != c["note"]:

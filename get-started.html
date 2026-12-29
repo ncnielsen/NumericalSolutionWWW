@@ -107,7 +107,8 @@ roemer run --out results first.toml</code></pre>
 <h2 id="library">As a library</h2>
 <pre><code>[dependencies]
 roemer-core = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"
-roemer-gpu = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
+# optional: CUDA and HIP
+roemer-gpu = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"</code></pre>
 <p>The API is documented on <a href="https://docs.rs/roemer-core">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model. In Rust code the crates are called <code>roemer_core</code> and <code>roemer_gpu</code>.</p>
 <p>The core crate is also published under the software&rsquo;s name: <code>roemer = { version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->", default-features = false }</code> gives the same library in the same version. Without that setting it brings the program and the GPU crate too. Cargo can rename it in your own code: <code>roemer = { package = "roemer-core", version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->" }</code>. The guide has more on <a href="docs/installation.html">installation</a>.</p>
 
@@ -123,8 +124,10 @@ print(res.series["fluid"]["rho_c"])</code></pre>
 <h2 id="source">From source</h2>
 <pre><code>git clone https://github.com/ncnielsen/roemer
 cd roemer
-cargo build --release -p roemer # the program: target/release/roemer
-cargo test --release            # optional, and long; GPU tests are skipped without a GPU</code></pre>
+# the program: target/release/roemer
+cargo build --release -p roemer
+# optional, and long; GPU tests are skipped without a GPU
+cargo test --release</code></pre>
 <p>You do not need the tests to use the program. For release 0.17.0 they took 50 minutes on a desktop processor (Ryzen 9 7950X3D, 12 threads), and building them comes on top.</p>
 <p>To test a graphics card completely: <code>gpu/test_on_cuda.sh</code> (NVIDIA) or <code>gpu/test_on_amd.sh</code> (AMD) runs every GPU test and the speed measurement and writes one log file.</p>
 
