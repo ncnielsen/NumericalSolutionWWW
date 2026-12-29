@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/verification/check-blackholes-11.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Adaptive refinement — Verification — Numerical Solution">
+	<meta property="og:description" content="Adaptive refinement: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/check-blackholes-11.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,17 +37,17 @@
 		</nav>
 	</div>
 </header>
-<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-blackholes.html">Black holes, horizons and mesh refinement</a><a href="area-blackholes-self.html">Roemer’s own results</a><span aria-current="page">Adaptive refinement</span></nav><h1>Adaptive refinement</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.8</span></p><h2>The problem</h2><p class="tell">With adaptive refinement the program itself decides where the grid must be fine and rebuilds it as it goes. A run that is stopped in between and resumed must make the same decisions as one that never stopped.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Computationally equivalent</dt><dd>Every number in the output is the same to the last bit.</dd></div></dl><h2>What it had to meet</h2><p class="tell">The resumed run’s output must be the same to the last bit, on the processor and on the graphics card.</p><ul class="marks"><li class="plain">computationally equivalent</li></ul><h2>Why it passed</h2><p class="tell">Passed: no bit differs. How accurate the refined grid is, is tested by other rows.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>A run that regrids itself and is stopped and resumed is computationally equivalent to the straight run, on the processor and on the GPU.</p></section><section><h3>Expected</h3><p>The straight run</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-blackholes-9.html"><small>← Previous check</small>Initial data on refinement boxes</a><a class="next" href="check-blackholes-14.html"><small>Next check →</small>Whole runs, repeated before every release</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+<main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-blackholes.html">Black holes, horizons and mesh refinement</a><a href="area-blackholes-self.html">Roemer’s own results</a><span aria-current="page">Adaptive refinement</span></nav><h1>Adaptive refinement</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.8</span></p><h2>The problem</h2><p class="tell">With adaptive refinement the program itself decides where the grid must be fine and rebuilds it as it goes. A run that is stopped in between and resumed must make the same decisions as one that never stopped.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Computationally equivalent</dt><dd>Every number in the output is the same to the last bit.</dd></div></dl><h2>What it had to meet</h2><p class="tell">The resumed run’s output must be the same to the last bit, on the processor and on the graphics card.</p><ul class="marks"><li class="plain">computationally equivalent</li></ul><h2>Why it passed</h2><p class="tell">Passed: no bit differs. How accurate the refined grid is, is tested by other rows.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>A run that regrids itself and is stopped and resumed is computationally equivalent to the straight run, on the processor and on the GPU.</p></section><section><h3>Expected</h3><p>The straight run</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-blackholes-9.html"><small>← Previous check</small>Initial data on refinement boxes</a><a class="next" href="check-blackholes-14.html"><small>Next check →</small>Whole runs, repeated before every release</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 
 <footer class="site-footer">
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -48,7 +56,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

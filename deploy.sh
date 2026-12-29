@@ -26,6 +26,7 @@ GUIDE=${GUIDE_REPO:-../tensor-guide}
 TAG=$(git -C ../tensor describe --tags --abbrev=0 --match 'v*' main)
 git -C "$GUIDE" merge-base --is-ancestor "$TAG" HEAD || { echo "the guide branch is older than $TAG: move guide-release to it"; exit 1; }
 (cd "$GUIDE/docs/guide" && ~/.cargo/bin/mdbook build >/dev/null 2>&1 && python3 -I "$CODE/docs/guide/site_build.py" book "$SITE" "$PWD")
+python3 -I build/guide_pages.py
 python3 -I build/build.py --check
 python3 -I build/check_links.py
 # RELEASE-FILL marks a number or a date that only the release itself gives: listed always, refused before an upload

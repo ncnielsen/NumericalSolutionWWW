@@ -285,7 +285,13 @@
    "tested": {
     "code": "between 0.2 and 0.3",
     "tests": 13
-   }
+   },
+   "other": [
+    {
+     "text": "Release 0.15.0 on four of these cards in one computer, 25 December 2026: one run on one to four cards, no value differs",
+     "source": "benchmarks/runs/several_cards/results/README.md"
+    }
+   ]
   },
   "H100 SXM": {
    "gp2_ns": 0.07,
@@ -321,7 +327,10 @@
     "tests": "410",
     "date": "27 Dec 2026",
     "current": true
-   }
+   },
+   "z4c_ns_017": 13.6,
+   "memory": "16 GB",
+   "suite": "15,157 s (410 tests, release 0.16.0)"
   },
   "GeForce RTX 4090": {
    "gp2_ns": 0.31,
@@ -329,7 +338,7 @@
    "source": "context_ai_assisted_development/08_documentation/roadmap_progress.md",
    "other": [
     {
-     "text": "Two punctures, 4 refinement levels of 65&sup3;: 0.58 s per coarse step (the laptop&rsquo;s processor, 8 threads: 28.8 s)",
+     "text": "Two punctures, 4 refinement levels of 65&sup3;: 0.58 s per coarse step (the laptop&rsquo;s processor, 8 threads: 28.8 s; the processor beside the card, 16 threads: 24.0 s); 12 December 2026, the code of release 0.5",
      "source": "context_ai_assisted_development/08_documentation/roadmap_progress.md"
     },
     {
@@ -345,7 +354,7 @@
      "source": "docs/guide/src/gpu.md"
     },
     {
-     "text": "With RAM expansion over PCIe Gen 3: about 18.5 GB/s; a step takes about 2.7 times as long as in the card&rsquo;s own memory (n = 201)",
+     "text": "With RAM expansion over PCIe Gen 3: about 18.5 GB/s; a step takes about 2.7 times as long as in the card&rsquo;s own memory (n = 201; December 2026, release 0.1)",
      "source": "docs/guide/src/gpu.md"
     },
     {
@@ -363,7 +372,9 @@
     "date": "28 Dec 2026",
     "current": true,
     "golden": "23"
-   }
+   },
+   "suite": "22,702 s, the sum over the tests (303 tests, release 0.17.0)",
+   "z4c_ns_017": 9.3
   }
  },
  "problems": [
@@ -1330,6 +1341,38 @@
    "where": "binary_p13808.md"
   },
   {
+   "problem": "r1",
+   "run": "known_time_r1.toml, M/32, the first 60 M",
+   "hardware": "RTX 4090 (own)",
+   "device": "gpu",
+   "level": "Hardware acceleration",
+   "grid": "7 levels, finest M/32; 2.67 M points at the start",
+   "t_sim": 60,
+   "t_unit": "M",
+   "wall_s": 354,
+   "cost": "none (own card)",
+   "date": "25 Dec 2026",
+   "source": "benchmarks/runs/black_holes_0004/results_two_computers/known_one.log",
+   "where": "the run&rsquo;s log",
+   "note": "286.2 s of it evolution"
+  },
+  {
+   "problem": "r1",
+   "run": "known_time_r1.toml, M/32, the first 60 M",
+   "hardware": "RTX 4090 and RX 9070 XT in two computers (own)",
+   "device": "gpu",
+   "level": "Domain decomposition",
+   "grid": "7 levels, finest M/32; 2.67 M points at the start",
+   "t_sim": 60,
+   "t_unit": "M",
+   "wall_s": 330,
+   "cost": "none (own cards)",
+   "date": "25 Dec 2026",
+   "source": "benchmarks/runs/black_holes_0004/results_two_computers/known_two.log",
+   "where": "the run&rsquo;s log",
+   "note": "288.5 s of it evolution"
+  },
+  {
    "problem": "star",
    "run": "migration_h025.toml",
    "hardware": "RTX 4090 (own)",
@@ -1663,8 +1706,7 @@
    "cost": "none (own card)",
    "date": "20 Dec 2026",
    "source": "context_ai_assisted_development/08_documentation/coordination.md",
-   "where": "coordination log, 20 Dec 16:34",
-   "main": true
+   "where": "coordination log, 20 Dec 16:34"
   },
   {
    "problem": "sigw",
@@ -1698,6 +1740,41 @@
    "source": "context_ai_assisted_development/08_documentation/coordination.md",
    "where": "coordination log, 20 Dec 22:53",
    "note": "every value computationally equivalent to judged run 2; the output cost 13 min"
+  },
+  {
+   "problem": "sigw",
+   "run": "sigw_n384_a1e-2.toml (A = 10&minus;2, reported only)",
+   "hardware": "4 &times; A100, 80 GB (rented)",
+   "device": "gpu",
+   "level": "Domain decomposition",
+   "grid": "384&sup3;, periodic",
+   "t_sim": 6.283185307179586,
+   "t_unit": "",
+   "sim_text": "to t = 2&pi; (k&#8902;&tau; = 40&pi;)",
+   "wall_s": 1967,
+   "cost": "$29.41 for this day&rsquo;s runs together",
+   "date": "25 Dec 2026",
+   "source": "verification/cosmology-fine-grid/results/sigw_n384_a1e-2.log",
+   "where": "the run&rsquo;s log",
+   "note": "1307 s of it evolution"
+  },
+  {
+   "problem": "sigw",
+   "run": "sigw_n512_a1e-2.toml (A = 10&minus;2, judged)",
+   "hardware": "4 &times; A100, 80 GB (rented)",
+   "device": "gpu",
+   "level": "Domain decomposition",
+   "grid": "512&sup3;, periodic",
+   "t_sim": 6.283185307179586,
+   "t_unit": "",
+   "sim_text": "to t = 2&pi; (k&#8902;&tau; = 40&pi;)",
+   "wall_s": 6628,
+   "cost": "$29.41 for this day&rsquo;s runs together",
+   "date": "25 Dec 2026",
+   "source": "verification/cosmology-fine-grid/results/README.md",
+   "where": "the runs&rsquo; record",
+   "note": "3929 s of it evolution",
+   "main": true
   },
   {
    "problem": "sgb",

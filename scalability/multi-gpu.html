@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/scalability/multi-gpu.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Domain decomposition — Scalability and performance — Numerical Solution">
+	<meta property="og:description" content="Domain decomposition in Roemer: one run cut into blocks over many GPUs, which exchange the borders of their blocks every step. Since 0.15 for black holes on two computers; measured with an NVIDIA and an AMD card.">
+	<meta property="og:url" content="https://numericalsolution.com/scalability/multi-gpu.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,12 +37,12 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>Domain decomposition</h1>
-		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Since 0.15 for black holes on two computers.</p>
+		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Since 0.15: on several cards of one computer for everything listed <a href="#physics">below</a> but light and excised black holes, and on two computers for black holes.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -54,6 +62,7 @@
 	<div class="layout">
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#physics">Which physics it covers</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#full-run">A whole run at 0.004&nbsp;M</a></li><li><a href="#short-run">The shortest run that gives the whole time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
+<div class="callout"><p><strong>The measured times on this page are of versions before 0.17.</strong> Since 0.17 one card computes a spacetime without matter <a href="gpus.html#faster">faster</a>, while the copies take as long as before, so a second card or computer brings less than those numbers say. It is not measured anew yet. The <a href="#full-run">calculated times of two whole runs</a> are of 0.17.</p></div>
 <h2 id="how">The idea</h2>
 <p>Space is cut, not time. In the equations Roemer solves, spacetime is a stack of slices, each a three-dimensional space at one moment. The program computes each slice from the one before it. Domain decomposition cuts the slice into blocks: each GPU owns some of them, with all the values at their points, and all GPUs go forward in time together.</p>
 <p>A slice is not one plain grid. With <strong>adaptive mesh refinement</strong> it is covered by boxes inside boxes, with finer points where more happens, such as near a black hole. The boxes move and change size during the run. Every box is cut by itself, so each GPU has a part of the coarse boxes and a part of the fine ones.</p>
@@ -282,7 +291,7 @@
 <thead><tr><th>Physics</th><th>What is different</th><th style="width:130px">Version</th></tr></thead>
 <tbody>
 <tr><td>Black holes as punctures (Z4c, CCZ4, Z4cc, BSSN)</td><td>Nothing: this is the case described above. 22 values per point, 3 layers.</td><td><span class="pill done">Two computers, 0.15</span></td></tr>
-<tr><td>Boson stars, Proca stars and light</td><td>More values per point.</td><td><span class="pill wip">In 0.15, emulated only</span></td></tr>
+<tr><td>Boson stars, Proca stars and light</td><td>More values per point. Light on several cards ran only in tests with emulated cards.</td><td><span class="pill done">Works today, on several cards in one computer</span></td></tr>
 <tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill done">Works today, on up to four cards in one computer</span></td></tr>
 <tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill done">Works today, on up to four cards in one computer</span></td></tr>
 <tr><td>Black holes with the inside cut out (generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, superradiance)</td><td>The same 3 layers. The values at the edge of the cut-out region may come from another block.</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
@@ -366,14 +375,14 @@
 </div>
 <p>Between GPU speed and network there is a box size where both take equally long. For two equal GPUs:</p>
 <div class="eq"><i>n</i> = 2 &times; 528 / ( <i>c</i> <i>B</i> )</div>
-<p>Larger boxes are limited by the GPUs, smaller ones by the network. An H100 computes about four times as fast as an RTX 4090 (<i>c</i> = 3.3&nbsp;ns, assumed), so it needs a network four times as fast:</p>
+<p>Larger boxes are limited by the GPUs, smaller ones by the network. An H100 computes one kernel 2.9 times as fast as an RTX 4090 (4.6 against 13.3&nbsp;ns, <a href="gpus.html#devices">table of cards</a>). If that holds for whole runs, <i>c</i> is 4.9&nbsp;ns, and it needs a network 2.9 times as fast:</p>
 <!-- dd:crossover_table -->
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Two of</th><th>1&nbsp;Gbit/s</th><th>2.5&nbsp;Gbit/s</th><th>10&nbsp;Gbit/s</th><th>25&nbsp;Gbit/s</th><th>100&nbsp;Gbit/s</th></tr></thead>
 <tbody>
 <tr><td>RTX 4090</td><td>591&sup3;</td><td>236&sup3;</td><td>59&sup3;</td><td>below 50&sup3;</td><td>below 50&sup3;</td></tr>
-<tr><td>H100</td><td>2556&sup3;</td><td>1022&sup3;</td><td>256&sup3;</td><td>102&sup3;</td><td>below 50&sup3;</td></tr>
+<tr><td>H100</td><td>1708&sup3;</td><td>683&sup3;</td><td>171&sup3;</td><td>68&sup3;</td><td>below 50&sup3;</td></tr>
 </tbody>
 </table>
 </div>
@@ -391,16 +400,12 @@
 <table class="data">
 <thead><tr><th>GPUs</th><th>Connection</th><th>Whole run</th><th>Limited by</th></tr></thead>
 <tbody>
-<tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td><strong>4.0&nbsp;h</strong></td><td>GPU speed</td></tr>
-<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>3.8&nbsp;h</strong></td><td><strong>Network</strong> (network costs 32&nbsp;%)</td></tr>
-<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>3.4&nbsp;h</strong></td><td><strong>Network</strong> (network costs 41&nbsp;%)</td></tr>
-<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>2.0&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
-<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>1.1&nbsp;h</strong></td><td>GPU speed (network costs 6&nbsp;%)</td></tr>
-<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>0.9&nbsp;h</strong></td><td>GPU speed</td></tr>
-<tr><td>2 &times; H100</td><td>2.5&nbsp;Gbit/s</td><td><strong>0.8&nbsp;h</strong></td><td><strong>Network</strong> (network costs 43&nbsp;%)</td></tr>
-<tr><td>2 &times; H100</td><td>25&nbsp;Gbit/s</td><td><strong>0.6&nbsp;h</strong></td><td>GPU speed (network costs 21&nbsp;%)</td></tr>
-<tr><td>2 &times; H100</td><td>100&nbsp;Gbit/s</td><td><strong>0.5&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
-<tr><td>4 &times; H100</td><td>same computer, NVLink</td><td><strong>0.3&nbsp;h</strong></td><td>GPU speed (network costs 6&nbsp;%)</td></tr>
+<tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td><strong>3.1&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>2.9&nbsp;h</strong></td><td><strong>Network</strong> (network costs 31&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>2.6&nbsp;h</strong></td><td><strong>Network</strong> (network costs 41&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>1.6&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
+<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>0.9&nbsp;h</strong></td><td>GPU speed (network costs 9&nbsp;%)</td></tr>
+<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>1.1&nbsp;h</strong></td><td>GPU speed</td></tr>
 </tbody>
 </table>
 </div>
@@ -413,20 +418,16 @@
 <thead><tr><th>GPUs</th><th>Connection</th><th>Whole run</th><th>Limited by</th></tr></thead>
 <tbody>
 <tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td>does not fit</td><td><strong>GPU memory</strong></td></tr>
-<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>23&nbsp;h</strong></td><td>GPU speed (network costs 18&nbsp;%)</td></tr>
-<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>19&nbsp;h</strong></td><td>GPU speed (network costs 23&nbsp;%)</td></tr>
-<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>15&nbsp;h</strong></td><td>GPU speed</td></tr>
-<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>7.7&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
-<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>6.9&nbsp;h</strong></td><td>GPU speed</td></tr>
-<tr><td>2 &times; H100</td><td>2.5&nbsp;Gbit/s</td><td><strong>6.3&nbsp;h</strong></td><td><strong>Network</strong> (network costs 45&nbsp;%)</td></tr>
-<tr><td>2 &times; H100</td><td>25&nbsp;Gbit/s</td><td><strong>3.5&nbsp;h</strong></td><td>GPU speed</td></tr>
-<tr><td>2 &times; H100</td><td>100&nbsp;Gbit/s</td><td><strong>3.5&nbsp;h</strong></td><td>GPU speed</td></tr>
-<tr><td>4 &times; H100</td><td>same computer, NVLink</td><td><strong>1.8&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
+<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>21&nbsp;h</strong></td><td><strong>Network</strong> (network costs 34&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>18&nbsp;h</strong></td><td><strong>Network</strong> (network costs 40&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>11&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>5.7&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
+<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>7.6&nbsp;h</strong></td><td>GPU speed</td></tr>
 </tbody>
 </table>
 </div>
 <!-- /dd:run_large -->
-<p>One RTX 4090 cannot hold it, but two can. A computer with 16&nbsp;GB of RAM can only take part when it keeps no more than its own part of the grid. One H100 is quicker than two or even four RTX 4090s.</p>
+<p>One RTX 4090 cannot hold it, but two can. A computer with 16&nbsp;GB of RAM can only take part when it keeps no more than its own part of the grid. One H100 would be quicker than two RTX 4090s.</p>
 <!-- dd:network -->
 <figure style="margin:24px 0">
 <svg viewBox="0 0 400 250" role="img" aria-label="Calculated time of the larger run against the speed of the connection. The time falls until the network is fast enough, then stays the same." style="display:block;width:100%;height:auto;max-width:540px" font-family="system-ui,sans-serif" font-size="13" fill="#1b2733">
@@ -440,21 +441,20 @@
 <text x="187" y="223" text-anchor="middle" fill="#4a5866" font-size="12">10</text>
 <text x="243.905" y="223" text-anchor="middle" fill="#4a5866" font-size="12">25</text>
 <text x="330" y="223" text-anchor="middle" fill="#4a5866" font-size="12">100</text>
-<path d="M44.0 43.2L51.1 48.2L58.3 53.1L65.5 57.9L72.6 62.6L79.8 67.6L86.9 72.4L94.0 77.1L101.2 81.7L108.3 86.1L115.5 90.4L122.7 94.5L129.8 95.4L136.9 95.6L144.1 95.6L151.2 95.6L158.4 95.6L165.6 95.6L172.7 95.6L179.8 95.6L187.0 95.6L194.2 95.6L201.3 95.6L208.4 95.6L215.6 95.6L222.8 95.6L229.9 95.6L237.1 95.6L244.2 95.6L251.3 95.6L258.5 95.6L265.6 95.6L272.8 95.6L279.9 95.6L287.1 95.6L294.2 95.6L301.4 95.6L308.6 95.6L315.7 95.6L322.8 95.6L330.0 95.6" fill="none" stroke="#1f6bb0" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="335" y="99.8302" text-anchor="start" font-weight="600">2 &#215; 4090</text>
-<path d="M44.0 139.7L51.1 140.3L58.3 140.8L65.5 141.2L72.6 141.7L79.8 142.1L86.9 142.6L94.0 142.9L101.2 143.3L108.3 143.6L115.5 143.9L122.7 144.1L129.8 144.4L136.9 144.6L144.1 144.7L151.2 144.8L158.4 144.8L165.6 145.1L172.7 148.8L179.8 153.6L187.0 158.3L194.2 162.8L201.3 167.2L208.4 171.4L215.6 175.2L222.8 175.6L229.9 175.7L237.1 175.7L244.2 175.7L251.3 175.7L258.5 175.7L265.6 175.7L272.8 175.7L279.9 175.7L287.1 175.7L294.2 175.7L301.4 175.7L308.6 175.7L315.7 175.7L322.8 175.7L330.0 175.7" fill="none" stroke="#d4691a" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="335" y="179.402" text-anchor="start" font-weight="600">2 &#215; H100</text>
+<path d="M44.0 70.9L100.9 84.8L144.0 110.9L187.0 112.4L243.9 112.4L330.0 112.4" fill="none" stroke="#1f6bb0" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="70.9" r="4" fill="#1f6bb0"/><circle cx="100.9" cy="84.8" r="4" fill="#1f6bb0"/><circle cx="144.0" cy="110.9" r="4" fill="#1f6bb0"/><circle cx="187.0" cy="112.4" r="4" fill="#1f6bb0"/><circle cx="243.9" cy="112.4" r="4" fill="#1f6bb0"/>
+<text x="335" y="116.392" text-anchor="start" font-weight="600">2 &#215; 4090</text>
 <text x="187" y="242" text-anchor="middle" fill="#4a5866">speed of the connection, Gbit/s</text>
 <text x="52.6798" y="20" text-anchor="start" fill="#4a5866">network limits</text>
 <text x="330" y="20" text-anchor="end" fill="#4a5866">GPUs limit</text>
 <path d="M144.68 16H254" stroke="#4a5866" stroke-width="2" fill="none"/><path d="M254 11L260 16L254 21Z" fill="#4a5866"/>
 </svg>
-<figcaption class="small" style="margin-top:8px">Calculated time of the larger run on two cards. Where a line is flat at the right, a faster network no longer helps. Two H100s need a faster one than two RTX 4090s. On a very slow network one H100 computes the merged levels alone; one RTX 4090 cannot hold them.</figcaption>
+<figcaption class="small" style="margin-top:8px">Calculated time of the larger run on two RTX 4090s, at the marked speeds. Where the line is flat, a faster network no longer helps.</figcaption>
 </figure>
 <!-- /dd:network -->
 
 <p>Covering the horizons themselves at 0.0039&nbsp;M is a question of memory first: one hole at rest needs about 100&nbsp;GB on the cards, and two holes that merge about four times as much.</p>
-<p class="small">All times are calculated by the part of Roemer that plans the cuts; <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/multi_gpu/planned_times.json">its numbers</a> and <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/tools/domain_decomposition_model.py">the program that adds them up</a> are in the repository. On one RTX 4090 they are checked: <a href="#measured">the measured times</a> are 3 to 5&nbsp;% shorter. On two computers other runs are <a href="#two-computers">measured</a>, not this one. For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for a run in blocks; a run on one card without blocks takes longer. Assumed: a message takes 0.1&nbsp;ms on a network, the network reaches its full nominal speed, the RX 9070 XT and the H100 gain as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out. Corrected on 23 December 2026: the first version of these tables, online for an evening, gave times that were too long: 1.4 to 2 times on fast connections, and more on slow ones. It also gave too much memory, 35&nbsp;GB instead of 25 for the larger run.</p>
+<p class="small">All times are calculated by the part of Roemer 0.17.0 that plans the cuts, with <a href="https://github.com/ncnielsen/roemer/blob/v0.17.0/gpu/examples/planned_times.rs">this program</a> and <a href="https://github.com/ncnielsen/roemer/blob/v0.17.0/benchmarks/tools/domain_decomposition_model.py">one that adds the phases up</a>. They are not measured with 0.17. The same calculation with 0.13 was checked: on one RTX 4090 <a href="#measured">the measured times</a> were 3 to 5&nbsp;% shorter. On an RTX 4090 and an RX 9070 XT in two computers the pieces of both runs were measured on 25 December 2026, with 0.15: 3.7&nbsp;h for the smaller run and 23.95&nbsp;h for the larger one, where 3.8 and 23.1&nbsp;h had been calculated (<a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>). <strong>H100: taken from the speed of one kernel (2.9 times an RTX 4090), not measured for a run.</strong> For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for a run in blocks; a run on one card without blocks takes longer. Assumed: a message takes 0.1&nbsp;ms on a network, the network reaches its full nominal speed, the RX 9070 XT gains as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out.</p>
 
 <h2 id="short-run">The shortest run that gives the whole time</h2>
 <p>Nobody needs to compute for days to know how long a run takes. The work per time step is the same until boxes merge, so each phase is measured once and multiplied by its length:</p>
@@ -465,28 +465,27 @@
 <li><strong>Record per level</strong> the time for computing, for sending and for waiting, and the memory used. This shows which limit applies.</li>
 <li><strong>Multiply and add up,</strong> with the lengths of the phases from a run that was done in full.</li>
 </ol>
-<p>For the larger run, with calculated times:</p>
+<p>For the larger run, with times calculated by version 0.13, when the method was tested:</p>
 <!-- dd:phases_table -->
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th>Levels merged</th><th>Points</th><th>Lasts</th><th>2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M</th><th>1 &times; H100: per M</th></tr></thead>
+<thead><tr><th>Levels merged</th><th>Points</th><th>Lasts</th><th>2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M</th></tr></thead>
 <tbody>
-<tr><td>none</td><td>24 million</td><td>13&nbsp;M</td><td>97&nbsp;s</td><td>42&nbsp;s</td></tr>
-<tr><td>1 of 5</td><td>30 million</td><td>125&nbsp;M</td><td>112&nbsp;s</td><td>47&nbsp;s</td></tr>
-<tr><td>2 of 5</td><td>35 million</td><td>20&nbsp;M</td><td>143&nbsp;s</td><td>57&nbsp;s</td></tr>
-<tr><td>3 of 5</td><td>41 million</td><td>4&nbsp;M</td><td>206&nbsp;s</td><td>76&nbsp;s</td></tr>
-<tr><td>5 of 5</td><td>53 million</td><td>88&nbsp;M</td><td>582&nbsp;s</td><td>192&nbsp;s</td></tr>
-<tr><td><strong>Whole run</strong></td><td></td><td><strong>250&nbsp;M</strong></td><td><strong>19&nbsp;h</strong></td><td><strong>6.9&nbsp;h</strong></td></tr>
-<tr><td><strong>Shortest measurement</strong></td><td></td><td>0.75&nbsp;M each</td><td><strong>14&nbsp;min</strong></td><td><strong>5&nbsp;min</strong></td></tr>
+<tr><td>none</td><td>24 million</td><td>13&nbsp;M</td><td>97&nbsp;s</td></tr>
+<tr><td>1 of 5</td><td>30 million</td><td>125&nbsp;M</td><td>113&nbsp;s</td></tr>
+<tr><td>2 of 5</td><td>35 million</td><td>20&nbsp;M</td><td>144&nbsp;s</td></tr>
+<tr><td>3 of 5</td><td>41 million</td><td>4&nbsp;M</td><td>207&nbsp;s</td></tr>
+<tr><td>5 of 5</td><td>53 million</td><td>88&nbsp;M</td><td>583&nbsp;s</td></tr>
+<tr><td><strong>Whole run</strong></td><td></td><td><strong>250&nbsp;M</strong></td><td><strong>20&nbsp;h</strong></td></tr>
+<tr><td><strong>Shortest measurement</strong></td><td></td><td>0.75&nbsp;M each</td><td><strong>14&nbsp;min</strong></td></tr>
 </tbody>
 </table>
 </div>
 <!-- /dd:phases_table -->
 <p><strong>The method is tested before it is used.</strong> A run whose whole time is known, 3043&nbsp;s on one RTX 4090, had to be predicted from its short pieces within 10&nbsp;%. It was: the pieces give 2785&nbsp;s, 8.5&nbsp;% less. Part of the difference is output, which the pieces leave out.</p>
-<p>These pieces have not been run on two computers yet. The <a href="#two-computers">runs that have</a> show how good the calculated times are.</p>
+<p>On 25 December 2026 these pieces ran on two computers, with an RTX 4090 and an RX 9070 XT. They give 23.95&nbsp;h for the larger run (<a href="black-holes-0.004.html">all measured times</a>).</p>
 
 <h2 id="measured">Measured so far</h2>
-<p>All times on this page are of versions before 0.17. Since 0.17 one card computes a spacetime without matter faster (<a href="../docs/gpu.html">GPU chapter of the guide</a>), while the copies take as long as before: so a second card or computer brings less than the numbers here say. It is not measured anew yet.</p>
 <h3>Black holes at 0.004&nbsp;M on one RTX 4090</h3>
 <p>23 December 2026, with the method of short pieces. &ldquo;Blocks&rdquo; is the program for domain decomposition, here with one card.</p>
 <div class="table-responsive"><table>
@@ -539,7 +538,7 @@
 <p><strong>Not run on real cards:</strong> light on several cards, and anything but black holes on two computers. In tests with emulated cards no value differs.</p>
 
 <h2 id="status">Status</h2>
-<p>In release 0.15, for black holes on two computers and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. How to use it: <a href="../docs/gpu.html#several-cards-and-two-computers">the guide</a>.</p>
+<p>Works today for black holes on two computers and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. How to use it: <a href="../docs/gpu.html#several-cards-and-two-computers">the guide</a>.</p>
 <p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. Tested on real cards: two computers, one with an NVIDIA and one with an AMD card, and four NVIDIA A100 cards in one computer. The connection is not encrypted: use a direct cable or a network you trust.</p>
 <p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. The internet is too slow.</p>
 <p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>
@@ -556,11 +555,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -569,7 +568,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

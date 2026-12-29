@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/verification/check-stars-27.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="The outer boundary makes no magnetic field — Verification — Numerical Solution">
+	<meta property="og:description" content="The outer boundary makes no magnetic field: a check of Roemer, with the criteria, the results and the verdicts.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/check-stars-27.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,17 +37,17 @@
 		</nav>
 	</div>
 </header>
-<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-magnetic.html">Magnetic fields, nuclear tables and neutrinos</a><a href="area-magnetic-exact.html">Exact solutions</a><span aria-current="page">The outer boundary makes no magnetic field</span></nav><h1>The outer boundary makes no magnetic field</h1><p class="verdict"><span class="pill done">Passed with this option</span><span>Exact solutions, in Roemer since 0.15</span></p><h2>The problem</h2><p class="tell">At the edge of the grid the magnetic field has to be continued outwards. The two older ways of doing this make a small false field there, even where no field should be. A new way, the option a_outer = &quot;gradient&quot;, is meant to make none.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Rounding error</dt><dd>A computer keeps about 16 digits. What is lost behind them is about 10⁻¹⁶ of the number at each step.</dd></div></dl><h2>What it had to meet</h2><p class="tell">From a potential that belongs to no field, no field may arise at the edge: at most 10⁻¹³, which is rounding error.</p><ul class="marks"><li class="plain">at most 10<sup>−13</sup>, with the option</li></ul><h2>Why it passed</h2><p class="tell">Passed with this option, which is off by default. The two older ways, one of them the default, make a field that does not vanish on finer grids.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><strong>Passes with the option <code>a_outer = "gradient"</code>, which is off by default.</strong> A potential without a field stays without one at the outer boundary. The two older boundaries, one of them the default, make a field there that does not vanish with the spacing.</p></section><section><h3>Expected</h3><p>No field</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-stars-26.html"><small>← Previous check</small>A star’s twisted field starts in balance</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
+<main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-magnetic.html">Magnetic fields, nuclear tables and neutrinos</a><a href="area-magnetic-exact.html">Exact solutions</a><span aria-current="page">The outer boundary makes no magnetic field</span></nav><h1>The outer boundary makes no magnetic field</h1><p class="verdict"><span class="pill done">Passed with this option</span><span>Exact solutions, in Roemer since 0.15</span></p><h2>The problem</h2><p class="tell">At the edge of the grid the magnetic field has to be continued outwards. The two older ways of doing this make a small false field there, even where no field should be. A new way, the option a_outer = &quot;gradient&quot;, is meant to make none.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Rounding error</dt><dd>A computer keeps about 16 digits. What is lost behind them is about 10⁻¹⁶ of the number at each step.</dd></div></dl><h2>What it had to meet</h2><p class="tell">From a potential that belongs to no field, no field may arise at the edge: at most 10⁻¹³, which is rounding error.</p><ul class="marks"><li class="plain">at most 10<sup>−13</sup>, with the option</li></ul><h2>Why it passed</h2><p class="tell">Passed with this option, which is off by default. The two older ways, one of them the default, make a field that does not vanish on finer grids.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><strong>Passes with the option <code>a_outer = "gradient"</code>, which is off by default.</strong> A potential without a field stays without one at the outer boundary. The two older boundaries, one of them the default, make a field there that does not vanish with the spacing.</p></section><section><h3>Expected</h3><p>No field</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-stars-26.html"><small>← Previous check</small>A star’s twisted field starts in balance</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 
 <footer class="site-footer">
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -48,7 +56,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

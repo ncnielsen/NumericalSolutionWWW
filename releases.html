@@ -10,11 +10,19 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/releases.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Releases — Numerical Solution">
+	<meta property="og:description" content="Roemer: every release with its summary.">
+	<meta property="og:url" content="https://numericalsolution.com/releases.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="index.html"><img src="img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">The software</div>
@@ -58,10 +66,8 @@
 <!-- /gen:release_next -->
 
 <h2 id="releases">Released</h2>
-<p><strong>Release 0.14: four comparisons with papers that we had not called failed now fail.</strong> Eight comparisons had been judged without a pass mark fixed beforehand; each got marks from its paper, committed before the new judgement. A star in equilibrium, the migration of an unstable star, the binary neutron-star merger and the waves extrapolated to infinity fail. The black-hole binary, against the catalogue and against its paper, and the shock tube pass. <strong>Corrected on 24 December:</strong> the black-hole binary is in progress: its criterion for the waveform was set with the result known, and whether it is met depends on how the waves are extrapolated to infinity. The head-on collision was still running at the release; <strong>it failed on 24 December</strong> (<a href="verification/black-holes.html#head-on">details</a>).</p>
-<p><strong>Before you use it for science:</strong> in magnetised runs the outer boundary makes a magnetic field that should not exist, and waves read at one radius are too large (<a href="verification/waves.html#finite-radius">7&nbsp;% at r = 30M</a>): two faults not yet repaired. The gravitational-wave memory is validated at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: one is tested with this version, a Radeon RX 9070 XT. Read the <a href="docs/validation.html#known-limitations">Known limitations of release 0.14</a>.</p>
-<p><strong>Release 0.11 missed one of its two cosmology comparisons with a published calculation.</strong> The peak of the gravitational-wave spectrum is 10.1&nbsp;% too low, where 7.5&nbsp;% was allowed. Two new runs passed a new criterion, fixed before they ran (<a href="verification/scalar-induced-gw/index.html">Scalar-induced waves</a>). <strong>Corrected on 24 December:</strong> this comparison is in progress, because the new criterion was set with the first results known.</p>
-<p><strong>Still open from release 0.10:</strong> its reproduction test, a published magnetised neutron-star merger, failed two of five criteria. The merger comes 1.25 ms too late and the magnetic energy is far too low. A rerun with a corrected starting field failed the same two. On a finer grid (295 m) the merger comes at 18.03 ms, inside its mark, but after 6.65 orbits, where fewer than 6.5 are required: still failed, narrowly, and mostly the coarse grid&rsquo;s doing. Releases 0.11 to 0.14 change nothing here. Read the <a href="docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a> before you use the magnetic fields for science.</p>
+<p><strong>Before you use it for science,</strong> read what is open: the warnings on <a href="software.html#latest">Software</a> and the guide&rsquo;s <a href="docs/validation.html#known-limitations">Known limitations</a>.</p>
+<p>Where to get a version: crates.io has those from 0.16.1 on, PyPI those from 0.8.2 on, and <a href="https://github.com/ncnielsen/roemer/tags">GitHub</a> every one as a tag.</p>
 <!-- gen:releases_all -->
 <ul>
 <li><strong>0.17.0, 2026-12-28:</strong> <strong>The equations and the time step are written once.</strong> The processor, NVIDIA and AMD cards now take the equations of Z4c, CCZ4, Z4cc and BSSN from one text and carry out one checked list of operations. Runs are faster and need less memory, and their values are the same to the last bit, but for the repairs and the two new defaults below. Run files have a new format, 4, and no older one is read. Matter of your own is written once, in Rust, and runs on cards too. The names in Rust code and the Python package are <code>roemer…</code>. A black hole with a field no longer ends in values that are not numbers beside its puncture.</li>
@@ -106,11 +112,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -119,7 +125,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="key/ns.public.txt">Public GPG key</a></li>

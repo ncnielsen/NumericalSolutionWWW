@@ -10,11 +10,19 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/about.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="About — Numerical Solution">
+	<meta property="og:description" content="About Numerical Solution: who does the work, our principles, the free and open-source tools we build on, and how to get in touch.">
+	<meta property="og:url" content="https://numericalsolution.com/about.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="index.html"><img src="img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">About</div>
@@ -54,7 +62,7 @@
 <div class="cards two">
 	<div class="card"><h3>1. The mathematics of curved spacetime</h3><p>Einstein&rsquo;s equations, written in tensor calculus, turned into a form a computer can solve: the 3+1 split of spacetime into space and time, the formulations Z4c, CCZ4, Z4cc and BSSN, and the curvature computed component by component, checked against exact solutions. Part of the core crate, <a href="https://crates.io/crates/roemer-core">roemer-core</a>.</p></div>
 	<div class="card"><h3>2. Solvers for Einstein's equations</h3><p>Evolution of Einstein&rsquo;s equations with matter: black holes, neutron stars and fields, mesh refinement, horizons and gravitational waves. Released as <a href="software.html">Roemer</a>, on crates.io and PyPI; what comes next is on the <a href="roadmap.html">roadmap</a>.</p></div>
-	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, with RAM expansion for grids larger than its memory, and <code>roemer cluster</code> spreads independent runs over the machines at hand. One black-hole run can also use the cards of two computers (<a href="scalability.html#levels">domain decomposition</a>); next, neutron stars and cosmology over many GPUs.</p></div>
+	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, with RAM expansion for grids larger than its memory, and <code>roemer cluster</code> spreads independent runs over the machines at hand. One run can also use several cards (<a href="scalability/multi-gpu.html">domain decomposition</a>): up to four in one computer, and for black holes the cards of two computers. Next, neutron stars and cosmology on two computers.</p></div>
 	<div class="card accent"><h3>4. Research</h3><p>Concrete scientific questions, answered with the tools above. They set the requirements. Open questions are <a href="research.html"><!-- gen:fact:research_count -->two<!-- /gen:fact:research_count --> research projects</a>: how to cut moving black holes out of the grid, and how to let waves leave through its outer edge; reproductions of published papers show by results rather than claims what the software can do: <a href="verification.html#verification"><!-- gen:fact:comparisons_count -->36<!-- /gen:fact:comparisons_count --> comparisons with papers</a> so far, passed or failed, under Verification.</p></div>
 </div>
 <p id="compared" style="margin-top:1.5rem">How the software compares today:</p>
@@ -69,7 +77,7 @@
 <!-- /gen:verification_tally -->
 
 <h3 id="hardware">Why commodity hardware</h3>
-<p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card does tens of trillions of operations per second and costs as much as a laptop. We build for such hardware from the start, and scale out across ordinary machines when one is not enough. That lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
+<p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card costs as much as a laptop. One of them, the RTX 4090, does about 650&nbsp;billion operations per second in double precision, the precision Roemer uses (<a href="scalability/gpus.html#devices">how fast the tested cards are</a>). We build for such hardware from the start, and scale out across ordinary machines when one is not enough. That lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
 <p>For us, GPU support is therefore a design choice, not an add-on: the same run file runs on the processor or the graphics card, and every GPU result is checked for computational equivalence with the processor code.</p>
 
 <h2 id="principles">Principles</h2>
@@ -101,7 +109,7 @@
 <p>The project is led by <strong>Niels Christian Nielsen</strong>, together with an AI assistant, since March 2026.</p>
 <div class="cards two">
 	<div class="card"><h3>The author</h3><p>Conceived the project and its central question, sets the direction and the priorities, makes the scientific and design decisions, wrote the automatic-differentiation project the tensor library grew from, provides and runs the compute machines, and is responsible for the content.</p></div>
-	<div class="card"><h3>The AI assistant</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, cluster and analysis tools, and <!-- gen:fact:releases_published -->25<!-- /gen:fact:releases_published --> releases on crates.io: <!-- gen:fact:commits_claude -->2906<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->2991<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. Reviews of the analysis and of the whole project were done by the author with the assistance of an AI, separately from the work under review; the findings and the responses are in the repository.</p></div>
+	<div class="card"><h3>The AI assistant</h3><p>Did a large share of the intellectual and practical work under that direction: turned the idea into falsifiable hypotheses and the research plan; designed the numerical methods, tests and acceptance gates; wrote most of the code (the Einstein&ndash;Maxwell solver, black holes and mesh refinement, the relativistic fluid, initial data, diagnostics, the NVIDIA and AMD GPU backends, the run, cluster and analysis tools, and <!-- gen:fact:releases_published -->25<!-- /gen:fact:releases_published --> releases: <!-- gen:fact:commits_claude -->2906<!-- /gen:fact:commits_claude --> of <!-- gen:fact:commits_total -->2991<!-- /gen:fact:commits_total --> commits so far); planned, ran and analysed the simulations, including the negative results; and drafted most of the text, including this website. Reviews of the analysis and of the whole project were done by the author with the assistance of an AI, separately from the work under review; the findings and the responses are in the repository.</p></div>
 </div>
 <p>This division of labour is why the project moves as fast as it does: work that would have taken one person years took months. Every result can be reproduced from the repository, and the tests record what was checked. By the usual conventions an AI system is not listed as an author, because it cannot take responsibility for the work, so its contribution is described here instead.</p>
 
@@ -126,11 +134,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -139,7 +147,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="key/ns.public.txt">Public GPG key</a></li>

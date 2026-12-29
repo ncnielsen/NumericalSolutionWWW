@@ -10,11 +10,19 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/scalability/measurements/black-holes.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Black holes and mesh refinement: measured runs — Scalability and performance — Numerical Solution">
+	<meta property="og:description" content="The recorded runs of Roemer for black holes and mesh refinement: hardware, grid, wall time and cost of each, with the record it comes from.">
+	<meta property="og:url" content="https://numericalsolution.com/scalability/measurements/black-holes.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Measured performance</div>
@@ -54,7 +62,7 @@
 	<div class="content">
 <!-- gen:measurements_area:1 -->
 <div class="prose">
-<p>10&nbsp;runs. What was compared, and how it came out: <a href="../../verification/black-holes.html">Verification: Black holes and mesh refinement</a>. All problems at a glance: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
+<p>12&nbsp;runs. What was compared, and how it came out: <a href="../../verification/black-holes.html">Verification: Black holes and mesh refinement</a>. All problems at a glance: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
 <p><strong>On this page:</strong> <a href="#run-headon">Head-on collision of two black holes</a> &middot; <a href="#run-r1">The R1 binary through merger</a></p>
 </div>
 <h2 id="run-headon">Head-on collision of two black holes</h2>
@@ -70,7 +78,7 @@
 </tbody>
 </table>
 <h2 id="run-r1">The R1 binary through merger</h2>
-<p class="small">Br&uuml;gmann et al. 2008; SXS:BBH:1132 &middot; 5&nbsp;runs &middot; <a href="../../verification/black-holes.html">the comparison</a></p>
+<p class="small">Br&uuml;gmann et al. 2008; SXS:BBH:1132 &middot; 7&nbsp;runs &middot; <a href="../../verification/black-holes.html">the comparison</a></p>
 <table class="data compact lines runs">
 <thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
 <tbody>
@@ -79,6 +87,8 @@
 <tr><td><details><summary>binary_r1f.toml, M/48</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>40.5&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/README.md">results README</a></dd></dl></details></td><td><strong>GPU:</strong> H100 (rented)</td><td>7 levels, finest M/48; 9.06 M points</td><td class="r">2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</td><td class="r">not recorded</td></tr>
 <tr><td><details><summary>binary_r1_wide.toml, M/32, wider boxes</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>not recorded</dd><dt>Per unit of simulated time</dt><dd>&mdash;</dd><dt>Date</dt><dd>14 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/roadmap_progress.md">roadmap log, 14 Dec 10:48</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>7 levels, finest M/32, 69 points per chain box</td><td class="r">not recorded</td><td class="r">none (own card)</td></tr>
 <tr><td><details><summary>binary_p13808.toml, M/32 (the first binary; not R1&rsquo;s momenta)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 250&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>27.7&nbsp;s</dd><dt>Date</dt><dd>13 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/binary_p13808.md">binary_p13808.md</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own), beside production runs</td><td>7 levels, finest M/32</td><td class="r">1&nbsp;h&nbsp;55&nbsp;min&nbsp;18&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>known_time_r1.toml, M/32, the first 60 M<br><small>286.2 s of it evolution</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 60&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>5.9&nbsp;s</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/black_holes_0004/results_two_computers/known_one.log">the run&rsquo;s log</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>7 levels, finest M/32; 2.67 M points at the start</td><td class="r">5&nbsp;min&nbsp;54&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>known_time_r1.toml, M/32, the first 60 M<br><small>288.5 s of it evolution</small></summary><dl><dt>Scaling level</dt><dd>Domain decomposition</dd><dt>Simulated time</dt><dd>t = 60&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>5.5&nbsp;s</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/black_holes_0004/results_two_computers/known_two.log">the run&rsquo;s log</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 and RX 9070 XT in two computers (own)</td><td>7 levels, finest M/32; 2.67 M points at the start</td><td class="r">5&nbsp;min&nbsp;30&nbsp;s</td><td class="r">none (own cards)</td></tr>
 </tbody>
 </table>
 <p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the <a href="../../scalability.html#levels">five levels of scaling</a>.</p>
@@ -95,11 +105,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -108,7 +118,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>

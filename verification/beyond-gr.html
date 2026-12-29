@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/verification/beyond-gr.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Beyond general relativity — Verification — Numerical Solution">
+	<meta property="og:description" content="Roemer's scalar-Gauss-Bonnet gravity verified: convergence, the limit of general relativity, and a black hole's scalar field against East and Ripley 2021.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/beyond-gr.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Verification</div>
@@ -112,7 +120,7 @@
 <!-- /gen:verification_area:beyond-gr -->
 
 <h2 id="visualisation">The visualisation</h2>
-<figure class="film" id="film-scalar-hair"><video autoplay muted loop playsinline preload="metadata" width="1560" height="500" style="aspect-ratio:1560/500" poster="../img/films/sgb_hair_poster.webp" aria-label="Scalar hair grows around a spinning black hole and settles"><source src="../img/films/sgb_hair.mp4" type="video/mp4"><source src="../img/films/sgb_hair.webm" type="video/webm"></video>
+<figure class="film" id="film-scalar-hair"><video controls autoplay muted loop playsinline preload="metadata" width="1560" height="500" style="aspect-ratio:1560/500" poster="../img/films/sgb_hair_poster.webp" aria-label="Scalar hair grows around a spinning black hole and settles"><source src="../img/films/sgb_hair.mp4" type="video/mp4"><source src="../img/films/sgb_hair.webm" type="video/webm"></video>
 <figcaption><strong>Scalar hair grows on a spinning black hole</strong> (spin a = 0.7M, coupling 0.07M&sup2;, t = 0&ndash;100M, the plane through the spin axis). The scalar field starts at zero; the curvature of the hole makes it grow, and from about t = 50M it keeps a static profile, strongest near the equator. <em>Left:</em> the field within 4M of the hole; <em>middle:</em> the same field out to 13M; <em>right:</em> the lapse, how fast time runs compared with far away. Grey is the region cut out of the grid inside the horizon. The faint arc just outside it is where the coupling is switched off (1.25&ndash;1.65M), a numerical device, not physics.<br>The run is <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/films/sgb_spinning_hair.toml"><code>benchmarks/runs/films/sgb_spinning_hair.toml</code></a>, on the RTX 4090 (own card), 758&nbsp;s of wall time. <strong>A picture, not a measurement:</strong> it uses the coarse spacing h = 0.1M at the hole; the validated row above (<a href="#beyond-gr-2">against East &amp; Ripley</a>) with spin is at h = 0.05M. Rendered with <code>tools/render_film.py</code> from the run&rsquo;s own output.</figcaption></figure>
 
 
@@ -141,11 +149,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -154,7 +162,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

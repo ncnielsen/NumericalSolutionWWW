@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/scalability/measurements.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Measured performance — Scalability and performance — Numerical Solution">
+	<meta property="og:description" content="How long Roemer's runs take: one line per physics problem with its hardware and wall time, leading to every recorded run by area of physics.">
+	<meta property="og:url" content="https://numericalsolution.com/scalability/measurements.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
@@ -53,7 +61,7 @@
 <div class="wrap page-body">
 	<div class="content">
 <div class="prose">
-<p>One line per problem Roemer was <a href="../verification.html">compared with</a>, passed or failed. Its name leads to the page with all its runs: hardware, grid, wall time, cost and the record each number comes from. Nothing is estimated. The runs use <a href="../scalability.html#levels">CPU compute or hardware acceleration</a>; a run&rsquo;s scaling level is among its other numbers. None uses domain decomposition yet.</p>
+<p>One line per problem Roemer was <a href="../verification.html">compared with</a>, passed or failed. Its name leads to the page with all its runs: hardware, grid, wall time, cost and the record each number comes from. Nothing is estimated. A run&rsquo;s <a href="../scalability.html#levels">scaling level</a> is among its other numbers. Most runs use one card or a processor. Runs on several cards are in the lists for cosmology and for the R1 binary. Steps that were timed on several cards without a whole run are on two other pages: <a href="multi-gpu.html#measured">domain decomposition</a> and <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
 </div>
 
 <h2 id="runs">The problems and their main runs</h2>
@@ -63,7 +71,7 @@
 <tbody>
 <tr id="run-benchmarks"><td><a href="../scalability/measurements/spacetime-benchmarks.html#run-benchmarks"><strong>Spacetime benchmarks</strong></a></td><td>CPU, 2 threads (machine not recorded)</td><td>Gowdy, collapsing: Z4c, specified gauge, &rho; = 4 (the paper's settings)</td><td class="r">13&nbsp;min&nbsp;29&nbsp;s</td><td class="r"><a href="../scalability/measurements/spacetime-benchmarks.html#run-benchmarks">48&nbsp;runs</a></td></tr>
 <tr id="run-headon"><td><a href="../scalability/measurements/black-holes.html#run-headon"><strong>Head-on collision of two black holes</strong></a></td><td>GPU, card not named</td><td>head_on_waves_far.toml (the energy quoted)</td><td class="r">about 15&nbsp;min</td><td class="r"><a href="../scalability/measurements/black-holes.html#run-headon">5&nbsp;runs</a></td></tr>
-<tr id="run-r1"><td><a href="../scalability/measurements/black-holes.html#run-r1"><strong>The R1 binary through merger</strong></a></td><td>GPU, H100 (rented)</td><td>binary_r1f.toml, M/48</td><td class="r">2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</td><td class="r"><a href="../scalability/measurements/black-holes.html#run-r1">5&nbsp;runs</a></td></tr>
+<tr id="run-r1"><td><a href="../scalability/measurements/black-holes.html#run-r1"><strong>The R1 binary through merger</strong></a></td><td>GPU, H100 (rented)</td><td>binary_r1f.toml, M/48</td><td class="r">2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</td><td class="r"><a href="../scalability/measurements/black-holes.html#run-r1">7&nbsp;runs</a></td></tr>
 <tr id="run-star"><td><a href="../scalability/measurements/neutron-stars.html#run-star"><strong>An unstable star: collapse or migration</strong></a></td><td>GPU, RTX 4090 (own)</td><td>migration_h025_box24.toml</td><td class="r">6&nbsp;h&nbsp;30&nbsp;min&nbsp;32&nbsp;s</td><td class="r"><a href="../scalability/measurements/neutron-stars.html#run-star">3&nbsp;runs</a></td></tr>
 <tr id="run-bns"><td><a href="../scalability/measurements/neutron-stars.html#run-bns"><strong>A binary neutron-star merger</strong></a></td><td>GPU, RTX 4090 (own)</td><td>bns_g2_45km_n64, N = 64, rerun with release 0.9.0</td><td class="r">about 7&nbsp;h&nbsp;06&nbsp;min</td><td class="r"><a href="../scalability/measurements/neutron-stars.html#run-bns">6&nbsp;runs</a></td></tr>
 <tr id="run-magnetised"><td><a href="../scalability/measurements/neutron-stars.html#run-magnetised"><strong>The magnetised merger</strong></a></td><td>GPU, RTX 4090 (own)</td><td>bns_apr_0000_g2_0p20.toml, stage A finer grid (field and M1 off)</td><td class="r">7&nbsp;h&nbsp;52&nbsp;min&nbsp;14&nbsp;s</td><td class="r"><a href="../scalability/measurements/neutron-stars.html#run-magnetised">7&nbsp;runs</a></td></tr>
@@ -71,12 +79,12 @@
 <tr id="run-superradiance"><td><a href="../scalability/measurements/fundamental-fields.html#run-superradiance"><strong>Superradiance round a spinning black hole</strong></a></td><td>GPU, RTX 4090 (own)</td><td>v1_f_h05_n101 (judged run 1)</td><td class="r">2&nbsp;h&nbsp;41&nbsp;min&nbsp;47&nbsp;s</td><td class="r"><a href="../scalability/measurements/fundamental-fields.html#run-superradiance">4&nbsp;runs</a></td></tr>
 <tr id="run-stars"><td><a href="../scalability/measurements/fundamental-fields.html#run-stars"><strong>Boson and Proca stars in equilibrium (visualisations)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>the visualisation of the Proca star PS1 (&omega; = 0.95), proca_star_ps1.toml</td><td class="r">5&nbsp;min&nbsp;10&nbsp;s</td><td class="r"><a href="../scalability/measurements/fundamental-fields.html#run-stars">2&nbsp;runs</a></td></tr>
 <tr id="run-sgb"><td><a href="../scalability/measurements/beyond-gr.html#run-sgb"><strong>A black hole with a scalar field (scalar&ndash;Gauss&ndash;Bonnet)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>spin 0.7, h = 0.1M (g10_a7)</td><td class="r">11&nbsp;min&nbsp;53&nbsp;s</td><td class="r"><a href="../scalability/measurements/beyond-gr.html#run-sgb">4&nbsp;runs</a></td></tr>
-<tr id="run-sigw"><td><a href="../scalability/measurements/cosmology.html#run-sigw"><strong>Gravitational waves from density waves (cosmology)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>sigw_n256_a1e-6_seed2.toml (judged run 1)</td><td class="r">1&nbsp;h&nbsp;04&nbsp;min&nbsp;31&nbsp;s</td><td class="r"><a href="../scalability/measurements/cosmology.html#run-sigw">7&nbsp;runs</a></td></tr>
+<tr id="run-sigw"><td><a href="../scalability/measurements/cosmology.html#run-sigw"><strong>Gravitational waves from density waves (cosmology)</strong></a></td><td>GPU, 4 &times; A100, 80 GB (rented)</td><td>sigw_n512_a1e-2.toml (A = 10&minus;2, judged)</td><td class="r">1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</td><td class="r"><a href="../scalability/measurements/cosmology.html#run-sigw">9&nbsp;runs</a></td></tr>
 <tr id="run-cce"><td><a href="../scalability/measurements/waves.html#run-cce"><strong>Waveforms at null infinity (CCE)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>binary_r1_cce_long.toml (stage A)</td><td class="r">1&nbsp;h&nbsp;27&nbsp;min&nbsp;58&nbsp;s</td><td class="r"><a href="../scalability/measurements/waves.html#run-cce">3&nbsp;runs</a></td></tr>
 <tr id="run-release"><td><a href="../verification/releases/0.17.0.html#runs"><strong>The release integration test (five cases since 0.13, three before)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>0.17.0: R1 binary with two worldtubes, binary_r1_cce_long.toml (M/32)</td><td class="r">1&nbsp;h&nbsp;03&nbsp;min&nbsp;07&nbsp;s</td><td class="r"><a href="../verification/releases/0.17.0.html#runs">57&nbsp;runs</a></td></tr>
 </tbody>
 </table>
-<p class="small">155 runs in all; the line shows each problem&rsquo;s finest or main timed run. The release integration test&rsquo;s runs are on each release&rsquo;s test record: <a href="../verification/releases/0.17.0.html#runs">0.17.0</a>, <a href="../verification/releases/0.16.1.html#runs">0.16.1</a>, <a href="../verification/releases/0.16.0.html#runs">0.16.0</a>, <a href="../verification/releases/0.15.0.html#runs">0.15.0</a>, <a href="../verification/releases/0.14.0.html#runs">0.14.0</a>, <a href="../verification/releases/0.13.0.html#runs">0.13.0</a>, <a href="../verification/releases/0.12.0.html#runs">0.12.0</a>, <a href="../verification/releases/0.11.0.html#runs">0.11.0</a>, <a href="../verification/releases/0.10.0.html#runs">0.10.0</a>, <a href="../verification/releases/0.9.3.html#runs">0.9.3</a>, <a href="../verification/releases/0.9.2.html#runs">0.9.2</a>, <a href="../verification/releases/0.9.0.html#runs">0.9.0</a>, <a href="../verification/releases/0.8.1.html#runs">0.8.1</a>, <a href="../verification/releases/0.8.0.html#runs">0.8.0</a>, <a href="../verification/releases/0.7.0.html#runs">0.7.0</a>.</p>
+<p class="small">159 runs in all; the line shows each problem&rsquo;s finest or main timed run. The release integration test&rsquo;s runs are on each release&rsquo;s test record: <a href="../verification/releases/0.17.0.html#runs">0.17.0</a>, <a href="../verification/releases/0.16.1.html#runs">0.16.1</a>, <a href="../verification/releases/0.16.0.html#runs">0.16.0</a>, <a href="../verification/releases/0.15.0.html#runs">0.15.0</a>, <a href="../verification/releases/0.14.0.html#runs">0.14.0</a>, <a href="../verification/releases/0.13.0.html#runs">0.13.0</a>, <a href="../verification/releases/0.12.0.html#runs">0.12.0</a>, <a href="../verification/releases/0.11.0.html#runs">0.11.0</a>, <a href="../verification/releases/0.10.0.html#runs">0.10.0</a>, <a href="../verification/releases/0.9.3.html#runs">0.9.3</a>, <a href="../verification/releases/0.9.2.html#runs">0.9.2</a>, <a href="../verification/releases/0.9.0.html#runs">0.9.0</a>, <a href="../verification/releases/0.8.1.html#runs">0.8.1</a>, <a href="../verification/releases/0.8.0.html#runs">0.8.0</a>, <a href="../verification/releases/0.7.0.html#runs">0.7.0</a>.</p>
 <!-- /gen:measurements_runs -->
 
 <h2 id="gpus">The graphics cards</h2>
@@ -87,8 +95,8 @@
 <h2 id="planned">Still to be measured</h2>
 <div class="prose">
 <ul>
-<li>The time to solution of one problem on several cards, not only the kernel speed.</li>
-<li>How much faster one run gets with more GPUs, once domain decomposition works.</li>
+<li>One run on several cards with release 0.17 or newer. The times on record are of 0.15.</li>
+<li>Neutron stars and cosmology on two computers. Release 0.17 refuses such runs; they are planned for <a href="../roadmap.html#scale-f1-f3">0.18</a>.</li>
 </ul>
 </div>
 	</div>
@@ -103,11 +111,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -116,7 +124,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

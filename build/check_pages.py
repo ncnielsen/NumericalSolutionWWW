@@ -41,7 +41,7 @@ def formula(x):
 
 EXPLAIN = json.loads((LIVE / "data/check_explanations.json").read_text())
 DEPTH = {k: v for k, v in json.loads((LIVE / "data/check_depth.json").read_text()).items() if not k.startswith("_")}
-SOURCES = "https://github.com/ncnielsen/roemer/blob/5cbdc7c7b73e09ef9cdeee3782023e00c52b63e4/"      # the version of the files the texts were checked against
+SOURCES = "https://github.com/ncnielsen/roemer/blob/d9e78ffe5f94bc12fdb16527984020ea74549e73/"      # release 0.17.0; check_links.py tests that every linked file is there
 DATA = json.loads((LIVE / "data/verification.json").read_text())
 AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)
 NAMES = {r["key"]: text(r["piece"]) for r in DATA["physics"]}
@@ -275,10 +275,26 @@ def main():
         if re.match(r"(check|area|list)-", old.name):
             old.unlink()
     head, foot = live[:live.index("<main>")], live[live.index("</main>"):]
-    for name, (title, body) in s.pages.items():
+    # the same title on two pages: a check gets its area (then its kind) with it, a list the word "all checks"
+    others = [re.search(r"<title>(.*?) — Verification — ", p.read_text())[1] for p in LIVE.glob("verification/*.html") if "<title>" in p.read_text() and " — Verification — " in p.read_text()]
+    titles = {n: t for n, (t, _) in s.pages.items()}
+    same = lambda t: list(titles.values()).count(t) + [html.unescape(o) for o in others].count(t) > 1
+    for n in [n for n, t in titles.items() if same(t)]:
+        t, c = titles[n], checks.get(n.removeprefix("check-")) if n.startswith("check-") else None
+        titles[n] = (f'{t}: {c["area"]}' if t != c["area"] else f"{t}: the check") if c else f"{t}: all checks"
+    for n in [n for n, t in titles.items() if n.startswith("check-") and same(t)]:
+        titles[n] += f', {KINDS[checks[n.removeprefix("check-")]["kind"]].lower()}'
+    if twice := sorted({t for t in titles.values() if same(t)}):
+        raise SystemExit(f"the same title on several pages: {twice}")
+    for name, (_, body) in s.pages.items():
+        title = titles[name]
         h = re.sub(r"(?s)<title>.*?</title>", lambda _: f"<title>{esc(title)} — Verification — Numerical Solution</title>", head)
         h = re.sub(r'<meta name="description"[^>]*>', lambda _: f'<meta name="description" content="{esc(title)}: {"a check" if name.startswith("check-") else "checks"} of Roemer, with the criteria, the results and the verdicts.">', h)
-        (LIVE / "verification" / f"{name}.html").write_text(h + f'<main><div class="cp">{body}</div>' + foot)
+        full, said = f"{esc(title)} — Verification — Numerical Solution", re.search(r'<meta name="description" content="([^"]*)"', h)[1]
+        for a, b in (("title", full), ("description", said), ("url", f"https://numericalsolution.com/verification/{name}.html")):
+            h = re.sub(rf'(<meta property="og:{a}" content=")[^"]*', lambda m: m[1] + b, h)
+        h = re.sub(r'(<link rel="canonical" href=")[^"]*', rf"\g<1>https://numericalsolution.com/verification/{name}.html", h)
+        (LIVE / "verification" / f"{name}.html").write_text(h + f'<main><a id="text" tabindex="-1"></a><div class="cp">{body}</div>' + foot)
     print(f"{len(s.pages)} pages of checks and lists")
 
 

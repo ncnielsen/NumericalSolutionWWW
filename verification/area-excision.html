@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=ae9373f00b">
+	<link rel="canonical" href="https://numericalsolution.com/verification/area-excision.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Excision (cutting black holes out of the grid) — Verification — Numerical Solution">
+	<meta property="og:description" content="Excision (cutting black holes out of the grid): checks of Roemer, with the criteria, the results and the verdicts.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/area-excision.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,17 +37,17 @@
 		</nav>
 	</div>
 </header>
-<main><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><span aria-current="page">Excision (cutting black holes out of the grid)</span></nav><h1>Excision (cutting black holes out of the grid)</h1><p class="lead">All checks of this area, the failed ones first.</p><p class="count">2 passed, 2 failed</p><ul class="checks"><li><a href="check-harmonic-8.html"><span class="pill fail">Failed</span><span class="what"><strong>A spinning hole, cut out of the grid, for a long time</strong><span class="say">All runs reach 1000M and converge, but the error grows to between 2.5 and 4.6 times its early value: failed. Why is not known</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-4.html"><span class="pill fail">Failed</span><span class="what"><strong>A moving black hole, cut out of the grid</strong><span class="say">At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and already at 15M on 0.1M; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; roemer check warns</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-3.html"><span class="pill done">Passed</span><span class="what"><strong>A black hole at rest, cut out of the grid</strong><span class="say">Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-6.html"><span class="pill done">Passed</span><span class="what"><strong>On the GPU: holes cut out of the grid</strong><span class="say">A spinning, moving hole cut out of the grid, and a hole on three levels of refinement: computationally equivalent (identical to the last bit)</span></span><span class="go" aria-hidden="true">›</span></a></li></ul><p><a href="harmonic-excision.html">Background: the papers used, the studies and what we learned</a></p></div></main>
+<main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><span aria-current="page">Excision (cutting black holes out of the grid)</span></nav><h1>Excision (cutting black holes out of the grid)</h1><p class="lead">All checks of this area, the failed ones first.</p><p class="count">2 passed, 2 failed</p><ul class="checks"><li><a href="check-harmonic-8.html"><span class="pill fail">Failed</span><span class="what"><strong>A spinning hole, cut out of the grid, for a long time</strong><span class="say">All runs reach 1000M and converge, but the error grows to between 2.5 and 4.6 times its early value: failed. Why is not known</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-4.html"><span class="pill fail">Failed</span><span class="what"><strong>A moving black hole, cut out of the grid</strong><span class="say">At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and already at 15M on 0.1M; only the coarse grid of 0.4M completed 50M. At a fiftieth of the speed of light it stops at 49M on 0.1M. Excision is therefore for holes at rest only; roemer check warns</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-3.html"><span class="pill done">Passed</span><span class="what"><strong>A black hole at rest, cut out of the grid</strong><span class="say">Without spin, three grids (0.2M to 0.05M): the error falls at orders 3.6 and 3.9</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-6.html"><span class="pill done">Passed</span><span class="what"><strong>On the GPU: holes cut out of the grid</strong><span class="say">A spinning, moving hole cut out of the grid, and a hole on three levels of refinement: computationally equivalent (identical to the last bit)</span></span><span class="go" aria-hidden="true">›</span></a></li></ul><p><a href="harmonic-excision.html">Background: the papers used, the studies and what we learned</a></p></div></main>
 
 <footer class="site-footer">
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -48,7 +56,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>

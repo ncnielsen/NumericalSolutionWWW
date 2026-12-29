@@ -14,7 +14,7 @@ inside those markers):
 | `<head>` links, navigation, footer | `partials/head.html`, `header.html`, `footer.html` |
 | Version, test counts, releases and commit counts | `data/facts.json`, written by `build/facts.py` from the code repository |
 | What the software does (Features table, Comparison, Home cards) | `data/capabilities.json` |
-| Roadmap steps and status (Roadmap table, comparison cells) | `data/roadmap.json` |
+| Milestones of the versions (the column "Milestones" on the Roadmap) | `data/roadmap.json` |
 | News and history (Home, Roadmap) | `data/news.json` |
 | Releases (Releases tab) | `CHANGELOG.md` in the code repository |
 | Test records of the releases (Verification, Releases: `verification/releases/<version>.html` and the overview) | `benchmarks/release_records/<version>.json` in the code repository, or the folder in `RELEASE_RECORDS`; do not edit the pages |
