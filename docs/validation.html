@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 29 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 29 of 29</div>
 		<h1>Running the tests</h1>
 	</div>
 </section>
@@ -174,7 +174,7 @@ loses 1 % of the rest mass in 4.4 ms (<a href="https://github.com/ncnielsen/roem
 (<a href="run-files.html">The outer edge</a>). The numbers were measured with a development version whose fluid is coupled to the spacetime more accurately; how large the effect is without that has not been measured by itself.</li>
 <li><strong>An unstable star that expands (migrates) bounces too weakly:</strong> on refined grids at spacing 0.2 the times between its density maxima agree with the published ones, but the maxima are 15 to 26 % too low, and they
 still rise as the grid is refined. The collapse to a black hole meets its criteria.</li>
-<li><a id="rest-mass-at-the-floor"></a><strong>A star loses rest mass where thin matter is reset to the atmosphere:</strong> at rest, 0.01 % by t = 100 with <code>rho_atm = 1e-10</code> (0.1 % with WENO-Z), and 1.5 to 6.4 % with <code>rho_atm = 1e-8</code>; the unstable star above lost 7.7 % by t = 900. No warning is given. How to see and avoid it: <a href="fluids.html#rest-mass-at-the-floor">Fluids</a>.</li>
+<li><a id="rest-mass-at-the-floor"></a><strong>A star loses rest mass where thin matter is reset to the atmosphere:</strong> at rest, 0.01 % by t = 100 with <code>rho_atm = 1e-10</code> (0.1 % with WENO-Z), and 1.5 to 6.4 % with <code>rho_atm = 1e-8</code>; the unstable star above lost 7.7 % by t = 900. No warning is given. The chapter on fluids explains <a href="fluids.html#rest-mass-at-the-floor">how to see and avoid it</a>.</li>
 <li><a id="neutrino-blocking"></a><strong>Neutrino rates in very dense matter are partly too large.</strong> Where protons and neutrons are degenerate, both slow the reactions with electrons and positrons (Ruffert et al. 1996, A13 and A14); by default the software counts one of the two. <code>[neutrinos] nucleon_blocking = "both"</code> counts <a href="neutrinos.html#both-nucleons-in-degenerate-matter">both</a>.
 For Y_e &lt; ½ the emission of electron neutrinos and the absorption of electron antineutrinos come out too large, for Y_e &gt; ½ the reverse. Estimated with the SFHo table and two simplified remnants of a merger, for the leakage: the total energy lost is off by 2 to 4 %,
 electron neutrinos by 1 to 7 %, electron antineutrinos by 1 to 8 % (too low), and the net loss of lepton number, which changes Y_e, by up to 28 %. No run has been compared, and the effect on a merger with M1, which uses the same rates, is not known. No warning is given.</li>
@@ -208,10 +208,10 @@ prolongation’s fall-back. The log counts the cells that fall back (<a href="fl
 the parent’s value kept with a table, and with a magnetic field. If a run ends with “con2prim did not converge”
 at a box’s edge, try <code>[fluid] prolongation = "minmod"</code> (<a href="fluids.html">Fluids</a>).</li>
 <li><a id="several-cards"></a><strong>One run on several cards is tested on few real computers.</strong> In one computer: up to four NVIDIA A100 cards, with black holes, stars of fluid, boson stars, Proca stars (two cards) and cosmological runs; no value differs from one card’s. These runs were made with version 0.16; a development version of 0.17 ran a binary’s boxes, one large grid and a universe with radiation for four steps each on two and four RTX 4090 cards, with no value different. Light on several cards is tested in
-emulation only. In two computers: an RTX 4090 in one and an RX 9070 XT in the other, with black holes. A second computer takes part in runs with black holes and Maxwell fields only
+emulation only. In two computers: an RTX 4090 in one and an RX 9070 XT in the other, with black holes, last with version 0.17.0. A second computer takes part in runs with black holes and Maxwell fields only
 (<a href="gpu.html#several-cards-and-two-computers">Several cards and two computers</a>).</li>
 <li><a id="amd-cards"></a><strong>AMD cards: tested on one card, a Radeon RX 9070 XT</strong> (gfx1201, HIP 7.1.52801-9999, December 2026), with version 0.16: all 410 GPU tests passed, one of them
-after a correction of the test itself. They compare every value with the processor’s; 0 differ. With version 0.17 the printed equations, matter of a user’s own and the smaller memory of a star have been compared there during the development, with 0 values that differ; the whole suite has not run there with it. The release integration test has run on the RTX 4090 only. Other AMD cards are not tested with this version. Run
+after a correction of the test itself. They compare every value with the processor’s; 0 differ. With version 0.17.0, 258 of the 432 GPU tests have run there and all of them passed; the other 174 have not run yet with this version. The release integration test has run on the RTX 4090 only. Other AMD cards are not tested with this version. Run
 the tests on your card first (<a href="https://github.com/ncnielsen/roemer/tree/main/gpu/amd"><code>gpu/amd</code></a>).</li>
 <li><strong>The Python module cannot check or run generalized harmonic and scalar–Gauss–Bonnet files, and has no CCE.</strong>
 Use the program <code>roemer</code>; <code>nr.load</code> reads its output.</li>
@@ -236,9 +236,9 @@ E_rad by the square. A run resumed from a checkpoint of that kind has the attrib
 from one sphere of an old output this takes back half of the error; a new output has only the areal radius’s. A polynomial to infinity errs the other way and by more: from r = 30, 40 and 50 at order 1 the corrected old output of that binary gave 2.3 % more energy and 1.9 % more angular momentum than a new run.
 <strong>A new output has an error of about 1 % too:</strong> in the same binary and from the same spheres the formula’s areal radius makes the extrapolated energy 1.2 % and the angular momentum 1.0 % smaller than the measured one does.
 For accurate waves run again, or use <code>roemer cce</code>.</li>
-<li><a id="magnetic-outer-boundary"></a><strong>The outer boundary makes a spurious magnetic field in magnetised runs.</strong> This is a fault of <code>[fluid.magnetic] outer_boundary = "extrapolate"</code>, the default, and of <code>"fixed"</code>; <code>"gradient"</code> does not have it, but missed four of its criteria in a neutron-star binary, so it is not the default (<a href="magnetic-fields.html#keep-the-outer-boundary-far-away">the numbers</a>). <strong>The run gives no message about it.</strong> Runs that go on long enough for light
+<li><a id="magnetic-outer-boundary"></a><strong>The outer boundary makes a spurious magnetic field in magnetised runs.</strong> This is a fault of <code>[fluid.magnetic] outer_boundary = "extrapolate"</code>, the default, and of <code>"fixed"</code>; <code>"gradient"</code> does not have it, but missed four of its criteria in a neutron-star binary, so <a href="magnetic-fields.html#keep-the-outer-boundary-far-away">it is not the default</a>. <strong>The run gives no message about it.</strong> Runs that go on long enough for light
 to travel from the star to the outer boundary are affected, above all when matter is near it: with the default, <code>"extrapolate"</code>, the field there can grow until the run stops. Keep the matter
-and its field well inside the box, and look at the field at the edge (<a href="magnetic-fields.html#keep-the-outer-boundary-far-away">how</a>). In the magnetised neutron-star binary of this repository (boundary at 1024 solar masses, to t = 9800) the field near the outer boundary held at most about 10⁻⁷ of the magnetic energy, estimated from two planes; a longer run, or one
+and its field well inside the box, and <a href="magnetic-fields.html#keep-the-outer-boundary-far-away">look at the field at the edge</a>. In the magnetised neutron-star binary of this repository (boundary at 1024 solar masses, to t = 9800) the field near the outer boundary held at most about 10⁻⁷ of the magnetic energy, estimated from two planes; a longer run, or one
 with more matter at the boundary, has not been examined.</li>
 <li><strong>A magnetised star at rest loses magnetic energy</strong>, 24.2 % at 369 m and 21.5 % at 221 m in 2.5 ms, and fails its check, which asks for a loss that shrinks on a finer grid. The scheme’s own part of the loss does
 shrink; the rest is likely work that the field does on the star (<a href="magnetic-fields.html#does-a-star-at-rest-keep-its-field">Magnetic fields</a>).</li>

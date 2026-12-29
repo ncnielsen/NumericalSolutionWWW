@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 22 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 22 of 29</div>
 		<h1>Binary neutron stars: importing LORENE data</h1>
 	</div>
 </section>
@@ -265,7 +265,7 @@ the constants it used, and the reader refuses values made with different ones.</
 <p>For the Γ = 2 data sets κ = 0.0332 gives K = 123.6, the value the papers that evolve them quote.</p>
 <h2 id="how-well-it-works"><a class="header" href="#how-well-it-works">How well it works</a></h2>
 <p>The import is checked on the benchmark binary at three spacings (masses, constraints, conversions, a short
-evolution): <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>. The test <code>lorene::tests::lorene_benchmark_on_grids</code> (ignored in the
+evolution); the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>. The test <code>lorene::tests::lorene_benchmark_on_grids</code> (ignored in the
 suite, as it needs the evaluated files) reproduces those numbers:
 <code>NR_LORENE_RUNS=bns_h1.0.toml,bns_h0.75.toml,… cargo test --release -p roemer-core lorene_benchmark -- --ignored --nocapture</code>.</p>
 <p>What to check in your own run:</p>

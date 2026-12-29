@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 25 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 25 of 29</div>
 		<h1>Proca stars: the complex massive vector field</h1>
 	</div>
 </section>
@@ -114,7 +114,7 @@ gauss = 1.0                  # damping rate of the Gauss constraint (default 1)
 <p>Every box of the run carries the field, also boxes that move, merge or are regridded. A single star starts with its
 own lapse and shift (boosted for a moving star); several stars are superposed plainly, γ = Σ γ_A − (n − 1) δ, with
 the fields added, α = (det γ)^(−1/6) and β = 0 (an approximation: the constraints are violated where the stars
-overlap). <strong>Boxes do not follow Proca stars:</strong> with <code>[grid.chains]</code> each star gets a box of its own, but the box stays where it was at the start, without a message, and a star that moves leaves it. So make the boxes
+overlap). <strong>Boxes do not follow Proca stars:</strong> with <code>[grid.chains]</code> each star gets a box of its own, but the box stays where it was at the start, and a star that moves leaves it; <code>roemer check</code> and the log warn of it. So make the boxes
 large enough for the star’s whole path. The observer <code>track</code> gives no positions for these stars. <code>[device] kind = "gpu"</code> runs them on the graphics card with computationally equivalent results.</p>
 <h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
 <p>Compared with Sanchis-Gual et al. 2017: the masses of equilibrium Proca stars agree within 0.1 %, the charges within

@@ -348,5 +348,13 @@
   "headline": "28 December 2026, release 0.17: every equation written once, and a new run-file format.",
   "summary": "The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. The <a href=\"https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md\">changelog</a> lists everything that changed.",
   "text": "Roemer 0.17 is rebuilt inside: the spacetime&rsquo;s equations are written once for processors, NVIDIA and AMD cards, and a time step is one list of operations that is checked before the first step. Results stay the same to the last bit, but for repairs and two new defaults. A black hole together with a field no longer ends in values that are not numbers. Matter of your own is written once and runs on cards too. Only run files of the new format 4 are read, checkpoints of older versions cannot be continued, and the names in Rust and Python are now roemer. The comparisons with papers that failed still fail. 303 of 304 GPU tests passed on an RTX 4090; the other measures a speed that no run uses, and missed its limit by 0.2 percentage points."
+ },
+ {
+  "date": "2026-12-29",
+  "when": "29 December 2026 &mdash; software.",
+  "kind": "package",
+  "headline": "29 December 2026, release 0.17.1: waves from runs with several named worldtubes, and clearer warnings.",
+  "summary": "The command that carries a run&rsquo;s gravitational waves out to infinity now finds every worldtube in the output. No run computes anything different. The <a href=\"https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md\">changelog</a> lists everything that changed.",
+  "text": "Roemer 0.17.1 is a small release. The command <code>roemer cce</code>, which carries a run&rsquo;s gravitational waves out to infinity, finds every worldtube in the output, also when a run records two of them under names of their own. The program now warns when refinement boxes are asked to follow Proca stars, which they cannot do, and says that a universe&rsquo;s last checkpoint cannot be continued. Many pages of the guide are corrected after a review of the guide and this website. No run computes anything different from 0.17.0."
  }
 ]

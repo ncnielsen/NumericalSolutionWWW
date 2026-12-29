@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 3 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 3 of 29</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
@@ -626,7 +626,7 @@ does <code>cowling = true</code>.</li>
 Some codes do it after every Runge–Kutta substep instead (Hilditch et al. 2013, arXiv:1212.2901, name one of each kind). For the fluids’
 integrator, whose stages enter its later sums, that would lower the order in time from 3 to 2.</li>
 <li>Points that a box takes from its parent when it moves are interpolated; they satisfy the two constraints again after the box’s next step.</li>
-<li>When it helps: noise that violates them grows without limit otherwise (<a href="benchmarks.html#with-the-algebraic-constraints-imposed">benchmarks</a>).</li>
+<li>When it helps: <a href="benchmarks.html#with-the-algebraic-constraints-imposed">noise that violates them grows without limit</a> otherwise.</li>
 <li>The key is part of the numerics: a checkpoint of a run without it does not resume with it, but a branch may switch it on or off.</li>
 </ul>
 <p><strong>The Γ̃ᵏ of the Ricci tensor</strong> (<code>[evolution] ricci_gamma</code>, <code>"evolved"</code> by default; <code>formulation = "z4c"</code> only): the conformal Ricci tensor contains
@@ -654,7 +654,7 @@ condition’s at the nearest point inside the band, times r_inside/r. Parts of t
 <ul>
 <li>With the default the lapse near the edge can drift in long runs, because the edge follows the interior’s own rate. The plain condition’s term (u − u₀)/r pulls every variable towards its value far away.</li>
 <li><strong>Which of the two is better for black holes is not known.</strong> If the edge matters to a result, compare both, and a box twice as large.</li>
-<li><strong>Neither holds a star at rest whose edge is close:</strong> at 2.6 times the star’s radius its central density drifts by 0.4 to 2 % within t = 50, down with the default and up with the plain condition. Keep the edge well away from a star (<a href="validation.html#star-near-the-edge">numbers</a>).</li>
+<li><strong>Neither holds a star at rest whose edge is close:</strong> at 2.6 times the star’s radius its central density drifts by 0.4 to 2 % within t = 50, down with the default and up with the plain condition. Keep the edge <a href="validation.html#star-near-the-edge">well away from a star</a>.</li>
 <li>It works for black holes, boson and Proca stars and stars of fluid, on one grid and on refined levels, on the processor and the GPU (several cards, two computers and
 RAM expansion included; on cards tested in emulation only). The refined boxes take their edges from the next coarser level either way.</li>
 <li><code>"periodic"</code> boxes have no edge. With <code>cowling = true</code>, where the spacetime is not evolved, the table is refused; <code>formulation = "gh"</code> and <code>system = "scalar_gauss_bonnet"</code> have
@@ -693,8 +693,8 @@ the run’s time to <code>resumed_by</code>. Once a run has completed, running t
 other values or input files, or one that cannot be read, is replaced, and <code>roemer run</code> says so. A completed output that does not say its values (0.16 and older) is not replaced without <code>--rerun</code>.</p>
 <p>A completed run removes its checkpoints, unless the run file says <code>[checkpoint] keep_last = true</code>: then it keeps one
 checkpoint, of its last step (at <code>t_end</code>), as <code>checkpoints/&lt;name&gt;.ckpt</code>, and removes the earlier ones. Continue it to a
-later time with a run file whose <code>t_end</code> is later, as a branch (below). This does not work for a universe (<code>system = "cosmology"</code>): such a run cannot be branched, so do not set the key there, although
-<code>roemer check</code> accepts it and the run’s last line names <code>roemer run --from</code>. For every other run:</p>
+later time with a run file whose <code>t_end</code> is later, as a branch (below). This does not work for a universe (<code>system = "cosmology"</code>): the checkpoint
+is kept, but such a run cannot be branched, and <code>roemer check</code> and the log say so. For every other run:</p>
 <pre><code class="language-sh">roemer run --out results bns.toml                          # t_end = 1000, [checkpoint] keep_last = true
 roemer run --out results_2000 --from results/checkpoints/bns.ckpt bns.toml   # the same file with t_end = 2000
 </code></pre>

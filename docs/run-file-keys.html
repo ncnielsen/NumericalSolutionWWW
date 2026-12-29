@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 4 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 4 of 29</div>
 		<h1>Every key of a run file</h1>
 	</div>
 </section>
@@ -81,7 +81,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>levels</code></td><td>a whole number ≥ 1</td><td><code>1</code></td><td></td><td>nested boxes, the spacing halved from each to the next</td></tr>
 <tr><td><code>centre</code></td><td>three numbers [x, y, z]</td><td><code>[0, 0, 0]</code></td><td>L</td><td>centre of the boxes. Only with refined levels, for a star; with <code>system</code> = <code>"vacuum"</code> or <code>"fluid"</code> or <code>"complex_scalar"</code> or <code>"proca"</code></td></tr>
 <tr><td><code>follow</code></td><td>a table</td><td>–</td><td></td><td>the refined boxes, one per level, follow a body</td></tr>
-<tr><td><code>chains</code></td><td>a table</td><td>–</td><td></td><td>one box per body on the finer levels, each following it</td></tr>
+<tr><td><code>chains</code></td><td>a table</td><td>–</td><td></td><td>one box per body on the finer levels, each following it (Proca stars: the boxes stay where they are built)</td></tr>
 <tr><td><code>adaptive</code></td><td>a table</td><td>–</td><td></td><td>adaptive refinement: the boxes of the finer levels are laid out anew from a criterion</td></tr>
 </tbody>
 </table></div>
@@ -100,7 +100,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 </table></div>
 </div>
 <h3 id="gridchains"><a class="header" href="#gridchains"><code>[grid.chains]</code></a></h3>
-<p>One box per body on the finer levels, each following it.</p>
+<p>One box per body on the finer levels, each following it (Proca stars: the boxes stay where they are built).</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -565,7 +565,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
 </thead>
 <tbody>
-<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>)</td></tr>
+<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>); not for a universe</td></tr>
 <tr><td><code>minutes</code></td><td>a number &gt; 0</td><td><code>15.0</code></td><td>min</td><td>the time between two checkpoints</td></tr>
 </tbody>
 </table></div>
@@ -1055,7 +1055,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
 </thead>
 <tbody>
-<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>)</td></tr>
+<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>); not for a universe</td></tr>
 <tr><td><code>minutes</code></td><td>a number &gt; 0</td><td><code>15.0</code></td><td>min</td><td>the time between two checkpoints</td></tr>
 </tbody>
 </table></div>
@@ -1226,7 +1226,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><th>Key</th><th>Value</th><th>Default</th><th>Unit</th><th></th></tr>
 </thead>
 <tbody>
-<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>)</td></tr>
+<tr><td><code>keep_last</code></td><td>true or false</td><td><code>false</code></td><td></td><td>a completed run keeps a checkpoint at t_end, which a run file with a later t_end continues (<code>roemer run --from</code>); not for a universe</td></tr>
 <tr><td><code>minutes</code></td><td>a number &gt; 0</td><td><code>15.0</code></td><td>min</td><td>the time between two checkpoints</td></tr>
 </tbody>
 </table></div>

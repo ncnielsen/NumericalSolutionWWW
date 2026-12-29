@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 10 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 10 of 29</div>
 		<h1>GPU and RAM expansion</h1>
 	</div>
 </section>
@@ -104,7 +104,7 @@ thread for each point of that band and none for the points inside. For a binary 
 <p>With RAM expansion, one run on one graphics card can have a grid larger than the card’s own memory: the computer’s main
 memory (RAM) holds the whole grid, and parts of it move to the card in turn. The usual technical term is <em>out-of-core</em>.</p>
 <p>One uniform grid can use it in the library (<code>RamExpansionZ4cEvolver</code>).
-In a run file it is there for stars on refinement trees (<a href="#refinement-trees-larger-than-the-card">below</a>); for other runs <code>roemer</code> refuses the key.
+In a run file it is there for <a href="#refinement-trees-larger-than-the-card">stars on refinement trees</a>; for other runs <code>roemer</code> refuses the key.
 The state stays in pinned host memory and streams through the GPU in slabs of x-planes:</p>
 <ul>
 <li>each slab carries a halo of 3 planes for the stencils;</li>
@@ -159,7 +159,9 @@ about 23.79 GB of a budget of 24.04 GB (without RAM expansion 28.24 GB), pinned 
 run’s log names the plan at the start and whenever it changes, and at the end what was streamed. To plan for a
 smaller card, to leave room for something else on it, or to test the streaming on a card that’s big enough, set
 the budget for the tree yourself:</p>
-<pre><code class="language-toml">ram_expansion = true
+<pre><code class="language-toml">[device]
+kind = "gpu"
+ram_expansion = true
 memory_budget_gb = 16
 </code></pre>
 <p>What does streaming cost? It depends on how many levels go to the host, because each level down steps twice as

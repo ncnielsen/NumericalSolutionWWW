@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 14 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 14 of 29</div>
 		<h1>Standard benchmarks</h1>
 	</div>
 </section>
@@ -81,7 +81,7 @@ roemer testbed robust-stability --gauge puncture --ko 0.02 --kappa1 0.02 --out r
 (sixth difference), the normalisation of Daverio et al.; stable for 0 ≤ σ ≤ 2/C with Courant factor C.</li>
 <li><code>--kappa1</code> sets the constraint damping κ₁; <code>--divide-by-lapse true</code> puts κ₁/α in its place
 (<a href="run-files.html">constraint damping</a>). A damping too strong for the time step gives a warning, once.</li>
-<li><code>--impose-algebraic-constraints true</code> imposes det γ̃ = 1 and tr Ã = 0 after every step (<a href="#with-the-algebraic-constraints-imposed">below</a>);
+<li><code>--impose-algebraic-constraints true</code> <a href="#with-the-algebraic-constraints-imposed">imposes det γ̃ = 1 and tr Ã = 0</a> after every step;
 the output’s name then has <code>_imposed</code>.</li>
 <li><code>--ricci-gamma from_metric</code> (Z4c only) takes the published form of one term of the Ricci tensor (<a href="run-files.html">run files</a>); the output’s name then has
 <code>_ricci-from-metric</code>.</li>
@@ -105,7 +105,7 @@ the A = 0.1 gauge wave passes with damped CCZ4 (as in the paper) and, at ρ ≥ 
 <li><strong>Robust stability: the noise does grow.</strong> No run crashes and the growth is not exponential, but without damping and
 dissipation the error of γ_xx rises from 1.4·10⁻⁹ at t = 10 to 1.6·10⁻⁶ at t = 1000 (Z4c, ρ = 1), eleven-fold between
 t = 500 and 1000 alone. The constraint norms stay small meanwhile, so look at the <code>error</code> column. The cause, shown at
-ρ = 1, is the algebraic constraints (<a href="#the-algebraic-constraints">below</a>). The check fails without the option that imposes them and passes with it.</li>
+ρ = 1, is <a href="#the-algebraic-constraints">the algebraic constraints</a>. The check fails without the option that imposes them and passes with it.</li>
 <li><strong>Expanding Gowdy ends early.</strong> The runs stop being finite at t = 12 to 14 with the specified exact lapse (Gowdy time, which starts
 at 1; the output counts from 0), and are useless a little before. They end at t = 14, 16 and 17 (ρ = 1, 2, 4)
 with the algebraic slicing of Daverio et al., whose own runs reach t = 26 to 28 at ρ = 2 and 4. Until t = 10 the errors with that slicing are smaller than theirs. With <code>--every 10</code> the last line written is
@@ -119,7 +119,7 @@ differ, and we do not know why. An independent program (flat space, 1+log slicin
 survives. It also steepens, the faster the larger it is: at A = 0.1 it is smooth to t ≈ 95 and most likely becomes singular about
 t = 105 to 110. After that no grid follows it, and in our runs the lapse falls to zero everywhere at t ≈ 130 to 140, at every
 resolution. Such a run goes on to t = 1000 without an error message, so check <code>alpha_max</code>. The check fails.
-The Einstein Toolkit (ET_2026_05) does the same with the plain wave of A = 0.1: its lapse is below 0.5 everywhere first at t = 141.00, ours with BSSN at 142.50, on 200 points; 1.75 apart was allowed (<a href="https://github.com/ncnielsen/roemer/blob/73b3ee9b/verification/side-by-side/gauge-wave/PLAN_collapse.md">the numbers</a>).
+The Einstein Toolkit (ET_2026_05) does the same with the plain wave of A = 0.1: its lapse is below 0.5 everywhere first at t = 141.00, ours with BSSN at 142.50, on 200 points; <a href="https://github.com/ncnielsen/roemer/blob/73b3ee9b/verification/side-by-side/gauge-wave/PLAN_collapse.md">1.75 apart was allowed</a>.
 So the collapse is no fault of Roemer alone. It does not show that the exact wave collapses, or that either code is right there.
 On a finer grid (ρ = 8) the waves converge to the independent program’s solution, but a wave of A = 0.03 is still 3.4 % (plain) and 3.7 % (shifted) of its size away after 666 crossing times; that check, which allows 2 %, fails too.</li>
 <li><strong>Collapsing Gowdy</strong> converges at fourth order to the exact solution, with Z4c and with CCZ4: this check passes, at resolutions that had not been computed before (ρ = 3, 6, 8;
@@ -169,8 +169,8 @@ instability, and it comes from the test’s noise, not from the evolution: the r
 constraints det γ̃ = 1 and Ã trace-free, and in BSSN such a violation doesn’t propagate away (a constant trace of Ã
 makes det γ̃ drift linearly). Data that satisfy the two algebraic constraints at t = 0 show no growth.</p>
 <h2 id="the-algebraic-constraints"><a class="header" href="#the-algebraic-constraints">The algebraic constraints</a></h2>
-<p>Brügmann et al. impose det γ̃ = 1 and tr Ã = 0 at every step, and so do many codes; Roemer does so only on
-request (<a href="#with-the-algebraic-constraints-imposed">below</a>). With BSSN a violation shows in the Hamiltonian constraint. With Z4c and CCZ4 that constraint stays small, but the metric
+<p>Brügmann et al. impose det γ̃ = 1 and tr Ã = 0 at every step, and so do many codes; Roemer does so <a href="#with-the-algebraic-constraints-imposed">only on
+request</a>. With BSSN a violation shows in the Hamiltonian constraint. With Z4c and CCZ4 that constraint stays small, but the metric
 error of the robust-stability test grows all the same. In a trial run at ρ = 1 that imposed both after every step, the error at
 t = 1000 was 2.7·10⁻⁸ instead of 1.6·10⁻⁶ and grew linearly. The test’s noise breaks these constraints on purpose.</p>
 <p>Back to the testbeds: each run writes <code>&lt;test&gt;_&lt;gauge&gt;_rho&lt;ρ&gt;.csv</code> with columns

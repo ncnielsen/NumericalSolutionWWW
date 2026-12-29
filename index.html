@@ -83,7 +83,7 @@
 
 <section class="section">
 	<div class="wrap">
-		<div class="kicker">Roemer <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --></div>
+		<div class="kicker">Roemer <!-- gen:fact:version -->0.17.1<!-- /gen:fact:version --></div>
 		<h2>What it does today</h2>
 		<p class="section-intro">Roemer is in development, before version 1.0. A comparison counts as failed when it misses a criterion, even narrowly, and it stays on the list until a new run passes.</p>
 		<!-- gen:verification_tally -->
@@ -95,7 +95,7 @@
 </ul>
 <p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>
 <!-- /gen:verification_tally -->
-		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.17.0<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
+		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.17.1<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
 		<!-- gen:features_cards -->
 <div class="cards three">
 			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are run on all the community <a href="verification/spacetime-benchmarks.html">&ldquo;Apples with Apples&rdquo; tests</a>: three of the eight comparisons pass, one of them only with an option that is off by default; five miss at least one criterion; a linear partner isolates what is nonlinear.</p></div>
@@ -125,9 +125,9 @@ roemer run --out results my_run.toml</code></pre>
 		<h2>News</h2>
 		<!-- gen:news_latest -->
 <ul class="log">
+			<li><strong>29 December 2026, release 0.17.1: waves from runs with several named worldtubes, and clearer warnings.</strong> The command that carries a run&rsquo;s gravitational waves out to infinity now finds every worldtube in the output. No run computes anything different. The <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">changelog</a> lists everything that changed.</li>
 			<li><strong>28 December 2026, release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. The <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">changelog</a> lists everything that changed.</li>
 			<li><strong>27 December 2026: a hole that starts in its final shape now stays there as well as it should.</strong> The error falls at order 4.1 on finer grids, where 3 was asked for, and is at most 0.0024&nbsp;% on the coarsest. Two days earlier <a href="verification/check-blackholes-16.html">this check</a> had failed at order 1.2. The start of a run was wrong at the edges of the refinement boxes, which a comparison with the Einstein Toolkit showed and 0.16 repaired. Of the 36 comparisons with papers 16 have passed, 17 failed and 3 are in progress.</li>
-			<li><strong>26 December 2026: head-on collisions of black holes give the published energy.</strong> Equal holes radiate 0.9&nbsp;% more than published, and holes of mass ratio 1/2, run blind, 0.6&nbsp;% less; 3&nbsp;% is allowed. <a href="verification/check-blackholes-5.html">This check</a> had failed on 24 December with 8.2&nbsp;%. Beside another code, GR-Athena++, we found that we read the waves at too few points and too near the hole.</li>
 		</ul>
 <!-- /gen:news_latest -->
 	</div>

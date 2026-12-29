@@ -40,7 +40,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.0, chapter 19 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 19 of 29</div>
 		<h1>Neutron stars: the perfect fluid</h1>
 	</div>
 </section>
@@ -119,7 +119,7 @@ densities = [1e-3]       # one fewer than gammas
 star has no <code>k</code>. <code>[fluid.eos]</code> holds the equation of state of every fluid run:
 the star of <code>kind = "tov"</code>, all stars of <code>kind = "stars"</code>, and the XCTS star. <code>roemer check</code> lists the pieces.</p>
 <p>The equations of state are checked against Read et al.’s tables, and on the GPU against the processor (tests in
-<code>eos</code>; results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
+<code>eos</code>; the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>).</p>
 <p>One detail matters for the GPU: the powers ρ^Γ are computed by a small power function written with additions,
 multiplications and divisions only (<code>eos::pow</code>), the same on the processor and the card, because the library
 <code>pow</code> functions of the two differ in the last bits. It is accurate to about 10⁻¹⁴.</p>
@@ -200,7 +200,7 @@ compressed, SHA-256 of the <code>.h5</code> d8c4d4f1315942a663e96fc6452f66d90fc8
 licence is CC BY-NC-SA 3.0.</p>
 <p>The tables are checked on synthetic tables with exact answers, on LS220 and on SFHo’s hot stars against Cheong &amp; Rosswog
 2026 (the real tables with <code>NR_EOS_TABLE=… cargo test --release -p roemer-core real_table sfho_hot_stars -- --ignored</code>;
-results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
+the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>).</p>
 <h2 id="higher-order-numerics"><a class="header" href="#higher-order-numerics">Higher-order numerics</a></h2>
 <p><em>On the processor and the GPU, on one level and on refined grids.</em></p>
 <p>The default scheme is robust and simple, and it is second order at best: the MC limiter flattens every smooth
@@ -247,7 +247,7 @@ layers of ghost cells instead of two (a box’s active cells must start on a par
 parent cell). The active part of each box is therefore a little smaller for the same box; everything else,
 refluxing included, works as with MC, and D, S_i and τ stay conserved across the levels to round-off.</p>
 <p>The schemes are checked (<code>fluid_scheme</code> tests) on shock tubes against the exact solution of Martí &amp; Müller, on a
-smooth wave, and on static and boosted stars; results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>.</p>
+smooth wave, and on static and boosted stars; the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>.</p>
 <p>Which to choose. The fifth-order schemes earn their keep where the flow is smooth: on the wave they are five
 orders of magnitude more accurate than MC at 256 cells, and a star’s centre stays five times closer to equilibrium
 at the same spacing. HLLC sharpens contacts (the rarefaction problem, where the contact is the only jump), and costs
@@ -432,8 +432,8 @@ every = 10.0
 <p><code>roemer check</code> describes the file, and <code>roemer run</code> writes the series into one HDF5 file and checkpoints
 as for every run (a resumed star run is computationally equivalent to an uninterrupted one).</p>
 <p><strong>Keep the outer edge well away from the star.</strong> This small box is quick to run, but its edge makes the star drift once a
-signal from there has reached it: with the edge at 2.6 times the star’s radius the central density changed by 0.4 to 2 %
-within t = 50 (<a href="validation.html#star-near-the-edge">numbers</a>). Compare with a larger box, or put the star on
+signal from there has reached it: with the edge at 2.6 times the star’s radius the central density <a href="validation.html#star-near-the-edge">changed by 0.4 to 2 %
+within t = 50</a>. Compare with a larger box, or put the star on
 <a href="#stars-on-refined-grids">refined grids</a>.</p>
 <p>The star itself is the solution of the Tolman–Oppenheimer–Volkoff equations, integrated from the centre and
 transformed to isotropic coordinates (<code>fluid3d::Tov</code>). For the standard test star (K = 100, Γ = 2,
@@ -714,7 +714,7 @@ prolonged from its parent, so the rest mass doesn’t change. The stars are trac
 and the boxes follow them after every coarse step. The atmosphere, the floors and the excision inside a black hole
 are those of the one-level star, on every box.</p>
 <p>Conservation across box edges, moving boxes, stop and resume, and the collapse on refined levels are checked by the
-<code>fluid_tree</code> and <code>runner::refined_fluid</code> tests (results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
+<code>fluid_tree</code> and <code>runner::refined_fluid</code> tests (<a href="https://numericalsolution.com/verification/neutron-stars.html">results on the website</a>).</p>
 <p>With the usual moving-puncture gauge the boosted star moves more slowly in the coordinates (0.41 by t = 5): the
 Gamma driver’s damping removes the shift that comes with the boost, and the coordinate speed depends on the shift.
 That’s the gauge, not the star, and the box follows it all the same.</p>
@@ -912,7 +912,7 @@ computationally equivalent, so the tracer histories are too, for the same run fi
 and GR11). With every step that is one copy per step; a
 larger <code>integrate_every_steps</code> makes the copies rarer at the cost of the accuracy above.</p>
 <p>The integration is checked against exact flows (second order in the step) and on static and boosted stars (<code>tracers</code>
-tests; results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>).</p>
+tests; the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>).</p>
 <p>The static star is a fair picture of what tracers can tell you: they stay put exactly as well as the star does.
 The velocities they pick up are the star’s own truncation error at its surface, and they shrink as the grid is
 refined.</p>
