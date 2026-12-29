@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Spacetime benchmarks — Verification — Numerical Solution</title>
-	<meta name="description" content="Roemer's Z4c and CCZ4 on the community Apples-with-Apples testbeds, compared with the published results of Daverio, Dirian and Mitsou 2018: three of eight comparisons pass, one of them with an option that is off by default; five fail at least one criterion.">
+	<meta name="description" content="Roemer's Z4c and CCZ4 on the community Apples-with-Apples testbeds, compared with the published results of Daverio, Dirian and Mitsou 2018, with exact solutions and with another code.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -15,7 +15,7 @@
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
 	<meta property="og:title" content="Spacetime benchmarks — Verification — Numerical Solution">
-	<meta property="og:description" content="Roemer's Z4c and CCZ4 on the community Apples-with-Apples testbeds, compared with the published results of Daverio, Dirian and Mitsou 2018: three of eight comparisons pass, one of them with an option that is off by default; five fail at least one criterion.">
+	<meta property="og:description" content="Roemer's Z4c and CCZ4 on the community Apples-with-Apples testbeds, compared with the published results of Daverio, Dirian and Mitsou 2018, with exact solutions and with another code.">
 	<meta property="og:url" content="https://numericalsolution.com/verification/spacetime-benchmarks.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Spacetime benchmarks</h1>
-		<p class="lead">The vacuum Einstein equations on the community&rsquo;s standard testbeds: gauge waves, linear waves and Gowdy spacetimes, each with an exact solution, run for 1000 crossing times with Z4c and with CCZ4 and compared with the published results. Three of the eight comparisons with papers pass, one of them only with an option that is off by default; five fail at least one of their criteria. The tests against exact solutions pass, among them the collapsing Gowdy spacetime. The first comparison with another code passes.</p>
+		<p class="lead">The vacuum Einstein equations on the community&rsquo;s standard testbeds: gauge waves, linear waves and Gowdy spacetimes, each with an exact solution, run for 1000 crossing times with Z4c and with CCZ4 and compared with the published results. One of the comparisons that pass does so only with an option that is off by default. Of the tests against exact solutions one fails, a strong gauge wave along the diagonal. <!-- gen:area_counts:benchmarks -->Comparisons with papers: 3 passed, 5 failed; tests against exact solutions: 5 passed, 1 failed; comparisons with other codes: 1 passed, 0 failed; regression tests: 1 passed, 0 failed.<!-- /gen:area_counts:benchmarks --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -131,7 +131,7 @@
 <table class="data verify">
 <thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr id="benchmarks-13"><td><strong>On the GPU</strong></td><td>The equations of Z4c and whole time steps agree with the processor within rounding error; BSSN is computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>10<sup>&minus;13</sup> of the value for the equations, 10<sup>&minus;12</sup> for the time steps; BSSN identical</small></td><td>0.1</td></tr>
+<tr id="benchmarks-13"><td><strong>On the GPU</strong></td><td>The equations of Z4c and whole time steps agree with the processor within rounding error; BSSN is computationally equivalent (identical to the last bit). On an AMD card too (<a href="../verification/computational-equivalence.html#amd">details</a>).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>10<sup>&minus;13</sup> of the value for the equations, 10<sup>&minus;12</sup> for the time steps; BSSN identical</small></td><td>0.1</td></tr>
 </tbody>
 </table>
 </div>

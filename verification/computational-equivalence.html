@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Computational equivalence — Verification — Numerical Solution</title>
-	<meta name="description" content="Roemer's results are computationally equivalent, identical to the last bit: the GPU equals the processor on every tested card, a resumed run equals the straight run, and the regression tests give their saved numbers. The limits: operating systems' maths libraries and the thread count.">
+	<meta name="description" content="Roemer's results are computationally equivalent, identical to the last bit: the GPU equals the processor on every tested card, a resumed run equals the straight run, and the regression tests give their saved numbers. The limit: operating systems' maths libraries.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -15,7 +15,7 @@
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
 	<meta property="og:title" content="Computational equivalence — Verification — Numerical Solution">
-	<meta property="og:description" content="Roemer's results are computationally equivalent, identical to the last bit: the GPU equals the processor on every tested card, a resumed run equals the straight run, and the regression tests give their saved numbers. The limits: operating systems' maths libraries and the thread count.">
+	<meta property="og:description" content="Roemer's results are computationally equivalent, identical to the last bit: the GPU equals the processor on every tested card, a resumed run equals the straight run, and the regression tests give their saved numbers. The limit: operating systems' maths libraries.">
 	<meta property="og:url" content="https://numericalsolution.com/verification/computational-equivalence.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Computational equivalence</h1>
-		<p class="lead">Some results must be computationally equivalent: not approximately equal but identical to the last bit. The tests require exactly that, so that a difference between two runs is physics, not hardware, restarts or chance.</p>
+		<p class="lead">Some results must be computationally equivalent: not approximately equal but identical to the last bit. Nearly all the tests require exactly that, so that a difference between two runs is physics, not hardware, restarts or chance.</p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -70,12 +70,13 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The regression tests</a></li><li><a href="#limits">The limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="gpu">The GPU equals the processor</h2>
-<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. In the tests every GPU path has given the processor&rsquo;s values with zero differing values; each test prints the count. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. AMD: tested on a Radeon RX 9070 XT with Roemer 0.14: all 156 GPU tests passed, 0 values differ from the processor&rsquo;s. A test for each runs on the GPU machine. Some older tests still accept differences up to 10<sup>&minus;10</sup> of the scale; they are being changed to require equality.</p>
+<p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. Nearly every test compares all values and requires that none differs. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. A test for each runs on the GPU machine. Nine older tests still accept a difference of at most 10<sup>&minus;13</sup> to 10<sup>&minus;10</sup> of the values: among them those of the wave equation, the right-hand side and whole steps of Z4c, Einstein&ndash;Maxwell, user-defined matter and the linear code.</p>
+<p id="amd"><strong>On AMD cards.</strong> <!-- gen:fact:amd -->The last full test on an AMD card, an RX 9070 XT test machine, was with release 0.16.0: all 410 GPU tests passed. It has not been repeated with 0.17.0 yet.<!-- /gen:fact:amd --></p>
 <p><strong>On many cards.</strong> The same comparison has been run on <!-- gen:fact:gpu_models_tested -->33<!-- /gen:fact:gpu_models_tested --> graphics-card models, all but the RTX 4090 with the basic tests of December 2026: see <a href="../scalability/gpus.html">Supported GPUs</a>.</p>
 
-<h3 id="new-tests">New equality tests in 0.14</h3>
+<h3 id="new-tests">Run files on both devices</h3>
 <ul>
-<li><strong>Run files on both devices:</strong> generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, a star from the general initial-data solver (XCTS), and a star that cools by neutrino leakage with RAM expansion. Each is also stopped on one device and resumed on the other.</li>
+<li><strong>The same run file on the processor and on a card:</strong> generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, a star from the general initial-data solver (XCTS), and a star that cools by neutrino leakage with RAM expansion. Each is also stopped on one device and resumed on the other.</li>
 <li><strong>One thread against seven</strong> on the processor: magnetic fields, neutrinos, generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet and cosmology.</li>
 <li><strong>A run moved between machines</strong> by <code>roemer cluster</code>.</li>
 </ul>
@@ -92,12 +93,12 @@
 <p>A run stopped at a checkpoint and resumed, on either device, gives results computationally equivalent to the straight run&rsquo;s. The tests of checkpoints have their own page: <a href="../verification/checkpoints.html">Checkpoints</a>.</p>
 
 <h2 id="golden">The regression tests</h2>
-<p>A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. Short runs of every system are saved as a digest, a checksum of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Comparisons with papers are not among these tests. In the code they are called &ldquo;golden&rdquo;. Release 0.15 passed 23 of 23 regression tests on an RTX 4090.</p>
+<p>A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. Short runs of every system are saved as a digest, a checksum of each run&rsquo;s output. The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Comparisons with papers are not among these tests. In the code they are called &ldquo;golden&rdquo;. Release <!-- gen:fact:golden_version -->0.17.0<!-- /gen:fact:golden_version --> passed <!-- gen:fact:golden_passed -->23<!-- /gen:fact:golden_passed --> of <!-- gen:fact:golden_total -->23<!-- /gen:fact:golden_total --> regression tests on an <!-- gen:fact:golden_card -->RTX 4090<!-- /gen:fact:golden_card -->.</p>
 
 <h2 id="limits">The limits</h2>
 <ul>
 <li>On different operating systems results agree to round-off but are not computationally equivalent: the system&rsquo;s maths library (sin, exp, &hellip; in the initial data) can round the last bit differently, so Linux and Windows can differ in the 16th&ndash;17th significant digit. On one platform, and between CPU and GPU, results are computationally equivalent.</li>
-<li>The CPU code gives identical results on any machine with one thread; with several threads, parallel sums change the last digits of a few CPU-computed measurements. The evolution does not depend on the number of threads, nor, since 0.14, do the initial data of the general solver (XCTS). GPU results do not depend on the thread count.</li>
+<li>The number of processor threads is not a limit: since 0.15 the measurements too give identical results on any number of threads, as the evolution does.</li>
 </ul>
 		</div>
 	</div>

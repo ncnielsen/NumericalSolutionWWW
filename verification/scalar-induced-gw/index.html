@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Scalar-induced gravitational waves, overview — Numerical Solution</title>
-	<meta name="description" content="The gravitational waves that density waves of the early universe induce, in full general relativity, compared with a published calculation. For strong density waves the comparison fails.">
+	<meta name="description" content="The gravitational waves that density waves of the early universe induce, in full general relativity, compared with the first published calculation, on up to 512 points a side.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
@@ -15,7 +15,7 @@
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
 	<meta property="og:title" content="Scalar-induced gravitational waves, overview — Numerical Solution">
-	<meta property="og:description" content="The gravitational waves that density waves of the early universe induce, in full general relativity, compared with a published calculation. For strong density waves the comparison fails.">
+	<meta property="og:description" content="The gravitational waves that density waves of the early universe induce, in full general relativity, compared with the first published calculation, on up to 512 points a side.">
 	<meta property="og:url" content="https://numericalsolution.com/verification/scalar-induced-gw/index.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalar-induced gravitational waves reproduction</div>
 		<h1>Gravitational waves from the waves of the early universe</h1>
-		<p class="lead">Strong density waves in the early universe shake spacetime and make gravitational waves. Does <a href="../../software.html">Roemer</a> find the same ones as the first published calculation in full general relativity? <strong>For weak waves nearly, for strong waves not.</strong> The comparison fails: at the largest strength our waves are 24&nbsp;% too weak at the peak. The frontier reproduction of release 0.11; last updated 25 December 2026.</p>
+		<p class="lead">Strong density waves in the early universe shake spacetime and make gravitational waves. Does <a href="../../software.html">Roemer</a> find the same ones as the first published calculation in full general relativity? <strong>Yes, for weak waves and for strong ones, on the paper&rsquo;s own grid of 512 points a side.</strong> On 256 points the strong waves came out 24&nbsp;% too weak at the peak. The frontier reproduction of release 0.11; last updated 25 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Scalar-induced gravitational waves reproduction">
@@ -54,10 +54,10 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#visualisation">The visualisation</a></li><li><a href="#question">The question</a></li><li><a href="#setup">The calculation</a></li><li><a href="#results">The first comparison: one missed</a></li><li><a href="#new">The new criterion: met</a></li><li><a href="#blind">The run that decided: failed</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#visualisation">The visualisation</a></li><li><a href="#question">The question</a></li><li><a href="#setup">The calculation</a></li><li><a href="#results">The first comparison: one missed</a></li><li><a href="#new">The new criterion: met</a></li><li><a href="#blind">The run that decided: failed on 256 points, passed on 512</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <div class="callout">
-<p><strong>The run that decided has failed.</strong> At the strength A<sub>&zeta;</sub> = 0.01 the peak of our spectrum is 24&nbsp;% and its total 20&nbsp;% too low, where 7.5 and 7&nbsp;% were allowed. At 0.004 the peak is 5.7&nbsp;% low, which is inside (<a href="#blind">details</a>).</p>
+<p><strong>Passed on 25 December 2026, on 512 points a side.</strong> At the strength A<sub>&zeta;</sub> = 0.01 the peak of our spectrum is 4.2&nbsp;% and its total 0.9&nbsp;% high, where 7.5 and 7&nbsp;% were allowed. Earlier the same day the same check had failed on 256 points, with the peak 24&nbsp;% and the total 20&nbsp;% too low. At 0.004, on 256 points, the peak is 5.7&nbsp;% low, which is inside (<a href="#blind">details</a>).</p>
 <p><strong>Before that, one of the first two comparisons with the paper missed.</strong> For the stronger waves the peak of our spectrum lies 10.1&nbsp;% below the paper&rsquo;s curve on the same grid, where 7.5&nbsp;% was allowed. For the
 weaker waves it lies 9.9&nbsp;% below, where 10.1&nbsp;% was allowed.</p>
 <p><strong>Two new runs then met a new criterion.</strong> The new criterion is the paper&rsquo;s finest curves: they lie 2.0&nbsp;% below (10.1&nbsp;% allowed) and 4.6&nbsp;% below (7.5&nbsp;% allowed). It was fixed before these runs, but with the first results known. By the old
@@ -158,13 +158,12 @@ field, gives 2.613. Our peak was 9.6&nbsp;% above that before the correction and
 
 <h2 id="pending">What is still to come</h2>
 <ul>
-<li><strong>A finer grid for the strong waves.</strong> 384 and 512 points a side, judged by the same criteria.</li>
-<li><strong>A finer grid.</strong> We have not computed one ourselves. It could show whether the small difference that remains is our grid&rsquo;s doing.</li>
+<li><strong>A finer grid for the weak waves.</strong> We have computed them on 256 points a side only. It could show whether the small difference that remains is our grid&rsquo;s doing.</li>
 </ul>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The <a href="https://github.com/ncnielsen/roemer/tree/main/verification/scalar-induced-gw/runs">run files</a> and the paper&rsquo;s curves, read from its figure, are in the repository; the reproduction&rsquo;s
-<a href="https://github.com/ncnielsen/roemer/blob/main/verification/scalar-induced-gw/README.md">README</a> has every comparison. From release 0.11:</p>
+<a href="https://github.com/ncnielsen/roemer/blob/main/verification/scalar-induced-gw/README.md">README</a> has every comparison. The files run with version 0.17 or later; the first line of each names the commit that holds it as older versions read it.</p>
 <pre><code>roemer check verification/scalar-induced-gw/runs/sigw_n256_a1e-6.toml
 roemer run --out results verification/scalar-induced-gw/runs/sigw_n256_a1e-6.toml</code></pre>
 <p>The new runs are the files ending in <code>_seed2.toml</code>. A run needs 15.7&nbsp;GB of memory on the graphics card.</p>

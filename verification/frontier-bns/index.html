@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Magnetised neutron-star merger reproduction</div>
 		<h1>A magnetised neutron-star merger with neutrinos</h1>
-		<p class="lead">Two neutron stars threaded by a strong magnetic field merge into a hot remnant that shines in neutrinos. Does <a href="../../software.html">Roemer</a> find what a recent paper found? On a coarse grid, only in part: <strong>two of the five criteria failed</strong>. In progress; last updated 20 December 2026.</p>
+		<p class="lead">Two neutron stars threaded by a strong magnetic field merge into a hot remnant that shines in neutrinos. Does <a href="../../software.html">Roemer</a> find what a recent paper found? On a coarse grid, only in part: <strong>two of the five criteria failed</strong>. Judged: failed; last updated 22 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Magnetised neutron-star merger reproduction">
@@ -57,7 +57,7 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#visualisation">The visualisation</a></li><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#results">Five criteria, two failed</a></li><li><a href="#diagnosis">Why the magnetic energy is wrong</a></li><li><a href="#differences">What else differs from the paper</a></li><li><a href="#rerun">The rerun and the finer grid</a></li><li><a href="#pending">What is still to come</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <div class="callout">
-<p><strong>This reproduction failed two of its five criteria.</strong> They were fixed before the run. The stars merge too late (G2), and the magnetic energy is wrong in growth and in size (G4). Why the merger is late is not established. Do not rely on the magnetic energy of a merger computed with release 0.10.</p>
+<p><strong>This reproduction failed two of its five criteria.</strong> They were fixed before the run. The stars merge too late (G2), and the magnetic energy is wrong in growth and in size (G4). The late merger is mostly the coarse grid&rsquo;s doing (<a href="#rerun">below</a>). The missing magnetic energy is not explained: do not rely on the magnetic energy of a merger computed with any version so far.</p>
 <p>The run is complete and judged on all of it, to 29.4&nbsp;ms after the merger. The other three criteria pass. A rerun with a corrected starting field failed G2 and G4 as well (<a href="#rerun">below</a>).</p>
 </div>
 
@@ -103,8 +103,7 @@ quality of a run. This run was made with a development build, not with the relea
 <h3>The merger is late (G2)</h3>
 <figure class="diagram"><img src="img/merger_time.webp" alt="The strength of the gravitational wave against time, peaking at 18.85 ms, right of the accepted band around 17.6 ms; below, the distance between the stars" width="770" height="660" loading="lazy" style="width:100%;max-width:770px;height:auto">
 <figcaption><strong>The stars merge 1.25&nbsp;ms too late.</strong> <em>Top:</em> the strength of the main gravitational wave at four distances from the stars (coloured) and extrapolated to infinity (black). It peaks at the dotted line, 18.85&nbsp;ms. The green band is where the peak had to lie. The jumps at both ends of the curves are artefacts of the analysis, not waves. <em>Bottom:</em> the distance between the two stars, in units of 1.48&nbsp;km. They spiral together slowly and then plunge.</figcaption></figure>
-<p>The cause is not established. In the paper, too, the coarser grid merges later (by 0.13&nbsp;ms), so the sign is what a coarse grid would
-give. Nothing more than the sign has been shown: we have not made a finer run.</p>
+<p>In the paper, too, the coarser grid merges later (by 0.13&nbsp;ms). Our <a href="#rerun">finer runs</a> show that the late merger is mostly the coarse grid&rsquo;s doing.</p>
 
 <h3>The magnetic energy is too small (G4)</h3>
 <figure class="diagram"><img src="img/magnetic_energy.webp" alt="The magnetic energy against time: it falls before the merger, then grows, but stays below the accepted band" width="770" height="495" loading="lazy" style="width:100%;max-width:770px;height:auto">
@@ -163,7 +162,7 @@ can say which cut-off they used.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The reproduction is in the repository: the <a href="https://github.com/ncnielsen/roemer/blob/main/verification/frontier-bns/README.md">README</a> with the criteria and every
-deviation from the paper, the <a href="https://github.com/ncnielsen/roemer/tree/main/verification/frontier-bns/runs">run files</a>, the recipe for the table and the
+deviation from the paper, the <a href="https://github.com/ncnielsen/roemer/tree/main/verification/frontier-bns/runs">run files</a> (for version 0.17 or later; the first line of each names the commit that holds it as older versions read it), the recipe for the table and the
 initial data, the <a href="https://github.com/ncnielsen/roemer/blob/main/verification/frontier-bns/results/gate_t9800/README.md">check of the criteria</a> and the
 <a href="https://github.com/ncnielsen/roemer/blob/main/verification/frontier-bns/results/emag_diagnosis/README.md">diagnosis of the magnetic energy</a>. The failures are also
 in the guide, under <a href="../../docs/validation.html#known-limitations-of-release-010">Known limitations of release 0.10</a>.</p>

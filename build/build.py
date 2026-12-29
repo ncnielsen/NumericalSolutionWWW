@@ -679,19 +679,24 @@ def since_cell(since, facts):
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
 VERDICT = {"pass": ("done", "Passed", "passed"), "pass with option": ("done", "Passed with this option", "passed"), "fail": ("fail", "Failed", "failed"), "experimental": ("exp", "Experimental", "experimental"),
            "not tested": ("todo", "Not tested", "not tested"), "plausibility": ("plaus", "Plausibility check", "plausibility checks"),
-           "tested": ("tested", "Tested, no mark", "tested without a pass mark"), "under way": ("wip", "In progress", "in progress"), "not judged": ("wip", "In progress", "in progress")}
+           "tested": ("tested", "Tested, no criterion", "tested without a criterion"), "under way": ("wip", "In progress", "in progress"), "not judged": ("wip", "In progress", "in progress")}
 
 
-# every verdict counts as passed, failed or in progress (the overview and the summaries have no other bucket)
+# every verdict counts as passed, failed, in progress or not tested (the overview and the summaries have no other bucket)
 BUCKET = {"pass": "pass", "pass with option": "pass", "tested": "pass", "plausibility": "pass", "fail": "fail", "experimental": "fail",
-          "not tested": "untested", "under way": "untested", "not judged": "untested"}
+          "not tested": "untested", "under way": "progress", "not judged": "progress"}
 
 
 def buckets(items):
-    n = {"pass": 0, "fail": 0, "untested": 0}
+    n = {"pass": 0, "fail": 0, "progress": 0, "untested": 0}
     for it in items:
         n[BUCKET[it["verdict"]]] += 1
     return n
+
+
+def count_words(n):
+    """'7 passed, 1 failed, 1 in progress': counts of buckets(); the last two only where there are any."""
+    return ", ".join([f'{n["pass"]} passed', f'{n["fail"]} failed'] + [f"{n[k]} {w}" for k, w in (("progress", "in progress"), ("untested", "not tested")) if n[k]])
 
 
 def numbered(items):
@@ -705,8 +710,7 @@ def numbered(items):
 def verdict_summary(items):
     """One line above an area's table: '9 checks: 7 passed, 1 failed, 1 in progress'."""
     n = buckets(items)
-    parts = [f"{n['pass']} passed", f"{n['fail']} failed"] + ([f"{n['untested']} in progress"] if n["untested"] else [])
-    return f'<p class="verdicts"><strong>{n["pass"] + n["fail"] + n["untested"]} checks:</strong> ' + ", ".join(parts) + ".</p>\n"
+    return f'<p class="verdicts"><strong>{len(items)} checks:</strong> {count_words(n)}.</p>\n'
 
 
 def verification_table(a, facts):
@@ -736,9 +740,10 @@ def verification_table(a, facts):
 def verdict_key(items):
     """What the verdicts other than passed and failed mean, for those the table has."""
     words = {"pass with option": "<strong>Passed with this option:</strong> with a setting that is off by default. Counted as passed; the check without the option is a row of its own, or its result is told in the same row.",
-             "tested": "<strong>Tested, no criterion:</strong> compared with a known answer or a published result, but no pass mark was fixed beforehand.",
+             "tested": "<strong>Tested, no criterion:</strong> compared with a known answer or a published result, but no criterion was fixed beforehand.",
              "plausibility": "<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.",
-             "under way": "<strong>In progress:</strong> no verdict yet: runs, or a further test, are still to come."}
+             "under way": "<strong>In progress:</strong> no verdict yet: runs, or a further test, are still to come.",
+             "not tested": "<strong>Not tested:</strong> the comparison is described, but its run has not been made."}
     said = [w for k, w in words.items() if any(it["verdict"] == k for it in items)]
     return f'<p class="verdict-key"><small>{" ".join(said)}</small></p>' if said else ""
 
@@ -806,8 +811,7 @@ def verification_tally():
     for k, n in kind_counts().items():
         if not n["rows"]:
             continue
-        parts = [f'{n["pass"]} passed', f'{n["fail"]} failed'] + ([f'{n["untested"]} in progress'] if n["untested"] else [])
-        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparison" if k in ("paper", "code") else "check"}{"" if n["rows"] == 1 else "s"}: {", ".join(parts)}.</li>\n'
+        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparison" if k in ("paper", "code") else "check"}{"" if n["rows"] == 1 else "s"}: {count_words(n)}.</li>\n'
     return (f'<ul class="tally">\n{out}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>')
 
 
@@ -823,12 +827,12 @@ def verification_status(facts):
     share = lambda x, all_: f" ({100 * x / all_:.0f}&nbsp;%)" if x else ""
     cell = lambda k, end, x, all_: '<td class="num">' + (f'<a href="verification/list-{k}{end}.html">{x}</a>' if x else "0") + (share(x, all_) if end else "") + "</td>"
     icon = lambda cls, sign, word: f'<th scope="col" class="num"><span class="{cls}"><span class="cc-icon" aria-hidden="true">{sign}</span></span> {word}</th>'
-    rows = "".join(f'<tr><th scope="row">{COMPARED_WITH[k]}</th>' + cell(k, "", n["rows"], n["rows"]) + "".join(cell(k, end, n[x], n["rows"]) for x, end in (("pass", "-pass"), ("fail", "-fail"), ("untested", "-progress"))) + "</tr>\n"
+    rows = "".join(f'<tr><th scope="row">{COMPARED_WITH[k]}</th>' + cell(k, "", n["rows"], n["rows"]) + "".join(cell(k, end, n[x], n["rows"]) for x, end in (("pass", "-pass"), ("fail", "-fail"), ("progress", "-progress"), ("untested", "-untested"))) + "</tr>\n"
                    for k, n in c.items())
     return ('<div class="table-responsive">\n<table class="data status-summary">\n'
             f'<caption>Verification status today. {newer} of the {total} checks were added after the latest release, {facts["version"]}{(" of " + released) if released else ""}, and speak for the development version.</caption>\n'
             '<thead><tr><th scope="col">Compared with</th><th scope="col" class="num">All</th>'
-            + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "In progress")
+            + icon("cc-pass", "&#10004;", "Passed") + icon("cc-fail", "&#10008;", "Failed") + icon("cc-untested", "&#8987;", "In progress") + icon("cc-untested", "&ndash;", "Not tested")
             + '</tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n')
 
 
@@ -852,8 +856,8 @@ def area_cell(items, does_not_apply, href):
     if not items:
         return '<td class="none">None yet</td>'
     n = buckets(items)
-    signs = (("pass", "&#10004;", "passed"), ("fail", "&#10008;", "failed"), ("untested", "&#8987;", "in progress"))
-    return f'<td><a href="{href}">' + " ".join(f'<span class="cc-{x}" role="img" aria-label="{n[x]} {word}"><span class="cc-icon">{sign}</span>&nbsp;{n[x]}</span>' for x, sign, word in signs if n[x]) + "</a></td>"
+    signs = (("pass", "&#10004;", "passed"), ("fail", "&#10008;", "failed"), ("progress", "&#8987;", "in progress"), ("untested", "&ndash;", "not tested"))
+    return f'<td><a href="{href}">' + " ".join(f'<span class="cc-{"untested" if x == "progress" else x}" role="img" aria-label="{n[x]} {word}"><span class="cc-icon">{sign}</span>&nbsp;{n[x]}</span>' for x, sign, word in signs if n[x]) + "</a></td>"
 
 
 def area_matrix(rows_data, facts, total=False):
@@ -908,7 +912,7 @@ def verification_overview(facts):
         for it in a["items"]:
             assert it.get("piece") in keys, f'{a["id"]}: {it["title"]}: piece {it.get("piece")!r} is not a key of "physics"'
     return (area_matrix(rows_data, facts, total=True) +
-            '<p class="small"><span class="cc-pass">&#10004;</span> passed, <span class="cc-fail">&#10008;</span> failed, <span class="cc-untested">&#8987;</span> in progress. '
+            '<p class="small"><span class="cc-pass">&#10004;</span> passed, <span class="cc-fail">&#10008;</span> failed, <span class="cc-untested">&#8987;</span> in progress, <span class="cc-untested">&ndash;</span> not tested. '
             'Each check counts once, in one category, even where it belongs to two: the gauge waves, for example, have an exact solution but are counted under published results, because the numbers come from papers. '
             'The software has many more <a href="#automated">automated tests</a> than are counted here.</p>\n')
 
@@ -1113,7 +1117,7 @@ PIN_WRONG = {"r1.E_rad": "Known to be inaccurate: values extrapolated to infinit
              "headon.E_rad_r10": "In records before 0.15 known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 was too large, so this energy is 41&nbsp;% larger than the one 0.15 gives"}
 PIN_LINK = {"r1.E_rad": "infinity", "r1.J_z_rad": "infinity", "headon.E_rad_r10": "finite-radius"}
 PIN_NOTE = {**dict.fromkeys(("sigw.peak_shell_vs_ning2026", "sigw.peak_vs_ning2026", *(f"r1.cce_r{r}_{k}_vs_extcce0001" for r in (30, 50) for k in ("news", "memory"))),
-                                "Here the test only shows that the number has not moved: the comparison itself is in progress (corrected on 24 December 2026)."),
+                                "Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification."),
             "r1.M_H": "The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. "
                       "The mass compared with the catalogue, 0.95128, is another run&rsquo;s (M/48), already divided"}
 
@@ -1295,6 +1299,53 @@ def release_pages():
             for i, v in enumerate(vs)}
 
 
+def record_facts():
+    """What the release records say, for sentences on the pages: the integration test's largest differences, the regression tests on the card, the ignored tests,
+    and the last full test on an AMD card. From the newest record that has each; empty without a folder of records."""
+    records = release_records()
+    if not records:
+        return {}
+    suites = [(v, s) for v, rec in records.items() for s in rec["suites"]]      # newest first
+    out = {}
+    v, test = next((v, s) for v, s in suites if s.get("quantities"))
+    out["record_version"] = v
+    pins = [q for q in test["quantities"] if not q.get("paper") and q["reference"] is not None and q["value"] is not None]
+    size = lambda q: abs(q["value"] - q["reference"]) / (abs(q["reference"]) if q["tolerance_kind"] == "relative" and q["reference"] else 1)
+    def largest(case, names=""):
+        """The largest difference among a simulation's own recorded values whose name begins with `names`."""
+        return max(size(q) for q in pins if q["case"] == case and q["name"].startswith(names))
+    words = lambda x: "without any difference" if x == 0 else f"with differences of at most {sci(x)}"
+    for key, case, names in (("star", "star", ""), ("headon", "headon", ""), ("sgb", "sgb", ""), ("sigw", "sigw", ""), ("news", "r1", ("cce_r30_news", "cce_r50_news")),
+                             ("memory", "r1", ("cce_r30_dh20", "cce_r50_dh20")), ("remnant", "r1", ("chi", "M_H", "J_akv", "common_horizon_from"))):
+        out[f"diff_{key}"] = words(largest(case, names))
+    out["diff_r1_number"], out["diff_others_number"] = sci(largest("r1")), sci(max(largest(c) for c in ("star", "headon", "sgb", "sigw")))
+    v, s = next((v, s) for v, s in suites if s["name"] == "Golden runs on the card")
+    out |= {"golden_version": v, "golden_passed": s["passed"], "golden_total": s["passed"] + s["failed"], "golden_card": s["hardware"]["card"].replace("NVIDIA ", "").replace("GeForce ", "")}
+    v, s = next((v, s) for v, s in suites if s["name"] == "Processor suite")
+    out["tests_ignored"] = s["ignored"]
+    v, s = next((v, s) for v, s in suites if "AMD" in s["hardware"].get("card", ""))
+    newest = next(iter(records))
+    n = s["passed"] + s["failed"]
+    out["amd"] = (f'The last full test on an AMD card, an RX 9070 XT test machine, was with release {v}: '
+                  + (f'all {n} GPU tests passed' if not s["failed"] else f'{s["passed"]} of {n} GPU tests passed') + "." + ("" if v == newest else f" It has not been repeated with {newest} yet."))
+    return out
+
+
+def area_counts(area):
+    """The counts of one area's checks by kind, a sentence for the first lines of its page."""
+    items = next(a for a in load("verification.json")["areas"] if a["id"] == area)["items"]
+    names = {"paper": "Comparisons with papers", "exact": "tests against exact solutions", "code": "comparisons with other codes", "self": "regression tests"}
+    parts = [f"{names[k]}: {count_words(buckets(its))}" for k in KIND if (its := [it for it in items if it["kind"] == k])]
+    text = "; ".join(parts)
+    return text[0].upper() + text[1:] + "."
+
+
+def code_comparisons():
+    """The comparisons with other codes, each with its verdict (the rows of kind "code")."""
+    return "".join(f'<li><a href="verification/check-{a["id"]}-{i}.html">{it["title"]}</a>: {VERDICT[it["verdict"]][1].lower()}.</li>\n'
+                   for a in load("verification.json")["areas"] for i, it in numbered(a["items"]) if it["kind"] == "code").join(("<ul>\n", "</ul>"))
+
+
 def render(name, prefix, facts):
     steps, news = load("roadmap.json"), load("news.json")
     if name == "head":
@@ -1337,6 +1388,10 @@ def render(name, prefix, facts):
     if name.startswith("verification_area:"):
         # data/verification.json: one area's table; items newer than the release are marked as on the main branch
         return verification_table(next(a for a in load("verification.json")["areas"] if a["id"] == name.split(":", 1)[1]), facts)
+    if name.startswith("area_counts:"):
+        return area_counts(name.split(":", 1)[1])
+    if name == "code_comparisons":
+        return code_comparisons()
     if name == "verification_tally":
         return verification_tally()
     if name == "verification_status":
@@ -1437,6 +1492,9 @@ def build(check=False):
     # the version whose whole GPU suite last ran on our two cards (data/measurements.json, from the release records)
     for key, card in (("suite_nvidia", "GeForce RTX 4090"), ("suite_amd", "Radeon RX 9070 XT")):
         facts[key] = load("measurements.json")["gpus"][card]["tested"]["code"].rsplit(".", 1)[0]
+    passed = [it for it in verification_items() if it["kind"] == "paper" and BUCKET[it["verdict"]] == "pass"]
+    facts["papers_passed"], facts["papers_passed_with_test"] = len(passed), sum("tests" in it for it in passed)
+    facts |= record_facts()
     if not os.path.exists(MATRIX):
         print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
     header, footer = partial("header.html"), partial("footer.html")
@@ -1466,6 +1524,8 @@ def build(check=False):
         def gen(m):
             if m.group(1) == "releases_overview" and "<table" in m.group(0) and not os.path.isdir(RECORDS):
                 return m.group(0)
+            if m.group(1).startswith("fact:") and m.group(1)[5:] not in facts and release_records() is None:
+                return m.group(0)
             body = render(m.group(1), prefix, facts)
             if body is None:  # its source is not there: the committed text stays
                 return m.group(0)
@@ -1473,7 +1533,7 @@ def build(check=False):
             # links inside data entries are written relative to the site root
             if prefix and m.group(1) not in ("head",):
                 body = re.sub(r'href="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda x: f'href="{prefix}{x.group(1)}"', body)
-            inline = m.group(1).startswith(("fact:", "cap:"))
+            inline = m.group(1).startswith(("fact:", "cap:", "area_counts:"))
             return f"<!-- gen:{m.group(1)} -->" + (body if inline else "\n" + body + "\n") + f"<!-- /gen:{m.group(1)} -->"
         s = re.sub(r"<!-- gen:([\w: -]+) -->.*?<!-- /gen:\1 -->", gen, s, flags=re.S)
         if s != old:

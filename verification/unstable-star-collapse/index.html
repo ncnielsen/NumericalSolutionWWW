@@ -87,7 +87,7 @@ and the GPU together.</p>
 <figcaption><strong>The unstable star collapses to a black hole</strong> (t = 0&ndash;80, the plane through the star&rsquo;s centre, 20 units or about 30&nbsp;km across; one unit of time is about 5 microseconds). The star is given a small inward push (a velocity of 0.01&middot;r/R) and Roemer evolves the fluid together with Einstein&rsquo;s equations.
 <em>Left:</em> the density of the star&rsquo;s matter on a logarithmic scale; black is the near-vacuum around it. The star contracts and its centre grows denser.
 <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all, as seen from far away). It falls towards zero at the centre as gravity there grows stronger.
-At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451, the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The visualisation comes from <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
+At t = 55 the software finds an apparent horizon, drawn as a white circle: a black hole has formed. Its mass settles at 1.451 in this run, a separate one made on a processor (1.4565 in the run of the <a href="results.html#collapse">results</a>); the star&rsquo;s mass was 1.448, and by the end only 2&middot;10<sup>&minus;6</sup> of the rest mass is left outside. Inside the horizon the software no longer evolves the matter (it can&rsquo;t influence the outside), so the centre turns black on the left. The visualisation comes from <code>runs/collapse_vm001_h025_box12_movie.toml</code>, run on a processor, and rendered with <code>tools/render_star_film.py</code>.</figcaption></figure>
 
 <h2 id="versus">Collapse or migration: one star, two fates</h2>
 <p>Both visualisations below start from the <strong>same unstable star</strong>, 1.448 solar masses and so compact that it lies past the top of the stable sequence. It cannot stay as it is, and a small push decides which way it goes.</p>
@@ -96,7 +96,7 @@ At t = 55 the software finds an apparent horizon, drawn as a white circle: a bla
 <tbody>
 <tr><td>The push</td><td>inward (a velocity of 0.01&middot;r/R)</td><td>none: only the numerical error</td></tr>
 <tr><td>What happens</td><td>gravity wins: the star contracts faster and faster</td><td>pressure wins: the star expands</td></tr>
-<tr><td>Result</td><td>a <strong>black hole</strong> (horizon at t = 55, mass 1.451)</td><td>a <strong>stable neutron star</strong> with the same amount of matter, but larger (radius 5.8 &rarr; 9.5) and less dense (central density about 6&times; lower)</td></tr>
+<tr><td>Result</td><td>a <strong>black hole</strong> (horizon at t = 55, mass 1.4565)</td><td>a <strong>stable neutron star</strong> with the same amount of matter, but larger (radius 5.8 &rarr; 9.5) and less dense (central density about 6&times; lower)</td></tr>
 <tr><td>Course</td><td>fast and one-way, about 0.3&nbsp;ms</td><td>the star overshoots, oscillates (period about 130, 0.6&nbsp;ms) and settles slowly as shocks at its surface damp the oscillation</td></tr>
 <tr><td>Energy</td><td>almost all of it ends up in the black hole</td><td>at most 0.023 solar masses released as motion, heat and radiation</td></tr>
 </tbody></table></div>
@@ -111,7 +111,7 @@ At t = 55 the software finds an apparent horizon, drawn as a white circle: a bla
 <li><strong>Equilibrium sequence</strong> &mdash; done: the maximum mass 1.637 agrees with the literature.</li>
 <li><strong>Migration</strong> &mdash; the unstable star disturbed only by the numerical error, in a box large enough for
 the expanded star: the central density against time and the oscillation about the stable star. Done at one
-resolution; the resolution study needs fluids with mesh refinement.</li>
+resolution on a single grid, and on 24 December 2026 on refined grids.</li>
 <li><strong>Collapse</strong> &mdash; the star pushed inward: the collapse of the lapse, the apparent horizon's appearance
 and mass, the matter left outside. First results done, including the threshold between collapse and migration.</li>
 <li><strong>Comparison and convergence</strong> with the published results &mdash; compared on 23 December 2026 (<a href="results.html#judgement">the judgement</a>): the collapse passes, the migration fails. In a second judgement of the migration, on refined grids, the times agree, the heights do not yet, and they still change with the grid.</li>
@@ -120,7 +120,7 @@ and mass, the matter left outside. First results done, including the threshold b
 dated log, including the problems found and fixed on the way.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
-<p>Every run is a run file in the repository (<a href="https://github.com/ncnielsen/roemer/tree/main/verification/unstable-star-collapse/runs">runs/</a>), run with <code>roemer run</code> (<code>nr-run</code> before 0.9); the outputs and
+<p>Every run is a run file in the repository (<a href="https://github.com/ncnielsen/roemer/tree/main/verification/unstable-star-collapse/runs">runs/</a>), run with <code>roemer run</code> of version 0.17 or later; the first line of each file names the commit that holds it as older versions read it. The outputs and
 their analysis are in <a href="https://github.com/ncnielsen/roemer/tree/main/verification/unstable-star-collapse/results">results/</a>, the figures come from
 <a href="https://github.com/ncnielsen/roemer/blob/main/verification/unstable-star-collapse/tools/figures.py">tools/figures.py</a>. A migration run in the larger box takes 6.5 hours on one
 RTX 4090; a collapse run about 20 minutes.</p>

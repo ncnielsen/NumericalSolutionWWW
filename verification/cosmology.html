@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Cosmology — Verification — Numerical Solution</title>
-	<meta name="description" content="Roemer's cosmology verified: exact solutions of a radiation universe, and scalar-induced gravitational waves against Ning et al. 2026, which fail for strong density waves.">
+	<meta name="description" content="Roemer's cosmology verified: exact solutions of a radiation universe, and scalar-induced gravitational waves against Ning et al. 2026.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
@@ -15,7 +15,7 @@
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
 	<meta property="og:title" content="Cosmology — Verification — Numerical Solution">
-	<meta property="og:description" content="Roemer's cosmology verified: exact solutions of a radiation universe, and scalar-induced gravitational waves against Ning et al. 2026, which fail for strong density waves.">
+	<meta property="og:description" content="Roemer's cosmology verified: exact solutions of a radiation universe, and scalar-induced gravitational waves against Ning et al. 2026.">
 	<meta property="og:url" content="https://numericalsolution.com/verification/cosmology.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Cosmology</h1>
-		<p class="lead">An expanding universe filled with radiation, and the gravitational waves its density waves make, against the first calculation in full general relativity. One of the two first comparisons missed its criterion; the criterion was changed, on record.</p>
+		<p class="lead">An expanding universe filled with radiation, and the gravitational waves its density waves make, against the first calculation in full general relativity. For strong density waves the comparison passes on the paper&rsquo;s own grid and failed on a coarser one. Before that, one of the two first comparisons missed its criterion; the criterion was changed, on record. <!-- gen:area_counts:cosmology -->Comparisons with papers: 1 passed, 0 failed; tests against exact solutions: 2 passed, 0 failed; regression tests: 3 passed, 0 failed.<!-- /gen:area_counts:cosmology --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -97,7 +97,7 @@
 <table class="data verify">
 <thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr id="cosmology-1"><td><strong>A universe filled with radiation</strong></td><td>The expansion and the density converge at orders 3.98&ndash;4.00. A weak gravitational wave on it converges at 3.91 and 3.98, a weak density wave at 4.00 to 4.13.</td><td>The exact solutions, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4, asserted in the tests</small></td><td>0.11</td></tr>
+<tr id="cosmology-1"><td><strong>A universe filled with radiation</strong></td><td>The expansion and the density converge at orders 3.98&ndash;4.00. A weak gravitational wave on it converges at 3.91 and 3.98, a weak density wave at 4.00 to 4.13.</td><td>The exact solutions, at order 4</td><td><span class="pill done">Passed</span><br><small>order 4 (above 3.4 between the coarser grids and 3.5 between the finer ones asserted in the tests)</small></td><td>0.11</td></tr>
 <tr id="cosmology-7"><td><strong>A universe that grows ten thousandfold</strong></td><td>The scale factor is followed from 1 to 10&nbsp;000. Before 0.15 a limit in the code made this wrong.</td><td>The exact expansion</td><td><span class="pill done">Passed</span><br><small>error at most 3.5&times;10<sup>&minus;4</sup></small></td><td>0.15</td></tr>
 </tbody>
 </table>
@@ -109,9 +109,9 @@
 <table class="data verify">
 <thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
-<tr id="cosmology-4"><td><strong>On the GPU</strong></td><td>A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). On an AMD card too (Radeon RX 9070 XT, 0.14).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
+<tr id="cosmology-4"><td><strong>On the GPU</strong></td><td>A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). On an AMD card too (<a href="../verification/computational-equivalence.html#amd">details</a>).</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
 <tr id="cosmology-5"><td><strong>Pictures of a cosmological run</strong></td><td>The observer <code>fields</code> writes the density contrast and the gravitational waves on a plane or in the volume. Processor and GPU write the same files byte for byte, and no other output changes.</td><td>The processor&rsquo;s files; the outputs without the observer</td><td><span class="pill done">Passed</span><br><small>byte for byte</small></td><td>0.12</td></tr>
-<tr id="cosmology-6"><td><strong>A whole run, repeated before every release</strong></td><td>Gravitational waves from density waves on 256&sup3; points: the stored peak, two values beside it and the expansion come out again, in 0.14 without any difference (<a href="../verification/release-test.html#integration">release integration test</a>).</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;6</sup></small></td><td>0.13</td></tr>
+<tr id="cosmology-6"><td><strong>A whole run, repeated before every release</strong></td><td>Gravitational waves from density waves on 256&sup3; points: the stored peak, two values beside it and the expansion come out again, in 0.17.0 without any difference (<a href="../verification/release-test.html#integration">release integration test</a>).</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;6</sup></small></td><td>0.13</td></tr>
 </tbody>
 </table>
 </div>

@@ -202,7 +202,7 @@
    "For star I it returns a frequency of 0.988 where the paper has 0.487, and a mass of 0.81 instead of 1.85. Halving the step changes the frequency by 0.26. A true solution would hardly move.",
    "The solver has been repaired since and no longer returns stars that are no solutions: none of 17,272 stars in the new comparisons was one. Those comparisons, with three papers and criteria set before the runs, still failed. In arXiv:2602.16916 none of 16 stars agrees; the frequency is 0.4 to 2.5 % off. In arXiv:2201.06113 two of five agree.",
    "The stars were then computed with another author’s public code, on two resolutions. For all 16 stars of arXiv:2602.16916 it agrees with us, not with the paper: at the same frequency every other number is ours within half a unit of the last printed digit. For arXiv:2201.06113 it agrees with us on one star. On another it agrees with the paper: there our solver had returned a different star. On the third it does not agree with the paper, and our solver had again returned a different star. Why the papers differ is not known. The check stays failed.",
-   "They also showed a new fault: near the smallest or largest central height that a family of stars can have, the solver can leave out a star without saying so."
+   "They also showed a new fault: near the smallest or largest central height that a family of stars can have, the solver could leave out a star without saying so. That was repaired in 0.17."
   ],
   "limits": "Solitonic stars with a thicker wall are found; one is compared in another check. Check your own star by halving the step.",
   "sources": [
@@ -847,7 +847,7 @@
    "In planning the next attempt we found two weaknesses in the set-up. The wall was so near that a disturbance from it could reach the outermost sphere before the waves’ peak did, and the grid at the holes was coarser than our own check of run files recommends. Whether they explain the excess is not known. We also found that the analysis read between recorded times by straight lines. With smooth curves the excess is 9 %, not 8 %; the verdict is the same.",
    "On the evening of 25 December the old run was made again with version 0.15. The holes moved exactly as before, but the excess fell from 8.2 to 5.2 %. The difference is a repair in how the waves are read on near spheres. We had written that this repair explains nothing of the excess. That was wrong: we had judged it by a formula that corrects too much close to the holes. The second judgement, that night, was not resolved.",
    "Then the same collision was computed with another code, GR-Athena++, on a coarse grid. It gave 1.006 of the published energy, ours 1.037. Looking for the difference we found that our spheres had only 12 rings of points, so short ripples in the fields were counted as waves. With 48 rings, and spheres farther out, the excess is gone.",
-   "The third judgement, 26 December: we knew coarse numbers of the equal holes, so a pair of unequal holes was run blind beside them. Both passed. A finer comparison with the other code is under way."
+   "The third judgement, 26 December: we knew coarse numbers of the equal holes, so a pair of unequal holes was run blind beside them. Both passed. The comparison with the other code has no verdict here yet."
   ],
   "limits": "One distance out of three in the paper, and mass ratios 1 and 1/2. Only the energy, its share in the third multipole and the final mass are compared, not the shape of the wave. The way to infinity is the weakest part: with a parabola instead of a line the energy is 2.5 % lower.",
   "sources": [
@@ -1026,7 +1026,7 @@
    "Trials with one change at a time have shown two causes. The condition at the wall leaves the lapse’s value far away free, and the star slowly pushes it up. That is mostly a change of the unit of time, not of the star. And the scheme for the fluid makes a little false heat (entropy) inside the star, which swells by 2.8 %.",
    "At a spacing of 0.375, after 4.4 ms, the central density has fallen by 3.28 % with the software as it is, by 2.53 % with another condition at the wall, and by 0.49 % when the heat is put right as well. The central lapse has risen by 9.24, 1.54 and 0.10 %. We had asked, before the runs went on, that at most 20 % of each change be left: 1 % of the lapse’s and 15 % of the density’s are.",
    "The same rule had been missed for the density at an earlier time, 2 ms: only 34 % of its fall was gone, when it had fallen by just 0.6 %. The later time was chosen after that, as on the coarser grid.",
-   "Neither correction is in the software. The trial put the heat right by using a law that holds only for a star without shocks. A better boundary and a better scheme are planned for 0.18.",
+   "Neither correction is in the software. The trial put the heat right by using a law that holds only for a star without shocks. A better boundary and a better scheme are planned.",
    "The paper says that its stars’ density sinks as well when the heat is computed, and rises when it is held fixed. By its words the published curve is most likely the second kind; the figure does not say. Ours computes the heat. The criteria and the verdict stay."
   ],
   "limits": "With gravity held fixed one test gives a change of only 0.22 %. That does not clear the scheme for the fluid: on a coarser grid, at a spacing of 0.5, the false heat arises there too. How the drift falls on finer grids has not been measured.",
@@ -1251,7 +1251,7 @@
    "This check was made to explain the missing magnetic energy of the merger. Its idea: a star at rest keeps its field, so every loss is an error and must shrink with the spacing. It hardly did.",
    "For this star the idea does not hold. The field pushes on the matter, the star was not built to resist that push, and so the field moves the star and pays for it with its own energy. No finer grid removes that part. It even grows on a finer grid, because the field stays stronger there.",
    "Two tests support this. With a field 100 times weaker, where the push hardly matters, the loss falls from 11.3 % to 1.7 %. And measured directly on the coarser grid, the work done on the star is 11.7 % of the energy, about nine tenths of what the full strength adds. On the finer grid the work has not been measured, so there this explanation is likely, not shown.",
-   "A new check takes the work off. Its criteria were committed first, and it passed on 24 December: order 4.3 for the weak field and 2.9 for the strong one. It was made with a development version from before 0.14. With 0.15 the half with the strong field is met, with the same numbers; the half with the weak field is still to be computed, so this row stays failed. A second star, of 1.755 solar masses, was tried blind and failed for another reason: a field grew at the edge of the grid."
+   "A new check takes the work off. Its criteria were committed first, and it passed on 24 December: order 4.3 for the weak field and 2.9 for the strong one. It was made with a development version from before 0.14. With 0.15 the half with the strong field is met, with the same numbers; the half with the weak field has not been computed again, so this row stays failed. A second star, of 1.755 solar masses, was tried blind and failed for another reason: a field grew at the edge of the grid."
   ],
   "limits": "This clears the scheme for a star at rest. It does not explain the merger’s missing magnetic energy, and neither check was run with the current version.",
   "sources": [
@@ -1436,7 +1436,7 @@
   "story": [
    "The run on the paper’s grid needs more memory than one graphics card has. The boxes around each star must be the same size on every level, and once they merge they grow large: about 150 GB is our estimate.",
    "The run at half that resolution did what a first step should: the stars merge, a horizon forms at t = 112 with 0.982 of the mass (0.99 in the paper), and no star loses its field on the way. An earlier, coarser run had failed just there: at a spacing of 0.35 a single star alone lost 3 % of its field.",
-   "Two of the three energies, on the spheres at 60 and 120, are too small, because those spheres lay too near the edge of a grid box. That fault has been found, and the run is being computed again."
+   "Two of the three energies, on the spheres at 60 and 120, are too small, because those spheres lay too near the edge of a grid box. That fault has been found and repaired. The run has to be computed again."
   ],
   "limits": "One run, one grid: it says nothing about its own error, and the check is not judged by it.",
   "sources": [
@@ -1862,7 +1862,7 @@
    "The run was made for the radiated energy. Nobody had read its ringing, so the criteria could still be set without knowing the answer. The published value was worked out a second time by a separate program, which gives 0.373672 − 0.088962i.",
    "A related check of an orbiting pair is of another kind: that hole spins, and the wave has another shape."
   ],
-  "limits": "The run is from an older development version, so the check speaks for the code of that day. It says nothing about the radiated energy, which is too high in a sister check that fails.",
+  "limits": "The run is from an older development version, so the check speaks for the code of that day. It says nothing about the radiated energy. That is compared in another check, which passes since 26 December 2026.",
   "sources": [
    [
     "The criteria, committed before the record was opened",
@@ -2233,7 +2233,7 @@
    ],
    [
     "The run file",
-    "verification/new-checks-0.16b/runs/trumpet_high_100.toml"
+    "https://github.com/ncnielsen/roemer/blob/2c6c1960/verification/new-checks-0.16b/runs/trumpet_high_100.toml"
    ]
   ]
  },
@@ -2279,7 +2279,7 @@
     "https://github.com/ncnielsen/roemer/tree/main/verification/stationary-trumpet/results"
    ],
    [
-    "The run files",
+    "The run files, read by the example program stationary_trumpet of 0.17 (gpu/examples), not by roemer itself",
     "https://github.com/ncnielsen/roemer/tree/main/verification/stationary-trumpet/runs"
    ]
   ]

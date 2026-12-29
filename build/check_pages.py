@@ -5,7 +5,10 @@ Run by deploy.sh after build.py: reads the pages of verification/ just built, da
 the check pages: data/check_explanations.json (every check must have one) and data/check_depth.json (comparisons with papers). Its style is in assets/site.css (.cp)."""
 import html
 import json
+import os
 import re
+import subprocess
+from functools import cache
 from pathlib import Path
 
 LIVE = Path(__file__).resolve().parent.parent
@@ -15,7 +18,7 @@ PAGES = {"benchmarks": "spacetime-benchmarks", "blackholes": "black-holes", "sta
 # sections of an area's page that belong to one check: their tables go on the check's page
 STUDY = {"blackholes-8": ["orbiting-binary"], "blackholes-5": ["head-on"], "stars-2": ["star-at-rest"], "stars-6": ["unstable-star"], "stars-7": ["merger"], "stars-8": ["frontier"],
          "stars-11": ["magnetised-star"], "waves-2": ["infinity", "finite-radius"], "waves-5": ["cce"], "waves-6": ["memory"], "cosmology-3": ["sigw"]}
-VERDICT = {"Passed": ("pass", "Passed", "✔"), "Passed with this option": ("pass", "Passed with this option", "✔"), "Failed": ("fail", "Failed", "✘"), "Under way": ("progress", "In progress", "⌛"), "Not tested": ("progress", "In progress", "⌛"), "In progress": ("progress", "In progress", "⌛")}
+VERDICT = {"Passed": ("pass", "Passed", "✔"), "Passed with this option": ("pass", "Passed with this option", "✔"), "Failed": ("fail", "Failed", "✘"), "Under way": ("progress", "In progress", "⌛"), "Not tested": ("untested", "Not tested", "–"), "In progress": ("progress", "In progress", "⌛")}
 
 UP = str.maketrans("0123456789−-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻")
 
@@ -46,6 +49,7 @@ DATA = json.loads((LIVE / "data/verification.json").read_text())
 AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)
 NAMES = {r["key"]: text(r["piece"]) for r in DATA["physics"]}
 AREA_OF = {}      # id of a check's row: its area
+TESTS = {}      # id of a check's row: the tests of the code repository that assert it ("path:function"), and a note on them
 CRITERIA = {}      # id of a check's row: its criteria one by one, where the data have them
 for a in DATA["areas"]:
     n = 0
@@ -54,6 +58,60 @@ for a in DATA["areas"]:
         AREA_OF[f'{a["id"]}-{n}'] = NAMES[it["piece"]]
         if "criteria" in it:
             CRITERIA[f'{a["id"]}-{n}'] = it["criteria"]
+        if "tests" in it:
+            TESTS[f'{a["id"]}-{n}'] = (it["tests"], it.get("tests_note", ""))
+
+
+CODE = Path(os.environ.get("CODE_REPO", LIVE.parent / "tensor"))      # the code repository, as in build.py
+RELEASE = "v" + json.loads((LIVE / "data/facts.json").read_text())["version"]
+
+
+@cache
+def source(path, at):
+    """A file of the code repository as it was at a tag or branch; None when it is not there."""
+    out = subprocess.run(["git", "-C", str(CODE), "show", f"{at}:{path}"], capture_output=True, text=True)
+    return out.stdout.split("\n") if out.returncode == 0 else None
+
+
+def find_test(name):
+    """(address, function, how it is run) of a test "path:function": in the latest release, else on the main branch. A test that does not exist stops the build."""
+    path, fn = name.split(":")
+    for at, ref in ((RELEASE, RELEASE), ("HEAD", "main")):
+        lines = source(path, at) or []
+        for k, line in enumerate(lines):
+            if re.match(rf"\s*(pub )?fn {fn}\b", line):
+                above = []
+                while (j := k - len(above) - 1) >= 0 and re.match(r"\s*(#\[|///)", lines[j]):
+                    above.append(lines[j])
+                assert any("#[test]" in x for x in above), f"{name} is no test in {at}"
+                if fn == "release_regression":
+                    how = "whole simulations, run before every release"
+                elif path.startswith("gpu/"):
+                    how = "runs on a graphics card"
+                elif any("#[ignore" in x for x in above):
+                    how = "slow: not part of the regular tests, not repeated before a release"
+                else:
+                    how = ""
+                return f"https://github.com/ncnielsen/roemer/blob/{ref}/{path}#L{k + 1}", fn, how
+    raise SystemExit(f"data/verification.json names a test that is neither in {RELEASE} nor on the main branch: {name}")
+
+
+FORMATS = {"2": "read by 0.16", "3": "read by 0.16", "4": "read by 0.17 and later"}      # a run file's `format` and the versions that read it
+
+
+def source_links(title, path):
+    """A source of a check as a list entry. A run file is linked as it was run and, if its format has changed since, as it is on the main branch, each with the version that reads it."""
+    url = path if path.startswith("https:") else SOURCES + path
+    link = f'<a href="{url}">{esc(title)}</a>'
+    m = re.fullmatch(r"https://github.com/ncnielsen/roemer/blob/(\w+)/(.+\.toml)", url)
+    if not m or not CODE.is_dir():
+        return f"<li>{link}</li>"
+    was, now = source(m[2], m[1]), source(m[2], "HEAD")
+    assert was, f"{url}: no such file at that commit"
+    form = lambda lines: next(x[1] for x in (re.match(r"format = (\d)", line) for line in lines) if x)
+    if now is None or form(now) == form(was):
+        return f"<li>{link} ({FORMATS[form(was)]})</li>"
+    return f'<li>{link}, as it was run ({FORMATS[form(was)]}); <a href="https://github.com/ncnielsen/roemer/blob/main/{m[2]}">the same file</a>, {FORMATS[form(now)]}</li>'
 
 
 def cells(row):
@@ -66,7 +124,7 @@ def bare(t):
 
 
 checks, sections = {}, {}
-ORDER = {"fail": 0, "progress": 1, "pass": 2}      # failed checks first, in every list
+ORDER = {"fail": 0, "progress": 1, "untested": 2, "pass": 3}      # failed checks first, in every list
 for prefix, page in PAGES.items():
     s = (LIVE / f"verification/{page}.html").read_text()
     for part in re.split(r"(?=<h2 id=)", s)[1:]:
@@ -140,7 +198,7 @@ class Site:
         return '<nav class="crumbs" aria-label="Where you are">' + "".join(f'<a href="{self.link(n)}">{esc(t)}</a>' for n, t in steps[:-1]) + f'<span aria-current="page">{esc(steps[-1][1])}</span></nav>'
 
     def pill(self, c):
-        return f'<span class="pill {"done" if c["verdict"][0] == "pass" else "fail" if c["verdict"][0] == "fail" else "wip"}">{c["verdict"][1]}</span>'
+        return f'<span class="pill {"done" if c["verdict"][0] == "pass" else "fail" if c["verdict"][0] == "fail" else "todo" if c["verdict"][0] == "untested" else "wip"}">{c["verdict"][1]}</span>'
 
     def row(self, c, area):
         r = c["register"][0][5] if c["register"] else ""
@@ -153,7 +211,7 @@ class Site:
         order = ORDER
         items = sorted(items, key=lambda c: order[c["verdict"][0]])
         n = {v: sum(c["verdict"][0] == v for c in items) for v in order}
-        count = ", ".join(f"{n[v]} {w}" for v, w in (("pass", "passed"), ("fail", "failed"), ("progress", "in progress")) if n[v]) or "None yet: a gap we want to fill."
+        count = ", ".join(f"{n[v]} {w}" for v, w in (("pass", "passed"), ("fail", "failed"), ("progress", "in progress"), ("untested", "not tested")) if n[v]) or "None yet: a gap we want to fill."
         self.pages[name] = (title, f'{self.crumbs(*steps)}<h1>{esc(title)}</h1><p class="lead">{lead}</p><p class="count">{count}</p><ul class="checks">' + "".join(self.row(c, area) for c in items) + f"</ul>{more}")
 
     def check(self, c, group):
@@ -180,10 +238,17 @@ class Site:
             b += f'<p class="small">{self.fix(listed.get("note", ""))} <a href="{listed["source"]}">The criteria as they were committed</a></p>'
         else:
             b += "".join(f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
-        why = {"pass": "Why it passed", "fail": "Why it failed", "progress": "Why it is still in progress"}[c["verdict"][0]]
+        why = {"pass": "Why it passed", "fail": "Why it failed", "progress": "Why it is still in progress", "untested": "Why it is not tested"}[c["verdict"][0]]
         b += f'<h2>{why}</h2><p class="tell">{plain(e["why"])}</p>'
         if d:
             b += "<h2>The full story</h2>" + "".join(f'<p class="tell">{formula(p)}</p>' for p in d["story"]) + f'<h2>What this does not show</h2><p class="tell">{plain(d["limits"])}</p>'
+        if c["id"] in TESTS and CODE.is_dir():
+            tests, note = TESTS[c["id"]]
+            found = [find_test(t) for t in tests]
+            b += f'<h2>The {"test" if len(found) == 1 else "tests"}</h2><p class="tell">'
+            b += ("An automated test keeps part of this comparison" if c["kind"] == "paper" else "What this check rests on") + f', in {"release " + RELEASE[1:] if all(RELEASE in u for u, _, _ in found) else "the development version"}:</p>'
+            b += '<ul class="sources">' + "".join(f'<li><a href="{u}"><code>{fn}</code></a>{", " + how if how else ""}</li>' for u, fn, how in found) + "</ul>"
+            b += f'<p class="tell">{self.fix(note)}</p>' if note else ""
         for r in reg:
             b += f'<dl class="facts"><div><dt>Compared</dt><dd>{self.fix(re.sub("</?a[^>]*>", "", r[1]))}</dd></div><div><dt>With</dt><dd>{self.fix(r[0])}</dd></div><div><dt>Criteria set</dt><dd>{self.fix(r[3])}</dd></div><div><dt>How judged</dt><dd>{self.fix(r[4])}</dd></div></dl>'
         b += f'<h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>{self.fix(c["ours"])}</p></section><section><h3>{"Published" if c["kind"] == "paper" else "Expected"}</h3><p>{self.fix(c["expected"])}</p></section></div>'
@@ -193,7 +258,7 @@ class Site:
             url = ("https://numericalsolution.com/verification/" if self.preview else "") + f'{c["page"]}.html#{sec}'
             b += (f"<h2>The numbers: {esc(title[0].lower() + title[1:])}</h2>" if tables else "<h2>More</h2>") + "".join(f'<div class="table-responsive">{self.fix(t)}</div>' for t in tables) + f'<p><a href="{url}">The full account: {esc(title)}</a></p>'
         if d:
-            b += '<h2>Sources</h2><ul class="sources">' + "".join(f'<li><a href="{p if p.startswith("https:") else SOURCES + p}">{esc(t)}</a></li>' for t, p in d["sources"]) + "</ul>"
+            b += '<h2>Sources</h2><ul class="sources">' + "".join(source_links(t, p) for t, p in d["sources"]) + "</ul>"
         prev, nxt = (group[k - 1] if k else None), (group[k + 1] if k + 1 < len(group) else None)
         b += '<nav class="pager" aria-label="Checks of this list">'
         b += f'<a class="prev" href="{self.link("check-" + prev["id"])}"><small>← Previous check</small>{esc(prev["title"])}</a>' if prev else "<span></span>"
@@ -205,18 +270,18 @@ class Site:
         if not items:
             return '<span class="none">None yet</span>'
         to = "check-" + items[0]["id"] if len(items) == 1 else name
-        n = {v: sum(c["verdict"][0] == v for c in items) for v in ("pass", "fail", "progress")}
-        words = {"pass": ("cc-pass", "✔", "passed"), "fail": ("cc-fail", "✘", "failed"), "progress": ("cc-untested", "⌛", "in progress")}
+        n = {v: sum(c["verdict"][0] == v for c in items) for v in ("pass", "fail", "progress", "untested")}
+        words = {"pass": ("cc-pass", "✔", "passed"), "fail": ("cc-fail", "✘", "failed"), "progress": ("cc-untested", "⌛", "in progress"), "untested": ("cc-untested", "–", "not tested")}
         return f'<a class="cell" href="{self.link(to)}">' + " ".join(f'<span class="{words[v][0]}" role="img" aria-label="{n[v]} {words[v][2]}">{words[v][1]}\u00a0{n[v]}</span>' for v in n if n[v]) + "</a>"
 
     def build(self):
         every = list(checks.values())
         o = '<h1>Verification</h1><p class="lead">What Roemer has been compared with, and how it went. Every number opens the checks behind it.</p>'
-        o += '<h2>By kind of comparison</h2><div class="table-responsive"><table class="data status-summary"><thead><tr><th>Compared with</th><th>All</th><th>Passed</th><th>Failed</th><th>In progress</th></tr></thead><tbody>'
+        o += '<h2>By kind of comparison</h2><div class="table-responsive"><table class="data status-summary"><thead><tr><th>Compared with</th><th>All</th><th>Passed</th><th>Failed</th><th>In progress</th><th>Not tested</th></tr></thead><tbody>'
         for k, kind in KINDS.items():
             mine = [c for c in every if c["kind"] == k]
             o += f'<tr><th scope="row">{kind}</th>'
-            for v, w in ((None, "All"), ("pass", "Passed"), ("fail", "Failed"), ("progress", "In progress")):
+            for v, w in ((None, "All"), ("pass", "Passed"), ("fail", "Failed"), ("progress", "In progress"), ("untested", "Not tested")):
                 items = [c for c in mine if v in (None, c["verdict"][0])]
                 name = f"list-{k}" + (f"-{v}" if v else "")
                 o += "<td>" + (f'<a class="cell" href="{self.link(name)}">{len(items)}</a>' if items else "0") + "</td>"
@@ -252,11 +317,11 @@ def main():
         if name not in AREAS:
             continue
         for k, cell in zip(KINDS, re.findall(r"(?s)<td[^>]*>(.*?)</td>", row)):
-            want = {w: int(n) for n, w in re.findall(r'aria-label="(\d+) (passed|failed|in progress)"', cell)}
+            want = {w: int(n) for n, w in re.findall(r'aria-label="(\d+) (passed|failed|in progress|not tested)"', cell)}
             got = {}
             for c in checks.values():
                 if c["area"] == name and c["kind"] == k:
-                    v = {"pass": "passed", "fail": "failed", "progress": "in progress"}[c["verdict"][0]]
+                    v = {"pass": "passed", "fail": "failed", "progress": "in progress", "untested": "not tested"}[c["verdict"][0]]
                     got[v] = got.get(v, 0) + 1
             assert want == got, f"{name}, {k}: the site says {want}, found {got}"
     print(f"{len(checks)} checks; every count equals the live overview's")
@@ -268,6 +333,18 @@ def main():
         raise SystemExit(f"data/check_explanations.json or check_depth.json explain checks that do not exist: {', '.join(stray)}")
     if unknown := sorted({w for e in told.values() for w in e["terms"]} - set(EXPLAIN["words"])):
         raise SystemExit(f"words without a meaning in data/check_explanations.json: {', '.join(unknown)}")
+    linked = lambda i: i in TESTS or i in DEPTH or i in CRITERIA or "github.com/ncnielsen/roemer/" in checks[i]["ours"] + checks[i]["expected"] + checks[i]["marks"]
+    if nameless := sorted(i for i, c in checks.items() if c["kind"] in ("exact", "self") and c["verdict"][0] == "pass" and not linked(i)):
+        raise SystemExit(f"data/verification.json: passed checks with neither a test nor a link into the code repository: {', '.join(nameless)}")
+    for a in DATA["areas"]:      # every paper that decides a check is in its page's list "Papers used"
+        lines = "".join(re.findall(r'(?s)<h2 id="papers">.*?(?=<h2)', (LIVE / f"verification/{PAGES[a['id']]}.html").read_text()))
+        for paper in {u for it in a["items"] for u in re.findall(r'href="(https://arxiv[^"]+)"', it.get("paper", ""))}:
+            assert paper in lines, f"{PAGES[a['id']]}.html: {paper} decides a check and is not among the papers used"
+    released = tuple(int(x) for x in RELEASE[1:].split(".")[:2])
+    for name in ("data/verification.json", "data/check_explanations.json", "data/check_depth.json", "verification/open-problems.html", "verification/neutron-stars.html"):
+        for m in re.finditer(r"(?:planned for|to be computed again with) (\d+)\.(\d+)", (LIVE / name).read_text()):
+            if (int(m[1]), int(m[2])) <= released:
+                print(f"notice: {name} says \"{m[0]}\", a version that is out")
     s = Site(False)
     s.build()
     del s.pages["overview"]      # verification.html is made by build.py
