@@ -1509,6 +1509,9 @@ def verdict_errors(p, s):
 def build(check=False):
     facts = load("facts.json")
     facts["gpu_models_tested"] = gpu_models_tested()
+    tests = [g.get("tested", {}) for g in load("measurements.json")["gpus"].values()]
+    facts["gpu_models_basic"] = sum(bool(t.get("survey")) for t in tests)  # the basic tests of 0.17.1
+    facts["gpu_models_earlier"] = facts["gpu_models_tested"] - facts["gpu_models_basic"] - sum(bool(t.get("current")) for t in tests)
     facts["version_short"] = facts["version"].rsplit(".", 1)[0]
     words = "zero one two three four five six seven eight nine ten eleven twelve".split()
     n = len(load("studies.json")["studies"])  # the research projects (open questions); reproductions are under Verification
