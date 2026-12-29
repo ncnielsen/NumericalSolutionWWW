@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Generalized harmonic formulation and excision</h1>
-		<p class="lead">A second formulation of Einstein&rsquo;s equations, and black holes whose inside is cut out of the grid. Excision works for holes at rest over short times. Over 1000M a spinning hole at rest fails, because its constraint error keeps growing. For moving holes it fails too, and finding a way is an open research project. <!-- gen:area_counts:harmonic -->Comparisons with papers: 1 passed, 2 failed; tests against exact solutions: 2 passed, 1 failed; regression tests: 2 passed, 0 failed.<!-- /gen:area_counts:harmonic --></p>
+		<p class="lead" data-check="harmonic-3:pass harmonic-8:fail harmonic-4:fail">A second formulation of Einstein&rsquo;s equations, and black holes whose inside is cut out of the grid. Excision works for holes at rest over short times. Over 1000M a spinning hole at rest fails, because its constraint error keeps growing. For moving holes it fails too, and finding a way is an open research project. <!-- gen:area_counts:harmonic -->Comparisons with papers: 1 passed, 2 failed; tests against exact solutions: 2 passed, 1 failed; regression tests: 2 passed, 0 failed.<!-- /gen:area_counts:harmonic --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -72,7 +72,7 @@
 <h2 id="papers">Papers used</h2>
 <div class="callout"><strong>Papers used for this area of physics.</strong><ul><li><a href="https://arxiv.org/abs/gr-qc/0504114">Gundlach et al. 2005</a>: the rates at which damping removes constraint violations.</li><li><a href="https://arxiv.org/abs/0709.3559">Babiuc et al. 2008</a>: a gauge wave over 1000 crossings.</li><li><a href="https://arxiv.org/abs/gr-qc/0512093">Lindblom et al. 2006</a>: a spinning hole at rest, cut out of the grid, for a long time.</li><li>Exact solutions: Schwarzschild, spinning and boosted black holes, the gauge wave. For moving holes see the research project <a href="../research/moving-excision/index.html">Moving excision</a>.</li></ul></div>
 <h2 id="tests">Tests and results</h2>
-<div class="callout"><strong>One check judged again on 23 December 2026.</strong> The constraint-damping rates had been counted as passed without a tolerance written down. With a criterion committed first (<a href="https://github.com/ncnielsen/roemer/commit/7683d41a"><code>7683d41a</code></a>) they pass, and more rates are covered. The runs were made with the code of 23 December 2026 (<a href="https://github.com/ncnielsen/roemer/commit/cb8d7fbe"><code>cb8d7fbe</code></a>), a few hours older than release 0.14; the equations these checks use are the same in it. All <a href="https://github.com/ncnielsen/roemer/blob/7cbe87f4/verification/ten-checks/README.md">criteria, runs and all numbers</a>.</div>
+<div class="callout" data-check="harmonic-2:pass"><strong>One check judged again on 23 December 2026.</strong> The constraint-damping rates had been counted as passed without a tolerance written down. With a criterion committed first (<a href="https://github.com/ncnielsen/roemer/commit/7683d41a"><code>7683d41a</code></a>) they pass, and more rates are covered. The runs were made with the code of 23 December 2026 (<a href="https://github.com/ncnielsen/roemer/commit/cb8d7fbe"><code>cb8d7fbe</code></a>), a few hours older than release 0.14; the equations these checks use are the same in it. All <a href="https://github.com/ncnielsen/roemer/blob/7cbe87f4/verification/ten-checks/README.md">criteria, runs and all numbers</a>.</div>
 <!-- gen:verification_area:harmonic -->
 <p class="verdicts"><strong>8 checks:</strong> 5 passed, 3 failed.</p>
 <div class="table-responsive">
@@ -84,8 +84,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>Generalized harmonic formulation:</strong> The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup> (1&nbsp;% allowed); the exact solutions pass. Over 1000 crossings a weak gauge wave passes and a strong one fails on coarse grids. Planned for a later version: the equal-mass orbiting binary in the generalized harmonic formulation, against Z4c and the catalogue waveform SXS:BBH:1132. It waits for a way to cut moving black holes out of the grid (<a href="../research/moving-excision/index.html">Moving excision</a>).</p>
-<p><strong>Excision (cutting black holes out of the grid):</strong> Holes at rest pass over short times. A spinning hole at rest over 1000M fails: its constraint error keeps growing. A moving hole fails too (an open research project).</p>
+<p><strong>Generalized harmonic formulation:</strong> <span data-check="harmonic-2:pass harmonic-7:fail harmonic/exact:pass">The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup> (1&nbsp;% allowed); the exact solutions pass. Over 1000 crossings a weak gauge wave passes and a strong one fails on coarse grids.</span> Planned for a later version: the equal-mass orbiting binary in the generalized harmonic formulation, against Z4c and the catalogue waveform SXS:BBH:1132. It waits for a way to cut moving black holes out of the grid (<a href="../research/moving-excision/index.html">Moving excision</a>).</p>
+<p><strong>Excision (cutting black holes out of the grid):</strong> <span data-check="harmonic-3:pass harmonic-4:fail harmonic-8:fail">Holes at rest pass over short times. A spinning hole at rest over 1000M fails: its constraint error keeps growing. A moving hole fails too (an open research project).</span></p>
 <h3 id="harmonic-paper">Published results</h3>
 <div class="table-responsive">
 <table class="data verify">

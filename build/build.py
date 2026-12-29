@@ -1475,6 +1475,29 @@ def render(name, prefix, facts):
 
 def build(check=False):
     facts = load("facts.json")
+def verdict_errors(p, s):
+    """What is wrong with the marks of page p. A typed sentence that states the verdict of a check names it: data-check="stars-2:fail stars-29:pass"
+    on its element (or a <span>), the verdict as in data/verification.json with hyphens for spaces; "fluid/exact:pass" speaks of every
+    check of that piece and kind. "Verdict:" lines must have the mark, and their pill says the first one's verdict."""
+    if "data-check" not in s and "Verdict:" not in s:
+        return []
+    now = {f'{a["id"]}-{i}': it for a in load("verification.json")["areas"] for i, it in numbered(a["items"])}
+    out = []
+    for m in re.finditer(r'data-check="([^"]*)"[^>]*>', s):
+        said = " ".join(htmlmod.unescape(re.sub(r"<[^>]+>", " ", s[m.end():m.end() + 300])).split())[:70]
+        for name, _, verdict in (t.partition(":") for t in m[1].split()):
+            its = {k: it for k, it in now.items() if name in (k, f'{it["piece"]}/{it["kind"]}')}
+            if not its:
+                out.append(f"{p}: data-check names {name}, which does not exist")
+            out += [f'{p}: "{said} …" says that {k} has the verdict "{verdict}", data/verification.json says "{it["verdict"].replace(" ", "-")}"'
+                    for k, it in its.items() if it["verdict"].replace(" ", "-") != verdict]
+    for attrs, pill in re.findall(r'<p([^>]*)><strong>Verdict:</strong> <span class="pill \w+">([^<]*)', s):
+        first = re.search(r'data-check="([^:"]+):', attrs)
+        if not first or first[1] in now and VERDICT[now[first[1]]["verdict"]][1] != pill:
+            out.append(f'{p}: "Verdict: {pill}" ' + (f"is not the verdict of {first[1]}" if first else "has no data-check"))
+    return out
+
+
     facts["gpu_models_tested"] = gpu_models_tested()
     facts["version_short"] = facts["version"].rsplit(".", 1)[0]
     words = "zero one two three four five six seven eight nine ten eleven twelve".split()
@@ -1498,7 +1521,7 @@ def build(check=False):
     if not os.path.exists(MATRIX):
         print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
     header, footer = partial("header.html"), partial("footer.html")
-    stale = []
+    stale, wrong = [], []
     written = {**release_pages(), **measurements_pages()}  # pages generated whole: their text replaces the file's before the shared parts are filled in
     for p in sorted({*pages(), *written}):
         path = os.path.join(ROOT, p)
@@ -1548,6 +1571,7 @@ def build(check=False):
         n = [on(p) for p in sorted({*measurements_pages(), *(f"verification/releases/{run_release(r)}.html" for r in runs if r["problem"] == "release")})]
         assert sum(n) == len(runs), f"{len(runs)} runs in the data, {sum(n)} on the pages: {n}"
     if check and stale:
+        wrong += verdict_errors(p, s)
         print("out of date:", ", ".join(stale))
         return 1
     print(("checked " if check else "built ") + f"{len(pages())} pages" + (f", rewrote {len(stale)}" if not check else ""))
@@ -1556,3 +1580,6 @@ def build(check=False):
 
 if __name__ == "__main__":
     sys.exit(build("--check" in sys.argv))
+    if wrong:
+        print("\n".join(wrong) + "\nsentences that contradict the data: correct each and its data-check")
+        return 1

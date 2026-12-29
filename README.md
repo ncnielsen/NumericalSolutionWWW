@@ -26,6 +26,14 @@ Everything else on a page is written once, on that page; other pages link to it.
 
 ## A new research project
 
+## Sentences that can grow old
+
+A typed sentence that states the verdict of a check carries it: `data-check="stars-2:fail"` on its element or on a `<span>`
+(several with spaces; the verdict as in `data/verification.json`, hyphens for spaces; `fluid/exact:pass` for all checks of one
+area and kind). The build stops when the data say otherwise: correct the sentence, then the attribute.
+`build/old_sentences.py` stops the build at a plan for a version that is already out. A dry run also lists the
+sentences with "not yet", "is planned" and the like: read them once at each release.
+
 Each research project lives in `research/<name>/` with its own pages (at least an overview, Results and Log) and a card in
 `data/studies.json`; a reproduction of a published paper lives in `verification/<name>/`. Its Results page ends with a section **"What we learned, and how the software changed"**
 (see `verification/unstable-star-collapse/results.html`) when, and only when, the work led to changes in the
