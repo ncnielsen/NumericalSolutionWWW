@@ -293,7 +293,7 @@ def devices():
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
     out.append(f'<p class="small">{len(cards)} models tested, {len(cards) - len(current)} of them with the basic tests of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
                '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster, measured from 11 to 13 December 2026 with versions 0.2 to 0.6. '
-               f'&ldquo;0.17&rdquo;: the same with the kernels of release 0.17, on 129&sup3; and 193&sup3; points, 27 December 2026 (<a href="{GH}context_ai_assisted_development/08_documentation/rebuild_equations_card.md">record</a>); only two cards were measured again, so the order of the cards may have changed. '
+               f'&ldquo;0.17&rdquo;: the same with the kernels of release 0.17, on 129&sup3; and 193&sup3; points, <a href="{GH}context_ai_assisted_development/08_documentation/rebuild_equations_card.md">measured on 27 December 2026</a>; only two cards were measured again, so the order of the cards may have changed. '
                'The wave equation is the scalar one on a 256&sup3; grid (GP2). &ldquo;GPU tests, time&rdquo; is the whole GPU test suite of that day, with its number of tests. '
                'What sets the speed on an RTX 4090 is its throughput in double precision, not its memory (same record). Most consumer and workstation cards compute much slower in double than in single precision, so look at that number first; on data-centre cards with full double precision the speed of the memory matters more. &ldquo;Expected to work&rdquo;: the same backend and architecture as tested cards. '
                f'Sources: {src_link("gpu/devices.json", "gpu/devices.json")} in the repository, <a href="{GH}benchmarks/results/gpu_devices/runpod_survey_20261212.md">the survey of 12 December 2026</a> and each card&rsquo;s record.</p>')
@@ -445,8 +445,8 @@ def measurements_area(i):
     runs = measurement_runs(d)
     a, ps, _ = measured_areas(d)[i]
     n = sum(r["problem"] in [p["id"] for p in ps] for r in runs)
-    out = [f'<div class="prose">\n<p>{runs_of(n)}. What was compared, and how it came out: <a href="{a["page"]}">Verification: {a["title"]}</a>. '
-           'All problems at a glance: <a href="scalability/measurements.html">Measured performance</a>.</p>'
+    out = [f'<div class="prose">\n<p>{runs_of(n)}. The Verification page on {a["title"][0].lower() + a["title"][1:]} tells <a href="{a["page"]}">what was compared, and how it came out</a>. '
+           'Another page shows <a href="scalability/measurements.html">all problems at a glance</a>.</p>'
            + ("\n<p><strong>On this page:</strong> " + " &middot; ".join(f'<a href="#run-{p["id"]}">{p["name"]}</a>' for p in ps) + "</p>" if len(ps) > 1 else "") + "\n</div>"]
     for p in ps:
         rs = [r for r in runs if r["problem"] == p["id"]]
@@ -462,7 +462,7 @@ def release_runs(version):
         return ""
     alone = "" if any("release_records" in r["source"] for r in rs) else "<p>The time of each run alone; the times beside the quantities above also count the test&rsquo;s own work around the run.</p>\n"
     return ('\n<h3 id="runs">The runs and their times</h3>\n' + alone + lines_table(RUN_HEADS, "".join(run_row(r) for r in rs), "runs") + "\n"
-            + RUN_NOTE.replace("{{root}}", "../../") + '\n<p>The other runs on record: <a href="../../scalability/measurements.html">Measured performance</a>.</p>')
+            + RUN_NOTE.replace("{{root}}", "../../") + '\n<p><a href="../../scalability/measurements.html">The other runs on record</a> are on the page Measured performance.</p>')
 
 
 def measurements_pages():
@@ -650,7 +650,7 @@ def measurements_overview_problems():
         r = next(r for r in runs if r["problem"] == key and r.get("main"))
         body += f'<li><a href="{places[key]}">{p["name"]}</a>: <strong>{run_cells(r)[1]}</strong> on {"" if r["hardware"][0].isdigit() else "one "}{r["hardware"]}; {r["grid"]}.</li>\n'
     return ("<ul>\n" + body + "</ul>\n"
-            f'<p>All {len(d["problems"])} problems and their {len(runs)} runs, with hardware, grid, wall time and cost: <a href="scalability/measurements.html">Measured performance</a>.</p>')
+            f'<p>The page Measured performance has <a href="scalability/measurements.html">all {len(d["problems"])} problems and their {len(runs)} runs</a>, with hardware, grid, wall time and cost.</p>')
 
 
 def measurements_overview_gpus():
@@ -661,7 +661,7 @@ def measurements_overview_gpus():
     new = [c for c in cards if "z4c_ns_017" in c["x"]]
     return (f'<p>One evaluation of Einstein&rsquo;s equations takes, per grid point, from {say(cards[0])} to {say(cards[-1])}; {say(own)} (11 to 13 December 2026, versions 0.2 to 0.6). '
             'With the kernels of release 0.17 it takes ' + " and ".join(f'{c["x"]["z4c_ns_017"]:.1f}&nbsp;ns on the {c["devices"]}' for c in new) + '. '
-            f'All {len(cards)} tested models, with their speed, memory and the version tested: <a href="scalability/gpus.html#devices">Supported GPUs</a>.</p>')
+            f'The table of supported GPUs has <a href="scalability/gpus.html#devices">all {len(cards)} tested models</a>, with their speed, memory and the version tested.</p>')
 
 
 PILL = {"Validated": "done", "Passed": "done", "Pass": "done", "Agrees": "done", "Tested": "wip", "Experimental": "wip", "Not judged": "todo",
@@ -735,7 +735,7 @@ def verification_table(a, facts):
                 '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
                 f'<th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
                 if rows else "<p>None yet: a gap we want to fill.</p>\n")
-    return (out + verdict_key(a["items"]) + next((f'\n<p>On what hardware these runs ran, how long they took and what they cost: <a href="{path}">Measured performance: {a["title"]}</a>.</p>'
+    return (out + verdict_key(a["items"]) + next((f'\n<p>A page of its own tells <a href="{path}">on what hardware these runs ran, how long they took and what they cost</a>.</p>'
                                     for x, _, path in measured_areas(load("measurements.json")) if x["id"] == a["id"]), ""))
 
 
@@ -1201,7 +1201,7 @@ def release_page(rec, prev, nxt):
                 if key in PIN_NOTE:
                     paper += f'<br><small>{PIN_NOTE[key]}</small>'
                 if key in PIN_WRONG:
-                    paper += f'<br><small><strong>{PIN_WRONG[key]}</strong> (<a href="../waves.html#{PIN_LINK[key]}">details</a>)</small>'
+                    paper += f'<br><small><strong><a href="../waves.html#{PIN_LINK[key]}">{PIN_WRONG[key]}</a></strong></small>'
                 ref, val, rel = q["reference"], q["value"], q["tolerance_kind"] == "relative"
                 num = lambda x: f"{x:.17g}" if x == int(x) else repr(x)
                 diff = "&mdash;" if ref is None or val is None else sci((val - ref) / abs(ref) if rel and ref else val - ref)
@@ -1256,7 +1256,7 @@ def release_page(rec, prev, nxt):
 	<div class="layout">
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#suites">The suites</a></li><li><a href="#integration">The release integration test</a></li>{'<li><a href="#runs">The runs and their times</a></li>' if timed else ""}<li><a href="#how">How each suite was run</a></li></ol></aside>
 		<div class="content prose">
-<p>Roemer {v} was released on {day(date)} (<a href="{entry}">what changed: its changelog entry</a>). {state} How a release is tested: <a href="../release-test.html#integration">Releases</a>.</p>
+<p>Roemer {v} was released on {day(date)} (<a href="{entry}">what changed: its changelog entry</a>). {state} Another page explains <a href="../release-test.html#integration">how a release is tested</a>.</p>
 
 <h2 id="suites">The suites</h2>
 <div class="table-responsive">
@@ -1266,7 +1266,7 @@ def release_page(rec, prev, nxt):
 {rows}</tbody>
 </table>
 </div>
-<p class="small">Numbers of tests. <a href="../../verification.html#regression">What a regression test shows, and what not</a>. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+<p class="small">Numbers of tests. The Verification page explains <a href="../../verification.html#regression">what a regression test shows, and what not</a>. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
 
 <h2 id="integration">The release integration test</h2>
 {integration}
