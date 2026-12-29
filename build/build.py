@@ -267,11 +267,13 @@ def devices():
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
            '<li><strong>Basic tests of an earlier version (AMD Instinct MI300X):</strong> last run on 12 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
            'so run the tests on your card first.</li>\n</ul>\n</div>']
-    body = ""
+    body, jumps = "", []
     for key, title in cats:
         rs = sorted((d for d in rows if d.get("category") == key), key=lambda d: d.get("z4c_ns", 1e9))  # the tested ones first, fastest first
         if rs:
-            body += f'<tr class="group"><td colspan="5">{title}</td></tr>\n'
+            n = sum(d["status"] == "tested" for d in rs)
+            body += f'<tr class="group" id="{key}"><td colspan="5">{title}{f" <small>{n} models tested</small>" if n else ""}</td></tr>\n'
+            jumps.append(f'<a href="#{key}">{title}</a>')
         for d in rs:
             more = [("Architecture", d["arch"]), ("Backend", d["backend"]), ("System", d["os"])]
             if d["status"] == "tested":
@@ -297,6 +299,7 @@ def devices():
                 status, version, speed, memory = f'<span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span>', *['<span class="wide">&mdash;</span>'] * 3
                 more.append(("Note", d["note"]))
             body += line(f'<strong>{d["vendor"]} {d["devices"]}</strong>', more, status, version, speed, memory)
+    out.append(f'<p class="jumps">{"".join(jumps)}</p>')
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
     out.append(f'<p class="small">{len(cards)} models tested: {len(current)} with a full suite, {len(survey)} with the basic tests of release 0.17.1 and {len(cards) - len(current) - len(survey)} with those of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
                '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster. The RTX 4090 and the cards labelled with 0.17.1 were measured on 29 December 2026 with that release, the others from 11 to 13 December with versions 0.2 to 0.6, so compare only cards measured with the same version. &ldquo;Before&rdquo; is the same card in the measurements of 11 to 13 December. '
