@@ -201,7 +201,7 @@
     "round"
    ],
    "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
-   "why": "Failed: seven of eight numbers are missed, most by far. The solver works with 16 digits and does not find these stars. Worse, it returns a star all the same and does not say that it is no solution. That is a fault of the program, and it is open."
+   "why": "Failed: seven of eight numbers are missed, most by far. The solver of 0.15 did not find these stars. Worse, it returned a star all the same and did not say that it was no solution. That fault of the program was repaired in 0.16. The check has not been judged again since."
   },
   "fields-14": {
    "problem": "Some boson stars are so compact that light can circle them, as it can around a black hole. A paper prints the frequency, mass and charge of three of them with four digits.",
@@ -243,7 +243,7 @@
    "why": "Passed: the force left over is below the limit and falls as it should. Whether the star stays at rest when it is evolved is not tested here."
   },
   "stars-27": {
-   "problem": "At the edge of the grid the magnetic field has to be continued outwards. The two older ways of doing this make a small false field there, even where no field should be. A new way, the option a_outer = \"gradient\", is meant to make none.",
+   "problem": "At the edge of the grid the magnetic field has to be continued outwards. The two older ways of doing this make a small false field there, even where no field should be. A new way, the option outer_boundary = \"gradient\" of [fluid.magnetic] (before 0.17: a_outer), is meant to make none.",
    "terms": [
     "round"
    ],
@@ -258,7 +258,7 @@
     "spacing"
    ],
    "criteria": "The loss less the work must shrink as the grid is refined, at an order of at least 1.5. Outside the star there may be less than a ten-thousandth of the magnetic energy. The code may not have to step in anywhere. The criteria were fixed before the runs.",
-   "why": "Failed: the loss shrinks at order 3.17, as it should, and the code did not step in. But on the coarser grid a field grows at the edge of the grid, to 1.5 % of the magnetic energy, 150 times what is allowed. The run gives no message. Most likely this is the known fault of the outer boundary, which the option a_outer = \"gradient\" does not have; runs with it are to show whether that is so."
+   "why": "Failed: the loss shrinks at order 3.17, as it should, and the code did not step in. But on the coarser grid a field grows at the edge of the grid, to 1.5 % of the magnetic energy, 150 times what is allowed. The run gives no message. The cause is shown: it is the known fault of the outer boundary. Two runs that differ only in the option outer_boundary = \"gradient\" keep the field outside below 2×10⁻¹⁶. The check was asked without that option, so it stays failed."
   },
   "cosmology-7": {
    "problem": "An even universe expands by an exact law. Here it grows ten thousandfold, and the code must follow it all the way.",
@@ -481,7 +481,7 @@
     "order",
     "spin"
    ],
-   "criteria": "Away from the holes’ centres, what is left of the constraints must fall at the method’s order, 4; the test asks for more than 3.6. The spin measured far away must be the one put in.",
+   "criteria": "Away from the holes’ centres, what is left of the constraints must fall at the method’s order, 4; the tests ask for more than 3.6 for one kind of data and more than 3.0 for the other. The spin measured far away must be the one put in, to 2×10⁻³.",
    "why": "Passed: the measured values are inside the limits. The spin comes out right to five digits."
   },
   "blackholes-2": {
@@ -491,7 +491,7 @@
     "order",
     "kerr"
    ],
-   "criteria": "The mass found from the surface must come closer to the exact one at order 4 as the search is made finer.",
+   "criteria": "The mass found from the surface must come closer to the exact one at the method’s order, 4, as the search is made finer; the test asks for more than 3.5, and for a mass right to 10⁻³.",
    "why": "Passed: the mass is right to 3×10⁻⁵, at an order of 3.96."
   },
   "blackholes-3": {
@@ -500,8 +500,8 @@
     "order",
     "spacing"
    ],
-   "criteria": "A pulse that crosses the edge is compared with the same pulse on a grid that is fine everywhere. The difference must shrink at an order above 2.5.",
-   "why": "Passed: the difference shrinks at order 4."
+   "criteria": "A pulse that crosses the edge is compared with the same pulse on a grid that is fine everywhere. The difference must shrink at an order above 3. A second test lets a feature move through a fine box and compares it with the exact solution, at an order above 2.5.",
+   "why": "Passed: the difference from the uniform grid shrinks at order 4.6, measured on 28 December 2026. That test is slow and is not repeated before a release; the second one is."
   },
   "blackholes-4": {
    "problem": "One black hole, alone and at rest, should do nothing at all. In a simulation it is a severe test, because the grid contains the hole’s centre and the coordinates flow around it.",
@@ -513,16 +513,16 @@
     "slicing"
    ],
    "criteria": "The error of the hole’s mass must fall at an order above 2.5 as the grid is refined. The method’s full order, 4, is not asked for.",
-   "why": "Passed: the error falls from 6.7×10⁻⁴ to 6×10⁻⁵ at an order of 3.5, up to t = 14 M. Later the mass drifts slowly, which this check does not judge."
+   "why": "Passed: the error falls from 6.7×10⁻⁴ to 6×10⁻⁵ at an order of 3.5, up to t = 14 M, measured on 11 December 2026. Later the mass drifts slowly, which this check does not judge. The test takes hours and is not repeated before a release."
   },
   "blackholes-7": {
-   "problem": "In a binary each hole carries its own nest of fine boxes. When the holes come close, the boxes meet and are merged into one. That must not leave a trace in the solution.",
+   "problem": "In a binary each hole carries its own nest of fine boxes. The simplest test of such a grid has no holes: a pulse runs through two fine boxes that stand side by side in a coarser one. The boxes must not leave a trace in the solution.",
    "terms": [
     "order",
     "spacing"
    ],
    "criteria": "The result is compared with a grid that is fine everywhere. The difference must shrink at an order above 3.",
-   "why": "Passed, at an order of 3.2."
+   "why": "Passed, at an order of 3.2, measured on 28 December 2026. The test is slow and is not repeated before a release. It does not show that boxes may move or merge."
   },
   "blackholes-10": {
    "problem": "Some starting data have no recipe and must be computed by solving equations for the constraints. The solvers are tried on cases with a known answer: a black hole in two kinds of coordinates, and a star.",
@@ -531,7 +531,7 @@
     "order",
     "kerr"
    ],
-   "criteria": "The solver’s answer must approach the exact one at order 4. For the star, less is reached, because the density has a kink at its surface.",
+   "criteria": "The solver’s answer must approach the exact one at the method’s order, 4; the tests ask for more than 3.6 and 3.5 for the two forms of the hole. For the star they ask for more than 1.8, because the density has a kink at its surface.",
    "why": "Passed: orders 4.2 to 4.6 for the hole. The star reaches 3.1, for the reason given. A second, spectral solver gains digits much faster and reaches 10⁻¹⁰."
   },
   "blackholes-13": {
@@ -558,8 +558,8 @@
    "terms": [
     "rel"
    ],
-   "criteria": "Data for two different box sizes must agree. The test exists because they once did not.",
-   "why": "Passed: the difference is 7×10⁻⁶. Before a repair in 0.6 it was 6×10⁻⁴."
+   "criteria": "Data for two different box sizes must agree to 2×10⁻⁴. The test exists because they once did not.",
+   "why": "Passed: with 0.17.0 there is no difference. Before a repair in 0.6 it was 6×10⁻⁴."
   },
   "blackholes-11": {
    "problem": "With adaptive refinement the program itself decides where the grid must be fine and rebuilds it as it goes. A run that is stopped in between and resumed must make the same decisions as one that never stopped.",
@@ -596,7 +596,7 @@
     "poly"
    ],
    "criteria": "The paper shows how much its own star changes on several grids. Our star may change by as much as the paper’s would at our spacing. That gives three limits: the largest change in the short time to t = 20, the largest change over 4.9 ms, and the average change late in the run, which shows a slow drift.",
-   "why": "Failed, twice. In the first runs the box was too small: disturbances from its wall reached the star, and all three limits were missed. In a box twice as wide the short-time limit is met, but over 4.9 ms the central density still sinks slowly, by 4.3 % where 3.0 % is allowed. Two causes have been shown: the condition at the outer wall lets the clocks drift, and the scheme for the fluid makes a little false heat that swells the star. With both corrected in a trial, 15 % of the density’s fall is left. The software itself is not repaired yet; that is planned for 0.16."
+   "why": "Failed, twice. In the first runs the box was too small: disturbances from its wall reached the star, and all three limits were missed. In a box twice as wide the short-time limit is met, but over 4.9 ms the central density still sinks slowly, by 4.3 % where 3.0 % is allowed. Two causes have been shown: the condition at the outer wall lets the clocks drift, and the scheme for the fluid makes a little false heat that swells the star. With both corrected in a trial, 15 % of the density’s fall is left. The software itself is not repaired yet."
   },
   "stars-6": {
    "problem": "This star is heavier than its own pressure can hold for long: it stands on a knife’s edge. A small push inward and it collapses to a black hole. Left alone, it swells, overshoots and swings around a lighter, stable shape, which is called migration. Both ends have been published by two groups.",
@@ -638,15 +638,15 @@
    "terms": [
     "order"
    ],
-   "criteria": "As the grid is refined, the frequency must approach the computed one at an order of 1 to 2. More is not expected, because the star’s surface is a sharp edge.",
-   "why": "Passed: within 1 % on the finest grids, with gravity held fixed and with gravity evolved. The published frequencies are shown as a cross-check only."
+   "criteria": "On the coarsest grid the frequency must be right to 25 %. As the grid is refined, the error must fall, to below 1 % on the finest. No order is asked for.",
+   "why": "Passed: within 1 % on the finest grids, with gravity held fixed and with gravity evolved. With gravity fixed the error falls at orders 2.24 and 2.20, measured on 19 December 2026. Only the coarsest grid is computed again before a release; the finer ones take hours."
   },
   "stars-5": {
    "problem": "Light and radio waves in empty space, the simplest exact solutions of Maxwell’s equations, are sent across the grid, with and without gravity evolved beside them.",
    "terms": [
     "order"
    ],
-   "criteria": "The error must fall at the method’s order, 4; the tests ask for more than 3.",
+   "criteria": "The error must fall at the method’s order, 4; the tests ask for more than 3.7 on flat space and more than 3.5 with gravity evolved.",
    "why": "Passed, at order 4."
   },
   "stars-11": {
@@ -854,7 +854,7 @@
     "horizon"
    ],
    "criteria": "At the paper’s coarsest grid, M/22.9, the energy must lie between 5.990 and 6.569×10⁻⁴ M, and a horizon must form. The range was read from the paper’s figure before any run. For a first step at half that resolution, only two things are asked: the boson number stays within 1 % until the merger, and a horizon forms.",
-   "why": "In progress: the run on the paper’s grid has not been made, because it needs about 150 GB of memory on a graphics card. The step on the coarser grid meets both of its own criteria. Its energy, 5.97×10⁻⁴ M, lies below the published value, but one coarse run cannot decide."
+   "why": "Not tested: the run on the paper’s grid has not been made, because it needs about 150 GB of memory on a graphics card. The step on the coarser grid meets both of its own criteria. Its energy, 5.97×10⁻⁴ M, lies below the published value, but one coarse run cannot decide."
   },
   "fields-3": {
    "problem": "A fast spinning black hole can lose its spin to a field around it. If the field’s particles have just the right tiny mass, a cloud of the field grows like a laser, feeding on the rotation; this is superradiance. Astronomers use it to search for unknown light particles. The paper gives the rate of growth to many digits.",
@@ -1071,7 +1071,7 @@
     "constraints",
     "kerr"
    ],
-   "criteria": "Everything must converge at order 4.",
+   "criteria": "Everything must converge at the method’s order, 4; the tests ask for more than 3.5, and for more than 3.7 in the code for weak waves.",
    "why": "Passed. The error monitors also raise the alarm when a violation is put in on purpose."
   },
   "waves-3": {
@@ -1082,7 +1082,7 @@
     "inf",
     "order"
    ],
-   "criteria": "For the weakest waves the strain must be right to 10⁻³ and the news to 10⁻⁴, at an order above 3.5; through the main code, to 5 %.",
+   "criteria": "For the weakest waves the strain must be right to 10⁻³ and the news to 10⁻⁴, at an order above 3.5. Through the main code the strain must be right to 5 %; there a slow test asks for orders above 3.3 for the strain and 3.0 for Ψ₄.",
    "why": "Passed. A wave ten times stronger has a hundred times the error, as it must when only the weak wave is exact."
   },
   "waves-7": {
@@ -1194,7 +1194,7 @@
     "identical"
    ],
    "criteria": "The output must be the same to the last bit as that of a run made to the later time at once.",
-   "why": "Passed for black holes and stars. Two kinds of simulation do not offer it yet: generalized harmonic and scalar–Gauss–Bonnet."
+   "why": "Passed for black holes and stars. Since 0.17 the generalized harmonic and scalar–Gauss–Bonnet simulations offer it too."
   },
   "checkpoints-6": {
    "problem": "A long run writes checkpoints, files from which it can go on after a power cut or on another machine. Files can be damaged. A damaged one must never be used without notice, because the run would go on and give wrong results.",
@@ -1275,7 +1275,7 @@
     "coupling"
    ],
    "criteria": "In all three runs the average must be within 0.3 % of the exact value after 100M. Without spin the growth on the way must agree as well, at three times.",
-   "why": "Failed: on the coarser grid the field is 1.58 % too low with spin and 0.35 % without. On the finer grid it is within the limit. So the error depends on the spacing. How fast it shrinks cannot be read from two grids, one below and one above the exact value."
+   "why": "Failed: on the coarser grid the field is 1.58 % too low with spin and 0.35 % without. On the finer grid it is within the limit. Without spin only the coarser grid was run. The cause is not shown. How fast the error shrinks cannot be read from two grids, one below and one above the exact value."
   },
   "waves-18": {
    "problem": "A few solutions of Einstein’s equations with strong gravitational waves are known exactly. One describes a deformed black hole that sheds its bumps as waves and becomes round. We hand its data to the part of the program that carries waves out to infinity, and compare what arrives with the exact answer.",
