@@ -67,7 +67,7 @@ Written for an AI that will work with the Author on the website. The review is f
 
 A sensible order, by what a visitor suffers from most:
 
-| | Findings | Work |
+| | Findings | Work by hand |
 |---|---|---|
 | 1. Instructions that fail | [WD-1](10_docs.md#wd-1), [WD-11](10_docs.md#wd-11), [WD-12](10_docs.md#wd-12), [WD-10](10_docs.md#wd-10) (text), [WD-24](10_docs.md#wd-24), [WS-2](30_scalability_performance.md#ws-2), [WV-25](20_verification.md#wv-25), [WV-1](20_verification.md#wv-1) | half a day |
 | 2. Verdicts that contradict the data | [WV-20](20_verification.md#wv-20), [WP-2](40_other_pages.md#wp-2), [WV-21](20_verification.md#wv-21), [WV-22](20_verification.md#wv-22), [WV-23](20_verification.md#wv-23), [WV-2](20_verification.md#wv-2), [WP-3](40_other_pages.md#wp-3), [WV-7](20_verification.md#wv-7), [WV-14](20_verification.md#wv-14), [WV-24](20_verification.md#wv-24), [WV-32](20_verification.md#wv-32), [WP-4](40_other_pages.md#wp-4), [WP-7](40_other_pages.md#wp-7), [WD-20](10_docs.md#wd-20), [WD-21](10_docs.md#wd-21), [WD-22](10_docs.md#wd-22) | half a day |
@@ -111,6 +111,8 @@ says, what the released code or the stored record says, and the evidence:
 
 Severity: **High**: a visitor gets a wrong result, a command that fails, or a claim that the record does not carry.
 **Medium**: misleading, out of date, or two places that disagree. **Low**: wording, polish, small slips.
+
+Effort is a rough guess for a person who does it by hand, without the time for asking: S is up to two hours, M half a day to two days. It is there to compare the items, not to plan with.
 
 IDs: `WD` guide, `WV` verification, `WS` scalability and performance, `WP` other pages, `WT` the site as software, `WR` how the site is made. Earlier
 reviews used `W-`, `WEB-`, `VER-` and `DOC-`; those IDs are quoted, never reused. Decisions of the Author are quoted by their number (D83, D153 …) from the register in the code repository,
