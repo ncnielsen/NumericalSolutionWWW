@@ -36,8 +36,18 @@ if [ -n "$FILL" ]; then
   [ "${1:-}" = "--dry-run" ] || { echo "nothing uploaded"; exit 1; }
 fi
 [ "${1:-}" = "--dry-run" ] && { echo "dry run: nothing uploaded"; exit 0; }
-aws s3 sync . s3://numericalsolution.com --region eu-north-1 --only-show-errors \
-  --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
-  --include "docs/*" --include "studies/*" --include "research/*" --include "verification/*" --include "scalability/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
-aws s3 sync docs s3://numericalsolution.com/docs --region eu-north-1 --only-show-errors --delete
+# What is online but no longer here is removed. More than 20 files at once is more likely a mistake: then nothing is
+# uploaded until the list has been read (REMOVE=1 ./deploy.sh). error.html is what a wrong address shows.
+upload() {
+  aws s3 sync . s3://numericalsolution.com --region eu-north-1 --delete "$@" \
+    --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
+    --include "docs/*" --include "studies/*" --include "research/*" --include "verification/*" --include "scalability/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
+}
+[ -f error.html ] || { echo "error.html is missing"; exit 1; }
+GONE=$(upload --dryrun | sed -n 's/^(dryrun) delete: //p')
+if [ -n "$GONE" ]; then
+  echo "$GONE"; echo "$(echo "$GONE" | wc -l) files online are no longer here"
+  [ "$(echo "$GONE" | wc -l)" -le 20 ] || [ -n "${REMOVE:-}" ] || { echo "nothing uploaded"; exit 1; }
+fi
+upload --only-show-errors
 aws cloudfront create-invalidation --distribution-id E25TF7XESKX9OZ --paths "/*" --query 'Invalidation.Status' --output text

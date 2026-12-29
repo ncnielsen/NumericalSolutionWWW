@@ -3,7 +3,7 @@
 import os, datetime, subprocess
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://numericalsolution.com/"
-SKIP = {"404.html", "print.html", "toc.html"}
+SKIP = {"error.html", "404.html", "print.html", "toc.html"}
 pages = []
 for root, dirs, files in os.walk(SITE):
     rel = os.path.relpath(root, SITE)
