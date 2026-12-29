@@ -297,7 +297,10 @@ def devices():
                 speed, memory = f'{d["z4c_ns"]:.1f}<span class="u">&nbsp;ns</span>' + (f'<br><small>0.17:&nbsp;{x["z4c_ns_017"]:.1f}</small>' if "z4c_ns_017" in x else f'<br><small>before:&nbsp;{x["december"]["z4c_ns"]:.1f}</small>' if "december" in x else ""), x.get("memory", "not recorded")
             else:
                 status, version, speed, memory = f'<span class="pill {pill[d["status"]][0]}">{pill[d["status"]][1]}</span>', *['<span class="wide">&mdash;</span>'] * 3
-                more.append(("Note", d["note"]))
+                if d["status"] == "no":
+                    version = d["note"]  # the reason stands in the open table (the Author, 29 December 2026)
+                else:
+                    more.append(("Note", d["note"]))
             body += line(f'<strong>{d["vendor"]} {d["devices"]}</strong>', more, status, version, speed, memory)
     out.append(f'<p class="jumps">{"".join(jumps)}</p>')
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
