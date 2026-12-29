@@ -34,6 +34,11 @@ area and kind). The build stops when the data say otherwise: correct the sentenc
 `build/old_sentences.py` stops the build at a plan for a version that is already out. A dry run also lists the
 sentences with "not yet", "is planned" and the like: read them once at each release.
 
+## Links
+
+A link sits on the words of the sentence that name the thing. `build/bare_links.py` stops the build at a link that stands alone
+("The run fails. The check.", "Details: the guide."); a dry run also lists links in brackets whose word says nothing ("(details)", "(why)").
+
 ## A new research project
 
 Each research project lives in `research/<name>/` with its own pages (at least an overview, Results and Log) and a card in

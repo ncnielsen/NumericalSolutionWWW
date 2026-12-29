@@ -70,7 +70,7 @@
 <li><strong>More cards change the time, not the result:</strong> every value was the same on one to four cards.</li>
 </ul>
 
-<p><strong>All times on this page are of versions 0.13 to 0.15.</strong> Release 0.17 computes a spacetime without matter faster (<a href="gpus.html#faster">by how much</a>); these grids were not measured with it.</p>
+<p><strong>All times on this page are of versions 0.13 to 0.15.</strong> Release 0.17 <a href="gpus.html#faster">computes a spacetime without matter faster</a>; these grids were not measured with it.</p>
 
 <h2 id="problem">The problem</h2>
 <p><i>M</i> is the total mass; it measures length and time. The finest spacing is 1/256&nbsp;M = 0.0039&nbsp;M. A refined grid has it only in its smallest boxes, so the same spacing can mean very different runs. We use four grids:</p>
@@ -327,7 +327,7 @@ python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
 <li><strong>Evolution only.</strong> Initial data, output, horizon searches and checkpoints are left out. A real run takes longer.</li>
 <li><strong>Small grids do not scale.</strong> The boxes of A are small, so a second card helps little over a network. On two computers a box of 97&sup3; points was slower than on one card. B and C are the grids for several cards: with all levels merged, B ran <!-- gen:fact:quoted_four_cards -->3.99<!-- /gen:fact:quoted_four_cards --> times as fast on four cards as on one, and C 3.95 times. D ran 1.96 times as fast on four as on two.</li>
 </ul>
-<p>How the cards share a grid: <a href="multi-gpu.html">domain decomposition</a>.</p>
+<p>The cards share a grid by <a href="multi-gpu.html">domain decomposition</a>.</p>
 </div>
 	</div>
 </div>

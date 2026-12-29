@@ -237,7 +237,7 @@ class Site:
         if listed := CRITERIA.get(c["id"]):      # written one by one in the data; else read out of the row's text
             assert all(m["verdict"] in ("met", "missed", "open") for m in listed["list"]), c["id"]
             b += "".join(f'<li class="{m["verdict"]}">{self.fix(m["criterion"])}<span class="got">Roemer: {self.fix(m["ours"])}</span></li>' for m in listed["list"]) + "</ul>"
-            b += f'<p class="small">{self.fix(listed.get("note", ""))} <a href="{listed["source"]}">The criteria as they were committed</a></p>'
+            b += f'<p class="small">{self.fix(listed.get("note", ""))} The repository has <a href="{listed["source"]}">the criteria as they were committed</a>.</p>'
         else:
             b += "".join(f'<li class="{s or "plain"}">{self.fix(m)}</li>' for m, s in split_marks(c["marks"])) + "</ul>"
         why = {"pass": "Why it passed", "fail": "Why it failed", "progress": "Why it is still in progress", "untested": "Why it is not tested"}[c["verdict"][0]]
