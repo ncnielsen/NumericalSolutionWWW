@@ -257,7 +257,7 @@ def devices():
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
     out = ['<div class="callout">\n<p><strong>What the labels mean.</strong> Every card listed as tested ran every GPU test that existed at the time, and every result was '
            'computationally equivalent to the processor&rsquo;s. The software has grown since:</p>\n<ul>\n'
-           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} regression tests (a regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct)" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
+           + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} <a href=\"verification.html#regression\">regression tests</a>" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
                      + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
            + '<li><strong>Basic tests passed, expected to work (the other NVIDIA cards):</strong> the 13 to 20 tests that existed on 12 and 13 December 2026. They cover the equations on one grid; '
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
@@ -1266,7 +1266,7 @@ def release_page(rec, prev, nxt):
 {rows}</tbody>
 </table>
 </div>
-<p class="small">Numbers of tests. A regression test repeats a saved run and must give exactly the same numbers; it shows that nothing has changed, not that the result is correct. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+<p class="small">Numbers of tests. <a href="../../verification.html#regression">What a regression test shows, and what not</a>. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
 
 <h2 id="integration">The release integration test</h2>
 {integration}
@@ -1475,8 +1475,6 @@ def render(name, prefix, facts):
     raise KeyError(name)
 
 
-def build(check=False):
-    facts = load("facts.json")
 def verdict_errors(p, s):
     """What is wrong with the marks of page p. A typed sentence that states the verdict of a check names it: data-check="stars-2:fail stars-29:pass"
     on its element (or a <span>), the verdict as in data/verification.json with hyphens for spaces; "fluid/exact:pass" speaks of every
@@ -1500,6 +1498,8 @@ def verdict_errors(p, s):
     return out
 
 
+def build(check=False):
+    facts = load("facts.json")
     facts["gpu_models_tested"] = gpu_models_tested()
     facts["version_short"] = facts["version"].rsplit(".", 1)[0]
     words = "zero one two three four five six seven eight nine ten eleven twelve".split()
@@ -1571,6 +1571,7 @@ def verdict_errors(p, s):
             inline = m.group(1).startswith(("fact:", "cap:", "area_counts:"))
             return f"<!-- gen:{m.group(1)} -->" + (body if inline else "\n" + body + "\n") + f"<!-- /gen:{m.group(1)} -->"
         s = re.sub(r"<!-- gen:([\w: -]+) -->.*?<!-- /gen:\1 -->", gen, s, flags=re.S)
+        wrong += verdict_errors(p, s)
         if s != old:
             stale.append(p)
             if not check:
@@ -1582,8 +1583,10 @@ def verdict_errors(p, s):
         runs = measurement_runs(d)
         n = [on(p) for p in sorted({*measurements_pages(), *(f"verification/releases/{run_release(r)}.html" for r in runs if r["problem"] == "release")})]
         assert sum(n) == len(runs), f"{len(runs)} runs in the data, {sum(n)} on the pages: {n}"
+    if wrong:
+        print("\n".join(wrong) + "\nsentences that contradict the data: correct each and its data-check")
+        return 1
     if check and stale:
-        wrong += verdict_errors(p, s)
         print("out of date:", ", ".join(stale))
         return 1
     print(("checked " if check else "built ") + f"{len(pages())} pages" + (f", rewrote {len(stale)}" if not check else ""))
@@ -1592,6 +1595,3 @@ def verdict_errors(p, s):
 
 if __name__ == "__main__":
     sys.exit(build("--check" in sys.argv))
-    if wrong:
-        print("\n".join(wrong) + "\nsentences that contradict the data: correct each and its data-check")
-        return 1
