@@ -17,6 +17,7 @@ fi
 python3 -I build/facts.py ${TESTS:+--tests}
 python3 -I build/build.py
 python3 -I build/check_pages.py
+python3 -I build/old_sentences.py ${1:+--list}      # stops at plans for a version that is out; a dry run also lists sentences to read again
 python3 -I build/sitemap.py
 cp 404.html error.html      # visitors get 404.html (CloudFront); the storage itself answers with error.html
 # The guide describes the latest release: it is built from a worktree of the code repository's branch

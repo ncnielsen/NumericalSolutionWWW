@@ -340,11 +340,6 @@ def main():
         lines = "".join(re.findall(r'(?s)<h2 id="papers">.*?(?=<h2)', (LIVE / f"verification/{PAGES[a['id']]}.html").read_text()))
         for paper in {u for it in a["items"] for u in re.findall(r'href="(https://arxiv[^"]+)"', it.get("paper", ""))}:
             assert paper in lines, f"{PAGES[a['id']]}.html: {paper} decides a check and is not among the papers used"
-    released = tuple(int(x) for x in RELEASE[1:].split(".")[:2])
-    for name in ("data/verification.json", "data/check_explanations.json", "data/check_depth.json", "verification/open-problems.html", "verification/neutron-stars.html"):
-        for m in re.finditer(r"(?:planned for|to be computed again with) (\d+)\.(\d+)", (LIVE / name).read_text()):
-            if (int(m[1]), int(m[2])) <= released:
-                print(f"notice: {name} says \"{m[0]}\", a version that is out")
     s = Site(False)
     s.build()
     del s.pages["overview"]      # verification.html is made by build.py
