@@ -1309,7 +1309,8 @@ def record_facts():
         return {}
     suites = [(v, s) for v, rec in records.items() for s in rec["suites"]]      # newest first
     out = {}
-    v, test = next((v, s) for v, s in suites if s.get("quantities"))
+    # (a small release repeats only some of the simulations: the newest test that has them all)
+    v, test = next((v, s) for v, s in suites if {"r1", "star", "headon", "sgb", "sigw"} <= {q["case"] for q in s.get("quantities", [])})
     out["record_version"] = v
     pins = [q for q in test["quantities"] if not q.get("paper") and q["reference"] is not None and q["value"] is not None]
     size = lambda q: abs(q["value"] - q["reference"]) / (abs(q["reference"]) if q["tolerance_kind"] == "relative" and q["reference"] else 1)
