@@ -67,7 +67,7 @@
 <li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s. On another card run the tests first (below).</li>
 <li><strong>Memory:</strong> 0.7 to 0.85 kB of GPU memory per grid point for a spacetime without matter (about half with the low-storage integrator), more with matter; for a larger grid there is <a href="scalability/gpus.html#memory">RAM expansion</a>: the computer&rsquo;s main memory holds the grid, and parts of it move to the card in turn. <code>roemer check</code> estimates what a run file needs.</li>
 </ul>
-<p>Which cards are tested: <a href="scalability/gpus.html">supported GPUs</a>.</p>
+<p>See <a href="scalability/gpus.html">which cards are tested</a>.</p>
 
 <h2 id="install">Install</h2>
 <pre><code>cargo install roemer</code></pre>
@@ -102,14 +102,14 @@ every = 1.0</code></pre>
 <p>Then</p>
 <pre><code>roemer check first.toml
 roemer run --out results first.toml</code></pre>
-<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add a table <code>[device]</code> with <code>kind = "gpu"</code> to run on the graphics card, with computationally equivalent results (identical to the last bit). The guide walks through this run and its output: <a href="docs/first-run.html">Your first run</a>.</p>
+<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add a table <code>[device]</code> with <code>kind = "gpu"</code> to run on the graphics card, with computationally equivalent results (identical to the last bit). The guide <a href="docs/first-run.html">walks through this run and its output</a>.</p>
 
 <h2 id="library">As a library</h2>
 <pre><code>[dependencies]
 roemer-core = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"
 roemer-gpu = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->"     # optional: CUDA and HIP</code></pre>
 <p>The API is documented on <a href="https://docs.rs/roemer-core">docs.rs</a>; the guide&rsquo;s <a href="docs/library.html">library</a> and <a href="docs/matter.html">your own matter</a> chapters show how to set up an evolution in code and plug in a matter model. In Rust code the crates are called <code>roemer_core</code> and <code>roemer_gpu</code>.</p>
-<p>The core crate is also published under the software&rsquo;s name: <code>roemer = { version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->", default-features = false }</code> gives the same library in the same version. Without that setting it brings the program and the GPU crate too. Cargo can rename it in your own code: <code>roemer = { package = "roemer-core", version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->" }</code>. Details: <a href="docs/installation.html">Installation</a>.</p>
+<p>The core crate is also published under the software&rsquo;s name: <code>roemer = { version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->", default-features = false }</code> gives the same library in the same version. Without that setting it brings the program and the GPU crate too. Cargo can rename it in your own code: <code>roemer = { package = "roemer-core", version = "<!-- gen:fact:version_short -->0.17<!-- /gen:fact:version_short -->" }</code>. The guide has more on <a href="docs/installation.html">installation</a>.</p>
 
 <h2 id="python">From Python</h2>
 <pre><code>pip install roemer</code></pre>
