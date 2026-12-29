@@ -34,6 +34,17 @@ area and kind). The build stops when the data say otherwise: correct the sentenc
 `build/old_sentences.py` stops the build at a plan for a version that is already out. A dry run also lists the
 sentences with "not yet", "is planned" and the like: read them once at each release.
 
+## How the texts are written
+
+Read this before writing for the site, also for `data/news.json` and for sentences made by `build/build.py`.
+
+- **Whole sentences.** No fragment after the full stop or after a colon ("The check.", "Details: X."), and no empty word in brackets
+  ("(details)", "(why)"). Where no words of the sentence fit the link, write a short new sentence: "The changelog lists everything that changed."
+- **Failures with their context.** Beside a count of failed checks stands what "failed" means. Explain; do not excuse.
+- **Claims with a number.** A claim such as "hardware anyone can buy" has one measured example near it: the run, the time, the card.
+- **Code examples.** A comment has a line of its own, short enough not to wrap on a phone or in print.
+- **Brackets** begin with a small letter, the same way in every card.
+
 ## Links
 
 A link sits on the words of the sentence that name the thing. `build/bare_links.py` stops the build at a link that stands alone
