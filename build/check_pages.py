@@ -42,8 +42,10 @@ def formula(x):
     return re.sub(r"(?<=ω)_([IR])", r"<sub>\1</sub>", x)
 
 
-EXPLAIN = json.loads((LIVE / "data/check_explanations.json").read_text())
-DEPTH = {k: v for k, v in json.loads((LIVE / "data/check_depth.json").read_text()).items() if not k.startswith("_")}
+QUOTED = json.loads((LIVE / "data/facts.json").read_text())["quoted"]
+filled = lambda name: re.sub(r"\{\{quoted_(\w+)\}\}", lambda m: QUOTED[m[1]]["value"], (LIVE / "data" / name).read_text())      # numbers quoted in several places
+EXPLAIN = json.loads(filled("check_explanations.json"))
+DEPTH = {k: v for k, v in json.loads(filled("check_depth.json")).items() if not k.startswith("_")}
 SOURCES = "https://github.com/ncnielsen/roemer/blob/d9e78ffe5f94bc12fdb16527984020ea74549e73/"      # release 0.17.0; check_links.py tests that every linked file is there
 DATA = json.loads((LIVE / "data/verification.json").read_text())
 AREAS = {text(r["piece"]): (r["key"], r["page"].split("#")[0]) for r in DATA["physics"]}      # area: (key in addresses, details page)

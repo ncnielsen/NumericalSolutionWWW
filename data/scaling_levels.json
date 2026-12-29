@@ -28,7 +28,7 @@
    },
    "first": "NVIDIA",
    "definition": "One run on one graphics card (GPU), from NVIDIA or AMD. The results are computationally equivalent to CPU compute: identical to the last bit.",
-   "when": "Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 38 million points on a card with 24&nbsp;GB.",
+   "when": "Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about {{quoted_card_24gb}} million points on a card with 24&nbsp;GB ({{quoted_card_24gb_when}}).",
    "pill": "done",
    "status": "Works today",
    "status_text": "On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.",
@@ -43,11 +43,11 @@
     "out_of_core"
    ],
    "definition": "One run on one graphics card, with a grid larger than the card&rsquo;s own memory. The computer&rsquo;s main memory (RAM) holds the whole grid, and parts of it move to the card in turn.",
-   "when": "A grid too large for the card, on a computer with enough RAM: 128&nbsp;GB hold about 150 million points.",
+   "when": "A grid too large for the card, on a computer with enough RAM: 128&nbsp;GB hold about {{quoted_ram_128gb}} million points.",
    "pill": "done",
    "status": "Works today, for some computations",
    "status_text": "For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.",
-   "figure": "A time step takes about 2.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; December 2026, release 0.1, not measured since).",
+   "figure": "A time step takes about {{quoted_ram_slowdown}} times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; {{quoted_ram_slowdown_when}}, not measured since).",
    "link": "scalability/gpus.html#memory",
    "link_text": "How the RAM expansion works"
   },
@@ -82,7 +82,7 @@
    "pill": "done",
    "status": "Works today, for some computations",
    "status_text": "For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.",
-   "figure": "Four A100 cards run a pair of black holes 3.99 times as fast as one (25 December 2026). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).",
+   "figure": "Four A100 cards run a pair of black holes {{quoted_four_cards}} times as fast as one ({{quoted_four_cards_when}}). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).",
    "link": "scalability/multi-gpu.html",
    "link_text": "Domain decomposition"
   }

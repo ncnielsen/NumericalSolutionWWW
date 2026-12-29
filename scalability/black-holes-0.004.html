@@ -279,7 +279,7 @@
 <ol>
 <li><strong>Short pieces.</strong> A run is a series of phases: no level merged, one merged, and so on. Each phase is set up directly, with two holes at rest, and takes two or three steps of the coarsest level. The first is not counted. One such step contains all steps of the finer levels.</li>
 <li><strong>Added up.</strong> The seconds per&nbsp;M of each phase times its length give the whole run. The lengths come from a full run at 1/32&nbsp;M, whose last boxes merge at 158&nbsp;M. For the finer levels, which that run does not have, the times of merging are assumed.</li>
-<li><strong>Tested first.</strong> The pieces had to predict a run of known time within 10&nbsp;%, a limit set before the test. On the RTX 4090 they gave 2785&nbsp;s for a run of 3043&nbsp;s, 8.5&nbsp;% less. On the A100 cards we ran the first 60&nbsp;M of a smaller pair: 5.5&nbsp;% less on one card and 1.1&nbsp;% less on two. On our own cards: 1.7&nbsp;% less on the RTX 4090 and 0.5&nbsp;% more on both computers. <strong>On four A100 cards they gave 24&nbsp;% less, so that test failed.</strong> We therefore give no whole run for four cards, only the time per&nbsp;M.</li>
+<li><strong>Tested first.</strong> The pieces had to predict a run of known time within 10&nbsp;%, a limit set before the test. On the RTX 4090 they gave <!-- gen:fact:quoted_known_run_pieces -->2785<!-- /gen:fact:quoted_known_run_pieces -->&nbsp;s for a run of <!-- gen:fact:quoted_known_run -->3043<!-- /gen:fact:quoted_known_run -->&nbsp;s, 8.5&nbsp;% less. On the A100 cards we ran the first 60&nbsp;M of a smaller pair: 5.5&nbsp;% less on one card and 1.1&nbsp;% less on two. On our own cards: 1.7&nbsp;% less on the RTX 4090 and 0.5&nbsp;% more on both computers. <strong>On four A100 cards they gave 24&nbsp;% less, so that test failed.</strong> We therefore give no whole run for four cards, only the time per&nbsp;M.</li>
 </ol>
 
 <h2 id="repeat">Repeat it</h2>
@@ -325,7 +325,7 @@ python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
 <ul>
 <li><strong>No run at this spacing has gone to the end.</strong> The pieces measure speed. They say nothing about accuracy or stability.</li>
 <li><strong>Evolution only.</strong> Initial data, output, horizon searches and checkpoints are left out. A real run takes longer.</li>
-<li><strong>Small grids do not scale.</strong> The boxes of A are small, so a second card helps little over a network. On two computers a box of 97&sup3; points was slower than on one card. B and C are the grids for several cards: with all levels merged, B ran 3.99 times as fast on four cards as on one, and C 3.95 times. D ran 1.96 times as fast on four as on two.</li>
+<li><strong>Small grids do not scale.</strong> The boxes of A are small, so a second card helps little over a network. On two computers a box of 97&sup3; points was slower than on one card. B and C are the grids for several cards: with all levels merged, B ran <!-- gen:fact:quoted_four_cards -->3.99<!-- /gen:fact:quoted_four_cards --> times as fast on four cards as on one, and C 3.95 times. D ran 1.96 times as fast on four as on two.</li>
 </ul>
 <p>How the cards share a grid: <a href="multi-gpu.html">domain decomposition</a>.</p>
 </div>

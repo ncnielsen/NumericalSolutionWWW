@@ -8,6 +8,8 @@ Single sources:
   data/facts.json      version and test counts (written by build/facts.py from the code repository), and the headline
                        results quoted on several pages (binary_*: kept by hand; facts.py leaves them alone);
                        used as {{key}} in data entries and <!-- gen:fact:key --> in pages
+  data-check="ID:verdict"  on a typed sentence that states the verdict of a check: the build stops when data/verification.json says otherwise
+                       "quoted": speeds and memory quoted in more than one place, once each with version, date and hardware ({{quoted_NAME}}, {{quoted_NAME_when}})
   data/verification.json   the Verification page's sections by area and the Overview's table by physics area
                            (each row: "kind" for the counts on Home, About and Verification; with a paper also "judged", see KIND and JUDGED)
   data/capabilities.json   what the software does: Features tab (table), Comparison (short), Home (cards)
@@ -1518,6 +1520,16 @@ def verdict_errors(p, s):
     passed = [it for it in verification_items() if it["kind"] == "paper" and BUCKET[it["verdict"]] == "pass"]
     facts["papers_passed"], facts["papers_passed_with_test"] = len(passed), sum("tests" in it for it in passed)
     facts |= record_facts()
+    for k, q in facts["quoted"].items():      # speeds and memory quoted in several places, each stored once with its version
+        if not k.startswith("_"):
+            facts |= {f"quoted_{k}": q["value"], f"quoted_{k}_when": f'{q["date"]}, {q["version"]}'}
+    bh = load("black_holes_0004.json")
+    timed = {(r["layout"], r["cards"].split(" A100")[0]): r for r in bh["setups"] if r["step_s"] and r.get("way") == "in blocks"}
+    one, four = timed["B", "1 &times;"], timed["B", "4 &times;"]
+    facts["quoted_four_cards"] = f'{one["step_s"][-1] / four["step_s"][-1]:.2f}'
+    facts["quoted_four_cards_when"] = f'{four["date"].replace(" Dec ", " December ")}, version {four["version"]}'
+    hours = lambda name: sum(p["lasts_M"] * t for p, t in zip(bh["layouts"][name]["phases"], timed[name, "RTX 4090 + RX 9070 XT"]["step_s"]) if p["lasts_M"]) / bh["layouts"][name]["coarse_step_M"] / 3600
+    facts |= {"quoted_own_small_hours": f'{hours("A"):.1f}', "quoted_own_large_hours": f'{hours("B"):.2f}'}
     if not os.path.exists(MATRIX):
         print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
     header, footer = partial("header.html"), partial("footer.html")

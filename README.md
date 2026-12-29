@@ -13,6 +13,8 @@ inside those markers):
 |---|---|
 | `<head>` links, navigation, footer | `partials/head.html`, `header.html`, `footer.html` |
 | Version, test counts, releases and commit counts | `data/facts.json`, written by `build/facts.py` from the code repository |
+| Speeds and memory quoted in more than one place, with version, date and hardware | `data/facts.json`, "quoted": `quoted_NAME`, `quoted_NAME_when` (kept by hand) |
+| How we test and judge | `verification.html`; other pages link to `#how`, `#passed`, `#regression` |
 | What the software does (Features table, Comparison, Home cards) | `data/capabilities.json` |
 | Milestones of the versions (the column "Milestones" on the Roadmap) | `data/roadmap.json` |
 | News and history (Home, Roadmap) | `data/news.json` |
