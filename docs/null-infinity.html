@@ -73,7 +73,7 @@ interpolates across.</p>
 attribute <code>&lt;series&gt;_rings</code> of the output says how many there were.</p>
 <p>Choose a radius that is outside the strong field and well inside the outer boundary, with a few cells of margin
 on the level that holds it. Larger is not always better: the level holding a large sphere is coarse. For the R1
-binary (outer boundary at 80 M), record two radii (two observers), 30 and 50 M on levels 0–1, to check that the result does not depend on the choice, and take the waveform from the outer one.
+binary (outer boundary at 80 M), record two radii (two observers, each with a <code>name</code>), 30 and 50 M on levels 0–1, to check that the result does not depend on the choice, and take the waveform from the outer one.
 <strong>r = 30 is too near for a strain good to 10⁻³:</strong> there finer settings of <code>roemer cce</code> change the strain by 2 % of its largest value, at r = 50 by 0.14 % (R1 at M/32, l = 2 to 4; <a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/README.md">the numbers</a>).</p>
 <h2 id="running-the-extraction"><a class="header" href="#running-the-extraction">Running the extraction</a></h2>
 <pre><code>roemer cce RUN.h5 [--series NAME] [--radius R] [--l-max 24] [--radial 12] [--dt 0.2]
@@ -86,7 +86,7 @@ roemer cce memory CCE.h5 [--mass M] [--out FILE.h5]
 <tr><th>Option</th><th>Meaning</th></tr>
 </thead>
 <tbody>
-<tr><td><code>--series</code></td><td>The observer’s series: <code>cce_worldtube</code>, or <code>cce_worldtube_N</code> when the run has several observers (N = the observer’s place in the run file). Without it the file’s single worldtube series is taken; of several, the one recorded at <code>--radius</code>; otherwise the command lists them with their radii</td></tr>
+<tr><td><code>--series</code></td><td>The observer’s series: its <code>name</code>, or <code>cce_worldtube</code> for an observer without one. A worldtube with a <code>name</code> of your own has to be given here, for <code>roemer cce</code> finds by itself only series called <code>cce_worldtube</code> or <code>cce_worldtube_N</code> (N a number): a single one is taken; of several, the one recorded at <code>--radius</code>; otherwise the command lists them with their radii</td></tr>
 <tr><td><code>--radius</code></td><td>The worldtube radius; read from the file’s attribute <code>&lt;series&gt;.radius</code> when not given (and, without <code>--series</code>, it picks the series recorded at that radius)</td></tr>
 <tr><td><code>--l-max</code></td><td>Angular resolution of the characteristic evolution (spin-weighted harmonics up to l_max; default 24). Keep it above the record’s l_max: a record of l_max 16 evolved at l_max 16 drifts in the even-l, m = 0 strain (see “Resolution” below)</td></tr>
 <tr><td><code>--radial</code></td><td>Gauss–Lobatto points from the worldtube to null infinity</td></tr>
@@ -94,7 +94,7 @@ roemer cce memory CCE.h5 [--mass M] [--out FILE.h5]
 <tr><td><code>--t-start</code>, <code>--t-end</code></td><td>The retarded times evolved (default: the whole record). The evolution starts at the first recorded sample at or after <code>--t-start</code>, and the first hypersurface is set there as it is at the record’s start; a later start lets the Cauchy run’s junk radiation and the gauge’s first adjustment pass the worldtube first (see the transient under “First hypersurface”)</td></tr>
 <tr><td><code>--l-out</code></td><td>Modes written, 2 ≤ l ≤ l_out</td></tr>
 <tr><td><code>--mass</code></td><td>The mass that sets the unit of the memory report’s window ([−50, +80] M about the news peak; default 1)</td></tr>
-<tr><td><code>--out</code></td><td>Output file (default <code>RUN_cce.h5</code>, or <code>RUN_cce_N.h5</code> for the series <code>cce_worldtube_N</code>)</td></tr>
+<tr><td><code>--out</code></td><td>Output file (default <code>RUN_cce.h5</code>; <code>RUN_cce_N.h5</code> for the series <code>cce_worldtube_N</code>, and <code>RUN_NAME.h5</code> for another name)</td></tr>
 </tbody>
 </table></div>
 </div>

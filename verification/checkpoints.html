@@ -63,12 +63,12 @@
 		<div class="content prose">
 <h2 id="tests">Tests and results</h2>
 <!-- gen:verification_area:checkpoints -->
-<p class="verdicts"><strong>9 checks:</strong> 9 passed, 0 failed.</p>
+<p class="verdicts"><strong>8 checks:</strong> 8 passed, 0 failed.</p>
 <div class="table-responsive">
 <table class="data area-matrix">
 <thead><tr><th scope="col">Area of physics</th><th scope="col">Published results</th><th scope="col">Exact solutions</th><th scope="col">Other codes</th><th scope="col">Roemer&rsquo;s own results</th></tr></thead>
 <tbody>
-<tr><th scope="row"><strong>Checkpoints</strong></th><td class="none">Does not apply</td><td class="none">Does not apply</td><td class="none">Does not apply</td><td><a href="#checkpoints-self"><span class="cc-pass" role="img" aria-label="9 passed"><span class="cc-icon">&#10004;</span>&nbsp;9</span></a></td></tr>
+<tr><th scope="row"><strong>Checkpoints</strong></th><td class="none">Does not apply</td><td class="none">Does not apply</td><td class="none">Does not apply</td><td><a href="#checkpoints-self"><span class="cc-pass" role="img" aria-label="8 passed"><span class="cc-icon">&#10004;</span>&nbsp;8</span></a></td></tr>
 </tbody>
 </table>
 </div>
@@ -85,7 +85,6 @@
 <tr id="checkpoints-5"><td><strong>A completed run, continued</strong></td><td>With <code>[checkpoint] keep_last = true</code> a completed run keeps a checkpoint of its last step; continued to a later end time, its output is computationally equivalent (identical to the last bit) to a run straight to that time: black holes, a star on one level and on refined levels, on the processor and with the GPU code. Not available for generalized harmonic and scalar&ndash;Gauss&ndash;Bonnet run files.</td><td>The run straight to the later end time</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.13</td></tr>
 <tr id="checkpoints-6"><td><strong>Damaged files are refused</strong></td><td>Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason.</td><td>Refused, never resumed</td><td><span class="pill done">Passed</span><br><small>every byte, every truncation</small></td><td>0.10</td></tr>
 <tr id="checkpoints-7"><td><strong>A different configuration is refused</strong></td><td>A checkpoint written under another run file or configuration is refused with the difference named, rather than resumed into a different run.</td><td>Refused</td><td><span class="pill done">Passed</span><br><small>refused</small></td><td>0.1</td></tr>
-<tr id="checkpoints-8"><td><strong>Checkpoints of roemer 0.9</strong></td><td>Checkpoints in roemer 0.9&rsquo;s format resume, converted as they are read, for vacuum runs and stars on one level and on refinement boxes; a copy is kept for roemer 0.9, which cannot read the current format.</td><td>Resumed as started, with a copy kept</td><td><span class="pill done">Passed</span><br><small>resumes as started</small></td><td>0.10</td></tr>
 <tr id="checkpoints-9"><td><strong>Moving a run to another machine</strong></td><td><code>roemer cluster</code> stops a job, fetches its folder with the checkpoints and resumes it on another worker.</td><td>The run continues where it stopped</td><td><span class="pill done">Passed</span><br><small>resumes where it stopped</small></td><td>0.2</td></tr>
 </tbody>
 </table>
@@ -95,6 +94,8 @@
 
 <h2 id="how">How a checkpoint is checked</h2>
 <p>A checkpoint holds the whole state of a run: the fields, the refinement boxes, the observers&rsquo; records and the controllers. Each section carries a CRC-32 checksum, and the file names the run it belongs to, so a damaged file or one from a different run is refused with a reason. The device is not recorded: a checkpoint written on the GPU resumes on the processor and the other way round. These tests run before every release; none of them compares with a paper, because the answer is the run itself.</p>
+<p><strong>Versions.</strong> Roemer 0.17 continues a checkpoint only if 0.17 wrote it. Finish a run that was begun with 0.16 or older with the version that began it.</p>
+<p class="small" id="checkpoints-8">Check 8 of this area, &ldquo;Checkpoints of roemer 0.9 resume&rdquo;, held from 0.10 to 0.16 and is no longer counted.</p>
 </div>
 	</div>
 </div>

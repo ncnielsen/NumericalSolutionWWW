@@ -243,7 +243,7 @@ between = "cards"              # any two cards of one computer; "computers": ove
 gb_per_s = 12
 </code></pre>
 <p><strong>Planning for cards you don’t have.</strong> <code>roemer check --measure ours.toml</code> writes the numbers of this computer’s cards to a file, which
-<code>machine = "ours.toml"</code> under <code>[device]</code> reads instead. Copy a <code>[[card]]</code> table to add a card, or change its numbers, and <code>roemer check</code> plans for that machine.
+<code>machine_file = "ours.toml"</code> under <code>[device]</code> reads instead. Copy a <code>[[card]]</code> table to add a card, or change its numbers, and <code>roemer check</code> plans for that machine.
 The file is measured with vacuum’s 22 fields per point (<code>fields = 22</code>). For a run with matter the times per point are scaled by the number of fields, and the log says so;
 this is a guess, because matter’s own equations take time too.
 Without such a file <code>roemer check</code> takes a card that is missing to be like the first one here, and assumes saved numbers for its

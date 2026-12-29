@@ -1141,9 +1141,10 @@ def releases_overview():
         what += f': {total["passed"]:,} passed, {total["failed"]} failed, {total["ignored"]} ignored'
         if qs:
             what += f'. Quantities within tolerance: {sum(q["verdict"] == "passed" for q in qs)} of {len(qs)}'
+        missed = "".join(f'<br><small>{SUITE_LABEL.get(s["name"], s["name"])}</small>' for s in ss if s["verdict"] == "failed")      # what failed
         body += (f'<tr><th scope="row"><a href="verification/releases/{version}.html">{version}</a></th><td>{day(date).replace(" ", "&nbsp;")}</td><td>{what}</td>'
                  f'<td class="r">{seconds(sum(s["wall_time_s"] for s in ss))}</td>'
-                 f'<td>{suite_verdict("passed" if all(s["verdict"] == "passed" for s in ss) else "failed")}</td></tr>\n')
+                 f'<td>{suite_verdict("passed" if all(s["verdict"] == "passed" for s in ss) else "failed")}{missed}</td></tr>\n')
     return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th scope="col">Release</th><th scope="col">Released</th>'
             '<th scope="col">What was recorded</th><th scope="col" class="r">Total run time</th><th scope="col">Verdict of what was recorded</th></tr></thead>\n<tbody>\n'
             + body + "</tbody>\n</table>\n</div>\n"

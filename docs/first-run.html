@@ -121,9 +121,9 @@ HDF5 tool, or print it as CSV with the software’s example:</p>
 5.000000e1, 1.106951e-3, 1.106951e-3, 1.506017e0, 6.632788e-1
 </code></pre>
 <p>The rest mass is conserved to 10⁻⁴. The central density, on the other hand, drifts down by 13% over
-this run, and it’s worth knowing why: at a spacing of 0.5 the star’s radius spans only 16 grid points, and
-the truncation error is large. Halve the spacing (<code>spacing = 0.25</code>, <code>points = 81</code>, eight times the points
-and twice the steps) to see how much of the drift is numerical. <a href="fluids.html">Fluids</a> shows the converged
+this run, and it’s worth knowing why: the box ends at 10, close to the star, whose radius is about 8, and the outer
+boundary disturbs it from t ≈ 15 on. With <code>points = 81</code> at the same spacing, a box twice as wide (eight times the points),
+the density stays within 1.6% to t = 50. Halving the spacing in the small box helps little: the drift is then 11%. <a href="fluids.html">Fluids</a> shows the converged
 oscillation frequencies against the published ones, and the columns are explained in the
 <a href="outputs.html">output reference</a>.</p>
 <h2 id="5-on-a-gpu"><a class="header" href="#5-on-a-gpu">5. On a GPU</a></h2>
