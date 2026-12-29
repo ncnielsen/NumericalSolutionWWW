@@ -4,6 +4,7 @@ Run by hand after changing a number: python3 build/domain_decomposition.py
 Numbers: 3 border layers, 22 values of 8 bytes per point; 14.3 ns per point and stage on an RTX 4090 for a refined
 box of 193³ points in blocks (measured parts: plan_multi_gpu.md, 4h, in the code repository). Everything else is computed here.
 """
+import json
 import os
 import sys
 from math import log10
@@ -14,6 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, "..", "tensor", "benchmarks", "tools"))
 sys.dont_write_bytecode = True
 import domain_decomposition_model as model  # noqa: E402  (the calculation of whole runs lives in the code repository)
 BLUE, ORANGE, INK, SOFT, LINE = "#1f6bb0", "#d4691a", "#1b2733", "#4a5866", "#d9e1e8"
+H100 = 4.6 / 13.3  # the time of an H100 against an RTX 4090: gpu/devices.json, one kernel on a 149^3 grid
 BYTES, NS = 3 * 22 * 8, 14.3  # per n²; per point and stage
 
 
@@ -189,7 +191,7 @@ def crossover_table():
     nets = (1, 2.5, 10, 25, 100)
     rows = []
     for card in ("RTX 4090", "H100"):
-        rows.append([card] + [f"{n:.0f}&sup3;" if (n := 2 * BYTES / (model.CARDS[card][0] * NS * 1e-9 * g * 1e9 / 8)) > 50 else "below 50&sup3;" for g in nets])
+        rows.append([card] + [f"{n:.0f}&sup3;" if (n := 2 * BYTES / ((H100 if card == "H100" else 1) * NS * 1e-9 * g * 1e9 / 8)) > 50 else "below 50&sup3;" for g in nets])
     return wrap_table(["Two of", *(f"{g:g}&nbsp;Gbit/s" for g in nets)], rows)
 
 
@@ -197,38 +199,36 @@ def hours(h):
     return f"{h:.0f}&nbsp;h" if h >= 9.95 else f"{h:.1f}&nbsp;h"
 
 
-SETUPS = [(["RTX 4090"], model.PCIE, "1 &times; RTX 4090", "&mdash;"),
-          (["RTX 4090", "RX 9070 XT"], 2.5, "RTX 4090 and RX 9070 XT", "2.5&nbsp;Gbit/s"),
-          (["RTX 4090"] * 2, 2.5, "2 &times; RTX 4090", "2.5&nbsp;Gbit/s"), (["RTX 4090"] * 2, 25, "2 &times; RTX 4090", "25&nbsp;Gbit/s"),
-          (["RTX 4090"] * 4, model.PCIE, "4 &times; RTX 4090", "same computer"), (["H100"], model.PCIE, "1 &times; H100", "&mdash;"),
-          (["H100"] * 2, 2.5, "2 &times; H100", "2.5&nbsp;Gbit/s"), (["H100"] * 2, 25, "2 &times; H100", "25&nbsp;Gbit/s"),
-          (["H100"] * 2, 100, "2 &times; H100", "100&nbsp;Gbit/s"), (["H100"] * 4, model.NVLINK, "4 &times; H100", "same computer, NVLink")]
+SETUPS = [("1 x RTX 4090", 120, "1 &times; RTX 4090", "&mdash;"), ("RTX 4090 + RX 9070 XT", 2.5, "RTX 4090 and RX 9070 XT", "2.5&nbsp;Gbit/s"),
+          ("2 x RTX 4090", 2.5, "2 &times; RTX 4090", "2.5&nbsp;Gbit/s"), ("2 x RTX 4090", 25, "2 &times; RTX 4090", "25&nbsp;Gbit/s"),
+          ("4 x RTX 4090", 120, "4 &times; RTX 4090", "same computer")]
+PLANNED = json.load(open(os.path.join(ROOT, "data", "planned_hours.json"), encoding="utf-8"))  # the planner of 0.17.0
 
 
 def runs_table(run):
     rows = []
     for cards, g, name, link in SETUPS:
-        h, cost = model.whole_run(run, cards, g)
-        if model.fits(run, cards):
-            limit = "<strong>Network</strong>" if cost > .25 else "GPU speed"
-            if cost > .005:
-                limit += f" (network costs {100 * cost:.0f}&nbsp;%)"
-            rows.append([name, link, f"<strong>{hours(h)}</strong>", limit])
+        p = next(p for p in PLANNED[run] if p["cards"] == cards and p["gbit_per_s"] == g)
+        if p["fits"]:
+            cost = p["network_costs_percent"]
+            limit = ("<strong>Network</strong>" if cost > 25 else "GPU speed") + (f" (network costs {cost}&nbsp;%)" if cost else "")
+            rows.append([name, link, f"<strong>{hours(p['hours'])}</strong>", limit])
         else:
             rows.append([name, link, "does not fit", "<strong>GPU memory</strong>"])
+    rows.append(["1 &times; H100", "&mdash;", f"<strong>{hours(PLANNED['h100_hours'][run])}</strong>", "GPU speed"])
     return wrap_table(["GPUs", "Connection", "Whole run", "Limited by"], rows)
 
 
 def run_small():
-    return runs_table(model.A)
+    return runs_table("small")
 
 
 def run_large():
-    return runs_table(model.B)
+    return runs_table("large")
 
 
 def network():
-    """Hours of the larger run against the speed of the connection, for two RTX 4090s and two H100s."""
+    """Hours of the larger run against the speed of the connection, for two RTX 4090s."""
     X0, X1, Y0, Y1 = 44, 330, 206, 30
     lo, hi = log10(2), log10(50)
     px, py = lambda g: X0 + (X1 - X0) * log10(g) / 2, lambda h: Y0 - (Y0 - Y1) * (log10(h) - lo) / (hi - lo)
@@ -237,28 +237,27 @@ def network():
         b += f'<path d="M{X0} {py(h):.1f}H{X1}" stroke="{LINE}"/>' + text(X0 - 6, py(h) + 4, f"{h} h", "end", f'fill="{SOFT}" font-size="12"')
     for g in (1, 2.5, 10, 25, 100):
         b += text(px(g), Y0 + 17, f"{g:g}", extra=f'fill="{SOFT}" font-size="12"')
-    for card, colour, ly in (("RTX 4090", BLUE, 15), ("H100", ORANGE, 3.5)):
-        pts = [10 ** (i / 20) for i in range(41)]
-        b += '<path d="M' + "L".join(f"{px(g):.1f} {py(model.whole_run(model.B, [card] * 2, g)[0]):.1f}" for g in pts) + f'" fill="none" stroke="{colour}" stroke-width="2.5" stroke-linejoin="round"/>\n'
-        b += text(X1 + 5, py(ly) + 4, f"2 &#215; {card}".replace("RTX ", ""), "start", 'font-weight="600"')
+    pts = [(p["gbit_per_s"], p["hours"]) for p in PLANNED["large"] if p["cards"] == "2 x RTX 4090" and p["where"] == "network"]
+    pts.append((100, pts[-1][1]))  # from 10 Gbit/s on the network no longer matters, also in one computer (120)
+    b += '<path d="M' + "L".join(f"{px(g):.1f} {py(h):.1f}" for g, h in pts) + f'" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-linejoin="round"/>\n'
+    b += "".join(f'<circle cx="{px(g):.1f}" cy="{py(h):.1f}" r="4" fill="{BLUE}"/>' for g, h in pts[:-1]) + "\n"
+    b += text(X1 + 5, py(pts[-1][1]) + 4, "2 &#215; 4090", "start", 'font-weight="600"')
     b += text((X0 + X1) / 2, Y0 + 36, "speed of the connection, Gbit/s", extra=f'fill="{SOFT}"')
     b += text(px(1.15), 20, "network limits", "start", f'fill="{SOFT}"') + text(px(100), 20, "GPUs limit", "end", f'fill="{SOFT}"')
     b += arrow(px(1.15) + 92, px(100) - 70, 16, SOFT)
     return fig(400, 250, "Calculated time of the larger run against the speed of the connection. The time falls until the network is fast enough, then stays the same.", b,
-               "Calculated time of the larger run on two cards. Where a line is flat at the right, a faster network no longer helps. Two H100s need a faster one than two RTX 4090s. On a very slow network one H100 computes the merged levels alone; one RTX 4090 cannot hold them.")
+               "Calculated time of the larger run on two RTX 4090s, at the marked speeds. Where the line is flat, a faster network no longer helps.")
 
 
 def phases_table():
-    """The phases of the larger run, with the shortest measurement on set-ups that hold it."""
-    b, rows = model.B, []
-    sets = ((["RTX 4090"] * 2, 2.5), (["H100"], model.PCIE))
+    """The phases of the larger run, with the shortest measurement (the planner of 0.13.0, whose phases the code repository stores)."""
+    b, c, g, rows = model.B, ["RTX 4090"] * 2, 2.5, []
     for k, p in enumerate(b.phases()):
         if p > 0:
-            t = [model.seconds_per_m(b, k, c, g) for c, g in sets]
-            rows.append([f"{k} of 5" if k else "none", f"{model.points(b.boxes(k)) / 1e6:.0f} million", f"{p:g}&nbsp;M"] + [f"{x:.0f}&nbsp;s" for x in t])
-    total = ["<strong>Whole run</strong>", "", "<strong>250&nbsp;M</strong>"] + [f"<strong>{hours(model.whole_run(b, c, g)[0])}</strong>" for c, g in sets]
-    short = ["<strong>Shortest measurement</strong>", "", f"{3 * .25 * b.h0:g}&nbsp;M each"] + [f"<strong>{60 * model.short_run(b, c, g):.0f}&nbsp;min</strong>" for c, g in sets]
-    return wrap_table(["Levels merged", "Points", "Lasts", "2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M", "1 &times; H100: per M"], rows + [total, short])
+            rows.append([f"{k} of 5" if k else "none", f"{model.points(b.boxes(k)) / 1e6:.0f} million", f"{p:g}&nbsp;M", f"{model.seconds_per_m(b, k, c, g):.0f}&nbsp;s"])
+    rows.append(["<strong>Whole run</strong>", "", "<strong>250&nbsp;M</strong>", f"<strong>{hours(model.whole_run(b, c, g)[0])}</strong>"])
+    rows.append(["<strong>Shortest measurement</strong>", "", f"{3 * .25 * b.h0:g}&nbsp;M each", f"<strong>{60 * model.short_run(b, c, g):.0f}&nbsp;min</strong>"])
+    return wrap_table(["Levels merged", "Points", "Lasts", "2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M"], rows)
 
 
 if __name__ == "__main__":

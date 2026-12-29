@@ -10,11 +10,19 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/scalability/measurements/cosmology.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Cosmology: measured runs — Scalability and performance — Numerical Solution">
+	<meta property="og:description" content="The recorded runs of Roemer for cosmology: hardware, grid, wall time and cost of each, with the record it comes from.">
+	<meta property="og:url" content="https://numericalsolution.com/scalability/measurements/cosmology.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Measured performance</div>
@@ -54,10 +62,10 @@
 	<div class="content">
 <!-- gen:measurements_area:5 -->
 <div class="prose">
-<p>7&nbsp;runs. What was compared, and how it came out: <a href="../../verification/cosmology.html">Verification: Cosmology</a>. All problems at a glance: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
+<p>9&nbsp;runs. What was compared, and how it came out: <a href="../../verification/cosmology.html">Verification: Cosmology</a>. All problems at a glance: <a href="../../scalability/measurements.html">Measured performance</a>.</p>
 </div>
 <h2 id="run-sigw">Gravitational waves from density waves (cosmology)</h2>
-<p class="small">Ning et al. 2026 &middot; 7&nbsp;runs &middot; <a href="../../verification/cosmology.html">the comparison</a></p>
+<p class="small">Ning et al. 2026 &middot; 9&nbsp;runs &middot; <a href="../../verification/cosmology.html">the comparison</a></p>
 <table class="data compact lines runs">
 <thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
 <tbody>
@@ -68,6 +76,8 @@
 <tr><td><details><summary>sigw_n256_a1e-6_seed2.toml (judged run 1)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>to t = 2&pi; (k&#8902;&tau; = 40&pi;)</dd><dt>Per unit of simulated time</dt><dd>616&nbsp;s</dd><dt>Date</dt><dd>20 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/coordination.md">coordination log, 20 Dec 16:34</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>256&sup3;, periodic</td><td class="r">1&nbsp;h&nbsp;04&nbsp;min&nbsp;31&nbsp;s</td><td class="r">none (own card)</td></tr>
 <tr><td><details><summary>sigw_n256_a1e-3_seed2.toml (judged run 2)</summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>to t = 2&pi; (k&#8902;&tau; = 40&pi;)</dd><dt>Per unit of simulated time</dt><dd>611&nbsp;s</dd><dt>Date</dt><dd>20 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/coordination.md">coordination log, 20 Dec 17:39</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>256&sup3;, periodic</td><td class="r">1&nbsp;h&nbsp;04&nbsp;min&nbsp;00&nbsp;s</td><td class="r">none (own card)</td></tr>
 <tr><td><details><summary>sigw_n256_a1e-3_film.toml (judged run 2 with 200 planes of output)<br><small>every value computationally equivalent to judged run 2; the output cost 13 min</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>to t = 2&pi; (k&#8902;&tau; = 40&pi;)</dd><dt>Per unit of simulated time</dt><dd>735&nbsp;s</dd><dt>Date</dt><dd>20 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/coordination.md">coordination log, 20 Dec 22:53</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>256&sup3;, periodic</td><td class="r">1&nbsp;h&nbsp;16&nbsp;min&nbsp;57&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>sigw_n384_a1e-2.toml (A = 10&minus;2, reported only)<br><small>1307 s of it evolution</small></summary><dl><dt>Scaling level</dt><dd>Domain decomposition</dd><dt>Simulated time</dt><dd>to t = 2&pi; (k&#8902;&tau; = 40&pi;)</dd><dt>Per unit of simulated time</dt><dd>313&nbsp;s</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/cosmology-fine-grid/results/sigw_n384_a1e-2.log">the run&rsquo;s log</a></dd></dl></details></td><td><strong>GPU:</strong> 4 &times; A100, 80 GB (rented)</td><td>384&sup3;, periodic</td><td class="r">32&nbsp;min&nbsp;47&nbsp;s</td><td class="r">$29.41 for this day&rsquo;s runs together</td></tr>
+<tr><td><details><summary>sigw_n512_a1e-2.toml (A = 10&minus;2, judged)<br><small>3929 s of it evolution</small></summary><dl><dt>Scaling level</dt><dd>Domain decomposition</dd><dt>Simulated time</dt><dd>to t = 2&pi; (k&#8902;&tau; = 40&pi;)</dd><dt>Per unit of simulated time</dt><dd>1.05e+03&nbsp;s</dd><dt>Date</dt><dd>25 Dec 2026</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/verification/cosmology-fine-grid/results/README.md">the runs&rsquo; record</a></dd></dl></details></td><td><strong>GPU:</strong> 4 &times; A100, 80 GB (rented)</td><td>512&sup3;, periodic</td><td class="r">1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</td><td class="r">$29.41 for this day&rsquo;s runs together</td></tr>
 </tbody>
 </table>
 <p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the <a href="../../scalability.html#levels">five levels of scaling</a>.</p>
@@ -84,11 +94,11 @@
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -97,7 +107,7 @@
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>

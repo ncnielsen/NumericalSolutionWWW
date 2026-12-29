@@ -10,11 +10,19 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=7c242deab3">
+	<link rel="stylesheet" href="../assets/site.css?v=50bbd6ed9c">
+	<link rel="canonical" href="https://numericalsolution.com/scalability/black-holes-0.004.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Black holes at 0.004 M — Scalability and performance — Numerical Solution">
+	<meta property="og:description" content="How fast Roemer computes black holes with a finest spacing of 0.004 M, one hole or a pair, on which graphics cards: every set-up measured, what a whole run would take, and how to repeat it.">
+	<meta property="og:url" content="https://numericalsolution.com/scalability/black-holes-0.004.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
 <body>
 <header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
 		<nav class="site-nav" aria-label="Main">
@@ -29,7 +37,7 @@
 		</nav>
 	</div>
 </header>
-<main>
+<main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
@@ -62,6 +70,8 @@
 <li><strong>More cards change the time, not the result:</strong> every value was the same on one to four cards.</li>
 </ul>
 
+<p><strong>All times on this page are of versions 0.13 to 0.15.</strong> Release 0.17 computes a spacetime without matter faster (<a href="gpus.html#faster">by how much</a>); these grids were not measured with it.</p>
+
 <h2 id="problem">The problem</h2>
 <p><i>M</i> is the total mass; it measures length and time. The finest spacing is 1/256&nbsp;M = 0.0039&nbsp;M. A refined grid has it only in its smallest boxes, so the same spacing can mean very different runs. We use four grids:</p>
 </div>
@@ -73,7 +83,7 @@
 <li><strong>What has 0.0039&nbsp;M:</strong> only a cube 0.17&nbsp;M wide round the centre of each hole. <strong>The horizon is not covered.</strong></li>
 <li><strong>Points across a horizon:</strong> about 29, at 1/64&nbsp;M at the start and 1/32&nbsp;M later.</li>
 <li><strong>Points in all:</strong> 3.2 to 7.6&nbsp;million.</li>
-<li><strong>Memory on the cards:</strong> 1.6 to 3.6&nbsp;GB in blocks (calculated); 4.4 to 9.7&nbsp;GB the ordinary way (measured, older version).</li>
+<li><strong>Memory on the cards:</strong> 1.6 to 4.7&nbsp;GB in blocks; 2.9 to 8.6&nbsp;GB the ordinary way (both calculated by 0.17.0).</li>
 </ul>
 <h3>B: a pair, larger grid</h3>
 <p>Two holes. Twice as fine everywhere outside the centres: 1/64&nbsp;M with two finer levels added.</p>
@@ -279,7 +289,7 @@ benchmarks/runs/multi_gpu/night1.sh results
 
 # one grid, first and last phase
 # (four cards: add --cards 4 --paths blocks)
-cargo run --release -p numerical-relativity-gpu \      # called roemer-gpu since 0.16.1
+cargo run --release -p roemer-gpu \
     --example decomposition_speed -- \
     --layout A --phases 0,6 --out times.jsonl
 
@@ -293,8 +303,19 @@ python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
 <tr><td><code>[grid] spacing</code></td><td>2.0</td><td>1.0</td><td>1.0</td></tr>
 <tr><td><code>[grid] points</code></td><td>81</td><td>161</td><td>201</td></tr>
 <tr><td><code>[grid] levels</code></td><td>10</td><td>9</td><td>9</td></tr>
-<tr><td><code>[grid.chains] from</code></td><td>4</td><td>4</td><td>8</td></tr>
+<tr><td><code>[grid.chains] first_level</code></td><td>5</td><td>5</td><td>9</td></tr>
 <tr><td><code>[grid.chains] points</code></td><td>45</td><td>89</td><td>353</td></tr>
+</tbody>
+</table>
+</div>
+<p>Levels count from 1 since 0.17. In 0.16 the key was <code>from</code>, with 4, 4 and 8.</p>
+<p>The memory on one card that <code>roemer check</code> of 0.17.0 calculates, at the start and at most, once the boxes have merged. C has one hole, so nothing merges. For B in blocks the calculation gives more than the 25&nbsp;GB that were measured with an older version:</p>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Memory with 0.17.0</th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody>
+<tr><td>The ordinary way</td><td>2.9 to 8.6&nbsp;GB</td><td>21.6 to 58.4&nbsp;GB</td><td>89.1&nbsp;GB</td></tr>
+<tr><td>In blocks</td><td>1.6 to 4.7&nbsp;GB</td><td>12.4 to 35.2&nbsp;GB</td><td>67.5&nbsp;GB</td></tr>
 </tbody>
 </table>
 </div>
@@ -320,11 +341,11 @@ python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
 	<div class="wrap">
 		<div class="footer-grid">
 			<div>
-				<h4>Numerical Solution</h4>
+				<h2>Numerical Solution</h2>
 				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
 			</div>
 			<div>
-				<h4>Software</h4>
+				<h2>Software</h2>
 				<ul>
 					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
 					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
@@ -333,7 +354,7 @@ python3 benchmarks/tools/decomposition_time.py times.jsonl</code></pre>
 				</ul>
 			</div>
 			<div>
-				<h4>Contact &amp; legal</h4>
+				<h2>Contact &amp; legal</h2>
 				<ul>
 					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
 					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
