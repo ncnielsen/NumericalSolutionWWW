@@ -167,7 +167,7 @@ the radiative band, RK4, the refill, the band of refined boxes and their restric
 computationally equivalent (identical to the last bit) to the processor’s (tests GH1–GH4, checked without a card with <code>--features emulate</code>). A box move or a new
 excision mask is made on the processor and uploaded.</p>
 <h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
-<p>The equations are validated against the constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767) and against
+<p>The equations are compared with the constraint-damping rates of Gundlach et al. 2005 (CQG 22, 3767) and tested against
 exact solutions; excision passes for holes at rest and fails for moving holes. Results:
 <a href="https://numericalsolution.com/verification/harmonic-excision.html">Generalized harmonic and excision</a>. The tests are in
 <code>solver/src/spacetime/gh/tests.rs</code> (<code>cargo test --release -p roemer-core gh::</code>).</p>
@@ -189,7 +189,8 @@ growth. The cause has not been found (the outer boundary is one candidate). Watc
 the dissipated fields); <code>GhGrid::with_fields</code>, <code>GhTree::nested_with</code>, <code>fill_with</code> and <code>step_kernel_with</code> evolve any
 such kernel with the same stencils, excision, refinement and RK4. Scalar–Gauss–Bonnet keeps the 24 GH fields first
 (so the constraint, ADM and horizon measurements apply) and adds its own; its kernel builds the GH terms from
-<code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. The GPU kernels are the GH system’s.</p>
+<code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. On the GPU it has kernels of its own (<code>sgb.cu</code>), which use
+the stencils, boxes and copies of the GH system’s (<code>gh.cu</code>).</p>
 <h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
 <p>Moving excision for moving black holes (above), merging boxes (binary black holes need it), constraint-preserving outer boundaries, adaptive
 refinement, initial data other than the built-in kinds, Ψ₄ extraction from GH runs, and the coalesced (structure of

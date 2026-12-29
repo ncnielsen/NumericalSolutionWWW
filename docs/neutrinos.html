@@ -190,8 +190,8 @@ the last two columns, <code>m1_fallbacks</code> and <code>m1_failures</code>, co
 attributes of the same names.
 The <code>fields</code> observer writes <code>nu_E</code> and <code>nu_flux_factor</code>. Checkpoints carry the radiation as named sections
 (<code>m1.rad</code>, <code>m1.chi</code>, <code>m1.boundary</code>, <code>m1.counters</code>; <a href="extensions.html#a-built-in-table-with-state-neutrinos">the registry</a>).</p>
-<p><strong>Memory.</strong> 18 values per cell (radiation and χ), plus about 130 per cell of the largest box as work space during
-a step (on the GPU too).</p>
+<p><strong>Memory.</strong> The radiation and χ are 18 values per cell. The states of a step, the flux registers and the work arrays need several times as much. <code>roemer check</code> counts all of it; what it comes to
+on a card is in <a href="gpu.html#how-much-memory-a-run-needs">How much memory a run needs</a>.</p>
 <h3 id="how-it-is-checked"><a class="header" href="#how-it-is-checked">How it is checked</a></h3>
 <p>The M1 transport is checked on the tests of Radice et al. 2022 (sec. 4), the homogeneous sphere of Smit et al. 1997,
 conservation and refluxing on refined grids, and on LS220 (<code>NR_EOS_TABLE=… cargo test --release -p roemer-core m1_hot_star_with_a_real_table -- --ignored</code>). Results: <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>.</p>

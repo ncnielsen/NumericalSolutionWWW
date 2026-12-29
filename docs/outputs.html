@@ -82,8 +82,8 @@ since the row before (the first row: zeros). The terms are explained in <a href=
 </table></div>
 </div>
 <p>At the end the attribute <code>fluid_interventions</code> sums up the whole run (cells and rest mass per path, the outflow, the
-regrids, the zeroed fluxes and where the first one was), and the log has the same line. While the run goes on, the
-attribute <code>fluid_budget_pending</code> holds the counters of the last checkpoint, for a resume.</p>
+regrids, the zeroed fluxes and where the first one was), and the log has the same line. Checkpoints keep
+the counters (section <code>fluid.budget</code>), so a resumed run writes the rows of one run straight through.</p>
 <h2 id="where-the-floor-of-χ-acts-the-chi_floor-attribute"><a class="header" href="#where-the-floor-of-χ-acts-the-chi_floor-attribute">Where the floor of χ acts: the <code>chi_floor</code> attribute</a></h2>
 <p>The evolution uses χ = 10⁻⁶ wherever χ is smaller. This is meant for the few points next to a black hole’s puncture, where χ = ψ⁻⁴
 goes to 0. In a <a href="cosmology.html">cosmological run</a> the floor is 10⁻⁶/a_ref² and follows the expansion.
@@ -168,8 +168,7 @@ check that it stays at round-off), each the mean of the eight cells about a poin
 or the scalar potential Φ of a Proca star (NaN on boxes that carry no matter).</li>
 </ul>
 <p>Scalar–Gauss–Bonnet runs (<code>system = "scalar_gauss_bonnet"</code>) have a <code>fields</code> observer of their own, with the same keys and files:
-<code>phi</code> (the scalar) and <code>alpha</code> (the lapse of g_ab), NaN at excised points; several <code>fields</code> observers write
-<code>&lt;name&gt;_fields_1.xmf</code>, <code>&lt;name&gt;_fields_2.xmf</code>, …</p>
+<code>phi</code> (the scalar) and <code>alpha</code> (the lapse of g_ab), NaN at excised points.</p>
 <p><code>H</code> and <code>M</code> are NaN within four points of a box’s faces, and the Ψ₄ fields within five, where their stencils
 would leave the box. The derived fields are computed on the processor when they are written; on the GPU the
 state is copied back for every observer step anyway, so they work the same there.</p>
@@ -182,16 +181,18 @@ what you see is exactly what the simulation held. The levels overlap: the coarse
 waves travel, and the fine ones hold the black holes. To make one picture, paint the levels from coarsest to
 finest, so each point shows the finest level that has it; <code>benchmarks/tools/render_fields.py</code> does exactly
 that (and in ParaView you can show one level at a time, or put the finer blocks on top).</p>
-<p><strong>Files.</strong> For a run <code>&lt;name&gt;</code> and the observer’s series <code>fields</code> (or <code>fields_&lt;k&gt;</code> when a file has several):</p>
+<p><strong>Files.</strong> For a run <code>&lt;name&gt;</code> and an observer without a name of its own, whose series is <code>fields</code>:</p>
 <pre><code class="language-text">&lt;name&gt;_fields.xmf            the XDMF file: every output so far, a temporal collection
 &lt;name&gt;_fields/000000.h5      one HDF5 file per output time (000001.h5, …)
     /level&lt;L&gt;_box&lt;B&gt;/&lt;field&gt;   [nz][ny][nx] (vectors [nz][ny][nx][3]), float64 or float32; on a plane one of
                                the three sizes is 1
 </code></pre>
 <p>Each block is a uniform grid (XDMF <code>3DCoRectMesh</code>, geometry <code>ORIGIN_DXDYDZ</code> in the global coordinates), so
-nested levels and boxes that move or merge (<code>follow</code>, <code>[grid.chains]</code>) appear exactly as they were. The run’s main
+nested levels and boxes that move or merge (<code>[grid.follow]</code>, <code>[grid.chains]</code>) appear exactly as they were. The run’s main
 file <code>&lt;name&gt;.h5</code> records the outputs too: series <code>fields</code> (t, blocks) and <code>fields_blocks</code> (output, level, box,
 origin x0/y0/z0, spacing dx, points nx/ny/nz).</p>
+<p><strong>Several <code>fields</code> observers.</strong> A second observer of the same kind needs a <code>name</code>, and its files and series carry it. With <code>name = "whole"</code> they are
+<code>&lt;name&gt;_whole.xmf</code>, <code>&lt;name&gt;_whole/000000.h5</code>, …, and the series <code>whole</code> and <code>whole_blocks</code>.</p>
 <p><strong>Opening the files.</strong></p>
 <ul>
 <li><em>ParaView:</em> File → Open → <code>&lt;name&gt;_fields.xmf</code>, choose “XDMF Reader” (or “Xdmf3 Reader S”), Apply. The times
@@ -232,7 +233,7 @@ rho_min = 1e-8           # optional: only matter denser than this (default 100 �
 integrate_every_steps = 1  # steps of level 1 per tracer step
 unbound = "bernoulli"    # or "geodesic"
 </code></pre>
-<p>For an observer whose series is <code>tracers</code> (or <code>tracers_&lt;k&gt;</code> when a file has several):</p>
+<p>For an observer without a <code>name</code> of its own (with one, that name stands in place of <code>tracers</code> at the start of each series):</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>

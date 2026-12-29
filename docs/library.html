@@ -69,7 +69,7 @@ fn main() -&gt; roemer_core::Result&lt;()&gt; {
     Ok(())
 }</code></pre>
 <h2 id="the-crates"><a class="header" href="#the-crates">The crates</a></h2>
-<p>The software is four crates. Most programs need only the core, or <code>roemer</code>, which re-exports it:</p>
+<p>The software is three crates. Most programs need only the core, or <code>roemer</code>, which re-exports it:</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -90,7 +90,8 @@ fn main() -&gt; roemer_core::Result&lt;()&gt; {
 </thead>
 <tbody>
 <tr><td><code>roemer run FILE...</code></td><td>run each run file; resumable (finished runs are skipped, interrupted ones continue from their checkpoint); <code>--from CHECKPOINT</code> branches from another run</td></tr>
-<tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it; it says where the run ends when <code>t_end</code> is not a whole number of steps</td></tr>
+<tr><td><code>roemer check [--data] FILE...</code></td><td>read each file and report the grid, the boxes and the memory, without running it; it says where the run ends when <code>t_end</code> is not a whole number of steps; <code>--full</code> prints each file with every default written out</td></tr>
+<tr><td><code>roemer assist --listen ADDRESS:PORT --from ADDRESS</code></td><td>the helper on the second computer of a run on two computers (<a href="gpu.html#several-cards-and-two-computers">Several cards and two computers</a>)</td></tr>
 <tr><td><code>roemer testbed TEST</code></td><td>a standard “Apples with Apples” testbed</td></tr>
 <tr><td><code>roemer waves FILE.h5 --mass M</code></td><td>the Ψ₄ modes of a <code>waves</code> observer: radiated energy and angular momentum through each sphere, at infinity from each sphere and by extrapolation, the strain</td></tr>
 <tr><td><code>roemer cce RUN.h5</code></td><td>Cauchy-characteristic extraction: the strain, news and Ψ₄ at null infinity from a <code>cce_worldtube</code> record</td></tr>

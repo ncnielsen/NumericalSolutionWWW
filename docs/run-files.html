@@ -500,8 +500,8 @@ moved); without it, a binary gets boxes around both black holes from the χ crit
 On the GPU the regrid goes through the processor (the state is copied to the processor at every regrid and back
 when the boxes changed); stepping stays on the GPU and the results are computationally equivalent to the processor’s.</p>
 <p><strong>GPU.</strong> <code>[device] kind = "gpu"</code> runs flat, puncture, neutron-star, XCTS, boson-star, Proca-star, generalized harmonic, scalar–Gauss–Bonnet and cosmological runs on the graphics card, CUDA or HIP (XCTS data are solved on the processor first; the <a href="validation.html#the-regression-tests">regression tests</a> on the card, which repeat saved runs and must give exactly the same numbers, include XCTS black holes; an XCTS star has no test there).
-Every observer, checkpoint and resume gives results computationally equivalent to the processor’s. An extension’s initial-data
-kinds run on the processor unless their entry declares GPU support. For stars on refinement trees, RAM expansion (<code>ram_expansion = true</code>) shares
+Every observer, checkpoint and resume gives results computationally equivalent to the processor’s. An extension’s initial
+data run on the card when their matter is vacuum, built in or a <code>PointMatter</code> (<a href="extensions.html">Extensions</a>). For stars on refinement trees, RAM expansion (<code>ram_expansion = true</code>) shares
 more of the buffers between the boxes and lets a tree that is larger than the card keep its coarse boxes in host memory, with the same
 results; <code>memory_budget_gb</code> sets the card’s memory to plan the tree for (see
 <a href="gpu.html#refinement-trees-larger-than-the-card">GPU and RAM expansion</a>).</p>
@@ -685,7 +685,8 @@ the run’s time to <code>resumed_by</code>. Once a run has completed, running t
 other values or input files, or one that cannot be read, is replaced, and <code>roemer run</code> says so. A completed output that does not say its values (0.16 and older) is not replaced without <code>--rerun</code>.</p>
 <p>A completed run removes its checkpoints, unless the run file says <code>[checkpoint] keep_last = true</code>: then it keeps one
 checkpoint, of its last step (at <code>t_end</code>), as <code>checkpoints/&lt;name&gt;.ckpt</code>, and removes the earlier ones. Continue it to a
-later time with a run file whose <code>t_end</code> is later, as a branch (below):</p>
+later time with a run file whose <code>t_end</code> is later, as a branch (below). This does not work for a universe (<code>system = "cosmology"</code>): such a run cannot be branched, so do not set the key there, although
+<code>roemer check</code> accepts it and the run’s last line names <code>roemer run --from</code>. For every other run:</p>
 <pre><code class="language-sh">roemer run --out results bns.toml                          # t_end = 1000, [checkpoint] keep_last = true
 roemer run --out results_2000 --from results/checkpoints/bns.ckpt bns.toml   # the same file with t_end = 2000
 </code></pre>

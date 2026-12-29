@@ -399,8 +399,8 @@ let rf = roemer_core::run::runfile::parse_with(text, &amp;reg)?;
 println!("{}", reg.describe(&amp;rf));
 run_with(&amp;rf, "run", std::path::Path::new("results"), &amp;[], &amp;RunOptions::default().registry(reg.clone()), |l| println!("{l}"))?;
 </code></pre>
-<p><code>runfile::parse</code> and the runner’s functions without a registry know the built-in pieces only, and so do the Python
-packages on PyPI.</p>
+<p><code>runfile::parse</code> and the runner’s functions without a registry know the built-in pieces only, and so does the Python
+package.</p>
 <h3 id="errors-of-an-extension"><a class="header" href="#errors-of-an-extension">Errors of an extension</a></h3>
 <p>The functions of an extension return <code>roemer_core::Result</code>. <code>Err("a text".into())</code> is enough: the error gets the kind
 of the place that called the function.</p>

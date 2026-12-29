@@ -83,7 +83,8 @@ kind = "constraints"     # how well Einstein's constraints hold
 every = 5.0
 r_out = 8.0
 </code></pre>
-<p>Any key you leave out keeps its default (see the <a href="run-files.html">run-file reference</a>).</p>
+<p>Most keys have a default and may be left out. Those that set a scale of your problem, such as <code>rho_atm</code>, <code>eta</code> and <code>kappa1</code>, are
+required, and <code>roemer</code> names any that is missing (see the <a href="run-files.html">run-file reference</a>).</p>
 <h2 id="2-check-it"><a class="header" href="#2-check-it">2. Check it</a></h2>
 <p>Before you spend time on a run, it’s worth letting <code>roemer</code> look over the file:</p>
 <pre><code class="language-sh">roemer check first.toml
@@ -131,8 +132,8 @@ oscillation frequencies against the published ones, and the columns are explaine
 <pre><code class="language-toml">[device]
 kind = "gpu"
 </code></pre>
-<p>The results are computationally equivalent, and the run is about 40 times faster than eight processor
-threads on an RTX 4090. The same key runs black holes with mesh refinement on the GPU (see
+<p>The results are computationally equivalent. An RTX 4090 took the steps of such a star, with 49³ points, about 40 times as fast as the eight
+threads of a laptop’s processor (measured in December 2026 with a development version of 0.4). The same key runs black holes with mesh refinement on the GPU (see
 <a href="black-holes.html">Black holes and mesh refinement</a>).</p>
 <p>From here, the <a href="run-files.html">run-file reference</a> is where you’ll find everything else a run file can say.</p>
 		</div>
