@@ -569,6 +569,44 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.16.1",
+     "title": "The fast-spinning hole from FUKA on a much finer grid",
+     "piece": "blackholes",
+     "kind": "code",
+     "result": "The same hole as in the check above, with the finest spacing 0.006M in place of 0.016M, for 98M. Three of four criteria are met: at the start mass and spin agree with FUKA&rsquo;s to 0.00004&nbsp;%, the horizon does not shrink by more than 0.0006&nbsp;%, and the violation of the constraints near the hole is less than half as large. <strong>The spin misses its limit narrowly:</strong> it departs from 0.84 by up to 0.0331&nbsp;%, and 0.033&nbsp;% was allowed, the largest error of the run at 0.016M. The departure comes at 9M, while the starting data settle, and is nearly the same on both grids; why is not known. From 65M on the spin stands still, 0.007&nbsp;% below 0.84.",
+     "expected": "FUKA 3.0.0: angular momentum 0.84, irreducible mass 0.878233 at the start",
+     "verdict": "fail",
+     "mark": "mass within 0.05&nbsp;% and spin within 0.1&nbsp;% at the start; spin within 0.033&nbsp;% to the end; the horizon shrinks by at most 0.003&nbsp;%; the constraints violated less than at 0.016M",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/d3742444\"><code>d3742444</code></a>, 27 Dec 2026, before the run",
+     "judged": "criteria set before the result was known",
+     "outcome": "Spin off by 0.0331&nbsp;%, 0.033&nbsp;% allowed: failed narrowly; the other three criteria are met",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/d3742444/verification/fuka-hole/PLAN.md",
+      "list": [
+       {
+        "criterion": "At the start: irreducible mass within 0.05&nbsp;%, spin within 0.1&nbsp;%",
+        "ours": "0.00004&nbsp;% and 0.00001&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Spin within 0.033&nbsp;% of 0.84 at every output to 98M, the largest error of the run at 0.016M",
+        "ours": "0.0331&nbsp;%",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "The irreducible mass never falls by more than 0.003&nbsp;%",
+        "ours": "0.0006&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "The violation of the constraints near the hole is smaller than at 0.016M, at 49M and at 98M",
+        "ours": "2.0 against 4.2&times;10&minus;5; 1.8 against 4.2&times;10&minus;5",
+        "verdict": "met"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/black-holes.html"

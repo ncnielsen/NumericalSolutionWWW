@@ -2315,7 +2315,7 @@
    "The criteria are the same in both readings.",
    "Afterwards both runs went on to 399M, as a look and not judged. On the finer grid the mass falls by 0.008 % from its largest value and the angular momentum ends 0.02 % above its start; on the coarser grid they lose 0.22 % and 0.59 %. The constraint error near the hole rises after 250M to 300M on both grids. The cause is not known."
   ],
-  "limits": "One hole, at rest, for 98M. It says nothing about finer spacings, much longer runs, moving holes or gravitational waves far away.",
+  "limits": "One hole, at rest, for 98M. A run on a much finer grid is a check of its own. This one says nothing about much longer runs, moving holes or gravitational waves far away.",
   "sources": [
    [
     "The criteria, committed before the runs",
@@ -2328,6 +2328,53 @@
    [
     "The run files",
     "https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole"
+   ]
+  ]
+ },
+ "blackholes-18": {
+  "equations": [
+   [
+    "M² = M_irr² + J²/(4 M_irr²)",
+    "The mass of a spinning hole from its horizon’s area (the irreducible mass) and its angular momentum J."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "mass 1, spin 0.84, at rest",
+    "FUKA 3.0.0’s data at 17 points, as in the check on coarser grids."
+   ],
+   [
+    "Grid",
+    "finest spacing 0.006",
+    "Ten nested boxes with 30.7 million points; every place is at least as finely resolved as in the run at 0.016."
+   ],
+   [
+    "End",
+    "98M",
+    "The horizon is read every 3.07M."
+   ]
+  ],
+  "how": "The horizon is found on the box with twice the finest spacing, and beside it on the boxes finer and coarser than that. Its area gives the irreducible mass, and its angular momentum the spin.",
+  "story": [
+   "The limit for the spin was the largest error of the run at 0.016. A finer grid was expected to do at least as well.",
+   "The largest departure comes at 9M on all three grids: 0.043 % at a spacing of 0.024, 0.0326 % at 0.016 and 0.0331 % at 0.006. So it stops falling with the spacing. Three units later it is 0.019 %.",
+   "From 65M to 98M the spin stays 0.0072 to 0.0075 % below 0.84. On the coarsest grid it drifts from 0.05 to 0.09 % in the same time.",
+   "The cause is not known. Another code, the Einstein Toolkit, runs the same hole; its numbers are read before a cause is named."
+  ],
+  "limits": "One hole, at rest, for 98M. It says nothing about longer runs, moving holes or gravitational waves far away.",
+  "sources": [
+   [
+    "The criteria, committed before the run",
+    "https://github.com/ncnielsen/roemer/blob/d3742444/verification/fuka-hole/PLAN.md"
+   ],
+   [
+    "The verdict and the results",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole/results"
+   ],
+   [
+    "The run file",
+    "https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole/runs-4"
    ]
   ]
  },
