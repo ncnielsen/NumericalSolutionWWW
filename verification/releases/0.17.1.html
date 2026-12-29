@@ -69,6 +69,8 @@
 <tr><th scope="row">Python packages</th><td class="r">21</td><td class="r">0</td><td class="r">0</td><td class="r">2&nbsp;s</td><td>Intel Core i7-1185G7, 4 threads</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">Run files on both devices</th><td class="r">6</td><td class="r">0</td><td class="r">0</td><td class="r">3&nbsp;min&nbsp;02&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
 <tr><th scope="row">Options on the card</th><td class="r">51</td><td class="r">0</td><td class="r">0</td><td class="r">35&nbsp;min&nbsp;33&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Cost of matter, a measurement on the card</th><td class="r">0</td><td class="r">1</td><td class="r">0</td><td class="r">6&nbsp;min&nbsp;47&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill fail">Failed</span></td></tr>
+<tr><th scope="row">GPU suite, emulated, with the address checker</th><td class="r">419</td><td class="r">0</td><td class="r">51</td><td class="r">1&nbsp;h&nbsp;10&nbsp;min&nbsp;20&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 16 threads</td><td><span class="pill done">Passed</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -123,6 +125,8 @@
 <li><strong>Python packages:</strong> <code>python -m pytest python/tests</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/f2be8b8bb547212a42701da4116c8e572c8ff104"><code>f2be8b8</code></a>.</li>
 <li><strong>Run files on both devices:</strong> <code>cargo test --release -p roemer-gpu --test run_files_on_both_devices -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/71d9296f5f32e57a3554fa0f73c972cd33379eed"><code>71d9296</code></a>.</li>
 <li><strong>Options on the card:</strong> <code>cargo test --release -p roemer-gpu --test '*_on_the_card' -- --test-threads 1; cargo test --release -p roemer --test scalar_field_extension -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/71d9296f5f32e57a3554fa0f73c972cd33379eed"><code>71d9296</code></a>.</li>
+<li><strong>Cost of matter, a measurement on the card:</strong> <code>cargo test --release -p roemer-gpu --lib cost_of_matter -- --ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/71d9296f5f32e57a3554fa0f73c972cd33379eed"><code>71d9296</code></a>. For stars with M1 neutrinos the predicted time of a step is 15.2 % too low, where 15 % is allowed; in the repeat too, and in 0.17.0. The other four kinds of star met the criterion. No run uses this number and no result depends on it; the limit is not changed, and the release goes out with this miss on record.</li>
+<li><strong>GPU suite, emulated, with the address checker:</strong> <code>tools/memory-check.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/71d9296f5f32e57a3554fa0f73c972cd33379eed"><code>71d9296</code></a>.</li>
 </ul>
 <p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.17.1.json"><code>benchmarks/release_records/0.17.1.json</code></a> in the repository.</p>
 		</div>
