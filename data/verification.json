@@ -1429,32 +1429,32 @@
      "title": "Mini and massive boson stars, a second paper",
      "piece": "bosonstars",
      "kind": "paper",
-     "result": "<strong>The published numbers are met, but the check fails on our own accuracy.</strong> All eleven printed numbers of three stars agree within 0.39 units of their last digit (five or six digits). But halving the solver&rsquo;s radial step moves two of the radii by 0.40 and 0.63 units, and a quarter was allowed. One radius in the table was left out beforehand because the paper contradicts itself there.",
+     "result": "All eleven printed numbers of three stars agree within 0.46 units of their last digit (five or six digits), and halving the solver&rsquo;s radial step moves none by more than 0.001 units. <strong>It failed at first:</strong> on 24 December 2026 the step moved two of the radii by 0.40 and 0.63 units, where a quarter is allowed. The solver was repaired in 0.16 and 0.17, and new runs on 29 December were judged by the same criteria, with the published numbers and our first result known. One radius in the table was left out beforehand because the paper contradicts itself there.",
      "expected": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
-     "verdict": "fail",
+     "verdict": "pass",
      "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
      "paper": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
      "quantity": "Mass, radius, frequency and central amplitude of three boson stars",
-     "outcome": "Largest difference 0.39 units; the step moves two radii by 0.40 and 0.63 units: failed",
+     "outcome": "Largest difference 0.46 units; half the step moves no number by more than 0.001 units: passed at the second attempt",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
-     "judged": "criteria set before the result was known",
-     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
+     "judged": "judged again after a failed first test, by the same criteria",
+     "judged_note": "the numbers were known; the record: <a href=\"https://github.com/ncnielsen/roemer/commit/44cb820f\"><code>44cb820f</code></a>"
     },
     {
      "since": "0.15",
      "title": "Solitonic boson stars with a very thin wall",
      "piece": "bosonstars",
      "kind": "paper",
-     "result": "<strong>The solver of 0.15 returned stars that were no solutions, and did not say so.</strong> It gave a star for every central amplitude asked for, without an error. But halving the radial step changed that star&rsquo;s frequency by 0.15 to 0.26, and nearly all its numbers were far from the published ones. The paper prints the frequency with 28 digits to show how finely it must be tuned; our solver works with 16. <strong>Repaired in 0.16.</strong> A test, written with the paper&rsquo;s numbers known, now holds both stars. This check has not been judged again, so it stays failed.",
+     "result": "<strong>Close, but not passed.</strong> With the solver of 0.17 the numbers of star II agree within 0.59 units of the last printed digit, where half a unit is allowed. For star I the search that belongs to this check ends beside the published star; a finer search finds it, within 0.29 units, but does not count here. <strong>The solver of 0.15 returned stars that were no solutions, and did not say so</strong> (24 December 2026): seven of eight numbers were missed. That was repaired in 0.16. The new runs of 29 December were judged by the same criteria, with the numbers known.",
      "expected": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
      "verdict": "fail",
      "mark": "every printed number within half a unit of its last digit, up to one and a half units undecided; half the radial step moves a number by at most a quarter of a unit",
      "paper": "<a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>, Table II",
      "quantity": "Mass, radius and frequency of two solitonic boson stars (&sigma;<sub>0</sub> = 0.05)",
-     "outcome": "Seven of eight numbers missed: failed",
+     "outcome": "Star II up to 0.59 units off, 0.5 allowed; star I not reached by the check&rsquo;s own search: failed",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/3f7f70e6\"><code>3f7f70e6</code></a>, 24 Dec 2026, before the runs",
      "judged": "criteria set before the result was known",
-     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed"
+     "judged_note": "the program that judges was repaired (<a href=\"https://github.com/ncnielsen/roemer/commit/fb425725\"><code>fb425725</code></a>) before any result was read; no criterion changed; runs repeated on 29 Dec with 0.17, the numbers known: <a href=\"https://github.com/ncnielsen/roemer/commit/44cb820f\"><code>44cb820f</code></a>"
     },
     {
      "since": "0.15",
@@ -2244,7 +2244,7 @@
    "piece": "Boson and Proca stars",
    "page": "verification/fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>; <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>; <a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>; <a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>; <a href=\"https://arxiv.org/abs/1806.07779\">arXiv:1806.07779</a>",
-   "comment": "<span data-check=\"fields-1:fail fields-12:fail fields-13:fail fields-14:pass fields-15:fail fields-16:fail fields-17:fail fields-18:pass\">The equilibrium stars agree with the published values within 0.2&nbsp;%, but two of ten numbers miss the criterion, half a unit of the last printed digit. A second, independent solution agrees with ours. Of five new comparisons, with criteria set before the runs, one passes (ultra-compact boson stars) and four fail; for solitonic stars with a very thin wall the solver of 0.15 returned stars that are no solutions and did not say so. Repaired in 0.16, it returned none among 17,272 stars; but in new comparisons with six more papers all three kinds of star that had failed fail again, though 25 of 28 Proca stars of one paper agree to the fifth decimal. Another author’s public code agrees with ours, not with the paper, for all stars of three of those papers; why the papers differ is not known. A star that crosses the grid keeps its size and its boson number, but moves 6.1&nbsp;% too slowly in the coordinates of the grid: failed.</span>"
+   "comment": "<span data-check=\"fields-1:fail fields-12:pass fields-13:fail fields-14:pass fields-15:fail fields-16:fail fields-17:fail fields-18:pass\">The equilibrium stars agree with the published values within 0.2&nbsp;%, but two of ten numbers miss the criterion, half a unit of the last printed digit. A second, independent solution agrees with ours. Of five new comparisons, with criteria set before the runs, two pass (ultra-compact boson stars, and mini and massive ones at the second attempt) and three fail; for solitonic stars with a very thin wall the solver of 0.15 returned stars that are no solutions and did not say so. Repaired in 0.16, it returned none among 17,272 stars; but in new comparisons with six more papers all three kinds of star that had failed fail again, though 25 of 28 Proca stars of one paper agree to the fifth decimal. Another author’s public code agrees with ours, not with the paper, for all stars of three of those papers; why the papers differ is not known. A star that crosses the grid keeps its size and its boson number, but moves 6.1&nbsp;% too slowly in the coordinates of the grid: failed.</span>"
   },
   {
    "key": "collision",
