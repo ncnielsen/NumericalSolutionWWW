@@ -1196,6 +1196,59 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.17",
+     "title": "Neutrino losses of a hot star, as the grid is refined",
+     "piece": "magnetic",
+     "kind": "exact",
+     "result": "The neutrino light of a hot star at rest, 1.5 solar masses at 10&nbsp;MeV, on finer and finer grids, against the limit computed separately along lines through the star. Roemer itself ran at spacings from 0.6 to 0.075. A second solver of the same equations, which agrees with it to 0.2&nbsp;%, went on to 0.019. The light approaches the limit, and five of seven criteria are met. <strong>Two are missed narrowly:</strong> at a spacing of 0.019 the light of the electron neutrinos is still 2.5&nbsp;% too low, where 2&nbsp;% was allowed, and one eighth of the star agrees with the whole star to 4&times;10<sup>&minus;7</sup>, where 10<sup>&minus;8</sup> was asked. The light leaves from a layer only about 0.15 thick, so ordinary grids give far too little of it: 41&nbsp;% too little at a spacing of 0.15, and 87&nbsp;% at 0.6. Lengths are in units of the Sun&rsquo;s mass, 1.48&nbsp;km.",
+     "expected": "The same scheme with zero spacing, integrated separately along the nearest axis",
+     "verdict": "fail",
+     "mark": "at the finest spacing the light within 2&nbsp;% of the limit and the mean energies within 1&nbsp;%; one eighth of the star equal to the whole to 10<sup>&minus;8</sup>",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/94c0af9b\"><code>94c0af9b</code></a>, 27 Dec 2026, before the program",
+     "judged": "criteria set before the result was known",
+     "outcome": "Light 2.5&nbsp;% below the limit at the finest spacing, 2&nbsp;% allowed: failed narrowly; five of seven criteria are met",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/94c0af9b/verification/neutrino-leakage-convergence/PLAN.md",
+      "list": [
+       {
+        "criterion": "The limit itself: half the steps change it by less than 0.1&nbsp;%",
+        "ours": "0.03&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "A second program for the limit agrees within 2&nbsp;%",
+        "ours": "0.06&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Two spheres with a known answer: order at least 1.8 and an error below 1&nbsp;% for the smooth one",
+        "ours": "order 2.00, 0.015&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "In both spheres the depths lie between their known bounds",
+        "ours": "they do",
+        "verdict": "met"
+       },
+       {
+        "criterion": "One eighth of the star against the whole: 10<sup>&minus;8</sup>",
+        "ours": "4.4&times;10<sup>&minus;7</sup>",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "A second solver of the same equations within 1&nbsp;% of the program",
+        "ours": "0.2&nbsp;% and 0.1&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "At the finest spacing: light within 2&nbsp;%, mean energies within 1&nbsp;%, the error falling",
+        "ours": "light 2.5&nbsp;% too low; energies 0.6&nbsp;%; falling",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/neutron-stars.html"
