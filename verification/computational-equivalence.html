@@ -43,6 +43,7 @@
 		<div class="kicker">Verification</div>
 		<h1>Computational equivalence</h1>
 		<p class="lead">Some results must be computationally equivalent: not approximately equal but identical to the last bit. Nearly all the tests require exactly that, so that a difference between two runs is physics, not hardware, restarts or chance.</p>
+		<div class="callout" id="rtx-50"><strong>Do not compute neutron stars on an NVIDIA RTX 50 card with Roemer 0.17.1 or earlier.</strong> On 30 December 2026 we found that NVIDIA&rsquo;s run-time compiler translates part of our code for matter wrongly for this newest generation of cards (Blackwell). On an RTX 5080, stars with a magnetic field, with neutrinos or with the more accurate flux method HLLC got wrong values. Black holes and gravitational waves without matter were not affected in our tests, and neither was any older card. Roemer 0.18.0 will give these cards the program of an RTX 40 card, which their driver translates; with it all 53 tests of run-file options pass on the RTX 5080, and the rest are running. Until then, compute stars on another card or on the processor.</div>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
