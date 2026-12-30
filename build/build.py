@@ -857,6 +857,7 @@ def verification_status(facts):
 JUDGED = ("criteria set before the result was known",
           "criteria set after an earlier result was known",
           "judged again after a failed first test, by the same criteria",
+          "passed again on a new case, with the criteria set before it",
           "criteria changed after a first miss, before the runs judged",
           "not recorded when the criteria were set")
 

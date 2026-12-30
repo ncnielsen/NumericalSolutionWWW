@@ -26,15 +26,15 @@
      "piece": "spacetime",
      "kind": "paper",
      "tests": ["solver/tests/convergence_formulations.rs:linear_wave_converges_for_every_formulation"],
-     "result": "Phase error at T = 1000: &minus;87.42 / &minus;5.41 / &minus;0.58&times;10<sup>&minus;4</sup> rad (Z4c), &minus;87.42 / &minus;5.42 / &minus;0.62&times;10<sup>&minus;4</sup> rad (CCZ4). Loss of amplitude: 244.9 / 8.1 / 2.9&times;10<sup>&minus;5</sup> (Z4c), 245.0 / 8.2 / 2.8&times;10<sup>&minus;5</sup> (CCZ4). At &rho; = 4 what is left is rounding error, so this does not confirm the order there.",
+     "result": "Phase error at T = 1000: &minus;87.42 / &minus;5.41 / &minus;0.58&times;10<sup>&minus;4</sup> rad (Z4c), &minus;87.42 / &minus;5.42 / &minus;0.62&times;10<sup>&minus;4</sup> rad (CCZ4). Loss of amplitude: 244.9 / 8.1 / 2.9&times;10<sup>&minus;5</sup> (Z4c), 245.0 / 8.2 / 2.8&times;10<sup>&minus;5</sup> (CCZ4). At &rho; = 4 what is left is rounding error, so this does not confirm the order there. <a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, with half the artificial smoothing, a shorter time step and a grid of &rho; = 3, met the same limits: phase error &minus;87.14 and &minus;1.01&times;10<sup>&minus;4</sup> rad at &rho; = 1 and 3, where theory gives &minus;87.26 and &minus;1.08&times;10<sup>&minus;4</sup>.",
      "expected": "Theory of the scheme: &minus;87.56 / &minus;5.47 / &minus;0.34&times;10<sup>&minus;4</sup> rad; 245.0 / 7.7 / 0.24&times;10<sup>&minus;5</sup>. <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>: &minus;87.4 / &minus;5.3 / &minus;0.3&times;10<sup>&minus;4</sup> rad; 245 / 11 / 0.5&times;10<sup>&minus;5</sup>",
      "verdict": "pass",
      "mark": "phase and amplitude within 5&nbsp;% of the theory plus 5&times;10<sup>&minus;5</sup>, for the rounding error",
      "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
      "quantity": "Linear wave: phase and amplitude after 1000 crossing times",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
-     "judged": "criteria set after an earlier result was known",
-     "outcome": "All 18 criteria met, for both formulations"
+     "judged": "passed again on a new case, with the criteria set before it",
+     "outcome": "All 18 criteria met, for both formulations; met again on a new case"
     },
     {
      "since": "0.2",
@@ -72,15 +72,15 @@
      "piece": "spacetime",
      "kind": "paper",
      "tests": ["solver/tests/convergence_algebraic.rs:testbeds_converge_for_every_formulation", "solver/src/spacetime/testbeds.rs:short_runs_converge"],
-     "result": "CCZ4: 1000 crossing times at every &rho;; phase error at T = 900 0.0784 / 0.0049 rad at &rho; = 2 / 4. Z4c: order 4.00 at T = 10; it too lasts 1000 crossing times, but there is no published value to judge that by. <strong>With the puncture gauge (Z4c)</strong> no run crashes, and no more than that was asked. But the lapse wave does not die out: at T = 1000 it is 1.3 / 1.2 / 1.4 times its first size, as at <a href=\"verification/spacetime-benchmarks.html#benchmarks-3\">the wave without a shift</a>, where that counts as failed.",
+     "result": "CCZ4: 1000 crossing times at every &rho;; phase error at T = 900 0.0784 / 0.0049 rad at &rho; = 2 / 4. Z4c: order 4.00 at T = 10; it too lasts 1000 crossing times, but there is no published value to judge that by. <strong>With the puncture gauge (Z4c)</strong> no run crashes, and no more than that was asked. But the lapse wave does not die out: at T = 1000 it is 1.3 / 1.2 / 1.4 times its first size, as at <a href=\"verification/spacetime-benchmarks.html#benchmarks-3\">the wave without a shift</a>, where that counts as failed. <a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, CCZ4 on grids of &rho; = 3 and 5, met limits scaled from the paper in the same way: 0.0155 and 0.0020 rad, where 0.0247 and 0.0032 are allowed.",
      "expected": "0.062 / 0.0039 rad, scaled from A = 0.1 in <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>",
      "verdict": "pass",
      "mark": "CCZ4: 1000 crossing times, phase at most 0.125 / 0.0078 rad; Z4c: order 3.5&ndash;4.5; puncture gauge: no crash",
      "paper": "<a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>, scaled",
      "quantity": "Shifted gauge wave, A = 0.01: phase over 900 crossing times",
-     "outcome": "0.0784 / 0.0049 rad; Z4c order 4.00",
+     "outcome": "0.0784 / 0.0049 rad; Z4c order 4.00; met again on a new case",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
-     "judged": "criteria set after an earlier result was known"
+     "judged": "passed again on a new case, with the criteria set before it"
     },
     {
      "since": "0.2",
@@ -659,16 +659,16 @@
      "piece": "fluid",
      "kind": "paper",
      "tests": ["solver/tests/shock_tube_marks.rs:shock_tube_meets_the_published_accuracy_at_400_zones"],
-     "result": "The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller with 400 zones: behind the shock the velocity is 0.71394 (&minus;0.007&nbsp;%), the pressure +0.05&nbsp;%, the shell&rsquo;s density +0.7&nbsp;%, and the contact is 7 zones wide. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>.",
+     "result": "The relativistic shock tube of Mart&iacute; &amp; M&uuml;ller with 400 zones: behind the shock the velocity is 0.71394 (&minus;0.007&nbsp;%), the pressure +0.05&nbsp;%, the shell&rsquo;s density +0.7&nbsp;%, and the contact is 7 zones wide. A flat 3D shock tube equals the 1D one to 1.5&times;10<sup>&minus;15</sup>. <a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, with other densities and pressures on both sides, met the same limits: velocity &minus;0.001&nbsp;%, pressure +0.011&nbsp;%, density +0.41&nbsp;%, contact 6 zones wide.",
      "expected": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>, Table 7 and the exact solution (velocity 0.7139903)",
      "verdict": "pass",
      "mark": "velocity and pressure within 0.1&nbsp;%, density within 5&nbsp;%, contact at most 14 zones; asserted in a test",
      "paper": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>",
      "quantity": "Relativistic shock tube: velocity, pressure, density, width of the contact",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5449c4de\"><code>5449c4de</code></a>, 23 Dec 2026",
-     "judged": "criteria set after an earlier result was known",
+     "judged": "passed again on a new case, with the criteria set before it",
      "judged_note": "only the peak velocity was known",
-     "outcome": "&minus;0.007&nbsp;%, +0.05&nbsp;%, +0.7&nbsp;%, 7 zones"
+     "outcome": "&minus;0.007&nbsp;%, +0.05&nbsp;%, +0.7&nbsp;%, 7 zones; met again on a new case"
     },
     {
      "since": "0.3",
@@ -1274,15 +1274,15 @@
      "piece": "harmonic",
      "kind": "paper",
      "tests": ["solver/src/spacetime/gh/tests.rs:constraint_damping_rates_of_gundlach_et_al"],
-     "result": "With damping &kappa; = 20 the constraints decay at the rates 2.220438 and 17.779562, their time component at 1.012542 and 38.987168. With &kappa; = 2 they oscillate as they decay: rate 1.000000, frequency 6.203097; time component 2.000059 and 5.956388. The largest relative error of any rate is 1.3&times;10<sup>&minus;4</sup>. One rate of the theory, a constant violation that does not decay, cannot be produced in this test and is not judged.",
+     "result": "With damping &kappa; = 20 the constraints decay at the rates 2.220438 and 17.779562, their time component at 1.012542 and 38.987168. With &kappa; = 2 they oscillate as they decay: rate 1.000000, frequency 6.203097; time component 2.000059 and 5.956388. The largest relative error of any rate is 1.3&times;10<sup>&minus;4</sup>. One rate of the theory, a constant violation that does not decay, cannot be produced in this test and is not judged. <a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, with damping &kappa; = 10 and 40, met the same limit: the largest relative error of a rate is 2.5&times;10<sup>&minus;5</sup>.",
      "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>: 2.220438 and 17.779562; 1.012594 and 38.987406; 1 and 6.203097; 2 and 5.956376",
      "verdict": "pass",
      "mark": "every rate within 1&nbsp;%",
      "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>",
      "quantity": "Constraint-damping rates",
      "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/7683d41a\"><code>7683d41a</code></a>, 23 Dec 2026, before this judgement",
-     "judged": "criteria set after an earlier result was known",
-     "outcome": "Largest relative error 1.3&times;10<sup>&minus;4</sup>"
+     "judged": "passed again on a new case, with the criteria set before it",
+     "outcome": "Largest relative error 1.3&times;10<sup>&minus;4</sup>; met again on a new case"
     },
     {
      "since": "0.11",
