@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>Domain decomposition</h1>
-		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Since 0.15: on several cards of one computer for everything listed <a href="#physics">below</a> but light and excised black holes, and on two computers for black holes.</p>
+		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Since 0.15: on several cards of one computer for everything listed <a href="#physics">below</a> but light and excised black holes, and on two computers for black holes. <a href="#measured-0.18">Neutron stars and cosmology on two computers</a> come with release 0.18.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -62,7 +62,7 @@
 	<div class="layout">
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#physics">Which physics it covers</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#full-run">A whole run at 0.004&nbsp;M</a></li><li><a href="#short-run">The shortest run that gives the whole time</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
-<div class="callout"><p><strong>The measured times on this page are of versions before 0.17.</strong> Since 0.17 one card computes a spacetime without matter <a href="gpus.html#faster">faster</a>, while the copies take as long as before, so a second card or computer brings less than those numbers say. It is not measured anew yet. The <a href="#full-run">calculated times of two whole runs</a> are of 0.17.</p></div>
+<div class="callout"><p><strong>The measured times on this page are of versions before 0.17</strong>, but for <a href="#measured-0.18">five small runs with 0.18</a>. Since 0.17 one card computes a spacetime without matter <a href="gpus.html#faster">faster</a>, while the copies take as long as before, so a second card or computer brings less than those numbers say. Large runs are not measured anew yet. The <a href="#full-run">calculated times of two whole runs</a> are of 0.17.</p></div>
 <h2 id="how">The idea</h2>
 <p>Space is cut, not time. In the equations Roemer solves, spacetime is a stack of slices, each a three-dimensional space at one moment. The program computes each slice from the one before it. Domain decomposition cuts the slice into blocks: each GPU owns some of them, with all the values at their points, and all GPUs go forward in time together.</p>
 <p>A slice is not one plain grid. With <strong>adaptive mesh refinement</strong> it is covered by boxes inside boxes, with finer points where more happens, such as near a black hole. The boxes move and change size during the run. Every box is cut by itself, so each GPU has a part of the coarse boxes and a part of the fine ones.</p>
@@ -292,8 +292,8 @@
 <tbody>
 <tr><td>Black holes as punctures (Z4c, CCZ4, Z4cc, BSSN)</td><td>Nothing: this is the case described above. 22 values per point, 3 layers.</td><td><span class="pill done">Two computers, 0.15</span></td></tr>
 <tr><td>Boson stars, Proca stars and light</td><td>More values per point. Light on several cards ran only in tests with emulated cards.</td><td><span class="pill done">Works today, on several cards in one computer</span></td></tr>
-<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill done">Works today, on up to four cards in one computer</span></td></tr>
-<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill done">Works today, on up to four cards in one computer</span></td></tr>
+<tr><td>Neutron stars, with magnetic fields and neutrinos</td><td>Up to 4 layers. What flows through the faces between levels is passed on too, so that no mass is lost. Work per point is uneven.</td><td><span class="pill done">Works today, on up to four cards in one computer</span><br><span class="pill wip"><a href="../roadmap.html#v0.18">Two computers, 0.18</a></span></td></tr>
+<tr><td>Cosmology</td><td>The grid is periodic: the last block borders the first.</td><td><span class="pill done">Works today, on up to four cards in one computer</span><br><span class="pill wip"><a href="../roadmap.html#v0.18">Two computers, 0.18</a></span></td></tr>
 <tr><td>Black holes with the inside cut out (generalized harmonic, scalar&ndash;Gauss&ndash;Bonnet, superradiance)</td><td>The same 3 layers. The values at the edge of the cut-out region may come from another block.</td><td><span class="pill todo">Planned, after 1.0</span></td></tr>
 </tbody>
 </table>
@@ -535,10 +535,22 @@
 <tr><td>Two black holes, 3.2 million points</td><td>5.5&nbsp;s</td><td>2.5&nbsp;s</td><td>2.20</td></tr>
 </tbody></table></div>
 <p>Small grids gain least. <strong>The program&rsquo;s own estimate of the time is not good yet</strong> on these cards: for cosmology it is about half of what a step takes. There are more measurements in <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
-<p><strong>Not run on real cards:</strong> light on several cards, and anything but black holes on two computers. In tests with emulated cards no value differs.</p>
+<p><strong>Not run on real cards:</strong> light on several cards. On two computers, light too, and boxes with stars that move and merge. In tests with emulated cards no value differs. Boson and Proca stars do not run on two computers yet.</p>
+<h3 id="measured-0.18">Neutron stars and cosmology on two computers, with 0.18</h3>
+<p>These five runs were made on 30 December 2026 with the program of 0.18.0, which is <a href="../roadmap.html#v0.18">not released yet</a>. An RTX 4090 and an RX 9070 XT, in two computers joined by a network cable, computed each run together; then the RTX 4090 computed it alone. <strong>Every field has the same values, to the last bit.</strong> The cable carried about 0.27&nbsp;GB/s.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Run</th><th>RTX 4090 alone</th><th>Two computers</th><th>Times as fast</th></tr></thead>
+<tbody>
+<tr><td>A universe, 192&sup3; points</td><td>141&nbsp;s</td><td>136&nbsp;s</td><td>1.04</td></tr>
+<tr><td>One black hole with the CCZ4 equations, 9 levels</td><td>129&nbsp;s</td><td>115&nbsp;s</td><td>1.12</td></tr>
+<tr><td>Two neutron stars, 7 levels</td><td>54&nbsp;s</td><td>84&nbsp;s</td><td>0.64</td></tr>
+<tr><td>A magnetised star with neutrino transport (M1)</td><td>58&nbsp;s</td><td>80&nbsp;s</td><td>0.73</td></tr>
+<tr><td>A magnetised star with neutrino leakage</td><td>50&nbsp;s</td><td>86&nbsp;s</td><td>0.58</td></tr>
+</tbody></table></div>
+<p>These are whole runs, with their start and their output, made once each while other work ran on the RTX 4090&rsquo;s computer, so the times are rough. All five are small. Stars exchange more at the borders of their blocks than black holes do, and at this size the cable costs more time than the second card saves. Larger runs have not been timed with 0.18.</p>
 
 <h2 id="status">Status</h2>
-<p>Works today for black holes on two computers and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. The guide explains <a href="../docs/gpu.html#several-cards-and-two-computers">how to use it</a>.</p>
+<p>Works today for black holes on two computers (neutron stars and cosmology with <a href="../roadmap.html#v0.18">release 0.18</a>) and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. The guide explains <a href="../docs/gpu.html#several-cards-and-two-computers">how to use it</a>.</p>
 <p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. Tested on real cards: two computers, one with an NVIDIA and one with an AMD card, and four NVIDIA A100 cards in one computer. The connection is not encrypted: use a direct cable or a network you trust.</p>
 <p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. The internet is too slow.</p>
 <p>The order of the work is on the <a href="../roadmap.html">roadmap</a>.</p>

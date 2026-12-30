@@ -42,7 +42,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>From one processor to many graphics cards</h1>
-		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on a processor or on one graphics card, also when it is larger than the card&rsquo;s memory; many independent runs spread over the machines at hand; and one large black-hole run can use the cards of two computers. Every level keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
+		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on a processor or on one graphics card, also when it is larger than the card&rsquo;s memory; many independent runs spread over the machines at hand; and one large run can use the cards of two computers: black holes today, neutron stars and cosmology with <a href="roadmap.html#v0.18">release 0.18, which is still to come</a>. Every level keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -60,7 +60,7 @@
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Five levels of scaling</a></li><li><a href="#what">What scales how</a></li><li><a href="#measured">Measured performance</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Five levels of scaling</a></li><li><a href="#pending">Results that wait for a release</a></li><li><a href="#what">What scales how</a></li><li><a href="#measured">Measured performance</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="levels">Five levels of scaling</h2>
 <p id="now">From a laptop&rsquo;s processor to many graphics cards. A computation can use the level that fits it, and the first three also work inside a distributed cluster.</p>
@@ -84,13 +84,30 @@
 <p class="more"><a href="scalability/cluster.html">Distributed cluster &rarr;</a></p></li>
 <li id="level-domain"><h3>Domain decomposition</h3>
 <p>One run cut into blocks over many GPUs, which exchange the borders of their blocks every step.</p>
-<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.</dd><dt>Measured</dt><dd>Four A100 cards run a pair of black holes 3.99 times as fast as one (25 December 2026, version 0.15.0). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).</dd></dl>
+<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT; for neutron stars and cosmology on two computers with <a href="roadmap.html#v0.18">0.18, not released yet</a>. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.</dd><dt>Measured</dt><dd>Four A100 cards run a pair of black holes 3.99 times as fast as one (25 December 2026, version 0.15.0). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).</dd></dl>
 <p class="more"><a href="scalability/multi-gpu.html">Domain decomposition &rarr;</a></p></li>
 </ol>
 <!-- /gen:scaling_definitions -->
 
+<h2 id="pending">Results that wait for a release</h2>
+<p>These results were found with a version that is not released yet, or wait for a run that is still going. They are told here as soon as we have them. The <a href="roadmap.html">roadmap</a> says what each version brings and how far it is; until then the program you can install does not have what the row describes.</p>
+<!-- gen:pending:scalability -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th style="width:190px">What</th><th>Result</th><th style="width:120px">State</th><th style="width:110px">Waits for</th></tr></thead>
+<tbody>
+<tr><td><strong>Neutron stars and cosmology on two computers</strong></td><td>Five runs on an RTX 4090 and an RX 9070 XT in two computers, joined by a network cable (30 December 2026). <strong>Every field has the values of the RTX 4090 alone, to the last bit.</strong> At these small sizes <a href="scalability/multi-gpu.html#measured-0.18">two computers do not save time</a>: the black hole and the universe run about as fast as on one card, the stars take about one and a half times as long. What is gained is room for larger runs.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
+<tr><td><strong>Less memory on the card for stars</strong></td><td>Runs of stars on refined grids take 28 to 29&nbsp;% less of an RTX 4090&rsquo;s memory. Our largest planned run of a star should need 12.4&nbsp;GB in place of 18.7 (calculated). With the change a step takes between 0.63 and 1.03 times as long as before; one of seven cases missed its limit narrowly, with 3.1&nbsp;% more time where 3&nbsp;% was allowed. No value changes.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
+<tr><td><strong>The price of the more accurate gravity inside stars</strong></td><td>With <code>coupling = "fourth_order"</code> a time step takes 1.38 times as long on an RTX 4090. We had allowed 1.25, so this criterion is missed, and the option is off unless a run asks for it.</td><td><span class="pill fail">Failed</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
+<tr><td><strong>Every GPU test on a data-centre card</strong></td><td>286 of 286 GPU tests passed on a rented A100 with the program of 0.18.0. Of its 23 regression tests 18 give the stored values. The other five give those that the rented computer&rsquo;s own processor gives: its mathematics library is older, as with 0.17.1.</td><td><span class="pill done">Passed</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
+<tr><td><strong>One hole, two programs</strong></td><td>Roemer took 3&nbsp;hours 43&nbsp;minutes on one RTX 4090 for a fast-spinning black hole to t = 399M. The Einstein Toolkit has the same hole under way with the same spacing, on 12 cores of a Ryzen 9 7950X3D, and we expected about 43&nbsp;hours from its first part. It computes half of the grid, using the mirror symmetry, and Roemer all of it. <strong>This does not say which program is faster:</strong> the hardware, the equations and what is written to disk all differ. The time is given again when the run has ended.</td><td><span class="pill wip">In progress</span></td><td>The Toolkit&rsquo;s run, about 1 January</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:pending:scalability -->
+
 <h2 id="what">What scales how</h2>
-<p>Which computation runs at which of the five levels today, and what is planned.</p>
+<p>Which computation runs at which of the five levels today, and what is planned. Neutron stars and cosmology run on several cards of one computer today, and on two computers with <a href="roadmap.html#v0.18">release 0.18</a>.</p>
 <!-- gen:scaling_table -->
 <ul class="scale-legend">
 <li><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> A test shows it.</li>
@@ -166,7 +183,7 @@
 <li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: On a Radeon RX 9070 XT, December 2026. Same results as the processor.</li>
 <li><strong>Hardware acceleration with RAM expansion.</strong> On refined grids: the coarse boxes wait in the computer's memory.</li>
 <li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
-<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a pair of stars has every value of the RTX 4090 alone. Boxes that move and merge have run in emulation only. The speed has not been measured. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card. Four cards run a pair of stars 3.10 times as fast as one. Stars on one level need one card, unless they have a magnetic field or a table.</li>
+<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a pair of stars has every value of the RTX 4090 alone. Boxes that move and merge have run in emulation only. Such small runs take 1.4 to 1.7 times as long as on the RTX 4090 alone; larger ones have not been timed. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card. Four cards run a pair of stars 3.10 times as fast as one. Stars on one level need one card, unless they have a magnetic field or a table.</li>
 </ul>
 </details>
 <details class="scale-card">
@@ -176,7 +193,7 @@
 <li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: On a Radeon RX 9070 XT, December 2026. Same results as the processor.</li>
 <li><strong>Hardware acceleration with RAM expansion.</strong> As for neutron stars.</li>
 <li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
-<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a magnetised star with a table and neutrinos has every value of the RTX 4090 alone. The speed has not been measured. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card.</li>
+<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a magnetised star with a table and neutrinos has every value of the RTX 4090 alone. Such small runs take 1.4 to 1.7 times as long as on the RTX 4090 alone; larger ones have not been timed. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card.</li>
 </ul>
 </details>
 <details class="scale-card">
@@ -186,7 +203,7 @@
 <li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. AMD: On a Radeon RX 9070 XT, December 2026. Same results as the processor.</li>
 <li><strong>Hardware acceleration with RAM expansion.</strong> Tested with transport and with leakage.</li>
 <li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
-<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a magnetised star with each of the two schemes has every value of the RTX 4090 alone. The star was cold, so little light left it. The speed has not been measured. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card. One of eight comparisons on four cards, transport with a magnetic field, ran out of time.</li>
+<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a magnetised star with each of the two schemes has every value of the RTX 4090 alone. The star was cold, so little light left it. Such small runs take 1.4 to 1.7 times as long as on the RTX 4090 alone; larger ones have not been timed. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card. One of eight comparisons on four cards, transport with a magnetic field, ran out of time.</li>
 </ul>
 </details>
 <details class="scale-card">
@@ -216,7 +233,7 @@
 <li><strong>Hardware acceleration.</strong> NVIDIA: Same results as the processor. The experimental expanding exterior runs on the processor only. AMD: On a Radeon RX 9070 XT, December 2026. Same results as the processor. The experimental expanding exterior runs on the processor only.</li>
 <li><strong>Hardware acceleration with RAM expansion.</strong> Would bring the papers' 512³ grid (121 GB) to one card.</li>
 <li><strong>Distributed cluster.</strong> Runs resume from a checkpoint.</li>
-<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a universe of 192³ points has every value of the RTX 4090 alone. The speed has not been measured. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card. Four cards run 384³ points 3.30 times as fast as one.</li>
+<li><strong>Domain decomposition.</strong> Two computers: In two computers, an RTX 4090 and an RX 9070 XT joined by a cable, 30 December 2026: a universe of 192³ points has every value of the RTX 4090 alone. That small universe took 136 s, against 141 s on the RTX 4090 alone. Several cards in one computer: On up to four NVIDIA A100 cards in one computer, 25 December 2026: every value as on one card. Four cards run 384³ points 3.30 times as fast as one.</li>
 </ul>
 </details>
 <details class="scale-card">

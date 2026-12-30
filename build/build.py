@@ -687,8 +687,27 @@ def on_main(since, facts):
     return tuple(int(x) for x in since.split(".")) > released
 
 
+def not_released(version):
+    """The mark of a result found with a version that is not released yet; it leads to the version's row on the roadmap."""
+    return f'<span class="pill wip">found with <a href="roadmap.html#v{version}">{version}, not released yet</a></span>'
+
+
 def since_cell(since, facts):
-    return f'<span class="pill wip">on the main branch, for {since}</span>' if on_main(since, facts) else since
+    return not_released(since) if on_main(since, facts) else since
+
+
+def pending(place, facts):
+    """'Results that wait for a release' (data/pending.json): the rows of versions newer than the released one."""
+    rows = [r for r in load("pending.json")[place] if on_main(r["version"], facts)]
+    if not rows:
+        return "<p>None at the moment: every result here was found with a released version.</p>"
+    return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:190px">What</th><th>Result</th><th style="width:120px">State</th><th style="width:110px">Waits for</th></tr></thead>\n<tbody>\n'
+            + "".join(f'<tr><td><strong>{r["what"]}</strong></td><td>{r["result"]}</td><td><span class="pill {PENDING_PILL[r["state"]]}">{r["state"]}</span></td>'
+                      f'<td>{r.get("waits") or f"""<a href="roadmap.html#v{r["version"]}">Release {r["version"]}</a>"""}</td></tr>\n' for r in rows)
+            + "</tbody>\n</table>\n</div>")
+
+
+PENDING_PILL = {"Passed": "done", "Failed": "fail", "Tested": "todo", "Measured": "done", "In progress": "wip"}
 
 
 # data/verification.json: each row's verdict, its pill (class, label) and how the area's summary counts it
@@ -775,7 +794,7 @@ def verification_comparisons(a, facts):
         assert it.get("quantity") and it.get("fixed") and it.get("outcome"), f'{a["id"]}: {it["title"]}: paper without quantity, fixed or outcome'
     def verdict(it):
         cls, label, _ = VERDICT[it["verdict"]]
-        return f'<span class="pill {cls}">{label}</span>' + (f'<br><span class="pill wip">on the main branch, for {it["since"]}</span>' if on_main(it["since"], facts) else "")
+        return f'<span class="pill {cls}">{label}</span>' + (f'<br>{not_released(it["since"])}' if on_main(it["since"], facts) else "")
     rows = "".join(f'<tr><td>{it["paper"]}</td><td><a href="#{a["id"]}-{i}">{it["quantity"]}</a></td><td>{it["mark"]}</td><td>{it["fixed"]}</td><td>{judged_cell(it)}</td>'
                    f'<td>{it["outcome"]}</td><td>{verdict(it)}</td></tr>\n' for i, it in its)
     n = len(its)
@@ -788,7 +807,7 @@ def verification_comparisons(a, facts):
 
 
 def pill(word, facts=None, since=None):
-    extra = f'<br><span class="pill wip">on the main branch, for {since}</span>' if since and facts and on_main(since, facts) else ""
+    extra = f'<br>{not_released(since)}' if since and facts and on_main(since, facts) else ""
     return f'<span class="pill {PILL.get(word, "todo")}">{word}</span>{extra}'
 
 
@@ -1386,10 +1405,12 @@ def render(name, prefix, facts):
             if v.get("evidence"):
                 return v["evidence"]
             return "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in planned if s["version"] == v["version"]))
-        rows = "".join(f'<tr><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{evidence(v)}</td>'
+        rows = "".join(f'<tr id="v{v["version"].replace(" ", "-")}"><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{evidence(v)}</td>'
                        f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th>'
                 '<th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
+    if name.startswith("pending:"):
+        return pending(name.split(":")[1], facts)
     if name == "news_latest":
         latest = sorted([n for n in news if "summary" in n], key=lambda n: n["date"], reverse=True)[:3]
         return '<ul class="log">\n' + "".join(f'\t\t\t<li><strong>{n["headline"]}</strong> {n["summary"]}</li>\n' for n in latest) + "\t\t</ul>"
@@ -1586,6 +1607,8 @@ def build(check=False):
             if body is None:  # its source is not there: the committed text stays
                 return m.group(0)
             body = re.sub(r"\{\{(\w+)\}\}", lambda x: str(facts[x.group(1)]), body)
+            if m.group(1).startswith("scaling_"):  # the code repository's table says "since 0.18" also while 0.18 is still to come
+                body = re.sub(r"[Ss]ince (\d+\.\d+)\b", lambda x: f'{"With" if x.group(0)[0] == "S" else "with"} <a href="roadmap.html#v{x.group(1)}">{x.group(1)}, not released yet,</a>' if on_main(x.group(1), facts) else x.group(0), body)
             # links inside data entries are written relative to the site root
             if prefix and m.group(1) not in ("head",):
                 body = re.sub(r'href="(?!https?:|mailto:|#|\.\./)([^"]+)"', lambda x: f'href="{prefix}{x.group(1)}"', body)
@@ -1604,6 +1627,8 @@ def build(check=False):
         runs = measurement_runs(d)
         n = [on(p) for p in sorted({*measurements_pages(), *(f"verification/releases/{run_release(r)}.html" for r in runs if r["problem"] == "release")})]
         assert sum(n) == len(runs), f"{len(runs)} runs in the data, {sum(n)} on the pages: {n}"
+    if not any(on_main(r["version"], facts) for rows in ("verification", "scalability") for r in load("pending.json")[rows]):
+        print("notice: every result of data/pending.json is released: look for 'not released yet' and 'still to come' in the pages")
     if wrong:
         print("\n".join(wrong) + "\nsentences that contradict the data: correct each and its data-check")
         return 1

@@ -2454,5 +2454,81 @@
     "https://github.com/ncnielsen/roemer/blob/690acd46/verification/blind-stars-0.16/other-code/A1.md"
    ]
   ]
+ },
+ "blackholes-19": {
+  "equations": [
+   [
+    "M² = M_irr² + J²/(4 M_irr²)",
+    "The mass of a spinning hole from its horizon’s area (the irreducible mass) and its angular momentum J."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "mass 1, spin 0.84, at rest",
+    "FUKA 3.0.0’s data, as in the two checks of this hole with Z4c."
+   ],
+   [
+    "Equations",
+    "CCZ4, kappa1 = 0.02, kappa3 = 0.5",
+    "kappa3 is a constant of the CCZ4 equations; 1 is the usual value."
+   ],
+   [
+    "Grid",
+    "finest spacing 0.024, and 0.016 for the finer run",
+    "The Einstein Toolkit has the same spacing, 0.024."
+   ],
+   [
+    "End",
+    "101M, and 399M for the long run",
+    "The long run has the spacing 0.024."
+   ]
+  ],
+  "how": "The horizon is found again and again during the run. Its area gives the irreducible mass, and its angular momentum the spin.",
+  "story": [
+   "With the usual constants the hole lost 3.4 % of its mass in 101M, and at 258M only a third of it was left. That was found first.",
+   "Before anything was changed, the Einstein Toolkit ran the same hole with CCZ4. It kept the hole, with kappa3 = 0.5. With kappa3 = 1 and nothing else changed it lost 1.07 %. So the loss belongs to the equations with this value, in both programs.",
+   "The authors of CCZ4 had written in 2012 that black holes need a value below 1.",
+   "Roemer then got the setting, with the criteria written down before its first run. Why Roemer loses three times as much as the Toolkit with kappa3 = 1 is still open."
+  ],
+  "limits": "One hole at rest, with one spin. Moving holes, pairs and other spins have not been tried with this setting.",
+  "sources": [
+   [
+    "The criteria, committed before the runs",
+    "https://github.com/ncnielsen/roemer/blob/27264077/verification/fuka-hole/PLAN.md"
+   ],
+   [
+    "The results",
+    "https://github.com/ncnielsen/roemer/tree/3c8bbccb/verification/fuka-hole/results"
+   ]
+  ]
+ },
+ "stars-31": {
+  "equations": [],
+  "setup": [
+   [
+    "Star",
+    "1.5 solar masses, 10 MeV hot, at rest",
+    "A table of nuclear matter (LS220)."
+   ],
+   [
+    "Grid",
+    "spacings from 0.6 to 0.075 in Roemer, to 0.019 in a second solver",
+    "Lengths in units of the Sun’s mass, 1.48 km."
+   ]
+  ],
+  "how": "The light is added up over the star and compared with the same scheme integrated along lines through the star, which stands for infinitely small spacing.",
+  "story": [
+   "A second solver of the same equations went on where Roemer’s runs became too large. It agrees with Roemer to 0.2 %.",
+   "The light leaves from a layer only about 0.15 thick. That is why usual grids, with a spacing of 0.15 or more, give so little of it.",
+   "The transport scheme, M1, does not depend on this estimate; use it where the light matters."
+  ],
+  "limits": "This tests how the scheme behaves on a grid. It does not say that the simple scheme itself is right: that is only an estimate of real transport.",
+  "sources": [
+   [
+    "The criteria, committed before the program",
+    "https://github.com/ncnielsen/roemer/blob/94c0af9b/verification/neutrino-leakage-convergence/PLAN.md"
+   ]
+  ]
  }
 }
