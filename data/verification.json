@@ -607,6 +607,44 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.18",
+     "title": "The fast-spinning hole from FUKA with the CCZ4 equations",
+     "piece": "blackholes",
+     "kind": "code",
+     "result": "The same hole of spin 0.84, evolved with CCZ4 in place of Z4c and with the setting <code>kappa3 = 0.5</code>. It keeps its mass and spin as in the Einstein Toolkit: after 98M the two codes agree to 0.035&nbsp;% in mass and 0.005&nbsp;% in spin. A finer grid and a run four times as long confirm it. With <code>kappa3 = 1</code>, the default, the hole loses 3.4&nbsp;% of its mass in 101M, and in the Einstein Toolkit 1.1&nbsp;%. <a href=\"verification/open-problems.html#ccz4-spin\">Why ours loses more</a> is not known.",
+     "expected": "Einstein Toolkit, the same data and the same finest spacing of 0.024M: irreducible mass 0.88720 and angular momentum 0.83919 at 98.3M",
+     "verdict": "pass",
+     "mark": "the horizon shrinks by at most 0.1&nbsp;%; mass within 0.1&nbsp;% and spin within 0.2&nbsp;% of the Einstein Toolkit&rsquo;s",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/6d635561\"><code>6d635561</code></a>, 29 Dec 2026, before the runs; the finer and the longer run: <a href=\"https://github.com/ncnielsen/roemer/commit/27264077\"><code>27264077</code></a>, 30 Dec 2026",
+     "judged": "criteria set before the result was known",
+     "outcome": "Mass within 0.035&nbsp;% and spin within 0.005&nbsp;% of the Einstein Toolkit&rsquo;s, with <code>kappa3 = 0.5</code>",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/27264077/verification/fuka-hole/PLAN.md",
+      "list": [
+       {
+        "criterion": "The irreducible mass never falls by more than 0.1&nbsp;% to 101M",
+        "ours": "0.018&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "At 98.3M: irreducible mass within 0.1&nbsp;% and spin within 0.2&nbsp;% of the Einstein Toolkit&rsquo;s",
+        "ours": "0.035&nbsp;% and 0.005&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "On a finer grid, 0.016M: the mass never falls by more than 0.018&nbsp;%; at 98.3M it is within 0.05&nbsp;% of the run with Z4c, and the spin within 0.1&nbsp;% of 0.84",
+        "ours": "0.0003&nbsp;%; 0.016&nbsp;% and 0.039&nbsp;%",
+        "verdict": "met"
+       },
+       {
+        "criterion": "To 399M: the mass never falls by more than 0.3&nbsp;%, and the spin stays within 0.9&nbsp;% of 0.84",
+        "ours": "0.073&nbsp;%; 0.46&nbsp;%",
+        "verdict": "met"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/black-holes.html"
