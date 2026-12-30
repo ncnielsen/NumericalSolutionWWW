@@ -744,6 +744,8 @@ def verification_table(a, facts):
             continue
         rows = "".join(row(i, it) for i, it in numbered(a["items"]) if it["kind"] == k)
         out += f'<h3 id="{a["id"]}-{k}">{COMPARED_WITH[k]}</h3>\n'
+        if k == "exact" and rows:
+            out += '<p class="small">The right answers come from the mathematics. How close Roemer must come to them is a limit we chose ourselves.</p>\n'
         out += ('<div class="table-responsive">\n<table class="data verify">\n'
                 '<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th>'
                 f'<th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>\n<tbody>\n{rows}</tbody>\n</table>\n</div>\n'
