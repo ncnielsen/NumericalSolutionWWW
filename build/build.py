@@ -1448,7 +1448,8 @@ def render(name, prefix, facts):
                 '<th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>\n<tbody>\n' + rows + '</tbody>\n</table>\n</div>\n'
                 '<p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): test cases are the <code>#[test]</code> functions; '
                 'program code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside the tests; test code is the lines in test '
-                'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted.</small></p>')
+                'modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted. The <a href="verification.html#automated">Verification page</a> gives a larger number of tests: '
+                'what a run of the whole suite reports, with the examples in the documentation and one research project.</small></p>')
     if name == "planned_research":
         # data/studies.json "planned": open questions are research projects (Research page); comparisons with a published answer belong
         # to Verification's table (D48, verification_overview)
