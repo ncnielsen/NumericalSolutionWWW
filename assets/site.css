@@ -27,7 +27,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* a link to a section must not land under the menu, which stays at the top: its height and a little more */
+html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+@media (min-width: 961px) and (max-width: 1240px) { html { scroll-padding-top: 116px; } }
+@media (max-width: 960px) { html { scroll-padding-top: 78px; } }
 
 body {
   margin: 0;
@@ -587,7 +590,6 @@ figure.film { margin: 1.5rem 0; }
 figure.film video[poster$="waves2d.webp"] { aspect-ratio: 1 / 1; max-width: 560px; }
 .examples figcaption, figure.film figcaption { margin-top: .6rem; font-size: .95rem; color: var(--ink-soft); }
 
-figure.film[id] { scroll-margin-top: 112px; }
 p.more { margin: 1.4rem 0 0; font-weight: 600; }
 
 /* the gallery of animations: a still per animation, linked to its study */
@@ -721,7 +723,7 @@ table.lines tr:target td { background: var(--blue-100); }
   table.lines, table.lines tbody { display: block; }
   table.lines { font-size: .88rem; }
   table.lines thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  table.lines tr { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 .6rem; padding: .4rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+  table.lines tr { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 .6rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
   table.data.lines tr td, table.data.lines tr td:first-child { display: block; width: auto; border: 0; padding: 0; line-height: 1.45; overflow-wrap: anywhere; }
   table.lines tr td:first-child { grid-column: 1 / -1; font-weight: 600; color: var(--navy-800); }
   table.lines td:first-child dl, table.lines td:first-child small { font-weight: 400; color: var(--ink); }
@@ -735,7 +737,6 @@ table.lines tr:target td { background: var(--blue-100); }
 }
 
 /* Supported GPUs: the categories stand out as headings inside the table, with links to them above it */
-table.gpu-list tr.group { scroll-margin-top: 90px; }
 table.gpu-list tr.group td, table.gpu-list tr.group:target td { background: var(--blue-100); border-left: 5px solid var(--orange-500); padding: .75rem .8rem .65rem; font-size: 1.2rem; line-height: 1.3; }
 table.gpu-list tr.group small { margin-left: .6rem; font-size: .82rem; font-weight: 400; color: var(--ink-soft); }
 p.jumps { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 .6rem; }
@@ -748,7 +749,7 @@ p.jumps a:hover { border-color: var(--orange-500); }
 
 /* Scalability: the levels of scaling, one block each */
 ol.levels { list-style: none; margin: 1rem 0 1.5rem; padding: 0; }
-ol.levels > li { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-top: 3px solid var(--blue-600, #1f4e79); border-radius: 4px; scroll-margin-top: 90px; }
+ol.levels > li { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-top: 3px solid var(--blue-600, #1f4e79); border-radius: 4px; }
 ol.levels h3 { margin: 0 0 .3rem; }
 ol.levels p { margin: 0 0 .5rem; }
 ol.levels dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .3rem .8rem; margin: 0 0 .5rem; font-size: .92rem; }
