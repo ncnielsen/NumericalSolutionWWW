@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Published papers — Verification — Numerical Solution</title>
+	<meta name="description" content="Does Roemer find what others have published? Its comparisons with scientific papers, one page per area of physics.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/published-papers.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Published papers — Verification — Numerical Solution">
+	<meta property="og:description" content="Does Roemer find what others have published? Its comparisons with scientific papers, one page per area of physics.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/published-papers.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker"><a href="../verification.html">Verification</a></div>
+		<h1>Published papers</h1>
+		<p class="lead">Does Roemer find what others have published? We take papers with numbers to compare against, compute the same problem and compare. <!-- gen:way_count:paper -->Roemer has passed <strong><a href="../verification/list-paper-pass.html">18 of 36 checks</a></strong>; <a href="../verification/list-paper-fail.html">15 failed</a>, <a href="../verification/list-paper-progress.html">2 in progress</a>, <a href="../verification/list-paper-untested.html">1 not tested</a><!-- /gen:way_count:paper -->.</p>
+		<p class="limits"><strong>Not there yet:</strong> a comparison counts as failed when it misses one of its criteria, even narrowly. Most of the failures are for gauge waves and for neutron stars.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="page-tabs" aria-label="Verification">
+	<div class="wrap">
+		<span class="label">Verification</span>
+		<a href="../verification.html" aria-current="true"><span class="num">1</span>Overview</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html" aria-current="page"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html"><span class="num">6</span>Release tests</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">When a comparison passes</a></li><li><a href="#areas">The comparisons by area</a></li><li><a href="#reproductions">The large reproductions</a></li><li><a href="#tests">From comparison to automated test</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="how">When a comparison passes</h2>
+<p id="passed"><strong>A check passes when its result meets all the criteria we set before the test.</strong> &ldquo;Passed with this option&rdquo;: only with a setting that is off by default; what happens without it is told too.</p>
+<p><strong>We reproduce published papers.</strong> For each area of physics we take a paper with results to compare against, and we set the criteria before the run. They come from the paper: its numbers, its error bars, its spread between resolutions. They are committed to the repository, so anyone can see when they were set. Today, for <!-- gen:fact:criteria_before -->15<!-- /gen:fact:criteria_before --> of the <!-- gen:fact:comparisons_count -->36<!-- /gen:fact:comparisons_count --> comparisons with papers the criteria were set before the result was known; each comparison says which. The page of each comparison names the commit that set its criteria.</p>
+<p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed.</p>
+<p><strong>We verify the code first.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
+<p>Experimental parts of the software are marked in the text beside their results. They count like the others: a miss counts as failed. A check that has been run but has no verdict yet counts as in progress, a comparison whose run has not been made as not tested.</p>
+<details class="fold" id="judged-again">
+<summary>The checks that were judged again, and the criteria that were changed</summary>
+<p data-check="cosmology-3:pass waves-5:not-judged"><strong>Criteria changed so far:</strong> the <a href="papers-cosmology.html">cosmology</a> comparison, the <a href="papers-waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="papers-neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>. The first passed on 25 December on a grid of 512&sup3; points, with criteria set before the run. The second is in progress until a run whose result nobody here has seen decides.</p>
+<p data-check="blackholes-5:pass blackholes-8:not-judged"><strong>Judged again.</strong> Eighteen checks had been counted as passed without criteria set beforehand. They were judged again on 23 December 2026, by criteria from the papers, set when our older results were known: <a href="https://github.com/ncnielsen/roemer/blob/7cbe87f4/verification/ten-checks/README.md">ten</a>, of which three passed and seven failed, and <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">eight</a>, of which two passed, five failed (the last, the <a href="papers-black-holes.html#head-on">head-on collision of two black holes</a>, judged on 24 December, passes since 26 December) and one is in progress (the <a href="papers-black-holes.html#orbiting-binary">orbiting binary</a>, first called passed). Four of the eighteen have since passed on a new case, whose result nobody knew.</p>
+</details>
+
+<h2 id="areas">The comparisons by area of physics</h2>
+<!-- gen:way_areas:paper -->
+<div class="table-responsive">
+<table class="data area-matrix">
+<thead><tr><th scope="col">Page</th><th scope="col">What it covers</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../verification/papers-spacetime-benchmarks.html">Spacetime benchmarks</a></th><td>Spacetime: Z4c and CCZ4</td><td><a href="../verification/papers-spacetime-benchmarks.html"><span class="cc-pass" role="img" aria-label="3 passed"><span class="cc-icon">&#10004;</span>&nbsp;3</span> <span class="cc-fail" role="img" aria-label="5 failed"><span class="cc-icon">&#10008;</span>&nbsp;5</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-black-holes.html">Black holes and mesh refinement</a></th><td>Black holes, horizons and mesh refinement</td><td><a href="../verification/papers-black-holes.html"><span class="cc-pass" role="img" aria-label="3 passed"><span class="cc-icon">&#10004;</span>&nbsp;3</span> <span class="cc-untested" role="img" aria-label="1 in progress"><span class="cc-icon">&#8987;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-neutron-stars.html">Neutron stars and matter</a></th><td>Perfect fluid and neutron stars; Magnetic fields, nuclear tables and neutrinos</td><td><a href="../verification/papers-neutron-stars.html"><span class="cc-pass" role="img" aria-label="3 passed"><span class="cc-icon">&#10004;</span>&nbsp;3</span> <span class="cc-fail" role="img" aria-label="4 failed"><span class="cc-icon">&#10008;</span>&nbsp;4</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-harmonic-excision.html">The generalized harmonic formulation and excision</a></th><td>Generalized harmonic formulation; Excision (cutting black holes out of the grid)</td><td><a href="../verification/papers-harmonic-excision.html"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span> <span class="cc-fail" role="img" aria-label="2 failed"><span class="cc-icon">&#10008;</span>&nbsp;2</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-fundamental-fields.html">Fundamental fields</a></th><td>Boson and Proca stars; Two boson stars colliding; Superradiance</td><td><a href="../verification/papers-fundamental-fields.html"><span class="cc-pass" role="img" aria-label="4 passed"><span class="cc-icon">&#10004;</span>&nbsp;4</span> <span class="cc-fail" role="img" aria-label="3 failed"><span class="cc-icon">&#10008;</span>&nbsp;3</span> <span class="cc-untested" role="img" aria-label="1 not tested"><span class="cc-icon">&ndash;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-beyond-gr.html">Beyond general relativity</a></th><td>Scalar&ndash;Gauss&ndash;Bonnet gravity</td><td><a href="../verification/papers-beyond-gr.html"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-cosmology.html">Cosmology</a></th><td>Cosmology</td><td><a href="../verification/papers-cosmology.html"><span class="cc-pass" role="img" aria-label="1 passed"><span class="cc-icon">&#10004;</span>&nbsp;1</span></a></td></tr>
+<tr><th scope="row"><a href="../verification/papers-waves.html">Waves and null infinity</a></th><td>Gravitational waves (&Psi;<sub>4</sub>); Waveforms at null infinity (CCE); Gravitational-wave memory</td><td><a href="../verification/papers-waves.html"><span class="cc-pass" role="img" aria-label="2 passed"><span class="cc-icon">&#10004;</span>&nbsp;2</span> <span class="cc-fail" role="img" aria-label="1 failed"><span class="cc-icon">&#10008;</span>&nbsp;1</span> <span class="cc-untested" role="img" aria-label="1 in progress"><span class="cc-icon">&#8987;</span>&nbsp;1</span></a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small"><span class="cc-pass">&#10004;</span> passed, <span class="cc-fail">&#10008;</span> failed, <span class="cc-untested">&#8987;</span> in progress, <span class="cc-untested">&ndash;</span> not tested.</p>
+
+<!-- /gen:way_areas:paper -->
+<p>One list has <a href="list-paper.html">all the comparisons with papers</a>, the failed ones first. The failures and what is known about them are on <a href="open-problems.html">Open problems</a>.</p>
+<h2 id="reproductions">The large reproductions</h2>
+<p>Five papers were so much work that each has pages of its own, with films, all numbers and what we learned:</p>
+<ul>
+<li><a href="orbiting-binary/index.html">Two black holes that orbit, merge and ring down</a></li>
+<li><a href="neutron-star-merger/index.html">Two neutron stars that merge and collapse to a black hole</a></li>
+<li><a href="frontier-bns/index.html">A magnetised merger with neutrinos</a></li>
+<li><a href="unstable-star-collapse/index.html">An unstable star that collapses to a black hole</a></li>
+<li><a href="scalar-induced-gw/index.html">Gravitational waves of the early universe</a></li>
+</ul>
+<h2 id="tests">From comparison to automated test</h2>
+<p>Every comparison with a paper that passes is to <a href="release-tests.html#from-comparison">leave an automated test behind</a>, so that a later change cannot spoil it unseen.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="exact-waves.html"><small>&larr; Previous</small>Waves and null infinity</a>
+	<a class="next" href="papers-spacetime-benchmarks.html"><small>Next &rarr;</small>Spacetime benchmarks</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

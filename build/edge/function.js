@@ -19,8 +19,34 @@ var MOVED = {
     '/studies/unstable-star-collapse/index.html': '/verification/unstable-star-collapse/index.html',
     '/studies/unstable-star-collapse/progress.html': '/verification/unstable-star-collapse/progress.html',
     '/studies/unstable-star-collapse/results.html': '/verification/unstable-star-collapse/results.html',
-    '/verification/bit-for-bit.html': '/verification/computational-equivalence.html'
+    '/verification/bit-for-bit.html': '/verification/computational-equivalence.html',
+    '/verification/release-test.html': '/verification/release-tests.html',
+    '/verification/area-checkpoints.html': '/verification/checkpoints.html',
+    '/verification/area-checkpoints-self.html': '/verification/checkpoints.html',
+    '/verification/spacetime-benchmarks.html': '/verification/papers-spacetime-benchmarks.html',
+    '/verification/black-holes.html': '/verification/papers-black-holes.html',
+    '/verification/neutron-stars.html': '/verification/papers-neutron-stars.html',
+    '/verification/harmonic-excision.html': '/verification/papers-harmonic-excision.html',
+    '/verification/fundamental-fields.html': '/verification/papers-fundamental-fields.html',
+    '/verification/beyond-gr.html': '/verification/papers-beyond-gr.html',
+    '/verification/cosmology.html': '/verification/papers-cosmology.html',
+    '/verification/waves.html': '/verification/papers-waves.html'
 };
+
+// the lists area-KEY.html and area-KEY-KIND.html became rows of the pages papers-NAME.html and exact-NAME.html (December 2026)
+var AREAS = {
+    spacetime: 'spacetime-benchmarks', blackholes: 'black-holes', fluid: 'neutron-stars', magnetic: 'neutron-stars', harmonic: 'harmonic-excision', excision: 'harmonic-excision',
+    bosonstars: 'fundamental-fields', collision: 'fundamental-fields', superradiance: 'fundamental-fields', sgb: 'beyond-gr', cosmology: 'cosmology',
+    psi4: 'waves', cce: 'waves', memory: 'waves', hyperboloidal: 'waves'
+};
+
+function area(to) {
+    var m = /^\/verification\/area-([a-z0-9]+)(-[a-z]+)?\.html$/.exec(to);
+    if (!m || !Object.prototype.hasOwnProperty.call(AREAS, m[1])) return to;
+    if (m[2] === '-code') return '/verification/other-codes.html';
+    if (m[2] === '-self') return '/verification/regression-tests.html';
+    return '/verification/' + (m[2] === '-exact' || m[1] === 'hyperboloidal' ? 'exact-' : 'papers-') + AREAS[m[1]] + '.html';
+}
 
 function handler(event) {
     var request = event.request;
@@ -35,6 +61,7 @@ function handler(event) {
     else if (to !== '/' && to.split('/').pop().indexOf('.') === -1) to += '/index.html';
     if (to === '/index.html') to = '/';
     if (Object.prototype.hasOwnProperty.call(MOVED, to)) to = MOVED[to];
+    to = area(to);
 
     if (host !== SITE || to !== uri) {
         var parts = [];

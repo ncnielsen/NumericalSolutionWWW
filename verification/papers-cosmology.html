@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cosmology: published papers — Verification — Numerical Solution</title>
+	<meta name="description" content="Cosmology: what Roemer gives beside published papers, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/papers-cosmology.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Cosmology: published papers — Verification — Numerical Solution">
+	<meta property="og:description" content="Cosmology: what Roemer gives beside published papers, with the criteria, the results and the verdicts.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/papers-cosmology.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker"><a href="../verification.html">Verification</a> &rsaquo; <a href="published-papers.html">Published papers</a></div>
+		<h1>Cosmology</h1>
+		<p class="lead" data-check="cosmology-3:pass">An expanding universe filled with radiation, and the gravitational waves its density waves make, against the first calculation in full general relativity. On the paper&rsquo;s own grid of 512&sup3; points the peak of the waves agrees within 4.2&nbsp;%, where 7.5&nbsp;% is allowed.</p>
+		<p class="limits" data-check="cosmology-3:pass">On a coarser grid the same comparison had failed. Before that, one of the two first comparisons missed its criterion; the criterion was changed, on record.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="page-tabs" aria-label="Verification">
+	<div class="wrap">
+		<span class="label">Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html" aria-current="true"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html"><span class="num">6</span>Release tests</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Checks and results</a></li><li><a href="#sigw">Scalar-induced waves</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this area of physics.</strong><ul><li><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a> (with the companion paper <a href="https://arxiv.org/abs/2612.13345">arXiv:2612.13345</a>): the spectrum of scalar-induced gravitational waves in full general relativity.</li><li>Exact solutions: the radiation-filled universe, and weak waves on it.</li></ul></div>
+
+<h2 id="tests">Checks and results</h2>
+<h3 id="cosmology-paper">The comparisons</h3>
+<!-- gen:verification_area:cosmology:paper -->
+<p class="verdicts"><strong>1 check:</strong> 1 passed, 0 failed.</p>
+<p><strong>Cosmology:</strong> <span data-check="cosmology-3:pass">The gravitational waves of strong density waves agree with the paper on its own grid of 512&sup3; points: the peak is 4.2&nbsp;% high, where 7.5&nbsp;% is allowed.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="cosmology-3:pass">On 256&sup3; points the same comparison had failed, 24&nbsp;% low.</span></p>
+<p id="comparisons">The name of each check leads to its own page, with the full account and the commit that set its criteria.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="5" id="area-cosmology">Cosmology</td></tr>
+<tr id="cosmology-3"><td><a id="cosmology-2"></a><a href="../verification/check-cosmology-3.html"><strong>Gravitational waves from density waves</strong></a></td><td>512&sup3; points, A = 0.01: +4.2&nbsp;% and +0.9&nbsp;%, met. Before, on 256&sup3; points: &minus;24&nbsp;% and &minus;20&nbsp;%, missed. A = 0.004: &minus;5.7&nbsp;%, met</td><td><a href="https://arxiv.org/abs/2612.13329">Ning et al. 2026</a>, Fig. 4: at A = 0.01 peak 0.54 within 7.5% and total 0.84 within 7%; at A = 0.004 peak 0.662 within 7.5%</td><td><span class="pill done">Passed</span><br><small>within 7.5&nbsp;% (peak) and 7&nbsp;% (total), the paper&rsquo;s own change between its coarsest and its finest grid</small></td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>A page of its own tells <a href="../scalability/measurements/cosmology.html">on what hardware these runs ran, how long they took and what they cost</a>.</p>
+<!-- /gen:verification_area:cosmology:paper -->
+<a id="cosmology-exact"></a><a id="cosmology-code"></a><a id="cosmology-self"></a><a id="cosmology-1"></a><a id="cosmology-4"></a><a id="cosmology-5"></a><a id="cosmology-6"></a><a id="cosmology-7"></a><p class="same-area">The <a href="exact-cosmology.html">checks against exact solutions</a> in this area of physics have a page of their own.</p>
+
+<h2 id="sigw">Scalar-induced waves</h2>
+<p>A periodic box of the expanding universe starts with a random field of density waves of strength A<sub>&zeta;</sub>; we compare the height of the main peak of the gravitational-wave spectrum, divided by A<sub>&zeta;</sub><sup>2</sup>, with the paper&rsquo;s.</p>
+<p data-check="cosmology-3:pass"><strong>Verdict:</strong> <span class="pill done">Passed</span> on the paper&rsquo;s own grid, 512 points a side, at A<sub>&zeta;</sub> = 0.01: the peak is 4.2&nbsp;% high (7.5&nbsp;% allowed), the total strength 0.9&nbsp;% high (7&nbsp;% allowed). Judged once, on 25 December 2026. On 256 points the same check had failed earlier that day, 24&nbsp;% and 20&nbsp;% low. The criteria were set before both runs (<a href="https://github.com/ncnielsen/roemer/commit/f89d4cc1">f89d4cc1</a>) and not changed. At 0.004, on 256 points, the peak is 5.7&nbsp;% low (7.5&nbsp;% allowed), met. The reproduction&rsquo;s page tells more about <a href="../verification/scalar-induced-gw/index.html#blind">these runs</a>. The earlier comparisons, for weaker waves, do not count as a pass.</p>
+<figure class="film"><video autoplay muted loop controls width="960" height="1036" style="aspect-ratio:960/1036;max-width:640px" playsinline preload="metadata" poster="../verification/scalar-induced-gw/img/sigw_film_poster.webp" aria-label="A slice through a box of the early universe: rippling density on the left, the gravitational waves it makes on the right, and below them the spectrum of the waves as it grows"><source src="../verification/scalar-induced-gw/img/sigw_film.mp4" type="video/mp4"><source src="../verification/scalar-induced-gw/img/sigw_film.webm" type="video/webm"></video>
+<figcaption><strong>The new run for the stronger waves</strong> (A<sub>&zeta;</sub> = 10<sup>&minus;3</sup>, 256&sup3; points). Left: the density contrast; right: one component of the gravitational waves; below: their spectrum, ten times during the run. Its final peak, 2.21, lies 4.6&nbsp;% below the paper&rsquo;s finest curve, where 7.5&nbsp;% was allowed. The visualisation is a repeat with a development build that saves pictures; its spectra are computationally equivalent to that run&rsquo;s.</figcaption></figure>
+<p id="learned">The reproduction&rsquo;s page has <a href="../verification/scalar-induced-gw/index.html#results">the first comparison, which one of two runs missed</a>, <a href="../verification/scalar-induced-gw/index.html#new">the changed criterion</a> and <a href="../verification/scalar-induced-gw/index.html#learned">what we learned</a>.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="papers-beyond-gr.html"><small>&larr; Previous</small>Beyond general relativity</a>
+	<a class="next" href="papers-waves.html"><small>Next &rarr;</small>Waves and null infinity</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

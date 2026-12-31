@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Several cards and computers — Verification — Numerical Solution</title>
+	<meta name="description" content="A run cut into blocks over several graphics cards or two computers, or larger than one card, must give the numbers of one card.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/several-cards.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Several cards and computers — Verification — Numerical Solution">
+	<meta property="og:description" content="A run cut into blocks over several graphics cards or two computers, or larger than one card, must give the numbers of one card.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/several-cards.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker"><a href="../verification.html">Verification</a> &rsaquo; <a href="release-tests.html">Release tests</a></div>
+		<h1>Several cards and computers</h1>
+		<p class="lead">One run can be cut into blocks over several graphics cards or two computers, or be larger than the memory of its card. However it is spread, it must give the same numbers, to the last bit. It has done so on four NVIDIA A100 cards in one computer, and on an NVIDIA and an AMD card in two.</p>
+		<p class="limits"><strong>Not there yet:</strong> boson and Proca stars do not run on two computers yet, and light on several cards has run only on emulated cards.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="page-tabs" aria-label="Verification">
+	<div class="wrap">
+		<span class="label">Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html" aria-current="true"><span class="num">6</span>Release tests</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#blocks">Domain decomposition</a></li><li><a href="#ram">RAM expansion</a></li><li><a href="#cluster">The cluster</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="blocks">Domain decomposition</h2>
+<p>The grid is cut into blocks, each card computes its own, and the cards exchange the borders at every step. The tests ask three things:</p>
+<ul>
+<li><strong>The same numbers.</strong> The <a href="regression-tests.html#saved-runs">saved runs</a> of black holes, stars and cosmology must give their saved digests on two cards, and those of black holes on two computers.</li>
+<li><strong>Any number of cards.</strong> A run stopped on two cards must continue on three, on one or on the processor, and the other way round, to the same digest.</li>
+<li><strong>A clean end when something breaks.</strong> If one computer dies or the cable stops, the other must end within 15 seconds and say what it was waiting for, and the last checkpoint must resume to the digest of the run that was not interrupted.</li>
+</ul>
+<p>Before every release these tests run on emulated cards: the program for the card runs on the processor, so that no second card is needed. The runs on real cards are made less often:</p>
+<ul>
+<li><strong>Four A100 cards in one computer,</strong> on 25 December 2026 with 0.15.0: black holes, neutron stars with magnetic fields and neutrinos, boson and Proca stars and cosmology on one to four cards. No value differs. One of the eight comparisons for neutrinos on four cards ran out of time.</li>
+<li><strong>Two computers over a cable,</strong> an RTX 4090 and a Radeon RX 9070 XT, on 23 and 24 December 2026: five runs of a black-hole binary, and none of 1.18&nbsp;GB differs from the RTX 4090 alone. We also pulled the cable out by hand: both computers ended within 10 seconds, and the run went on from its checkpoint.</li>
+</ul>
+<p>How much faster several cards are is another question: <a href="../scalability/multi-gpu.html">the page on domain decomposition</a> has the measured times.</p>
+<h2 id="ram">RAM expansion</h2>
+<p>A grid larger than the card&rsquo;s memory is kept in the computer&rsquo;s memory and passes through the card piece by piece. The tests run magnetised matter with neutrinos on three levels of moving boxes without RAM expansion, with part of the boxes in the computer&rsquo;s memory and with all of them there: no value may differ, also after a stop and a resume. The <a href="../scalability.html#level-ram">levels of scaling</a> tell when it is worth using.</p>
+<h2 id="cluster">The cluster</h2>
+<p><code>roemer cluster</code> sends whole runs to other machines and brings the results back. A test stops a job, fetches its folder with the checkpoints and <a href="check-checkpoints-9.html">resumes it on another worker</a>. A run can also be made twice on two machines and <a href="../scalability/cluster.html">compared value by value</a>, which finds a faulty machine.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="computational-equivalence.html"><small>&larr; Previous</small>Processor and graphics card</a>
+	<a class="next" href="checkpoints.html"><small>Next &rarr;</small>Checkpoints</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>
