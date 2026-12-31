@@ -194,15 +194,16 @@ With both corrected, 1&nbsp;% of the lapse&rsquo;s drift and 15&nbsp;% of the de
 <p>On 31 December 2026 we ran the same star in the same box in <a href="https://github.com/computationalrelativity/gr-athena">GR-Athena++</a>, once with Roemer&rsquo;s settings and once with its own.</p>
 <div class="table-responsive">
 <table class="data">
-<thead><tr><th>Change of the central density</th><th>Allowed</th><th>Roemer</th><th>GR-Athena++, Roemer&rsquo;s settings</th><th>GR-Athena++, its own settings</th></tr></thead>
+<thead><tr><th>Change of the central density</th><th>Allowed</th><th>Roemer</th><th>GR-Athena++, Roemer&rsquo;s settings</th><th>GR-Athena++, its own settings</th><th>Roemer, those settings</th></tr></thead>
 <tbody>
-<tr><td>Largest, to t = 20, spacing 0.25</td><td>0.41&nbsp;%</td><td>0.13&nbsp;%</td><td>0.17&nbsp;%</td><td>0.02&nbsp;%</td></tr>
-<tr><td>Largest, to 4.9&nbsp;ms, spacing 0.375</td><td>3.0&nbsp;%</td><td>4.3&nbsp;%, missed</td><td>5.3&nbsp;%, missed</td><td>1.6&nbsp;%</td></tr>
-<tr><td>On average from 3.5 to 4.9&nbsp;ms, spacing 0.375</td><td>0.77&nbsp;%</td><td>3.1&nbsp;%, missed</td><td>4.3&nbsp;%, missed</td><td>0.71&nbsp;%</td></tr>
+<tr><td>Largest, to t = 20, spacing 0.25</td><td>0.41&nbsp;%</td><td>0.13&nbsp;%</td><td>0.17&nbsp;%</td><td>0.02&nbsp;%</td><td>0.05&nbsp;%</td></tr>
+<tr><td>Largest, to 4.9&nbsp;ms, spacing 0.375</td><td>3.0&nbsp;%</td><td>4.3&nbsp;%, missed</td><td>5.3&nbsp;%, missed</td><td>1.6&nbsp;%</td><td>1.5&nbsp;%</td></tr>
+<tr><td>On average from 3.5 to 4.9&nbsp;ms, spacing 0.375</td><td>0.77&nbsp;%</td><td>3.1&nbsp;%, missed</td><td>4.3&nbsp;%, missed</td><td>0.71&nbsp;%</td><td>0.59&nbsp;%</td></tr>
 </tbody>
 </table>
 </div>
-<p>With Roemer&rsquo;s settings the other code misses the same two criteria. With its own it meets all three, so the published numbers can be reached at this spacing. Its settings differ from ours in five ways, among them the reconstruction of the fluid and the density of the thin gas around the star, and this comparison does not show which of them helps. Next, Roemer runs with the same choices as far as it has them, by the same criteria. The check stays failed until such a run passes. <a href="https://github.com/ncnielsen/roemer/blob/f097b777/verification/side-by-side/star-at-rest-check/PLAN.md">The plan was written before the runs</a> and holds all the results.</p>
+<p>With Roemer&rsquo;s settings the other code misses the same two criteria. With its own it meets all three, so the published numbers can be reached at this spacing. Its settings differ from ours in five ways. Roemer has options for four of them: WENO-Z for the fluid, more dissipation, thinner gas around the star and a plain condition at the outer edge.</p>
+<p><strong>With these four options Roemer meets all three criteria too.</strong> The run was made on the same day with the program of 0.18.0, by the same criteria, and the settings were fixed before it. The star&rsquo;s rest mass stays the same to 1.1&times;10<sup>&minus;7</sup>. With the default settings the check still fails, and we have not yet found out which of the four options makes the difference. <a href="https://github.com/ncnielsen/roemer/blob/fef4f6d5/verification/side-by-side/star-at-rest-check/PLAN.md">The plan was written before the runs</a> and holds all the results.</p>
 <p>We had predicted that the larger box would bring the second criterion inside too, and the third near its limit: that was wrong. The repository has <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">the criteria, runs and numbers</a>.</p>
 
 <h2 id="unstable-star">An unstable star: collapse or migration</h2>
