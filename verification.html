@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/verification.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -81,40 +81,17 @@
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">How we verify</a></li><li><a href="#papers-and-codes">Checking a published result</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#pending">Results that wait for a release</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#shown">What the comparisons show</a></li><li><a href="#status">Roemer verification status</a></li><li><a href="#how">How we verify</a></li><li><a href="#papers-and-codes">Checking a published result</a></li><li><a href="#verification">Verification by physics area</a></li><li><a href="#pending">Results that wait for a release</a></li><li><a href="#equivalence">Computational equivalence</a></li><li><a href="#checkpoints">Checkpoints</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="how">How we verify</h2>
-<p id="passed"><strong>A check passes when its result meets all the criteria we set before the test.</strong> &ldquo;Passed with this option&rdquo;: only with a setting that is off by default; what happens without it is told too.</p>
-<p><strong>We reproduce published papers.</strong> For each area of physics we take a paper with results to compare against, and we set the criteria before the run. They come from the paper: its numbers, its error bars, its spread between resolutions. They are committed to the repository, so anyone can see when they were set. Today, for <!-- gen:fact:criteria_before -->15<!-- /gen:fact:criteria_before --> of the <!-- gen:fact:comparisons_count -->36<!-- /gen:fact:comparisons_count --> comparisons with papers the criteria were set before the result was known; each comparison says which. The page of each comparison names the commit that set its criteria.</p>
-<p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed.</p>
-<p><strong>We verify the code first.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
-<p><strong>Every area of physics against every kind of comparison.</strong> The aim is that each area is tested against published results, exact solutions and other codes. The <a href="#verification">table by physics area</a> shows where a check is still missing. Most areas have one paper so far.</p>
-<p>Experimental parts of the software are marked in the text beside their results. They count like the others: a miss counts as failed. A check that has been run but has no verdict yet counts as in progress, a comparison whose run has not been made as not tested.</p>
-
-<details class="fold" id="judged-again">
-<summary>The checks that were judged again, and the criteria that were changed</summary>
-<p data-check="cosmology-3:pass waves-5:not-judged"><strong>Criteria changed so far:</strong> the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>. The first passed on 25 December on a grid of 512&sup3; points, with criteria set before the run. The second is in progress until a run whose result nobody here has seen decides.</p>
-<p data-check="blackholes-5:pass blackholes-8:not-judged"><strong>Judged again.</strong> Eighteen checks had been counted as passed without criteria set beforehand. They were judged again on 23 December 2026, by criteria from the papers, set when our older results were known: <a href="https://github.com/ncnielsen/roemer/blob/7cbe87f4/verification/ten-checks/README.md">ten</a>, of which three passed and seven failed, and <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">eight</a>, of which two passed, five failed (the last, the <a href="verification/black-holes.html#head-on">head-on collision of two black holes</a>, judged on 24 December, passes since 26 December) and one is in progress (the <a href="verification/black-holes.html#orbiting-binary">orbiting binary</a>, first called passed). Four of the eighteen have since passed on a new case, whose result nobody knew.</p>
-</details>
-
-<h2 id="papers-and-codes">Checking a published result with several codes</h2>
-<p>When Roemer and a paper disagree, the two numbers alone do not show which one is wrong. So we let several codes solve the paper&rsquo;s problem.</p>
-<details class="fold">
-<summary>Which codes, and what their answers mean</summary>
-<ol>
-<li><strong>The paper&rsquo;s own code</strong>, where it is public.</li>
-<li><strong>At least one other public code</strong>, where one can solve the problem.</li>
-<li><strong>Roemer.</strong></li>
-</ol>
-<p>What the answers mean:</p>
+<h2 id="shown">What the comparisons show</h2>
 <ul>
-<li><strong>The paper and all the codes agree:</strong> the strongest support a result can get here, for the paper and for Roemer.</li>
-<li><strong>Only Roemer differs:</strong> the fault is most likely ours, and we look for it.</li>
-<li><strong>The codes agree with each other but not with the paper:</strong> the published number is in doubt. We check our use of the other codes and look for published corrections before we say so. Our failed check is not turned into a passed one.</li>
-<li><strong>The codes differ from each other:</strong> the question is open, and finer grids are needed.</li>
+<li data-check="blackholes-5:pass blackholes-16:pass blackholes-19:pass"><strong><a href="verification/black-holes.html">Black holes</a>:</strong> head-on collisions radiate the published energy within 0.9&nbsp;%, a single hole settles to the published shape, and the hole left by a merging pair has <!-- gen:fact:binary_mass -->0.9515<!-- /gen:fact:binary_mass --> of the pair&rsquo;s mass, against <!-- gen:fact:binary_mass_sxs -->0.9516<!-- /gen:fact:binary_mass_sxs --> in the catalogue simulation.</li>
+<li data-check="cosmology-3:pass"><strong><a href="verification/cosmology.html">Cosmology</a>:</strong> the peak of the gravitational waves of the early universe agrees within 4.2&nbsp;% with the first calculation in full general relativity.</li>
+<li data-check="stars-1:pass stars-29:pass stars-30:pass"><strong><a href="verification/neutron-stars.html">Neutron stars and matter</a>:</strong> four kinds of nuclear matter give stars of the published masses and radii, and magnetised gas falling into a black hole errs less than in the paper.</li>
+<li data-check="fields-18:pass beyond-gr-2:pass"><strong>Other fields:</strong> <a href="verification/fundamental-fields.html">twenty boson and Proca stars</a> are the same as in another author&rsquo;s public code, and <a href="verification/beyond-gr.html">a black hole beyond general relativity</a> carries the published scalar field within 0.7&nbsp;%.</li>
+<li data-check="benchmarks-15:pass blackholes-17:pass"><strong>Beside the Einstein Toolkit:</strong> <a href="verification/spacetime-benchmarks.html">a gauge wave</a> agrees within 0.14&nbsp;%.</li>
 </ul>
-</details>
-<p>This work has just begun: no paper has been through all the steps yet. The failed comparisons come first.</p>
+<p class="limits"><strong>Not there yet:</strong> a good part of the comparisons with papers fail at least one criterion, most of them for gauge waves and for neutron stars. Each one is told with its numbers on <a href="verification/open-problems.html">Open problems</a>, and the table below counts them.</p>
 
 <h2 id="status">Roemer verification status</h2>
 <p>Roemer is compared with three things, and each is counted apart:</p>
@@ -149,6 +126,39 @@ The waveform beside SpECTRE&rsquo;s agrees from one recorded sphere and not from
 <p>Not counted here are the regression tests, which compare Roemer with its own earlier results: they are described under <a href="verification/computational-equivalence.html">computational equivalence</a> and <a href="verification/checkpoints.html">checkpoints</a>.</p>
 
 <!-- /gen:verification_status -->
+
+<h2 id="how">How we verify</h2>
+<p id="passed"><strong>A check passes when its result meets all the criteria we set before the test.</strong> &ldquo;Passed with this option&rdquo;: only with a setting that is off by default; what happens without it is told too.</p>
+<p><strong>We reproduce published papers.</strong> For each area of physics we take a paper with results to compare against, and we set the criteria before the run. They come from the paper: its numbers, its error bars, its spread between resolutions. They are committed to the repository, so anyone can see when they were set. Today, for <!-- gen:fact:criteria_before -->15<!-- /gen:fact:criteria_before --> of the <!-- gen:fact:comparisons_count -->36<!-- /gen:fact:comparisons_count --> comparisons with papers the criteria were set before the result was known; each comparison says which. The page of each comparison names the commit that set its criteria.</p>
+<p><strong>Results are published either way.</strong> A failed comparison stays on these pages with its numbers, its diagnosis and what we did next. Where a criterion was changed, the change is on record: the old criterion, its result, why it changed, and what was known when the new one was fixed.</p>
+<p><strong>We verify the code first.</strong> The aim is to show that the software solves its equations correctly: convergence on cheap problems with known answers, and comparisons with published runs, mostly at the coarsest resolution they report. Where we differ from a paper, we say so and look for the cause on our side first.</p>
+<p><strong>Every area of physics against every kind of comparison.</strong> The aim is that each area is tested against published results, exact solutions and other codes. The <a href="#verification">table by physics area</a> shows where a check is still missing. Most areas have one paper so far.</p>
+<p>Experimental parts of the software are marked in the text beside their results. They count like the others: a miss counts as failed. A check that has been run but has no verdict yet counts as in progress, a comparison whose run has not been made as not tested.</p>
+
+<details class="fold" id="judged-again">
+<summary>The checks that were judged again, and the criteria that were changed</summary>
+<p data-check="cosmology-3:pass waves-5:not-judged"><strong>Criteria changed so far:</strong> the <a href="verification/cosmology.html">cosmology</a> comparison, the <a href="verification/waves.html#cce">waveforms at null infinity</a>, and the reference run of the <a href="verification/neutron-stars.html#frontier">magnetised merger&rsquo;s finer-grid test</a>. The first passed on 25 December on a grid of 512&sup3; points, with criteria set before the run. The second is in progress until a run whose result nobody here has seen decides.</p>
+<p data-check="blackholes-5:pass blackholes-8:not-judged"><strong>Judged again.</strong> Eighteen checks had been counted as passed without criteria set beforehand. They were judged again on 23 December 2026, by criteria from the papers, set when our older results were known: <a href="https://github.com/ncnielsen/roemer/blob/7cbe87f4/verification/ten-checks/README.md">ten</a>, of which three passed and seven failed, and <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">eight</a>, of which two passed, five failed (the last, the <a href="verification/black-holes.html#head-on">head-on collision of two black holes</a>, judged on 24 December, passes since 26 December) and one is in progress (the <a href="verification/black-holes.html#orbiting-binary">orbiting binary</a>, first called passed). Four of the eighteen have since passed on a new case, whose result nobody knew.</p>
+</details>
+
+<h2 id="papers-and-codes">Checking a published result with several codes</h2>
+<p>When Roemer and a paper disagree, the two numbers alone do not show which one is wrong. So we let several codes solve the paper&rsquo;s problem.</p>
+<details class="fold">
+<summary>Which codes, and what their answers mean</summary>
+<ol>
+<li><strong>The paper&rsquo;s own code</strong>, where it is public.</li>
+<li><strong>At least one other public code</strong>, where one can solve the problem.</li>
+<li><strong>Roemer.</strong></li>
+</ol>
+<p>What the answers mean:</p>
+<ul>
+<li><strong>The paper and all the codes agree:</strong> the strongest support a result can get here, for the paper and for Roemer.</li>
+<li><strong>Only Roemer differs:</strong> the fault is most likely ours, and we look for it.</li>
+<li><strong>The codes agree with each other but not with the paper:</strong> the published number is in doubt. We check our use of the other codes and look for published corrections before we say so. Our failed check is not turned into a passed one.</li>
+<li><strong>The codes differ from each other:</strong> the question is open, and finer grids are needed.</li>
+</ul>
+</details>
+<p>This work has just begun: no paper has been through all the steps yet. The failed comparisons come first.</p>
 
 <h2 id="verification">Verification by physics area</h2>
 <p>Each area of physics against each kind of comparison. &ldquo;None yet&rdquo; marks a gap we want to fill.</p>

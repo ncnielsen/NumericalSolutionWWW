@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/software.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -73,12 +73,12 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#strengths">What is different</a></li><li><a href="#crates">The crates</a></li><li><a href="#latest">Latest release</a></li><li><a href="#numbers">By the numbers</a></li><li><a href="#more">More</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#strengths">What is different</a></li><li><a href="#crates">The crates</a></li><li><a href="#latest">Latest release</a></li><li><a href="#numbers">By the numbers</a></li><li><a href="#limits">Before you use it for science</a></li><li><a href="#more">More</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="strengths">What is different</h2>
 <div class="cards three">
-	<div class="card"><h3>Computational equivalence</h3><p>Every GPU result is computationally equivalent to the processor&rsquo;s, identical to the last bit, and so is a resumed run to an uninterrupted one. Differences between runs are physics, not hardware or restarts.</p></div>
-	<div class="card"><h3>Hardware anyone can buy</h3><p>A whole evolution runs on one consumer graphics card, NVIDIA or AMD, with <a href="scalability.html#levels">RAM expansion</a> for larger grids. One run can also use <a href="scalability/multi-gpu.html">several cards</a>, and independent runs spread over the machines at hand.</p></div>
+	<div class="card"><h3>Computational equivalence</h3><p>GPU results are computationally equivalent to the processor&rsquo;s, identical to the last bit, on all 34 card models tested, and so is a resumed run to an uninterrupted one. Differences between runs are physics, not hardware or restarts.</p></div>
+	<div class="card"><h3>Hardware anyone can buy</h3><p>A whole evolution runs on one consumer graphics card, NVIDIA or AMD: a pair of black holes merges in <!-- gen:fact:quoted_pair_minutes -->63<!-- /gen:fact:quoted_pair_minutes --> minutes on an RTX 4090. There is <a href="scalability.html#levels">RAM expansion</a> for larger grids, one run can also use <a href="scalability/multi-gpu.html">several cards</a>, and independent runs spread over the machines at hand.</p></div>
 	<div class="card"><h3>Open and reproducible</h3><p>MIT OR Apache-2.0, on crates.io; every result carries the code version and run file it came from, and the <a href="research.html">research projects</a> are published in full.</p></div>
 </div>
 
@@ -102,8 +102,7 @@
 <li><strong>0.17.1, 2026-12-29:</strong> <strong>Named worldtubes, and clearer warnings.</strong> <code>roemer cce</code>, which carries a run's gravitational waves out to infinity, finds every worldtube of a run, also those with names of their own. <code>roemer check</code> and the log warn when boxes cannot follow Proca stars, and say that a universe's kept checkpoint cannot be continued. No run computes anything different.</li>
 </ul>
 <!-- /gen:releases_latest -->
-<p><strong>Release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside, and its results are the same to the last bit, but for repairs and two new defaults. It is faster and needs less memory. It reads run files of format 4 only and does not continue checkpoints of older versions (<a href="docs/run-files.html">Run files</a>). The comparisons with papers that failed still fail (<a href="verification.html">Verification</a>).</p>
-<p data-check="waves-6:pass fields-3:pass fields-2:not-tested harmonic-4:fail"><strong>Before you use it for science:</strong> do not compute neutron stars on an NVIDIA RTX 50 card with 0.17.1 or earlier, because <a href="verification/open-problems.html#rtx-50">some of their values come out wrong</a>. In magnetised runs the outer boundary makes a magnetic field that should not exist, unless the option <code>[fluid.magnetic] outer_boundary = "gradient"</code> is set. Do not use CCZ4 for spinning black holes. One run on several cards is tested on few real computers, and stars on several cards only in emulation with this version. The gravitational-wave memory passes its comparison at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: the whole suite last ran on a Radeon RX 9070 XT, with 0.16. Read the <a href="docs/known-limitations.html">Known limitations</a>.</p>
+<p><strong>Release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside, and its results are the same to the last bit, but for repairs and two new defaults. It is faster and needs less memory. It reads run files of format 4 only and does not continue checkpoints of older versions (<a href="docs/run-files.html">Run files</a>).</p>
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
@@ -122,6 +121,9 @@
 </div>
 <p><small>Counted from the release tag by the website&rsquo;s build (build/facts.py): test cases are the <code>#[test]</code> functions; program code is the non-blank, non-comment lines of Rust and of the CUDA/HIP kernels outside the tests; test code is the lines in test modules and test files; documentation is the comment lines in the code plus the guide. Blank lines are not counted. The <a href="verification.html#automated">Verification page</a> gives a larger number of tests: what a run of the whole suite reports, with the examples in the documentation and one research project.</small></p>
 <!-- /gen:software_stats -->
+
+<h2 id="limits">Before you use it for science</h2>
+<p class="limits" data-check="waves-6:pass fields-3:pass fields-2:not-tested harmonic-4:fail">Do not compute neutron stars on an NVIDIA RTX 50 card with 0.17.1 or earlier, because <a href="verification/open-problems.html#rtx-50">some of their values come out wrong</a>. In magnetised runs the outer boundary makes a magnetic field that should not exist, unless the option <code>[fluid.magnetic] outer_boundary = "gradient"</code> is set. Do not use CCZ4 for spinning black holes. One run on several cards is tested on few real computers, and stars on several cards only in emulation with this version. The gravitational-wave memory passes its comparison at one worldtube only, and superradiance at one configuration, narrowly. The collision of two boson stars has run at half the published resolution only. Black holes can be cut out of the grid only when they are at rest. Hyperboloidal slices are experimental. AMD cards: the whole suite last ran on a Radeon RX 9070 XT, with 0.16. Read the <a href="docs/known-limitations.html">Known limitations</a>. Some comparisons with papers <a href="verification/open-problems.html#failed">still fail</a>.</p>
 
 <h2 id="more">More</h2>
 <ul>

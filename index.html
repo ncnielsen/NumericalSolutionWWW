@@ -10,7 +10,7 @@
 	<link rel="icon" href="img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -99,26 +99,34 @@
 	<div class="wrap">
 		<div class="kicker">Roemer <!-- gen:fact:version -->0.17.1<!-- /gen:fact:version --></div>
 		<h2>What it does today</h2>
-		<p class="section-intro">Roemer is in development, before version 1.0. A comparison counts as failed when it misses a criterion, even narrowly, and it stays on the list until a new run passes.</p>
-		<!-- gen:verification_tally -->
-<ul class="tally">
-<li><strong>Compared with published results:</strong> 36 comparisons: 18 passed, 15 failed, 2 in progress, 1 not tested.</li>
-<li><strong>Tested against exact solutions:</strong> 55 checks: 47 passed, 8 failed.</li>
-<li><strong>Compared with other codes on the same problem:</strong> 6 comparisons: 4 passed, 2 failed.</li>
-</ul>
-<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>. Not counted here are the regression tests, which compare Roemer with its own earlier results: they are described under <a href="verification/computational-equivalence.html">computational equivalence</a> and <a href="verification/checkpoints.html">checkpoints</a>.</p>
-<!-- /gen:verification_tally -->
-		<p class="section-intro">Everything below is in version <!-- gen:fact:version -->0.17.1<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
+		<p class="section-intro">Two black holes from their last orbits through the merger to the ringing of the hole that is left, in <!-- gen:fact:quoted_pair_minutes -->63<!-- /gen:fact:quoted_pair_minutes --> minutes on one RTX 4090. Neutron stars that merge and collapse, with nuclear matter, magnetic fields and neutrinos. The gravitational waves of the early universe, on the published calculation&rsquo;s own grid.</p>
 		<!-- gen:features_cards -->
 <div class="cards three">
-			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are run on all the community <a href="verification/spacetime-benchmarks.html">&ldquo;Apples with Apples&rdquo; tests</a>: three of the eight comparisons pass, one of them only with an option that is off by default; five miss at least one criterion; a linear partner isolates what is nonlinear.</p></div>
+			<div class="card"><h3>Einstein&rsquo;s equations</h3><p>Solves Einstein&rsquo;s equations in five forms: Z4c, CCZ4, Z4cc, BSSN and, since 0.11, generalized harmonic. Z4c and CCZ4 are run on all the community <a href="verification/spacetime-benchmarks.html">&ldquo;Apples with Apples&rdquo; tests</a>, for 1000 crossing times; a linear partner isolates what is nonlinear.</p></div>
 			<div class="card"><h3>Black holes and mesh refinement</h3><p>Punctures with momenta and spins, refinement boxes that follow each black hole and merge with it, horizons with spin and multipoles, and binaries through merger and ringdown.</p></div>
-			<div class="card"><h3>Neutron stars and matter</h3><p>A relativistic fluid coupled to Einstein&rsquo;s equations: single stars, mergers and collapse, with nuclear tables, neutrinos and magnetic fields. <span data-check="stars-2:fail stars-6:fail stars-7:fail stars-8:fail"><strong>Three of its <a href="verification/neutron-stars.html">comparisons with papers</a> fail, and the magnetised merger too</strong></span>. Your own matter plugs in through a small interface.</p></div>
+			<div class="card"><h3>Neutron stars and matter</h3><p>A relativistic fluid coupled to Einstein&rsquo;s equations: single stars, mergers and collapse, with nuclear tables, neutrinos and magnetic fields. <a href="verification/neutron-stars.html">How stars compare with papers</a> is told under Verification. Your own matter plugs in through a small interface.</p></div>
 			<div class="card"><h3>Waves and measurements</h3><p>Gravitational waves on extraction spheres with the radiated energy and angular momentum, ADM and Komar integrals, horizon masses, and the constraints.</p></div>
 			<div class="card"><h3>NVIDIA and AMD graphics cards</h3><p>Hardware acceleration: the whole evolution on one card, with RAM expansion for grids larger than its memory. Every result is <a href="verification/computational-equivalence.html">computationally equivalent</a> to the processor&rsquo;s (identical to the last bit). The 34 <a href="scalability/gpus.html#devices">supported graphics cards</a> tested so far range from consumer to data-centre models: the whole suite ran on an RTX 4090 with 0.17 and on a Radeon RX 9070 XT with 0.16, 21 others passed the basic tests of 0.17.1, and the remaining 11 those of earlier versions.</p></div>
 			<div class="card"><h3>Reproducible runs</h3><p>Small TOML run files, pause and resume at any time, one HDF5 file per run with the code version and run file, and <code>roemer cluster</code> for many runs over many machines.</p></div>
 		</div>
 <!-- /gen:features_cards -->
+		<p class="small" style="margin-top:1.2rem">All of this is in version <!-- gen:fact:version -->0.17.1<!-- /gen:fact:version --> on crates.io and covered by automated tests; what comes next is on the <a href="roadmap.html">roadmap</a>.</p>
+		<h3>What the results show</h3>
+<ul class="tally">
+<li data-check="blackholes-5:pass"><strong>Black holes:</strong> the hole left by a merging pair has <!-- gen:fact:binary_mass -->0.9515<!-- /gen:fact:binary_mass --> of the pair&rsquo;s mass, against <!-- gen:fact:binary_mass_sxs -->0.9516<!-- /gen:fact:binary_mass_sxs --> in <a href="verification/orbiting-binary/results.html#remnant">the catalogue simulation</a>, and a <a href="verification/black-holes.html#head-on">head-on collision</a> radiates the published energy within 0.9&nbsp;%.</li>
+<li data-check="cosmology-3:pass"><strong>Cosmology:</strong> the peak of the <a href="verification/scalar-induced-gw/index.html">gravitational waves of the early universe</a> agrees within 4.2&nbsp;% with the first calculation in full general relativity.</li>
+<li data-check="stars-30:pass stars-29:pass"><strong>Neutron-star matter:</strong> four kinds of nuclear matter give stars of the <a href="verification/neutron-stars.html#stars-paper">published masses and radii</a>, and magnetised gas falling into a black hole errs less than in the paper.</li>
+<li><strong>Computational equivalence:</strong> on <!-- gen:fact:gpu_models_tested -->34<!-- /gen:fact:gpu_models_tested --> models of NVIDIA and AMD cards the tests gave the processor&rsquo;s values, <a href="verification/computational-equivalence.html">identical to the last bit</a>. The one exception, <a href="verification/open-problems.html#rtx-50">neutron stars on RTX 50 cards</a>, is repaired in release 0.18, which is still to come.</li>
+</ul>
+		<!-- gen:verification_tally -->
+<ul class="tally">
+<li><strong>Compared with published results:</strong> 18 of 36 passed.</li>
+<li><strong>Tested against exact solutions:</strong> 47 of 55 passed.</li>
+<li><strong>Compared with other codes on the same problem:</strong> 4 of 6 passed.</li>
+</ul>
+<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>
+<p class="limits"><strong>Not there yet:</strong> Roemer is in development, before version 1.0. Of the comparisons with papers 15 failed, 2 in progress and 1 not tested; of the checks against exact solutions 8 failed; of the comparisons with other codes 2 failed. A comparison counts as failed when it misses one criterion, even narrowly, and stays on the list until a new run passes. What fails, and what to look out for before you use a result, stands on <a href="verification/open-problems.html">Open problems</a>. Not counted here are the regression tests, which compare Roemer with its own earlier results: they are described under <a href="verification/computational-equivalence.html">computational equivalence</a> and <a href="verification/checkpoints.html">checkpoints</a>.</p>
+<!-- /gen:verification_tally -->
 	</div>
 </section>
 
@@ -128,7 +136,7 @@
 		<h2>Install and run</h2>
 <pre><code>cargo install roemer
 roemer run --out results my_run.toml</code></pre>
-		<p class="section-intro">From Python: <code>pip install roemer</code>. Or add <code>roemer-core</code> to your own Rust project. <a href="get-started.html">Get started</a> explains every step. The <a href="docs/index.html">user guide</a> starts with a first run; the Software pages list <a href="features.html">what it can and cannot do yet</a> and <a href="comparison.html">how it compares with the established codes</a>.</p>
+		<p class="section-intro">From Python: <code>pip install roemer</code>. Or add <code>roemer-core</code> to your own Rust project. <a href="get-started.html">Get started</a> explains every step. The <a href="docs/index.html">user guide</a> starts with a first run; the Software pages list <a href="features.html">what it can do, and what it cannot do yet</a> and <a href="comparison.html">how it compares with the established codes</a>.</p>
 	</div>
 </section>
 
@@ -140,7 +148,7 @@ roemer run --out results my_run.toml</code></pre>
 <ul class="log">
 			<li><strong>29 December 2026, release 0.17.1: waves from runs with several named worldtubes, and clearer warnings.</strong> The command that carries a run&rsquo;s gravitational waves out to infinity now finds every worldtube in the output. No run computes anything different. The <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">changelog</a> lists everything that changed.</li>
 			<li><strong>28 December 2026, release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. The <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md">changelog</a> lists everything that changed.</li>
-			<li><strong>27 December 2026: a hole that starts in its final shape now stays there as well as it should.</strong> The error falls at order 4.1 on finer grids, where 3 was asked for, and is at most 0.0024&nbsp;% on the coarsest. Two days earlier <a href="verification/check-blackholes-16.html">this check</a> had failed at order 1.2. The start of a run was wrong at the edges of the refinement boxes, which a comparison with the Einstein Toolkit showed and 0.16 repaired. Of the 36 comparisons with papers 16 have passed, 17 failed and 3 are in progress.</li>
+			<li><strong>27 December 2026: a hole that starts in its final shape now stays there as well as it should.</strong> The error falls at order 4.1 on finer grids, where 3 was asked for, and is at most 0.0024&nbsp;% on the coarsest. Two days earlier <a href="verification/check-blackholes-16.html">this check</a> had failed at order 1.2. The start of a run was wrong at the edges of the refinement boxes, which a comparison with the Einstein Toolkit showed and 0.16 repaired.</li>
 		</ul>
 <!-- /gen:news_latest -->
 	</div>

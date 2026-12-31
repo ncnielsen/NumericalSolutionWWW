@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/scalability/multi-gpu.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -56,7 +56,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>Domain decomposition</h1>
-		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Since 0.15: on several cards of one computer for everything listed <a href="#physics">below</a> but light and excised black holes, and on two computers for black holes. <a href="#measured-0.18">Neutron stars and cosmology on two computers</a> come with release 0.18.</p>
+		<p class="lead">One run cut into blocks over many GPUs, which exchange the borders of their blocks every step: for a run too large or too slow for a single card. Four A100 cards run a pair of black holes 3.99 times as fast as one, with every value the same. Since 0.15: on several cards of one computer for everything listed <a href="#physics">below</a> but light and excised black holes, and on two computers for black holes. <a href="#measured-0.18">Neutron stars and cosmology on two computers</a> come with release 0.18.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -76,7 +76,6 @@
 	<div class="layout">
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#how">The idea</a></li><li><a href="#cuts">Where to cut</a></li><li><a href="#step">One time step</a></li><li><a href="#same">Why the results are the same</a></li><li><a href="#physics">Which physics it covers</a></li><li><a href="#data">How much data is sent</a></li><li><a href="#gain">When it saves time</a></li><li><a href="#limits">What limits a run</a></li><li><a href="#measured">Measured so far</a></li><li><a href="#status">Status</a></li></ol></aside>
 		<div class="content prose">
-<div class="callout"><p><strong>The measured times on this page are of versions before 0.17</strong>, but for <a href="#measured-0.18">five small runs with 0.18</a>. Since 0.17 one card computes a spacetime without matter <a href="measurements.html#faster">faster</a>, while the copies take as long as before, so a second card or computer brings less than those numbers say. Large runs are not measured anew yet. </p></div>
 <h2 id="how">The idea</h2>
 <p>Space is cut, not time. In the equations Roemer solves, spacetime is a stack of slices, each a three-dimensional space at one moment. The program computes each slice from the one before it. Domain decomposition cuts the slice into blocks: each GPU owns some of them, with all the values at their points, and all GPUs go forward in time together.</p>
 <p>A slice is not one plain grid. With <strong>adaptive mesh refinement</strong> it is covered by boxes inside boxes, with finer points where more happens, such as near a black hole. The boxes move and change size during the run. Every box is cut by itself, so each GPU has a part of the coarse boxes and a part of the fine ones.</p>
@@ -405,6 +404,7 @@
 <p id="full-run">How long a pair of black holes takes from orbit to merger with a finest spacing of 0.004&nbsp;M, on one card, on several and over networks of different speeds, stands on <a id="short-run" href="black-holes-0.004.html#full-run">a page of its own</a>, together with the short way to find it out.</p>
 
 <h2 id="measured">Measured so far</h2>
+<div class="callout"><p class="limits"><strong>The measured times on this page are of versions before 0.17</strong>, but for <a href="#measured-0.18">five small runs with 0.18</a>. Since 0.17 one card computes a spacetime without matter <a href="measurements.html#faster">faster</a>, while the copies take as long as before, so a second card or computer brings less than those numbers say. Large runs are not measured anew yet. </p></div>
 <h3 id="two-computers">Two computers over a cable</h3>
 <p>An RTX 4090 in the first computer and a Radeon RX 9070 XT in the second, 23 and 24 December 2026.</p>
 <ul>

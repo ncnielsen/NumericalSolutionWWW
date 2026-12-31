@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/verification/neutron-stars.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -56,7 +56,8 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Neutron stars and matter</h1>
-		<p class="lead" data-check="stars-11:fail stars-28:fail stars-2:fail stars-6:fail stars-7:fail stars-8:fail">The perfect fluid coupled to Einstein&rsquo;s equations, magnetic fields, nuclear equations of state and neutrinos: tested against exact solutions and compared with published results. The magnetised stars at rest, a star in equilibrium, the unstable star and the two mergers fail at least one criterion each. <!-- gen:area_counts:stars -->Comparisons with papers: 3 passed, 4 failed; tests against exact solutions: 16 passed, 3 failed.<!-- /gen:area_counts:stars --> What is known about the causes, and a fault at the outer boundary in magnetised runs, stand here too.</p>
+		<p class="lead" data-check="stars-1:pass stars-29:pass stars-30:pass">The perfect fluid coupled to Einstein&rsquo;s equations, magnetic fields, nuclear equations of state and neutrinos, from shock tubes with exact answers to whole mergers. Stars of four kinds of nuclear matter have the published masses and radii, magnetised gas falling into a black hole errs less than in the paper, and an unstable star that is pushed collapses to a black hole of its own mass, within 0.6&nbsp;%.</p>
+		<p class="limits" data-check="stars-11:fail stars-28:fail stars-2:fail stars-6:fail stars-7:fail stars-8:fail"><strong>Not there yet:</strong> the magnetised stars at rest, a star in equilibrium, the unstable star that expands and the two mergers miss at least one criterion each. What is known about the causes, and a fault at the outer boundary in magnetised runs, stand below. <!-- gen:area_counts:stars -->Comparisons with papers: 3 passed, 4 failed; tests against exact solutions: 16 passed, 3 failed.<!-- /gen:area_counts:stars --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -97,8 +98,10 @@
 </tbody>
 </table>
 </div>
-<p><strong>Perfect fluid and neutron stars:</strong> <span data-check="stars-1:pass stars-2:fail stars-6:fail stars-7:fail stars-29:pass fluid/exact:pass">Three comparisons fail by criteria set on 23 December 2026, and until then were not called failed: a star in equilibrium drifts, from two causes that are now shown but not repaired; an unstable star that expands bounces too weakly; and the binary merger misses its time and frequency and does not converge. The shock tube passes, and so does the unstable star&rsquo;s collapse; the exact-solution tests pass. Stars of four more kinds of matter agree with the published masses and radii.</span></p>
-<p><strong>Magnetic fields, nuclear tables and neutrinos:</strong> <span data-check="stars-8:fail stars-11:fail stars-12:pass stars-13:pass stars-14:pass stars-21:pass stars-30:pass">The magnetised merger, run three times, fails two of five criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion but the number of orbits still misses, narrowly: the late merger is mostly the coarse grid. A single magnetised star at rest fails its criterion for convergence; the scheme&rsquo;s own part of the loss does converge. The outer boundary makes a spurious magnetic field, a fault of the default; 0.15 has an option without it. Gas with a strong field, falling into a black hole, errs less than in the paper: passed. The other tests against exact solutions pass: waves, a shock tube, the nuclear tables and the neutrinos.</span></p>
+<p><strong>Perfect fluid and neutron stars:</strong> <span data-check="stars-1:pass stars-29:pass fluid/exact:pass">The relativistic shock tube passes, and so do all the tests of the fluid against exact solutions. Stars of four more kinds of nuclear matter have the published masses and radii. An unstable star that is pushed inward collapses to a black hole and meets both criteria of the collapse: the hole has the star&rsquo;s mass within 0.6&nbsp;%.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="stars-2:fail stars-6:fail stars-7:fail">Three comparisons fail, by criteria set on 23 December 2026. A star in equilibrium drifts, from two causes that are shown but not repaired. An unstable star that expands bounces too weakly. The binary merger misses its time and frequency and does not converge.</span></p>
+<p><strong>Magnetic fields, nuclear tables and neutrinos:</strong> <span data-check="stars-12:pass stars-13:pass stars-14:pass stars-21:pass stars-30:pass">Gas with a strong field that falls into a black hole errs less than in the paper it is compared with. The tests against exact solutions pass for magnetised waves, a magnetised shock tube, nuclear tables and neutrinos. In a full magnetised merger with a nuclear table and neutrinos, three of the five criteria are met: the stability, the remnant&rsquo;s frequency and the neutrinos.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="stars-8:fail stars-11:fail">The magnetised merger, run three times, misses the other two criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion and the number of orbits still misses, narrowly. A single magnetised star at rest fails its criterion for convergence, though the scheme&rsquo;s own part of the loss converges. The outer boundary makes a spurious magnetic field unless an option, there since 0.15, is set.</span></p>
 <p id="comparisons">The name of each check leads to its own page, with the full account and, for a comparison with a paper, the commit that set its criteria.</p>
 <h3 id="stars-paper">Published results</h3>
 <div class="table-responsive">

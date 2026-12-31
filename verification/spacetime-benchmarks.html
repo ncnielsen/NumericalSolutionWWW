@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/verification/spacetime-benchmarks.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -56,7 +56,8 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Spacetime benchmarks</h1>
-		<p class="lead" data-check="benchmarks-14:pass-with-option benchmarks-16:fail">The vacuum Einstein equations on the community&rsquo;s standard testbeds: gauge waves, linear waves and Gowdy spacetimes, each with an exact solution, run for 1000 crossing times with Z4c and with CCZ4 and compared with the published results. One of the comparisons that pass does so only with an option that is off by default. Of the tests against exact solutions one fails, a strong gauge wave along the diagonal. <!-- gen:area_counts:benchmarks -->Comparisons with papers: 3 passed, 5 failed; tests against exact solutions: 5 passed, 1 failed; comparisons with other codes: 1 passed, 0 failed.<!-- /gen:area_counts:benchmarks --></p>
+		<p class="lead" data-check="benchmarks-8:pass benchmarks-15:pass">The vacuum Einstein equations on the community&rsquo;s standard testbeds: gauge waves, linear waves and Gowdy spacetimes, each with an exact solution, run for 1000 crossing times with Z4c and with CCZ4 and compared with the published results. The collapsing Gowdy universe converges at order 3.98 to 3.99, and beside the Einstein Toolkit a gauge wave agrees within 0.14&nbsp;%.</p>
+		<p class="limits" data-check="benchmarks-14:pass-with-option benchmarks-16:fail"><strong>Not there yet:</strong> most of the comparisons with papers miss at least one criterion, chiefly strong waves and the puncture gauge. One of those that pass does so only with an option that is off by default. A strong gauge wave along the diagonal fails against its exact solution. <!-- gen:area_counts:benchmarks -->Comparisons with papers: 3 passed, 5 failed; tests against exact solutions: 5 passed, 1 failed; comparisons with other codes: 1 passed, 0 failed.<!-- /gen:area_counts:benchmarks --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -107,7 +108,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>Spacetime: Z4c and CCZ4:</strong> <span data-check="benchmarks-1:fail benchmarks-3:fail benchmarks-4:fail benchmarks-5:pass benchmarks-6:fail benchmarks-7:fail benchmarks-8:pass benchmarks-9:pass benchmarks-14:pass-with-option benchmarks-15:pass benchmarks-16:fail">In harmonic slicing the two weak gauge waves pass in both formulations. The two strong ones pass with Z4c, and with CCZ4 at &rho; = 2 and 4; at &rho; = 1 CCZ4&rsquo;s error exceeds 1 at T = 677 and 463. In the puncture gauge three of the four fail. Undamped noise grows faster than allowed; with an option that is off by default it passes. The expanding Gowdy test ends earlier than in the paper. The collapsing one passes against the exact solution; before, Z4c failed against the paper, which evolves another system of equations. In the puncture gauge the waves fail again in new runs, also on a finer grid. There another code, the Einstein Toolkit, gives the same lapse as Roemer, and its strong wave collapses at the same time within the criterion. The tests against exact solutions pass, for all four formulations, but over short times. A strong gauge wave along the diagonal fails, with an error of 2.8&nbsp;% where 1&nbsp;% is allowed; a weak one passes.</span></p>
+<p><strong>Spacetime: Z4c and CCZ4:</strong> <span data-check="benchmarks-3:fail benchmarks-5:pass benchmarks-8:pass benchmarks-9:pass benchmarks-15:pass">Z4c and CCZ4 follow the weak gauge waves for 1000 crossing times in harmonic slicing, and the waves converge at 4th order. The collapsing Gowdy universe passes against its exact solution at order 3.98 to 3.99, and four formulations converge at orders 3.94 to 3.99 over short times. Beside the Einstein Toolkit Roemer gives the same lapse of a gauge wave: at most 0.14&nbsp;% apart, where 1&nbsp;% is allowed.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="benchmarks-1:fail benchmarks-3:fail benchmarks-4:fail benchmarks-6:fail benchmarks-7:fail benchmarks-14:pass-with-option benchmarks-16:fail">The two strong gauge waves pass with Z4c, but with CCZ4 only at &rho; = 2 and 4: at &rho; = 1 its error exceeds 1 at T = 677 and 463. In the puncture gauge three of the four waves fail, also on a finer grid; there the Einstein Toolkit&rsquo;s strong wave collapses at the same time as ours, within the criterion. Noise grows faster than allowed unless an option that is off by default is set. The expanding Gowdy test ends earlier than in the paper. A strong gauge wave along the diagonal has an error of 2.8&nbsp;% where 1&nbsp;% is allowed; a weak one passes.</span></p>
 <p id="comparisons">The name of each check leads to its own page, with the full account and, for a comparison with a paper, the commit that set its criteria.</p>
 <h3 id="benchmarks-paper">Published results</h3>
 <div class="table-responsive">
