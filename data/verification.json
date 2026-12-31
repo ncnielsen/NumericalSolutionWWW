@@ -1230,6 +1230,42 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.18",
+     "title": "A star in equilibrium, with another code&rsquo;s settings",
+     "piece": "fluid",
+     "kind": "paper",
+     "expected": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>, Fig. 3: at most 0.41&nbsp;% to t = 20, 3.0&nbsp;% to 4.9&nbsp;ms and 0.77&nbsp;% on average",
+     "verdict": "pass with option",
+     "mark": "the three criteria of the star in equilibrium, unchanged (all met)",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/fef4f6d5/verification/side-by-side/star-at-rest-check/PLAN.md",
+      "note": "The first number is the run with the four options, the second the default settings.",
+      "list": [
+       {
+        "criterion": "The central density changes by at most 0.41&nbsp;% to t = 20, at spacing 0.25",
+        "ours": "0.05&nbsp;% (default 0.13&nbsp;%)",
+        "verdict": "met"
+       },
+       {
+        "criterion": "It changes by at most 3.0&nbsp;% to 4.9&nbsp;ms, at spacing 0.375",
+        "ours": "1.5&nbsp;% (default 4.3&nbsp;%, missed)",
+        "verdict": "met"
+       },
+       {
+        "criterion": "On average from 3.5 to 4.9&nbsp;ms it is at most 0.77&nbsp;% off, at spacing 0.375",
+        "ours": "0.59&nbsp;% (default 3.1&nbsp;%, missed)",
+        "verdict": "met"
+       }
+      ]
+     },
+     "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>",
+     "quantity": "A star at rest, with four options: change of its central density",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5449c4de\"><code>5449c4de</code></a>, 23 Dec 2026; the settings <a href=\"https://github.com/ncnielsen/roemer/commit/f097b777\"><code>f097b777</code></a>, 31 Dec 2026, before the runs",
+     "judged": "judged again after a failed first test, by the same criteria",
+     "judged_note": "new runs, with four options that are off by default; <a href=\"verification/check-stars-2.html\">the default settings fail</a>",
+     "outcome": "0.05, 1.5 and 0.59&nbsp;% (0.41, 3.0 and 0.77 allowed)"
     }
    ],
    "page": "verification/neutron-stars.html"

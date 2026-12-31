@@ -2687,5 +2687,79 @@
     "https://github.com/ncnielsen/roemer/blob/94c0af9b/verification/neutrino-leakage-convergence/PLAN.md"
    ]
   ]
+ },
+ "stars-32": {
+  "equations": [
+   [
+    "dp/dr = −(e + p)(m + 4πr³p) / (r (r − 2m))",
+    "The balance inside the star. p is the pressure, e the energy density, m the mass inside the radius r. Without Einstein’s corrections it would be −ρm/r²."
+   ]
+  ],
+  "setup": [
+   [
+    "K, Γ",
+    "100, 2",
+    "The law of the star’s matter."
+   ],
+   [
+    "Central density",
+    "1.28×10⁻³",
+    "In units where the Sun’s mass is 1: about 8×10¹⁴ g/cm³, three times an atomic nucleus."
+   ],
+   [
+    "Spacing",
+    "0.25 and 0.375",
+    "369 and 554 m. The star’s radius is 8.13 in these coordinates."
+   ],
+   [
+    "Time",
+    "4.9 ms",
+    "Several swings of the star."
+   ],
+   [
+    "Box",
+    "24 to each side",
+    "Three stellar radii."
+   ],
+   [
+    "Fluid",
+    "reconstruction = \"wenoz\"",
+    "How the fluid is read off between the points. The default is MC."
+   ],
+   [
+    "Dissipation",
+    "0.5",
+    "Smoothing of ripples of the size of a cell."
+   ],
+   [
+    "Thin gas",
+    "rho_atm = 1e-13, threshold = 1",
+    "The gas that fills the space round the star."
+   ],
+   [
+    "Outer edge",
+    "kind = \"sommerfeld\"",
+    "Waves leave the box; the rate of change is not taken from inside."
+   ]
+  ],
+  "how": "The central density is recorded and divided by its first value. The limits come from the paper, as in the first check of this star.",
+  "story": [
+   "The rule here is to ask another code when a check fails. GR-Athena++ ran the same star twice. With Roemer’s settings it missed the same two criteria, and with its own it met all three.",
+   "So Roemer took over those settings, as far as it has them, and nothing was chosen or tuned by us. They were written down before the runs. We had thought a pass less likely than a failure."
+  ],
+  "more": [
+   "The rest mass stays the same to 1.1×10<sup>−7</sup>. The page on neutron stars has <a href=\"neutron-stars.html#star-at-rest-other-code\">both codes side by side</a>."
+  ],
+  "limits": "The runs do not show which of the four options makes the difference. The other code also computes the flow between cells in another way (LLF), which Roemer does not have.",
+  "sources": [
+   [
+    "The plan, written before the runs, and the results",
+    "https://github.com/ncnielsen/roemer/blob/fef4f6d5/verification/side-by-side/star-at-rest-check/PLAN.md"
+   ],
+   [
+    "The run file",
+    "https://github.com/ncnielsen/roemer/blob/fef4f6d5/verification/side-by-side/star-at-rest-check/roemer/r0375.toml"
+   ]
+  ]
  }
 }
