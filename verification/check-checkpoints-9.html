@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/check-checkpoints-9.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-checkpoints.html">Checkpoints</a><a href="area-checkpoints-self.html">Roemer’s own results</a><span aria-current="page">Moving a run to another machine</span></nav><h1>Moving a run to another machine</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.2</span></p><h2>The problem</h2><p class="tell">A long run writes checkpoints, files from which it can go on after a power cut or on another machine. The program can manage runs on several machines and move a run from one to another.</p><h2>What it had to meet</h2><p class="tell">The run must be stopped, moved with its checkpoints, and go on where it stopped.</p><ul class="marks"><li class="plain">resumes where it stopped</li></ul><h2>Why it passed</h2><p class="tell">Passed.</p><h2>The tests</h2><p class="tell">What this check rests on, in release 0.17.1:</p><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/roemer/tests/cluster_local_worker.rs#L57"><code>a_job_migrates_and_resumes</code></a></li><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/roemer/tests/cluster_migrate_run.rs#L108"><code>a_real_run_migrates_and_equals_the_straight_one</code></a></li></ul><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p><code>roemer cluster</code> stops a job, fetches its folder with the checkpoints and resumes it on another worker.</p></section><section><h3>Expected</h3><p>The run continues where it stopped</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-checkpoints-7.html"><small>← Previous check</small>A different configuration is refused</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 

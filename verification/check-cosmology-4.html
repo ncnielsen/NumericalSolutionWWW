@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/check-cosmology-4.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-cosmology.html">Cosmology</a><a href="area-cosmology-self.html">Roemer’s own results</a><span aria-current="page">On the GPU</span></nav><h1>On the GPU</h1><p class="verdict"><span class="pill done">Passed</span><span>Roemer’s own results, in Roemer since 0.11</span></p><h2>The problem</h2><p class="tell">The same run is made on the processor and on a graphics card: an expanding universe, also stopped on the card and resumed on the processor. The card computes thousands of points at once, in another order, and a fault there would be hard to see in the result. So the two outputs are compared number by number.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Computationally equivalent</dt><dd>Every number in the output is the same to the last bit.</dd></div></dl><h2>What it had to meet</h2><p class="tell">The outputs must be the same to the last bit. Nothing looser is asked, because any difference at all would show that the two programs do not do the same sums.</p><ul class="marks"><li class="plain">computationally equivalent</li></ul><h2>Why it passed</h2><p class="tell">Passed: no bit differs. This shows that the card computes what the processor computes, not that either is right; the comparisons with papers and exact solutions test that.</p><h2>The tests</h2><p class="tell">What this check rests on, in release 0.17.1:</p><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/gpu/src/cosmology.rs#L420"><code>gf32_cosmology_equals_processor</code></a>, runs on a graphics card</li><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/gpu/src/cosmology.rs#L453"><code>gf33_cosmology_run_file_equals_processor</code></a>, runs on a graphics card</li></ul><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). The same holds <a href="../verification/computational-equivalence.html#amd">on an AMD card</a>.</p></section><section><h3>Expected</h3><p>The processor&rsquo;s results</p></section></div><nav class="pager" aria-label="Checks of this list"><span></span><a class="next" href="check-cosmology-5.html"><small>Next check →</small>Pictures of a cosmological run</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 

@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/check-waves-8.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-psi4.html">Gravitational waves (Ψ4)</a><a href="area-psi4-exact.html">Exact solutions</a><span aria-current="page">Energy and spin carried by the waves of a known source</span></nav><h1>Energy and spin carried by the waves of a known source</h1><p class="verdict"><span class="pill done">Passed</span><span>Exact solutions, in Roemer since 0.1</span></p><h2>The problem</h2><p class="tell">Two light bodies circling each other slowly radiate by a simple formula, the quadrupole formula. It gives the energy and the angular momentum that the waves carry off. Roemer’s reading of the waves must reproduce it.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Ψ₄</dt><dd>The part of the curvature that describes outgoing gravitational waves. The simulation records it on spheres around the source.</dd></div><div><dt>Angular momentum</dt><dd>The amount of rotation. The waves carry part of the orbit’s away; the final hole keeps the rest.</dd></div></dl><h2>What it had to meet</h2><p class="tell">Within 10⁻³, and within 2×10⁻³ by a second way of adding up the waves.</p><ul class="marks"><li class="plain">within 10<sup>−3</sup></li><li class="plain">by the second way within 2×10<sup>−3</sup></li></ul><h2>Why it passed</h2><p class="tell">Passed. In flat space this reading is exact; close to a heavy source, other errors come in, which other rows test.</p><h2>The tests</h2><p class="tell">What this check rests on, in release 0.17.1:</p><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/solver/src/analysis/psi4.rs#L448"><code>circular_binary_energy_and_angular_momentum</code></a></li><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/solver/src/analysis/psi4.rs#L548"><code>fixed_frequency_integration</code></a></li></ul><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>For two bodies on a circle in the weak-field limit the energy and the angular momentum of the waves are right, by both ways of integrating &Psi;<sub>4</sub>.</p></section><section><h3>Expected</h3><p>The quadrupole formula</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-waves-1.html"><small>← Previous check</small>Exact waves</a><a class="next" href="check-waves-9.html"><small>Next check →</small>Extrapolation of a known wave to infinity</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 

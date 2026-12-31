@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/check-cosmology-7.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-cosmology.html">Cosmology</a><a href="area-cosmology-exact.html">Exact solutions</a><span aria-current="page">A universe that grows ten thousandfold</span></nav><h1>A universe that grows ten thousandfold</h1><p class="verdict"><span class="pill done">Passed</span><span>Exact solutions, in Roemer since 0.15</span></p><h2>The problem</h2><p class="tell">An even universe expands by an exact law. Here it grows ten thousandfold, and the code must follow it all the way.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Relative difference</dt><dd>The difference divided by the value itself: 10⁻⁶ is one part in a million.</dd></div></dl><h2>What it had to meet</h2><p class="tell">The error may be at most 3.5×10⁻⁴, all the way to a scale factor of 10 000.</p><ul class="marks"><li class="plain">error at most 3.5×10<sup>−4</sup></li></ul><h2>Why it passed</h2><p class="tell">Passed. Before 0.15 a limit in the code made such a growth wrong.</p><h2>The test</h2><p class="tell">What this check rests on, in release 0.17.1:</p><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/v0.17.1/solver/tests/cosmology_floor.rs#L40"><code>a_universe_grows_ten_thousandfold</code></a></li></ul><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>The scale factor is followed from 1 to 10&nbsp;000. Before 0.15 a limit in the code made this wrong.</p></section><section><h3>Expected</h3><p>The exact expansion</p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-cosmology-1.html"><small>← Previous check</small>A universe filled with radiation</a><span></span></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 

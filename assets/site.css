@@ -136,14 +136,6 @@ li { margin-bottom: .35rem; }
 
 @media (max-width: 860px) {
   .nav-wrap { flex-wrap: wrap; gap: .3rem; padding-top: .5rem; padding-bottom: .4rem; }
-  /* the menu gets its own row and scrolls sideways: the right edge fades out to show that more follows,
-     and a spacer at the end lets the last item scroll clear of the fade; the company's name stays */
-  .site-nav {
-    margin-left: 0; width: 100%;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
-  }
-  .site-nav::after { content: ""; flex: 0 0 2.5rem; }
   .site-nav a { padding: .45rem .55rem; }
 }
 @media (max-width: 400px) {
@@ -632,6 +624,20 @@ table.register td { font-size: .9rem; }
   .site-nav { margin-left: 0; width: 100%; }
   .site-nav a { padding: .45rem .55rem; }
 }
+/* phones and narrow windows: the menu folds behind a button (partials/header.html); without scripts it stands open, on several rows */
+.menu-button { display: none; }
+@media (max-width: 960px) {
+  .nav-wrap { flex-wrap: wrap; justify-content: space-between; gap: 0 .6rem; padding-top: .5rem; padding-bottom: .5rem; min-height: 60px; }
+  .menu-button:not([hidden]) { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--navy-800); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+  .menu-button[aria-expanded="true"] { background: var(--blue-100); }
+  .bars { width: 18px; height: 12px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; position: relative; }
+  .bars::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; }
+  .site-nav { margin-left: 0; width: 100%; flex-wrap: wrap; overflow: visible; }
+  .site-nav.folds { display: none; }
+  .site-nav.folds.open { display: grid; gap: 0; margin-top: .5rem; border-top: 1px solid var(--line); padding-top: .3rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
+  .nav-wrap .site-nav.folds a { padding: .7rem .6rem; font-size: 1.05rem; }
+}
+@media (max-width: 400px) { .nav-wrap .menu-button:not([hidden]) { padding: .3rem .55rem; gap: .4rem; font-size: .9rem; } .nav-wrap { column-gap: .3rem; } }
 /* verdicts on the verification pages: the label says it, the colour only helps */
 .pill.exp { background: #ece4f6; color: #5b3a8c; }
 .pill.plaus { background: #dde9f5; color: #1f4e79; }

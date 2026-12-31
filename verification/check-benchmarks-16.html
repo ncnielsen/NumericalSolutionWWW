@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/check-benchmarks-16.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-spacetime.html">Spacetime: Z4c and CCZ4</a><a href="area-spacetime-exact.html">Exact solutions</a><span aria-current="page">A gauge wave along the diagonal</span></nav><h1>A gauge wave along the diagonal</h1><p class="verdict"><span class="pill fail">Failed</span><span>Exact solutions, in Roemer since 0.16</span></p><p class="lead">The weak wave passes at order 4.01; the strong one has an error of 2.8&nbsp;%, where 1&nbsp;% is allowed</p><h2>The problem</h2><p class="tell">Flat, empty space can look like a strong wave when it is described with moving coordinates. The right answer is then known exactly. Here the wave runs along the diagonal of the grid. That uses parts of the equations that do nothing when it runs along an axis, and which every pair of black holes needs.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>A</dt><dd>The amplitude, the height of the wave. A = 0.01 is a ripple of one per cent, A = 0.1 a strong one.</dd></div><div><dt>ρ</dt><dd>How fine the grid is: 50ρ points along the box. ρ = 1, 2 and 4 are 50, 100 and 200 points. Three numbers in a row belong to these three grids, two numbers to ρ = 2 and 4.</dd></div><div><dt>T</dt><dd>Time in crossing times: how often light could have crossed the box.</dd></div><div><dt>Order (of convergence)</dt><dd>How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly.</dd></div></dl><h2>The set-up</h2><div class="table-responsive"><table class="data setup"><thead><tr><th>Parameter</th><th>Value</th><th>What it means</th></tr></thead><tbody><tr><th scope="row">Points</th><td>50, 100 and 150 each way</td><td>ρ = 1, 2 and 3.</td></tr><tr><th scope="row">A</th><td>0.01 and 0.1</td><td>A ripple of one per cent and one of ten per cent.</td></tr><tr><th scope="row">Equations</th><td>Z4c, harmonic slicing, no shift</td><td>The coordinates for which the wave is an exact solution.</td></tr><tr><th scope="row">Dissipation, damping</th><td>1 and κ₁ = 1</td><td>The values our guide recommends for gauge waves.</td></tr></tbody></table></div><h2>How the numbers are made</h2><p class="tell">At T = 100 the metric is compared with the exact one at every point. The root mean square of the difference is divided by the height of the wave.</p><h2>What it had to meet</h2><p class="tell">All runs must reach T = 100. The error must shrink at order 3.5 to 4.5, and on the finest grid be at most 1 % of the wave. That last limit is our own; no paper gives one.</p><ul class="marks"><li class="met">All six runs reach T = 100<span class="got">Roemer: all six</span></li><li class="met">Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.01<span class="got">Roemer: 4.01</span></li><li class="met">Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.01<span class="got">Roemer: at most 0.019&nbsp;%</span></li><li class="met">Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.1<span class="got">Roemer: 3.97</span></li><li class="missed">Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.1<span class="got">Roemer: 2.8&nbsp;%</span></li></ul><p class="small"> The repository has <a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">the criteria as they were committed</a>.</p><h2>Why it failed</h2><p class="tell">Failed for the strong wave: 2.8 % on the finest grid. The error shrinks as it should, so the equations are most likely programmed correctly. The likely cause is a known one: with this choice of coordinates a false growing solution exists besides the wave.</p><h2>The full story</h2><p class="tell">For the weak wave all parts of the metric agree, and the error falls 16-fold for half the spacing. So the parts of the equations that only a diagonal wave uses are right.</p><p class="tell">For the strong wave the error is 141 % of the wave on 50 points, 14 % on 100 and 2.8 % on 150. Along an axis it is 8.4, 0.62 and 0.13 %. The diagonal wave is 1.4 times shorter, and a false growing solution may then grow faster. That is a likely explanation, not a proven one.</p><p class="tell">The weak wave (A = 0.01) has an error of at most 0.02&nbsp;% of the wave after 100 crossings on the finest grid.</p><h2>What this does not show</h2><p class="tell">The finest grid was 150 points; the paper asks for 200, which would have taken more than twice as long. At order 4 the error there would be about 0.9 %, but that was not computed.</p><h2>Expected</h2><p class="tell">The exact solution, turned by 45 degrees as in <a href="https://arxiv.org/abs/0709.3559">Babiuc et al. 2008</a></p><h2>Sources</h2><ul class="sources"><li><a href="https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md">The criteria, committed before the runs</a></li><li><a href="https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check3/verdict.txt">The result</a></li></ul><nav class="pager" aria-label="Checks of this list"><span></span><a class="next" href="check-benchmarks-8.html"><small>Next check →</small>Gowdy, collapsing</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 

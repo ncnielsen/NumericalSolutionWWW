@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/list-exact-fail.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><span aria-current="page">Exact solutions: failed</span></nav><h1>Exact solutions: failed</h1><p class="lead">From all areas of physics.</p><p class="count">8 failed</p><ul class="checks"><li><a href="check-benchmarks-16.html"><span class="pill fail">Failed</span><span class="what"><strong>A gauge wave along the diagonal</strong><small>Spacetime: Z4c and CCZ4 · Exact solutions</small><span class="say">The weak wave passes at order 4.01; the strong one has an error of 2.8 %, where 1 % is allowed</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-stars-11.html"><span class="pill fail">Failed</span><span class="what"><strong>A single magnetised star at rest</strong><small>Magnetic fields, nuclear tables and neutrinos · Exact solutions</small><span class="say">At 2.5 ms the star had lost 24.2 % (369 m) and 21.5 % (221 m) of its magnetic energy: order 0.22, where at least 1.5 was asked</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-stars-28.html"><span class="pill fail">Failed</span><span class="what"><strong>A second magnetised star at rest, tried blind</strong><small>Magnetic fields, nuclear tables and neutrinos · Exact solutions</small><span class="say">The star’s own loss shrinks at order 3.17, but outside it there is up to 1.5 % of the magnetic energy, where 0.01 % is allowed</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-stars-31.html"><span class="pill fail">Failed</span><span class="what"><strong>Neutrino losses of a hot star, as the grid is refined</strong><small>Magnetic fields, nuclear tables and neutrinos · Exact solutions</small><span class="say">Light 2.5 % below the limit at the finest spacing, 2 % allowed: failed narrowly; five of seven criteria are met</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-harmonic-4.html"><span class="pill fail">Failed</span><span class="what"><strong>A moving black hole, cut out of the grid</strong><small>Excision (cutting black holes out of the grid) · Exact solutions</small><span class="say">At a tenth of the speed of light the run stops at t = 39M on a spacing of 0.2M and already at 15M on 0.1M</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-fields-17.html"><span class="pill fail">Failed</span><span class="what"><strong>A boson star crossing the grid</strong><small>Boson and Proca stars · Exact solutions</small><span class="say">The star keeps its boson number and its largest field, but its velocity is 6.1 % too small, on all three grids alike</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-beyond-gr-6.html"><span class="pill fail">Failed</span><span class="what"><strong>The scalar field of a hole, grown and settled</strong><small>Scalar–Gauss–Bonnet gravity · Exact solutions</small><span class="say">On the coarser grid the field is 1.58 % too low with spin and 0.35 % without, where 0.3 % is allowed; on the finer one it is inside</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-waves-18.html"><span class="pill fail">Failed</span><span class="what"><strong>Robinson–Trautman waves at infinity</strong><small>Waveforms at null infinity (CCE) · Exact solutions</small><span class="say">For the weak wave the error stays between 1 and 6×10⁻⁹ and does not fall on a finer angular grid, as was asked; the strong wave meets everything</span></span><span class="go" aria-hidden="true">›</span></a></li></ul></div></main>
 

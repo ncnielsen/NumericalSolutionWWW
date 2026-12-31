@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/check-stars-22.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><a href="area-magnetic.html">Magnetic fields, nuclear tables and neutrinos</a><a href="area-magnetic-exact.html">Exact solutions</a><span aria-current="page">Neutrinos inside matter (M1)</span></nav><h1>Neutrinos inside matter (M1)</h1><p class="verdict"><span class="pill done">Passed</span><span>Exact solutions, in Roemer since 0.10</span></p><h2>The problem</h2><p class="tell">In dense matter neutrinos scatter so often that they seep out slowly, as heat does. Moving matter carries them along; an absorbing body casts a shadow. For each case an exact or limiting solution is known.</p><h2>What the words and symbols mean</h2><dl class="words"><div><dt>Order (of convergence)</dt><dd>How fast the error falls when the grid is made finer. At order 4, half the spacing gives 16 times less error; at order 2, 4 times; at order 1, 2 times. A method that shows the order it was built for on a problem with a known answer is very likely programmed correctly.</dd></div></dl><h2>What it had to meet</h2><p class="tell">For the slow seeping the error must be below 0.012 at an order above 0.8; in moving matter and for a beam it must be within 0.02.</p><ul class="marks"><li class="plain">diffusion: error below 0.012, order above 0.8</li><li class="plain">moving matter and beam within 0.02</li></ul><h2>Why it passed</h2><p class="tell">Passed: the order is 0.88.</p><h2>Comparison</h2><div class="sides"><section><h3>Roemer</h3><p>Radiation spreads through opaque matter as diffusion theory says, at order 0.88 (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/convergence_audit_2026-12-19.md">measured on 19 December 2026</a>), also when the matter moves. A beam passes a jump of velocity, an absorbing cylinder throws a shadow, and trapped neutrinos come into balance with the matter.</p></section><section><h3>Expected</h3><p>Exact or limiting solutions, set up as in <a href="https://arxiv.org/abs/2111.14858">Radice et al. 2022</a></p></section></div><nav class="pager" aria-label="Checks of this list"><a class="prev" href="check-stars-21.html"><small>← Previous check</small>Magnetised shock tube</a><a class="next" href="check-stars-23.html"><small>Next check →</small>Neutrino losses by the simple scheme (leakage)</a></nav><p class="up"><a href="../verification.html">Back to the overview</a></p></div></main>
 

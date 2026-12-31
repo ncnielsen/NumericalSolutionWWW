@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e9116f0284">
+	<link rel="stylesheet" href="../assets/site.css?v=f0e193d275">
 	<link rel="canonical" href="https://numericalsolution.com/verification/area-checkpoints.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -25,7 +25,8 @@
 	<a class="skip" href="#text">Skip to the text</a>
 	<div class="wrap nav-wrap">
 		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
-		<nav class="site-nav" aria-label="Main">
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
 			<a href="../index.html">Home</a>
 			<a href="../software.html">Software</a>
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
@@ -37,6 +38,18 @@
 			<a href="../about.html">About</a>
 		</nav>
 	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
 </header>
 <main><a id="text" tabindex="-1"></a><div class="cp"><nav class="crumbs" aria-label="Where you are"><a href="../verification.html">Verification</a><span aria-current="page">Checkpoints</span></nav><h1>Checkpoints</h1><p class="lead">All checks of this area, the failed ones first.</p><p class="count">8 passed</p><ul class="checks"><li><a href="check-checkpoints-1.html"><span class="pill done">Passed</span><span class="what"><strong>A resumed run equals the straight run</strong><span class="say">A run stopped at a checkpoint and resumed gives output computationally equivalent to the straight run’s (identical to the last bit): vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-2.html"><span class="pill done">Passed</span><span class="what"><strong>Across devices</strong><span class="say">Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run’s</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-3.html"><span class="pill done">Passed</span><span class="what"><strong>Checkpoints of the regression tests</strong><span class="say">Every saved checkpoint of the regression tests resumes to the straight run’s recorded digest (a checksum of its output); every checkpoint written on the processor resumes on the GPU to the same digest</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-4.html"><span class="pill done">Passed</span><span class="what"><strong>A branch from a checkpoint</strong><span class="say">roemer run --from starts a new run from another run’s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run’s rows from the checkpoint’s time on</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-5.html"><span class="pill done">Passed</span><span class="what"><strong>A completed run, continued</strong><span class="say">With [checkpoint] keep_last = true a completed run keeps a checkpoint of its last step; continued to a later end time, its output is computationally equivalent (identical to the last bit) to a run straight to that time: black holes, a star on one level and on refined levels, on the processor and with the GPU code</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-6.html"><span class="pill done">Passed</span><span class="what"><strong>Damaged files are refused</strong><span class="say">Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-7.html"><span class="pill done">Passed</span><span class="what"><strong>A different configuration is refused</strong><span class="say">A checkpoint of a run that computes something else is refused, with the difference named, rather than resumed into a different run</span></span><span class="go" aria-hidden="true">›</span></a></li><li><a href="check-checkpoints-9.html"><span class="pill done">Passed</span><span class="what"><strong>Moving a run to another machine</strong><span class="say">roemer cluster stops a job, fetches its folder with the checkpoints and resumes it on another worker</span></span><span class="go" aria-hidden="true">›</span></a></li></ul><p><a href="checkpoints.html">Background: the papers used, the studies and what we learned</a></p></div></main>
 
