@@ -1,4 +1,4 @@
-"""Writes the figures and calculated tables of scalability/multi-gpu.html (between the gen:dd markers).
+"""Writes the figures and calculated tables of scalability/multi-gpu.html and black-holes-0.004.html (between the gen:dd markers).
 
 Run by hand after changing a number: python3 build/domain_decomposition.py
 Numbers: 3 border layers, 22 values of 8 bytes per point; 14.3 ns per point and stage on an RTX 4090 for a refined
@@ -10,7 +10,7 @@ import sys
 from math import log10
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(ROOT, "scalability", "multi-gpu.html")
+PAGES = [os.path.join(ROOT, "scalability", n) for n in ("multi-gpu.html", "black-holes-0.004.html")]
 sys.path.insert(0, os.path.join(ROOT, "..", "tensor", "benchmarks", "tools"))
 sys.dont_write_bytecode = True
 import domain_decomposition_model as model  # noqa: E402  (the calculation of whole runs lives in the code repository)
@@ -261,9 +261,12 @@ def phases_table():
 
 
 if __name__ == "__main__":
-    page = open(PAGE, encoding="utf-8").read()
+    pages = {p: open(p, encoding="utf-8").read() for p in PAGES}
     for f in (slices, borders, levels, stage, order, gain, data_table, gain_table, crossover_table, network, run_small, run_large, phases_table):
         a, z = f"<!-- dd:{f.__name__} -->\n", f"<!-- /dd:{f.__name__} -->"
-        assert page.count(a) == 1 and page.count(z) == 1, f.__name__
-        page = page[:page.index(a) + len(a)] + f() + page[page.index(z):]
-    open(PAGE, "w", encoding="utf-8").write(page)
+        at = [p for p in PAGES if a in pages[p]]
+        assert len(at) == 1 and pages[at[0]].count(a) == 1 and pages[at[0]].count(z) == 1, f.__name__
+        page = pages[at[0]]
+        pages[at[0]] = page[:page.index(a) + len(a)] + f() + page[page.index(z):]
+    for p, page in pages.items():
+        open(p, "w", encoding="utf-8").write(page)

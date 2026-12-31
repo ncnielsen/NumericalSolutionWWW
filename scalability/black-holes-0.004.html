@@ -70,7 +70,7 @@
 <li><strong>More cards change the time, not the result:</strong> every value was the same on one to four cards.</li>
 </ul>
 
-<p><strong>All times on this page are of versions 0.13 to 0.15.</strong> Release 0.17 <a href="gpus.html#faster">computes a spacetime without matter faster</a>; these grids were not measured with it.</p>
+<p><strong>All measured times on this page are of versions 0.13 to 0.15;</strong> the <a href="#full-run">calculated times for other cards and networks</a> are of 0.17. Release 0.17 <a href="measurements.html#faster">computes a spacetime without matter faster</a>; these grids were not measured with it.</p>
 
 <h2 id="problem">The problem</h2>
 <p><i>M</i> is the total mass; it measures length and time. The finest spacing is 1/256&nbsp;M = 0.0039&nbsp;M. A refined grid has it only in its smallest boxes, so the same spacing can mean very different runs. We use four grids:</p>
@@ -200,23 +200,6 @@
 </div>
 <!-- /gen:bh0004:phases -->
 
-<h3 id="two">Two computers, other grids</h3>
-<div class="prose">
-<p>An RTX 4090 and an RX 9070 XT, each in its own computer, joined by a network cable. These grids are <strong>not</strong> at 0.004&nbsp;M. They show that large grids run on both cards. The box of 289&sup3; points ran 1.6 times as fast on both as on the RTX 4090 alone, with identical values.</p>
-</div>
-<!-- gen:bh0004:two_computers -->
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Grid</th><th>RTX 4090 alone, per step</th><th>Both computers, per step</th></tr></thead>
-<tbody>
-<tr><td>One box of 289&sup3; points</td><td>1.6&nbsp;s<br><small>16.2&nbsp;ns per point and stage</small></td><td>1.0&nbsp;s<br><small>10.3&nbsp;ns per point and stage</small></td></tr>
-<tr><td>A pair on seven levels, 62.3 million points, finest spacing 1/64&nbsp;M</td><td>does not fit: 78.5&nbsp;GB needed</td><td>32.1&nbsp;s<br><small>9.8&nbsp;ns per point and stage</small></td></tr>
-</tbody>
-</table>
-</div>
-<p class="small">24 Dec 2026, version 0.15.0 (development), commit <a href="https://github.com/ncnielsen/roemer/commit/a5cfd3e4">a5cfd3e4</a>; <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_multi_gpu.md">record</a>. The first computer&rsquo;s processor was busy with other work, so the times are rough.</p>
-<!-- /gen:bh0004:two_computers -->
-
 <h2 id="covered">When the horizon needs 0.004&nbsp;M: estimates</h2>
 <div class="prose">
 <p><strong>Calculated, not measured,</strong> by the part of the program that plans the cuts. For grid C on four A100 cards such a calculation gave 127&nbsp;s per coarse step, and the measurement 110&nbsp;s. For grid D on four cards it gave 235&nbsp;s, and the measurement 206&nbsp;s. These times may be too long by as much.</p>
@@ -235,24 +218,8 @@
 <p><strong>A fast spin helps less surely.</strong> In the usual coordinates the horizon of an exact spinning hole is smaller than without spin, by &radic;(1&nbsp;&minus;&nbsp;&chi;&sup2;): at spin &chi; = 0.9 less than half. Two such holes of M/2 would start with a radius of 0.11&nbsp;M, inside the finest boxes of B. How far they then grow on the grid is not measured.</p>
 <p><strong>What we do not run:</strong> grid D to the end. Up to the merger, 158&nbsp;M, the steps alone would take about 36&nbsp;hours on four A100 cards and cost about $320, going by the measured times; a real run takes longer. After the merger one box round both holes needs over 400&nbsp;GB. The whole run would cost about $1,400.</p>
 
-<h2 id="horizon">Finding the horizon, and its spin</h2>
-<p>Both are in Roemer, for one hole and for pairs.</p>
-<ul>
-<li><strong>The apparent-horizon finder</strong> looks for the outermost surface from which light cannot get outwards. Its area gives the mass. It finds the horizon of each hole, and the common one when two merge.</li>
-<li><strong>The quasi-local spin</strong> is measured on that surface alone, not far away. It is computed in two ways: with rotations of the coordinates, and with an approximate symmetry of the horizon itself (an approximate Killing vector), which also holds when the coordinates are distorted.</li>
-</ul>
-</div>
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th>Check</th><th>Result</th></tr></thead>
-<tbody>
-<tr><td><a href="../verification/check-blackholes-2.html">Mass of a hole without spin</a></td><td>right to 3&times;10<sup>&minus;5</sup>, converging at order 4</td></tr>
-<tr><td><a href="../verification/check-blackholes-13.html">Spin of an exact spinning hole</a>, also in stretched coordinates</td><td>right to 10<sup>&minus;5</sup></td></tr>
-<tr data-check="blackholes-8:not-judged"><td><a href="../verification/check-blackholes-8.html">Final hole of an orbiting pair</a>, against a public catalogue</td><td>spin 0.6875 against 0.6864, mass 0.9513 against 0.9516. The comparison as a whole is in progress, because of its waveform.</td></tr>
-</tbody>
-</table>
-</div>
-<div class="prose">
+<h2 id="horizon">What finding the horizon costs</h2>
+<p>Roemer finds the horizon of each hole and the common one, and measures their mass and spin. How exact both are stands under <a href="../verification/black-holes.html">Verification</a>.</p>
 <p><strong>Where it runs:</strong> on the processor, from a copy of the grid fetched from the card. The evolution stays on the card.</p>
 <p><strong>What it costs:</strong> in a full run of a pair at 1/32&nbsp;M on one RTX 4090, 26&nbsp;s of 57&nbsp;minutes (0.8&nbsp;%), spin included. One hole&rsquo;s horizon and the common one were searched for every 2&nbsp;M (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/regression/logs/release_0.12.0.log">log of release 0.12.0</a>). Fetching the grid for all measurements together took another 289&nbsp;s (8.4&nbsp;%). </p>
 <p><strong>At 0.004&nbsp;M</strong> we ran grid C for 0.5&nbsp;M on four A100 cards and searched at every coarse step. The run took 261&nbsp;s. Finding the horizon and its spin took 1.1&nbsp;s of that (0.4&nbsp;%). Fetching the grid from the cards took 30&nbsp;s (11.5&nbsp;%), so it is the copying that costs, not the search. Searching less often makes it cheaper. The mass of the hole came out right to 1&nbsp;part in 10<sup>8</sup>. For grid D an output with one horizon and its spin took 20&nbsp;s, all but 0.3&nbsp;s of it copying.</p>
@@ -275,12 +242,116 @@
 <!-- /gen:bh0004:predictions -->
 
 <div class="prose">
+<h2 id="full-run">Other cards and networks: calculated times</h2>
+<p>How long would two black holes take from orbit to merger and beyond, 250&nbsp;M in all, with a finest spacing of 0.0039&nbsp;M? <i>M</i> is the total mass; it measures both length and time. That spacing can mean very different grids. Here are two, both with the finest boxes only round the centre of each hole, inside the horizon:</p>
+<ul>
+<li><strong>The smaller run,</strong> grid A: 3 to 8 million points, 4&nbsp;GB on the cards. At the horizons the spacing is about 1/32&nbsp;M.</li>
+<li><strong>The larger run,</strong> grid B: 24 to 53 million points, 25&nbsp;GB on the cards. Everything is twice as fine outside the centres, and the finest boxes are twice as wide.</li>
+</ul>
+<h3>The smaller run</h3>
+<!-- dd:run_small -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>GPUs</th><th>Connection</th><th>Whole run</th><th>Limited by</th></tr></thead>
+<tbody>
+<tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td><strong>3.1&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>2.9&nbsp;h</strong></td><td><strong>Network</strong> (network costs 31&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>2.6&nbsp;h</strong></td><td><strong>Network</strong> (network costs 41&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>1.6&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
+<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>0.9&nbsp;h</strong></td><td>GPU speed (network costs 9&nbsp;%)</td></tr>
+<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>1.1&nbsp;h</strong></td><td>GPU speed</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:run_small -->
+<p>It fits on one card, and its boxes are small. Over 2.5&nbsp;Gbit/s a second card saves little: it helps only while the holes are apart and each card can take one hole. After the merger one card does the work.</p>
+<h3>The larger run</h3>
+<!-- dd:run_large -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>GPUs</th><th>Connection</th><th>Whole run</th><th>Limited by</th></tr></thead>
+<tbody>
+<tr><td>1 &times; RTX 4090</td><td>&mdash;</td><td>does not fit</td><td><strong>GPU memory</strong></td></tr>
+<tr><td>RTX 4090 and RX 9070 XT</td><td>2.5&nbsp;Gbit/s</td><td><strong>21&nbsp;h</strong></td><td><strong>Network</strong> (network costs 34&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>2.5&nbsp;Gbit/s</td><td><strong>18&nbsp;h</strong></td><td><strong>Network</strong> (network costs 40&nbsp;%)</td></tr>
+<tr><td>2 &times; RTX 4090</td><td>25&nbsp;Gbit/s</td><td><strong>11&nbsp;h</strong></td><td>GPU speed</td></tr>
+<tr><td>4 &times; RTX 4090</td><td>same computer</td><td><strong>5.7&nbsp;h</strong></td><td>GPU speed (network costs 1&nbsp;%)</td></tr>
+<tr><td>1 &times; H100</td><td>&mdash;</td><td><strong>7.6&nbsp;h</strong></td><td>GPU speed</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:run_large -->
+<p>One RTX 4090 cannot hold it, but two can. A computer with 16&nbsp;GB of RAM can only take part when it keeps no more than its own part of the grid. One H100 would be quicker than two RTX 4090s.</p>
+<!-- dd:network -->
+<figure style="margin:24px 0">
+<svg viewBox="0 0 400 250" role="img" aria-label="Calculated time of the larger run against the speed of the connection. The time falls until the network is fast enough, then stays the same." style="display:block;width:100%;height:auto;max-width:540px" font-family="system-ui,sans-serif" font-size="13" fill="#1b2733">
+<path d="M44 206.0H330" stroke="#d9e1e8"/><text x="38" y="210" text-anchor="end" fill="#4a5866" font-size="12">2 h</text>
+<path d="M44 155.9H330" stroke="#d9e1e8"/><text x="38" y="159.9" text-anchor="end" fill="#4a5866" font-size="12">5 h</text>
+<path d="M44 118.0H330" stroke="#d9e1e8"/><text x="38" y="122" text-anchor="end" fill="#4a5866" font-size="12">10 h</text>
+<path d="M44 80.1H330" stroke="#d9e1e8"/><text x="38" y="84.1005" text-anchor="end" fill="#4a5866" font-size="12">20 h</text>
+<path d="M44 30.0H330" stroke="#d9e1e8"/><text x="38" y="34" text-anchor="end" fill="#4a5866" font-size="12">50 h</text>
+<text x="44" y="223" text-anchor="middle" fill="#4a5866" font-size="12">1</text>
+<text x="100.905" y="223" text-anchor="middle" fill="#4a5866" font-size="12">2.5</text>
+<text x="187" y="223" text-anchor="middle" fill="#4a5866" font-size="12">10</text>
+<text x="243.905" y="223" text-anchor="middle" fill="#4a5866" font-size="12">25</text>
+<text x="330" y="223" text-anchor="middle" fill="#4a5866" font-size="12">100</text>
+<path d="M44.0 70.9L100.9 84.8L144.0 110.9L187.0 112.4L243.9 112.4L330.0 112.4" fill="none" stroke="#1f6bb0" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="70.9" r="4" fill="#1f6bb0"/><circle cx="100.9" cy="84.8" r="4" fill="#1f6bb0"/><circle cx="144.0" cy="110.9" r="4" fill="#1f6bb0"/><circle cx="187.0" cy="112.4" r="4" fill="#1f6bb0"/><circle cx="243.9" cy="112.4" r="4" fill="#1f6bb0"/>
+<text x="335" y="116.392" text-anchor="start" font-weight="600">2 &#215; 4090</text>
+<text x="187" y="242" text-anchor="middle" fill="#4a5866">speed of the connection, Gbit/s</text>
+<text x="52.6798" y="20" text-anchor="start" fill="#4a5866">network limits</text>
+<text x="330" y="20" text-anchor="end" fill="#4a5866">GPUs limit</text>
+<path d="M144.68 16H254" stroke="#4a5866" stroke-width="2" fill="none"/><path d="M254 11L260 16L254 21Z" fill="#4a5866"/>
+</svg>
+<figcaption class="small" style="margin-top:8px">Calculated time of the larger run on two RTX 4090s, at the marked speeds. Where the line is flat, a faster network no longer helps.</figcaption>
+</figure>
+<!-- /dd:network -->
+
+<p>Covering the horizons themselves at 0.0039&nbsp;M is a question of memory first: one hole at rest needs about 100&nbsp;GB on the cards, and two holes that merge about four times as much.</p>
+<p class="small">All times are calculated by the part of Roemer 0.17.0 that plans the cuts, with <a href="https://github.com/ncnielsen/roemer/blob/v0.17.0/gpu/examples/planned_times.rs">this program</a> and <a href="https://github.com/ncnielsen/roemer/blob/v0.17.0/benchmarks/tools/domain_decomposition_model.py">one that adds the phases up</a>. They are not measured with 0.17. The same calculation with 0.13 was checked: on one RTX 4090 <a href="#setups">the measured times</a> were 3 to 5&nbsp;% shorter. On an RTX 4090 and an RX 9070 XT in two computers the pieces of both runs were measured on 25 December 2026, with 0.15: <!-- gen:fact:quoted_own_small_hours -->3.7<!-- /gen:fact:quoted_own_small_hours -->&nbsp;h for the smaller run and <!-- gen:fact:quoted_own_large_hours -->23.95<!-- /gen:fact:quoted_own_large_hours -->&nbsp;h for the larger one, where 3.8 and 23.1&nbsp;h had been calculated (<a href="#predictions">both tables</a>). <strong>H100: taken from the speed of one kernel (2.9 times an RTX 4090), not measured for a run.</strong> For every level the quickest way is taken: cut the boxes, give each card whole boxes, or leave the level to the fastest card. &ldquo;Network&rdquo; means that a perfect connection would save more than a quarter of the time. The times are for a run in blocks; a run on one card without blocks takes longer. Assumed: a message takes 0.1&nbsp;ms on a network, the network reaches its full nominal speed, the RX 9070 XT gains as much from blocks as the RTX 4090 does, and the finest levels merge soon after the horizons. Output and checkpoints are left out.</p>
+<h3 id="one-card">What the program with blocks gained on one RTX 4090</h3>
+<p>23 December 2026, with the method of short pieces. &ldquo;Blocks&rdquo; is the program for domain decomposition, here with one card.</p>
+<div class="table-responsive"><table>
+<thead><tr><th>Run</th><th>Without blocks (before 0.14)</th><th>Blocks</th></tr></thead>
+<tbody>
+<tr><td>Smaller run, holes apart, per&nbsp;M</td><td>39.9&nbsp;s</td><td><strong>25.3&nbsp;s</strong></td></tr>
+<tr><td>Smaller run, all levels merged, per&nbsp;M</td><td>145&nbsp;s</td><td><strong>106&nbsp;s</strong></td></tr>
+<tr><td>Smaller run, 250&nbsp;M in all</td><td>5.5&nbsp;h</td><td><strong>3.8&nbsp;h</strong></td></tr>
+<tr><td>Larger run, holes apart, per&nbsp;M</td><td>does not fit</td><td><strong>175&nbsp;s</strong></td></tr>
+<tr><td>Larger run, 4 of 5 levels merged, per&nbsp;M</td><td>does not fit</td><td><strong>477&nbsp;s</strong></td></tr>
+<tr><td>Larger run, all levels merged</td><td>does not fit</td><td>does not fit: needs 25.4&nbsp;GB, and 24.5 were free</td></tr>
+</tbody></table></div>
+<p>Wherever both programs ran, their results are identical in every bit. The times are for the evolution alone, without output and checkpoints.</p>
+</div>
+
+<div class="prose">
 <h2 id="how">How it was measured</h2>
 <ol>
 <li><strong>Short pieces.</strong> A run is a series of phases: no level merged, one merged, and so on. Each phase is set up directly, with two holes at rest, and takes two or three steps of the coarsest level. The first is not counted. One such step contains all steps of the finer levels.</li>
 <li><strong>Added up.</strong> The seconds per&nbsp;M of each phase times its length give the whole run. The lengths come from a full run at 1/32&nbsp;M, whose last boxes merge at 158&nbsp;M. For the finer levels, which that run does not have, the times of merging are assumed.</li>
 <li><strong>Tested first.</strong> The pieces had to predict a run of known time within 10&nbsp;%, a limit set before the test. On the RTX 4090 they gave <!-- gen:fact:quoted_known_run_pieces -->2785<!-- /gen:fact:quoted_known_run_pieces -->&nbsp;s for a run of <!-- gen:fact:quoted_known_run -->3043<!-- /gen:fact:quoted_known_run -->&nbsp;s, 8.5&nbsp;% less. On the A100 cards we ran the first 60&nbsp;M of a smaller pair: 5.5&nbsp;% less on one card and 1.1&nbsp;% less on two. On our own cards: 1.7&nbsp;% less on the RTX 4090 and 0.5&nbsp;% more on both computers. <strong>On four A100 cards they gave 24&nbsp;% less, so that test failed.</strong> We therefore give no whole run for four cards, only the time per&nbsp;M.</li>
 </ol>
+
+<h3 id="short-run">The formula, and an example</h3>
+<p>Nobody needs to compute for days to know how long a run takes. The work per time step is the same until boxes merge, so each phase is measured once and multiplied by its length:</p>
+<div class="eq"><i>T</i> = &Sigma; <i>t</i><sub>phase</sub> &times; <i>L</i><sub>phase</sub></div>
+<p>For the larger run, with times calculated by version 0.13, when the method was tested:</p>
+<!-- dd:phases_table -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th>Levels merged</th><th>Points</th><th>Lasts</th><th>2 &times; RTX 4090, 2.5&nbsp;Gbit/s: per M</th></tr></thead>
+<tbody>
+<tr><td>none</td><td>24 million</td><td>13&nbsp;M</td><td>97&nbsp;s</td></tr>
+<tr><td>1 of 5</td><td>30 million</td><td>125&nbsp;M</td><td>113&nbsp;s</td></tr>
+<tr><td>2 of 5</td><td>35 million</td><td>20&nbsp;M</td><td>144&nbsp;s</td></tr>
+<tr><td>3 of 5</td><td>41 million</td><td>4&nbsp;M</td><td>207&nbsp;s</td></tr>
+<tr><td>5 of 5</td><td>53 million</td><td>88&nbsp;M</td><td>583&nbsp;s</td></tr>
+<tr><td><strong>Whole run</strong></td><td></td><td><strong>250&nbsp;M</strong></td><td><strong>20&nbsp;h</strong></td></tr>
+<tr><td><strong>Shortest measurement</strong></td><td></td><td>0.75&nbsp;M each</td><td><strong>14&nbsp;min</strong></td></tr>
+</tbody>
+</table>
+</div>
+<!-- /dd:phases_table -->
 
 <h2 id="repeat">Repeat it</h2>
 <p>From a copy of <a href="https://github.com/ncnielsen/roemer">the source code</a>, on a computer with an NVIDIA card of 24&nbsp;GB and nothing else running on it:</p>

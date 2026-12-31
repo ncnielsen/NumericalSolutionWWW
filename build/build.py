@@ -1387,6 +1387,10 @@ def render(name, prefix, facts):
         # Home: the card form of data/capabilities.json (the Features tab's table is the long form)
         cards = "".join(f'\t\t\t<div class="card"><h3>{c["card"]["title"]}</h3><p>{c["card"]["text"]}</p></div>\n' for c in load("capabilities.json") if "card" in c)
         return '<div class="cards three">\n' + cards + "\t\t</div>"
+    if name == "versions_short":
+        # Roadmap: one line per released version; what each added is on Releases (versions_released)
+        vs = [v for v in load("versions.json") if v["status"].startswith("Released")]
+        return ('<ul class="timeline">\n' + "".join(f'\t<li id="v{v["version"]}"><span class="when"><a href="releases.html#r{v["version"]}">{v["version"]}</a></span> {v["theme"]}</li>\n' for v in reversed(vs)) + "</ul>")
     if name in ("versions_plan", "versions_released"):
         # data/versions.json: the versions under way and planned first (versions_plan), the released ones apart (versions_released)
         vs = [v for v in load("versions.json") if v["status"].startswith("Released") == (name == "versions_released")]
@@ -1397,7 +1401,7 @@ def render(name, prefix, facts):
             if v.get("evidence"):
                 return v["evidence"]
             return "; ".join(t if i == 0 else t[0].lower() + t[1:] for i, t in enumerate(s["title"] for s in planned if s["version"] == v["version"]))
-        rows = "".join(f'<tr id="v{v["version"].replace(" ", "-")}"><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{evidence(v)}</td>'
+        rows = "".join(f'<tr id="{"r" if name == "versions_released" else "v"}{v["version"].replace(" ", "-")}"><td><strong>{v["version"]}</strong><br>{v["theme"]}</td><td>{v["adds"]}{(" <small>(items " + v["ids"] + ")</small>") if v["ids"] else ""}</td><td>{ms(v["version"])}</td><td>{evidence(v)}</td>'
                        f'<td><span class="pill {"done" if v["status"].startswith("Released") else ("todo" if v["status"] == "Planned" else "wip")}">{v["status"]}</span></td></tr>\n' for v in vs)
         return ('<div class="table-responsive">\n<table class="data">\n<thead><tr><th style="width:160px">Version</th><th>What it adds</th><th style="width:150px">Milestones</th>'
                 '<th>Research and reproductions that substantiate it</th><th style="width:110px">Status</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
@@ -1407,8 +1411,8 @@ def render(name, prefix, facts):
         latest = sorted([n for n in news if "summary" in n], key=lambda n: n["date"], reverse=True)[:3]
         return '<ul class="log">\n' + "".join(f'\t\t\t<li><strong>{n["headline"]}</strong> {n["summary"]}</li>\n' for n in latest) + "\t\t</ul>"
     if name == "history":
-        hist = sorted([n for n in news if n["kind"] in ("programme", "package") and "text" in n], key=lambda n: n["date"])
-        return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n["text"]}</li>\n' for n in hist) + "</ul>"
+        hist = sorted([n for n in news if n.get("milestone")], key=lambda n: n["date"])
+        return '<ul class="timeline">\n' + "".join(f'\t<li><span class="when">{n["when"]}</span> {n.get("history", n.get("text"))}</li>\n' for n in hist) + "</ul>"
     if name == "releases":
         return releases()
     if name == "releases_latest":
@@ -1437,13 +1441,12 @@ def render(name, prefix, facts):
         return (f'<nav class="page-tabs" aria-label="{label}">\n\t<div class="wrap">\n\t\t<span class="label">{label}</span>\n'
                 + links + "\t</div>\n</nav>")
     if name == "release_next":
-        # the version under way (data/versions.json): what the main branch adds before its release
+        # the version under way: its name only; what it adds is told on the Roadmap
         v = next((v for v in load("versions.json") if v["status"] == "In progress"), None)
         if v is None:
             return "<p>Nothing is under way between releases at the moment.</p>"
-        return (f'<p><strong>{v["version"]}, {v["theme"].lower().replace("gpus", "GPUs")}</strong> (in progress on development branches, not yet on crates.io): '
-                f'{v["adds"][0].lower() + v["adds"][1:]} The guide describes the latest release; the details of every change are in the '
-                '<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">CHANGELOG</a>.</p>')
+        return (f'<p>The next version is <strong>{v["version"]}, {v["theme"].lower().replace("gpus", "GPUs")}</strong>. <a href="roadmap.html#v{v["version"]}">What it adds, and what comes after it,</a> is on the Roadmap. '
+                'The guide describes the latest release; every change since then is in the <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">changelog</a>.</p>')
     if name == "research_cards":
         return research_cards()
     if name == "software_stats":

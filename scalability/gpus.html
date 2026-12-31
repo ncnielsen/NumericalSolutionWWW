@@ -60,7 +60,7 @@
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#kernels">How the GPU code works</a></li><li><a href="#faster">What 0.17 made faster</a></li><li><a href="#memory">With RAM expansion</a></li><li><a href="#processor">What runs only on the processor</a></li><li><a href="#devices">Supported GPUs</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#kernels">How the GPU code works</a></li><li><a href="#memory">With RAM expansion</a></li><li><a href="#processor">What runs only on the processor</a></li><li><a href="#devices">Supported GPUs</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="kernels">How the GPU code works</h2>
 <ul>
@@ -73,21 +73,7 @@
 <li><strong>No idle threads in the bands.</strong> The ghost cells and bands of a refined box start one thread per point of the band, not of the whole box (since 0.14). That made the time step of a black-hole binary <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_band_kernel.md">1.36 times quicker on an RTX 4090</a>.</li>
 </ul>
 
-<h2 id="faster">What 0.17 made faster and smaller</h2>
-<p>Release 0.17 computes the same values, to the last bit, in less time and with less memory. Fluids alone, horizons and output take as long as before.</p>
-<div class="table-responsive"><table class="data">
-<thead><tr><th>What</th><th>Hardware</th><th>Before</th><th>With 0.17</th><th>Gain</th></tr></thead>
-<tbody>
-<tr><td>Einstein&rsquo;s equations alone (Z4c, 65&sup3; points)</td><td>One core of a laptop with AVX2</td><td>9.06&nbsp;&micro;s per point</td><td>2.58&nbsp;&micro;s</td><td>3.5 times as fast (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/rebuild_equations_once.md">record</a>)</td></tr>
-<tr><td>A whole step, two black holes on four levels of 65&sup3;</td><td>Four threads of a Xeon processor, 2.3&nbsp;GHz</td><td>27.7&nbsp;s (0.16.1)</td><td>19.3&nbsp;s</td><td>1.44 times as fast</td></tr>
-<tr><td>A step without matter, 193&sup3; points, per point and stage</td><td>RTX 4090</td><td>13.43&nbsp;ns</td><td>10.81&nbsp;ns</td><td>1.24 times as fast; 1.16 to 1.28 with the grid&rsquo;s size (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/rebuild_equations_card.md">record</a>)</td></tr>
-<tr><td>The same</td><td>RX 9070 XT</td><td>21.79&nbsp;ns</td><td>15.02&nbsp;ns</td><td>1.45 times as fast; 1.31 to 1.45 with the grid&rsquo;s size</td></tr>
-<tr><td>A step of a star on refined boxes</td><td>RTX 4090; RX 9070 XT</td><td>&mdash;</td><td>&mdash;</td><td>13&nbsp;%; 15&nbsp;% less time (<a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/rebuild_card_memory.md">record</a>)</td></tr>
-<tr><td>Memory of one grid of 289&sup3; points without matter</td><td>One card</td><td>25.8&nbsp;GB</td><td>17.3&nbsp;GB</td><td>33&nbsp;% less</td></tr>
-<tr><td>Memory of a black-hole binary with 62 million points (calculated)</td><td>One card</td><td>78.5&nbsp;GB</td><td>56.6&nbsp;GB</td><td>28&nbsp;% less</td></tr>
-<tr><td>A whole run: the black-hole binary of the release test</td><td>RTX 4090</td><td>4,990&nbsp;s (0.16.1)</td><td>3,787&nbsp;s</td><td>24&nbsp;% less time (<a href="../verification/releases/0.17.0.html#runs">test record</a>)</td></tr>
-</tbody></table></div>
-<p class="small">That binary is the same run in the test of every release from 0.13.0 on. It took 5,287&nbsp;s with 0.13.0, 5,661 with 0.14.0, 5,552 with 0.15.0, 6,770 with 0.16.0, 4,990 with 0.16.1 and 3,787 with 0.17.0. The records do not say what else the computer was doing, so a single value says little. The step on the Xeon was measured on 28 December 2026, with nothing else running.</p>
+<p id="faster">Release 0.17 made most runs faster and smaller: <a href="measurements.html#faster">by how much</a> stands with the measured performance.</p>
 
 <h2 id="memory">Hardware acceleration with RAM expansion</h2>
 <p><strong>Without RAM expansion</strong> the whole grid lives in the card&rsquo;s own memory: 0.7 to 0.85 kB per grid point without matter with the classical Runge&ndash;Kutta integrator (289&sup3; points take 17.3 GB), about half that with the low-storage one, with which an RTX 4090 (24 GB) holds at least <!-- gen:fact:quoted_card_24gb -->38<!-- /gen:fact:quoted_card_24gb --> million points (a 335&sup3; grid). <strong>With RAM expansion</strong>, for a grid larger than that, the computer&rsquo;s main memory (RAM) holds the whole grid and parts of it move to the card in turn: in slabs, each with a border of three planes for the stencils, while copies overlap with computation. The limit is then the RAM, about 770 bytes per point (128 GB for roughly <!-- gen:fact:quoted_ram_128gb -->150<!-- /gen:fact:quoted_ram_128gb --> million points), and the price is speed: on PCIe Gen 3 a step takes about <!-- gen:fact:quoted_ram_slowdown -->2.7<!-- /gen:fact:quoted_ram_slowdown --> times as long as in the card&rsquo;s own memory (RTX 4090, 201&sup3; points; <!-- gen:fact:quoted_ram_slowdown_when -->December 2026, release 0.1<!-- /gen:fact:quoted_ram_slowdown_when -->, not measured since). Refinement trees with many boxes can share their work arrays in one pool instead. The results are computationally equivalent with and without it. Details: the guide&rsquo;s chapter <a href="../docs/gpu.html">GPU and RAM expansion</a>.</p>
@@ -103,6 +89,7 @@
 </ul>
 
 <h2 id="devices">Supported GPUs</h2>
+<div class="callout"><strong>RTX 50 cards: do not compute neutron stars on them with Roemer 0.17.1 or earlier.</strong> Some values come out wrong, because NVIDIA&rsquo;s compiler translates part of our code for matter wrongly for this generation (Blackwell). <a href="../verification/open-problems.html#rtx-50">What is affected, and what to do</a>, stands among the open problems. Older cards are not affected.</div>
 <!-- gen:devices -->
 <div class="callout">
 <p><strong>What the labels mean.</strong> Every card listed as tested gave results computationally equivalent to the processor&rsquo;s in every test it ran. The note below the label says whether that was the full suite or the basic tests:</p>
