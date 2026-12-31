@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Scalability and performance — Numerical Solution</title>
+	<title>Scalability — Numerical Solution</title>
 	<meta name="description" content="How Roemer scales, in five levels: CPU compute, hardware acceleration, hardware acceleration with RAM expansion, distributed cluster and domain decomposition; what runs at which level, and how fast.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
@@ -14,7 +14,7 @@
 	<link rel="canonical" href="https://numericalsolution.com/scalability.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
-	<meta property="og:title" content="Scalability and performance — Numerical Solution">
+	<meta property="og:title" content="Scalability — Numerical Solution">
 	<meta property="og:description" content="How Roemer scales, in five levels: CPU compute, hardware acceleration, hardware acceleration with RAM expansion, distributed cluster and domain decomposition; what runs at which level, and how fast.">
 	<meta property="og:url" content="https://numericalsolution.com/scalability.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
@@ -32,7 +32,8 @@
 			<a href="scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="docs/index.html">Docs</a>
 			<a href="verification.html">Verification</a>
-			<a href="scalability.html" aria-current="page">Scalability and performance</a>
+			<a href="scalability.html" aria-current="page">Scalability</a>
+			<a href="performance.html">Performance</a>
 			<a href="research.html">Research</a>
 			<a href="roadmap.html">Roadmap</a>
 			<a href="about.html">About</a>
@@ -54,51 +55,51 @@
 <main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Scalability and performance</div>
+		<div class="kicker">Scalability</div>
 		<h1>From one processor to many graphics cards</h1>
 		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on a processor or on one graphics card, also when it is larger than the card&rsquo;s memory; many independent runs spread over the machines at hand; and one large run can use the cards of two computers: black holes today, neutron stars and cosmology with <a href="roadmap.html#v0.18">release 0.18, which is still to come</a>. Every level keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
-<nav class="page-tabs" aria-label="Scalability and performance">
+<nav class="page-tabs" aria-label="Scalability">
 	<div class="wrap">
-		<span class="label">Scalability and performance</span>
+		<span class="label">Scalability</span>
 		<a href="scalability.html" aria-current="page"><span class="num">1</span>Overview</a>
-		<a href="scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
-		<a href="scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
-		<a href="scalability/multi-gpu.html"><span class="num">4</span>Domain decomposition</a>
-		<a href="scalability/measurements.html"><span class="num">5</span>Measured performance</a>
-		<a href="scalability/black-holes-0.004.html"><span class="num">6</span>Black holes at 0.004&nbsp;M</a>
+		<a href="scalability/processor.html"><span class="num">2</span>CPU compute</a>
+		<a href="scalability/gpus.html"><span class="num">3</span>Hardware acceleration</a>
+		<a href="scalability/ram-expansion.html"><span class="num">4</span>RAM expansion</a>
+		<a href="scalability/cluster.html"><span class="num">5</span>Distributed cluster</a>
+		<a href="scalability/multi-gpu.html"><span class="num">6</span>Domain decomposition</a>
 	</div>
 </nav>
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Five levels of scaling</a></li><li><a href="#pending">Results that wait for a release</a></li><li><a href="#what">What scales how</a></li><li><a href="#measured">Measured performance</a></li><li><a href="#missing">What is still missing</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#levels">Five levels of scaling</a></li><li><a href="#pending">Results that wait for a release</a></li><li><a href="#what">What scales how</a></li><li><a href="#missing">What is still missing</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="levels">Five levels of scaling</h2>
-<p id="now">From a laptop&rsquo;s processor to many graphics cards. A computation can use the level that fits it, and the first three also work inside a distributed cluster.</p>
+<p id="now"><a id="measured"></a>The ways in which a run can grow, from a laptop&rsquo;s processor to many graphics cards. How fast each one is stands under <a href="performance.html">Performance</a>. A computation can use the level that fits it, and the first three also work inside a distributed cluster.</p>
 <!-- gen:scaling_definitions -->
 <ol class="levels">
 <li id="level-cpu"><h3>CPU compute</h3>
 <p>One run on the processor (CPU) of one machine, using all its cores.</p>
-<dl><dt>When</dt><dd>Small runs, or a machine without a graphics card. Everything Roemer computes also runs this way, and it is what the other levels are checked against.</dd><dt>Status</dt><dd><span class="pill done">Works today</span></dd><dt>Measured</dt><dd>Two black holes on four refinement levels of 65&sup3; points: 28.8&nbsp;s for one coarse time step on a laptop&rsquo;s processor with 8 threads (12 December 2026, the code of release 0.5).</dd></dl>
-<p class="more"><a href="scalability/gpus.html#processor">What runs only on the processor &rarr;</a></p></li>
+<dl><dt>When</dt><dd>Small runs, or a machine without a graphics card. Everything Roemer computes also runs this way, and it is what the other levels are checked against.</dd><dt>Status</dt><dd><span class="pill done">Works today</span></dd><dt>Measured</dt><dd><a href="performance/processor.html">28.8&nbsp;s for one coarse time step of two black holes on a laptop</a>.</dd></dl>
+<p class="more"><a href="scalability/processor.html">CPU compute &rarr;</a></p></li>
 <li id="level-gpu"><h3>Hardware acceleration</h3>
 <p>One run on one graphics card (GPU), from NVIDIA or AMD. The results are computationally equivalent to CPU compute: identical to the last bit.</p>
-<dl><dt>When</dt><dd>Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 33 million points of a run without matter on a card with 24&nbsp;GB.</dd><dt>Status</dt><dd><span class="pill done">Works today</span> On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.</dd><dt>Measured</dt><dd>The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster than the laptop. The processor beside that card took 24.0&nbsp;s with 16 threads (12 December 2026, the code of release 0.5; processors and cards are both faster since).</dd></dl>
+<dl><dt>When</dt><dd>Most runs: whenever the grid fits in the card&rsquo;s own memory, up to about 33 million points of a run without matter on a card with 24&nbsp;GB.</dd><dt>Status</dt><dd><span class="pill done">Works today</span> On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.</dd><dt>Measured</dt><dd><a href="performance/graphics-card.html">About 50 times as fast as a laptop, on an RTX 4090</a>.</dd></dl>
 <p class="more"><a href="scalability/gpus.html">How it works, and the supported cards &rarr;</a></p></li>
 <li id="level-ram"><h3>Hardware acceleration with RAM expansion</h3>
 <p>One run on one graphics card, with a grid larger than the card&rsquo;s own memory. The computer&rsquo;s main memory (RAM) holds the whole grid, and parts of it move to the card in turn.</p>
-<dl><dt>When</dt><dd>A grid too large for the card, on a computer with enough RAM: 128&nbsp;GB hold about 150 million points.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.</dd><dt>Measured</dt><dd>A time step takes about 2.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; December 2026, release 0.1, not measured since).</dd></dl>
-<p class="more"><a href="scalability/gpus.html#memory">How the RAM expansion works &rarr;</a></p></li>
+<dl><dt>When</dt><dd>A grid too large for the card, on a computer with enough RAM: 128&nbsp;GB hold about 150 million points.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.</dd><dt>Measured</dt><dd><a href="performance/ram-expansion.html">A time step takes about 2.7 times as long as in the card&rsquo;s own memory</a>.</dd></dl>
+<p class="more"><a href="scalability/ram-expansion.html">How the RAM expansion works &rarr;</a></p></li>
 <li id="level-cluster"><h3>Distributed cluster</h3>
 <p>Many independent runs over many machines. Each run uses one of the three levels above.</p>
-<dl><dt>When</dt><dd>A scan over parameters, or the same run at several resolutions: anything that is many runs, not one large one.</dd><dt>Status</dt><dd><span class="pill done">Works today</span> With <code>roemer cluster</code>.</dd><dt>Measured</dt><dd>No figure is recorded. The runs do not wait for each other.</dd></dl>
+<dl><dt>When</dt><dd>A scan over parameters, or the same run at several resolutions: anything that is many runs, not one large one.</dd><dt>Status</dt><dd><span class="pill done">Works today</span> With <code>roemer cluster</code>.</dd><dt>Measured</dt><dd><a href="performance/cluster.html">Nothing recorded yet; the runs do not wait for each other</a>.</dd></dl>
 <p class="more"><a href="scalability/cluster.html">Distributed cluster &rarr;</a></p></li>
 <li id="level-domain"><h3>Domain decomposition</h3>
 <p>One run cut into blocks over many GPUs, which exchange the borders of their blocks every step.</p>
-<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT; for neutron stars and cosmology on two computers with <a href="roadmap.html#v0.18">0.18, not released yet</a>. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.</dd><dt>Measured</dt><dd>Four A100 cards run a pair of black holes 3.99 times as fast as one (25 December 2026, version 0.15.0). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).</dd></dl>
+<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT; for neutron stars and cosmology on two computers with <a href="roadmap.html#v0.18">0.18, not released yet</a>. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.</dd><dt>Measured</dt><dd><a href="performance/domain-decomposition.html">Four A100 cards run a pair of black holes 3.99 times as fast as one</a>.</dd></dl>
 <p class="more"><a href="scalability/multi-gpu.html">Domain decomposition &rarr;</a></p></li>
 </ol>
 <!-- /gen:scaling_definitions -->
@@ -110,11 +111,8 @@
 <table class="data">
 <thead><tr><th style="width:190px">What</th><th>Result</th><th style="width:120px">State</th><th style="width:110px">Waits for</th></tr></thead>
 <tbody>
-<tr><td><strong>Neutron stars and cosmology on two computers</strong></td><td>Five runs on an RTX 4090 and an RX 9070 XT in two computers, joined by a network cable (30 December 2026). <strong>Every field has the values of the RTX 4090 alone, to the last bit.</strong> At these small sizes <a href="scalability/multi-gpu.html#measured-0.18">two computers do not save time</a>: the black hole and the universe run about as fast as on one card, the stars take about one and a half times as long. What is gained is room for larger runs.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
-<tr><td><strong>Less memory on the card for stars</strong></td><td>Runs of stars on refined grids take 28 to 29&nbsp;% less of an RTX 4090&rsquo;s memory. Our largest planned run of a star should need 12.4&nbsp;GB in place of 18.7 (calculated). With the change a step takes between 0.63 and 1.03 times as long as before; one of seven cases missed its limit narrowly, with 3.1&nbsp;% more time where 3&nbsp;% was allowed. No value changes.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
-<tr><td><strong>The price of the more accurate gravity inside stars</strong></td><td>With <code>coupling = "fourth_order"</code> a time step takes 1.38 times as long on an RTX 4090. We had allowed 1.25, so this criterion is missed, and the option is off unless a run asks for it.</td><td><span class="pill fail">Failed</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
+<tr><td><strong>Neutron stars and cosmology on two computers</strong></td><td>Five runs on an RTX 4090 and an RX 9070 XT in two computers, joined by a network cable (30 December 2026). <strong>Every field has the values of the RTX 4090 alone, to the last bit.</strong> At these small sizes <a href="performance/domain-decomposition.html#measured-0.18">two computers do not save time</a>: the black hole and the universe run about as fast as on one card, the stars take about one and a half times as long. What is gained is room for larger runs.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
 <tr><td><strong>Every GPU test on two data-centre cards</strong></td><td>286 of 286 GPU tests passed on a rented A100 and on a rented V100, a card from 2017, with the program of 0.18.0. Of the 23 regression tests 18 give the stored values on both. The other five differ on every rented computer, because its mathematics library is older. On the A100 we checked that they give the values of the rented computer&rsquo;s own processor.</td><td><span class="pill done">Passed</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
-<tr><td><strong>One hole, two programs</strong></td><td>Roemer took 3&nbsp;hours 43&nbsp;minutes on one RTX 4090 for a fast-spinning black hole to t = 399M. The Einstein Toolkit has the same hole under way with the same spacing, on 12 cores of a Ryzen 9 7950X3D, and we expected about 43&nbsp;hours from its first part. It computes half of the grid, using the mirror symmetry, and Roemer all of it. <strong>This does not say which program is faster:</strong> the hardware, the equations and what is written to disk all differ. The time is given again when the run has ended.</td><td><span class="pill wip">In progress</span></td><td>The Toolkit&rsquo;s run, about 1 January</td></tr>
 <tr><td><strong>Boson stars, Proca stars and matter of your own on two computers</strong></td><td>A boson star that moves, a Proca star whose grid is laid anew, and <a href="docs/extensions.html">matter that a user writes</a> ran on an RTX 4090 and an RX 9070 XT in two computers, joined by a network cable (31 December 2026). <strong>Every value written is that of the RTX 4090 alone, to the last bit,</strong> also when the run was stopped in the middle and resumed. These runs are small and test the values; two computers are slower than one at this size.</td><td><span class="pill done">Passed</span></td><td><a href="roadmap.html#v0.19">Release 0.19</a></td></tr>
 </tbody>
 </table>
@@ -295,20 +293,6 @@
 <p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on an NVIDIA RTX 4090 and on a Radeon RX 9070 XT. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.</p>
 <!-- /gen:scaling_table -->
 
-<h2 id="measured">Measured performance</h2>
-<h3>The verification problems</h3>
-<!-- gen:measurements_overview_problems -->
-<ul>
-<li><a href="scalability/measurements/black-holes.html#run-r1">The R1 binary through merger</a>: <strong>2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</strong> on one H100 (rented); 7 levels, finest M/48; 9.06 M points.</li>
-<li><a href="scalability/measurements/neutron-stars.html#run-bns">A binary neutron-star merger</a>: <strong>about 7&nbsp;h&nbsp;06&nbsp;min</strong> on one RTX 4090 (own); 7 levels, finest 0.375 (554 m); 4.43 M points.</li>
-<li><a href="scalability/measurements/cosmology.html#run-sigw">Gravitational waves from density waves (cosmology)</a>: <strong>1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</strong> on 4 &times; A100, 80 GB (rented); 512&sup3;, periodic.</li>
-</ul>
-<p>The page Measured performance has <a href="scalability/measurements.html">all 13 problems and their 163 runs</a>, with hardware, grid, wall time and cost.</p>
-<!-- /gen:measurements_overview_problems -->
-<h3>The graphics cards</h3>
-<!-- gen:measurements_overview_gpus -->
-<p>One evaluation of Einstein&rsquo;s equations takes, per grid point, from 3.2&nbsp;ns on the NVIDIA B200 to 104.6&nbsp;ns on the NVIDIA RTX A2000; 9.6&nbsp;ns on the NVIDIA GeForce RTX 4090. Most cards were measured with release 0.17.1 on 29 December 2026, the others from 11 to 13 December with versions 0.2 to 0.6. With the kernels of release 0.17 it takes 13.6&nbsp;ns on the Radeon RX 9070 XT. The table of supported GPUs has <a href="scalability/gpus.html#devices">all 34 tested models</a>, with their speed, memory and the version tested.</p>
-<!-- /gen:measurements_overview_gpus -->
 <h2 id="missing">What is still missing</h2>
 <p>The work that brings each kind of run to more of the <a href="#levels">five levels of scaling</a>. The versions are preliminary, and the <a href="roadmap.html">roadmap</a> tells what else each version brings.</p>
 <!-- gen:scaling_missing -->
@@ -342,8 +326,8 @@
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="verification/open-problems.html"><small>&larr; Previous</small>Open problems</a>
-	<a class="next" href="scalability/gpus.html"><small>Next &rarr;</small>Hardware acceleration</a>
+	<a class="prev" href="verification/release-tests.html"><small>&larr; Previous</small>Release tests</a>
+	<a class="next" href="scalability/processor.html"><small>Next &rarr;</small>CPU compute</a>
 </nav>
 </main>
 

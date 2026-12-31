@@ -10,7 +10,7 @@ import sys
 from math import log10
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = [os.path.join(ROOT, "scalability", n) for n in ("multi-gpu.html", "black-holes-0.004.html")]
+PAGES = [os.path.join(ROOT, n) for n in ("scalability/multi-gpu.html", "performance/black-holes-0.004.html")]
 sys.path.insert(0, os.path.join(ROOT, "..", "tensor", "benchmarks", "tools"))
 sys.dont_write_bytecode = True
 import domain_decomposition_model as model  # noqa: E402  (the calculation of whole runs lives in the code repository)

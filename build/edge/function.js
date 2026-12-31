@@ -7,6 +7,8 @@ var MOVED = {
     '/capabilities.html': '/features.html',
     '/community.html': '/',
     '/gpus.html': '/scalability/gpus.html',
+    '/scalability/measurements.html': '/performance/measurements.html',
+    '/scalability/black-holes-0.004.html': '/performance/black-holes-0.004.html',
     '/programme.html': '/roadmap.html',
     '/studies.html': '/research.html',
     '/studies/frontier-bns/index.html': '/verification/frontier-bns/index.html',
@@ -62,6 +64,7 @@ function handler(event) {
     if (to === '/index.html') to = '/';
     if (Object.prototype.hasOwnProperty.call(MOVED, to)) to = MOVED[to];
     to = area(to);
+    if (to.indexOf('/scalability/measurements/') === 0) to = '/performance' + to.slice('/scalability'.length);
 
     if (host !== SITE || to !== uri) {
         var parts = [];

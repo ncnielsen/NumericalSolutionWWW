@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Domain decomposition, measured — Performance — Numerical Solution</title>
+	<meta name="description" content="Measured times of single runs on several graphics cards: four A100 cards in one computer, and an RTX 4090 with an RX 9070 XT in two computers.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/performance/domain-decomposition.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Domain decomposition, measured — Performance — Numerical Solution">
+	<meta property="og:description" content="Measured times of single runs on several graphics cards: four A100 cards in one computer, and an RTX 4090 with an RX 9070 XT in two computers.">
+	<meta property="og:url" content="https://numericalsolution.com/performance/domain-decomposition.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html" aria-current="page">Performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Performance</div>
+		<h1>Domain decomposition, measured</h1>
+		<p class="lead">Four A100 cards run a pair of black holes 3.99 times as fast as one. Two ordinary computers, joined by a cable, run a small pair 1.6 times as fast as the better card alone, and hold runs that neither holds by itself.</p>
+		<p class="limits"><strong>Small runs gain little or lose:</strong> two small neutron stars took longer on two computers than on one card. These are times of versions before 0.17, but for five small runs with 0.18.</p>
+	</div>
+</section>
+<!-- gen:subnav:performance -->
+<nav class="page-tabs" aria-label="Performance">
+	<div class="wrap">
+		<span class="label">Performance</span>
+		<a href="../performance.html"><span class="num">1</span>Overview</a>
+		<a href="../performance/processor.html"><span class="num">2</span>CPU compute</a>
+		<a href="../performance/graphics-card.html"><span class="num">3</span>Hardware acceleration</a>
+		<a href="../performance/ram-expansion.html"><span class="num">4</span>RAM expansion</a>
+		<a href="../performance/cluster.html"><span class="num">5</span>Distributed cluster</a>
+		<a href="../performance/domain-decomposition.html" aria-current="page"><span class="num">6</span>Domain decomposition</a>
+		<a href="../performance/measurements.html"><span class="num">7</span>All recorded runs</a>
+		<a href="../performance/black-holes-0.004.html"><span class="num">8</span>Black holes at 0.004&nbsp;M</a>
+	</div>
+</nav>
+<!-- /gen:subnav:performance -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#four-cards">Four cards in one computer</a></li><li><a href="#two-computers">Two computers over a cable</a></li><li><a href="#measured-0.18">Stars and cosmology, with 0.18</a></li><li><a href="#blocks">One card, cut into blocks</a></li><li><a href="#runs">Whole runs on record</a></li></ol></aside>
+		<div class="content prose">
+<a id="measured"></a><div class="callout"><p class="limits"><strong>Most of the measured times on this page are of versions before 0.17</strong>, but for <a href="#measured-0.18">five small runs with 0.18</a>. Since 0.17 one card computes a spacetime without matter <a href="measurements.html#faster">faster</a>, while the copies take as long as before, so a second card or computer brings less than those numbers say. Large runs are not measured anew yet. </p></div>
+<h2 id="four-cards">Four cards in one computer</h2>
+<p>Release 0.15.0 on <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">four rented NVIDIA A100 cards</a>, 25 December 2026. Black holes, neutron stars with magnetic fields and neutrinos, boson and Proca stars and cosmology ran on one to four cards. <strong>No value differs.</strong> One of the eight comparisons for neutrinos on four cards ran out of time.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Grid</th><th>One card, per step</th><th>Four cards</th><th>Times as fast</th></tr></thead>
+<tbody>
+<tr><td>Two black holes, 53 million points</td><td>115.6&nbsp;s</td><td>29.0&nbsp;s</td><td>3.99</td></tr>
+<tr><td>One black hole, 109 million points</td><td>432.8&nbsp;s</td><td>109.6&nbsp;s</td><td>3.95</td></tr>
+<tr><td>Cosmology, 384&sup3; points</td><td>3.14&nbsp;s</td><td>0.95&nbsp;s</td><td>3.30</td></tr>
+<tr><td>Two neutron stars, the middle one of three grids (N = 96)</td><td>38.9&nbsp;s</td><td>12.6&nbsp;s</td><td>3.10</td></tr>
+<tr><td>Two black holes, 3.2 million points</td><td>5.5&nbsp;s</td><td>2.5&nbsp;s</td><td>2.20</td></tr>
+</tbody></table></div>
+<p>Small grids gain least. <strong>The program&rsquo;s own estimate of the time is not good yet</strong> on these cards: for cosmology it is about half of what a step takes. There are more measurements in <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
+<p><strong>Not run on real cards:</strong> light on several cards. On two computers, light too, and boxes with stars that move and merge. In tests with emulated cards no value differs. Boson and Proca stars do not run on two computers yet.</p>
+<h2 id="two-computers">Two computers over a cable</h2>
+<p>An RTX 4090 in the first computer and a Radeon RX 9070 XT in the second, 23 and 24 December 2026.</p>
+<ul>
+<li><strong>Same results.</strong> A black-hole binary&rsquo;s boxes at a finest spacing of M/32, with a merge of boxes on the way: five runs on both cards, and 0 bytes of 1.18&nbsp;GB differ from the RTX 4090 alone. Also equal: a run in which the cards moved boxes themselves, and a plain grid of 289&sup3; points.</li>
+<li><strong>The cable pulled out by hand.</strong> Both computers ended their runs, after 10.0 and 9.7&nbsp;s, and each said what it was waiting for. The run went on from its checkpoint on the RTX 4090 alone and gave the values of the run that was not interrupted.</li>
+<li><strong>Too large for one.</strong> 62.3 million points ran on both for three coarse steps, 32.1&nbsp;s each (9.8&nbsp;ns per point and stage). On the RTX 4090 alone the program refuses them: 78.5&nbsp;GB needed, 24.5 free.</li>
+</ul>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Run</th><th>RTX 4090 alone</th><th>Both cards</th><th>How many times as fast</th></tr></thead>
+<tbody>
+<tr><td>Plain grid, 97&sup3;, 40 steps</td><td>2.8&nbsp;s</td><td>3.5&nbsp;s</td><td>0.8</td></tr>
+<tr><td>Plain grid, 193&sup3;, 40 steps</td><td>27.1&nbsp;s</td><td>15.2&nbsp;s</td><td>about 1.5 (see below)</td></tr>
+<tr><td>Plain grid, 289&sup3;, 40 steps, in blocks</td><td>62.7&nbsp;s</td><td>39.7&nbsp;s</td><td>1.6</td></tr>
+<tr><td>Binary&rsquo;s boxes, M/32, 10 coarse steps</td><td>29.1&nbsp;s</td><td>18.5&nbsp;s</td><td>1.6</td></tr>
+</tbody></table></div>
+<p>At 193&sup3; the two times give 1.8, but the RTX 4090 alone was slowed by other work: on an idle computer, in blocks, its step takes 0.56&nbsp;s instead of 0.68, and that gives 1.5.</p>
+<p>The last three rows count the time steps. Whole runs of the five compared above, start and output included, took 49 to 57&nbsp;s on both cards and 56&nbsp;s on one: so short a run gains little or nothing.</p>
+<p><strong>These times are rough,</strong> because the first computer&rsquo;s processor was busy with other work. The cable carried 0.24 to 0.33&nbsp;GB/s. The program predicts the time of a step before it starts: for the large grids and for the 62.3 million points it was 3 to 4&nbsp;% too short, for the small grid 26&nbsp;%. The numbers are in the <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_multi_gpu.md">plan and its log</a> (sections 4k and 4u).</p>
+<h2 id="measured-0.18">Neutron stars and cosmology on two computers, with 0.18</h2>
+<p>These five runs were made on 30 December 2026 with the program of 0.18.0, which is <a href="../roadmap.html#v0.18">not released yet</a>. An RTX 4090 and an RX 9070 XT, in two computers joined by a network cable, computed each run together; then the RTX 4090 computed it alone. <strong>Every field has the same values, to the last bit.</strong> The cable carried about 0.27&nbsp;GB/s.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Run</th><th>RTX 4090 alone</th><th>Two computers</th><th>Times as fast</th></tr></thead>
+<tbody>
+<tr><td>A universe, 192&sup3; points</td><td>141&nbsp;s</td><td>136&nbsp;s</td><td>1.04</td></tr>
+<tr><td>One black hole with the CCZ4 equations, 9 levels</td><td>129&nbsp;s</td><td>115&nbsp;s</td><td>1.12</td></tr>
+<tr><td>Two neutron stars, 7 levels</td><td>54&nbsp;s</td><td>84&nbsp;s</td><td>0.64</td></tr>
+<tr><td>A magnetised star with neutrino transport (M1)</td><td>58&nbsp;s</td><td>80&nbsp;s</td><td>0.73</td></tr>
+<tr><td>A magnetised star with neutrino leakage</td><td>50&nbsp;s</td><td>86&nbsp;s</td><td>0.58</td></tr>
+</tbody></table></div>
+<p>These are whole runs, with their start and their output, made once each while other work ran on the RTX 4090&rsquo;s computer, so the times are rough. All five are small. Stars exchange more at the borders of their blocks than black holes do, and at this size the cable costs more time than the second card saves. Larger runs have not been timed with 0.18.</p>
+
+<h2 id="blocks">One card, cut into blocks</h2>
+<p>With the development version on one RTX 4090, 22 December 2026:</p>
+<ul>
+<li><strong>Same results.</strong> A grid cut into 1 to 64 blocks on one card: no value differs from the uncut grid&rsquo;s.</li>
+<li><strong>Small blocks are slower.</strong> A plain grid of 97&sup3; points needs 12.3&nbsp;ns per point and stage uncut, and 16.3&nbsp;ns in blocks of about 48&sup3;: 32&nbsp;% more, where the aim was at most 5&nbsp;%. That is why blocks are chosen as large as possible.</li>
+</ul>
+<h2 id="runs">Whole runs on record</h2>
+<!-- gen:performance_level:domain -->
+<p>3&nbsp;runs on this level. The table shows the longest one of each problem; a problem&rsquo;s name leads to all its runs.</p>
+<table class="data compact lines problems">
+<thead><tr><th scope="col">Problem</th><th scope="col">Hardware</th><th scope="col">Longest run</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Runs</th></tr></thead>
+<tbody>
+<tr><td><a href="../performance/measurements/black-holes.html#run-r1"><strong>The R1 binary through merger</strong></a></td><td>GPU, RTX 4090 and RX 9070 XT in two computers (own)</td><td>known_time_r1.toml, M/32, the first 60 M</td><td class="r">5&nbsp;min&nbsp;30&nbsp;s</td><td class="r">1&nbsp;run</td></tr>
+<tr><td><a href="../performance/measurements/cosmology.html#run-sigw"><strong>Gravitational waves from density waves (cosmology)</strong></a></td><td>GPU, 4 &times; A100, 80 GB (rented)</td><td>sigw_n512_a1e-2.toml (A = 10&minus;2, judged)</td><td class="r">1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</td><td class="r">2&nbsp;runs</td></tr>
+</tbody>
+</table>
+<!-- /gen:performance_level:domain -->
+<p>The Scalability section explains <a href="../scalability/multi-gpu.html">how the grid is cut</a>, which physics it covers and when it should save time.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../performance/cluster.html"><small>&larr; Previous</small>Distributed cluster, measured</a>
+	<a class="next" href="../performance/measurements.html"><small>Next &rarr;</small>All recorded runs</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

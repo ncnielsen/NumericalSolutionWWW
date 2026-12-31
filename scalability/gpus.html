@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Hardware acceleration — Scalability and performance — Numerical Solution</title>
+	<title>Hardware acceleration — Scalability — Numerical Solution</title>
 	<meta name="description" content="How Roemer runs on graphics cards: one thread per grid point, double precision, no fast-math, results computationally equivalent to the processor's (identical to the last bit), RAM expansion for grids larger than the card's memory; what runs only on the processor; the supported and tested GPUs.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
@@ -14,7 +14,7 @@
 	<link rel="canonical" href="https://numericalsolution.com/scalability/gpus.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
-	<meta property="og:title" content="Hardware acceleration — Scalability and performance — Numerical Solution">
+	<meta property="og:title" content="Hardware acceleration — Scalability — Numerical Solution">
 	<meta property="og:description" content="How Roemer runs on graphics cards: one thread per grid point, double precision, no fast-math, results computationally equivalent to the processor's (identical to the last bit), RAM expansion for grids larger than the card's memory; what runs only on the processor; the supported and tested GPUs.">
 	<meta property="og:url" content="https://numericalsolution.com/scalability/gpus.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices" aria-current="page">Supported GPUs</a>
 			<a href="../docs/index.html">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,27 +55,27 @@
 <main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Scalability and performance</div>
+		<div class="kicker">Scalability</div>
 		<h1>Hardware acceleration</h1>
-		<p class="lead">The graphics card does the evolution; the processor prepares and measures. How the GPU code works, what stays on the processor, and the cards it runs on, whether each is tested and how fast it evaluates Einstein&rsquo;s equations.</p>
+		<p class="lead">The graphics card does the evolution; the processor prepares and measures. An RTX 4090 runs a pair of black holes about 50 times as fast as a laptop&rsquo;s processor, with the same values to the last bit. This page tells how the GPU code works and which cards it runs on.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
-<nav class="page-tabs" aria-label="Scalability and performance">
+<nav class="page-tabs" aria-label="Scalability">
 	<div class="wrap">
-		<span class="label">Scalability and performance</span>
+		<span class="label">Scalability</span>
 		<a href="../scalability.html"><span class="num">1</span>Overview</a>
-		<a href="../scalability/gpus.html" aria-current="page"><span class="num">2</span>Hardware acceleration</a>
-		<a href="../scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
-		<a href="../scalability/multi-gpu.html"><span class="num">4</span>Domain decomposition</a>
-		<a href="../scalability/measurements.html"><span class="num">5</span>Measured performance</a>
-		<a href="../scalability/black-holes-0.004.html"><span class="num">6</span>Black holes at 0.004&nbsp;M</a>
+		<a href="../scalability/processor.html"><span class="num">2</span>CPU compute</a>
+		<a href="../scalability/gpus.html" aria-current="page"><span class="num">3</span>Hardware acceleration</a>
+		<a href="../scalability/ram-expansion.html"><span class="num">4</span>RAM expansion</a>
+		<a href="../scalability/cluster.html"><span class="num">5</span>Distributed cluster</a>
+		<a href="../scalability/multi-gpu.html"><span class="num">6</span>Domain decomposition</a>
 	</div>
 </nav>
 <!-- /gen:subnav:scalability -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#kernels">How the GPU code works</a></li><li><a href="#memory">With RAM expansion</a></li><li><a href="#processor">What runs only on the processor</a></li><li><a href="#devices">Supported GPUs</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#kernels">How the GPU code works</a></li><li><a href="#devices">Supported GPUs</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="kernels">How the GPU code works</h2>
 <ul>
@@ -87,20 +88,7 @@
 <li><strong>No idle threads in the bands.</strong> The ghost cells and bands of a refined box start one thread per point of the band, not of the whole box (since 0.14). That made the time step of a black-hole binary <a href="https://github.com/ncnielsen/roemer/blob/main/context_ai_assisted_development/08_documentation/plan_band_kernel.md">1.36 times quicker on an RTX 4090</a>.</li>
 </ul>
 
-<p id="faster">Release 0.17 made most runs faster and smaller: <a href="measurements.html#faster">by how much</a> stands with the measured performance.</p>
-
-<h2 id="memory">Hardware acceleration with RAM expansion</h2>
-<p><strong>Without RAM expansion</strong> the whole grid lives in the card&rsquo;s own memory: 0.7 to 0.85 kB per grid point without matter with the classical Runge&ndash;Kutta integrator (289&sup3; points take 17.3 GB), about half that with the low-storage one, with which an RTX 4090 (24 GB) holds at least <!-- gen:fact:quoted_card_24gb -->38<!-- /gen:fact:quoted_card_24gb --> million points (a 335&sup3; grid). <strong>With RAM expansion</strong>, for a grid larger than that, the computer&rsquo;s main memory (RAM) holds the whole grid and parts of it move to the card in turn: in slabs, each with a border of three planes for the stencils, while copies overlap with computation. The limit is then the RAM, about 770 bytes per point (128 GB for roughly <!-- gen:fact:quoted_ram_128gb -->150<!-- /gen:fact:quoted_ram_128gb --> million points), and the price is speed: on PCIe Gen 3 a step takes about <!-- gen:fact:quoted_ram_slowdown -->2.7<!-- /gen:fact:quoted_ram_slowdown --> times as long as in the card&rsquo;s own memory (RTX 4090, 201&sup3; points; <!-- gen:fact:quoted_ram_slowdown_when -->December 2026, release 0.1<!-- /gen:fact:quoted_ram_slowdown_when -->, not measured since). Refinement trees with many boxes can share their work arrays in one pool instead. The results are computationally equivalent with and without it. Details: the guide&rsquo;s chapter <a href="../docs/gpu.html">GPU and RAM expansion</a>.</p>
-
-<h2 id="processor">What runs only on the processor</h2>
-<p>Everything that evolves the equations runs on the card. These parts use <a href="../scalability.html#level-cpu">CPU compute</a> only:</p>
-<ul>
-<li><strong>Cauchy-characteristic extraction</strong> (waveforms at null infinity): post-processing of a run&rsquo;s recorded worldtube data, no GPU needed.</li>
-<li><strong>Hyperboloidal slices</strong>: experimental, on the processor only.</li>
-<li><strong>The FLRW exterior of cosmology runs</strong>: an experimental boundary beyond the periodic box.</li>
-<li><strong>The multigrid initial-data solver</strong>: the card solves initial data with plain conjugate gradients, computationally equivalent to the processor; the multigrid-preconditioned method of the solver library runs on the processor.</li>
-<li>The measurements that need the whole field are made on the processor at the sample steps: the horizon finder, the mode decomposition of the waves, the sums over the fluid.</li>
-</ul>
+<p id="faster"><a id="memory"></a><a id="processor"></a>The Performance section shows <a href="../performance/graphics-card.html">how long runs take on a graphics card</a>, and <a href="../performance/measurements.html#faster">what release 0.17 gained</a>. Grids larger than the card use <a href="ram-expansion.html">RAM expansion</a>.</p>
 
 <h2 id="devices">Supported GPUs</h2>
 <!-- gen:devices -->
@@ -175,8 +163,8 @@
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="../scalability.html"><small>&larr; Previous</small>Overview</a>
-	<a class="next" href="../scalability/cluster.html"><small>Next &rarr;</small>Distributed cluster</a>
+	<a class="prev" href="../scalability/processor.html"><small>&larr; Previous</small>CPU compute</a>
+	<a class="next" href="../scalability/ram-expansion.html"><small>Next &rarr;</small>RAM expansion</a>
 </nav>
 </main>
 

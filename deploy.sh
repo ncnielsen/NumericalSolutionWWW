@@ -46,7 +46,7 @@ DELETE=--delete; [ -z "${KEEP:-}" ] || DELETE=      # KEEP=1 ./deploy.sh uploads
 upload() {
   aws s3 sync . s3://numericalsolution.com --region eu-north-1 $DELETE "$@" \
     --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
-    --include "docs/*" --include "studies/*" --include "research/*" --include "verification/*" --include "scalability/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
+    --include "docs/*" --include "studies/*" --include "research/*" --include "verification/*" --include "scalability/*" --include "performance/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
 }
 [ -f error.html ] || { echo "error.html is missing"; exit 1; }
 GONE=$(upload --dryrun | sed -n 's/^(dryrun) delete: //p')

@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Measured performance — Scalability and performance — Numerical Solution</title>
+	<title>All recorded runs — Performance — Numerical Solution</title>
 	<meta name="description" content="How long Roemer's runs take: one line per physics problem with its hardware and wall time, leading to every recorded run by area of physics.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
@@ -11,12 +11,12 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
 	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
-	<link rel="canonical" href="https://numericalsolution.com/scalability/measurements.html">
+	<link rel="canonical" href="https://numericalsolution.com/performance/measurements.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
-	<meta property="og:title" content="Measured performance — Scalability and performance — Numerical Solution">
+	<meta property="og:title" content="All recorded runs — Performance — Numerical Solution">
 	<meta property="og:description" content="How long Roemer's runs take: one line per physics problem with its hardware and wall time, leading to every recorded run by area of physics.">
-	<meta property="og:url" content="https://numericalsolution.com/scalability/measurements.html">
+	<meta property="og:url" content="https://numericalsolution.com/performance/measurements.html">
 	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
 <!-- /gen:head -->
 </head>
@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="../docs/index.html">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html" aria-current="page">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html" aria-current="page">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,28 +55,30 @@
 <main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Scalability and performance</div>
-		<h1>Measured performance</h1>
-		<p class="lead">How long the runs take, problem by problem, and where every run is listed.</p>
+		<div class="kicker">Performance</div>
+		<h1>All recorded runs</h1>
+		<p class="lead">Every run we have a record of, problem by problem, with its hardware, grid, wall time and cost. Then what release 0.17 made faster, and how well a run&rsquo;s time is predicted.</p>
 	</div>
 </section>
-<!-- gen:subnav:scalability -->
-<nav class="page-tabs" aria-label="Scalability and performance">
+<!-- gen:subnav:performance -->
+<nav class="page-tabs" aria-label="Performance">
 	<div class="wrap">
-		<span class="label">Scalability and performance</span>
-		<a href="../scalability.html"><span class="num">1</span>Overview</a>
-		<a href="../scalability/gpus.html"><span class="num">2</span>Hardware acceleration</a>
-		<a href="../scalability/cluster.html"><span class="num">3</span>Distributed cluster</a>
-		<a href="../scalability/multi-gpu.html"><span class="num">4</span>Domain decomposition</a>
-		<a href="../scalability/measurements.html" aria-current="page"><span class="num">5</span>Measured performance</a>
-		<a href="../scalability/black-holes-0.004.html"><span class="num">6</span>Black holes at 0.004&nbsp;M</a>
+		<span class="label">Performance</span>
+		<a href="../performance.html"><span class="num">1</span>Overview</a>
+		<a href="../performance/processor.html"><span class="num">2</span>CPU compute</a>
+		<a href="../performance/graphics-card.html"><span class="num">3</span>Hardware acceleration</a>
+		<a href="../performance/ram-expansion.html"><span class="num">4</span>RAM expansion</a>
+		<a href="../performance/cluster.html"><span class="num">5</span>Distributed cluster</a>
+		<a href="../performance/domain-decomposition.html"><span class="num">6</span>Domain decomposition</a>
+		<a href="../performance/measurements.html" aria-current="page"><span class="num">7</span>All recorded runs</a>
+		<a href="../performance/black-holes-0.004.html"><span class="num">8</span>Black holes at 0.004&nbsp;M</a>
 	</div>
 </nav>
-<!-- /gen:subnav:scalability -->
+<!-- /gen:subnav:performance -->
 <div class="wrap page-body">
 	<div class="content">
 <div class="prose">
-<p>One line per problem Roemer was <a href="../verification.html">compared with</a>, passed or failed. Its name leads to the page with all its runs: hardware, grid, wall time, cost and the record each number comes from. Nothing is estimated. A run&rsquo;s <a href="../scalability.html#levels">scaling level</a> is among its other numbers. Most runs use one card or a processor. Runs on several cards are in the lists for cosmology and for the R1 binary. Steps that were timed on several cards without a whole run are on two other pages: <a href="multi-gpu.html#measured">domain decomposition</a> and <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
+<p>One line per problem Roemer was <a href="../verification.html">compared with</a>, passed or failed. Its name leads to the page with all its runs: hardware, grid, wall time, cost and the record each number comes from. Nothing is estimated. A run&rsquo;s <a href="../scalability.html#levels">scaling level</a> is among its other numbers. Most runs use one card or a processor. Runs on several cards are in the lists for cosmology and for the R1 binary. Steps that were timed on several cards without a whole run are on two other pages: <a href="domain-decomposition.html#measured">domain decomposition</a> and <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
 </div>
 
 <h2 id="runs">The problems and their main runs</h2>
@@ -83,28 +86,24 @@
 <table class="data compact lines problems">
 <thead><tr><th scope="col">Problem</th><th scope="col">Hardware</th><th scope="col">Run shown</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Runs</th></tr></thead>
 <tbody>
-<tr id="run-benchmarks"><td><a href="../scalability/measurements/spacetime-benchmarks.html#run-benchmarks"><strong>Spacetime benchmarks</strong></a></td><td>CPU, 2 threads (machine not recorded)</td><td>Gowdy, collapsing: Z4c, specified gauge, &rho; = 4 (the paper's settings)</td><td class="r">13&nbsp;min&nbsp;29&nbsp;s</td><td class="r"><a href="../scalability/measurements/spacetime-benchmarks.html#run-benchmarks">48&nbsp;runs</a></td></tr>
-<tr id="run-headon"><td><a href="../scalability/measurements/black-holes.html#run-headon"><strong>Head-on collision of two black holes</strong></a></td><td>GPU, card not named</td><td>head_on_waves_far.toml (the energy quoted)</td><td class="r">about 15&nbsp;min</td><td class="r"><a href="../scalability/measurements/black-holes.html#run-headon">5&nbsp;runs</a></td></tr>
-<tr id="run-r1"><td><a href="../scalability/measurements/black-holes.html#run-r1"><strong>The R1 binary through merger</strong></a></td><td>GPU, H100 (rented)</td><td>binary_r1f.toml, M/48</td><td class="r">2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</td><td class="r"><a href="../scalability/measurements/black-holes.html#run-r1">7&nbsp;runs</a></td></tr>
-<tr id="run-star"><td><a href="../scalability/measurements/neutron-stars.html#run-star"><strong>An unstable star: collapse or migration</strong></a></td><td>GPU, RTX 4090 (own)</td><td>migration_h025_box24.toml</td><td class="r">6&nbsp;h&nbsp;30&nbsp;min&nbsp;32&nbsp;s</td><td class="r"><a href="../scalability/measurements/neutron-stars.html#run-star">3&nbsp;runs</a></td></tr>
-<tr id="run-bns"><td><a href="../scalability/measurements/neutron-stars.html#run-bns"><strong>A binary neutron-star merger</strong></a></td><td>GPU, RTX 4090 (own)</td><td>bns_g2_45km_n64, N = 64, rerun with release 0.9.0</td><td class="r">about 7&nbsp;h&nbsp;06&nbsp;min</td><td class="r"><a href="../scalability/measurements/neutron-stars.html#run-bns">6&nbsp;runs</a></td></tr>
-<tr id="run-magnetised"><td><a href="../scalability/measurements/neutron-stars.html#run-magnetised"><strong>The magnetised merger</strong></a></td><td>GPU, RTX 4090 (own)</td><td>bns_apr_0000_g2_0p20.toml, finer grid (field and M1 off)</td><td class="r">7&nbsp;h&nbsp;52&nbsp;min&nbsp;14&nbsp;s</td><td class="r"><a href="../scalability/measurements/neutron-stars.html#run-magnetised">7&nbsp;runs</a></td></tr>
-<tr id="run-boson"><td><a href="../scalability/measurements/fundamental-fields.html#run-boson"><strong>Two boson stars head-on (at half the published resolution)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>head_on_soli_adjusted_m11.toml with dissipation 0.5 (M/11.5)</td><td class="r">2&nbsp;h&nbsp;04&nbsp;min&nbsp;33&nbsp;s</td><td class="r"><a href="../scalability/measurements/fundamental-fields.html#run-boson">4&nbsp;runs</a></td></tr>
-<tr id="run-superradiance"><td><a href="../scalability/measurements/fundamental-fields.html#run-superradiance"><strong>Superradiance round a spinning black hole</strong></a></td><td>GPU, RTX 4090 (own)</td><td>v1_f_h05_n101 (judged run 1)</td><td class="r">2&nbsp;h&nbsp;41&nbsp;min&nbsp;47&nbsp;s</td><td class="r"><a href="../scalability/measurements/fundamental-fields.html#run-superradiance">4&nbsp;runs</a></td></tr>
-<tr id="run-stars"><td><a href="../scalability/measurements/fundamental-fields.html#run-stars"><strong>Boson and Proca stars in equilibrium (visualisations)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>the visualisation of the Proca star PS1 (&omega; = 0.95), proca_star_ps1.toml</td><td class="r">5&nbsp;min&nbsp;10&nbsp;s</td><td class="r"><a href="../scalability/measurements/fundamental-fields.html#run-stars">2&nbsp;runs</a></td></tr>
-<tr id="run-sgb"><td><a href="../scalability/measurements/beyond-gr.html#run-sgb"><strong>A black hole with a scalar field (scalar&ndash;Gauss&ndash;Bonnet)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>spin 0.7, h = 0.1M (g10_a7)</td><td class="r">11&nbsp;min&nbsp;53&nbsp;s</td><td class="r"><a href="../scalability/measurements/beyond-gr.html#run-sgb">4&nbsp;runs</a></td></tr>
-<tr id="run-sigw"><td><a href="../scalability/measurements/cosmology.html#run-sigw"><strong>Gravitational waves from density waves (cosmology)</strong></a></td><td>GPU, 4 &times; A100, 80 GB (rented)</td><td>sigw_n512_a1e-2.toml (A = 10&minus;2, judged)</td><td class="r">1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</td><td class="r"><a href="../scalability/measurements/cosmology.html#run-sigw">9&nbsp;runs</a></td></tr>
-<tr id="run-cce"><td><a href="../scalability/measurements/waves.html#run-cce"><strong>Waveforms at null infinity (CCE)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>binary_r1_cce_long.toml (the full comparison)</td><td class="r">1&nbsp;h&nbsp;27&nbsp;min&nbsp;58&nbsp;s</td><td class="r"><a href="../scalability/measurements/waves.html#run-cce">3&nbsp;runs</a></td></tr>
+<tr id="run-benchmarks"><td><a href="../performance/measurements/spacetime-benchmarks.html#run-benchmarks"><strong>Spacetime benchmarks</strong></a></td><td>CPU, 2 threads (machine not recorded)</td><td>Gowdy, collapsing: Z4c, specified gauge, &rho; = 4 (the paper's settings)</td><td class="r">13&nbsp;min&nbsp;29&nbsp;s</td><td class="r"><a href="../performance/measurements/spacetime-benchmarks.html#run-benchmarks">48&nbsp;runs</a></td></tr>
+<tr id="run-headon"><td><a href="../performance/measurements/black-holes.html#run-headon"><strong>Head-on collision of two black holes</strong></a></td><td>GPU, card not named</td><td>head_on_waves_far.toml (the energy quoted)</td><td class="r">about 15&nbsp;min</td><td class="r"><a href="../performance/measurements/black-holes.html#run-headon">5&nbsp;runs</a></td></tr>
+<tr id="run-r1"><td><a href="../performance/measurements/black-holes.html#run-r1"><strong>The R1 binary through merger</strong></a></td><td>GPU, H100 (rented)</td><td>binary_r1f.toml, M/48</td><td class="r">2&nbsp;h&nbsp;48&nbsp;min&nbsp;44&nbsp;s</td><td class="r"><a href="../performance/measurements/black-holes.html#run-r1">7&nbsp;runs</a></td></tr>
+<tr id="run-star"><td><a href="../performance/measurements/neutron-stars.html#run-star"><strong>An unstable star: collapse or migration</strong></a></td><td>GPU, RTX 4090 (own)</td><td>migration_h025_box24.toml</td><td class="r">6&nbsp;h&nbsp;30&nbsp;min&nbsp;32&nbsp;s</td><td class="r"><a href="../performance/measurements/neutron-stars.html#run-star">3&nbsp;runs</a></td></tr>
+<tr id="run-bns"><td><a href="../performance/measurements/neutron-stars.html#run-bns"><strong>A binary neutron-star merger</strong></a></td><td>GPU, RTX 4090 (own)</td><td>bns_g2_45km_n64, N = 64, rerun with release 0.9.0</td><td class="r">about 7&nbsp;h&nbsp;06&nbsp;min</td><td class="r"><a href="../performance/measurements/neutron-stars.html#run-bns">6&nbsp;runs</a></td></tr>
+<tr id="run-magnetised"><td><a href="../performance/measurements/neutron-stars.html#run-magnetised"><strong>The magnetised merger</strong></a></td><td>GPU, RTX 4090 (own)</td><td>bns_apr_0000_g2_0p20.toml, finer grid (field and M1 off)</td><td class="r">7&nbsp;h&nbsp;52&nbsp;min&nbsp;14&nbsp;s</td><td class="r"><a href="../performance/measurements/neutron-stars.html#run-magnetised">7&nbsp;runs</a></td></tr>
+<tr id="run-boson"><td><a href="../performance/measurements/fundamental-fields.html#run-boson"><strong>Two boson stars head-on (at half the published resolution)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>head_on_soli_adjusted_m11.toml with dissipation 0.5 (M/11.5)</td><td class="r">2&nbsp;h&nbsp;04&nbsp;min&nbsp;33&nbsp;s</td><td class="r"><a href="../performance/measurements/fundamental-fields.html#run-boson">4&nbsp;runs</a></td></tr>
+<tr id="run-superradiance"><td><a href="../performance/measurements/fundamental-fields.html#run-superradiance"><strong>Superradiance round a spinning black hole</strong></a></td><td>GPU, RTX 4090 (own)</td><td>v1_f_h05_n101 (judged run 1)</td><td class="r">2&nbsp;h&nbsp;41&nbsp;min&nbsp;47&nbsp;s</td><td class="r"><a href="../performance/measurements/fundamental-fields.html#run-superradiance">4&nbsp;runs</a></td></tr>
+<tr id="run-stars"><td><a href="../performance/measurements/fundamental-fields.html#run-stars"><strong>Boson and Proca stars in equilibrium (visualisations)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>the visualisation of the Proca star PS1 (&omega; = 0.95), proca_star_ps1.toml</td><td class="r">5&nbsp;min&nbsp;10&nbsp;s</td><td class="r"><a href="../performance/measurements/fundamental-fields.html#run-stars">2&nbsp;runs</a></td></tr>
+<tr id="run-sgb"><td><a href="../performance/measurements/beyond-gr.html#run-sgb"><strong>A black hole with a scalar field (scalar&ndash;Gauss&ndash;Bonnet)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>spin 0.7, h = 0.1M (g10_a7)</td><td class="r">11&nbsp;min&nbsp;53&nbsp;s</td><td class="r"><a href="../performance/measurements/beyond-gr.html#run-sgb">4&nbsp;runs</a></td></tr>
+<tr id="run-sigw"><td><a href="../performance/measurements/cosmology.html#run-sigw"><strong>Gravitational waves from density waves (cosmology)</strong></a></td><td>GPU, 4 &times; A100, 80 GB (rented)</td><td>sigw_n512_a1e-2.toml (A = 10&minus;2, judged)</td><td class="r">1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</td><td class="r"><a href="../performance/measurements/cosmology.html#run-sigw">9&nbsp;runs</a></td></tr>
+<tr id="run-cce"><td><a href="../performance/measurements/waves.html#run-cce"><strong>Waveforms at null infinity (CCE)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>binary_r1_cce_long.toml (the full comparison)</td><td class="r">1&nbsp;h&nbsp;27&nbsp;min&nbsp;58&nbsp;s</td><td class="r"><a href="../performance/measurements/waves.html#run-cce">3&nbsp;runs</a></td></tr>
 <tr id="run-release"><td><a href="../verification/releases/0.17.1.html#runs"><strong>The release integration test (five cases since 0.13, three before)</strong></a></td><td>GPU, RTX 4090 (own)</td><td>0.17.0: R1 binary with two worldtubes, binary_r1_cce_long.toml (M/32)</td><td class="r">1&nbsp;h&nbsp;03&nbsp;min&nbsp;07&nbsp;s</td><td class="r"><a href="../verification/releases/0.17.1.html#runs">61&nbsp;runs</a></td></tr>
 </tbody>
 </table>
 <p class="small">163 runs in all; the line shows each problem&rsquo;s finest or main timed run. The release integration test&rsquo;s runs are on each release&rsquo;s test record: <a href="../verification/releases/0.17.1.html#runs">0.17.1</a>, <a href="../verification/releases/0.17.0.html#runs">0.17.0</a>, <a href="../verification/releases/0.16.1.html#runs">0.16.1</a>, <a href="../verification/releases/0.16.0.html#runs">0.16.0</a>, <a href="../verification/releases/0.15.0.html#runs">0.15.0</a>, <a href="../verification/releases/0.14.0.html#runs">0.14.0</a>, <a href="../verification/releases/0.13.0.html#runs">0.13.0</a>, <a href="../verification/releases/0.12.0.html#runs">0.12.0</a>, <a href="../verification/releases/0.11.0.html#runs">0.11.0</a>, <a href="../verification/releases/0.10.0.html#runs">0.10.0</a>, <a href="../verification/releases/0.9.3.html#runs">0.9.3</a>, <a href="../verification/releases/0.9.2.html#runs">0.9.2</a>, <a href="../verification/releases/0.9.0.html#runs">0.9.0</a>, <a href="../verification/releases/0.8.1.html#runs">0.8.1</a>, <a href="../verification/releases/0.8.0.html#runs">0.8.0</a>, <a href="../verification/releases/0.7.0.html#runs">0.7.0</a>.</p>
 <!-- /gen:measurements_runs -->
 
-<h2 id="gpus">The graphics cards</h2>
-<div class="prose">
-<p>The speed of each tested card, its memory and the version it was tested with are in <a href="../scalability/gpus.html#devices">the table of supported GPUs</a>.</p>
-</div>
 
 <div class="prose">
 <h2 id="faster">What 0.17 made faster and smaller</h2>
@@ -142,20 +141,12 @@
 <p><strong>Older speeds on one RTX 4090.</strong> With 0.14 a coarse step of a binary on seven boxes took 6.4&nbsp;s, of which 1.4&nbsp;s went to the points near the boxes&rsquo; faces. A step of a star coupled to gravity, on 49&sup3; points, took 10.7&nbsp;ms with a development version of 0.4, about 40 times as fast as on eight threads of a laptop.</p>
 </div>
 
-<h2 id="planned">Still to be measured</h2>
-<div class="prose">
-<ul>
-<li>One run on several cards with release 0.17 or newer. The times on record are of 0.15.</li>
-<li>Large runs of neutron stars and cosmology on two computers. <a href="multi-gpu.html#measured-0.18">Five small ones were timed</a> with 0.18, which is <a href="../roadmap.html#v0.18">not released yet</a>.</li>
-<li>Why the kernel of Einstein&rsquo;s equations became 11&nbsp;% slower on an H100 with 0.17, while it became faster on an RTX 4090.</li>
-<li>A better prediction of the time that matter costs. One test of 0.17.0 missed its limit here, by 0.2 percentage points: <code>cost_of_matter</code> predicts from two boxes how long a step of a star with M1 neutrinos takes on an RTX 4090. The prediction may be off by 15&nbsp;% and is <a href="../verification/releases/0.17.0.html">off by 15.2&nbsp;%</a>. No run uses this number and no result depends on it.</li>
-</ul>
-</div>
+
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="../scalability/multi-gpu.html"><small>&larr; Previous</small>Domain decomposition</a>
-	<a class="next" href="../research.html"><small>Next &rarr;</small>Research</a>
+	<a class="prev" href="../performance/domain-decomposition.html"><small>&larr; Previous</small>Domain decomposition, measured</a>
+	<a class="next" href="../performance/black-holes-0.004.html"><small>Next &rarr;</small>Black holes at 0.004&nbsp;M</a>
 </nav>
 </main>
 
