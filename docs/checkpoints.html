@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 8 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 8 of 35</div>
 		<h1>Checkpoints: stopping, resuming, branching</h1>
 	</div>
 </section>
@@ -81,7 +82,7 @@ the run’s time to <code>resumed_by</code>.</p>
 <h2 id="completed-runs"><a class="header" href="#completed-runs">Completed runs</a></h2>
 <p>Once a run has completed, running the same command again skips it (its output says
 <code>completed</code>, with the same values and input files); <code>roemer run --rerun</code> computes it again. The line names the version that computed it, if that is another one. A completed output with
-other values or input files, or one that cannot be read, is replaced, and <code>roemer run</code> says so. A completed output that does not say its values (0.16 and older) is not replaced without <code>--rerun</code>.</p>
+other values or input files, or one that cannot be read, is replaced, and <code>roemer run</code> says so. A completed output that does not say its values is not replaced without <code>--rerun</code>.</p>
 <h2 id="continuing-a-completed-run"><a class="header" href="#continuing-a-completed-run">Continuing a completed run</a></h2>
 <p>A completed run removes its checkpoints, unless the run file says <code>[checkpoint] keep_last = true</code>: then it keeps one
 checkpoint, of its last step (at <code>t_end</code>), as <code>checkpoints/&lt;name&gt;.ckpt</code>, and removes the earlier ones. Continue it to a
@@ -110,8 +111,8 @@ processor and the GPU alike.</p>
 <ul>
 <li>
 <p><strong>What may differ:</strong> the numerics. That covers <code>[evolution]</code> <code>dissipation</code>, <code>dissipation_shift_weight</code>, <code>dissipation_weight</code>, <code>impose_algebraic_constraints</code>, <code>ricci_gamma</code>, <code>join_order</code>, <code>courant</code> and <code>t_end</code>, <code>[boundary]</code> and <code>[device]</code>; the
-<code>[fluid]</code> table’s <code>reconstruction</code> (see below), <code>riemann</code>, <code>positivity</code> and <code>excision_lapse</code>, and the whole
-<code>[fluid.atmosphere]</code> table (except <code>rho_atm</code>, part of the initial data); and the gauge’s parameters (<code>[gauge]</code> <code>lapse</code>, <code>shift</code>, <code>eta</code>; <code>[evolution.damping]</code> <code>kappa1</code>, <code>kappa2</code>, <code>divide_by_lapse</code>). Observers
+<code>[fluid]</code> table’s <code>reconstruction</code> (see below), <code>riemann</code>, <code>positivity</code>, <code>prolongation</code>, <code>coupling</code> and <code>excision_lapse</code>, and the whole
+<code>[fluid.atmosphere]</code> table (except <code>rho_atm</code>, part of the initial data); and the gauge’s parameters (<code>[gauge]</code> <code>lapse</code>, <code>shift</code>, <code>eta</code>; <code>[evolution.damping]</code> <code>kappa1</code>, <code>kappa2</code>, <code>kappa3</code>, <code>divide_by_lapse</code>). Observers
 may differ too (their keys are checked as in any run file). A checkpoint written on the GPU can be branched on
 the processor and the other way round.</p>
 </li>

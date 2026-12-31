@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 2 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 2 of 35</div>
 		<h1>Your first run</h1>
 	</div>
 </section>
@@ -70,7 +71,7 @@ run it, and read the results.</p>
 <p>A run file says what to set up, how long to evolve it and what to measure along the way. Save this as
 <code>first.toml</code>:</p>
 <pre><code class="language-toml">format = 4
-defaults = "0.17"
+defaults = "0.18"
 system = "fluid"         # a star: matter and the spacetime about it
 
 [grid]
@@ -135,7 +136,12 @@ standard error.</p>
 <h2 id="4-the-results"><a class="header" href="#4-the-results">4. The results</a></h2>
 <p>Everything ends up in <code>results/first.h5</code>, a single HDF5 file: a group per observer with one dataset per
 column, and the run file, the program version and the git commit as attributes. You can read it with any
-HDF5 tool, or print it as CSV with the software’s example:</p>
+HDF5 tool, for example in Python with h5py:</p>
+<pre><code class="language-python">import h5py
+f = h5py.File("results/first.h5")
+print(list(f["fluid"]), f["fluid/rho_c"][-1])
+</code></pre>
+<p>In a clone of the repository an example of the software prints a group as CSV:</p>
 <pre><code class="language-sh">cargo run --release -p roemer-core --example h5dump -- results/first.h5 fluid
 </code></pre>
 <pre><code class="language-text"># fluid: t, rho_c, rho_max, rest_mass, alpha_c
@@ -147,8 +153,8 @@ HDF5 tool, or print it as CSV with the software’s example:</p>
 this run, and it’s worth knowing why: the box ends at 10, close to the star, whose radius is about 8, and the outer
 boundary disturbs it from t ≈ 15 on. With <code>points = 81</code> at the same spacing, a box twice as wide (eight times the points),
 the density stays within 1.6% to t = 50. Halving the spacing in the small box helps little: the drift is then 11%. <a href="fluids.html">Fluids</a> shows the converged
-oscillation frequencies against the published ones, and the columns are explained in the
-<a href="outputs.html">output reference</a>.</p>
+oscillation frequencies against the published ones, and the <a href="run-files.html#observers">list of observers</a>
+explains the columns. All commands of the program are listed under <a href="commands.html">Commands</a>.</p>
 <h2 id="5-on-a-gpu"><a class="header" href="#5-on-a-gpu">5. On a GPU</a></h2>
 <p>If you have a suitable graphics card, add a <code>[device]</code> table:</p>
 <pre><code class="language-toml">[device]

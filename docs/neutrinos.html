@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 24 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 24 of 35</div>
 		<h1>Neutrinos: leakage and M1 transport</h1>
 	</div>
 </section>
@@ -89,7 +90,11 @@ every = 1.0
 coordinate time, summed over the composite grid, and the mean energy L/N (MeV); ν_x for the four heavy species
 together. L is the energy lost as Eulerian observers measure it, so ∫ L dt is exactly what τ loses (a budget
 test checks it); the redshift to infinity is not applied.</p>
-<p><strong>The spacing decides the luminosity.</strong> The light of a hot star comes from a thin layer, and the leakage’s luminosities come near their limit only with cells <a href="known-limitations.html#leakage-spacing">far smaller than a star’s grid usually has</a>. The run gives no warning.</p>
+<p><strong>The spacing decides the luminosity.</strong> The light of a hot star comes from a thin layer, and the leakage’s luminosities come near their limit only with cells <a href="known-limitations.html#leakage-spacing">far smaller than a star’s grid usually has</a>. <code>roemer check</code> warns of a finest spacing of 0.15 M_sun or more.</p>
+<p><strong>A leakage is an estimate, also on a fine grid.</strong> Beside a transport calculation on eight stars, at zero spacing, the luminosities are
+typically off by a factor of 3 to 5, mostly too bright in ν_e and ν̄_e, and by more where only the outer layers are hot. With Ruffert et
+al.’s diffusion time the factor is 2 to 3, but on cells of 0.075 to 0.3 M_sun neither formula is clearly the better one
+(<a href="https://github.com/ncnielsen/roemer/tree/main/verification/neutrino-leakage-formula">the comparison</a>). Use <a href="#the-m1-transport">M1</a> where the luminosities matter.</p>
 <h2 id="not-yet-leakage"><a class="header" href="#not-yet-leakage">Not yet (leakage)</a></h2>
 <p>Neutrino absorption and heating (leakage only removes; the M1 transport below does both), the redshift of the
 luminosities to infinity, muons. The heavy nuclei’s coherent scattering (Galeazzi et al.’s addition) is not
@@ -238,7 +243,9 @@ harmless fall-back to χ = 1/3 (<code>m1_fallbacks</code>).</li>
 <li>The non-linear solve is Newton’s method with R22’s Jacobian rather than the GSL’s Powell hybrid method.</li>
 <li>The heavy-lepton species are one evolved species for all four.</li>
 <li>Where the matter’s Y_e would leave the table, only the ν_e and ν̄_e number changes are limited (see Time
-stepping).</li>
+stepping). One common factor for all of
+a cell’s changes would switch the cell’s opacities off at the table’s edge of Y_e, and the radiation would stream freely through
+opaque matter.</li>
 <li>Luminosities are not redshifted to infinity; the flux through a sphere is taken from the cell containing each
 quadrature node (no interpolation). With the default of 16 rings this is good to about 0.4 % on a smooth flux and to
 about 2 % on one with short waves of 10 %; with <code>n_theta = 48</code> to about 0.1 %.</li>

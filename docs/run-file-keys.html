@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 6 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 6 of 35</div>
 		<h1>Every key of a run file</h1>
 	</div>
 </section>
@@ -76,7 +77,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 </thead>
 <tbody>
 <tr><td><code>format</code></td><td>a whole number ≥ 0</td><td>required</td><td></td><td>how the file is written: 4</td></tr>
-<tr><td><code>defaults</code></td><td>a string</td><td>required</td><td></td><td>the version of the program whose defaults hold, such as “0.17”</td></tr>
+<tr><td><code>defaults</code></td><td>a string</td><td>required</td><td></td><td>the version of the program whose defaults hold, such as “0.18”</td></tr>
 <tr><td><code>system</code></td><td>“vacuum”, “fluid”, “complex_scalar”, “proca”, “cosmology” or “scalar_gauss_bonnet”</td><td>required</td><td></td><td>what is evolved</td></tr>
 </tbody>
 </table></div>
@@ -431,6 +432,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 </thead>
 <tbody>
 <tr><td><code>kind</code></td><td>“interior_rate”, “sommerfeld”, “periodic” or “flrw”</td><td><code>"interior_rate"</code></td><td></td><td>the outer edge: outgoing waves with the interior’s own rate of change, or alone; repeating after points × spacing; or, for a universe, its outer three layers homogeneous. Required with <code>system</code> = <code>"cosmology"</code>. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>fall_off</code></td><td>a number from 0 to 10</td><td><code>1.0</code></td><td></td><td>the interior’s rate of change is taken times (r_i/r) to this power, r_i being the distance of the nearest point inside from the centre; 3 is exact for a field at rest that falls off as 1/r². Only with <code>[boundary] kind</code> = <code>"interior_rate"</code>; without <code>[evolution] cowling</code> = <code>true</code></td></tr>
 </tbody>
 </table></div>
 </div>
@@ -467,7 +469,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>damping</code></td><td>a table</td><td>–</td><td></td><td>the damping of the constraints; positive values damp. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
 <tr><td><code>impose_algebraic_constraints</code></td><td>true or false</td><td><code>false</code></td><td></td><td>det γ̃ = 1 and tr Ã = 0 after every step. Only without <code>[evolution] cowling</code> = <code>true</code></td></tr>
 <tr><td><code>ricci_gamma</code></td><td>“evolved” or “from_metric”</td><td><code>"evolved"</code></td><td></td><td>which Γ stands without a derivative in the conformal Ricci tensor (“from_metric”: as published). Only with <code>[evolution] formulation</code> = <code>"z4c"</code>; without <code>[evolution] cowling</code> = <code>true</code></td></tr>
-<tr><td><code>dissipation_weight</code></td><td>“one” or “sqrt_chi”</td><td><code>"one"</code></td><td></td><td>“sqrt_chi”: the dissipation times √χ at each point. Only with <code>[evolution] dissipation</code> other than 0 or with <code>[evolution] dissipation_shift_weight</code> other than 0 or with <code>[evolution] cowling</code> = <code>true</code>; without <code>[evolution] cowling</code> = <code>true</code></td></tr>
+<tr><td><code>dissipation_weight</code></td><td>“one” or “sqrt_chi”</td><td><code>"one"</code></td><td></td><td>“sqrt_chi”: the dissipation times √χ at each point. Only with <code>[evolution] dissipation</code> other than 0 or with <code>[evolution] dissipation_shift_weight</code> other than 0; without <code>[evolution] cowling</code> = <code>true</code></td></tr>
 <tr><td><code>join_order</code></td><td>a whole number from 4 to 6</td><td><code>4</code></td><td></td><td>runs without a fluid: points per axis of the interpolation by which a finer box takes its edge from its parent, 4 or 6. Only with <code>[grid] levels</code> above 1</td></tr>
 <tr><td><code>hubble_courant</code></td><td>a number &gt; 0</td><td><code>0.01</code></td><td></td><td>C_H of Δτ = min(C_CFL Δx, C_H/ℋ_ref). Only with <code>system</code> = <code>"cosmology"</code></td></tr>
 </tbody>
@@ -484,6 +486,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>kappa1</code></td><td>a number ≥ 0</td><td>required</td><td>1/L</td><td>κ₁ of the constraint damping; 0.02 over the mass is usual. Only without <code>[evolution] formulation</code> = <code>"bssn"</code></td></tr>
 <tr><td><code>kappa2</code></td><td>a number</td><td><code>0.0</code></td><td></td><td>κ₂ of the constraint damping. Only without <code>[evolution] formulation</code> = <code>"bssn"</code></td></tr>
 <tr><td><code>divide_by_lapse</code></td><td>true or false</td><td><code>false</code></td><td></td><td>κ₁/α in the place of κ₁. Only without <code>[evolution] formulation</code> = <code>"bssn"</code>; with <code>[evolution.damping] kappa1</code> other than 0</td></tr>
+<tr><td><code>kappa3</code></td><td>a number from 0 to 1</td><td><code>1.0</code></td><td></td><td>κ₃ of CCZ4: how much of Z there is in the terms with the shift’s derivatives; 1 is the covariant system, 0.5 the usual choice with a black hole. Only with <code>[evolution] formulation</code> = <code>"ccz4"</code></td></tr>
 <tr><td><code>gauss</code></td><td>a number ≥ 0</td><td><code>1.0</code></td><td></td><td>damping rate of the Proca field’s Gauss constraint. Only with <code>system</code> = <code>"proca"</code></td></tr>
 </tbody>
 </table></div>
@@ -501,7 +504,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>memory_budget_gb</code></td><td>a number &gt; 0</td><td>–</td><td>GB</td><td>the card’s memory to plan the tree for, in place of its free memory less 1 GB. Only with <code>[device] ram_expansion</code> = <code>true</code></td></tr>
 <tr><td><code>gpus</code></td><td>a whole number, “all” or a list of whole numbers</td><td><code>1</code></td><td></td><td>how many cards, “all” of them, or a list of their numbers. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>block_points</code></td><td>a whole number ≥ 8</td><td>chosen for the cards</td><td></td><td>about how many points per side a block of a box has on several cards. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
-<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes and Maxwell fields: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes, Maxwell fields, stars on refinement trees and cosmological runs: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>machine</code></td><td>a table</td><td>–</td><td></td><td>numbers of the cards and connections given in place of measured ones. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>machine_file</code></td><td>a file’s path</td><td>–</td><td></td><td>… or a file with those tables. Only with <code>[device] kind</code> = <code>"gpu"</code>; without <code>[device] machine</code></td></tr>
 </tbody>
@@ -597,6 +600,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>riemann</code></td><td>“hlle” or “hllc”</td><td><code>"hlle"</code></td><td></td><td>the Riemann solver (with a magnetic field “hlle” only)</td></tr>
 <tr><td><code>positivity</code></td><td>true or false</td><td><code>false</code></td><td></td><td>the positivity-preserving flux limiter of the rest-mass density</td></tr>
 <tr><td><code>prolongation</code></td><td>“mc” or “minmod”</td><td><code>"mc"</code></td><td></td><td>refined grids: how a box’s ghost cells come from its parent. Only with refined levels, for a star</td></tr>
+<tr><td><code>coupling</code></td><td>“fourth_order”</td><td>–</td><td></td><td>how the metric comes from the grid’s points to the cells and their faces, and the stress-energy back; without this key by the mean of the nearest neighbours. Only with refined levels, for a star</td></tr>
 <tr><td><code>excision_lapse</code></td><td>a number ≥ 0 and &lt; 1</td><td><code>0.2</code></td><td></td><td>inside an apparent horizon the fluid is held at the atmosphere where the lapse is below this (0: off)</td></tr>
 <tr><td><code>atmosphere</code></td><td>a table</td><td>–</td><td></td><td>how the atmosphere is held</td></tr>
 <tr><td><code>magnetic</code></td><td>a table</td><td>–</td><td></td><td>the magnetic field (ideal GRMHD); without this table there is none</td></tr>
@@ -1044,7 +1048,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 </table></div>
 </div>
 <h3 id="device-1"><a class="header" href="#device-1"><code>[device]</code></a></h3>
-<p>Where the run is computed (on one card).</p>
+<p>Where the run is computed. It takes one card: <code>gpus</code> can only be 1, and the keys that share a run between cards or computers are refused.</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -1054,7 +1058,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>kind</code></td><td>“cpu” or “gpu”</td><td><code>"cpu"</code></td><td></td><td>where the run is computed</td></tr>
 <tr><td><code>gpus</code></td><td>a whole number, “all” or a list of whole numbers</td><td><code>1</code></td><td></td><td>how many cards, “all” of them, or a list of their numbers. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>block_points</code></td><td>a whole number ≥ 8</td><td>chosen for the cards</td><td></td><td>about how many points per side a block of a box has on several cards. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
-<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes and Maxwell fields: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes, Maxwell fields, stars on refinement trees and cosmological runs: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>machine</code></td><td>a table</td><td>–</td><td></td><td>numbers of the cards and connections given in place of measured ones. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>machine_file</code></td><td>a file’s path</td><td>–</td><td></td><td>… or a file with those tables. Only with <code>[device] kind</code> = <code>"gpu"</code>; without <code>[device] machine</code></td></tr>
 </tbody>
@@ -1215,7 +1219,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 </table></div>
 </div>
 <h3 id="device-2"><a class="header" href="#device-2"><code>[device]</code></a></h3>
-<p>Where the run is computed (on one card).</p>
+<p>Where the run is computed. It takes one card: <code>gpus</code> can only be 1, and the keys that share a run between cards or computers are refused.</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
 <thead>
@@ -1225,7 +1229,7 @@ done. Numbers are finite, whole numbers 0 or more. The path of a file counts fro
 <tr><td><code>kind</code></td><td>“cpu” or “gpu”</td><td><code>"cpu"</code></td><td></td><td>where the run is computed</td></tr>
 <tr><td><code>gpus</code></td><td>a whole number, “all” or a list of whole numbers</td><td><code>1</code></td><td></td><td>how many cards, “all” of them, or a list of their numbers. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>block_points</code></td><td>a whole number ≥ 8</td><td>chosen for the cards</td><td></td><td>about how many points per side a block of a box has on several cards. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
-<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes and Maxwell fields: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
+<tr><td><code>computers</code></td><td>a list of strings</td><td>–</td><td></td><td>black holes, Maxwell fields, stars on refinement trees and cosmological runs: another computer whose cards take part, as [“192.168.1.2:4040”], where <code>roemer assist</code> listens. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>machine</code></td><td>a table</td><td>–</td><td></td><td>numbers of the cards and connections given in place of measured ones. Only with <code>[device] kind</code> = <code>"gpu"</code></td></tr>
 <tr><td><code>machine_file</code></td><td>a file’s path</td><td>–</td><td></td><td>… or a file with those tables. Only with <code>[device] kind</code> = <code>"gpu"</code>; without <code>[device] machine</code></td></tr>
 </tbody>

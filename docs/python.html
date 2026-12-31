@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 11 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 11 of 35</div>
 		<h1>Python</h1>
 	</div>
 </section>
@@ -179,10 +180,10 @@ import roemer as nr
 
 logging.basicConfig(level=logging.INFO)   # show the progress lines
 
-c = nr.check("star.toml")                 # what will be computed, and how much memory it needs
+c = nr.check("first.toml")                # what will be computed, and how much memory it needs
 print(c)                                  # the description, as roemer check prints it
 print(c.kind, c.grid.points, c.memory_gb, c.warnings)
-h5 = nr.run("star.toml", out="results")   # results/star.h5
+h5 = nr.run("first.toml", out="results")  # results/first.h5
 res = nr.load(h5)
 res                                       # the series and their columns
 

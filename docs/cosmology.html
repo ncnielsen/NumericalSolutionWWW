@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 31 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 31 of 35</div>
 		<h1>Cosmology: curvature perturbations and their gravitational waves</h1>
 	</div>
 </section>
@@ -73,7 +74,7 @@ cosmological gauge, the random initial data and the spectrum. Equation numbers r
 Letter’s Supplemental Material).</p>
 <h2 id="a-run-file"><a class="header" href="#a-run-file">A run file</a></h2>
 <pre><code class="language-toml">format = 4
-defaults = "0.17"
+defaults = "0.18"
 system = "cosmology"
 [grid]
 points = 256
@@ -141,18 +142,25 @@ also on a computer without those cards. For the papers’ 512³ it gives 31.1 GB
 The spectra and averages are computed on the processor, which holds the whole box as well (<code>roemer check</code> prints how much: about 195 GB
 for 512³). Tested on up to four NVIDIA A100 cards in one computer: no value
 differs from one card’s, and a box of 384³ points ran 3.30 times as fast on four cards as on one. The FLRW exterior does not run on the GPU.</p>
+<p><strong>Two computers.</strong> <code>computers = ["192.168.1.2:4040"]</code> under <code>[device]</code>, or <code>roemer run --computers</code>, adds the cards of a second computer, where
+<code>roemer assist</code> listens (<a href="gpu.html#several-cards-and-two-computers">how to start it</a>). The second computer keeps its blocks on its cards; the first
+has the run file, sets up the initial data, computes the spectra and averages, and writes the output and the checkpoints. The results are
+computationally equivalent to one card’s, and a checkpoint goes on with one computer or with two. The box is periodic, so a cut in two has two interfaces: for
+512³ points about 335 MB go each way at each of a step’s four stages, 1.1 s a stage over a cable that carries 0.3 GB/s. It is tested on
+<a href="known-limitations.html#several-cards">one pair of computers</a>, with 192³ points.</p>
 <h2 id="what-to-check-in-your-own-run"><a class="header" href="#what-to-check-in-your-own-run">What to check in your own run</a></h2>
 <ul>
-<li><strong>Resolution of the peak.</strong> On small grids full GR lies above the second-order calculation (22 % in peak height at
-32³ with k⋆L/2π = 2): truncation error of the fluid scheme, which is the papers’ own and falls at about second order
-in Δx (<code>k⋆Δx</code> is the number to watch; at k⋆Δx = 0.26 it is about 5 %). Compare two grids before trusting a peak.</li>
+<li><strong>Resolution of the peak.</strong> On small grids the peak of full GR differs from the second-order calculation’s by the grid’s error, and
+<code>k⋆Δx</code> is the number to watch: with one wave in the box, at k⋆τ = 10π, the peak was 4.4 % low at k⋆Δx = 0.39 (16³) and 2.5 % low at 0.26 (24³).
+Compare two grids before trusting a peak.</li>
 <li><strong>Small amplitudes.</strong> The linear scalar modes leak into the TT projection on the lattice, with power relative to the
 induced waves of about (k⋆Δx)⁸/(324 A_ζ): 30 at 32³ with k⋆L/2π = 4 and A_ζ = 10⁻⁶, 4 % at 512³. Keep that ratio
 small.</li>
 <li><strong>The peak bin.</strong> In small boxes the peak bin holds a few discrete pairs of scalar modes, so the spectrum at one
 instant also moves with the waves’ phase.</li>
-<li><strong>Strong waves need a fine grid, and the program does not warn of one that is too coarse.</strong> At A_ζ = 0.01 a grid of 256³ points gives 24 % too low a peak and 20 % too
-low a total; with 384³ the peak is within 1 %. Take 512³ points for such waves. At A_ζ = 0.004 the peak from 256³ points is 5.7 % low.</li>
+<li><strong>Strong waves need a fine grid.</strong> At A_ζ = 0.01 a grid of 256³ points gives 24 % too low a peak and 20 % too
+low a total; with 384³ the peak is within 1 %. Take 512³ points for such waves. At A_ζ = 0.004 the peak from 256³ points is 5.7 % low.
+<code>roemer check</code> warns of an amplitude <code>a_zeta</code> of 0.01 or more with 12.8 cells per wave of <code>k_star</code> or fewer, as with these 256³ points, and says nothing between that and the 19.2 cells of 384³.</li>
 </ul>
 <h2 id="the-universe-in-the-box"><a class="header" href="#the-universe-in-the-box">The universe in the box</a></h2>
 <p>A cosmological run evolves the Einstein equations (BSSN by default, the papers’ choice; Z4c, CCZ4 and Z4cc also

@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 25 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 25 of 35</div>
 		<h1>Magnetic fields: ideal GRMHD</h1>
 	</div>
 </section>
@@ -112,7 +113,7 @@ leave a spurious field there, with <code>outer_boundary = "extrapolate"</code>, 
 <li><strong>What to look for:</strong> a field in the outermost cells of level 1, where there should be none, that grows from one output to the next. <code>kind = "fields"</code> with <code>fields = ["b2", "rho"]</code>, <code>levels = [1]</code> (the coarsest) and a <code>plane</code> through the star shows it.
 Compare the largest <code>b2</code> within three cells of the edge with that inside the star. The series <code>magnetic</code> gives only the total energy and the largest field, which hide it while it is small.</li>
 <li><strong>What to do:</strong> keep the matter and its field well inside the box. A boundary farther from the star than light travels during the run is safe. If the boundary must be near, use <code>outer_boundary = "gradient"</code>.</li>
-<li><strong>Why <code>"gradient"</code> is not the default:</strong> for one star near the edge it is the right choice, but in a neutron-star binary with the edge at 128 solar masses the two edges gave different values inside, and all four criteria, set before the runs, were missed. Which of the two is right is not known.</li>
+<li><strong>Why <code>"gradient"</code> is not the default:</strong> for one star near the edge it is the right choice, but in a neutron-star binary with the edge at 128 solar masses the two edges gave different values inside, and all four criteria, set before the runs, were missed. Which of the two is right is not known (<a href="https://github.com/ncnielsen/roemer/tree/verify/gradient-edge-0.16/verification/frontier-bns/results/magnetised_star/gradient">the results</a>).</li>
 <li><strong>Open:</strong> a longer run than the binary of this repository (boundary at 1024 solar masses, to t = 9800), or one with more matter at the boundary, has not been examined.</li>
 </ul>
 <p>The measurements behind this are in <a href="https://github.com/ncnielsen/roemer/blob/main/verification/frontier-bns/results/magnetised_star/README.md">the record of the magnetised star</a>.</p>
@@ -139,7 +140,7 @@ operation as on the processor (no fused multiply-add), so the output is computat
 curl and the cell fields, the recovery with Brent’s method, the faces with the field, the electric fields at the
 edges, the gauge, the prolongation and restriction of A and Φ̃ between levels. Boxes that move are rebuilt on the
 processor between a download and an upload, as for the hydrodynamics. The card also holds the magnetic
-state, its Runge–Kutta states, the states before and after a step and the points’ metric; <code>roemer check</code> counts them
+state, its values at the start of a step, what a box keeps of its parent’s and the points’ metric; <code>roemer check</code> counts them
 (<a href="gpu.html#how-much-memory-a-run-needs">examples</a>).</p>
 <div class="table-wrapper">
 <div class="table-responsive"><table class="data">
@@ -232,7 +233,8 @@ reconstruction) is the mean of its two faces’ B̃ over √γ. At a face the no
 transverse components are reconstructed from the cells. The electric field at an edge along c (with a, b the next
 two axes) is IllinoisGRMHD’s eq. 33: the velocities reconstructed across the a-faces and then along them to the
 edge (four states), B̃^b from the b-faces reconstructed along a, B̃^a from the a-faces along b, and the speeds of the
-two neighbouring faces on each side.</p>
+two neighbouring faces on each side. The metric at an edge is the mean of its two points, also with <code>[fluid] coupling = "fourth_order"</code>,
+which changes the metric of the cells and the faces (<a href="fluids.html">Neutron stars and matter</a>).</p>
 <h2 id="primitive-recovery"><a class="header" href="#primitive-recovery">Primitive recovery</a></h2>
 <p>Palenzuela et al. 2015 (appendix A) reduce the inversion to one unknown, x = hW, with the order-unity variables
 q = τ/D, r = S²/D², s = B²/D, t = B·S/D^{3/2}: for each x the Lorentz factor, density and specific energy follow in

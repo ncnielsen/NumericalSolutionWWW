@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 10 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 10 of 35</div>
 		<h1>Using the library</h1>
 	</div>
 </section>
@@ -104,7 +105,7 @@ fn main() -&gt; roemer_core::Result&lt;()&gt; {
 </tbody>
 </table></div>
 </div>
-<p>The commands of the program <code>roemer</code> are in <a href="commands.html">a chapter of their own</a>.</p>
+<p><a id="commands"></a>The commands of the program <code>roemer</code> are in <a href="commands.html">a chapter of their own</a>.</p>
 <p>From Python, the same compiled code runs run files and reads their results: see <a href="python.html">Python</a>.</p>
 <h2 id="where-things-are"><a class="header" href="#where-things-are">Where things are</a></h2>
 <p>The core crate is grouped into a few modules. The short paths on this page (<code>z4c::Z4cParams</code>,
@@ -135,7 +136,7 @@ change between versions, and the changelog marks each such change as breaking. E
 LORENE and FUKA (reached through run files), generalized harmonic and scalar–Gauss–Bonnet evolution, cosmology, neutrinos, extraction to null infinity and the testbeds. It
 changes without notice, and only the cargo feature <code>internals</code> opens it:</p>
 <pre><code class="language-toml">[dependencies]
-roemer-core = { version = "0.17", features = ["internals"] }
+roemer-core = { version = "0.18", features = ["internals"] }
 </code></pre>
 <p>The GPU crate and the program <code>roemer</code> switch this feature on for themselves. Cargo builds the core once for a whole program, so a program that uses them can reach
 internal modules too: go by the documentation, not by what compiles.</p>
@@ -147,8 +148,8 @@ let grid = Z4cGrid::new(17, 0.5, Z4cBoundary::Sommerfeld);
 </code></pre>
 <h2 id="parameters-of-the-einstein-evolution"><a class="header" href="#parameters-of-the-einstein-evolution">Parameters of the Einstein evolution</a></h2>
 <p><code>z4c::Z4cParams</code> holds what the right-hand side needs besides the state: the <strong>formulation</strong> (<code>Formulation::Z4c</code>,
-the default, <code>Ccz4</code>, <code>Z4cc</code> or <code>Bssn</code>), the constraint <strong>damping</strong> (<code>Damping { kappa1, kappa2, divide_by_lapse }</code>, default 0.02,
-0 and false; BSSN has none), the <strong>gauge</strong> (<code>Gauge { lapse, shift }</code>), the shift weight of the dissipation,
+the default, <code>Ccz4</code>, <code>Z4cc</code> or <code>Bssn</code>), the constraint <strong>damping</strong> (<code>Damping { kappa1, kappa2, divide_by_lapse, kappa3 }</code>, default 0.02, 0,
+false and 1; BSSN has none), the <strong>gauge</strong> (<code>Gauge { lapse, shift }</code>), the shift weight of the dissipation,
 <code>dissipation_weight</code> (<code>DissipationWeight::One</code>, the default, or <code>SqrtChi</code>: its strength times √χ at each point),
 <code>impose_algebraic_constraints</code> (off by default: det γ̃ = 1 and tr Ã = 0 after every step), and <code>ricci_gamma</code> (Z4c only: <code>RicciGamma::Evolved</code>, the default, or <code>FromMetric</code>, the published form
 of one term of the Ricci tensor). The lapse is
@@ -163,13 +164,14 @@ let gauge_wave = Z4cParams::default().with_gauge(Gauge { lapse: Lapse::Harmonic,
 let slow_driver = Z4cParams::default().with_shift(Shift::gamma_driver(0.5));
 </code></pre>
 <p>In a run file these are <code>[gauge] lapse</code>, <code>shift</code>, <code>eta</code>, <code>[evolution] formulation</code>, <code>ricci_gamma</code> and <code>[evolution.damping] kappa1</code>,
-<code>kappa2</code>, <code>divide_by_lapse</code>.</p>
+<code>kappa2</code>, <code>divide_by_lapse</code>, <code>kappa3</code>.</p>
 <h2 id="fluids"><a class="header" href="#fluids">Fluids</a></h2>
 <p>Every fluid is set up from one <code>fluid_options::FluidOptions</code>: the <strong>equation of state</strong> (<code>eos::Eos</code>: the Γ-law
 <code>eos::GammaLaw</code>, a piecewise polytrope with a thermal part <code>eos::Hybrid</code>, or a table <code>eos::Tabulated</code>), the
 <strong>atmosphere’s density</strong> ρ_atm and its <strong>treatment</strong> (<code>fluid3d::Atmosphere</code>: the reset threshold, the failed
-recovery’s fallbacks and <code>FailedRecovery</code>, a radial profile, the pressure floor), and the <strong>scheme</strong> at the faces
-(<code>fluid_scheme::FluidScheme</code>: reconstruction, Riemann solver, positivity limiter). <code>FluidOptions::new(eos, rho_atm)</code>
+recovery’s fallbacks and <code>FailedRecovery</code>, a radial profile, the pressure floor), the <strong>scheme</strong> at the faces
+(<code>fluid_scheme::FluidScheme</code>: reconstruction, Riemann solver, positivity limiter), and on refined grids the <strong>prolongation</strong> and the
+<strong>coupling</strong> of the grid’s points and the cells (<code>fluid_options::Coupling</code>). <code>FluidOptions::new(eos, rho_atm)</code>
 leaves the rest at the library’s defaults (MC, HLLE, a failed recovery reset to the atmosphere, the minmod
 prolongation on refined grids; a run file’s defaults differ in the last two: <code>"keep_density"</code> and <code>"mc"</code>), and the
 <code>with_*</code> methods change one part. The same options set up the point
@@ -297,7 +299,7 @@ conversions go both ways with <code>String</code>, so code that uses <code>Resul
 return the same type, and the kind they name arrives with the caller of the run (<a href="extensions.html#errors-of-an-extension">Extending the software</a>). <code>roemer run</code> prints the
 message; the Python package maps each kind to an exception class.</p>
 <pre><code class="language-rust no_run">use roemer_core::Error;
-match roemer_core::run::runfile::parse("format = 4\ndefaults = \"0.17\"\nsystem = \"vacuum\"\n[grid]\npoints = \"many\"\n") {
+match roemer_core::run::runfile::parse("format = 4\ndefaults = \"0.18\"\nsystem = \"vacuum\"\n[grid]\npoints = \"many\"\n") {
     Err(Error::RunFile { message }) =&gt; eprintln!("fix the run file: {message}"),
     Err(e) =&gt; eprintln!("{e}"),
     Ok(_) =&gt; {}

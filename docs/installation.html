@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="index.html" aria-current="page">Docs</a>
 			<a href="../verification.html">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -54,7 +55,7 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 1 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 1 of 35</div>
 		<h1>Installation</h1>
 	</div>
 </section>
@@ -74,26 +75,27 @@ GPU, see below.</p>
 <h2 id="the-libraries"><a class="header" href="#the-libraries">The libraries</a></h2>
 <p>To use the software from your own program, add it to your <code>Cargo.toml</code>:</p>
 <pre><code class="language-toml">[dependencies]
-roemer-core = "0.17"    # in your code: roemer_core
-roemer-gpu = "0.17"     # optional: GPU backend (CUDA and HIP); in your code: roemer_gpu
+roemer-core = "0.18"    # in your code: roemer_core
+roemer-gpu = "0.18"     # optional: GPU backend (CUDA and HIP); in your code: roemer_gpu
 </code></pre>
 <p>The core crate is also available under the software’s name, <strong>Roemer</strong>: the crate <code>roemer</code> (the program’s
 crate) is a facade that re-exports <code>roemer-core</code> unchanged, with the same version. Without its default
 feature <code>cli</code> it is the bare library, without the program and the GPU crate:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { version = "0.17", default-features = false }
+roemer = { version = "0.18", default-features = false }
 </code></pre>
 <p>With the feature (the default), <code>roemer::cli::main_with</code> is the whole program, for building your own copy with
 extensions (see <a href="extensions.html">Extensions</a>). To write <code>roemer::…</code> in your code while depending on the core crate
 itself, let Cargo rename it:</p>
 <pre><code class="language-toml">[dependencies]
-roemer = { package = "roemer-core", version = "0.17" }
+roemer = { package = "roemer-core", version = "0.18" }
 </code></pre>
 <h2 id="gpu-requirements"><a class="header" href="#gpu-requirements">GPU requirements</a></h2>
 <p>You don’t need a graphics card, but if you want to use one, here’s what it takes:</p>
 <ul>
 <li><strong>NVIDIA:</strong> a GPU with double precision, the NVIDIA driver, and the <strong>NVRTC</strong> library (part
-of the CUDA toolkit, or the <code>cuda-nvrtc</code> package).</li>
+of the CUDA toolkit, or the <code>cuda-nvrtc</code> package). With NVRTC 12.9 a run starts several seconds sooner than with 12.4,
+but the library must not be newer than the CUDA version that <code>nvidia-smi</code> shows for your driver, or the driver refuses its programs (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/survey_0.17.1_20261229/README.md">measured on NVIDIA cards</a>).</li>
 <li><strong>AMD:</strong> Linux with ROCm (the HIP runtime and <strong>hipRTC</strong>) and a card on ROCm’s support list. ROCm is found in the
 loader’s path, in <code>$ROCM_PATH/lib</code> and under <code>/opt/rocm</code>. What to install, and a script for the tests:
 <a href="https://github.com/ncnielsen/roemer/tree/main/gpu/amd"><code>gpu/amd</code></a>.</li>
