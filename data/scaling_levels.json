@@ -1,5 +1,5 @@
 {
- "_about": "The five levels of scaling: their names, definitions and status, the one source of the Scalability page's levels and of the columns of its table (What scales how), and of the 'level' of every run in measurements.json (the build checks the names). strategies: the columns of the code repository's scaling_matrix.json that belong to the level; the first one gives the cell. second: a strategy named only in a small second line and in the note, when its status differs. note: what the notes put before the first strategy's note. not_shown: strategies told in words on the level's own page only.",
+ "_about": "The five levels of scaling: their names, definitions and status, the one source of the Scalability page's levels and of the columns of its table (What scales how), and of the 'level' of every run in measurements.json (the build checks the names). strategies: the columns of the code repository's scaling_matrix.json that belong to the level; the first one gives the cell. second: a strategy named only in a small second line and in the note, when its status differs. note: what the notes put before the first strategy's note. not_shown: strategies told in words on the level's own page only. short: the one measured number on the Scalability page; figure: the full text on the Performance overview; performance: the address of the level's page there.",
  "levels": [
   {
    "id": "cpu",
@@ -13,8 +13,10 @@
    "status": "Works today",
    "status_text": "",
    "figure": "Two black holes on four refinement levels of 65&sup3; points: 28.8&nbsp;s for one coarse time step on a laptop&rsquo;s processor with 8 threads (12 December 2026, the code of release 0.5).",
-   "link": "scalability/gpus.html#processor",
-   "link_text": "What runs only on the processor"
+   "link": "scalability/processor.html",
+   "link_text": "CPU compute",
+   "performance": "performance/processor.html",
+   "short": "28.8&nbsp;s for one coarse time step of two black holes on a laptop"
   },
   {
    "id": "gpu",
@@ -34,7 +36,9 @@
    "status_text": "On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.",
    "figure": "The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster than the laptop. The processor beside that card took 24.0&nbsp;s with 16 threads (12 December 2026, the code of release 0.5; processors and cards are both faster since).",
    "link": "scalability/gpus.html",
-   "link_text": "How it works, and the supported cards"
+   "link_text": "How it works, and the supported cards",
+   "performance": "performance/graphics-card.html",
+   "short": "about 50 times as fast as a laptop, on an RTX 4090"
   },
   {
    "id": "ram",
@@ -48,8 +52,10 @@
    "status": "Works today, for some computations",
    "status_text": "For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.",
    "figure": "A time step takes about {{quoted_ram_slowdown}} times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; {{quoted_ram_slowdown_when}}, not measured since).",
-   "link": "scalability/gpus.html#memory",
-   "link_text": "How the RAM expansion works"
+   "link": "scalability/ram-expansion.html",
+   "link_text": "How the RAM expansion works",
+   "performance": "performance/ram-expansion.html",
+   "short": "a time step takes about {{quoted_ram_slowdown}} times as long as in the card&rsquo;s own memory"
   },
   {
    "id": "cluster",
@@ -64,7 +70,9 @@
    "status_text": "With <code>roemer cluster</code>.",
    "figure": "No figure is recorded. The runs do not wait for each other.",
    "link": "scalability/cluster.html",
-   "link_text": "Distributed cluster"
+   "link_text": "Distributed cluster",
+   "performance": "performance/cluster.html",
+   "short": "nothing recorded yet; the runs do not wait for each other"
   },
   {
    "id": "domain",
@@ -84,7 +92,9 @@
    "status_text": "For black holes, neutron stars and cosmology on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.",
    "figure": "Four A100 cards run a pair of black holes {{quoted_four_cards}} times as fast as one ({{quoted_four_cards_when}}). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).",
    "link": "scalability/multi-gpu.html",
-   "link_text": "Domain decomposition"
+   "link_text": "Domain decomposition",
+   "performance": "performance/domain-decomposition.html",
+   "short": "four A100 cards run a pair of black holes {{quoted_four_cards}} times as fast as one"
   }
  ]
 }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>RAM expansion, measured — Performance — Numerical Solution</title>
+	<meta name="description" content="What it costs in time to run a grid larger than the graphics card&rsquo;s memory.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/performance/ram-expansion.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="RAM expansion, measured — Performance — Numerical Solution">
+	<meta property="og:description" content="What it costs in time to run a grid larger than the graphics card&rsquo;s memory.">
+	<meta property="og:url" content="https://numericalsolution.com/performance/ram-expansion.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html" aria-current="page">Performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Performance</div>
+		<h1>RAM expansion, measured</h1>
+		<p class="lead">A time step takes about <!-- gen:fact:quoted_ram_slowdown -->2.7<!-- /gen:fact:quoted_ram_slowdown --> times as long as it would if the grid fitted on the card.</p>
+	</div>
+</section>
+<!-- gen:subnav:performance -->
+<nav class="page-tabs" aria-label="Performance">
+	<div class="wrap">
+		<span class="label">Performance</span>
+		<a href="../performance.html"><span class="num">1</span>Overview</a>
+		<a href="../performance/processor.html"><span class="num">2</span>CPU compute</a>
+		<a href="../performance/graphics-card.html"><span class="num">3</span>Hardware acceleration</a>
+		<a href="../performance/ram-expansion.html" aria-current="page"><span class="num">4</span>RAM expansion</a>
+		<a href="../performance/cluster.html"><span class="num">5</span>Distributed cluster</a>
+		<a href="../performance/domain-decomposition.html"><span class="num">6</span>Domain decomposition</a>
+		<a href="../performance/measurements.html"><span class="num">7</span>All recorded runs</a>
+		<a href="../performance/black-holes-0.004.html"><span class="num">8</span>Black holes at 0.004&nbsp;M</a>
+	</div>
+</nav>
+<!-- /gen:subnav:performance -->
+<div class="wrap page-body">
+	<div class="content prose">
+<p>This was measured on an RTX 4090 connected by PCIe Gen&nbsp;3, with a uniform grid of 201&sup3; points (<!-- gen:fact:quoted_ram_slowdown_when -->December 2026, release 0.1<!-- /gen:fact:quoted_ram_slowdown_when -->). A faster connection between card and memory should make the difference smaller, but we have not measured one.</p>
+
+<h2 id="runs">Whole runs on record</h2>
+<!-- gen:performance_level:ram -->
+<p>No whole run on this level is on record yet.</p>
+<!-- /gen:performance_level:ram -->
+<p>Still to be measured: the same with a current release, and black holes on refined grids. The Scalability section explains <a href="../scalability/ram-expansion.html">how the grid passes through the card</a>.</p>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="../performance/graphics-card.html"><small>&larr; Previous</small>Hardware acceleration, measured</a>
+	<a class="next" href="../performance/cluster.html"><small>Next &rarr;</small>Distributed cluster, measured</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

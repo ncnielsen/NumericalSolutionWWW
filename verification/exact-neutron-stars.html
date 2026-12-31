@@ -32,7 +32,8 @@
 			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
 			<a href="../docs/index.html">Docs</a>
 			<a href="../verification.html" aria-current="page">Verification</a>
-			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
 			<a href="../research.html">Research</a>
 			<a href="../roadmap.html">Roadmap</a>
 			<a href="../about.html">About</a>
@@ -131,7 +132,7 @@
 
 <h2 id="fourth-order">More accurate gravity inside stars, an option</h2>
 <p>On refined grids the gas lies between the points on which gravity is computed. By default Roemer takes the mean of the nearest points. Since 0.18 the option <code>[fluid] coupling = "fourth_order"</code> puts a cubic through more of them. With it the central density of a magnetised star at rest falls by 0.62&nbsp;% in the time in which it falls by 5.4&nbsp;% without it, and the change of the magnetic energy is a quarter smaller.</p>
-<p>It has a price, so it is off unless a run asks for it. <a href="../scalability/measurements.html#memory-0.18">A step takes 1.38 times as long on an RTX 4090</a>, and gas close to the centre of a black hole is treated worse.</p>
+<p>It has a price, so it is off unless a run asks for it. <a href="../performance/measurements.html#memory-0.18">A step takes 1.38 times as long on an RTX 4090</a>, and gas close to the centre of a black hole is treated worse.</p>
 
 <h2 id="leakage">The simple neutrino scheme beside real transport</h2>
 <p>Leakage estimates the neutrino light of a hot star and does not follow the neutrinos. Beside transport on nine stars, its light in one kind of neutrino is typically wrong by a factor of 3 to 5. Another published formula is typically wrong by a factor of 2 to 3; it is better for electron neutrinos and worse for the heavy ones. Roemer keeps its formula. Where the light matters, use transport (M1). Every star is in <a href="https://github.com/ncnielsen/roemer/blob/3c8bbccb/verification/neutrino-leakage-formula/RESULTS.md">the record of this comparison</a>.</p>

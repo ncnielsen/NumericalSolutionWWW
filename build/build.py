@@ -44,19 +44,22 @@ RECORDS = os.environ.get("RELEASE_RECORDS") or os.path.join(CODE, "benchmarks", 
 MATRIX = os.environ.get("SCALING_MATRIX") or os.path.join(CODE, "context_ai_assisted_development", "08_documentation", "scaling_matrix.json")
 
 NAV = {"index.html": "Home", "animations.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
-       "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
+       "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability", "performance.html": "Performance",
        "research.html": "Research", "roadmap.html": "Roadmap", "about.html": "About"}
-LABELS = ["Home", "Software", "GPUs", "Docs", "Verification", "Scalability", "Research", "Roadmap", "About"]
+LABELS = ["Home", "Software", "GPUs", "Docs", "Verification", "Scalability", "Performance", "Research", "Roadmap", "About"]
 
-# the sub-navigation of the Verification and the Scalability and performance sections (like the Software tab's)
+# the sub-navigation of the Verification, Scalability and Performance sections (like the Software tab's)
 SUBNAV = {
     "verification": ("Verification", [      # the overview and the five ways of verifying (decision D169)
         ("verification.html", "Overview"), ("verification/exact-solutions.html", "Exact solutions"), ("verification/published-papers.html", "Published papers"),
         ("verification/other-codes.html", "Other codes"), ("verification/regression-tests.html", "Regression tests"), ("verification/release-tests.html", "Release tests")]),
-    "scalability": ("Scalability and performance", [
-        ("scalability.html", "Overview"), ("scalability/gpus.html", "Hardware acceleration"), ("scalability/cluster.html", "Distributed cluster"),
-        ("scalability/multi-gpu.html", "Domain decomposition"), ("scalability/measurements.html", "Measured performance"),
-        ("scalability/black-holes-0.004.html", "Black holes at 0.004&nbsp;M")]),
+    "scalability": ("Scalability", [        # the five levels of scaling: how a run can grow
+        ("scalability.html", "Overview"), ("scalability/processor.html", "CPU compute"), ("scalability/gpus.html", "Hardware acceleration"),
+        ("scalability/ram-expansion.html", "RAM expansion"), ("scalability/cluster.html", "Distributed cluster"), ("scalability/multi-gpu.html", "Domain decomposition")]),
+    "performance": ("Performance", [        # the same five levels, measured
+        ("performance.html", "Overview"), ("performance/processor.html", "CPU compute"), ("performance/graphics-card.html", "Hardware acceleration"),
+        ("performance/ram-expansion.html", "RAM expansion"), ("performance/cluster.html", "Distributed cluster"), ("performance/domain-decomposition.html", "Domain decomposition"),
+        ("performance/measurements.html", "All recorded runs"), ("performance/black-holes-0.004.html", "Black holes at 0.004&nbsp;M")]),
 }
 
 # research projects and reproductions have names, not numbers (D48): wherever an old text still says "Study N", the build names it
@@ -93,7 +96,7 @@ def section(p):
         return NAV[p]
     if p.replace(os.sep, "/") == "scalability/gpus.html":  # it has a menu item of its own
         return "GPUs"
-    for prefix, label in (("verification", "Verification"), ("scalability", "Scalability"), ("research", "Research")):
+    for prefix, label in (("verification", "Verification"), ("scalability", "Scalability"), ("performance", "Performance"), ("research", "Research")):
         if p.startswith(prefix):
             return label
     return None
@@ -455,7 +458,7 @@ def measured_areas(d):
     for a in load("verification.json")["areas"]:
         ps = [p for p in d["problems"] if area_slug(p["page"]) == area_slug(a["page"])]
         if ps:
-            out.append((a, ps, f"scalability/measurements/{area_slug(a['page'])}.html"))
+            out.append((a, ps, f"performance/measurements/{area_slug(a['page'])}.html"))
     placed = [p["id"] for _, ps, _ in out for p in ps]
     assert sorted(placed + ["release"]) == sorted(p["id"] for p in d["problems"]), "measurements.json: a problem without a page"
     return out
@@ -491,7 +494,7 @@ def measurements_area(i):
     a, ps, _ = measured_areas(d)[i]
     n = sum(r["problem"] in [p["id"] for p in ps] for r in runs)
     out = [f'<div class="prose">\n<p>{runs_of(n)}. The Verification page on {a["title"][0].lower() + a["title"][1:]} tells <a href="{a["page"]}">what was compared, and how it came out</a>. '
-           'Another page shows <a href="scalability/measurements.html">all problems at a glance</a>.</p>'
+           'Another page shows <a href="performance/measurements.html">all problems at a glance</a>.</p>'
            + ("\n<p><strong>On this page:</strong> " + " &middot; ".join(f'<a href="#run-{p["id"]}">{p["name"]}</a>' for p in ps) + "</p>" if len(ps) > 1 else "") + "\n</div>"]
     for p in ps:
         rs = [r for r in runs if r["problem"] == p["id"]]
@@ -507,7 +510,7 @@ def release_runs(version):
         return ""
     alone = "" if any("release_records" in r["source"] for r in rs) else "<p>The time of each run alone; the times beside the quantities above also count the test&rsquo;s own work around the run.</p>\n"
     return ('\n<h3 id="runs">The runs and their times</h3>\n' + alone + lines_table(RUN_HEADS, "".join(run_row(r) for r in rs), "runs") + "\n"
-            + RUN_NOTE.replace("{{root}}", "../../") + '\n<p><a href="../../scalability/measurements.html">The other runs on record</a> are on the page Measured performance.</p>')
+            + RUN_NOTE.replace("{{root}}", "../../") + '\n<p><a href="../../performance/measurements.html">The other runs on record</a> are on a page of their own.</p>')
 
 
 def measurements_pages():
@@ -515,14 +518,14 @@ def measurements_pages():
     areas, out = measured_areas(load("measurements.json")), {}
     for i, (a, ps, path) in enumerate(areas):
         link = lambda k, cls, word: f'<a class="{cls}" href="{areas[k][2].rsplit("/", 1)[-1]}"><small>{word}</small>{areas[k][0]["title"]}</a>'
-        prev = link(i - 1, "prev", "&larr; Previous") if i else '<a class="prev" href="../measurements.html"><small>&larr; Back</small>Measured performance</a>'
-        nxt = link(i + 1, "next", "Next &rarr;") if i + 1 < len(areas) else '<a class="next" href="../measurements.html"><small>Back &rarr;</small>Measured performance</a>'
+        prev = link(i - 1, "prev", "&larr; Previous") if i else '<a class="prev" href="../measurements.html"><small>&larr; Back</small>All recorded runs</a>'
+        nxt = link(i + 1, "next", "Next &rarr;") if i + 1 < len(areas) else '<a class="next" href="../measurements.html"><small>Back &rarr;</small>All recorded runs</a>'
         out[path.replace("/", os.sep)] = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>{a["title"]}: measured runs — Scalability and performance — Numerical Solution</title>
+	<title>{a["title"]}: measured runs — Performance — Numerical Solution</title>
 	<meta name="description" content="The recorded runs of Roemer for {a["title"][0].lower() + a["title"][1:]}: hardware, grid, wall time and cost of each, with the record it comes from.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head --><!-- /gen:head -->
@@ -532,18 +535,18 @@ def measurements_pages():
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Measured performance</div>
+		<div class="kicker">Performance</div>
 		<h1>{a["title"]}</h1>
 		<p class="lead">Every recorded run: on what hardware, how long it took and what it cost.</p>
 	</div>
 </section>
-<!-- gen:subnav:scalability --><!-- /gen:subnav:scalability -->
+<!-- gen:subnav:performance --><!-- /gen:subnav:performance -->
 <div class="wrap page-body">
 	<div class="content">
 <!-- gen:measurements_area:{i} --><!-- /gen:measurements_area:{i} -->
 	</div>
 </div>
-<nav class="pager wrap" aria-label="Measured performance by area">
+<nav class="pager wrap" aria-label="Recorded runs by area">
 	{prev}
 	{nxt}
 </nav>
@@ -575,7 +578,7 @@ def measurements_runs():
 
 
 def bh0004(part):
-    """The tables of scalability/black-holes-0.004.html, all from data/black_holes_0004.json: a new measurement is one edit there.
+    """The tables of performance/black-holes-0.004.html, all from data/black_holes_0004.json: a new measurement is one edit there.
     Worked out here: seconds per M, ns per point and stage (four stages a step), the whole run (each phase's seconds per M times its
     length, only if every phase that lasts was measured) and its price."""
     d = load("black_holes_0004.json")
@@ -686,7 +689,7 @@ def bh0004(part):
 
 
 def measurements_overview_problems():
-    """Overview: the main runs of three telling problems (data/measurements.json, "main": true); the whole list is on scalability/measurements.html."""
+    """Performance: the main runs of three telling problems (data/measurements.json, "main": true); the whole list is on performance/measurements.html."""
     d = load("measurements.json")
     runs = measurement_runs(d)
     places, body = run_places(d, runs), ""
@@ -695,11 +698,11 @@ def measurements_overview_problems():
         r = next(r for r in runs if r["problem"] == key and r.get("main"))
         body += f'<li><a href="{places[key]}">{p["name"]}</a>: <strong>{run_cells(r)[1]}</strong> on {"" if r["hardware"][0].isdigit() else "one "}{r["hardware"]}; {r["grid"]}.</li>\n'
     return ("<ul>\n" + body + "</ul>\n"
-            f'<p>The page Measured performance has <a href="scalability/measurements.html">all {len(d["problems"])} problems and their {len(runs)} runs</a>, with hardware, grid, wall time and cost.</p>')
+            f'<p>There is a page with <a href="performance/measurements.html">all {len(d["problems"])} problems and their {len(runs)} runs</a>, with hardware, grid, wall time and cost.</p>')
 
 
 def measurements_overview_gpus():
-    """Overview: the range of the tested cards' Z4c speeds (gpu/devices.json); the cards' one table is on scalability/gpus.html."""
+    """Performance: the range of the tested cards' Z4c speeds (gpu/devices.json); the cards' one table is on scalability/gpus.html."""
     cards = sorted(measured_cards(), key=lambda c: c["z4c_ns"])
     own = next(c for c in cards if c["x"]["tested"].get("current"))
     say = lambda c: f'{c["z4c_ns"]:.1f}&nbsp;ns on the {c["vendor"]} {c["devices"]}'
@@ -999,13 +1002,41 @@ def scaling_levels():
     return load("scaling_levels.json")["levels"]
 
 
+def performance_levels():
+    """The top of the Performance page: each level of scaling with its measured figure and the number of its recorded runs."""
+    runs, out = measurement_runs(load("measurements.json")), ""
+    for v in scaling_levels():
+        n = sum(r["level"] == v["name"] for r in runs)
+        out += (f'<li id="level-{v["id"]}"><h3>{v["name"]}</h3>\n<p>{v["figure"]}</p>\n<p class="small">{runs_of(n) if n else "No whole run"} on record.</p>\n'
+                f'<p class="more"><a href="{v["performance"]}">{v["name"]}, measured &rarr;</a></p></li>\n')
+    return '<ol class="levels">\n' + out + "</ol>"
+
+
+def performance_level(key):
+    """A level's page under Performance: one line per problem that has runs on this level, its longest one, and where they all are."""
+    v = next(v for v in scaling_levels() if v["id"] == key)
+    d = load("measurements.json")
+    runs = measurement_runs(d)
+    places, body, total = run_places(d, runs), "", 0
+    for p in d["problems"]:
+        rs = [r for r in runs if r["problem"] == p["id"] and r["level"] == v["name"]]
+        if rs:
+            r, total = max(rs, key=lambda r: r.get("wall_s") or 0), total + len(rs)
+            body += (f'<tr><td><a href="{places[p["id"]]}"><strong>{p["name"]}</strong></a></td><td>{DEVICE[r["device"]]}, {r["hardware"]}</td>'
+                     f'<td>{r["run"]}</td><td class="r">{run_cells(r)[1]}</td><td class="r">{runs_of(len(rs))}</td></tr>\n')
+    if not body:
+        return "<p>No whole run on this level is on record yet.</p>"
+    return (f"<p>{runs_of(total)} on this level. The table shows the longest one of each problem; a problem&rsquo;s name leads to all its runs.</p>\n"
+            + lines_table(("Problem", "Hardware", "Longest run", "Wall time", "Runs"), body, "problems"))
+
+
 def scaling_definitions():
     """The top of the Scalability page: each level with its definition, when to use it, its status and its measured figure."""
     out = ""
     for v in scaling_levels():
         status = f'<span class="pill {v["pill"]}">{v["status"]}</span>' + (" " + v["status_text"] if v["status_text"] else "")
         out += (f'<li id="level-{v["id"]}"><h3>{v["name"]}</h3>\n<p>{v["definition"]}</p>\n<dl>'
-                + "".join(f"<dt>{k}</dt><dd>{x}</dd>" for k, x in (("When", v["when"]), ("Status", status), ("Measured", v["figure"])))
+                + "".join(f"<dt>{k}</dt><dd>{x}</dd>" for k, x in (("When", v["when"]), ("Status", status), ("Measured", f'<a href="{v["performance"]}">{v["short"][0].upper() + v["short"][1:]}</a>.')))
                 + f'</dl>\n<p class="more"><a href="{v["link"]}">{v["link_text"]} &rarr;</a></p></li>\n')
     return '<ol class="levels">\n' + out + "</ol>"
 
@@ -1477,7 +1508,7 @@ def render(name, prefix, facts):
         return verification_overview(facts)
     if name.startswith("subnav:"):
         label, tabs = SUBNAV[name[7:]]
-        links = "".join(f'\t\t<a href="{h}"{" aria-current=\"page\"" if h == CURRENT["page"] else " aria-current=\"true\"" if (CURRENT["page"].startswith(h.removesuffix(".html") + "/") and h.startswith("scalability/")) or h == way_tab(CURRENT["page"]) else ""}><span class="num">{i}</span>{t}</a>\n'
+        links = "".join(f'\t\t<a href="{h}"{" aria-current=\"page\"" if h == CURRENT["page"] else " aria-current=\"true\"" if (CURRENT["page"].startswith(h.removesuffix(".html") + "/") and h.startswith("performance/")) or h == way_tab(CURRENT["page"]) else ""}><span class="num">{i}</span>{t}</a>\n'
                         for i, (h, t) in enumerate(tabs, 1))
         return (f'<nav class="page-tabs" aria-label="{label}">\n\t<div class="wrap">\n\t\t<span class="label">{label}</span>\n'
                 + links + "\t</div>\n</nav>")
@@ -1522,6 +1553,10 @@ def render(name, prefix, facts):
         return comparison()
     if name == "devices":
         return devices()
+    if name == "performance_levels":
+        return performance_levels()
+    if name.startswith("performance_level:"):
+        return performance_level(name.split(":")[1])
     if name == "scaling_definitions":
         return scaling_definitions()
     if name in ("scaling_table", "scaling_missing"):
@@ -1666,7 +1701,7 @@ def build(check=False):
         runs = measurement_runs(d)
         n = [on(p) for p in sorted({*measurements_pages(), *(f"verification/releases/{run_release(r)}.html" for r in runs if r["problem"] == "release")})]
         assert sum(n) == len(runs), f"{len(runs)} runs in the data, {sum(n)} on the pages: {n}"
-    if not any(on_main(r["version"], facts) for rows in ("verification", "scalability") for r in load("pending.json")[rows]):
+    if not any(on_main(r["version"], facts) for rows in ("verification", "scalability", "performance") for r in load("pending.json")[rows]):
         print("notice: every result of data/pending.json is released: look for 'not released yet' and 'still to come' in the pages")
     if wrong:
         print("\n".join(wrong) + "\nsentences that contradict the data: correct each and its data-check")
