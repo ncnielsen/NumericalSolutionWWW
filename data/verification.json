@@ -631,6 +631,38 @@
        }
       ]
      }
+    },
+    {
+     "since": "0.16",
+     "title": "The constraints near a fast-spinning hole in a long run",
+     "piece": "blackholes",
+     "kind": "code",
+     "expected": "Einstein Toolkit, the same data and spacings: between t = 225M and 375M the violation of the constraints near the hole does not grow (0.96 times at a spacing of 0.024M, 0.69 times at 0.016M)",
+     "verdict": "fail",
+     "mark": "the violation does not grow by more than 1.25 times on both grids where the Einstein Toolkit&rsquo;s does not",
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/1e9ebafa\"><code>1e9ebafa</code></a>, 27 Dec 2026, before the runs; for the finer grid <a href=\"https://github.com/ncnielsen/roemer/commit/64e8a301\"><code>64e8a301</code></a>, 29 Dec 2026",
+     "judged": "criteria set before the Einstein Toolkit&rsquo;s runs; Roemer&rsquo;s growth was known",
+     "outcome": "Grows 2.0 times at 0.024M and 3.0 times at 0.016M; on that grid mass and spin stay within 0.03&nbsp;% of the Toolkit&rsquo;s",
+     "criteria": {
+      "source": "https://github.com/ncnielsen/roemer/blob/860620cb/verification/side-by-side/fuka-hole/PLAN.md",
+      "list": [
+       {
+        "criterion": "At the start both programs have the same hole: violation of the constraints within 5&nbsp;%, irreducible mass within 0.05&nbsp;%, spin within 0.1&nbsp;%",
+        "ours": "0.000004&nbsp;%, 0.0002&nbsp;% and 0.0007&nbsp;% on the finer grid",
+        "verdict": "met"
+       },
+       {
+        "criterion": "Spacing 0.024M: growth at most 1.25 times (Einstein Toolkit: 0.96)",
+        "ours": "2.0 times",
+        "verdict": "missed"
+       },
+       {
+        "criterion": "Spacing 0.016M: growth at most 1.25 times (Einstein Toolkit: 0.69)",
+        "ours": "3.0 times",
+        "verdict": "missed"
+       }
+      ]
+     }
     }
    ],
    "page": "verification/papers-black-holes.html"

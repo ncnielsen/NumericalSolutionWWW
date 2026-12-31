@@ -57,7 +57,7 @@
 	<div class="wrap">
 		<div class="kicker">Performance</div>
 		<h1>RAM expansion, measured</h1>
-		<p class="lead">A time step takes about <!-- gen:fact:quoted_ram_slowdown -->2.7<!-- /gen:fact:quoted_ram_slowdown --> times as long as it would if the grid fitted on the card.</p>
+		<p class="lead">A time step takes 1.7 times as long as in the card&rsquo;s own memory on an RX 9070 XT, and <!-- gen:fact:quoted_ram_slowdown -->6.7<!-- /gen:fact:quoted_ram_slowdown --> times on an RTX 4090 with a slower connection to the main memory.</p>
 	</div>
 </section>
 <!-- gen:subnav:performance -->
@@ -77,13 +77,20 @@
 <!-- /gen:subnav:performance -->
 <div class="wrap page-body">
 	<div class="content prose">
-<p>This was measured on an RTX 4090 connected by PCIe Gen&nbsp;3, with a uniform grid of 201&sup3; points (<!-- gen:fact:quoted_ram_slowdown_when -->December 2026, release 0.1<!-- /gen:fact:quoted_ram_slowdown_when -->). A faster connection between card and memory should make the difference smaller, but we have not measured one.</p>
+<p>One time step of a uniform grid of 201&sup3; points, Einstein&rsquo;s equations with an electromagnetic field. About 36&nbsp;GB move between card and main memory in each step.</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Card</th><th>In its own memory</th><th>With RAM expansion</th><th>The connection carried</th><th>Measured</th></tr></thead>
+<tbody>
+<tr><td>Radeon RX 9070 XT</td><td>1.08&nbsp;s</td><td>1.75 to 1.88&nbsp;s</td><td>about 20&nbsp;GB/s</td><td><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/gpu_devices/rx9070xt_8be32330_20261225/summary_20261225_235833.md">25 December 2026</a></td></tr>
+<tr><td>GeForce RTX 4090, PCIe Gen&nbsp;3</td><td>0.52&nbsp;s</td><td>3.43 to 3.50&nbsp;s</td><td>about 10.5&nbsp;GB/s</td><td><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/scaling_levels_0.18_20270101.md"><!-- gen:fact:quoted_ram_slowdown_when -->1 January 2027, release 0.18<!-- /gen:fact:quoted_ram_slowdown_when --></a></td></tr>
+</tbody></table></div>
+<p><strong>The connection decides.</strong> The faster a card computes, the more it waits for the data. An RTX 4090 in a computer with PCIe Gen&nbsp;4 should do better, but we have not measured one.</p>
 
 <h2 id="runs">Whole runs on record</h2>
 <!-- gen:performance_level:ram -->
 <p>No whole run on this level is on record yet.</p>
 <!-- /gen:performance_level:ram -->
-<p>Still to be measured: the same with a current release, and black holes on refined grids. The Scalability section explains <a href="../scalability/ram-expansion.html">how the grid passes through the card</a>.</p>
+<p>Still to be measured: stars and black holes on refined grids. The Scalability section explains <a href="../scalability/ram-expansion.html">how the grid passes through the card</a>.</p>
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">

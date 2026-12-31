@@ -83,15 +83,15 @@
 <!-- gen:performance_levels -->
 <ol class="levels">
 <li id="level-cpu"><h3>CPU compute</h3>
-<p>Two black holes on four refinement levels of 65&sup3; points: 28.8&nbsp;s for one coarse time step on a laptop&rsquo;s processor with 8 threads (12 December 2026, the code of release 0.5).</p>
+<p>Two black holes on four refinement levels of 65&sup3; points: about 20.6&nbsp;s for one coarse time step on a laptop&rsquo;s processor with 8 threads (1 January 2027, release 0.18).</p>
 <p class="small">50&nbsp;runs on record.</p>
 <p class="more"><a href="performance/processor.html">CPU compute, measured &rarr;</a></p></li>
 <li id="level-gpu"><h3>Hardware acceleration</h3>
-<p>The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster than the laptop. The processor beside that card took 24.0&nbsp;s with 16 threads (12 December 2026, the code of release 0.5; processors and cards are both faster since).</p>
+<p>The same time step of two black holes: about 0.48&nbsp;s on an RTX 4090, about 40 times as fast as the laptop. The processor beside that card took 14.3&nbsp;s with 16 threads (1 January 2027, release 0.18).</p>
 <p class="small">118&nbsp;runs on record.</p>
 <p class="more"><a href="performance/graphics-card.html">Hardware acceleration, measured &rarr;</a></p></li>
 <li id="level-ram"><h3>Hardware acceleration with RAM expansion</h3>
-<p>A time step takes about 2.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; December 2026, release 0.1, not measured since).</p>
+<p>A time step takes about 6.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; 1 January 2027, release 0.18), and 1.7 times as long on an RX 9070 XT with a faster connection (25 December 2026).</p>
 <p class="small">No whole run on record.</p>
 <p class="more"><a href="performance/ram-expansion.html">Hardware acceleration with RAM expansion, measured &rarr;</a></p></li>
 <li id="level-cluster"><h3>Distributed cluster</h3>
@@ -123,14 +123,7 @@
 <h2 id="pending">Results that wait for a release</h2>
 <p>These were measured with a version that is not released yet, or belong to a run that is still going. The <a href="roadmap.html">roadmap</a> says how far each version is.</p>
 <!-- gen:pending:performance -->
-<div class="table-responsive">
-<table class="data">
-<thead><tr><th style="width:190px">What</th><th>Result</th><th style="width:120px">State</th><th style="width:110px">Waits for</th></tr></thead>
-<tbody>
-<tr><td><strong>One hole, two programs</strong></td><td>Roemer took 3&nbsp;hours 43&nbsp;minutes on one RTX 4090 for a fast-spinning black hole to t = 399M. The Einstein Toolkit has the same hole under way with the same spacing, on 12 cores of a Ryzen 9 7950X3D, and we expected about 43&nbsp;hours from its first part. It computes half of the grid, using the mirror symmetry, and Roemer all of it. <strong>This does not say which program is faster:</strong> the hardware, the equations and what is written to disk all differ. The time is given again when the run has ended.</td><td><span class="pill wip">In progress</span></td><td>The Toolkit&rsquo;s run, about 1 January</td></tr>
-</tbody>
-</table>
-</div>
+<p>None at the moment: every result here was found with a released version.</p>
 <!-- /gen:pending:performance -->
 
 <h2 id="planned">Still to be measured</h2>
@@ -138,7 +131,7 @@
 <li>One run on several cards with release 0.17 or newer. The times on record are of 0.15.</li>
 <li>Large runs of neutron stars and cosmology on two computers. <a href="performance/domain-decomposition.html#measured-0.18">Five small ones were timed</a> with 0.18.</li>
 <li>Why the kernel of Einstein&rsquo;s equations became 11&nbsp;% slower on an H100 with 0.17, while it became faster on an RTX 4090.</li>
-<li>A better prediction of the time that matter costs. One test of 0.17.0 missed its limit here, by 0.2 percentage points: <code>cost_of_matter</code> predicts from two boxes how long a step of a star with M1 neutrinos takes on an RTX 4090. The prediction may be off by 15&nbsp;% and is <a href="verification/releases/0.17.0.html">off by 15.2&nbsp;%</a>. No run uses this number and no result depends on it.</li>
+<li>A better prediction of the time that matter costs. One test has missed its limit in every release since 0.17.0, by 0.2 percentage points in 0.18.0: <code>cost_of_matter</code> predicts from two boxes how long a step of a star with M1 neutrinos takes on an RTX 4090. The prediction may be off by 15&nbsp;% and is <a href="verification/releases/0.18.0.html">off by 15.2&nbsp;%</a>. No run uses this number and no result depends on it.</li>
 </ul>
 		</div>
 	</div>

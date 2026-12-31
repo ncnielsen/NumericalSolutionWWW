@@ -2657,6 +2657,56 @@
    ]
   ]
  },
+ "blackholes-20": {
+  "equations": [
+   [
+    "H = R + K² − K_ij K^ij = 0",
+    "The Hamiltonian constraint, one of the four of Einstein’s equations that must hold at every moment. A computer keeps it only approximately, and H is what is left over."
+   ]
+  ],
+  "setup": [
+   [
+    "Hole",
+    "mass 1, spin 0.84, at rest",
+    "FUKA 3.0.0’s data, the same in both programs."
+   ],
+   [
+    "Equations",
+    "Z4c in Roemer, BSSN in the Einstein Toolkit",
+    "Each program’s usual form of the equations."
+   ],
+   [
+    "Grid",
+    "finest spacings 0.024 and 0.016",
+    "The same boxes in both. The Toolkit’s fine run computes half of the grid and mirrors it; a test showed that this changes nothing."
+   ],
+   [
+    "End",
+    "399M",
+    "The violation is read between 1.5M and 2.4M from the centre, just outside the horizon."
+   ]
+  ],
+  "how": "The violation of the constraints is computed from both programs’ fields with the same differences. Its mean between 350M and 400M is divided by that between 200M and 250M.",
+  "story": [
+   "The growth was seen in Roemer first, in a run of December 2026, on both grids. It did not show whether the program, its equations or the hole’s starting data were at fault.",
+   "So the Einstein Toolkit, another group’s code, ran the same hole on both grids, with the rules written down first. In it the violation does not grow: it falls by 4 % on the coarser grid and by 31 % on the finer one. So the growth belongs to Roemer’s side.",
+   "The two programs part first outside, not at the hole: between 6M and 24M from the centre Roemer’s violation is more than twice the Toolkit’s from about 140M on. Near the hole that happens only after 276M on the finer grid, and most strongly near the axis of the spin."
+  ],
+  "more": [
+   "The mass and the spin of the hole hardly suffer: at 399M the two programs differ by 0.03 % and 0.01 % on the finer grid, and by 0.3 % on the coarser one. Until 250M Roemer’s violation is the smaller one. The cause is not known; it is among <a href=\"open-problems.html#late-constraints\">the open problems</a>."
+  ],
+  "limits": "One hole at rest, with one spin. The two programs solve different forms of the equations, so this does not say yet whether the form or the program is the cause.",
+  "sources": [
+   [
+    "The plan with its rules, the results and the judgement",
+    "https://github.com/ncnielsen/roemer/blob/860620cb/verification/side-by-side/fuka-hole/PLAN.md"
+   ],
+   [
+    "The tables of both programs",
+    "https://github.com/ncnielsen/roemer/tree/860620cb/verification/side-by-side/fuka-hole/results"
+   ]
+  ]
+ },
  "stars-31": {
   "equations": [],
   "setup": [

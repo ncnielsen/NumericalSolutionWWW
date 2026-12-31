@@ -12,11 +12,11 @@
    "pill": "done",
    "status": "Works today",
    "status_text": "",
-   "figure": "Two black holes on four refinement levels of 65&sup3; points: 28.8&nbsp;s for one coarse time step on a laptop&rsquo;s processor with 8 threads (12 December 2026, the code of release 0.5).",
+   "figure": "Two black holes on four refinement levels of 65&sup3; points: about 20.6&nbsp;s for one coarse time step on a laptop&rsquo;s processor with 8 threads (1 January 2027, release 0.18).",
    "link": "scalability/processor.html",
    "link_text": "CPU compute",
    "performance": "performance/processor.html",
-   "short": "28.8&nbsp;s for one coarse time step of two black holes on a laptop"
+   "short": "20.6&nbsp;s for one coarse time step of two black holes on a laptop"
   },
   {
    "id": "gpu",
@@ -34,11 +34,11 @@
    "pill": "done",
    "status": "Works today",
    "status_text": "On NVIDIA cards, tested with the current version. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.",
-   "figure": "The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster than the laptop. The processor beside that card took 24.0&nbsp;s with 16 threads (12 December 2026, the code of release 0.5; processors and cards are both faster since).",
+   "figure": "The same time step of two black holes: about 0.48&nbsp;s on an RTX 4090, about 40 times as fast as the laptop. The processor beside that card took 14.3&nbsp;s with 16 threads (1 January 2027, release 0.18).",
    "link": "scalability/gpus.html",
    "link_text": "How it works, and the supported cards",
    "performance": "performance/graphics-card.html",
-   "short": "about 50 times as fast as a laptop, on an RTX 4090"
+   "short": "about 40 times as fast as a laptop, on an RTX 4090"
   },
   {
    "id": "ram",
@@ -51,11 +51,11 @@
    "pill": "done",
    "status": "Works today, for some computations",
    "status_text": "For stars, and for one uniform grid. Whether it pays for black holes on refined grids is measured first.",
-   "figure": "A time step takes about {{quoted_ram_slowdown}} times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; {{quoted_ram_slowdown_when}}, not measured since).",
+   "figure": "A time step takes about {{quoted_ram_slowdown}} times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; {{quoted_ram_slowdown_when}}), and 1.7 times as long on an RX 9070 XT with a faster connection (25 December 2026).",
    "link": "scalability/ram-expansion.html",
    "link_text": "How the RAM expansion works",
    "performance": "performance/ram-expansion.html",
-   "short": "a time step takes about {{quoted_ram_slowdown}} times as long as in the card&rsquo;s own memory"
+   "short": "a time step takes 1.7 times as long as in the card&rsquo;s own memory on an RX 9070 XT, {{quoted_ram_slowdown}} times on an RTX 4090 with a slower connection"
   },
   {
    "id": "cluster",
