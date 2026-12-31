@@ -443,7 +443,7 @@
 <p>Small grids gain least. <strong>The program&rsquo;s own estimate of the time is not good yet</strong> on these cards: for cosmology it is about half of what a step takes. There are more measurements in <a href="black-holes-0.004.html">black holes at 0.004&nbsp;M</a>.</p>
 <p><strong>Not run on real cards:</strong> light on several cards. On two computers, light too, and boxes with stars that move and merge. In tests with emulated cards no value differs. Boson and Proca stars do not run on two computers yet.</p>
 <h3 id="measured-0.18">Neutron stars and cosmology on two computers, with 0.18</h3>
-<p>These five runs were made on 30 December 2026 with the program of 0.18.0, which is <a href="../roadmap.html#v0.18">not released yet</a>. An RTX 4090 and an RX 9070 XT, in two computers joined by a network cable, computed each run together; then the RTX 4090 computed it alone. <strong>Every field has the same values, to the last bit.</strong> The cable carried about 0.27&nbsp;GB/s.</p>
+<p>These five runs were made on 30 December 2026 with the program of 0.18.0. An RTX 4090 and an RX 9070 XT, in two computers joined by a network cable, computed each run together; then the RTX 4090 computed it alone. <strong>Every field has the same values, to the last bit.</strong> The cable carried about 0.27&nbsp;GB/s.</p>
 <div class="table-responsive"><table class="data">
 <thead><tr><th>Run</th><th>RTX 4090 alone</th><th>Two computers</th><th>Times as fast</th></tr></thead>
 <tbody>
@@ -456,7 +456,7 @@
 <p>These are whole runs, with their start and their output, made once each while other work ran on the RTX 4090&rsquo;s computer, so the times are rough. All five are small. Stars exchange more at the borders of their blocks than black holes do, and at this size the cable costs more time than the second card saves. Larger runs have not been timed with 0.18.</p>
 
 <h2 id="status">Status</h2>
-<p>Works today for black holes on two computers (neutron stars and cosmology with <a href="../roadmap.html#v0.18">release 0.18</a>) and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. The guide explains <a href="../docs/gpu.html#several-cards-and-two-computers">how to use it</a>.</p>
+<p>Works today for black holes, neutron stars and cosmology on two computers and for most computations on several cards in one: see <a href="#physics">which physics it covers</a>. The guide explains <a href="../docs/gpu.html#several-cards-and-two-computers">how to use it</a>.</p>
 <p><strong>Where the GPUs can be.</strong> In different computers joined by a network cable, or in the same one. Tested on real cards: two computers, one with an NVIDIA and one with an AMD card, and four NVIDIA A100 cards in one computer. The connection is not encrypted: use a direct cable or a network you trust.</p>
 <p><strong>A limit to know.</strong> The GPUs exchange borders at every step, so the time saved depends on how fast the network is and how large the grid is. A slow network can make a small run slower than on one card, though it still allows grids larger than one card holds. The internet is too slow.</p>
 <p>What is <a href="../scalability.html#missing">still missing</a>, and in which order it is planned, stands on the overview.</p>

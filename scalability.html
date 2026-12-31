@@ -56,7 +56,7 @@
 	<div class="wrap">
 		<div class="kicker">Scalability and performance</div>
 		<h1>From one processor to many graphics cards</h1>
-		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on a processor or on one graphics card, also when it is larger than the card&rsquo;s memory; many independent runs spread over the machines at hand; and one large run can use the cards of two computers: black holes today, neutron stars and cosmology with <a href="roadmap.html#v0.18">release 0.18, which is still to come</a>. Every level keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
+		<p class="lead">Roemer is built for hardware anyone can buy. A whole simulation runs on a processor or on one graphics card, also when it is larger than the card&rsquo;s memory; many independent runs spread over the machines at hand; and one large run can use the cards of two computers: black holes, neutron stars and cosmology. Every level keeps the results computationally equivalent to the processor&rsquo;s: identical to the last bit.</p>
 	</div>
 </section>
 <!-- gen:subnav:scalability -->
@@ -98,7 +98,7 @@
 <p class="more"><a href="scalability/cluster.html">Distributed cluster &rarr;</a></p></li>
 <li id="level-domain"><h3>Domain decomposition</h3>
 <p>One run cut into blocks over many GPUs, which exchange the borders of their blocks every step.</p>
-<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For black holes on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT; for neutron stars and cosmology on two computers with <a href="roadmap.html#v0.18">0.18, not released yet</a>. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.</dd><dt>Measured</dt><dd>Four A100 cards run a pair of black holes 3.99 times as fast as one (25 December 2026, version 0.15.0). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).</dd></dl>
+<dl><dt>When</dt><dd>One run too large or too slow for a single card.</dd><dt>Status</dt><dd><span class="pill done">Works today, for some computations</span> For black holes, neutron stars and cosmology on two computers, tested with an RTX 4090 and a Radeon RX 9070 XT. For most computations on several cards in one computer, tested with four NVIDIA A100 cards.</dd><dt>Measured</dt><dd>Four A100 cards run a pair of black holes 3.99 times as fast as one (25 December 2026, version 0.15.0). The two computers run a small pair 1.6 times as fast as the RTX 4090 alone (24 December 2026, a rough time).</dd></dl>
 <p class="more"><a href="scalability/multi-gpu.html">Domain decomposition &rarr;</a></p></li>
 </ol>
 <!-- /gen:scaling_definitions -->
@@ -122,7 +122,7 @@
 <!-- /gen:pending:scalability -->
 
 <h2 id="what">What scales how</h2>
-<p>Which computation runs at which of the five levels today, and what is planned. Neutron stars and cosmology run on several cards of one computer today, and on two computers with <a href="roadmap.html#v0.18">release 0.18</a>.</p>
+<p>Which computation runs at which of the five levels today, and what is planned. Neutron stars and cosmology run on several cards of one computer and, since 0.18, on two computers.</p>
 <!-- gen:scaling_table -->
 <ul class="scale-legend">
 <li><span class="pill done"><span aria-hidden="true">&#10004;</span> Works today</span> A test shows it.</li>

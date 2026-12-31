@@ -124,6 +124,10 @@
 <p class="small">That binary is the same run in the test of every release from 0.13.0 on. It took 5,287&nbsp;s with 0.13.0, 5,661 with 0.14.0, 5,552 with 0.15.0, 6,770 with 0.16.0, 4,990 with 0.16.1 and 3,787 with 0.17.0. The records do not say what else the computer was doing, so a single value says little. The step on the Xeon was measured on 28 December 2026, with nothing else running.</p>
 </div>
 
+<h2 id="memory-0.18">Less memory for stars since 0.18, and the price of an option</h2>
+<p>Runs of stars on refined grids take 28 to 29&nbsp;% less of an RTX 4090&rsquo;s memory than before, and no value changes. Our largest planned run of a star should need 12.4&nbsp;GB in place of 18.7 (calculated). A step takes between 0.63 and 1.03 times as long as before; one of seven cases missed its limit narrowly, with 3.1&nbsp;% more time where 3&nbsp;% was allowed.</p>
+<p>With <a href="../verification/neutron-stars.html#fourth-order">the more accurate gravity inside stars</a>, <code>coupling = "fourth_order"</code>, a step takes 1.38 times as long. We had allowed 1.25, so this criterion is missed, and the option is off unless a run asks for it.</p>
+
 <h2 id="prediction">How well a run&rsquo;s time is predicted</h2>
 <div class="prose">
 <p>The program predicts how long a step takes before the run starts. The predictions below are for black holes and empty space, all from December 2026 (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">the record</a>).</p>
@@ -146,7 +150,7 @@
 <div class="prose">
 <ul>
 <li>One run on several cards with release 0.17 or newer. The times on record are of 0.15.</li>
-<li>Large runs of neutron stars and cosmology on two computers. <a href="multi-gpu.html#measured-0.18">Five small ones were timed</a> with 0.18, which is <a href="../roadmap.html#v0.18">not released yet</a>.</li>
+<li>Large runs of neutron stars and cosmology on two computers. <a href="multi-gpu.html#measured-0.18">Five small ones were timed</a> with 0.18.</li>
 <li>Why the kernel of Einstein&rsquo;s equations became 11&nbsp;% slower on an H100 with 0.17, while it became faster on an RTX 4090.</li>
 <li>A better prediction of the time that matter costs. One test of 0.17.0 missed its limit here, by 0.2 percentage points: <code>cost_of_matter</code> predicts from two boxes how long a step of a star with M1 neutrinos takes on an RTX 4090. The prediction may be off by 15&nbsp;% and is <a href="../verification/releases/0.17.0.html">off by 15.2&nbsp;%</a>. No run uses this number and no result depends on it.</li>
 </ul>
