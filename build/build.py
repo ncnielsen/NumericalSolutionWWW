@@ -21,7 +21,7 @@ Single sources:
                        RELEASE_RECORDS=/path/to/release_records. Without the folder both stay as they are.
   ../tensor/gpu/devices.json   supported and tested GPUs (Software pages; every card's Z4c ns per point)
   ../tensor/context_ai_assisted_development/08_documentation/scaling_matrix.json   which evolver runs at which level of scaling
-                       (Scalability overview) and the work items by version (Roadmap). Another file: SCALING_MATRIX=/path/to/file.
+                       and the work that is still missing, by version (both Scalability overview). Another file: SCALING_MATRIX=/path/to/file.
                        Without the file both stay as they are.
   data/scaling_levels.json the five levels of scaling: definitions, status and the columns of scaling_matrix.json each one holds
   data/measurements.json   the Measurements pages: per-card numbers beyond devices.json, and one entry per run of the
@@ -999,7 +999,7 @@ def scaling_table(m):
         c, icon, word = SCALE[st]
         return f'<span class="pill {c}"><span aria-hidden="true">{icon}</span> {word}</span>'
     when = lambda c: "version open" if c["version"] == "open" else c["version"]
-    ref = lambda c: f'<a href="roadmap.html#{scale_id(c["item"])}">{when(c).replace(" ", "&nbsp;")}</a>'
+    ref = lambda c: f'<a href="scalability.html#{scale_id(c["item"])}">{when(c).replace(" ", "&nbsp;")}</a>'
     tests = lambda c: ("tests, " if c["version"] == "open" else "tests ") + ("" if c["version"] == "open" or c["version"].startswith("after") else "in ") + ref(c)
     cap = lambda t: t[0].upper() + t[1:]
     def second_leads(r, v):
@@ -1045,7 +1045,7 @@ def scaling_table(m):
                   f'<ul>\n{notes}</ul>\n</details>\n')
     head = "".join(f'<th scope="col"><a href="scalability.html#level-{v["id"]}">{v["name"]}</a></th>' for v in levels)
     legend = ('<ul class="scale-legend">\n'
-              f'<li>{badge("works today")} A test shows it.</li>\n<li>{badge("planned")} Work with a version on the roadmap.</li>\n'
+              f'<li>{badge("works today")} A test shows it.</li>\n<li>{badge("planned")} Work that is still missing; the link leads to it.</li>\n'
               f'<li>{badge("research")} A measurement decides first whether it pays.</li>\n<li>{badge("not useful")} It would gain nothing; the note says why.</li>\n</ul>\n')
     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
@@ -1053,13 +1053,15 @@ def scaling_table(m):
             'Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.</p>')
 
 
-def scaling_roadmap(m):
-    """Roadmap: the scaling work items by version, each with its anchor."""
+def scaling_missing(m):
+    """Scalability: the work that is still missing, by version, each item with its anchor. Work of a released version is left out."""
     esc = lambda t: htmlmod.escape(t, quote=False)
     out, seen = "", []
     for i in m["roadmap"]:
-        if i["version"] not in seen:
+        if i["version"] not in seen and (not i["version"][0].isdigit() or on_main(i["version"], load("facts.json"))):
             seen.append(i["version"])
+    order = lambda v: (0, [int(x) for x in v.split(".")]) if v[0].isdigit() else (1, []) if v.startswith("after") else (2, [])
+    seen.sort(key=order)
     for v in seen:
         out += f'<h3>{"Version open" if v == "open" else v[0].upper() + v[1:]}</h3>\n<ul>\n' + "".join(
             f'<li id="{scale_id(i["item"])}"><strong>{esc(i["title"])}.</strong> {esc(i["roadmap"])}</li>\n' for i in m["roadmap"] if i["version"] == v) + "</ul>\n"
@@ -1491,9 +1493,9 @@ def render(name, prefix, facts):
         return devices()
     if name == "scaling_definitions":
         return scaling_definitions()
-    if name in ("scaling_table", "scaling_roadmap"):
+    if name in ("scaling_table", "scaling_missing"):
         m = scaling_matrix()
-        return None if m is None else (scaling_table if name == "scaling_table" else scaling_roadmap)(m)
+        return None if m is None else (scaling_table if name == "scaling_table" else scaling_missing)(m)
     if name.startswith("measurements_area:"):
         return measurements_area(int(name.split(":")[1]))
     if name == "measurements_runs":
@@ -1573,7 +1575,7 @@ def build(check=False):
     hours = lambda name: sum(p["lasts_M"] * t for p, t in zip(bh["layouts"][name]["phases"], timed[name, "RTX 4090 + RX 9070 XT"]["step_s"]) if p["lasts_M"]) / bh["layouts"][name]["coarse_step_M"] / 3600
     facts |= {"quoted_own_small_hours": f'{hours("A"):.1f}', "quoted_own_large_hours": f'{hours("B"):.2f}'}
     if not os.path.exists(MATRIX):
-        print(f"notice: no {MATRIX}: the scaling table and its roadmap items stay as committed")
+        print(f"notice: no {MATRIX}: the scaling table and its list of missing work stay as committed")
     header, footer = partial("header.html"), partial("footer.html")
     stale, wrong = [], []
     written = {**release_pages(), **measurements_pages()}  # pages generated whole: their text replaces the file's before the shared parts are filled in
