@@ -72,6 +72,11 @@
 <h2 id="released">Before you use it</h2>
 <p>What can give wrong numbers in the released version, and what to do about it.</p>
 <ul>
+<li id="rtx-50"><strong>Do not compute neutron stars on an NVIDIA RTX 50 card with Roemer 0.17.1 or earlier. Until 0.18.0 is out, compute stars on another card or on the processor.</strong>
+<ul>
+<li><strong>Found on 30 December 2026:</strong> NVIDIA&rsquo;s run-time compiler translates part of our code for matter wrongly for this newest generation of cards (Blackwell). On an RTX 5080, stars with a magnetic field, with neutrinos or with the more accurate flux method HLLC got wrong values. Black holes and gravitational waves without matter were not affected in our tests, and neither was any older card.</li>
+<li><strong>Repaired</strong> in <a href="../roadmap.html#v0.18">release 0.18, which is still to come</a>. Roemer 0.18.0 will give these cards the program of an RTX 40 card, which their driver translates; with it 368 of 373 card tests pass on the RTX 5080. The other five are regression tests whose stored values were made with another version of the system&rsquo;s mathematics library.</li>
+</ul></li>
 <li id="ccz4-spin"><strong>With <code>formulation = "ccz4"</code> and its default constants a spinning black hole loses mass, and can disappear. Use the default formulation, <code>"z4c"</code>.</strong> A setting that cures it, <code>kappa3 = 0.5</code> in <code>[evolution.damping]</code>, comes with <a href="../roadmap.html#v0.18">release 0.18, which is still to come</a>.
 <ul>
 <li><strong>Seen</strong> in December 2026 with a hole of spin 0.84 at rest, finest spacing 0.024 of its mass and <code>kappa1 = 0.02</code>. With <code>kappa3 = 1</code>, the default, its irreducible mass had fallen by 3.4&nbsp;% at t = 101, and at t = 258 only a third of it was left.</li>
