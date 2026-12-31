@@ -2,67 +2,67 @@
  {
   "date": "2021-02",
   "when": "February 2021 &mdash; Numerical Solution.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "This website goes online, the home of the programme."
  },
  {
   "date": "2025-06",
   "when": "June&ndash;July 2025 &mdash; automatic differentiation.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "Our own automatic adjoint differentiation (AAD) library is built: numbers that record their operations, so derivatives come out exactly."
  },
  {
   "date": "2025-12",
   "when": "December 2025 &mdash; the programme takes shape.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "The website is reorganised around the projects: differentiation on tensors, solvers for partial differential equations, tensor calculus and a compute platform on ordinary hardware."
  },
  {
   "date": "2026-03",
   "when": "March 2026 &mdash; first prototype.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "The first prototype is built on our own automatic adjoint differentiation library: stress&ndash;energy tensor, field-equation residual, Newton&ndash;Raphson solver, and an ADM grid stepper. Retired in favour of a clean rewrite."
  },
  {
   "date": "2026-04",
   "when": "April 2026 &mdash; restart.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true, "history": "Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping. That first generation is archived; Roemer no longer uses Enzyme.",
   "text": "Enzyme replaced the custom differentiation library. <code>tensor-core</code> was built in seven phases, from the tensor type up to curvature, and the solver gained the ADM equations and grid time stepping."
  },
  {
   "date": "2026-06",
   "when": "June 2026 &mdash; ADM grid.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "Grid steps became about 22&times; faster; 1+log lapse, 4th-order stencils, analytic Christoffel derivatives and dissipation were added; a review of evolution formulations was written."
  },
  {
   "date": "2026-12-01",
   "when": "December 2026 &mdash; new plan.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "The first plan was evaluated and replaced by a new one. A fast allocation-free evaluation (identical to the reference, about 2&times; faster), the matter interface, absorbing boundaries and interpolation onto spheres were added, completing milestone M1, followed by the linear Maxwell and gravity code (M2) and the radiation measurements (M3). Work then began on the Z4c equations for the nonlinear phase. The Z4c code then passed its last standard test, the Teukolsky wave, completing M5, the full code learned to measure gravitational radiation (&Psi;<sub>4</sub>), and the cross-check X1 showed that at weak fields it reproduces the linear code."
  },
  {
   "date": "2026-12-07a",
   "when": "7 December 2026 &mdash; a second machine.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "A desktop PC with a 16-core processor and an RTX 4090 graphics card now takes runs as well. On its processor alone it is about 12 times faster than the development laptop, with computationally equivalent results (identical to the last bit). The graphics card is the target of the next big step, porting the code to the GPU."
  },
  {
   "date": "2026-12-07b",
   "when": "7 December 2026 &mdash; GPU port started.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "The first module runs on the RTX 4090. On a simple wave equation using the same numerical building blocks as the full code, the graphics card gives results computationally equivalent to the processor&rsquo;s (identical to the last bit), and takes 21 milliseconds per time step on a grid of 17 million points. The second module moves Einstein's equations themselves to the graphics card: the GPU is computationally equivalent to the processor (identical to the last bit) at every grid point, and computes them about ten times faster than the 32-thread processor on the same machine, before any tuning. The third module adds the light (the electromagnetic field and its pull on spacetime) and the outer boundary, again computationally equivalent. The fourth module completes the port of the evolution: on the real simulation grid (38 million numbers) the graphics card gives a result computationally equivalent to the processor&rsquo;s, and takes 0.1 seconds per time step instead of 3.7. The measurements (gravitational waves, mass) still run on the processor and now take most of the time; moving them to the graphics card is the next step. Done in the fifth module: the gravitational-wave measurement now also runs on the graphics card (again computationally equivalent), and a short test simulation that took 107 seconds takes 41. At full production size, a simulation that took 42 minutes on the 32-thread processor (and about five hours on the laptop) now takes six and a half minutes on the graphics card, with the same gravitational-wave results to every digit."
  },
  {
   "date": "2026-12-10",
   "when": "10 December 2026 &mdash; beyond the graphics card's memory.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "Some runs need much larger simulation boxes than fit in the card's 24 GB. The simulation can now keep its state in the computer's 128 GB of main memory and stream it through the graphics card in slices, with uploads, computation and downloads overlapping. The results are computationally equivalent to those computed entirely on the card, including after pausing and resuming. It runs at a bit under three times the in-core time, which makes runs four times larger than before possible."
  },
  {
   "date": "2026-12-11a",
   "when": "11 December 2026 &mdash; the code as installable software: release 0.1.0.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "text": "The simulation code (today Roemer) is now published on crates.io, the Rust package registry, as Rust crates, among them numerical-relativity (the core), numerical-relativity-gpu and the program nr-run, installed with <code>cargo install nr-run</code> (all replaced since by the crate <code>roemer</code>). Others can now plug in their own matter, for example a scalar field, through a small interface; it runs on the processor and, with a few CUDA functions, on the graphics card, and a built-in check confirms that both give the same numbers. A scalar field written this way reproduces the exact solution for a spherical wave. New along the way: a monitor of Einstein's constraint equations, run files in the standard TOML format, a choice of coordinate gauge, and a record with every result of exactly which code and settings produced it."
  },
  {
@@ -123,7 +123,7 @@
  {
   "date": "2026-12-13b",
   "when": "13 December 2026 &mdash; reproductions.",
-  "kind": "programme",
+  "kind": "programme", "milestone": true,
   "headline": "13 December 2026, the unstable-star collapse published.",
   "summary": "The reproduction of a published collapse is online: the collapse and migration of an unstable neutron star. Left alone, the star migrates to the stable branch and oscillates; a small inward kick makes it collapse to a black hole of the star's mass. Each research project and reproduction now has full pages of its own. <a href=\"verification/unstable-star-collapse/results.html\">Results &rarr;</a>",
   "text": "The unstable-star reproduction published: collapse and migration of an unstable neutron star."
@@ -131,7 +131,7 @@
  {
   "date": "2026-12-13c",
   "when": "13 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true,
   "headline": "13 December 2026, the first binary.",
   "summary": "Two black holes orbit, merge and ring down on one graphics card: an equal-mass binary from Bowen&ndash;York data, with a chain of refinement boxes following each black hole and merging as they meet. The final black hole spins at &chi; = 0.6875 against 0.6865 in the high-accuracy reference (Scheel et al. 2009), and the radiated energy and the final mass add up to the initial mass. Two hours on an RTX 4090; on the main branch, for release 0.6. <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/black_holes/binary_r1.md\">Results &rarr;</a> <em>Update, evening: the black holes' initial data on the refinement boxes contained an error (each box was solved with the wrong boundary values), so these numbers are not final; fixed, and the run is being redone at three resolutions.</em>",
   "text": "First black-hole binary through merger and ringdown, on one GPU."
@@ -187,7 +187,7 @@
  {
   "date": "2026-12-15c",
   "when": "15 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true,
   "headline": "15 December 2026, the software gets a name: Roemer.",
   "summary": "The software is now called Roemer (Rømer in Danish), after Ole Rømer, who showed in 1676 that light takes time to travel. The crates and the Python package keep their names, so nothing changes for users. <a href=\"about.html#name\">About the name &rarr;</a>",
   "text": "The software is named Roemer, after Ole Rømer."
@@ -203,7 +203,7 @@
  {
   "date": "2026-12-16",
   "when": "16 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true, "history": "The first merger of two neutron stars, with version 0.9, and the program <code>roemer</code>.",
   "headline": "16 December 2026, release 0.9: neutron-star mergers.",
   "summary": "Version 0.9 brings fluids on refined grids on the processor and the GPU, higher-order fluid numerics, piecewise-polytropic equations of state, imported LORENE initial data with boxes that follow the stars, tracer particles and the collapse of a remnant to a black hole. One program does it all: <code>cargo install roemer</code>, then <code>roemer run</code> (<code>nr-run</code> and <code>nr-farm</code> are retired; several machines are now <code>roemer cluster</code>). A review of the release, by the author with the assistance of an AI, went through it first, and its findings were fixed. The benchmark merger matches the published merger time and frequency to a few per cent; its resolutions don't yet converge, which the reproduction says openly. <a href=\"verification/neutron-star-merger/index.html\">The merger &rarr;</a> <a href=\"releases.html\">Release notes &rarr;</a>",
   "text": "Version 0.9 released: neutron-star mergers, and the program roemer."
@@ -218,7 +218,7 @@
  {
   "date": "2026-12-20",
   "when": "20 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true, "history": "Magnetic fields and neutrinos, with version 0.10, and gravity beyond general relativity and cosmology, with version 0.11.",
   "headline": "20 December 2026, release 0.10: magnetic fields and neutrinos, with a failed reproduction test.",
   "summary": "Version 0.10 adds magnetic fields, tabulated nuclear equations of state, neutrinos (leakage and M1 transport), FUKA initial data, and boson and Proca stars. <strong>It failed two of the five criteria of its own reproduction test</strong>, the coarse run (finest spacing 369 m) of a published magnetised neutron-star merger (<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>), judged on the whole run, to 29.4 ms after the merger. The stars merge at 18.85 ms, where 17.6 &plusmn; 0.5 ms was required; the cause is not established. The magnetic energy grows 2.8 times where at least 4 was required, and is 1.2&times;10<sup>49</sup> erg 4 ms after the merger where 0.7&ndash;6&times;10<sup>50</sup> was required; no error has been found in the code, which is not proof that there is none. A follow-up test of a single magnetised star failed its rule as well. Stability, the remnant&rsquo;s gravitational-wave frequency and the neutrino luminosity passed. A rerun with a corrected starting field failed the same two (see release 0.13). Do not rely on the magnetic energy of a merger computed with this release. <a href=\"docs/validation.html#known-limitations-of-release-010\">Known limitations of release 0.10 &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
   "text": "Version 0.10 released: magnetic fields and neutrinos. It failed two of the five criteria of its reproduction test, a published magnetised neutron-star merger (<a href=\"docs/validation.html#known-limitations-of-release-010\">known limitations</a>)."
@@ -234,7 +234,7 @@
  {
   "date": "2026-12-21",
   "when": "21 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true, "history": "Gravitational waves at null infinity, with version 0.12.",
   "headline": "21 December 2026, release 0.12: waveforms at null infinity, with the memory&rsquo;s comparison failed.",
   "summary": "Version 0.12 measures gravitational waves where a distant observer receives them, at null infinity, by Cauchy-characteristic extraction (CCE). On the R1 black-hole binary it was compared with a published simulation, SXS:BBH_ExtCCE:0001, and <strong>passes every criterion</strong>: the (2,2) news agrees to a mismatch of 1.4&times;10<sup>&minus;4</sup> or better, where 10<sup>&minus;2</sup> is allowed. The caveat: the first comparison failed; three defects in the code were then found and fixed, and the measure that passes (strains rebuilt from the news) was chosen after that first comparison had been seen. <strong>Corrected on 24 December:</strong> this comparison is in progress, because the measure was changed with the first result known. Three parts ship <strong>experimental</strong>. <strong>The gravitational-wave memory failed its comparison:</strong> the energy-flux balance law closes to 17.3% at r = 30, where 5% is allowed, and the memory is 0.9498 of the reference&rsquo;s at r = 50, where 0.95&ndash;1.05 is allowed. <strong>Superradiance</strong> round a spinning black hole missed its criterion: the growth rate is 7.3% below Dolan 2018, where 5% is allowed. Hyperboloidal slices work in flat spacetime only. Cosmology runs now make visualisations of the density and the gravitational waves. The collision of two boson stars was not run: the refinement boxes do not follow boson stars yet. The release&rsquo;s tests on an RTX 4090: the GPU suite 113 of 113, the golden runs 19 of 19, the integration test 17 of 17 quantities within tolerance. <a href=\"docs/validation.html#known-limitations-of-release-011\">Known limitations of release 0.12 &rarr;</a> <a href=\"verification/waves.html#cce\">Waves and null infinity &rarr;</a> <a href=\"releases.html\">Releases &rarr;</a>",
   "text": "Version 0.12 released: waveforms at null infinity, compared with a published simulation and passing; the memory&rsquo;s comparison failed and superradiance missed its criterion, both experimental (<a href=\"docs/validation.html#known-limitations-of-release-011\">known limitations</a>). <strong>Corrected on 24 December:</strong> this comparison is in progress, because the measure was changed with the first result known."
@@ -258,7 +258,7 @@
  {
   "date": "2026-12-24",
   "when": "24 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true, "history": "The <a href=\"verification.html#verification\">verification pages</a> show every area of physics beside papers, exact solutions and other codes.",
   "headline": "24 December 2026: every area of physics against four kinds of comparison.",
   "summary": "The <a href=\"verification.html#verification\">verification pages</a> now show each area of physics against published results, exact solutions, other codes and Roemer&rsquo;s own results. 36 rows are new, for tests that the software already had. Nothing was run for this, and no comparison with a paper has changed from failed to passed. <strong>There are now 24 comparisons with papers: 7 passed, 12 failed, 5 in progress</strong> (before: 27, with 9, 14 and 4). The waveform at null infinity went from passed to in progress, because its criterion was changed after a first miss. One row with known answers moved to the exact solutions. The three runs of the magnetised merger count as one check. So there are two failures fewer, but no test has improved.",
   "text": "The <a href=\"verification.html#verification\">verification pages</a> show every area of physics against four kinds of comparison, with 36 new rows for tests that the software already had. Comparisons with papers: 24, of which 7 passed, 12 failed and 5 are in progress. Two failures fewer, because three runs of the magnetised merger now count as one check; no test has improved. The waveform at null infinity went from passed to in progress."
@@ -274,7 +274,7 @@
  {
   "date": "2026-12-25",
   "when": "25 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true, "history": "One black-hole run on the graphics cards of two computers joined by a network cable, with version 0.15.",
   "headline": "25 December 2026, release 0.15: one black-hole run on two computers.",
   "summary": "Computationally equivalent to one card; waves read at one radius are repaired.",
   "text": "Roemer 0.15 runs one black-hole simulation on the graphics cards of two computers joined by a network cable. With an RTX 4090 and a Radeon RX 9070 XT the results are computationally equivalent to one card&rsquo;s. Large grids ran about 1.5 to 1.6 times as fast as on the RTX 4090 alone, a small one slower. Several cards in one computer have run in emulation only. <strong>Repaired:</strong> gravitational waves read at one radius, which were 7&nbsp;% too large at r = 30M, and several faults that gave no message. <strong>Nine blind checks, with criteria set before the runs: three passed, six failed.</strong> The collapsing Gowdy spacetime (two formulations) and ultra-compact boson stars passed. Gauge waves in the puncture gauge (plain and shifted) are not close enough at one of two amplitudes; for mini and massive boson stars our own step is too coarse; for solitonic stars with a very thin wall the solver returns stars that are no solutions and does not say so; two ultra-compact Proca stars were not found; and for two light Proca stars the central potentials differ, why is not known. The judging program was repaired before any result was read. A tenth, a magnetised star, failed: a false magnetic field grew at the edge of the grid, and the run did not say so. The Gowdy test now counts among the exact solutions, not among the comparisons with papers. <strong>Breaking:</strong> unknown options are refused, and the Rust library shows less. The comparisons with papers that failed still fail; one, noise on flat space, passes with a new option. Two comparisons called passed before are in progress, because a criterion was set with results known: the orbiting black-hole binary, and the gravitational waves of an expanding universe."
@@ -344,7 +344,7 @@
  {
   "date": "2026-12-28",
   "when": "28 December 2026 &mdash; software.",
-  "kind": "package",
+  "kind": "package", "milestone": true, "history": "Roemer is rebuilt inside, with version 0.17: the spacetime&rsquo;s equations are written once for processors, NVIDIA and AMD cards.",
   "headline": "28 December 2026, release 0.17: every equation written once, and a new run-file format.",
   "summary": "The program is rebuilt inside. It is faster and needs less memory, and its results are the same to the last bit, but for repairs and two new defaults. Run files need the new format 4. The <a href=\"https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md\">changelog</a> lists everything that changed.",
   "text": "Roemer 0.17 is rebuilt inside: the spacetime&rsquo;s equations are written once for processors, NVIDIA and AMD cards, and a time step is one list of operations that is checked before the first step. Results stay the same to the last bit, but for repairs and two new defaults. A black hole together with a field no longer ends in values that are not numbers. Matter of your own is written once and runs on cards too. Only run files of the new format 4 are read, checkpoints of older versions cannot be continued, and the names in Rust and Python are now roemer. The comparisons with papers that failed still fail. 303 of 304 GPU tests passed on an RTX 4090; the other measures a speed that no run uses, and missed its limit by 0.2 percentage points."

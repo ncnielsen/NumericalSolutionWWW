@@ -65,16 +65,7 @@
 	<div class="card"><h3>3. Compute on commodity hardware</h3><p>Large simulations on ordinary machines and consumer graphics cards instead of supercomputers. Today a whole evolution runs on one NVIDIA or AMD card, with RAM expansion for grids larger than its memory, and <code>roemer cluster</code> spreads independent runs over the machines at hand. One run can also use several cards (<a href="scalability/multi-gpu.html">domain decomposition</a>): up to four in one computer, and for black holes the cards of two computers. Next, neutron stars and cosmology on two computers.</p></div>
 	<div class="card accent"><h3>4. Research</h3><p>Concrete scientific questions, answered with the tools above. They set the requirements. Open questions are <a href="research.html"><!-- gen:fact:research_count -->two<!-- /gen:fact:research_count --> research projects</a>: how to cut moving black holes out of the grid, and how to let waves leave through its outer edge; reproductions of published papers show by results rather than claims what the software can do: <a href="verification.html#verification"><!-- gen:fact:comparisons_count -->36<!-- /gen:fact:comparisons_count --> comparisons with papers</a> so far, passed or failed, under Verification.</p></div>
 </div>
-<p id="compared" style="margin-top:1.5rem">How the software compares today:</p>
-<!-- gen:verification_tally -->
-<ul class="tally">
-<li><strong>Compared with published results:</strong> 36 comparisons: 18 passed, 15 failed, 2 in progress, 1 not tested.</li>
-<li><strong>Tested against exact solutions:</strong> 55 checks: 47 passed, 8 failed.</li>
-<li><strong>Compared with other codes on the same problem:</strong> 6 comparisons: 4 passed, 2 failed.</li>
-<li><strong>Regression tests:</strong> 29 checks: 29 passed, 0 failed.</li>
-</ul>
-<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>
-<!-- /gen:verification_tally -->
+<p id="compared" style="margin-top:1.5rem">How the results compare with papers, exact solutions and other codes, passed or failed, stands under <a href="verification.html">Verification</a>.</p>
 
 <h3 id="hardware">Why commodity hardware</h3>
 <p>Numerical relativity has mostly been done on supercomputers, which few people can use. A modern consumer graphics card costs as much as a laptop. One of them, the RTX 4090, does about 650&nbsp;billion operations per second in double precision, the precision Roemer uses (<a href="scalability/gpus.html#devices">how fast the tested cards are</a>). We build for such hardware from the start, and scale out across ordinary machines when one is not enough. That lowers the cost of a simulation and lets anyone run, check and extend the work.</p>
@@ -97,7 +88,6 @@
 		<tbody>
 			<tr><td><strong>GNU/Linux</strong> (Debian family)</td><td>Full control of the operating system, without binding ourselves to commercial or political interests.</td><td>GPL (kernel GPLv2, GNU tools GPLv3), Debian Free Software Guidelines</td></tr>
 			<tr><td><strong>Rust</strong></td><td>High performance with abstractions at little cost, memory safety through the borrow checker, and good support for a functional style that suits scientific computing.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
-			<tr><td><strong>Enzyme</strong> and <strong>LLVM</strong></td><td>Automatic differentiation of compiled code at full speed, in the first generation of the code (now archived; Roemer itself no longer uses it).</td><td>Apache 2.0 with LLVM exception</td></tr>
 			<tr><td><strong>ROCm / HIP</strong> (AMD) and <strong>CUDA</strong> (NVIDIA)</td><td>The GPU backends: the same kernels for AMD and NVIDIA cards. ROCm is open source; CUDA is not, but most graphics cards people own are NVIDIA, and the software only needs its driver and run-time compiler.</td><td>ROCm: MIT and others; CUDA: NVIDIA&rsquo;s licence</td></tr>
 			<tr><td><strong>Our own code</strong></td><td>Tensor library, solvers and simulation, developed in the open on <a href="https://github.com/ncnielsen/roemer">GitHub</a>.</td><td>MIT OR Apache-2.0 (your choice of either)</td></tr>
 		</tbody>
