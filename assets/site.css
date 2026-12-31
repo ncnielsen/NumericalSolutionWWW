@@ -549,6 +549,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
 /* ------------------------------------------------------------ user guide (docs/) */
 .toc a[aria-current="page"] { color: var(--navy-800); font-weight: 700; }
 .toc .toc-sub { margin-top: 1.4rem; }
+.toc li.part { margin: 1rem 0 .4rem; color: var(--navy-800); font-weight: 700; font-size: .85rem; }
 .toc summary { cursor: pointer; color: var(--navy-800); font-weight: 700; margin-bottom: .5rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 /* wide screens: the two lists always stand open (a browser without ::details-content shows them closed, to be opened) */
 @media (min-width: 961px) {
@@ -789,3 +790,9 @@ table.data thead th a { color: #f5b26b; }
 #text:focus { outline: none; }
 /* white numbers on orange: the darker orange, for contrast */
 .site-nav a[aria-current="page"] .num, .page-tabs a[aria-current] .num { background: var(--orange-600); }
+
+/* the four lines that open a research project */
+.four { margin: 0 0 1.2rem; }
+.four dt { font-weight: 700; color: var(--navy-800); }
+.four dd { margin: 0 0 .7rem; }
+@media (min-width: 640px) { .prose .four { display: grid; grid-template-columns: 8.5rem 1fr; gap: .5rem 1rem; } .prose .four dd { margin: 0; } }

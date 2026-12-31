@@ -168,6 +168,16 @@ def gpu_models_tested():
     return sum(1 for d in rows if d["status"] == "tested")
 
 
+def research_short(short):
+    """The four lines that open a research project: on its page and on its card."""
+    return '<dl class="four">' + "".join(f"<dt>{name}</dt><dd>{short[key]}</dd>" for key, name in (
+        ("question", "Question"), ("answer", "Answer today"), ("sure", "How sure"), ("next", "Next"))) + "</dl>"
+
+
+def research_summary(folder):
+    return research_short(next(st for st in load("studies.json")["studies"] if st["href"] == f"research/{folder}/index.html")["short"])
+
+
 def research_cards():
     """From data/studies.json: one card per research project with its tags, and filter buttons per tag group (a small script
     shows the projects carrying every selected tag; without JavaScript all cards show). The filter, its explanation
@@ -191,7 +201,7 @@ def research_cards():
         tl = " ".join(slug(t) for t in st["tags"])
         chips = '<span class="chips-label">Tags</span>' + "".join(f'<span class="chip">{t}</span>' for t in st["tags"])
         cards += (f'\t<a class="card" href="{st["href"]}" data-tags="{tl}"><span class="kicker">{st["field"][0].upper() + st["field"][1:]}</span>'
-                  f'<h3>{st["title"]}</h3><p>{st["question"]}</p><p class="muted"><strong>{"Answer" if "Completed" in st["tags"] else "So far"}:</strong> {st["so_far"]}</p>'
+                  f'<h3>{st["title"]}</h3>{research_short(st["short"])}'
                   f'<p class="chips">{chips}</p><span class="more">Read about the project &rarr;</span></a>\n')
     script = """<script>
 (function () {
@@ -1526,6 +1536,8 @@ def render(name, prefix, facts):
             return "<p>Nothing is under way between releases at the moment.</p>"
         return (f'<p>The next version is <strong>{v["version"]}, {v["theme"].lower().replace("gpus", "GPUs")}</strong>. <a href="roadmap.html#v{v["version"]}">What it adds, and what comes after it,</a> is on the Roadmap. '
                 'The guide describes the latest release; every change since then is in the <a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#unreleased">changelog</a>.</p>')
+    if name.startswith("research_summary:"):
+        return research_summary(name.split(":")[1])
     if name == "research_cards":
         return research_cards()
     if name == "software_stats":

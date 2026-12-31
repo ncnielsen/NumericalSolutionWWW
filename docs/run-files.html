@@ -10,7 +10,7 @@
 	<meta name="description" content="Roemer user guide: Run-file reference.">
 	<meta name="robots" content="index, follow">
 	<!-- gen:head -->
-	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="stylesheet" href="../assets/site.css?v=9e3bb5c5c7">
 	<link rel="canonical" href="https://numericalsolution.com/docs/run-files.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -55,13 +55,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.18.0, chapter 5 of 35</div>
+		<div class="kicker">User guide for 0.18.0, chapter 28 of 37</div>
 		<h1>Run-file reference</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#a-run-file">A run file</a></li><li><a href="#format-and-versions">Format and versions</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li class="part">How do I start?</li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li class="part">How do I simulate …?</li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: a first star</a></li><li><a href="neutron-star-matter.html">Neutron stars: matter, atmosphere and rest mass</a></li><li><a href="neutron-star-collapse.html">Neutron stars: collapse, refined grids and tracers</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li class="part">How do I read the results?</li><li><a href="outputs.html">Output reference</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li class="part">How do I run it larger, or continue a run?</li><li><a href="commands.html">The commands of the program</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li class="part">Where do I look something up?</li><li><a href="run-files.html" aria-current="page">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li class="part">How do I build on it?</li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="design.html">Design</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#a-run-file">A run file</a></li><li><a href="#format-and-versions">Format and versions</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>This is the chapter you’ll keep coming back to. A run file is a short TOML file that tells <code>roemer</code> what to
 set up, how to evolve it and what to measure. This chapter lists the keys it can contain, with their defaults.</p>
@@ -193,7 +193,7 @@ it (<code>every</code>); the table says what each kind’s own keys do, and the 
 <tr><td><code>psi4</code></td><td>a sphere at most, and by default no more than, 6 cells from the coarsest box’s face; <code>n_theta</code>: <a href="outputs.html#waves-short-waves">rings</a></td><td>t, |ψ₄₂₀|, |ψ₄₂₂|, E_rad, all at <a href="known-limitations.html#psi4-finite-radius">finite radius</a></td></tr>
 <tr><td><code>waves</code></td><td><code>n_theta</code>: <a href="outputs.html#waves-short-waves">rings</a></td><td>t, then <code>r&lt;R&gt;_l&lt;l&gt;m&lt;m&gt;_re</code> / <code>_im</code> for every radius and mode: the Ψ₄ modes, each sphere on the finest level that holds it with 6 cells to spare (nearer to a box’s face there is no Ψ₄), at <a href="known-limitations.html#psi4-finite-radius">finite radius</a></td></tr>
 <tr><td><code>fluid</code></td><td>— (star runs)</td><td>t, rho_c, rho_max, rest_mass, alpha_c (ρ and α at the grid centre; on refined levels from the finest box there, the rest mass summed over all levels)</td></tr>
-<tr><td><code>tracers</code></td><td>(star runs) one of <code>count</code> (tracers placed by rest mass, among cells with ρ &gt; <code>rho_min</code>), <code>points</code> with <code>box_min</code> and <code>box_max</code> (a lattice, optionally only where ρ &gt; <code>rho_min</code>) or <code>positions</code> ([[x, y, z], …]); <code>unbound</code> (“bernoulli”: −h u_t &gt; 1, or “geodesic”: −u_t &gt; 1)</td><td>series <code>tracers</code>: t, moving, left, excised, unbound, unbound_mass (the count unbound times each tracer’s rest mass, when placed by mass); and one series per tracer, <code>tracers_0001</code>, …: t, x, y, z, rho, eps, vx, vy, vz, minus_u_t, bernoulli, unbound, status (0 moving, 1 left the grid, 2 excised). <a href="fluids.html#tracer-particles">Neutron stars</a> explains them</td></tr>
+<tr><td><code>tracers</code></td><td>(star runs) one of <code>count</code> (tracers placed by rest mass, among cells with ρ &gt; <code>rho_min</code>), <code>points</code> with <code>box_min</code> and <code>box_max</code> (a lattice, optionally only where ρ &gt; <code>rho_min</code>) or <code>positions</code> ([[x, y, z], …]); <code>unbound</code> (“bernoulli”: −h u_t &gt; 1, or “geodesic”: −u_t &gt; 1)</td><td>series <code>tracers</code>: t, moving, left, excised, unbound, unbound_mass (the count unbound times each tracer’s rest mass, when placed by mass); and one series per tracer, <code>tracers_0001</code>, …: t, x, y, z, rho, eps, vx, vy, vz, minus_u_t, bernoulli, unbound, status (0 moving, 1 left the grid, 2 excised). <a href="neutron-star-collapse.html#tracer-particles">Neutron stars</a> explains them</td></tr>
 <tr><td><code>magnetic</code></td><td>(star runs with a <code>[fluid.magnetic]</code> table) none</td><td>series <code>magnetic</code>: t, E_mag (½∫ W b² √γ d³x), divB_max and divB_L2 (the discrete ∇·B̃ over the composite grid), B_max (largest √(B_i B^i)). <a href="magnetic-fields.html">Magnetic fields</a></td></tr>
 <tr><td><code>fields</code></td><td><code>fields</code> ([“alpha”, “chi”, “K”, “H”], star runs also “rho”; also Ψ₄ as <code>psi4_re</code>, <code>psi4_im</code>; with <code>[fluid.magnetic]</code> the field as <code>B</code> (B^i), <code>b2</code> (b², twice the magnetic pressure) and <code>divB</code> (the cells’ ∇·B̃); boson and Proca stars <code>phi_re</code>, <code>phi_im</code>, <code>abs_phi</code>; scalar–Gauss–Bonnet runs <code>phi</code> and <code>alpha</code> only), <code>levels</code> (“all”, or a list such as [1, 3]), <code>plane</code> and <code>plane_at</code> (it must meet one of the levels)</td><td>3D data for ParaView and VisIt, or a plane for visualisations: <code>&lt;name&gt;_fields.xmf</code> (XDMF) and one HDF5 file per output in <code>&lt;name&gt;_fields/</code>, every refinement box a block of its own; in <code>&lt;name&gt;.h5</code> the series t, blocks and <code>fields_blocks</code>. Fields, files, how to open them and how to make a visualisation: <a href="outputs.html#3d-output-and-visualisations-the-fields-observer">Output reference</a>; <code>roemer check</code> reports the disk space</td></tr>
 <tr><td><code>noether</code></td><td>— (boson-star and Proca-star runs)</td><td>boson stars: t, N (the boson number, the Noether charge of the complex scalar field, summed over all boxes), max_abs_phi (the largest |φ| on the finest level); Proca stars: t, Q (the Noether charge of the Proca field), max_abs_Phi (the largest |Φ|, the scalar potential, on the finest level)</td></tr>
@@ -204,7 +204,7 @@ it (<code>every</code>); the table says what each kind’s own keys do, and the 
 kind, so that adding one never renames another.</p>
 <p><strong>A neutron star</strong> (<code>system = "fluid"</code>, <code>kind = "tov"</code>, one level) is a polytropic TOV star p = K ρ^Γ, evolved as a Γ-law perfect
 fluid, or a star of a piecewise-polytropic equation of state with a thermal part;
-<a href="fluids.html">Neutron stars</a> covers it in depth. These are its keys:</p>
+The chapters from <a href="fluids.html">a first star</a> on cover it in depth. These are its keys:</p>
 <pre><code class="language-toml">[initial_data]
 kind = "tov"
 k = 100.0                # K; only with the gamma law
@@ -253,7 +253,7 @@ and a run file that names the defaults explicitly counts as the same run, so its
 grids the three higher-order reconstructions keep four ghost layers in each box instead of two. <a href="fluids.html#higher-order-numerics">Neutron
 stars</a> explains the schemes and what they buy you. The keys of <code>[fluid.atmosphere]</code>
 set how the atmosphere is held: needed for floors below about
-10⁻¹¹ and for large grids, where the atmosphere would otherwise carry a noticeable rest mass. <a href="fluids.html#atmosphere">Atmosphere</a>
+10⁻¹¹ and for large grids, where the atmosphere would otherwise carry a noticeable rest mass. <a href="neutron-star-matter.html#atmosphere">Atmosphere</a>
 explains them. With a magnetic field the default of <code>failed_recovery</code> is <code>"atmosphere"</code>, the only choice there.</p>
 <p><strong>A magnetic field</strong> is turned on by a table <code>[fluid.magnetic]</code>:</p>
 <pre><code class="language-toml">[fluid.magnetic]         # ideal GRMHD on the cell-centred fluid (needs tov, stars, lorene or fuka; riemann = "hlle")
@@ -274,7 +274,7 @@ fluid of refined runs (one box when <code>levels = 1</code>). <a href="magnetic-
 initial field and the checks.</p>
 <p><strong>A tabulated nuclear equation of state</strong> is one more kind of <code>[fluid.eos]</code>; <code>tov</code> and <code>stars</code> then have no
 <code>k</code>. The stars are then the table’s cold slice in β-equilibrium, and the fluid also
-evolves the electron fraction; such runs use the cell-centred fluid, also on one level. <a href="fluids.html#tabulated-nuclear-equations-of-state">Neutron
+evolves the electron fraction; such runs use the cell-centred fluid, also on one level. <a href="neutron-star-matter.html#tabulated-nuclear-equations-of-state">Neutron
 stars</a> explains it.</p>
 <pre><code class="language-toml">[fluid.eos]
 kind = "tabulated"
@@ -334,7 +334,7 @@ its memory, and refuses it without a table, and the <code>neutrinos</code> obser
 <p><strong>Stars on refined levels.</strong> A <code>tov</code> star with <code>levels &gt; 1</code> runs on every refinement box, and
 <code>kind = "stars"</code> sets up one or more stars, each at a position and moving with a velocity (a Lorentz-boosted TOV
 star; several are superposed). Both work with <code>[grid.follow]</code> (<code>body</code>: a star’s number, or <code>"mean"</code>) and <code>[grid.chains]</code> (one chain
-of boxes per star, following its centre of rest mass, merged when they meet). <a href="fluids.html#stars-on-refined-grids">Neutron stars</a>
+of boxes per star, following its centre of rest mass, merged when they meet). <a href="neutron-star-collapse.html#stars-on-refined-grids">Neutron stars</a>
 explains how the fluid is kept conserved across the levels.</p>
 <pre><code class="language-toml">[initial_data]
 kind = "stars"
@@ -364,7 +364,7 @@ a <code>horizon</code> observer it never acts. On refined levels the <code>horiz
 under way: with the lapse at its centre below <code>fast_below_lapse</code> (default 0.3; 0 turns this off) the next search
 comes after <code>fast_every</code> (default <code>every</code>/4, at least one coarse step). And a failed primitive recovery in a cell
 under a finer box (whose value the restriction replaces) is reset to the atmosphere and counted (the attribute
-<code>covered_resets</code>) instead of stopping the run. <a href="fluids.html">Neutron stars</a> explains the choices.</p>
+<code>covered_resets</code>) instead of stopping the run. <a href="neutron-star-collapse.html#when-the-star-collapses-to-a-black-hole">Collapse</a> explains the choices.</p>
 <p><strong>Extended conformal thin-sandwich data</strong> (<code>kind = "xcts"</code>): the constraints together with
 the lapse and shift of a quasi-equilibrium slice (maximal slicing), for black holes as punctures with Bowen–York
 momenta and spins, or for a star as the matter source. See <a href="initial-data.html">Initial data</a>.</p>
@@ -601,7 +601,7 @@ stays in the format it was run with.</li>
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="commands.html"><small>&larr; Previous</small>The commands of the program</a>
+	<a class="prev" href="cluster.html"><small>&larr; Previous</small>Running on several machines</a>
 	<a class="next" href="run-file-keys.html"><small>Next &rarr;</small>Every key of a run file</a>
 </nav>
 

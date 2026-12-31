@@ -57,6 +57,12 @@
   {
    "title": "Moving excision",
    "href": "research/moving-excision/index.html",
+   "short": {
+    "question": "Can the inside of a moving black hole be left out of a simulation on a grid made of cubes, stably and accurately?",
+    "answer": "Not with a cut in the cubic grid itself: no method was stable on three grids with an error that falls at order 3. A spherical shell round the hole works for a hole at rest.",
+    "sure": "The shell is tested with Einstein&rsquo;s full equations on four grids, for one spinning hole at rest. With a moving hole it is tested only in a model problem, a wave on a fixed spacetime.",
+    "next": "One moving hole with the full equations, then a head-on collision and an orbiting pair."
+   },
    "field": "numerical methods for black holes",
    "question": "Can the inside of a moving black hole be left out of a simulation on a Cartesian grid, stably and accurately enough to follow a merger?",
    "so_far": "a spherical shell round the hole works together with the fixed grid, with Einstein&rsquo;s full equations, for one spinning hole at rest: stable on four grids, with an error that falls at order 3.5. On a model problem such shells are stable and accurate while the hole moves, with one criterion missed at rest. Without shells no method was stable on three grids with an error falling at order 3 when the hole moved; the best, a cubic fill of the points just inside the cut, stayed stable but reached order 2.5–2.9. A moving hole has not been tested with them yet. Release 0.11 cuts out holes at rest only.",
@@ -70,6 +76,12 @@
   {
    "title": "Outer boundaries",
    "href": "research/outer-boundaries/index.html",
+   "short": {
+    "question": "Can the outer edge of a cubic grid let waves leave and still obey Einstein&rsquo;s equations?",
+    "answer": "Not with any of the conditions we tried: on a cube every one was unstable. The simpler condition that Roemer uses stays bounded.",
+    "sure": "Tested in a simplified model for very weak waves, not in Roemer itself.",
+    "next": "Roemer keeps its condition. A few short runs of a star are to measure how far out the edge has to be."
+   },
    "field": "numerical methods for the edge of the grid",
    "question": "Can the outer edge of a cubic grid let waves leave and still obey Einstein's equations, with its edges and corners?",
    "so_far": "on a ball it can. On a cube the simple radiative condition that Roemer uses stays bounded in a linear model, while every condition we tried that preserves the constraints was unstable. Nothing was tested in Roemer itself. So Roemer keeps its condition, and the edge moves further out; how far is enough is still to be measured.",

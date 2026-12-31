@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Neutron stars: matter, atmosphere and rest mass — Roemer user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="Roemer user guide: Neutron stars: matter, atmosphere and rest mass.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=9e3bb5c5c7">
+	<link rel="canonical" href="https://numericalsolution.com/docs/neutron-star-matter.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Neutron stars: matter, atmosphere and rest mass — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Neutron stars: matter, atmosphere and rest mass.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/neutron-star-matter.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../scalability.html">Scalability</a>
+			<a href="../performance.html">Performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.18.0, chapter 6 of 37</div>
+		<h1>Neutron stars: matter, atmosphere and rest mass</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li class="part">How do I start?</li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li class="part">How do I simulate …?</li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="fluids.html">Neutron stars: a first star</a></li><li><a href="neutron-star-matter.html" aria-current="page">Neutron stars: matter, atmosphere and rest mass</a></li><li><a href="neutron-star-collapse.html">Neutron stars: collapse, refined grids and tracers</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li class="part">How do I read the results?</li><li><a href="outputs.html">Output reference</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li class="part">How do I run it larger, or continue a run?</li><li><a href="commands.html">The commands of the program</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li class="part">Where do I look something up?</li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li class="part">How do I build on it?</li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="design.html">Design</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#equations-of-state">Equations of state</a></li><li><a href="#tabulated-nuclear-equations-of-state">Tabulated nuclear equations of state</a></li><li><a href="#atmosphere">Atmosphere</a></li><li><a href="#interventions">Interventions</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
+<p><em>On the processor and the GPU, computationally equivalent (identical to the last bit). AMD cards: tested on one card
+(<a href="known-limitations.html#amd-cards">known limitations</a>).</em></p>
+<p><a href="fluids.html">A first star</a> is made of the simplest matter there is. This chapter covers matter closer to that of real neutron stars, the
+thin atmosphere that a star needs around it on a grid, and how to see where a run’s rest mass went.</p>
+<h2 id="equations-of-state"><a class="header" href="#equations-of-state">Equations of state</a></h2>
+<p>A single polytrope is a fine test star, but real neutron-star matter is stiffer in some density ranges than in
+others. The standard way to capture that in merger simulations is a <strong>piecewise polytrope</strong> (Read, Lackey, Owen &amp;
+Friedman 2009, Phys. Rev. D 79, 124032): on each density interval ρ_{i−1} ≤ ρ ≤ ρ_i the cold pressure is
+p = K_i ρ^Γ_i, the K_i chosen so that the pressure is continuous, and the specific internal energy follows from
+the first law at zero temperature,</p>
+<p>ε_cold(ρ) = a_i + K_i ρ^(Γ_i − 1) / (Γ_i − 1),</p>
+<p>with the constants a_i making ε continuous too (a_0 = 0, so that ε vanishes at low density). Their fits of
+nuclear-physics equations of state use the SLy crust in four pieces (their Table II) and three pieces in the core,
+divided at 10^14.7 and 10^15 g/cm³, with the pressure p₁ at the first division and the three indices as the
+parameters (their Table III). Shocks heat the matter, so a thermal part is added on top of the cold curve:</p>
+<p>p(ρ, ε) = p_cold(ρ) + (Γ_th − 1) ρ (ε − ε_cold(ρ)),</p>
+<p>as in the CoRe database’s piecewise-polytropic runs (Bernuzzi &amp; Dietrich 2016 used Γ_th = 1.75, the default
+here). The thermal energy is never allowed below zero, so the pressure never drops under the cold curve.</p>
+<p>Built in are the fits <code>sly</code>, <code>apr4</code>, <code>fps</code>, <code>wff1</code>, <code>eng</code>, <code>mpa1</code>, <code>ms1</code>, <code>ms1b</code>, <code>h4</code> and <code>alf2</code> of Read et al.,
+each with the SLy crust, and <code>gamma2</code>, the single polytrope K = 100, Γ = 2 of the test stars, with a thermal
+part. You can also give the pieces yourself, in units G = c = M_☉ = 1, where a density of 1 is 6.176 × 10¹⁷ g/cm³:</p>
+<pre><code class="language-toml">[initial_data]
+kind = "tov"
+rho_c = 1.45e-3          # about 1.4 solar masses with SLy
+[fluid.eos]
+kind = "piecewise"
+name = "sly"             # a built-in fit
+gamma_th = 1.75
+</code></pre>
+<p>or, with pieces of your own:</p>
+<pre><code class="language-toml">[fluid.eos]
+kind = "piecewise"
+k0 = 100.0
+gammas = [2.0, 3.0]
+densities = [1e-3]       # one fewer than gammas
+</code></pre>
+<p>The single polytrope is <code>kind = "gamma_law"</code> with <code>gamma</code>, and each star then gives its own <code>k</code>; it is evolved as a Γ-law gas. With the other kinds a
+star has no <code>k</code>. <code>[fluid.eos]</code> holds the equation of state of every fluid run:
+the star of <code>kind = "tov"</code>, all stars of <code>kind = "stars"</code>, and the XCTS star. <code>roemer check</code> lists the pieces.</p>
+<p>The equations of state are checked against Read et al.’s tables, and on the GPU against the processor (tests in
+<code>eos</code>; the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>).</p>
+<p>One detail matters for the GPU: the powers ρ^Γ are computed by a small power function written with additions,
+multiplications and divisions only (<code>eos::pow</code>), the same on the processor and the card, because the library
+<code>pow</code> functions of the two differ in the last bits. It is accurate to about 10⁻¹⁴.</p>
+<p>The primitive recovery stops when Newton’s correction to the pressure falls below 10⁻¹⁴ of it (the Γ-law) or 10⁻¹²
+(the piecewise polytrope, whose powers carry a little more rounding). For either, a recovery still above that after
+100 iterations is accepted when its last correction is below 10⁻¹⁰: at Lorentz factors around 4 the rounding of
+the residual can keep it just above the stricter test (see the blast waves under <a href="fluids.html#higher-order-numerics">Higher-order numerics</a>).</p>
+<h2 id="tabulated-nuclear-equations-of-state"><a class="header" href="#tabulated-nuclear-equations-of-state">Tabulated nuclear equations of state</a></h2>
+<p>Hot, neutron-rich matter after a merger needs more than a cold curve with a thermal part: the pressure and the
+energy depend on the density ρ, the temperature T and the electron fraction Y_e, the number of electrons (and so of
+protons) per baryon. Nuclear physics provides them as tables. The software reads the tables of
+<a href="https://stellarcollapse.org/equationofstate.html">stellarcollapse.org</a> (O’Connor &amp; Ott 2010, Class. Quantum Grav.
+27, 114103): HDF5 files with log₁₀ ρ (g/cm³), log₁₀ T (MeV) and Y_e on uniform axes, and on the grid of all three
+log₁₀ p, log₁₀(ε + energy_shift), ∂p/∂ρ|_ε, ∂p/∂ε|_ρ and the chemical potentials μ_e, μ_p, μ_n (the layout and units
+as GRHayL’s reader, the code family of the frontier reproduction). The frontier reproduction (of Wen et al. 2026,
+arXiv:2605.30548) uses the APR equation of state as a table made with SROEOS (Schneider et al. 2017, 2019), extended
+to low densities with the Timmes EOS; any table in this layout can be used.</p>
+<pre><code class="language-toml">[initial_data]
+kind = "tov"             # or "stars"; no k with a table
+rho_c = 1.3e-3
+
+[fluid.atmosphere]
+rho_atm = 1e-10          # must lie inside the table (roemer check says so)
+
+[fluid.eos]
+kind = "tabulated"
+table = "LS220_234r_136t_50y_analmu_20091212_SVNr26.h5"   # relative to the run file's folder
+cold_temperature_mev = 0.01  # the stars are the table's cold slice in β-equilibrium (default 0.01, as Wen et al.)
+atm_temperature_mev = 0.01   # the atmosphere's temperature (default 0.01)
+# atm_ye = 0.4           # the atmosphere's Y_e (default: β-equilibrium of the cold slice at its density)
+</code></pre>
+<p>Where the table holds no Y_e in β-equilibrium at a density of the cold slice, the slice takes the Y_e nearest to it; the log and
+<code>roemer check</code> then say for which densities.</p>
+<p><strong>What happens with the table.</strong></p>
+<ul>
+<li><em>Interpolation</em>: trilinear in (ln ρ, ln T, Y_e) of ln p, ln(ε + shift), ∂p/∂ρ|_ε and ∂p/∂ε|_ρ, as GRHayL’s and the
+Einstein Toolkit’s readers do. Outside the table the values of its edge are used (ρ, T and Y_e clamped).</li>
+<li><em>Temperature from ε</em> (every primitive recovery): at fixed ρ and Y_e the interpolant is piecewise linear in ln T,
+so it is inverted exactly, without a tolerance: bisection over the temperature nodes, then a linear solve in the
+bracketing interval. An ε below the table’s lowest temperature gives that temperature (as GRHayL’s reader does).
+Real tables are not always monotone: in LS220, 1063 of 1.59 million nodes (0.07 %, near 10¹⁴ g/cm³ at low Y_e)
+have ε below a lower temperature’s; there an ε under ε(T_min) gives T_min, and between the nodes the bisection
+finds one crossing, deterministically. The fluid’s cells keep
+their temperature, so ε and the sound speed of a state come from (ρ, T, Y_e) directly. The temperature is never
+taken from the pressure during the evolution: in parts of real tables (LS220 near nuclear density at low Y_e) the
+pressure does not rise with T, so p does not fix T, while ε does.</li>
+<li><em>Primitive recovery</em>: the one-dimensional scheme of Palenzuela et al. (2015, Phys. Rev. D 92, 044045), the first of
+the recoveries IllinoisGRMHD uses with tables (Werneck et al. 2023, Phys. Rev. D 107, 044037): the unknown
+x = hW, from which W, ρ and ε follow, T from ε, p from the table, and the residual x − hW; its root is bracketed
+(above 1 + τ/D, from 2(1 + τ/D) upward) and found by Brent’s method to 10⁻¹⁴. The atmosphere and its fallbacks are
+those of the other equations of state; the cold recovery takes the atmosphere’s temperature.</li>
+<li><em>Y_e</em> is evolved: the conserved D Y_e is carried with the fluid. Its flux is the flux of D times the upwind face
+value of Y_e (the consistent advection of a mass fraction, Plewa &amp; Müller 1999), with Y_e reconstructed as the
+density is; on refined grids it is prolonged, restricted and refluxed like D, so ∫ D Y_e d³x is conserved to
+round-off. Its source is the neutrinos’ (<a href="neutrinos.html">Neutrinos</a>: leakage or M1 transport). The cell’s Y_e is
+D Y_e / D clamped to the table’s range; the atmosphere has its own Y_e.</li>
+<li><em>Initial data</em>: a TOV star of the table’s cold slice: at the temperature <code>cold_temperature_mev</code> and at every density
+node the Y_e where μ_ν = μ_e + μ_p − μ_n vanishes (the first sign change along Y_e, solved linearly, as GRHayL’s
+routine; stellarcollapse.org advises μ_e + μ_p − μ_n over the <code>munu</code> column), linear in ln ρ between the nodes.
+Wen et al. start from such a slice at T = 0.01 MeV.</li>
+<li><em>Where it runs</em>: on the cell-centred fluid (<a href="neutron-star-collapse.html#stars-on-refined-grids">stars on refined grids</a>), also with one
+level, on the processor and the GPU, computationally equivalent. FUKA binaries start from a table too (<a href="fuka.html">FUKA</a>). Not yet: LORENE data or the XCTS star with a
+table, Y_e and T in the <code>fields</code> output.</li>
+</ul>
+<p>Tables are large (LS220: 242 MB) and are not part of the repository; download one from stellarcollapse.org. For
+example LS220 (<code>https://stellarcollapse.org/EOS/LS220_234r_136t_50y_analmu_20091212_SVNr26.h5.bz2</code>, 169 MB
+compressed, SHA-256 of the <code>.h5</code> d8c4d4f1315942a663e96fc6452f66d90fc87f283e0ed552c8141d1ddba34c19), the tables’
+licence is CC BY-NC-SA 3.0. SFHo, the table of the hot stars below, is <code>https://stellarcollapse.org/~evanoc/Hempel_SFHoEOS_rho222_temp180_ye60_version_1.1_20120817.h5.bz2</code>
+(321 MB compressed, SHA-256 of the <code>.h5</code> 82a4acd670189917800567f6b75bb2a3605f6ae7f9068215a1eec0acf924cb3d).</p>
+<p>The tables are checked on synthetic tables with exact answers, on LS220 and on SFHo’s hot stars against Cheong &amp; Rosswog
+2026 (in a clone of the repository, <code>NR_EOS_TABLE=LS220.h5 cargo test --release -p roemer-core --lib real_table -- --ignored</code>, and <code>NR_EOS_TABLE=SFHo.h5 cargo test --release -p roemer-core --lib sfho_hot_stars -- --ignored</code>, each with the table’s own path;
+the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>).</p>
+<p><strong>Hot stars</strong> (<code>eos::isentrope</code>, <code>Tov::solve_isentrope</code>; from Rust only) are built at a constant specific entropy s and a uniform Y_e rather than at a constant temperature: the
+centre fixes s = s(ρ_c, T_c, Y_e), from the table’s <code>entropy</code> (k_B per baryon), and T falls with ρ along it. A hot star has no zero-pressure surface inside a table, so its surface is a choice: the density where T reaches the table’s lowest temperature,
+or a higher one. The rest masses hardly depend on it, the radii do (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/results/fluid/README.md#hot-stars-at-constant-entropy">the measured stars</a>).</p>
+<h2 id="atmosphere"><a class="header" href="#atmosphere">Atmosphere</a></h2>
+<p><em>On the processor and the GPU, on one level and on refined grids.</em></p>
+<p>A finite-volume code can’t hold true vacuum: the density and pressure would be zero, and the primitive variables
+can’t be recovered from zero conserved ones. So outside the stars there’s an artificial atmosphere, a floor density
+<code>rho_atm</code> with the fluid at rest. A cell whose D falls to within a factor 100 of the floor is reset to that
+atmosphere, and the recovery of the primitive variables has two fallbacks for the low-density cells where Newton’s
+method finds no pressure: below 10⁴ <code>rho_atm</code> such a cell becomes atmosphere or, by default, keeps its D with the rest
+of its state corrected (<code>failed_recovery</code> below); below 10⁶ <code>rho_atm</code> it keeps its D and
+S and takes a cold pressure instead (the “cold recovery”). The reset and the cold recovery are the treatment of BAM
+(Thierfelder, Bernuzzi &amp; Brügmann 2011, arXiv:1104.4751, sec. IV.C, with their threshold of 100).</p>
+<p><strong>Why the floor matters on a large grid.</strong> The atmosphere carries rest mass. At <code>rho_atm = 1e-10</code> the coarse
+binary-neutron-star benchmark, with its outer boundary at about 1050 M☉ (1560 km), holds 0.95 M☉ of atmosphere,
+almost a third of the stars’ 3.25, nearly all of it far from the stars, and the fluid observer’s rest mass includes
+it. The merger codes use far lower floors: GR-Athena++ takes ρ_atm between 10⁻¹³ and 10⁻¹⁸ of the initial maximum
+density (Cook et al. 2023, arXiv:2311.04989, sec. 3.5; Daszuta &amp; Cook 2024, arXiv:2406.05126, sec. 1.3); AthenaK ran
+this very binary at ρ_atm = 1.28 × 10⁻²¹, about 10⁻¹⁸ of it (Fields, Zhu et al. 2024, arXiv:2409.10384, sec. 6).</p>
+<p><strong>A lower floor needs fallbacks of its own.</strong> At a cold star’s surface the truncation error can leave a cell with an energy τ smaller than its motion alone
+needs, τ &lt; D(W − 1), so that no pressure fits. Such cells have the star’s densities, D from 10⁻⁹ up to 10⁻⁵, not the floor’s. By default the
+fallbacks are tied to the floor, at 10⁴ and 10⁶ <code>rho_atm</code>: a lower floor shrinks them below those densities, and the first such cell stops the run. So
+<strong>with <code>rho_atm</code> below 1e-10, set <code>reset_below = 1e-6</code> and <code>cold_below = 1e-4</code> too</strong>, with the higher-order numerics as well: they make far fewer such cells, but not none.</p>
+<p><strong>Which floor to choose.</strong> On a large grid a flat floor of 10⁻¹⁶, with these two fallbacks and <code>pressure_floor = 1e-22</code>, is the simple choice; the atmosphere then holds about a millionth of a solar mass. The <code>profile</code> below is for a
+higher floor near the stars and a negligible one far out. The stars themselves evolve the same way with either (<a href="https://github.com/ncnielsen/roemer/blob/main/verification/neutron-star-merger/results/atmosphere_and_resets.md">measured with several floors</a>).</p>
+<p><strong>The options.</strong> Under <code>[fluid.atmosphere]</code>, with the floor itself, <code>rho_atm</code>:</p>
+<pre><code class="language-toml">[fluid.atmosphere]
+rho_atm = 1e-10              # the floor density (required)
+threshold = 100              # D at or below this × rho_atm(x): reset to the atmosphere at rest (default 100)
+reset_below = 1e-6           # a failed recovery with D below this density becomes atmosphere (default 1e4 rho_atm)
+cold_below = 1e-4            # ... below this one takes the cold recovery (default 1e6 rho_atm)
+pressure_floor = 1e-22       # the recovery's lowest pressure (default 1e-16)
+profile = { r0 = 60.0, power = 3 }   # rho_atm(r) = rho_atm (r0/r)^power beyond r0 (default: none)
+failed_recovery = "keep_density"     # below reset_below: "keep_density" (default) or "atmosphere"
+</code></pre>
+<ul>
+<li><code>reset_below</code> and <code>cold_below</code> give the fallbacks as densities of their own, so they stay where the star’s
+surface needs them whatever the floor. The values above are the defaults of a run at <code>rho_atm = 1e-10</code>.</li>
+<li><code>pressure_floor</code> is the lowest pressure the recovery’s Newton iteration may reach. Its default, 10⁻¹⁶, is the
+atmosphere’s own pressure at <code>rho_atm = 1e-10</code> for Γ = 2 (the Γ-law atmosphere is cold, ε = 10⁻⁶), so below that
+floor a cell near the atmosphere couldn’t be recovered at all and was simply reset. Set it to the atmosphere’s
+pressure, (Γ − 1) × 10⁻⁶ × <code>rho_atm</code>, and those cells evolve.</li>
+<li><code>profile</code> lowers the floor with the distance r from the origin (on one level, from the grid’s centre):
+<code>rho_atm</code> within <code>r0</code>, <code>rho_atm</code> (r0/r)^power beyond, as the Einstein Toolkit’s GRHydro does with
+<code>atmo_falloff_radius</code> and <code>atmo_falloff_power</code>. A power above 3 keeps the atmosphere’s mass finite however large
+the grid; with a power of 3 it grows only with the logarithm of the grid’s size.</li>
+<li><code>rho_floor</code> bounds the profile below: beyond <code>r0</code> the floor is max(<code>rho_atm</code> (r0/r)^power,
+<code>rho_floor</code>). With a tabulated equation of state <code>rho_floor = "table"</code> takes the table’s lowest density, as Wen et
+al. 2026 (arXiv:2605.30548, eq. 4) write ρ_atm = max(ρ* (r*/r)⁶, min ρ_EOS). With a table, a profile that falls
+below the table’s lowest density inside level 1 (at its farthest corner) and has no <code>rho_floor</code> is refused: the
+equation of state would be evaluated off its edge there. Default: no bound.</li>
+<li><code>temperature_power</code> (a table only) lowers the atmosphere’s temperature with the profile:
+T_atm (r0/r)^temperature_power beyond <code>r0</code>, never below the table’s lowest temperature (Wen et al. 2026, eq. 6,
+with 0.4). <code>[fluid.eos] atm_temperature_mev</code> is T_atm within <code>r0</code>. The atmosphere’s pressure, the cold recovery and
+the keep-density correction all take the local temperature. Why: at fixed T a table’s trapped photons give
+ε_rad = 4σT⁴/(cρ), which grows without bound as the floor falls. Default: T_atm everywhere.</li>
+</ul>
+<pre><code class="language-toml">[fluid.atmosphere]                     # the paper's atmosphere (Wen et al. 2026, eqs. 4 and 6)
+rho_atm = 9.99e-14                     # rho* = 6.17e4 g/cm³
+profile = { r0 = 50.11, power = 6.0 }  # r* = 74 km
+rho_floor = "table"
+temperature_power = 0.4                # with [fluid.eos] atm_temperature_mev = 0.01 (T* in MeV)
+</code></pre>
+<p>Both are the same operations on the processor and the GPU (<code>fl_atm_rho</code>, <code>fl_atm_lt</code>), computationally equivalent.</p>
+<ul>
+<li>
+<p><code>threshold</code> is the factor of the reset. GR-Athena++ uses 1, BAM 100.</p>
+</li>
+<li>
+<p><code>failed_recovery</code> (default <code>"keep_density"</code>) says what a failed recovery below
+<code>reset_below</code> gives. <code>"atmosphere"</code> resets the cell to the atmosphere at
+rest and so deletes its rest mass. <code>"keep_density"</code> keeps D and corrects the rest of the state, as RePrimAnd does for what its authors call “typical harmless” violations (a star’s
+surface moving through vacuum; Kastaun, Kalinani &amp; Ciolfi 2021, PRD 103, 023018, sec. III.A). The specific internal
+energy goes to its minimum (the cold recovery’s pressure at ρ = D/W), and the velocity comes from S and D alone,
+u = Wv = |S|/(D h), with W at most 10. τ, the quantity that was too small, is not used. At the end of the step S
+and τ are recomputed from these primitives and D is left exactly as it was. The cell’s energy rises to what its
+motion needs, and its rest mass stays on the grid. GR-Athena++’s PrimitiveSolver also raises τ to its cold floor
+and leaves the other variables untouched (Cook et al. 2023, app. A). The other way to keep D: set <code>reset_below</code>
+below the floor’s threshold (100 <code>rho_atm</code>), and every such failure takes the cold recovery, which keeps D, S and
+τ and changes only the primitives. <a href="https://github.com/ncnielsen/roemer/blob/main/verification/neutron-star-merger/results/atmosphere_and_resets.md#keeping-the-rest-mass-of-failed-surface-recoveries">The two ways are compared</a> in the record of the merger.</p>
+<p><code>"keep_density"</code> is the default because it keeps far more of the rest mass: in a neutron-star binary the loss to the merger is
+<a href="https://github.com/ncnielsen/roemer/blob/main/verification/neutron-star-merger/results/README.md">275 times smaller</a> with it. With a magnetic field (<code>[fluid.magnetic]</code>) the default is
+<code>"atmosphere"</code> and <code>"keep_density"</code> is refused: the magnetised recovery has no such correction yet.</p>
+<p>With a tabulated equation of state the correction is the same at the cell’s own Y_e: ε and p of the
+table at ρ = D/W, the atmosphere’s temperature (<code>[fluid.eos] atm_temperature_mev</code>, default 0.01 MeV, clamped into the
+table; the same temperature the cold recovery and the atmosphere take) and Y_e = (D Y_e)/D. D Y_e is kept with D, so the cell
+keeps its lepton number, and its temperature becomes the atmosphere’s. The table’s recovery (Palenzuela et al.,
+with ε held inside the table) rarely fails, though: a surface cell with too little energy is usually recovered at
+the table’s lowest temperature instead, and one whose |S| was capped recovers with W of order 10⁵ and meets the
+floor. So with a table this option seldom acts.</p>
+</li>
+</ul>
+<p>The GPU applies the same rules in the same order (test GF15).</p>
+<h2 id="interventions"><a class="header" href="#interventions">Interventions</a></h2>
+<p>Every rule that changes the fluid, those of the <a href="#atmosphere">atmosphere</a> and those of a <a href="neutron-star-collapse.html#when-the-star-collapses-to-a-black-hole">collapse</a>, is counted, with the rest mass it adds or removes, so
+that a run can say where its rest mass went.</p>
+<p>The rest mass M = Σ D h³ over the composite grid (every box’s cells that no finer box covers) changes only where
+something replaces the conserved variables. Each such thing is a term of its budget:</p>
+<p>ΔM = −outflow + Σ interventions + regrid (+ a remainder at round-off).</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Term</th><th>Column</th><th>What acts</th><th>Rest mass</th></tr>
+</thead>
+<tbody>
+<tr><td>covered-cell reset</td><td><code>covered</code></td><td>a failed recovery under a finer box (<a href="neutron-star-collapse.html#when-the-star-collapses-to-a-black-hole">collapse</a>)</td><td>none on the composite grid (the restriction replaces the cell)</td></tr>
+<tr><td>strong-field reset</td><td><code>strong_field</code></td><td>a failed recovery where √γ &gt; 30 or within 1.2 horizon radii</td><td>the cell’s D replaced by the atmosphere’s</td></tr>
+<tr><td>excision</td><td><code>excised</code></td><td>inside the horizon where α &lt; <code>excision_lapse</code>, or a failed recovery there</td><td>the matter falling in</td></tr>
+<tr><td>τ too low</td><td><code>tau_nonpositive</code></td><td>a cell above the floor’s threshold with τ at or below the lowest value the equation of state allows, taken as atmosphere at any density. That value is 0, and −s D with a nuclear table, s being its energy shift: bound matter has a negative specific energy, and cold matter at rest a negative τ</td><td>the cell’s D</td></tr>
+<tr><td>failure below <code>reset_below</code></td><td><code>reset_below</code></td><td>a failed recovery with D below <code>reset_below</code></td><td>the cell’s D; none with <code>failed_recovery = "keep_density"</code> (D kept, S and τ recomputed)</td></tr>
+<tr><td>cold recovery</td><td><code>cold</code></td><td>a failed recovery with D below <code>cold_below</code>: D and S kept, a cold pressure</td><td>none (the pressure changes)</td></tr>
+<tr><td>cold recovery, α &lt; 0.2</td><td><code>cold_collapsed</code></td><td>the same at any density where the lapse is below 0.2</td><td>none</td></tr>
+<tr><td>momentum cap</td><td><code>momentum_cap</code></td><td>|S| ≥ τ + D capped just below; counted apart from what follows it (mostly a failed recovery, since a capped state needs W of order 10⁵, so the cell counts under that path too)</td><td>none (its D change is the following path’s)</td></tr>
+<tr><td>atmosphere floor</td><td><code>floor</code></td><td>D at or below the threshold (100 ρ_atm), or a recovered ρ below ρ_atm: density set to ρ_atm(x), velocity zeroed</td><td>the difference</td></tr>
+<tr><td>outflow</td><td><code>outflow</code></td><td>matter crossing the faces of level 1’s active region, positive outwards</td><td>minus it</td></tr>
+<tr><td>regrid</td><td><code>regrid</code></td><td>boxes moved, merged or rebuilt (M after minus M before)</td><td>as measured</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>How they are counted. The end-of-step recovery of every cell decides what the cell holds next; a reset (the rows
+that give the atmosphere) counts where it changed the cell, the cold recovery and the cap count whenever they act.
+Each counts only cells of the composite grid, except the covered-cell resets, whose cells are by definition under a
+finer box. The recoveries at the Runge–Kutta stages are not counted (the attributes <code>covered_resets</code> and
+<code>strong_field_resets</code> count those). Face fluxes set to zero (<a href="neutron-star-collapse.html#when-the-star-collapses-to-a-black-hole">collapse</a>) are counted at every stage in
+<code>zero_fluxes</code>; both cells see the same zero, so they change no rest mass, and the log names the first one’s position.</p>
+<p><a id="rest-mass-at-the-floor"></a><strong>A star loses rest mass where thin matter is reset to the atmosphere.</strong> Each step carries a little matter from the star’s surface into the cells outside. Where D is still at or below <code>threshold</code> × <code>rho_atm</code> at the end
+of the step, the cell becomes atmosphere and that matter is gone. What counts is this product, not the density of the atmosphere alone. The loss of a star at rest at spacing 0.5, by t = 100:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Settings</th><th><code>threshold</code> × <code>rho_atm</code></th><th>Rest mass lost</th></tr>
+</thead>
+<tbody>
+<tr><td>MC, <code>rho_atm = 1e-10</code>, <code>threshold = 100</code></td><td>10⁻⁸</td><td>0.01 %</td></tr>
+<tr><td>WENO-Z</td><td>10⁻⁸</td><td>0.1 %</td></tr>
+<tr><td><code>rho_atm = 1e-8</code></td><td>10⁻⁶</td><td>1.5 to 2.6 % on one level, 6.4 % on two</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>A finer grid did not help: at spacing 0.375 the losses with <code>rho_atm = 1e-10</code> were nearly the same. A smaller <code>threshold</code> or <code>rho_atm</code> avoided the loss in these tests. It is not tried on a star that collapses, expands or merges, nor beyond t = 100.
+An unstable star that throws off matter lost 7.7 % by t = 900 with the settings of the first row at spacing 0.2, and 7.9 % at 0.25, all of it in the term <code>floor</code> and nothing through the outer boundary.</p>
+<p><code>roemer check</code> warns of a uniform atmosphere whose <code>threshold</code> × <code>rho_atm</code> is at least 7.8 × 10⁻⁴ of the star’s central density, as in the last row. <strong>Of smaller losses no warning is given.</strong> The column <code>rest_mass</code> of the series <code>fluid</code> shows the loss: compare its start and its end. On refined grids the series <code>fluid_interventions</code> and the summary at the end of the run also show it, as <code>floor</code>.</p>
+<p><strong>The fall-back of the prolongation in the log.</strong> Where the <code>"mc"</code> prolongation leaves a child cell without primitives, its
+parent’s children take a lower order (<a href="neutron-star-collapse.html#stars-on-refined-grids">Stars on refined grids</a>). That moves no rest mass between the budget’s terms, so it has
+no column; the log counts it. Every tenth coarse step, when there is something to tell since the line before, and at the end for the whole run:</p>
+<pre><code class="language-text">star: t = 0.700: since t = 0.000: 60992 ghost cells fell back to a lower order (32960 to the minmod slopes, 28032 to the parent's value)
+star: t = 1.120: since t = 0.700: 56448 ghost cells fell back to a lower order (47232 to the minmod slopes, 9216 to the parent's value)
+star: fall-back to t = 1.120: 117440 ghost cells fell back to a lower order (80192 to the minmod slopes, 37248 to the parent's value)
+</code></pre>
+<p>A ghost cell counts each time it is filled, several times per step (a cell that a moving box gains counts once), so the numbers are
+much larger than the number of cells concerned. The reset recoveries are the paths <code>covered</code>, <code>strong_field</code>, <code>tau_nonpositive</code> and <code>reset_below</code> of the table above. A resumed
+run goes on counting where its checkpoint stood. Not counted: ghost cells while a run is on several cards and
+resets in a run with a magnetic field (the log says both), and faces where
+the positivity limiter takes the first-order flux. A step that fails is not in the counts.</p>
+<p>The restriction and the refluxing move rest mass between levels and keep it on the composite grid, so they have no
+column: if they did not, the remainder would show it. On a small refined star with every path forced (the test
+<code>the_rest_mass_budget_closes</code>, coupled to Z4c and in Cowling, a box moved) the remainder is about 10⁻¹⁴ of the rest
+mass per coarse step. The GPU counts the same cells and sums the same values in the same order, so its budget equals
+the processor’s: computationally equivalent (GPU test GF22). The counters only observe: a run’s state is computationally equivalent to
+without them.</p>
+<p>Where to find them: the series <code>fluid_interventions</code> (one row at each output of the first <code>fluid</code> observer, the
+interval since the row before; see <a href="outputs.html">Output reference</a>), a line in the log the first time each path acts
+(“first cold recovery where the lapse is below 0.2 …”), and at the end of the run a summary in the log and in the
+output’s attribute <code>fluid_interventions</code>. Checkpoints keep the counters (section
+<code>fluid.budget</code>), so a resumed run writes the rows of one run straight through.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="fluids.html"><small>&larr; Previous</small>Neutron stars: a first star</a>
+	<a class="next" href="neutron-star-collapse.html"><small>Next &rarr;</small>Neutron stars: collapse, refined grids and tracers</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -10,7 +10,7 @@
 	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../../assets/site.css?v=c41ccbdaa8">
+	<link rel="stylesheet" href="../../assets/site.css?v=9e3bb5c5c7">
 	<link rel="canonical" href="https://numericalsolution.com/research/outer-boundaries/index.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -57,7 +57,7 @@
 	<div class="wrap">
 		<div class="kicker">Research project: outer boundaries</div>
 		<h1>Letting waves out at the edge of the grid</h1>
-		<p class="lead">Can the outer edge of a cubic grid let waves leave and still obey Einstein&rsquo;s equations? <strong>Not with any of the conditions we tried:</strong> on a cube, every one was unstable. The simpler condition that Roemer uses stayed bounded. So far this was tested only in a simplified model, not in Roemer itself. A research project on numerical methods; last updated 23 December 2026.</p>
+		<p class="lead">A research project on numerical methods, in progress. The results on this page go up to 23 December 2026.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Outer boundaries research project">
@@ -69,9 +69,14 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#answer">The answer so far</a></li><li><a href="#tried">What was tried</a></li><li><a href="#side">What else we found, and its limits</a></li><li><a href="#errors">Two errors of ours, corrected</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#short">In short</a></li><li><a href="#question">Why it is hard</a></li><li><a href="#answer">How the answer was found</a></li><li><a href="#tried">What was tried</a></li><li><a href="#side">What else we found, and its limits</a></li><li><a href="#errors">Two errors of ours, corrected</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What comes next</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
-<h2 id="question">The question</h2>
+<h2 id="short">In short</h2>
+<!-- gen:research_summary:outer-boundaries -->
+<dl class="four"><dt>Question</dt><dd>Can the outer edge of a cubic grid let waves leave and still obey Einstein&rsquo;s equations?</dd><dt>Answer today</dt><dd>Not with any of the conditions we tried: on a cube every one was unstable. The simpler condition that Roemer uses stays bounded.</dd><dt>How sure</dt><dd>Tested in a simplified model for very weak waves, not in Roemer itself.</dd><dt>Next</dt><dd>Roemer keeps its condition. A few short runs of a star are to measure how far out the edge has to be.</dd></dl>
+<!-- /gen:research_summary:outer-boundaries -->
+
+<h2 id="question">Why it is hard</h2>
 <p>Space has no edge, but a computer&rsquo;s grid does. Something must be prescribed there, and it has two duties:</p>
 <ul>
 <li><strong>Absorb.</strong> Waves that arrive must leave and not come back.</li>
@@ -88,7 +93,7 @@ authors of the second paper report that their early tries on a cube failed. This
 <em>Right:</em> how far the constraints are violated, on a logarithmic scale; the wave&rsquo;s largest value at the start is 1. While the wave is inside, they are kept to about a thousandth. When it meets the edge the violation starts there, spreads inwards and reaches the centre, up to a tenth at its largest.
 Made with <a href="https://github.com/ncnielsen/roemer/blob/7450555d62dfc003ae079be917ae81e8940b6649/research/outer-boundaries/tools/render_film.py"><code>tools/render_film.py</code></a> on a cube of 80 points a side.</figcaption></figure>
 
-<h2 id="answer">The answer so far</h2>
+<h2 id="answer">How the answer was found</h2>
 <div class="callout">
 <p><strong>The rule, fixed before the runs:</strong> a condition goes on only if noise does not grow over a hundred crossing times, and if a clean wave breaks the constraints at most a fifth as much as with today&rsquo;s condition.</p>
 <p><strong>The outcome: none did.</strong> The first condition failed on stability, and so did both candidates of the one further round that the rule allowed. Nothing was changed in Roemer.</p>
