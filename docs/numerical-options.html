@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Numerical options — Roemer user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="Roemer user guide: Numerical options.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=a9760c9503">
+	<link rel="canonical" href="https://numericalsolution.com/docs/numerical-options.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Numerical options — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Numerical options.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/numerical-options.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.17.1, chapter 7 of 35</div>
+		<h1>Numerical options</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html" aria-current="page">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#constraint-damping-and-the-time-step">Constraint damping and the time step</a></li><li><a href="#shift-weighted-dissipation">Shift-weighted dissipation</a></li><li><a href="#less-dissipation-inside-a-black-hole">Less dissipation inside a black hole</a></li><li><a href="#the-algebraic-constraints">The algebraic constraints</a></li><li><a href="#the-γᵏ-of-the-ricci-tensor">The Γ̃ᵏ of the Ricci tensor</a></li><li><a href="#the-outer-edge-of-an-open-box">The outer edge of an open box</a></li><li><a href="#the-joins-between-refinement-boxes">The joins between refinement boxes</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
+<p>These keys of a run file change how the equations are solved, not what is solved. Of these only <code>kappa1</code> must be given, about 0.02 over the mass; the others have defaults that suit a first run. The
+<a href="run-files.html">run-file reference</a> shows where they stand. Read a section here before you change its key.</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Key</th><th>What it changes</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="#constraint-damping-and-the-time-step"><code>kappa1</code>, <code>kappa2</code></a></td><td>how fast violations of the constraints are damped, and what that asks of the time step</td></tr>
+<tr><td><a href="#the-damping-divided-by-the-lapse"><code>divide_by_lapse</code></a></td><td>the damping inside a black hole and in a universe whose lapse grows</td></tr>
+<tr><td><a href="#shift-weighted-dissipation"><code>dissipation_shift_weight</code></a></td><td>more dissipation where the shift is large</td></tr>
+<tr><td><a href="#less-dissipation-inside-a-black-hole"><code>dissipation_weight</code></a></td><td>less dissipation inside a black hole</td></tr>
+<tr><td><a href="#the-algebraic-constraints"><code>impose_algebraic_constraints</code></a></td><td>det γ̃ = 1 and a trace-free Ã after every step</td></tr>
+<tr><td><a href="#the-gamma-of-the-ricci-tensor"><code>ricci_gamma</code></a></td><td>the published form of one term of the Ricci tensor</td></tr>
+<tr><td><a href="#the-outer-edge-of-an-open-box"><code>[boundary] kind</code></a></td><td>what the outer edge of the grid follows</td></tr>
+<tr><td><a href="#the-joins-between-refinement-boxes"><code>join_order</code></a></td><td>how a refined box takes its edge from its parent</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>All of them are part of the numerics: a checkpoint does not resume with another value, but <a href="checkpoints.html#branching-from-a-checkpoint">a branch</a> may change it.</p>
+<h2 id="constraint-damping-and-the-time-step"><a class="header" href="#constraint-damping-and-the-time-step">Constraint damping and the time step</a></h2>
+<p>The damping terms decay at the rate 2κ₁α (κ₁(2+κ₂)α for κ₂ &gt; 0), α being the lapse. The time
+integrator can only follow a decay whose rate times the time step stays below a limit: 2.785 for black holes, light and
+cosmological runs (fourth-order Runge–Kutta), 2.512 for stars (third order). Above it the damping itself grows. <code>roemer check</code> warns when the number is above 0.8 of the limit, for a lapse of 1 (isolated bodies) or the lapse of the homogeneous universe
+(cosmological runs), and the run warns once in its log when the lapse it finds brings it there. When the number passes the limit
+itself, the run stops and gives this as its reason, in the message and in the output’s <code>result</code>. (On a GPU the lapse is looked at when an observer
+or a checkpoint is due, so there the warning and the stop can come later.) A smaller <code>kappa1</code> or <code>courant</code> cures it.</p>
+<h3 id="the-damping-divided-by-the-lapse"><a class="header" href="#the-damping-divided-by-the-lapse">The damping divided by the lapse</a></h3>
+<p>Key: <code>[evolution.damping] divide_by_lapse</code>, <code>false</code> by default.</p>
+<p>With <code>true</code>, the program puts κ₁/α in the place of κ₁ in every damping term, as Alic, Kastaun &amp; Rezzolla 2013
+(arXiv:1307.7391) do for CCZ4. The rate is then 2κ₁ everywhere. Two cases ask for it: a lapse that grows without bound, as in the
+expanding <a href="benchmarks.html">Gowdy test</a>, where the constant κ₁ always ends the run; and a black hole’s inside,
+where α → 0 switches the usual damping off. The program never divides by α, so α = 0 is harmless, and the
+limit on the time step inside a hole is the same as far outside. The terms then depend on the slicing (they are no longer covariant in four dimensions). It works with
+<code>z4c</code>, <code>ccz4</code> and <code>z4cc</code>, for every kind of run, on the processor and the GPU.</p>
+<h2 id="shift-weighted-dissipation"><a class="header" href="#shift-weighted-dissipation">Shift-weighted dissipation</a></h2>
+<p>Key: <code>[evolution] dissipation_shift_weight</code>, off by default.</p>
+<p>The
+Kreiss–Oliger strength along each axis xⁱ becomes σᵢ = σ₀ + c_p |βⁱ| at every point and Runge–Kutta stage, with σ₀
+the <code>dissipation</code> and βⁱ the shift of that stage. It is the dissipation of Carroll, Garey, Hirschmann, Neilsen et
+al. 2026 (arXiv:2612.25040, Eq. 45 and Sec. V.5.3; Appendix C.3 for c_p), who use it to suppress noise near the
+horizon; in three dimensions it applies per direction, as there. The value is a number between 0 and 10:
+c_p = 8/3, written 2.6666666666666665, is the strength of the sixth-order dissipation hidden in a one-point upwinded fourth-order
+advection stencil, which matches our operators (32/15 belongs to sixth order). There is no cap. Note that our
+advection terms are already upwinded in that way, so the weight adds the same amount again on top of what the
+stencil carries; the paper’s runs with the weight used centred (compact) advection. On a single puncture the
+weight <a href="https://github.com/ncnielsen/roemer/tree/main/benchmarks/shift_weighted_dissipation">did not lower the constraints</a> near the horizon. The key is part of the numerics, so a branch
+may switch it on or off.</p>
+<h2 id="less-dissipation-inside-a-black-hole"><a class="header" href="#less-dissipation-inside-a-black-hole">Less dissipation inside a black hole</a></h2>
+<p>Key: <code>[evolution] dissipation_weight = "sqrt_chi"</code>; <code>"one"</code>, the default, is the plain dissipation.</p>
+<p>The strength
+of the Kreiss–Oliger dissipation is multiplied by √χ at every point and Runge–Kutta stage, and is 0 where χ is not positive. √χ goes to 0 at a puncture and to 1
+far away (it is the W of arXiv:2404.01137, whose Eq. 20 weights the dissipation in the same way). It is meant for a black hole with few cells, which the plain
+dissipation can set in motion (<a href="black-holes.html#resolution-of-a-black-hole">Resolution of a black hole</a>). What to know:</p>
+<ul>
+<li>With <code>dissipation_shift_weight</code> the whole σᵢ = σ₀ + c_p |βⁱ| is multiplied.</li>
+<li>It acts on all variables of the spacetime and on matter fields on the same points (electromagnetic, scalar and Proca fields), which get the same
+dissipation as the spacetime. The fluid of stars and of cosmological runs has no such dissipation and is not touched.</li>
+<li>The outer band of the grid has no dissipation, with or without the key.</li>
+<li>In a cosmological run χ falls as 1/a², so the dissipation falls as 1/a everywhere, not only in a collapsing region. Where χ &gt; 1 it is stronger than the plain one.</li>
+<li>It works with all four formulations and every kind of run on the processor and the GPU (several cards and RAM expansion included; on cards tested in
+emulation only). <code>formulation = "gh"</code> and <code>system = "scalar_gauss_bonnet"</code> have no χ and refuse the key, and so does <code>cowling = true</code>.</li>
+<li><strong>Not measured yet:</strong> its effect on gravitational waves, on the noise at the edges of refinement boxes, and on a binary.</li>
+<li>The key is part of the numerics: a checkpoint of a run without it does not resume with it, but a branch may switch it on or off.</li>
+</ul>
+<h2 id="the-algebraic-constraints"><a class="header" href="#the-algebraic-constraints">The algebraic constraints</a></h2>
+<p>Key: <code>[evolution] impose_algebraic_constraints</code>, <code>false</code> by default.</p>
+<p>The conformal metric has det γ̃ = 1 and
+the conformal extrinsic curvature is trace-free by definition, but the discretised equations keep that only up to truncation error, and
+nothing takes a violation away again. With <code>true</code> both are imposed after every step: γ̃ᵢⱼ is multiplied by (det γ̃)^(−1/3), then
+⅓ γ̃ᵢⱼ γ̃ᵏˡÃₖₗ is subtracted from Ãᵢⱼ. χ, K̂ and all other variables stay as they are, so the volume element and the trace of the extrinsic
+curvature are those of the plain step; the physical metric γ̃ᵢⱼ/χ changes by the violation that is removed. What to know:</p>
+<ul>
+<li>It works with all four formulations, on one grid and on refined levels, with every kind of matter, on the processor and the
+GPU (also on several cards and with RAM expansion). <code>formulation = "gh"</code> and <code>system = "scalar_gauss_bonnet"</code> have no such variables and refuse the key, and so
+does <code>cowling = true</code>.</li>
+<li>It is done once per step of each box, after its boundary band is filled and before finer boxes, the parent or the fluid read the box.
+Some codes do it after every Runge–Kutta substep instead (Hilditch et al. 2013, arXiv:1212.2901, name one of each kind). For the fluids’
+integrator, whose stages enter its later sums, that would lower the order in time from 3 to 2.</li>
+<li>Points that a box takes from its parent when it moves are interpolated; they satisfy the two constraints again after the box’s next step.</li>
+<li>When it helps: <a href="benchmarks.html#with-the-algebraic-constraints-imposed">noise that violates them grows without limit</a> otherwise.</li>
+<li>The key is part of the numerics: a checkpoint of a run without it does not resume with it, but a branch may switch it on or off.</li>
+</ul>
+<p><a id="the-gamma-of-the-ricci-tensor"></a></p>
+<h2 id="the-γᵏ-of-the-ricci-tensor"><a class="header" href="#the-γᵏ-of-the-ricci-tensor">The Γ̃ᵏ of the Ricci tensor</a></h2>
+<p>Key: <code>[evolution] ricci_gamma</code>, <code>"evolved"</code> by default, for <code>formulation = "z4c"</code> only.</p>
+<p>The conformal Ricci tensor contains
+Γ̃ᵏ once without a derivative, in the term Γ̃ᵏ Γ̃₍ᵢⱼ₎ₖ. The solver’s Z4c takes the evolved Γ̃ᵏ there. <code>"from_metric"</code> takes γ̃ˡᵐ Γ̃ᵏₗₘ, computed from the conformal
+metric, which is what the papers on Z4c print (Bernuzzi &amp; Hilditch 2010, arXiv:0912.2920; Cao &amp; Hilditch 2012, arXiv:1111.2177; Hilditch et al. 2013,
+arXiv:1212.2901). The two are the same where the constraint Γ̃ᵏ = γ̃ˡᵐ Γ̃ᵏₗₘ holds. What to know:</p>
+<ul>
+<li>Choose <code>"from_metric"</code> to compare with a code that evolves the published equations. The choice can matter: for the gauge wave of amplitude 0.1 with κ₁ = 1 the largest error of γ_xx
+after 50 crossing times is about seven times larger with <code>"from_metric"</code> (<code>verification/published-ricci/PLAN.md</code>).</li>
+<li>The other formulations have no such choice and refuse the key: BSSN always computes it from the metric, and CCZ4 and Z4cc take the evolved one, which is their published form. So do
+<code>formulation = "gh"</code> and <code>system = "scalar_gauss_bonnet"</code>, and <code>cowling = true</code>.</li>
+<li>It works with every kind of matter, on one grid and refined levels, on the processor and the GPU (also on several cards and with RAM expansion).</li>
+<li>The <code>constraints</code> and <code>waves</code> observers measure both forms in the same way, with the evolved Γ̃ᵏ.</li>
+<li>The key is part of the numerics: a checkpoint of a run without it does not resume with it, but a branch may change it.</li>
+</ul>
+<h2 id="the-outer-edge-of-an-open-box"><a class="header" href="#the-outer-edge-of-an-open-box">The outer edge of an open box</a></h2>
+<p>Key: <code>[boundary] kind</code>. It sets what the outermost three points on each side of the coarsest grid follow. Both
+values use the Sommerfeld condition: every variable u of the spacetime, and of matter fields on the same points, is taken as a wave that runs outwards on top of its value
+u₀ far away, ∂ₜu = −v (∂ᵣu + (u − u₀)/r).</p>
+<ul>
+<li><code>"interior_rate"</code>, the default, adds what the evolution equations give besides such a wave: the difference between the rate of change and the Sommerfeld
+condition’s at the nearest point inside the band, times r_inside/r. Parts of the solution that are not outgoing waves, such as the field of a body that moves, then change at the edge much as they do inside.</li>
+<li><code>"sommerfeld"</code> is the condition alone.</li>
+</ul>
+<p>What to know:</p>
+<ul>
+<li>With the default the lapse near the edge can drift in long runs, because the edge follows the interior’s own rate. The plain condition’s term (u − u₀)/r pulls every variable towards its value far away.</li>
+<li><strong>Which of the two is better for black holes is not known.</strong> If the edge matters to a result, compare both, and a box twice as large.</li>
+<li><strong>Neither holds a star at rest whose edge is close:</strong> at 2.6 times the star’s radius its central density drifts by 0.4 to 2 % within t = 50, down with the default and up with the plain condition. Keep the edge <a href="known-limitations.html#star-near-the-edge">well away from a star</a>.</li>
+<li>It works for black holes, boson and Proca stars and stars of fluid, on one grid and on refined levels, on the processor and the GPU (several cards, two computers and
+RAM expansion included; on cards tested in emulation only). The refined boxes take their edges from the next coarser level either way.</li>
+<li><code>"periodic"</code> boxes have no edge. With <code>cowling = true</code>, where the spacetime is not evolved, the table is refused; <code>formulation = "gh"</code> and <code>system = "scalar_gauss_bonnet"</code> have
+boundaries of their own, with the words of their pages. The fluid’s and the magnetic field’s own boundary (<code>[fluid.magnetic] outer_boundary</code>) is not touched.</li>
+<li>The key is part of the numerics: a checkpoint of a run with one value does not resume with the other, but a branch may change it.</li>
+</ul>
+<h2 id="the-joins-between-refinement-boxes"><a class="header" href="#the-joins-between-refinement-boxes">The joins between refinement boxes</a></h2>
+<p>Key: <code>[evolution] join_order</code>, 4 by default.</p>
+<p>A box takes the outermost three points on each side from the next coarser level, its parent, at every
+stage of a step, and so do the points it newly covers when it moves or the boxes are laid out anew. In space the values are interpolated with a Lagrange polynomial through 4 points of the parent
+per axis, exact for cubic functions, with an error of fourth order in the spacing; with <code>join_order = 6</code> through 6 points, exact for degree 5, with an error of sixth order. What to know:</p>
+<ul>
+<li><strong>It is an experiment.</strong> Whether it improves a black-hole run is not known. The other errors at a join stay: the interpolation in time, and the finer box’s values copied to the coincident points of its parent, are the same with both.</li>
+<li><strong>It needs more room.</strong> A box must lie at least 5 cells of its parent inside its parent’s faces, with 4 points 4 cells. A box without that room is refused before the first step with its level and place; a box that moves
+stops the run when it comes closer, and adaptive boxes are cut there. Give the parent more points, or place the boxes further in.</li>
+<li>Black holes and boson and Proca stars take it, on the processor and the GPU (several cards and two computers included; on cards tested in emulation only). Stars of fluid, <code>formulation = "gh"</code> and <code>system = "scalar_gauss_bonnet"</code> refuse
+6, and one level refuses the key, because it has no join.</li>
+<li>Filling the edges reads 216 points in the place of 64 for each value; the planner of a run on several cards counts that.</li>
+<li>The key is part of the numerics: a checkpoint of a run with one value does not resume with the other, but a branch may change it if the boxes have the room.</li>
+</ul>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="run-file-keys.html"><small>&larr; Previous</small>Every key of a run file</a>
+	<a class="next" href="checkpoints.html"><small>Next &rarr;</small>Checkpoints: stopping, resuming, branching</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

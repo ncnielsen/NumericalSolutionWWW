@@ -40,47 +40,17 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 17 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 21 of 35</div>
 		<h1>Scalar–Gauss–Bonnet gravity</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html" aria-current="page">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#the-theory-and-the-formulation">The theory and the formulation</a></li><li><a href="#excision-in-this-theory">Excision in this theory</a></li><li><a href="#run-files">Run files</a></li><li><a href="#a-check-without-another-code">A check without another code</a></li><li><a href="#verification">Verification</a></li><li><a href="#what-to-check-in-your-own-run">What to check in your own run</a></li><li><a href="#not-yet">Not yet</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html" aria-current="page">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#run-files">Run files</a></li><li><a href="#what-to-check-in-your-own-run">What to check in your own run</a></li><li><a href="#a-check-without-another-code">A check without another code</a></li><li><a href="#not-yet">Not yet</a></li><li><a href="#the-theory-and-the-formulation">The theory and the formulation</a></li><li><a href="#excision-in-this-theory">Excision in this theory</a></li><li><a href="#verification">Verification</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
-<p><em>See also the <a href="validation.html#known-limitations-of-release-011">known limitations</a>.</em> Roemer evolves a theory beyond general relativity: a scalar field φ
+<p><em>See also the <a href="known-limitations.html#excised-spin">known limitations</a>.</em> Roemer evolves a theory beyond general relativity: a scalar field φ
 coupled to the Gauss–Bonnet curvature 𝒢 = R_abcd R^abcd − 4 R_ab R^ab + R², in which black holes grow scalar hair. The full,
 non-linear equations are solved, not an expansion in the coupling.</p>
-<h2 id="the-theory-and-the-formulation"><a class="header" href="#the-theory-and-the-formulation">The theory and the formulation</a></h2>
-<p>The shift-symmetric theory, β(φ) = λφ, in the normalization of East &amp; Ripley 2021 (PRD 103, 044040, arXiv:2011.03547; their
-V = α = 0). The coupling λ has the dimension of length². The scalar obeys □φ + λ𝒢 = 0; the metric equation contains
-second derivatives of φ multiplied by the curvature.</p>
-<p>The equations are evolved in the <strong>modified harmonic gauge</strong> of Kovács &amp; Reall 2020 (arXiv:2003.08398), in which they are
-well-posed at weak coupling: the gauge condition uses g̃^ab = g^ab − Ã n^a n^b and the constraint terms ĝ^ab = g^ab − Â n^a n^b,
-with (Ã, Â) = (0.2, 0.4) by default as in East &amp; Ripley. The fields are g_ab, ∂_t g_ab, φ, ∂_t φ and the gauge source H_a. The second
-time derivatives enter the equations linearly but not diagonally, so an 11 × 11 linear system is solved at every point;
-where it has no solution (too strong a coupling) the run stops. Grids, refinement, dissipation and excision are those of
-<a href="generalized-harmonic.html">the generalized harmonic formulation</a>.</p>
-<h2 id="excision-in-this-theory"><a class="header" href="#excision-in-this-theory">Excision in this theory</a></h2>
-<p>Three things differ from the generalized harmonic runs:</p>
-<ul>
-<li><strong>The coupling is switched off inside the horizon.</strong> It falls smoothly to zero between two radii (<code>switch_off</code>), both
-inside the horizon, so that the excised surface lies in general relativity with a free scalar. For a spinning hole
-the radii are Kerr–Schild radii, constant on the horizon. East &amp; Ripley (Sec. III C) name this as an alternative to
-excising close to the horizon.</li>
-<li><strong>A term against the shortest waves</strong> (<code>shift_term</code>). Inside the horizon the shift exceeds the speed of light, and the centred
-second difference then lets waves of a few grid points grow. The term (β^i)² δ_i⁶u/(12h²), which vanishes like h⁴, removes
-that growth from the shifted wave equation.</li>
-<li><strong>More dissipation</strong>: 0.5 by default. The modified gauge keeps mixed second derivatives that cancel in harmonic gauge, and the centred
-differences treat ∂_x² and ∂_x∂_y differently at wavelengths of a few grid points. In flat space without any coupling these
-waves then grow at a rate of up to 0.25/h for (Ã, Â) = (0.2, 0.4), and of 0.018/h with dissipation 0.1; from 0.15 on none
-grows. The coupling raises the need: in flat space with a constant ∂_i∂_jφ, dissipation 0.5 keeps all waves from growing up to
-λ |∂_i∂_jφ| ≈ 0.01 and 1.0 up to 0.02, while with exact derivatives nothing grows there (<code>solver/examples/mgh_symbol.rs</code>). For
-λ = 0.07M² without spin, λ ∂_r²φ is about 0.011 on the horizon (decoupling limit), so such runs are close to that limit: if
-one fails at a strong coupling, try <code>dissipation = 1.0</code>. At λ = 0.07M² without spin and h = 0.1M that changed the scalar on the horizon by at most 0.33 % between 10M and 60M. Around a hole, runs with 0.1 fail within a few M at h = 0.1M.</li>
-</ul>
-<p>The zone between <code>outer</code> and the horizon must be resolved. At spin 0.7 and h = 0.1M, a zone that ended 0.06M inside
-the horizon at the poles changed the scalar on the horizon by 5 %. Repeat a run with other radii to see their effect.</p>
 <h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
 <pre><code class="language-toml">format = 4
 defaults = "0.17"
@@ -124,18 +94,6 @@ every = 1.6
 to its static profile in about 25M to 50M. The observer <code>horizon</code> writes the scalar averaged over the area of the apparent
 horizon, the area, the irreducible mass, the angular momentum and the mass (the area may shrink in this theory);
 <code>constraint</code> writes the RMS of the gauge constraint. The run above takes about 12 minutes on an RTX 4090.</p>
-<h2 id="a-check-without-another-code"><a class="header" href="#a-check-without-another-code">A check without another code</a></h2>
-<p>At weak coupling the average of the static scalar over the horizon of a Kerr hole of mass M and spin parameter a is an integral. The horizon’s
-area element is uniform in cos θ, so only the l = 0 part of the source contributes:</p>
-<pre><code class="language-text">⟨φ⟩ = λ ∫_{r₊}^∞ dr/Δ(r) ∫_{r₊}^r dr′ ½ ∫ (r′² + a² cos²θ) 𝒢(r′, θ) d cos θ,   Δ = r² − 2Mr + a²
-</code></pre>
-<p>For a = 0 it is (11/6) λ/M²; for a = 0.7M it is 1.627 λ/M². A run at weak coupling (say λ = 0.001M²) should approach
-these values once the scalar has settled.</p>
-<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
-<p>Compared with East &amp; Ripley 2021 (Fig. 2: the scalar averaged over the horizon, λ = 0.07M², spins 0 and 0.7M): passed,
-by criteria set before the runs but without an error bar. Results:
-<a href="https://numericalsolution.com/verification/beyond-gr.html">Beyond general relativity</a>. The tests are in
-<code>solver/src/spacetime/sgb/</code> (<code>cargo test --release -p roemer-core sgb::</code>).</p>
 <h2 id="what-to-check-in-your-own-run"><a class="header" href="#what-to-check-in-your-own-run">What to check in your own run</a></h2>
 <ul>
 <li><strong>The switch-off zone.</strong> The result must not depend on where inside the horizon the coupling is switched off
@@ -145,10 +103,52 @@ this needs h = 0.05M or finer.</li>
 order, so an error bar cannot always be read off them.</li>
 <li><strong>Dissipation.</strong> On finer grids the shortest waves can grow (East &amp; Ripley’s Fig. 1; <code>gpu/examples/sgb_hyperbolicity.rs</code>
 measures it). With dissipation 1.0 the modified gauge shows practically no growth; at the default 0.5 a slow growth
-remains, from the differences at the shortest waves, not from the equations (see “More dissipation” above).</li>
+remains, from the differences at the shortest waves, not from the equations (see “More dissipation” under <a href="#excision-in-this-theory">Excision in this theory</a>).</li>
 </ul>
+<h2 id="a-check-without-another-code"><a class="header" href="#a-check-without-another-code">A check without another code</a></h2>
+<p>At weak coupling the average of the static scalar over the horizon of a Kerr hole of mass M and spin parameter a is an integral. The horizon’s
+area element is uniform in cos θ, so only the l = 0 part of the source contributes:</p>
+<pre><code class="language-text">⟨φ⟩ = λ ∫_{r₊}^∞ dr/Δ(r) ∫_{r₊}^r dr′ ½ ∫ (r′² + a² cos²θ) 𝒢(r′, θ) d cos θ,   Δ = r² − 2Mr + a²
+</code></pre>
+<p>For a = 0 it is (11/6) λ/M²; for a = 0.7M it is 1.627 λ/M². A run at weak coupling (say λ = 0.001M²) should approach
+these values once the scalar has settled.</p>
 <h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
 <p>Couplings other than β = λφ, a potential, moving and binary black holes, scalar and gravitational radiation at large radii.</p>
+<h2 id="the-theory-and-the-formulation"><a class="header" href="#the-theory-and-the-formulation">The theory and the formulation</a></h2>
+<p>The shift-symmetric theory, β(φ) = λφ, in the normalization of East &amp; Ripley 2021 (PRD 103, 044040, arXiv:2011.03547; their
+V = α = 0). The coupling λ has the dimension of length². The scalar obeys □φ + λ𝒢 = 0; the metric equation contains
+second derivatives of φ multiplied by the curvature.</p>
+<p>The equations are evolved in the <strong>modified harmonic gauge</strong> of Kovács &amp; Reall 2020 (arXiv:2003.08398), in which they are
+well-posed at weak coupling: the gauge condition uses g̃^ab = g^ab − Ã n^a n^b and the constraint terms ĝ^ab = g^ab − Â n^a n^b,
+with (Ã, Â) = (0.2, 0.4) by default as in East &amp; Ripley. The fields are g_ab, ∂_t g_ab, φ, ∂_t φ and the gauge source H_a. The second
+time derivatives enter the equations linearly but not diagonally, so an 11 × 11 linear system is solved at every point;
+where it has no solution (too strong a coupling) the run stops. Grids, refinement, dissipation and excision are those of
+<a href="generalized-harmonic.html">the generalized harmonic formulation</a>.</p>
+<h2 id="excision-in-this-theory"><a class="header" href="#excision-in-this-theory">Excision in this theory</a></h2>
+<p>Three things differ from the generalized harmonic runs:</p>
+<ul>
+<li><strong>The coupling is switched off inside the horizon.</strong> It falls smoothly to zero between two radii (<code>switch_off</code>), both
+inside the horizon, so that the excised surface lies in general relativity with a free scalar. For a spinning hole
+the radii are Kerr–Schild radii, constant on the horizon. East &amp; Ripley (Sec. III C) name this as an alternative to
+excising close to the horizon.</li>
+<li><strong>A term against the shortest waves</strong> (<code>shift_term</code>). Inside the horizon the shift exceeds the speed of light, and the centred
+second difference then lets waves of a few grid points grow. The term (β^i)² δ_i⁶u/(12h²), which vanishes like h⁴, removes
+that growth from the shifted wave equation.</li>
+<li><strong>More dissipation</strong>: 0.5 by default. The modified gauge keeps mixed second derivatives that cancel in harmonic gauge, and the centred
+differences treat ∂_x² and ∂_x∂_y differently at wavelengths of a few grid points. In flat space without any coupling these
+waves then grow at a rate of up to 0.25/h for (Ã, Â) = (0.2, 0.4), and of 0.018/h with dissipation 0.1; from 0.15 on none
+grows. The coupling raises the need: in flat space with a constant ∂_i∂_jφ, dissipation 0.5 keeps all waves from growing up to
+λ |∂_i∂_jφ| ≈ 0.01 and 1.0 up to 0.02, while with exact derivatives nothing grows there (<code>solver/examples/mgh_symbol.rs</code>). For
+λ = 0.07M² without spin, λ ∂_r²φ is about 0.011 on the horizon (decoupling limit), so such runs are close to that limit: if
+one fails at a strong coupling, try <code>dissipation = 1.0</code>. At λ = 0.07M² without spin and h = 0.1M that changed the scalar on the horizon by at most 0.33 % between 10M and 60M. Around a hole, runs with 0.1 fail within a few M at h = 0.1M.</li>
+</ul>
+<p>The zone between <code>outer</code> and the horizon must be resolved. At spin 0.7 and h = 0.1M, a zone that ended 0.06M inside
+the horizon at the poles changed the scalar on the horizon by 5 %. Repeat a run with other radii to see their effect.</p>
+<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
+<p>Compared with East &amp; Ripley 2021 (Fig. 2: the scalar averaged over the horizon, λ = 0.07M², spins 0 and 0.7M): passed,
+by criteria set before the runs but without an error bar. Results:
+<a href="https://numericalsolution.com/verification/beyond-gr.html">Beyond general relativity</a>. The tests are in
+<code>solver/src/spacetime/sgb/</code> (<code>cargo test --release -p roemer-core sgb::</code>).</p>
 		</div>
 	</div>
 </div>

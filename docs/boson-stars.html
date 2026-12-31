@@ -40,23 +40,44 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 24 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 28 of 35</div>
 		<h1>Boson stars: the complex scalar field</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html" aria-current="page">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#conventions">Conventions</a></li><li><a href="#equilibrium-stars">Equilibrium stars</a></li><li><a href="#run-files">Run files</a></li><li><a href="#binaries-the-adjusted-superposition">Binaries: the adjusted superposition</a></li><li><a href="#in-code">In code</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html" aria-current="page">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#run-files">Run files</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#equilibrium-stars">Equilibrium stars</a></li><li><a href="#binaries-the-adjusted-superposition">Binaries: the adjusted superposition</a></li><li><a href="#in-code">In code</a></li><li><a href="#verification">Verification</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>A complex scalar field is built-in matter, and boson stars, its self-gravitating
 equilibrium solutions, are a kind of initial data: single stars, boosted stars and binaries, on the processor
 and on the graphics card (computationally equivalent, identical to the last bit). The run-file kind <code>boson_star</code> and the observer <code>noether</code> are entries of the
-run-file registry, built in (<a href="extensions.html#built-in-pieces-with-build-functions-boson-and-proca-stars">Extending the software</a>).</p>
-<blockquote>
-<p><strong>Known limitation.</strong> Collisions of boson stars: the published test has not been made yet. Stars in
-equilibrium are compared with published values: failed, two of ten numbers for boson and Proca stars miss their criterion,
-by 0.05 % and 0.2 % (<a href="https://numericalsolution.com/verification/fundamental-fields.html">Fundamental fields</a>).</p>
-</blockquote>
+run-file registry, built in (<a href="design.html#built-in-pieces-with-build-functions-boson-and-proca-stars">Design</a>).</p>
+<h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
+<p>With <code>system = "complex_scalar"</code> at the top of the <a href="run-files.html">run file</a>:</p>
+<pre><code class="language-toml">[complex_scalar]
+potential = "mini"           # "mini", "self_interacting" (with lambda) or "solitonic" (with sigma0)
+# lambda = 40.0
+# sigma0 = 0.2
+[initial_data]
+kind = "boson_star"
+superposition = "adjusted"   # two stars: "adjusted" (Helfer et al. 2021 eq. 45, the default) or "plain" (eq. 43)
+dr = 0.001                   # radial step of the equilibrium solve
+[[initial_data.star]]
+central_amplitude = 0.0124   # A(0) of φ = A(r) e^{i(ωt + phase)}
+position = [-20.0, 0.0, 0.0]
+velocity = [0.1, 0.0, 0.0]   # a Lorentz-boosted star (Helfer et al. sec. 2.4)
+phase = 0.0
+[[initial_data.star]]
+central_amplitude = 0.0124
+position = [20.0, 0.0, 0.0]
+velocity = [-0.1, 0.0, 0.0]
+[[observe]]
+kind = "noether"             # t, N (the boson number over all boxes), max_abs_phi (largest |φ| on the finest level)
+every = 1.0
+</code></pre>
+<p>Every box of the run carries the field; boxes that move, merge or are regridded keep it. A single star starts with
+its own lapse and shift (the boosted ones for a moving star); several stars start with α = (det γ)^(−1/6) and β = 0,
+as in Helfer et al. <code>[device] kind = "gpu"</code> runs them on the graphics card with computationally equivalent results.</p>
 <p><strong>Tracking.</strong> With <code>[grid.chains]</code> each star is tracked, and its boxes follow it as boxes follow punctures,
 merging when the stars meet. The star’s position is the centroid of |φ|² on the common region, the level below the
 chains, where every point counts for the nearest star. The <code>track</code> observer writes the positions (<code>x1 y1 z1</code> …).</p>
@@ -114,32 +135,6 @@ counted along the family from weak stars on; it is the lightest of these three. 
 Where that is impossible, it stops with an error that says so: with the amplitude within 10⁻⁷ of the turning point, relative, and with a very thin wall (seen at σ₀ = 0.03) already somewhat further from it. The remedy is a slightly different amplitude.
 <em>Range tested:</em> both turning points at σ₀ = 0.03, 0.042, 0.071, 0.099 and 0.127.</p>
 <p>The stable branch lies at amplitudes below the maximum mass, the unstable branch above it.</p>
-<h2 id="run-files"><a class="header" href="#run-files">Run files</a></h2>
-<p>With <code>system = "complex_scalar"</code> at the top of the <a href="run-files.html">run file</a>:</p>
-<pre><code class="language-toml">[complex_scalar]
-potential = "mini"           # "mini", "self_interacting" (with lambda) or "solitonic" (with sigma0)
-# lambda = 40.0
-# sigma0 = 0.2
-[initial_data]
-kind = "boson_star"
-superposition = "adjusted"   # two stars: "adjusted" (Helfer et al. 2021 eq. 45, the default) or "plain" (eq. 43)
-dr = 0.001                   # radial step of the equilibrium solve
-[[initial_data.star]]
-central_amplitude = 0.0124   # A(0) of φ = A(r) e^{i(ωt + phase)}
-position = [-20.0, 0.0, 0.0]
-velocity = [0.1, 0.0, 0.0]   # a Lorentz-boosted star (Helfer et al. sec. 2.4)
-phase = 0.0
-[[initial_data.star]]
-central_amplitude = 0.0124
-position = [20.0, 0.0, 0.0]
-velocity = [-0.1, 0.0, 0.0]
-[[observe]]
-kind = "noether"             # t, N (the boson number over all boxes), max_abs_phi (largest |φ| on the finest level)
-every = 1.0
-</code></pre>
-<p>Every box of the run carries the field; boxes that move, merge or are regridded keep it. A single star starts with
-its own lapse and shift (the boosted ones for a moving star); several stars start with α = (det γ)^(−1/6) and β = 0,
-as in Helfer et al. <code>[device] kind = "gpu"</code> runs them on the graphics card with computationally equivalent results.</p>
 <h2 id="binaries-the-adjusted-superposition"><a class="header" href="#binaries-the-adjusted-superposition">Binaries: the adjusted superposition</a></h2>
 <p>Adding two stars’ metrics as γ = γ_A + γ_B − δ (“plain”, Helfer et al. eq. 43) changes each star’s volume element
 at its centre by the companion’s γ_B(x_A) − δ: a small excess of mass that can make the stars pulsate or collapse
@@ -164,6 +159,9 @@ println!("N on the grid = {}", noether_charge(&amp;g));
 <p>On the GPU the field’s kernels come with the grid (<code>roemer_gpu::GpuZ4c::for_grid</code>, or
 <code>complex_scalar::complex_scalar_cuda</code> for your own use); tests GF26, GF27 and GR28 compare every value with the
 processor’s.</p>
+<h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
+<p>Stars in equilibrium are compared with published values, and two of ten numbers for boson and Proca stars miss their criterion, by 0.05 % and 0.2 %; collisions of boson stars have not been compared with a published test
+(<a href="https://numericalsolution.com/verification/fundamental-fields.html">Fundamental fields</a>).</p>
 		</div>
 	</div>
 </div>

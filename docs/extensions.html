@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 9 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 13 of 35</div>
 		<h1>Extending the software: extensions</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html" aria-current="page">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#when-to-write-an-extension">When to write an extension</a></li><li><a href="#what-an-extension-cannot-do">What an extension cannot do</a></li><li><a href="#the-interface">The interface</a></li><li><a href="#writing-one">Writing one</a></li><li><a href="#building-a-program-with-extensions">Building a program with extensions</a></li><li><a href="#why-compiled-in">Why compiled in</a></li><li><a href="#keeping-extensions-working">Keeping extensions working</a></li><li><a href="#pieces-of-run-files-the-registry">Pieces of run files: the registry</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>Sooner or later a research project outgrows what a run file can say. When that happens, you shouldn’t have to fork the
 software to carry on: it’s built to be extended without changing it. Two extension points cover most needs:</p>
@@ -78,6 +78,21 @@ loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>).</p>
 </tbody>
 </table></div>
 </div>
+<h2 id="what-an-extension-cannot-do"><a class="header" href="#what-an-extension-cannot-do">What an extension cannot do</a></h2>
+<ul>
+<li>An extension’s initial data and tables run on refinement boxes of vacuum spacetime (the <code>vacuum_tree</code> system:
+any matter, no fluid). It cannot register initial data for a fluid. Observers may also be registered for the fluid systems (<code>point_star</code>, <code>fluid_tree</code>).</li>
+<li>A source that acts inside a step of the fluid cannot come from an extension: such sources are part of the core
+crates’ fluid tree and GPU stepper.</li>
+<li>On a graphics card run vacuum, the built-in matter and every <code>PointMatter</code>. A <code>Matter</code> with functions of its own runs on the
+processor only; a file that asks for a card with it is refused, with the name of the matter and of its table.</li>
+<li>Boxes that follow objects (<code>[grid.follow]</code>) follow punctures and stars; an extension’s objects get chains of
+boxes (<code>[grid.chains]</code>) at their <code>positions</code>, which stay where they started.</li>
+<li>An extension’s table (its <code>Physics</code>, see <a href="#pieces-of-run-files-the-registry">the registry</a>) keeps no state of its own in checkpoints on vacuum boxes; the matter’s fields are part of
+the boxes’ state.</li>
+<li>Extensions cannot be loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>). The entries are plain data and
+function pointers, and the traits are object-safe, so that a C interface could wrap them without changing them.</li>
+</ul>
 <h2 id="the-interface"><a class="header" href="#the-interface">The interface</a></h2>
 <p>The whole interface is one trait. An extension implements <code>roemer_core::run::extension::Extension</code>:</p>
 <div class="table-wrapper">
@@ -427,60 +442,9 @@ of the place that called the function.</p>
 </div>
 <p>To say another kind, name it: <code>Err(Error::device("…"))</code>. It arrives with the caller of the run as you gave it (in Python as the
 class of that kind), with the name of the table, the kind or the run put before its message.</p>
-<h3 id="built-in-pieces-with-build-functions-boson-and-proca-stars"><a class="header" href="#built-in-pieces-with-build-functions-boson-and-proca-stars">Built-in pieces with build functions: boson and Proca stars</a></h3>
-<p>The registry’s built-in entries are of two sorts. Most pieces (<code>flat</code>, <code>punctures</code>, <code>tov</code>, …, and the observers
-<code>constraints</code> to <code>tracers</code>) are read by the parser and made by the systems themselves; their entries list keys and
-documentation only. The fundamental fields are built-in entries <em>with</em> build functions, written exactly as
-an extension writes its own: <code>kind = "boson_star"</code> and <code>kind = "proca_star"</code> are <code>InitialDataEntry</code>s whose
-<code>InitialData</code> (<code>boson_star::BosonStarSpec</code>, <code>proca::star::ProcaStarSpec</code>) gives the boxes’ matter
-(<code>ComplexScalarField</code>, <code>ProcaField</code>), the stars’ positions (for <code>[grid.chains]</code>), the description and <code>fill_tree</code>;
-<code>noether</code> is one <code>ObserverEntry</code> that <code>requires</code> either kind. They are built in rather than an extension because
-their matter lives in the core crates, whose kernels for graphics cards are built in, and because every program, the Python module and <code>roemer cluster</code> should read these files without a
-list of extensions. Their code (<code>solver/src/run/registry/builtin.rs</code>, <code>fields</code>) is a good second example after the one
-above.</p>
-<p>FUKA’s binary-neutron-star data (<code>kind = "fuka"</code>) are the one built-in entry with a build function that is
-not vacuum: <code>fuka::FukaImport</code> parses the table (with the evolution’s equation of state, which the parser copies
-from <code>[fluid]</code> into it), describes the data set and gives the stars’ centres as its <code>positions</code>, so that chains of
-boxes are laid out about them; the fluid systems (<code>point_star</code>, <code>fluid_tree</code>) fill the boxes from the data on
-LORENE’s import path (<code>runfile::InitialDataSpec::imported</code>), and the values file is hashed into the checkpoint’s
-<code>[inputs]</code> as LORENE’s is. Extensions can’t register fluid initial data yet (below).</p>
-<h3 id="a-built-in-table-with-state-neutrinos"><a class="header" href="#a-built-in-table-with-state-neutrinos">A built-in table with state: <code>[neutrinos]</code></a></h3>
-<p>The neutrino physics (leakage and the M1 transport, <a href="neutrinos.html">Neutrinos</a>) is a table on the registry too:
-<code>[neutrinos]</code> is a built-in <code>SectionEntry</code> with a build function
-and <code>neutrinos</code> a built-in <code>ObserverEntry</code> with one (<code>solver/src/hydro/neutrinos/piece.rs</code>), and the run loop, the runner
-and the run-file reader contain no neutrino code. Its <code>Physics</code>:</p>
-<div class="table-wrapper">
-<div class="table-responsive"><table class="data">
-<thead>
-<tr><th>Hook</th><th><code>[neutrinos]</code></th></tr>
-</thead>
-<tbody>
-<tr><td><code>check</code></td><td>refuses the table without a tabulated equation of state</td></tr>
-<tr><td><code>memory_doubles_per_point</code></td><td>the optical depths (leakage) or the radiation (M1)</td></tr>
-<tr><td><code>setup_fluid</code></td><td>switches the scheme on in the fluid tree after the initial data (the leakage’s first sweeps); its note becomes the output’s attribute <code>neutrinos</code></td></tr>
-<tr><td><code>save_fluid</code>, <code>restore_fluid</code></td><td>the checkpoint sections <code>leakage.tau</code>, or <code>m1.rad</code>, <code>m1.chi</code>, <code>m1.boundary</code> and <code>m1.counters</code></td></tr>
-<tr><td><code>note_fluid</code></td><td>M1’s counters <code>m1_fallbacks</code>, <code>m1_failures</code> in the output’s attributes</td></tr>
-<tr><td><code>fields</code></td><td><code>nu_E</code>, <code>nu_flux_factor</code> for the <code>fields</code> observer (M1)</td></tr>
-</tbody>
-</table></div>
-</div>
-<p>The operator-split sources act inside the core crates’ fluid tree and the GPU’s fluid-tree stepper, which is
-why the entries are built in: a source that acts inside a step of the fluid cannot come from an extension.</p>
-<p><strong>Limits.</strong></p>
-<ul>
-<li>An extension’s initial data and tables run on refinement boxes of vacuum spacetime (the <code>vacuum_tree</code> system:
-any matter, no fluid). Observers may also be registered for the fluid systems (<code>point_star</code>, <code>fluid_tree</code>).</li>
-<li>On a graphics card run vacuum, the built-in matter and every <code>PointMatter</code>. A <code>Matter</code> with functions of its own runs on the
-processor only; a file that asks for a card with it is refused, with the name of the matter and of its table.</li>
-<li>Boxes that follow objects (<code>[grid.follow]</code>) follow punctures and stars; an extension’s objects get chains of
-boxes (<code>[grid.chains]</code>) at their <code>positions</code>, which stay where they started.</li>
-<li>An extension’s <code>Physics</code> on vacuum boxes keeps no state of its own in checkpoints (the matter’s fields are part of
-the boxes’ state). The hooks for stars on refinement boxes (<code>setup_fluid</code>, <code>save_fluid</code>, <code>restore_fluid</code>,
-<code>note_fluid</code>) are used by the built-in <code>[neutrinos]</code> (above); sources that act inside a step are part of the core
-crates’ fluid tree and GPU stepper.</li>
-<li>Extensions cannot be loaded at run time (see <a href="#why-compiled-in">Why compiled in</a>). The entries are plain data and
-function pointers, and the traits are object-safe, so that a C interface could wrap them without changing them.</li>
-</ul>
+<h3 id="built-in-pieces-as-a-second-example"><a class="header" href="#built-in-pieces-as-a-second-example">Built-in pieces as a second example</a></h3>
+<p><a id="built-in-pieces-with-build-functions-boson-and-proca-stars"></a>The program’s own boson and Proca stars are entries with build functions, written exactly as an extension writes its own; their code (<code>solver/src/run/registry/builtin.rs</code>, <code>fields</code>) is a good second
+example after the one above. <a id="a-built-in-table-with-state-neutrinos"></a>How they, FUKA’s binaries and the table <code>[neutrinos]</code> stand on the registry is described under <a href="design.html#built-in-pieces-with-build-functions-boson-and-proca-stars">Design</a>.</p>
 		</div>
 	</div>
 </div>

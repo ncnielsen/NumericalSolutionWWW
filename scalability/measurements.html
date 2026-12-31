@@ -110,6 +110,24 @@
 <p class="small">That binary is the same run in the test of every release from 0.13.0 on. It took 5,287&nbsp;s with 0.13.0, 5,661 with 0.14.0, 5,552 with 0.15.0, 6,770 with 0.16.0, 4,990 with 0.16.1 and 3,787 with 0.17.0. The records do not say what else the computer was doing, so a single value says little. The step on the Xeon was measured on 28 December 2026, with nothing else running.</p>
 </div>
 
+<h2 id="prediction">How well a run&rsquo;s time is predicted</h2>
+<div class="prose">
+<p>The program predicts how long a step takes before the run starts. The predictions below are for black holes and empty space, all from December 2026 (<a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">the record</a>).</p>
+<div class="table-responsive"><table class="data">
+<thead><tr><th>Version and cards</th><th>Grid</th><th>Prediction against the measured time</th></tr></thead>
+<tbody>
+<tr><td>0.17, one RTX 4090</td><td>A binary&rsquo;s boxes, apart and merged; single boxes of 97&sup3; and 193&sup3; points</td><td>within 2&nbsp;%</td></tr>
+<tr><td>0.17, one RX 9070 XT</td><td>The same</td><td>within 5&nbsp;%</td></tr>
+<tr><td>0.16, both cards in two computers</td><td>A binary with 62 million points; single boxes of 193&sup3; and 289&sup3; points</td><td>3 to 4&nbsp;% too short</td></tr>
+<tr><td>The same</td><td>A single box of 97&sup3; points</td><td>the step takes 35&nbsp;% longer (0.088&nbsp;s instead of 0.065)</td></tr>
+<tr><td>0.16, up to four A100</td><td>Black holes</td><td>within 10&nbsp;%</td></tr>
+<tr><td>The same</td><td>A single large box</td><td>23 and 30&nbsp;% too short</td></tr>
+<tr><td>0.16, one RTX 4090</td><td>A universe of 192&sup3; and 256&sup3; points</td><td>5&nbsp;% too long</td></tr>
+</tbody></table></div>
+<p>The times on two computers are rough, because the first computer&rsquo;s processor was busy with other work.</p>
+<p><strong>Older speeds on one RTX 4090.</strong> With 0.14 a coarse step of a binary on seven boxes took 6.4&nbsp;s, of which 1.4&nbsp;s went to the points near the boxes&rsquo; faces. A step of a star coupled to gravity, on 49&sup3; points, took 10.7&nbsp;ms with a development version of 0.4, about 40 times as fast as on eight threads of a laptop.</p>
+</div>
+
 <h2 id="planned">Still to be measured</h2>
 <div class="prose">
 <ul>

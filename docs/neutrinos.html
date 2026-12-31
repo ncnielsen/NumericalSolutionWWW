@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 20 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 24 of 35</div>
 		<h1>Neutrinos: leakage and M1 transport</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html" aria-current="page">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#which-scheme-and-why">Which scheme, and why</a></li><li><a href="#both-nucleons-in-degenerate-matter">Both nucleons in degenerate matter</a></li><li><a href="#how-it-couples-to-the-fluid-and-the-spacetime">How it couples to the fluid and the spacetime</a></li><li><a href="#what-it-gives-you">What it gives you</a></li><li><a href="#checks">Checks</a></li><li><a href="#not-yet-leakage">Not yet (leakage)</a></li><li><a href="#the-m1-transport">The M1 transport</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html" aria-current="page">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#what-it-gives-you">What it gives you</a></li><li><a href="#not-yet-leakage">Not yet (leakage)</a></li><li><a href="#both-nucleons-in-degenerate-matter">Both nucleons in degenerate matter</a></li><li><a href="#which-scheme-and-why">Which scheme, and why</a></li><li><a href="#how-it-couples-to-the-fluid-and-the-spacetime">How it couples to the fluid and the spacetime</a></li><li><a href="#checks">Checks</a></li><li><a href="#the-m1-transport">The M1 transport</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>Hot, dense matter after a merger cools by emitting neutrinos, and the electron neutrinos and antineutrinos change
 its electron fraction Y_e as they go. Both matter for what a merger ejects: how much, how fast, and which elements
@@ -70,6 +70,33 @@ kind = "neutrinos"
 every = 1.0
 </code></pre>
 <p>The other keys and the observer’s columns are in the <a href="run-files.html">run-file reference</a>.</p>
+<h2 id="what-it-gives-you"><a class="header" href="#what-it-gives-you">What it gives you</a></h2>
+<p>The <code>neutrinos</code> observer writes, per species, the energy L (erg/s) and the number N (1/s) the matter emits per
+coordinate time, summed over the composite grid, and the mean energy L/N (MeV); ν_x for the four heavy species
+together. L is the energy lost as Eulerian observers measure it, so ∫ L dt is exactly what τ loses (a budget
+test checks it); the redshift to infinity is not applied.</p>
+<p><strong>The spacing decides the luminosity.</strong> The light of a hot star comes from a thin layer, and the leakage’s luminosities come near their limit only with cells <a href="known-limitations.html#leakage-spacing">far smaller than a star’s grid usually has</a>. The run gives no warning.</p>
+<h2 id="not-yet-leakage"><a class="header" href="#not-yet-leakage">Not yet (leakage)</a></h2>
+<p>Neutrino absorption and heating (leakage only removes; the M1 transport below does both), the redshift of the
+luminosities to infinity, muons. The heavy nuclei’s coherent scattering (Galeazzi et al.’s addition) is not
+included, as in NRPyLeakage.</p>
+<h2 id="both-nucleons-in-degenerate-matter"><a class="header" href="#both-nucleons-in-degenerate-matter">Both nucleons in degenerate matter</a></h2>
+<p>In dense matter protons and neutrons are degenerate, and a reaction that turns one into the other finds many of the final states
+taken. Ruffert et al. slow the beta processes for both nucleons (A13 and A14):</p>
+<p>Y_np = (2Y_e − 1)/(e^{η_p − η_n} − 1) for the absorption of ν_e and the emission of ν̄_e,   Y_pn = e^{η_p − η_n} Y_np for the absorption of ν̄_e and the emission of ν_e.</p>
+<pre><code class="language-toml">[neutrinos]
+scheme = "leakage"           # or "m1"
+nucleon_blocking = "both"    # default "one"
+</code></pre>
+<ul>
+<li><strong><code>"one"</code></strong> uses A13 for Y_e &lt; ½ and A14 for Y_e &gt; ½, with the degeneracies of the table, and leaves the other factor at the free fraction (Y_e or 1 − Y_e). In dense matter with Y_e &lt; ½
+the emission of ν_e and the absorption of ν̄_e are then too large, and what the table’s degeneracies slow is too small by some per cent.</li>
+<li><strong><code>"both"</code></strong> uses both at every Y_e. The degeneracies are those of an ideal gas with the nucleons’ densities, after Ardevol-Pulpillo et al. 2019 (ILEAS, arXiv:1808.00006, B4 to B6): those of a table hold
+the nucleons’ interaction, and with them the factors can become negative or larger than the free fractions. In dilute matter both factors tend to the free fractions. Those of <code>"one"</code> do so only as far as the table’s nucleons are an ideal gas there: with SFHo at 10¹⁰ g/cm³ and 2 MeV its Y_np is 6 % smaller.
+Both nucleons have one mass, the mean of the two; the formulas hold for equal masses only.</li>
+</ul>
+<p>The key acts on the leakage and on M1, which takes its opacities from the same rates. The degeneracies of the neutrinos and the factors of scattering are the same with both choices. Without <code>"beta"</code> among the
+<code>processes</code> the key is refused. <code>"both"</code> has been tested against the formulas and in small runs, not in a merger. The numbers: <code>verification/neutrino-blocking</code> in the repository.</p>
 <h2 id="which-scheme-and-why"><a class="header" href="#which-scheme-and-why">Which scheme, and why</a></h2>
 <p>The frontier reproduction (of Wen et al. 2026, arXiv:2605.30548) evolves neutrinos with THC_M1 next to IllinoisGRMHD.
 THC’s weak rates cite Galeazzi et al. 2013 (Phys. Rev. D 88, 064009) and Radice et al. 2016 (MNRAS 460, 3255);
@@ -82,7 +109,7 @@ Radice et al. 2016 also name for THC. That is the scheme here, equation for equa
 <li><strong>Species</strong>: ν_e, ν̄_e, and ν_x standing for each of ν_μ, ν̄_μ, ν_τ, ν̄_τ (the matter loses four times ν_x’s
 energy).</li>
 <li><strong>Emission</strong>: β-processes (electron capture on protons, positron capture on neutrons), e⁺e⁻ pair annihilation,
-transverse plasmon decay (Ruffert et al. B1–B17), and bremsstrahlung, each with its Pauli blocking factors. By default the beta processes count the degeneracy of one nucleon only (<a href="validation.html#neutrino-blocking">known limitations</a>); <code>nucleon_blocking = "both"</code> counts <a href="#both-nucleons-in-degenerate-matter">both</a>.
+transverse plasmon decay (Ruffert et al. B1–B17), and bremsstrahlung, each with its Pauli blocking factors. By default the beta processes count the degeneracy of one nucleon only (<a href="known-limitations.html#neutrino-blocking">known limitations</a>); <code>nucleon_blocking = "both"</code> counts <a href="#both-nucleons-in-degenerate-matter">both</a>.
 The neutrinos’ degeneracy goes from β-equilibrium in opaque matter to zero in transparent matter as
 1 − e^{−τ} (Ruffert et al. A3–A5).</li>
 <li><strong>Opacities</strong>: scattering on free nucleons and absorption of ν_e on neutrons and ν̄_e on protons, averaged over
@@ -105,23 +132,6 @@ from one spacing.</li>
 </ul>
 <p>The equations with their numbers, the constants and the choices where the paper leaves one are written out at the
 top of the source, <code>solver/src/hydro/neutrinos.rs</code>.</p>
-<h2 id="both-nucleons-in-degenerate-matter"><a class="header" href="#both-nucleons-in-degenerate-matter">Both nucleons in degenerate matter</a></h2>
-<p>In dense matter protons and neutrons are degenerate, and a reaction that turns one into the other finds many of the final states
-taken. Ruffert et al. slow the beta processes for both nucleons (A13 and A14):</p>
-<p>Y_np = (2Y_e − 1)/(e^{η_p − η_n} − 1) for the absorption of ν_e and the emission of ν̄_e,   Y_pn = e^{η_p − η_n} Y_np for the absorption of ν̄_e and the emission of ν_e.</p>
-<pre><code class="language-toml">[neutrinos]
-scheme = "leakage"           # or "m1"
-nucleon_blocking = "both"    # default "one"
-</code></pre>
-<ul>
-<li><strong><code>"one"</code></strong> uses A13 for Y_e &lt; ½ and A14 for Y_e &gt; ½, with the degeneracies of the table, and leaves the other factor at the free fraction (Y_e or 1 − Y_e). In dense matter with Y_e &lt; ½
-the emission of ν_e and the absorption of ν̄_e are then too large, and what the table’s degeneracies slow is too small by some per cent.</li>
-<li><strong><code>"both"</code></strong> uses both at every Y_e. The degeneracies are those of an ideal gas with the nucleons’ densities, after Ardevol-Pulpillo et al. 2019 (ILEAS, arXiv:1808.00006, B4 to B6): those of a table hold
-the nucleons’ interaction, and with them the factors can become negative or larger than the free fractions. In dilute matter both factors tend to the free fractions. Those of <code>"one"</code> do so only as far as the table’s nucleons are an ideal gas there: with SFHo at 10¹⁰ g/cm³ and 2 MeV its Y_np is 6 % smaller.
-Both nucleons have one mass, the mean of the two; the formulas hold for equal masses only.</li>
-</ul>
-<p>The key acts on the leakage and on M1, which takes its opacities from the same rates. The degeneracies of the neutrinos and the factors of scattering are the same with both choices. Without <code>"beta"</code> among the
-<code>processes</code> the key is refused. <code>"both"</code> has been tested against the formulas and in small runs, not in a merger. The numbers: <code>verification/neutrino-blocking</code> in the repository.</p>
 <h2 id="how-it-couples-to-the-fluid-and-the-spacetime"><a class="header" href="#how-it-couples-to-the-fluid-and-the-spacetime">How it couples to the fluid and the spacetime</a></h2>
 <p>The leakage is applied <strong>operator split</strong>, as in THC (Radice et al. 2016, appendix B): each box, at the start of
 each of its steps (a refined box twice per parent step), sweeps its optical depths and changes τ, S_i and D Y_e of
@@ -132,20 +142,11 @@ its cells above the atmosphere by the sources over its step. In the densitized V
 which keeps them positive), the momentum explicitly. Refluxing is untouched (sources are not fluxes). The neutrinos
 that leak are not part of the stress-energy: they stream away freely (Galeazzi et al. sec. II.B), so the spacetime
 sees what the fluid keeps, at every Runge–Kutta stage.</p>
-<h2 id="what-it-gives-you"><a class="header" href="#what-it-gives-you">What it gives you</a></h2>
-<p>The <code>neutrinos</code> observer writes, per species, the energy L (erg/s) and the number N (1/s) the matter emits per
-coordinate time, summed over the composite grid, and the mean energy L/N (MeV); ν_x for the four heavy species
-together. L is the energy lost as Eulerian observers measure it, so ∫ L dt is exactly what τ loses (a budget
-test checks it); the redshift to infinity is not applied.</p>
 <h2 id="checks"><a class="header" href="#checks">Checks</a></h2>
 <p>The leakage is checked against NRPyLeakage’s tests, Ruffert et al.’s rates written out independently, and on
 LS220 (<code>NR_EOS_TABLE=… cargo test --release -p roemer-core leakage_with_a_real_table -- --ignored</code>); with every
 process off a run is computationally equivalent (identical to the last bit) to the run without neutrinos. Results:
 <a href="https://numericalsolution.com/verification/neutron-stars.html">Neutron stars and matter</a>.</p>
-<h2 id="not-yet-leakage"><a class="header" href="#not-yet-leakage">Not yet (leakage)</a></h2>
-<p>Neutrino absorption and heating (leakage only removes; the M1 transport below does both), the redshift of the
-luminosities to infinity, muons. The heavy nuclei’s coherent scattering (Galeazzi et al.’s addition) is not
-included, as in NRPyLeakage.</p>
 <h2 id="the-m1-transport"><a class="header" href="#the-m1-transport">The M1 transport</a></h2>
 <pre><code class="language-toml">[neutrinos]
 scheme = "m1"
@@ -197,7 +198,7 @@ the last two columns, <code>m1_fallbacks</code> and <code>m1_failures</code>, co
 χ = 1/3 and that failed with χ = 1/3 too (the fluid-frame estimate taken); both also end up in the output’s
 attributes of the same names.
 The <code>fields</code> observer writes <code>nu_E</code> and <code>nu_flux_factor</code>. Checkpoints carry the radiation as named sections
-(<code>m1.rad</code>, <code>m1.chi</code>, <code>m1.boundary</code>, <code>m1.counters</code>; <a href="extensions.html#a-built-in-table-with-state-neutrinos">the registry</a>).</p>
+(<code>m1.rad</code>, <code>m1.chi</code>, <code>m1.boundary</code>, <code>m1.counters</code>; <a href="design.html#a-built-in-table-with-state-neutrinos">the registry</a>).</p>
 <p><strong>Memory.</strong> The radiation and χ are 18 values per cell. The states of a step, the flux registers and the work arrays need several times as much. <code>roemer check</code> counts all of it; what it comes to
 on a card is in <a href="gpu.html#how-much-memory-a-run-needs">How much memory a run needs</a>.</p>
 <h3 id="how-it-is-checked"><a class="header" href="#how-it-is-checked">How it is checked</a></h3>
@@ -223,11 +224,7 @@ harmless fall-back to χ = 1/3 (<code>m1_fallbacks</code>).</li>
 <li>The non-linear solve is Newton’s method with R22’s Jacobian rather than the GSL’s Powell hybrid method.</li>
 <li>The heavy-lepton species are one evolved species for all four.</li>
 <li>Where the matter’s Y_e would leave the table, only the ν_e and ν̄_e number changes are limited (see Time
-stepping). We first scaled all of a cell’s changes by one factor: at the table’s edge of Y_e that switched the
-cell’s opacities off, the radiation streamed freely through matter of κΔx ~ 10² (|F| = E at 10¹⁴ g/cm³), and in
-the LS220 hot star on two levels this grew at the stellar surface, just outside the refined box, until the
-primitive recovery failed near t = 50. It was not a refinement effect (the same free streaming was present on one
-level, which only survived longer); with the limits apart both runs reach t = 60.</li>
+stepping).</li>
 <li>Luminosities are not redshifted to infinity; the flux through a sphere is taken from the cell containing each
 quadrature node (no interpolation). With the default of 16 rings this is good to about 0.4 % on a smooth flux and to
 about 2 % on one with short waves of 10 %; with <code>n_theta = 48</code> to about 0.1 %.</li>

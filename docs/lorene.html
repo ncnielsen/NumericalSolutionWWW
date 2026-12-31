@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 22 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 26 of 35</div>
 		<h1>Binary neutron stars: importing LORENE data</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html" aria-current="page">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#building-lorene">Building LORENE</a></li><li><a href="#the-data-sets">The data sets</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#boxes-that-follow-the-stars">Boxes that follow the stars</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html" aria-current="page">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#building-lorene">Building LORENE</a></li><li><a href="#the-data-sets">The data sets</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#boxes-that-follow-the-stars">Boxes that follow the stars</a></li><li><a href="#units-and-conventions">Units and conventions</a></li><li><a href="#how-well-it-works">How well it works</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p><em>On one grid level and on refined grids, with fixed boxes or with boxes that
 follow the stars, on the processor and the GPU.</em></p>
@@ -233,13 +233,6 @@ coordinate radius in the data set, and its central density the largest value eva
 <p>Without centres in the run file, boxes that follow the stars and the <code>track</code> observer are refused, with a pointer
 to <code>lorene-export --centres</code>. Adaptive refinement isn’t available with imported data: its boxes come out of the data
 themselves, and LORENE would have had to evaluate points nobody knew about yet.</p>
-<p>We checked this with a synthetic binary: two TOV stars written in lorene-export’s format (K = 100, Γ = 2, at
-x = ∓9, moving at ±0.3 along y, boosted and superposed), with one chain per star on two levels, coupled to Z4c, to
-t = 4. The run matches <code>kind = "stars"</code> with the same two stars (which sets up the same superposition, without the
-round trip through LORENE’s units) to 2 × 10⁻¹³; the stars move 0.80 along y, and their chains move a cell with
-them; a run stopped and resumed is computationally equivalent, identical to the last bit (<code>lorene::tests::boxes_follow_imported_stars</code>). On the GPU
-the same binary, with tracers and Ψ₄’s modes, gives output computationally equivalent to the processor’s, also when stopped and resumed
-(GR16, run without a card through the GPU crate’s <code>emulate</code> feature).</p>
 <h2 id="units-and-conventions"><a class="header" href="#units-and-conventions">Units and conventions</a></h2>
 <p>LORENE gives coordinates in km, the extrinsic curvature in c/km, the baryon density in kg/m³, the specific
 internal energy in c² and the velocities in c. The software works in G = c = M_sun = 1 and converts with LORENE’s
@@ -265,7 +258,7 @@ the constants it used, and the reader refuses values made with different ones.</
 <p>For the Γ = 2 data sets κ = 0.0332 gives K = 123.6, the value the papers that evolve them quote.</p>
 <h2 id="how-well-it-works"><a class="header" href="#how-well-it-works">How well it works</a></h2>
 <p>The import is checked on the benchmark binary at three spacings (masses, constraints, conversions, a short
-evolution); the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>. The test <code>lorene::tests::lorene_benchmark_on_grids</code> (ignored in the
+evolution), and boxes that follow the stars on a synthetic binary of two known stars; the website has <a href="https://numericalsolution.com/verification/neutron-stars.html">the results</a>. The test <code>lorene::tests::lorene_benchmark_on_grids</code> (ignored in the
 suite, as it needs the evaluated files) reproduces those numbers:
 <code>NR_LORENE_RUNS=bns_h1.0.toml,bns_h0.75.toml,… cargo test --release -p roemer-core lorene_benchmark -- --ignored --nocapture</code>.</p>
 <p>What to check in your own run:</p>
@@ -277,8 +270,7 @@ surface integral of the metric is not a measure of the mass at radii of a few te
 <li><strong>Constraints.</strong> Outside the stars the Hamiltonian constraint stays at the accuracy of the data set itself; inside it
 converges with the spacing; over the whole grid the stars’ surfaces dominate and the convergence is about first order.</li>
 <li><strong>Resolution.</strong> About nine points across a star’s radius are enough to see the stars orbit, not for a merger: the
-rest mass falls at the stars’ surfaces at such coarse spacing. A merger needs refined boxes that follow the stars
-(above).</li>
+rest mass falls at the stars’ surfaces at such coarse spacing. A merger needs refined <a href="#boxes-that-follow-the-stars">boxes that follow the stars</a>.</li>
 </ul>
 <p><strong>Atmosphere.</strong> With the default treatment use <code>rho_atm = 1e-10</code> or more: the recovery’s fallbacks
 for the moving stars’ surface layer sit at 10⁴ and 10⁶ ρ_atm, and with <code>rho_atm = 1e-11</code> a surface cell at
@@ -286,17 +278,12 @@ D ≈ 10⁻⁵ failed after t = 1.5. For lower floors give the fallbacks as dens
 <code>cold_below</code> in <code>[fluid.atmosphere]</code>; see <a href="fluids.html#atmosphere">Atmosphere</a>), as the benchmark run files do.</p>
 <h2 id="what-is-not-there-yet"><a class="header" href="#what-is-not-there-yet">What is not there yet</a></h2>
 <ul>
-<li>Refined grids work with fixed boxes about <code>[grid] centre</code> and with boxes that follow the stars (see above): the
-spacetime is taken at every box’s points and the fluid at every box’s cell centres, both evaluated by LORENE (so
-evaluate again after changing the boxes; a values file made for one level lacks the cell centres, and the run
-says so). Adaptive refinement isn’t available with imported data. A synthetic data set (a TOV star in
-lorene-export’s format) runs on two fixed levels on the processor and, computationally equivalent, on the GPU (tests
-<code>lorene::tests::a_refined_run_from_imported_data</code> and GR15); a synthetic binary with chains likewise (GR16).</li>
+<li>Adaptive refinement: the spacetime is taken at every box’s points and the fluid at every box’s cell centres, both evaluated by LORENE, so the boxes must be known beforehand.
+Evaluate again after changing them; a values file made for one level lacks the cell centres, and the run says so.</li>
 <li>Piecewise-polytropic and tabulated equations of state for LORENE’s data. FUKA’s data are imported with a
 piecewise polytrope, a Γ-law or a nuclear table: see <a href="fuka.html">Importing FUKA data</a>.</li>
-<li><code>[device] kind = "gpu"</code>: refined runs from imported data are checked for computational equivalence with the processor (GR15, run
-without a card through the GPU crate’s <code>emulate</code> feature); one-level runs set up the same objects as on the
-processor and haven’t been tried on a card with imported data yet.</li>
+<li>One-level runs from imported data haven’t been tried on a card yet; they set up the same objects as on the processor. Refined runs are checked for
+computational equivalence with the processor, without a card, through the GPU crate’s <code>emulate</code> feature.</li>
 </ul>
 		</div>
 	</div>

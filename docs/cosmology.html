@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 26 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 31 of 35</div>
 		<h1>Cosmology: curvature perturbations and their gravitational waves</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#a-run-file">A run file</a></li><li><a href="#what-to-check-in-your-own-run">What to check in your own run</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#verification">Verification</a></li><li><a href="#not-yet">Not yet</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html" aria-current="page">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#a-run-file">A run file</a></li><li><a href="#what-to-check-in-your-own-run">What to check in your own run</a></li><li><a href="#the-universe-in-the-box">The universe in the box</a></li><li><a href="#initial-data">Initial data</a></li><li><a href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></li><li><a href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></li><li><a href="#limits">Limits</a></li><li><a href="#verification">Verification</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p><em>Runs on the processor and on the GPU (kernels for NVIDIA and AMD), computationally equivalent, identical to the last bit (the FLRW
 exterior on the processor only). See the <a href="validation.html#known-limitations-of-release-011">known limitations</a>.</em></p>
@@ -54,67 +54,9 @@ exterior on the processor only). See the <a href="validation.html#known-limitati
 radiation domination: the <em>scalar-induced</em> gravitational waves. The standard calculation treats the perturbations
 linearly and the waves at second order. Ning, Zeng, Cai and Wang (2026) computed them for the first time in full
 general relativity, with numerical relativity on a periodic box (Letter arXiv:2612.13329, companion
-arXiv:2612.13345). This chapter describes what Roemer has for the same calculation: the radiation fluid, the
+arXiv:2612.13345). This chapter describes what Roemer has for the same calculation: a run file and what to check in your own run, then the radiation fluid, the
 cosmological gauge, the random initial data and the spectrum. Equation numbers refer to those papers (SM: the
 Letter’s Supplemental Material).</p>
-<h2 id="the-universe-in-the-box"><a class="header" href="#the-universe-in-the-box">The universe in the box</a></h2>
-<p>A cosmological run evolves the Einstein equations (BSSN by default, the papers’ choice; Z4c, CCZ4 and Z4cc also
-work) coupled to a perfect fluid with p = ρ/3 on a periodic cube of side L. There is no rest-mass density: the
-fluid’s evolved variables are the densitized energy and momentum (Ẽ, S̃_i) = √γ (E, S_i), with E = (ρ + p)W² − p,
-S_i = (ρ + p)W² v_i (SM Eq. S5), in flux-conservative form with the fluxes and geometric sources of SM Eqs. S8–S9.
-Because the equation of state is linear, the primitive variables follow without iteration (SM Eqs. S10–S11):</p>
-<p>ρ = √(4E² − 3S²) − E,   v^i = γ^ij S_j/(E + p),   S² = γ^ij S_i S_j.</p>
-<p>The numerics are the papers’ (SM Eqs. S12–S13): WENO-Z5 reconstruction of (ρ, v^i) with the exponent p = 2 and
-ε = 10⁻¹², the metric interpolated to the faces at fourth order, the HLLE flux with the relativistic acoustic
-speeds (c_s = 1/√3), fourth-order differences for the spacetime and the sources, classical RK4, and no
-Kreiss–Oliger dissipation unless you ask for it (it then acts on the spacetime only).</p>
-<p><strong>The FLRW reference and the gauge.</strong> The reference radiation-dominated universe has a_ref = H₀τ, ℋ_ref = 1/τ,
-H_ref = 1/(H₀τ²), starting at τ_ini = 1/H₀ with a_ref = 1 (SM Eq. S17). The shift is zero and the lapse obeys the
-conformal-time 1+log condition (Letter Eq. 2; companion Eq. 18)</p>
-<p>∂_τ α = ℋ_ref α − μ_L a_ref α (K − K_ref),   K_ref = −3H_ref,</p>
-<p>whose homogeneous solution is α = a_ref: the coordinate time is conformal time. The papers’ baseline is μ_L = 4.
-The time step is Δτ = min(C_CFL Δx, C_H/ℋ_ref) with C_CFL = 0.25 and C_H = 0.01 (SM Eq. S16): the second term
-resolves the rapid early expansion: it keeps Δ ln a_ref = 0.01 per step until the grid limit takes over (at
-τ = 0.3 in the papers’ production run, about 2300 steps in all). Constraint damping and
-dissipation make no assumption about K: with BSSN there is no damping at all, and Z4c’s damping terms scale with
-the lapse.</p>
-<p><strong>The error of the time step.</strong> The error of the scale factor goes as C_H⁴ and grows as a_ref²: with C_H = 0.01 it is 3.5·10⁻⁶ at a_ref = 100
-and 1.4·10⁻⁴ at the 628 of the papers’ runs, but with C_H = 0.1 it is 3 % at 100 and 54 % at 600. <code>roemer check</code>, and the run when it starts,
-step one point of a homogeneous universe with the run’s own time steps, and compare it with the exact solution. If the scale factor or the
-Hubble rate is off by more than 10⁻³ at any time, they warn and name a <code>hubble_courant</code> that is good, and the output has the attribute <code>background_error</code>.
-In a perturbed universe (A_ζ = 10⁻²) the proper-volume scale factor changed with the time step as this estimate says, to 1 %. It does not see the error of the grid
-spacing, nor that of waves and sound, which <code>courant</code> limits.</p>
-<p><strong>No largest scale factor.</strong> The homogeneous χ is 1/a_ref². The smallest χ the evolution uses, for the spacetime and for the fluid, follows it: 10⁻⁶/a_ref², a millionth of
-the background’s (<a href="outputs.html">outputs</a>). A homogeneous test universe grows to a_ref = 10⁴ with the scale factor right to 2.8·10⁻⁴ (<code>hubble_courant</code> = 0.003). What limits a long run is
-the time step: with 0.01 its error passes 10⁻³ at a_ref of about 1700, and the warning above says so.</p>
-<h2 id="initial-data"><a class="header" href="#initial-data">Initial data</a></h2>
-<p>The curvature perturbation ζ(x) is a Gaussian random field with the lognormal spectrum (Letter Eq. 1)</p>
-<p>𝒫_ζ(k) = A_ζ/(√(2π) σ) exp[−ln²(k/k⋆)/(2σ²)],   A_ζ = ∫𝒫_ζ d ln k,</p>
-<p>in the convention of SM Eq. S14. On the lattice each Fourier mode n gets a complex Gaussian amplitude with
-variance L³P_ζ(k), P_ζ = 2π²𝒫_ζ/k³, drawn from a generator seeded by the run’s <code>seed</code> and the mode’s wave vector
-alone (SplitMix64 and Box–Muller); the other half of k-space is the complex conjugate, so ζ is real; the mean and
-the Nyquist modes are zero. Two consequences: the same seed gives the same realization at every resolution (a
-convergence study sees one field), and changing A_ζ scales one realization, as the papers’ amplitude scans do. The
-FFT is <code>rustfft</code>.</p>
-<p>The geometry is the growing-mode long-wavelength solution in constant-mean-curvature slicing with normal threading
-(Shibata &amp; Sasaki 1999; Harada et al. 2015), in the BSSN form of Ning, Cai, Wang &amp; Yoo 2026 (arXiv:2608.13206,
-Eqs. 16–17): χ = e^{−2ζ}(1 + f/(2H₀²)), γ̃_ij = δ_ij − p_ij/(3H₀²), K = −3H₀, Ã_ij = p_ij/(3H₀),
-α = 1 − f/(2H₀²), with f and p_ij built from the first and second derivatives of ζ (taken spectrally). The fluid
-then comes from the constraints: E = (R + K² − K_ijK^ij)/16π and S_i = (D_jK^j_i − D_iK)/8π with the evolution’s
-fourth-order differences, so the initial data satisfy both constraints to round-off. The papers choose H₀/k⋆ = 5.</p>
-<h2 id="the-gravitational-wave-spectrum"><a class="header" href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></h2>
-<p>The spectrum is extracted as the Letter does (Eqs. 3–4, SM Eqs. S21–S30). The proper volume defines a scale factor
-a_V = (V/L³)^{1/3} and volume averages ⟨X⟩_V; the expansion rate in the volume’s time is
-H_V = −⟨αK⟩_V/(3⟨α⟩_V). The metric perturbation q_ij = γ_ij/a_V² − δ_ij gives</p>
-<p>D_ij = ∂_τ q_ij/⟨α⟩_V,   ∂_τ q_ij = [−2αK_ij − 2𝓗_V γ_ij]/a_V²,   𝓗_V = −⟨αK⟩_V/3,</p>
-<p>whose Fourier transform is projected onto its transverse-traceless part with the lattice momentum of the
-fourth-order derivative, k_L = [8 sin(kΔx) − sin(2kΔx)]/(6Δx), and averaged over shells:</p>
-<p>Ω_GW(k) = k³/(24π² L³ H_V²) ∫dΩ_k/(4π) Σ_ij |D̂^TT_ij(k)|².</p>
-<p>Shell m holds the modes with round(|n|) = m, at k = 2πm/L, up to N/2. The observer also writes the variant of the
-companion paper (Eq. 42), which projects D^Ã_ij = −2Ã_ij instead. For comparison, <code>cosmology::second_order</code> evolves
-the papers’ realization-matched second-order reference (SM Eqs. S18–S20: the linear Φ and the induced tensor h_ij
-on the FLRW background, Φ = 2ζ/3 initially) on the same lattice with the same steps, and its spectrum uses h′_ij/a_ref
-and H_ref.</p>
 <h2 id="a-run-file"><a class="header" href="#a-run-file">A run file</a></h2>
 <pre><code class="language-toml">format = 4
 defaults = "0.17"
@@ -195,7 +137,67 @@ induced waves of about (k⋆Δx)⁸/(324 A_ζ): 30 at 32³ with k⋆L/2π = 4 an
 small.</li>
 <li><strong>The peak bin.</strong> In small boxes the peak bin holds a few discrete pairs of scalar modes, so the spectrum at one
 instant also moves with the waves’ phase.</li>
+<li><strong>Strong waves need a fine grid, and the program does not warn of one that is too coarse.</strong> At A_ζ = 0.01 a grid of 256³ points gives 24 % too low a peak and 20 % too
+low a total; with 384³ the peak is within 1 %. Take 512³ points for such waves. At A_ζ = 0.004 the peak from 256³ points is 5.7 % low.</li>
 </ul>
+<h2 id="the-universe-in-the-box"><a class="header" href="#the-universe-in-the-box">The universe in the box</a></h2>
+<p>A cosmological run evolves the Einstein equations (BSSN by default, the papers’ choice; Z4c, CCZ4 and Z4cc also
+work) coupled to a perfect fluid with p = ρ/3 on a periodic cube of side L. There is no rest-mass density: the
+fluid’s evolved variables are the densitized energy and momentum (Ẽ, S̃_i) = √γ (E, S_i), with E = (ρ + p)W² − p,
+S_i = (ρ + p)W² v_i (SM Eq. S5), in flux-conservative form with the fluxes and geometric sources of SM Eqs. S8–S9.
+Because the equation of state is linear, the primitive variables follow without iteration (SM Eqs. S10–S11):</p>
+<p>ρ = √(4E² − 3S²) − E,   v^i = γ^ij S_j/(E + p),   S² = γ^ij S_i S_j.</p>
+<p>The numerics are the papers’ (SM Eqs. S12–S13): WENO-Z5 reconstruction of (ρ, v^i) with the exponent p = 2 and
+ε = 10⁻¹², the metric interpolated to the faces at fourth order, the HLLE flux with the relativistic acoustic
+speeds (c_s = 1/√3), fourth-order differences for the spacetime and the sources, classical RK4, and no
+Kreiss–Oliger dissipation unless you ask for it (it then acts on the spacetime only).</p>
+<p><strong>The FLRW reference and the gauge.</strong> The reference radiation-dominated universe has a_ref = H₀τ, ℋ_ref = 1/τ,
+H_ref = 1/(H₀τ²), starting at τ_ini = 1/H₀ with a_ref = 1 (SM Eq. S17). The shift is zero and the lapse obeys the
+conformal-time 1+log condition (Letter Eq. 2; companion Eq. 18)</p>
+<p>∂_τ α = ℋ_ref α − μ_L a_ref α (K − K_ref),   K_ref = −3H_ref,</p>
+<p>whose homogeneous solution is α = a_ref: the coordinate time is conformal time. The papers’ baseline is μ_L = 4.
+The time step is Δτ = min(C_CFL Δx, C_H/ℋ_ref) with C_CFL = 0.25 and C_H = 0.01 (SM Eq. S16): the second term
+resolves the rapid early expansion: it keeps Δ ln a_ref = 0.01 per step until the grid limit takes over (at
+τ = 0.3 in the papers’ production run, about 2300 steps in all). Constraint damping and
+dissipation make no assumption about K: with BSSN there is no damping at all, and Z4c’s damping terms scale with
+the lapse.</p>
+<p><strong>The error of the time step.</strong> The error of the scale factor goes as C_H⁴ and grows as a_ref²: with C_H = 0.01 it is 3.5·10⁻⁶ at a_ref = 100
+and 1.4·10⁻⁴ at the 628 of the papers’ runs, but with C_H = 0.1 it is 3 % at 100 and 54 % at 600. <code>roemer check</code>, and the run when it starts,
+step one point of a homogeneous universe with the run’s own time steps, and compare it with the exact solution. If the scale factor or the
+Hubble rate is off by more than 10⁻³ at any time, they warn and name a <code>hubble_courant</code> that is good, and the output has the attribute <code>background_error</code>.
+In a perturbed universe (A_ζ = 10⁻²) the proper-volume scale factor changed with the time step as this estimate says, to 1 %. It does not see the error of the grid
+spacing, nor that of waves and sound, which <code>courant</code> limits.</p>
+<p><strong>No largest scale factor.</strong> The homogeneous χ is 1/a_ref². The smallest χ the evolution uses, for the spacetime and for the fluid, follows it: 10⁻⁶/a_ref², a millionth of
+the background’s (<a href="outputs.html">outputs</a>). A homogeneous test universe grows to a_ref = 10⁴ with the scale factor right to 2.8·10⁻⁴ (<code>hubble_courant</code> = 0.003). What limits a long run is
+the time step: with 0.01 its error passes 10⁻³ at a_ref of about 1700, and the warning above says so.</p>
+<h2 id="initial-data"><a class="header" href="#initial-data">Initial data</a></h2>
+<p>The curvature perturbation ζ(x) is a Gaussian random field with the lognormal spectrum (Letter Eq. 1)</p>
+<p>𝒫_ζ(k) = A_ζ/(√(2π) σ) exp[−ln²(k/k⋆)/(2σ²)],   A_ζ = ∫𝒫_ζ d ln k,</p>
+<p>in the convention of SM Eq. S14. On the lattice each Fourier mode n gets a complex Gaussian amplitude with
+variance L³P_ζ(k), P_ζ = 2π²𝒫_ζ/k³, drawn from a generator seeded by the run’s <code>seed</code> and the mode’s wave vector
+alone (SplitMix64 and Box–Muller); the other half of k-space is the complex conjugate, so ζ is real; the mean and
+the Nyquist modes are zero. Two consequences: the same seed gives the same realization at every resolution (a
+convergence study sees one field), and changing A_ζ scales one realization, as the papers’ amplitude scans do. The
+FFT is <code>rustfft</code>.</p>
+<p>The geometry is the growing-mode long-wavelength solution in constant-mean-curvature slicing with normal threading
+(Shibata &amp; Sasaki 1999; Harada et al. 2015), in the BSSN form of Ning, Cai, Wang &amp; Yoo 2026 (arXiv:2608.13206,
+Eqs. 16–17): χ = e^{−2ζ}(1 + f/(2H₀²)), γ̃_ij = δ_ij − p_ij/(3H₀²), K = −3H₀, Ã_ij = p_ij/(3H₀),
+α = 1 − f/(2H₀²), with f and p_ij built from the first and second derivatives of ζ (taken spectrally). The fluid
+then comes from the constraints: E = (R + K² − K_ijK^ij)/16π and S_i = (D_jK^j_i − D_iK)/8π with the evolution’s
+fourth-order differences, so the initial data satisfy both constraints to round-off. The papers choose H₀/k⋆ = 5.</p>
+<h2 id="the-gravitational-wave-spectrum"><a class="header" href="#the-gravitational-wave-spectrum">The gravitational-wave spectrum</a></h2>
+<p>The spectrum is extracted as the Letter does (Eqs. 3–4, SM Eqs. S21–S30). The proper volume defines a scale factor
+a_V = (V/L³)^{1/3} and volume averages ⟨X⟩_V; the expansion rate in the volume’s time is
+H_V = −⟨αK⟩_V/(3⟨α⟩_V). The metric perturbation q_ij = γ_ij/a_V² − δ_ij gives</p>
+<p>D_ij = ∂_τ q_ij/⟨α⟩_V,   ∂_τ q_ij = [−2αK_ij − 2𝓗_V γ_ij]/a_V²,   𝓗_V = −⟨αK⟩_V/3,</p>
+<p>whose Fourier transform is projected onto its transverse-traceless part with the lattice momentum of the
+fourth-order derivative, k_L = [8 sin(kΔx) − sin(2kΔx)]/(6Δx), and averaged over shells:</p>
+<p>Ω_GW(k) = k³/(24π² L³ H_V²) ∫dΩ_k/(4π) Σ_ij |D̂^TT_ij(k)|².</p>
+<p>Shell m holds the modes with round(|n|) = m, at k = 2πm/L, up to N/2. The observer also writes the variant of the
+companion paper (Eq. 42), which projects D^Ã_ij = −2Ã_ij instead. For comparison, <code>cosmology::second_order</code> evolves
+the papers’ realization-matched second-order reference (SM Eqs. S18–S20: the linear Φ and the induced tensor h_ij
+on the FLRW background, Φ = 2ζ/3 initially) on the same lattice with the same steps, and its spectrum uses h′_ij/a_ref
+and H_ref.</p>
 <h2 id="beyond-the-periodic-box-the-flrw-exterior"><a class="header" href="#beyond-the-periodic-box-the-flrw-exterior">Beyond the periodic box: the FLRW exterior</a></h2>
 <p>A periodic box is a universe of copies: a perturbation sees its images, and the box’s mean expansion responds to
 its contents. For a localized perturbation (an overdensity that may collapse, say) the natural setting is a region
@@ -213,31 +215,26 @@ is from the background, so the box must be large enough that the perturbation’
 over the run; that has not yet been shown at a useful size.</p>
 <p>A boundary that lets the perturbation leave (a radiative condition about the expanding background, as a Sommerfeld
 condition is about flat space) or a matched exterior (an FLRW region joined to a refined interior) needs an outgoing
-condition for the fluid and for the spacetime about a time-dependent background; that waits for a research project that needs
-long runs of an isolated perturbation.</p>
+condition for the fluid and for the spacetime about a time-dependent background. The software has neither.</p>
+<p><a id="not-yet"></a></p>
+<h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
+<ul>
+<li>The grid is one uniform box, without refinement.</li>
+<li>The only equation of state is p = ρ/3: the fluid, its analytic recovery, the reference a_ref = H₀τ and the GPU kernels are those of radiation, so there is no dust.</li>
+<li>A run cannot branch from a checkpoint.</li>
+<li>The gauge is the conformal-time lapse with zero shift. The papers’ other gauges (cosmic-time lapse, Gamma-driver shift) are not there, nor is their estimate of the abundance of primordial black holes.</li>
+<li>The peak structure at k/k⋆ = n/√3, amplitudes A_ζ above 0.01 and the FLRW exterior have not been compared with a paper.</li>
+</ul>
 <h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
-<p>Compared with Ning et al. 2026 (Fig. 4 of the Letter, the spectrum as a part of second-order theory): passed at A_ζ = 0.01 on
-the paper’s own grid of 512³ points. The peak is 0.563 where the paper has 0.54 (7.5 % allowed), the total strength 0.848 where it has
-0.84 (7 % allowed), for one random field. <strong>Strong waves need a fine grid:</strong> with 256³ points the same run gives 24 % too low a peak and 20 % too
-low a total, with 384³ the peak is within 1 %. At A_ζ = 0.004 the peak from 256³ points is 5.7 % low. The program does not warn of a grid that is too coarse
-for this. Each module also converges on cheap problems
-with known answers (tests in <code>cosmology::convergence</code> and <code>cosmology::tests</code>). The FLRW exterior is measured, not
-compared with a published result. The website has <a href="https://numericalsolution.com/verification/cosmology.html">the results</a>. The comparison’s run files
-are <code>verification/scalar-induced-gw/runs/sigw_n256_*.toml</code> (about an hour each on an RTX 4090).</p>
-<h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
-<p>Refined grids for cosmology; dust and other equations of state (the fluid, its analytic recovery, the reference
-a_ref = H₀τ and the GPU kernels are those of p = ρ/3, so a ∝ t^{2/3} cannot be tested yet); branching from a
-checkpoint; the papers’ other gauges (cosmic-time lapse, Gamma-driver shift) and the PBH
-abundance estimate. The peak structure at k/k⋆ = n/√3 and amplitudes A_ζ above 0.01 have not been
-compared with a paper; strong waves need a grid of 512³ points (see above).</p>
+<p>The spectrum is compared with Ning et al. 2026 on <a href="https://numericalsolution.com/verification/cosmology.html">Cosmology</a>; the comparison’s run files are <code>verification/scalar-induced-gw/runs/sigw_n256_*.toml</code> (about an hour each on an RTX 4090).</p>
 		</div>
 	</div>
 </div>
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="proca-stars.html"><small>&larr; Previous</small>Proca stars: the complex massive vector field</a>
-	<a class="next" href="null-infinity.html"><small>Next &rarr;</small>Waveforms at null infinity: Cauchy-characteristic extraction</a>
+	<a class="prev" href="superradiance.html"><small>&larr; Previous</small>Superradiance round a spinning black hole</a>
+	<a class="next" href="waveforms.html"><small>Next &rarr;</small>Waveforms from the spheres of a run</a>
 </nav>
 
 <footer class="site-footer">

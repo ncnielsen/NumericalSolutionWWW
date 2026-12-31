@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 13 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 17 of 35</div>
 		<h1>Design</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html" aria-current="page">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#why-tensors">Why tensors</a></li><li><a href="#derivatives">Derivatives</a></li><li><a href="#numerical-methods">Numerical methods</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#engineering-rules">Engineering rules</a></li><li><a href="#excision-in-one-dimension">Excision in one dimension</a></li><li><a href="#other-systems-on-the-generalized-harmonic-grids">Other systems on the generalized harmonic grids</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>You don’t need this chapter to run simulations, but if you want to know how the software is built and why
 it’s built that way, read on. It covers the mathematics at its core, the numerical methods, how the crates
@@ -137,6 +137,44 @@ make it resumable. See <a href="library.html">Using the library</a>.</p>
 <li>or give a new module its line in <code>layers.txt</code>, if the module around it lies in another layer.</li>
 </ul>
 <p><code>solver/tests/layers/exceptions.txt</code> lists the uses of an upper layer that are known. The list may only shrink: when a line’s use is gone, the test asks for the line to be deleted. Tests may use every layer.</p>
+<h3 id="built-in-pieces-with-build-functions-boson-and-proca-stars"><a class="header" href="#built-in-pieces-with-build-functions-boson-and-proca-stars">Built-in pieces with build functions: boson and Proca stars</a></h3>
+<p>The pieces of run files are entries of <a href="extensions.html#pieces-of-run-files-the-registry">the registry</a>. Its built-in entries are of two sorts. Most pieces (<code>flat</code>, <code>punctures</code>, <code>tov</code>, …, and the observers
+<code>constraints</code> to <code>tracers</code>) are read by the parser and made by the systems themselves; their entries list keys and
+documentation only. The fundamental fields are built-in entries <em>with</em> build functions, written exactly as
+an extension writes its own: <code>kind = "boson_star"</code> and <code>kind = "proca_star"</code> are <code>InitialDataEntry</code>s whose
+<code>InitialData</code> (<code>boson_star::BosonStarSpec</code>, <code>proca::star::ProcaStarSpec</code>) gives the boxes’ matter
+(<code>ComplexScalarField</code>, <code>ProcaField</code>), the stars’ positions (for <code>[grid.chains]</code>), the description and <code>fill_tree</code>;
+<code>noether</code> is one <code>ObserverEntry</code> that <code>requires</code> either kind. They are built in rather than an extension because
+their matter lives in the core crates, whose kernels for graphics cards are built in, and because every program, the Python module and <code>roemer cluster</code> should read these files without a
+list of extensions. Their code is in <code>solver/src/run/registry/builtin.rs</code> (<code>fields</code>).</p>
+<p>FUKA’s binary-neutron-star data (<code>kind = "fuka"</code>) are the one built-in entry with a build function that is
+not vacuum: <code>fuka::FukaImport</code> parses the table (with the evolution’s equation of state, which the parser copies
+from <code>[fluid]</code> into it), describes the data set and gives the stars’ centres as its <code>positions</code>, so that chains of
+boxes are laid out about them; the fluid systems (<code>point_star</code>, <code>fluid_tree</code>) fill the boxes from the data on
+LORENE’s import path (<code>runfile::InitialDataSpec::imported</code>), and the values file is hashed into the checkpoint’s
+<code>[inputs]</code> as LORENE’s is. An extension <a href="extensions.html#what-an-extension-cannot-do">cannot register fluid initial data</a>.</p>
+<h3 id="a-built-in-table-with-state-neutrinos"><a class="header" href="#a-built-in-table-with-state-neutrinos">A built-in table with state: <code>[neutrinos]</code></a></h3>
+<p>The neutrino physics (leakage and the M1 transport, <a href="neutrinos.html">Neutrinos</a>) is a table on the registry too:
+<code>[neutrinos]</code> is a built-in <code>SectionEntry</code> with a build function
+and <code>neutrinos</code> a built-in <code>ObserverEntry</code> with one (<code>solver/src/hydro/neutrinos/piece.rs</code>), and the run loop, the runner
+and the run-file reader contain no neutrino code. Its <code>Physics</code>:</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>Hook</th><th><code>[neutrinos]</code></th></tr>
+</thead>
+<tbody>
+<tr><td><code>check</code></td><td>refuses the table without a tabulated equation of state</td></tr>
+<tr><td><code>memory_doubles_per_point</code></td><td>the optical depths (leakage) or the radiation (M1)</td></tr>
+<tr><td><code>setup_fluid</code></td><td>switches the scheme on in the fluid tree after the initial data (the leakage’s first sweeps); its note becomes the output’s attribute <code>neutrinos</code></td></tr>
+<tr><td><code>save_fluid</code>, <code>restore_fluid</code></td><td>the checkpoint sections <code>leakage.tau</code>, or <code>m1.rad</code>, <code>m1.chi</code>, <code>m1.boundary</code> and <code>m1.counters</code></td></tr>
+<tr><td><code>note_fluid</code></td><td>M1’s counters <code>m1_fallbacks</code>, <code>m1_failures</code> in the output’s attributes</td></tr>
+<tr><td><code>fields</code></td><td><code>nu_E</code>, <code>nu_flux_factor</code> for the <code>fields</code> observer (M1)</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>The operator-split sources act inside the core crates’ fluid tree and the GPU’s fluid-tree stepper, which is
+why the entries are built in: they use the hooks for stars on refinement boxes (<code>setup_fluid</code>, <code>save_fluid</code>, <code>restore_fluid</code>, <code>note_fluid</code>), and a source that acts inside a step of the fluid cannot come from an extension.</p>
 <h2 id="engineering-rules"><a class="header" href="#engineering-rules">Engineering rules</a></h2>
 <p>These are the rules the code is held to. They explain a lot of the choices you’ll see in it:</p>
 <ul>
@@ -157,6 +195,30 @@ order.</li>
 regression check of computational equivalence.</li>
 <li><strong>Openness:</strong> dual-licensed MIT OR Apache-2.0, developed in the open.</li>
 </ul>
+<h2 id="excision-in-one-dimension"><a class="header" href="#excision-in-one-dimension">Excision in one dimension</a></h2>
+<p>The <a href="generalized-harmonic.html#excision">excision of the generalized harmonic system</a> evolves a point only if three evolved points lie on every side of it, not two. This wider layer is part of what keeps it stable with the shift term. In a 1D model (the shifted wave equation with constant shift w, light speed 1, an excised
+region at an outflow surface; <code>cargo run --release -p roemer-core --example excision_1d</code>), the growth per step
+with dissipation 0.1 on 256 points is</p>
+<div class="table-wrapper">
+<div class="table-responsive"><table class="data">
+<thead>
+<tr><th>w</th><th>no shift term</th><th>shift term, two evolved points needed</th><th>shift term, three needed (the run files’ choice)</th></tr>
+</thead>
+<tbody>
+<tr><td>−1.05</td><td>1.10</td><td>1.02</td><td>1.0000</td></tr>
+<tr><td>−1.5</td><td>1.43</td><td>1.19</td><td>1.0000</td></tr>
+<tr><td>−2</td><td>1.73</td><td>1.35</td><td>1.0000</td></tr>
+</tbody>
+</table></div>
+</div>
+<p>Without dissipation the last column still grows slowly.</p>
+<h2 id="other-systems-on-the-generalized-harmonic-grids"><a class="header" href="#other-systems-on-the-generalized-harmonic-grids">Other systems on the generalized harmonic grids</a></h2>
+<p><code>gh::grid::PointKernel</code> is the right-hand side at a point (field count, the leading fields with second derivatives,
+the dissipated fields); <code>GhGrid::with_fields</code>, <code>GhTree::nested_with</code>, <code>fill_with</code> and <code>step_kernel_with</code> evolve any
+such kernel with the same stencils, excision, refinement and RK4. Scalar–Gauss–Bonnet keeps the 24 GH fields first
+(so the constraint, ADM and horizon measurements apply) and adds its own; its kernel builds the GH terms from
+<code>GhKernel::derivs</code> and replaces the division by g^tt with its linear solve. On the GPU it has kernels of its own (<code>sgb.cu</code>), which use
+the stencils, boxes and copies of the GH system’s (<code>gh.cu</code>).</p>
 		</div>
 	</div>
 </div>

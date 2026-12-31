@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Waveforms from the spheres of a run — Roemer user guide — Numerical Solution</title>
+	<link rel="icon" href="../img/roemer/roemer-mark.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="../img/roemer/roemer-mark.svg">
+	<link rel="apple-touch-icon" href="../img/roemer/roemer-mark-180.png">
+	<meta name="description" content="Roemer user guide: Waveforms from the spheres of a run.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="stylesheet" href="../assets/site.css?v=a9760c9503">
+	<link rel="canonical" href="https://numericalsolution.com/docs/waveforms.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Waveforms from the spheres of a run — Roemer user guide — Numerical Solution">
+	<meta property="og:description" content="Roemer user guide: Waveforms from the spheres of a run.">
+	<meta property="og:url" content="https://numericalsolution.com/docs/waveforms.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<nav class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="index.html" aria-current="page">Docs</a>
+			<a href="../verification.html">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+</header>
+<main>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">User guide for 0.17.1, chapter 32 of 35</div>
+		<h1>Waveforms from the spheres of a run</h1>
+	</div>
+</section>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html" aria-current="page">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#what-to-record">What to record</a></li><li><a href="#roemer-waves">roemer waves</a></li><li><a href="#what-to-watch-for">What to watch for</a></li><li><a href="#the-attribute-psi4_vectors">The attribute psi4_vectors</a></li></ol></details></aside>
+		<div class="content prose guide"><a id="text" tabindex="-1"></a>
+<p>The observer <code>waves</code> records the modes of Ψ₄ on spheres at finite radius. This chapter says how to turn them into the
+energy, the angular momentum and the strain far away. For precise waveforms there is a second way, the
+<a href="null-infinity.html">characteristic extraction</a>, which needs a record of its own (<code>cce_worldtube</code>) from the run.</p>
+<h2 id="what-to-record"><a class="header" href="#what-to-record">What to record</a></h2>
+<pre><code class="language-toml">[[observe]]
+kind = "waves"
+every = 0.5
+radii = [40.0, 60.0, 80.0]   # spread over a factor of two or more
+</code></pre>
+<p>Choose radii that are spread over a factor of two or more, and <code>every</code> so that there are 20 or more samples per period. Each sphere must keep
+6 cells from a box’s face; nearer there is no Ψ₄. The other keys are in <a href="run-file-keys.html#observe">the list of keys</a>, and what the output says
+about its spheres is in the <a href="outputs.html#waves-short-waves">output reference</a>.</p>
+<h2 id="roemer-waves"><a class="header" href="#roemer-waves"><code>roemer waves</code></a></h2>
+<pre><code class="language-sh">roemer waves results/binary.h5 --mass 1.0
+</code></pre>
+<p>The whole command is
+<code>roemer waves FILE.h5 --mass M [--series waves] [--order 2] [--omega0 W] [--method polynomial|formula] [--out FILE.csv]</code>. It gives you the radiated
+energy and angular momentum</p>
+<ul>
+<li>through each sphere as recorded. At finite radius Ψ₄ is too strong: the grid’s observers do not use the standard (Kinnersley’s) tetrad, which makes
+Ψ₄ larger by 1/(1 − 2M/R), and the near zone adds terms in 1/(ωR). This holds for every code that reads Ψ₄ at finite radius;</li>
+<li>at infinity from each sphere alone, by the published formula that corrects both (Nakano et al. 2015, arXiv:1503.00718, for a hole without spin), at orders 1 and 2.
+Take the outermost sphere at order 2; the other spheres and order 1 show how far to trust it. The error grows with l and with the wavelength over R;</li>
+<li>at infinity by a polynomial in 1/R of the given order, fitted across the radii at equal retarded time. Use radii spread over a factor of two or more and 20 or more
+samples per period; a fit of order 2 enlarges every small error of the spheres. <strong>The default is order 2. For spheres as close as r = 30 to 50M and about 13 samples per period, <code>--order 1</code> is the safer choice for the waveform;</strong> a <code>note:</code> says when
+the samples are too few for order 2. On our equal-mass binary, recorded so, the (2,2) mode of Ψ₄ misses the catalogue’s by 0.0008 at order 1 and by 0.0095 at order 2 (mismatch; read from an output without the attribute <code>psi4_vectors</code>, corrected as <a href="#outputs-without-psi4_vectors">described below</a>). The formula above does better than either.</li>
+</ul>
+<p>With <code>--out</code> you get a CSV of R ψ_lm and the strain R h_lm at infinity, by the polynomial, or with <code>--method formula</code> from the outermost sphere at order 2.</p>
+<p>From Python, <code>nr.waves</code> makes <a href="python.html#the-interface">the same analysis</a>.</p>
+<h2 id="what-to-watch-for"><a class="header" href="#what-to-watch-for">What to watch for</a></h2>
+<p>Lines that begin with <code>note:</code> say what makes the numbers less certain: a wave that has not come and gone within the run (the integration takes
+the series as periodic), spheres that disagree at infinity, radii less than a factor of two apart, samples too coarse for the wave or for a fit of order 2, a gap in the samples, an ω₀ that lies
+high for the mode’s spectrum, or a run too short for its radii, which then has no value by the polynomial. A sample that is not a number, a negative mass and a sphere inside the horizon are errors. The initial burst of the initial data is part of the energy.</p>
+<p>The cut-off ω₀ of the fixed-frequency integration should
+be below the signal’s lowest frequency. By default it is a quarter of the (2,2) mode’s mean frequency, or, when that
+mode stays below a tenth of the strongest one (a head-on collision along z, where only m = 0 radiates), a quarter of
+the strongest mode’s.</p>
+<p>Sum over l = 2 to 4 unless you have checked the higher modes: a grid also carries <a href="null-infinity.html#which-modes-to-trust">short waves that it does not resolve</a>.
+The errors to expect are among the <a href="known-limitations.html#gravitational-waves">known limitations</a>.</p>
+<p><a id="outputs-without-psi4_vectors"></a></p>
+<h2 id="the-attribute-psi4_vectors"><a class="header" href="#the-attribute-psi4_vectors">The attribute <code>psi4_vectors</code></a></h2>
+<p>The output’s attribute
+<code>psi4_vectors</code> names the angular vectors of its Ψ₄: <code>orthonormal</code> in the grid’s metric. In an output without it they have unit length in the flat metric, and
+<code>roemer waves</code> divides by (1 + M/2r)⁴. That factor, and the areal radius r (1 + M/2r)² used for every output, hold in isotropic coordinates; in the gauge of an evolved binary
+they are <a href="known-limitations.html#areal-radius">about 1 % off at r = 30M</a>. Extrapolated from r = 30, 40 and 50 this makes an energy or angular momentum
+about 1 % wrong, and about 2 % for an output without the attribute.</p>
+		</div>
+	</div>
+</div>
+</main>
+
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="cosmology.html"><small>&larr; Previous</small>Cosmology: curvature perturbations and their gravitational waves</a>
+	<a class="next" href="null-infinity.html"><small>Next &rarr;</small>Waveforms at null infinity: Cauchy-characteristic extraction</a>
+</nav>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -40,20 +40,20 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 27 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 33 of 35</div>
 		<h1>Waveforms at null infinity: Cauchy-characteristic extraction</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html" aria-current="page">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#recording-the-worldtube">Recording the worldtube</a></li><li><a href="#running-the-extraction">Running the extraction</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#which-modes-to-trust">Which modes to trust</a></li><li><a href="#the-memory-and-the-balance-law">The memory and the balance law</a></li><li><a href="#the-method">The method</a></li><li><a href="#verification">Verification</a></li><li><a href="#diagnostic-options">Diagnostic options</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html" aria-current="page">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#recording-the-worldtube">Recording the worldtube</a></li><li><a href="#running-the-extraction">Running the extraction</a></li><li><a href="#which-modes-to-trust">Which modes to trust</a></li><li><a href="#diagnostic-options">Diagnostic options</a></li><li><a href="#the-memory-and-the-balance-law">The memory and the balance law</a></li><li><a href="#conventions">Conventions</a></li><li><a href="#the-method">The method</a></li><li><a href="#verification">Verification</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>The <code>waves</code> observer measures Ψ₄ on spheres at finite radius and extrapolates in 1/r. That works well for the
 dominant modes, but it assumes things about the gauge far out, and it loses the slowly growing parts of the strain
 (the memory). Cauchy-characteristic extraction (CCE) avoids both: it takes the metric on one sphere, the
 <em>worldtube</em>, and solves Einstein’s equations again on outgoing null cones from that sphere out to future null
 infinity, where the waveform is defined without ambiguity (up to the BMS freedom). It is also free of the
-<a href="validation.html#psi4-finite-radius">difference between a finite radius and infinity</a> that Ψ₄ of the <code>waves</code> observer has. Roemer does this in two steps.</p>
+<a href="known-limitations.html#psi4-finite-radius">difference between a finite radius and infinity</a> that Ψ₄ of the <code>waves</code> observer has. Roemer does this in two steps.</p>
 <ol>
 <li>During the run, the observer <code>cce_worldtube</code> records the metric and its radial derivatives on the worldtube.</li>
 <li>Afterwards, <code>roemer cce RUN.h5</code> runs the characteristic evolution and writes the strain h, the news N and Ψ₄
@@ -112,21 +112,6 @@ balance-law report as attributes <code>memory.*</code>. <code>roemer cce memory 
 existing output (with <code>--out</code>, it writes the output with the series <code>memory</code> added).</p>
 <p>CCE is post-processing on the processor: each null hypersurface holds 1250 angular points at the default <code>--l-max</code> times a dozen
 radial ones, so a binary’s worth of data takes minutes. No GPU is needed or used.</p>
-<h2 id="conventions"><a class="header" href="#conventions">Conventions</a></h2>
-<p>The modes are those of spin-weighted spherical harmonics of spin weight −2 (Goldberg et al., the convention of
-<code>waves</code>). The strain is h = h₊ − i h× times the Bondi radius at null infinity, the news is N = ∂_u h, and in the
-linear regime Ψ₄ = −∂²_u h. These are the conventions of the SpECTRE characteristic code and of the SXS catalogue’s
-CCE waveforms, so the two compare directly. The test with the Teukolsky wave fixes them: for its outgoing ℓ = 2,
-m = 0 wave, h = ¾ sin²θ F⁽⁴⁾(u) and Ψ₄ = −¾ sin²θ F⁽⁶⁾(u).</p>
-<p>Against the <code>waves</code> observer: its Ψ₄ has the same sign as this Ψ₄ (in the test through the Z4c code, r Ψ₄ of
-<code>waves</code> at r = 4 and Ψ₄ of CCE correlate at +0.98 in the (2,0) mode), but <code>roemer waves</code> defines its strain as
-∬Ψ₄ dt dt, which is −h in the convention here.</p>
-<p>The memory is in the strain: CCE gives h itself (no integration of Ψ₄ twice in time), so the slowly growing m = 0
-modes, h₂₀ above all, keep the memory that fixed-frequency integration of Ψ₄ filters out.</p>
-<p>The time coordinate u of the output starts at the Cauchy time of the first hypersurface; the BMS frame is the one
-of the first hypersurface (the angular coordinates are those of the Cauchy evolution there). Comparing with
-another code’s waveform therefore needs the usual time and phase alignment (and, for precise work, a BMS frame
-fixing).</p>
 <h2 id="which-modes-to-trust"><a class="header" href="#which-modes-to-trust">Which modes to trust</a></h2>
 <p><strong>Sum over l = 2 to 4 unless you have checked the higher modes.</strong> The extraction is exact for solutions of Einstein’s equations, at l = 8 as at l = 2 (tests with
 known answers). But a Cauchy grid also carries short waves that it doesn’t resolve, with ω times the spacing at the worldtube about 1.1 (measured at r = 30), after the initial burst and for the rest of
@@ -135,13 +120,19 @@ multiplies them by about l². For the equal-mass binary R1 at M/32 they put a qu
 where a real binary of this kind has almost none; in the sum over l = 2 to 4 the noise is about 1 %. No option of <code>roemer cce</code> removes that; a finer Cauchy grid lowers it.</p>
 <p>These short waves are trapped in the refined boxes: a box carries waves that are too short for its coarser neighbour, and they cannot leave it. On flat space such trapped waves can grow slowly by
 themselves; on a binary that is likely, but not shown. On flat space more dissipation (<code>[evolution] dissipation</code>) lowers them. We do not recommend that for black holes:
-in one coarse test (6.4 cells per mass) with dissipation 0.5 a hole at rest drifted 14 length units by t = 150, 0.31 with 0.1 (<a href="validation.html#cells-per-mass">too coarsely resolved holes drift</a>). It also costs physical waves, by an estimate about 4.5 % of the (2,2) wave at r = 50.</p>
+in one coarse test (6.4 cells per mass) with dissipation 0.5 a hole at rest drifted 14 length units by t = 150, 0.31 with 0.1 (<a href="known-limitations.html#cells-per-mass">too coarsely resolved holes drift</a>). It also costs physical waves, by an estimate about 4.5 % of the (2,2) wave at r = 50.</p>
 <p><code>roemer cce</code> prints the radiated energy of each l (attributes <code>energy.l2</code>, <code>energy.l3</code>, …) and a note when l &gt; 4 hold more than 2 % of the energy of l ≤ 4.
 Two checks tell noise from waves: noise goes on after the ringdown, and it changes with the worldtube’s radius. If your binary radiates in high modes (unequal masses, eccentric or
 fast orbits), make these checks before you believe either answer.</p>
 <p>Mode l also needs a record up to l + 2 (<code>l_max</code> of the observer), because the metric is recorded in Cartesian components, and <code>--l-max</code> of at
 least l + 3. The defaults (16 and 24) carry the output’s l ≤ 8 with room to spare; otherwise the command prints a note.</p>
 <p>The repository has the numbers for <a href="https://github.com/ncnielsen/roemer/blob/main/verification/orbiting-binary/results/cce/high_modes.md">the energy in l = 5 to 8</a>.</p>
+<h2 id="diagnostic-options"><a class="header" href="#diagnostic-options">Diagnostic options</a></h2>
+<p>Diagnostic options of <code>roemer cce</code> (for checks, not routine use): <code>--l-filter L</code> (default l_max − 2), <code>--l-record L</code>
+(the recorded modes used, default l ≤ l_filter: modes the filtered evolution cannot follow spoil the memory), <code>--n-phi N</code>
+(points per ring of the angular grid, default 2 l_max + 2: an even number keeps the parity of m exact for data with
+that symmetry; an odd number lets aliasing seed odd m from even-m data). Check the odd-m content where the
+configuration’s symmetry says it vanishes.</p>
 <h2 id="the-memory-and-the-balance-law"><a class="header" href="#the-memory-and-the-balance-law">The memory and the balance law</a></h2>
 <p>The memory is compared with SXS:BBH_ExtCCE:0001 on one binary. It passed at the worldtube r = 30, on the second
 judgement; at r = 50 the energy-flux
@@ -177,6 +168,21 @@ the peak of |N₂₂| (each the mean over [+70, +80] M minus the mean over [−5
 <p>If the output does not cover the window, the series is written and the report is left out. The memory’s absolute
 value is not given: a run that starts late misses the memory built up before (and the strain’s constant is set by the
 BMS frame of the first hypersurface); its growth across the window is what the report measures.</p>
+<h2 id="conventions"><a class="header" href="#conventions">Conventions</a></h2>
+<p>The modes are those of spin-weighted spherical harmonics of spin weight −2 (Goldberg et al., the convention of
+<code>waves</code>). The strain is h = h₊ − i h× times the Bondi radius at null infinity, the news is N = ∂_u h, and in the
+linear regime Ψ₄ = −∂²_u h. These are the conventions of the SpECTRE characteristic code and of the SXS catalogue’s
+CCE waveforms, so the two compare directly. The test with the Teukolsky wave fixes them: for its outgoing ℓ = 2,
+m = 0 wave, h = ¾ sin²θ F⁽⁴⁾(u) and Ψ₄ = −¾ sin²θ F⁽⁶⁾(u).</p>
+<p>Against the <code>waves</code> observer: its Ψ₄ has the same sign as this Ψ₄ (in the test through the Z4c code, r Ψ₄ of
+<code>waves</code> at r = 4 and Ψ₄ of CCE correlate at +0.98 in the (2,0) mode), but <code>roemer waves</code> defines its strain as
+∬Ψ₄ dt dt, which is −h in the convention here.</p>
+<p>The memory is in the strain: CCE gives h itself (no integration of Ψ₄ twice in time), so the slowly growing m = 0
+modes, h₂₀ above all, keep the memory that fixed-frequency integration of Ψ₄ filters out.</p>
+<p>The time coordinate u of the output starts at the Cauchy time of the first hypersurface; the BMS frame is the one
+of the first hypersurface (the angular coordinates are those of the Cauchy evolution there). Comparing with
+another code’s waveform therefore needs the usual time and phase alignment (and, for precise work, a BMS frame
+fixing).</p>
 <h2 id="the-method"><a class="header" href="#the-method">The method</a></h2>
 <p>Roemer follows the regularity-preserving formulation of Moxon, Scheel &amp; Teukolsky (Phys. Rev. D 102, 044052, 2020;
 arXiv:2007.01339) as implemented and tested in SpECTRE (Moxon et al., Phys. Rev. D 107, 064013, 2023;
@@ -219,24 +225,16 @@ need the inertial coordinates at null infinity reconstructed afterwards.</p>
 <h2 id="verification"><a class="header" href="#verification">Verification</a></h2>
 <p>Compared with the catalogue waveform SXS:BBH_ExtCCE:0001 (merger and ringdown of the R1 binary): in progress. It meets
 every criterion, but the measure was changed after a first miss, with that result known. The tests of Barkett et al. 2019
-with exact answers: passed. The memory: passed at the worldtube r = 30 only. Beside SpECTRE (release v2026.11.17) on the same recorded spheres, within 10⁻³ in news and strain: failed, because both spheres were asked for.
-From r = 50 the two agree in the default settings (news 1.3 × 10⁻⁴, strain 5.4 × 10⁻⁴); from r = 30 they do not, and there SpECTRE’s own two resolutions <a href="https://github.com/ncnielsen/roemer/blob/1ab53372/verification/side-by-side/waves-at-infinity/README.md">differ by as much as the wave is high</a>.
-Both programs use the same method, so this says nothing about the method. Results and criteria:
+with exact answers: passed. The memory: passed at the worldtube r = 30 only. Beside another code of the same method, SpECTRE, on the same recorded spheres: failed, because the sphere at r = 30 misses (at r = 50 the two agree). Results and criteria:
 <a href="https://numericalsolution.com/verification/waves.html">Waves and null infinity</a>. The tests are in
 <code>solver/src/cce/tests.rs</code> (<code>cargo test --release -p roemer-core cce::</code>).</p>
-<h2 id="diagnostic-options"><a class="header" href="#diagnostic-options">Diagnostic options</a></h2>
-<p>Diagnostic options of <code>roemer cce</code> (for checks, not routine use): <code>--l-filter L</code> (default l_max − 2), <code>--l-record L</code>
-(the recorded modes used, default l ≤ l_filter: modes the filtered evolution cannot follow spoil the memory), <code>--n-phi N</code>
-(points per ring of the angular grid, default 2 l_max + 2: an even number keeps the parity of m exact for data with
-that symmetry; an odd number lets aliasing seed odd m from even-m data). Check the odd-m content where the
-configuration’s symmetry says it vanishes.</p>
 		</div>
 	</div>
 </div>
 </main>
 
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="cosmology.html"><small>&larr; Previous</small>Cosmology: curvature perturbations and their gravitational waves</a>
+	<a class="prev" href="waveforms.html"><small>&larr; Previous</small>Waveforms from the spheres of a run</a>
 	<a class="next" href="hyperboloidal.html"><small>Next &rarr;</small>Hyperboloidal slices (experimental)</a>
 </nav>
 

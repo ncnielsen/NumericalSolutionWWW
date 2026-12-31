@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 10 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 14 of 35</div>
 		<h1>GPU and RAM expansion</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#the-whole-grid-on-the-card">The whole grid on the card</a></li><li><a href="#how-much-memory-a-run-needs">How much memory a run needs</a></li><li><a href="#refined-boxes-on-the-card">Refined boxes on the card</a></li><li><a href="#ram-expansion">RAM expansion</a></li><li><a href="#several-cards-and-two-computers">Several cards and two computers</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#checking-kernels-without-a-card">Checking kernels without a card</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html" aria-current="page">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#the-whole-grid-on-the-card">The whole grid on the card</a></li><li><a href="#how-much-memory-a-run-needs">How much memory a run needs</a></li><li><a href="#refined-boxes-on-the-card">Refined boxes on the card</a></li><li><a href="#ram-expansion">RAM expansion</a></li><li><a href="#several-cards-and-two-computers">Several cards and two computers</a></li><li><a href="#choosing">Choosing</a></li><li><a href="#initial-data-on-the-gpu">Initial data on the GPU</a></li><li><a href="#several-runs-in-a-row-initial-data-prepared-ahead">Several runs in a row: initial data prepared ahead</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>A graphics card can run a simulation many times faster than the processor, with the same results to the
 last bit. The question is mostly one of memory: does your grid fit on the card? This chapter explains the
@@ -98,8 +98,7 @@ When the boxes around two bodies meet, they become one box that covers both, so 
 it needs no card.</p>
 <h2 id="refined-boxes-on-the-card"><a class="header" href="#refined-boxes-on-the-card">Refined boxes on the card</a></h2>
 <p>A refined box takes the points near its faces, a band three points wide in vacuum, from the box around it. The card starts one
-thread for each point of that band and none for the points inside. For a binary black hole on seven boxes (four of
-81³ and three of 97³ points) an RTX 4090 needed 6.4 s for a coarse step, 1.4 s of it for these fills (measured with version 0.14, December 2026).</p>
+thread for each point of that band and none for the points inside.</p>
 <h2 id="ram-expansion"><a class="header" href="#ram-expansion">RAM expansion</a></h2>
 <p>With RAM expansion, one run on one graphics card can have a grid larger than the card’s own memory: the computer’s main
 memory (RAM) holds the whole grid, and parts of it move to the card in turn. The usual technical term is <em>out-of-core</em>.</p>
@@ -114,9 +113,8 @@ computation; on AMD cards they run one after another.</li>
 </ul>
 <p>The results are computationally equivalent to those without it.</p>
 <p>The limit is host memory, about 770 bytes per point: 128 GB of RAM allows roughly 150
-million points. The price is speed, which is set by the PCIe link. On PCIe Gen 3 the transfers reach about
-18.5 GB/s, and a step took about 2.7 times as long as without RAM expansion (n = 201, measured in December 2026 with version 0.1
-and not since).</p>
+million points. The price is speed, which is set by the PCIe link: expect a step to take
+<a href="https://numericalsolution.com/scalability/gpus.html">two to three times as long</a> as without RAM expansion.</p>
 <h3 id="refinement-trees-larger-than-the-card"><a class="header" href="#refinement-trees-larger-than-the-card">Refinement trees larger than the card</a></h3>
 <p>Stars on refinement trees (two neutron stars with their chains of boxes, a star on refined grids) can use RAM expansion
 too. Add one key to <code>[device]</code>:</p>
@@ -216,8 +214,8 @@ on the one address you give, takes one connection, and only from the address giv
 <p>If one computer stops, or the cable passes nothing for 10 seconds, the other ends its run with an error that says what it
 was waiting for. The last checkpoint stays; start the run again, on one computer or on two, and it continues from there.
 (While the first computes the initial data or searches for horizons it notices a lost partner only afterwards.)</p>
-<p>Tested on real cards: a run with black holes on an RTX 4090 and, in a second computer, an RX 9070 XT gave the RTX 4090’s results to the last bit, also where boxes moved and merged. When the cable was pulled out by hand, both ended after 10 seconds, and the run
-went on from its checkpoint on the RTX 4090 alone, to the same values as without the interruption. Black holes, stars of fluid, boson and Proca stars and cosmological runs were also tested on several NVIDIA A100 cards in one computer (up to four; Proca stars on two): no value differs from one card’s. Light on several cards is tested in emulation only. That <code>--again</code> listens again after the cable was out is tested with a stand-in for the cable only.</p>
+<p>This is <a href="known-limitations.html#several-cards">tested on few real computers</a>; light on several cards is tested in emulation only, and that <code>--again</code> listens again after the cable was out only with a stand-in for the cable.
+The <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/several_cards/results/README.md">record of the tests</a> says which runs were made on which cards.</p>
 <h3 id="what-the-program-measures-and-what-limits-a-run"><a class="header" href="#what-the-program-measures-and-what-limits-a-run">What the program measures, and what limits a run</a></h3>
 <p>At the start of a run on several cards, and again when it resumes, every computer times its cards and the copies between them, and the two time their cable
 (about 3 seconds, plus compiling):</p>
@@ -248,16 +246,10 @@ needed and what is free (<a href="#is-there-enough-memory">when</a>). The measur
 <p><strong>What limits a run.</strong> The log lists every number with its source, the predicted time of a coarse step, and one line such as
 <code>limited by GPU speed</code>, <code>limited by GPU memory</code>, <code>limited by the copies between cards</code>, <code>limited by the network</code> or <code>limited by processor memory</code>.
 <code>roemer check</code> prints the same without starting the run. It times the cards for this, so run it when they are idle.</p>
-<p><strong>How good is the prediction?</strong> It was compared with measured steps on one card at a time, without matter: the boxes of a black-hole binary, apart and merged, and single boxes with 97 and 193 points
-per side. It was within 2 % in all four cases on an RTX 4090, with the numbers timed at the start and with the saved ones, and within 5 % on an RX 9070 XT.
-The comparisons on several cards, on two computers and for a universe that follow were made with version 0.16, whose kernels took longer.
-On those two cards together, in two computers, a binary’s boxes with 62 million points took 4 % longer than predicted, single boxes with 193 and 289 points per
-side 4 % and 3 % longer, and one with 97 points 35 % longer (0.088 s a step instead of 0.065). These are rough times, taken while the first computer’s processor was busy with other work.
-On up to four NVIDIA A100 cards in one computer the prediction was within 10 % for the boxes of black holes. For a single large box it was 23 and 30 % too short.
-For a universe on one RTX 4090 it was 5 % too long, with 192³ and with 256³ points. For stars there is no comparison to go by.</p>
-<p><strong>What does a second card bring?</strong> These times are of version 0.16 as well. Each card computes faster now and the cable does not, so expect less from the second card than they say.
-With the RX 9070 XT beside it, the RTX 4090 was about 1.5 times as fast as alone for a box with 193 points per side (0.38 s a step
-instead of 0.56), and about 1.6 times for one with 289 points and for the boxes of a small binary. The two together also ran the 62 million points, which neither card holds alone. A box with 97 points was slower on both than on one, because the cable costs more than the second card saves.</p>
+<p><strong>How far to trust the predicted time.</strong> For one card without matter it is good to about 5 %, and on several cards or two computers to about 10 % for the boxes of black holes. For a single large box on several cards
+the prediction can be 30 % too short, and for a small one (97 points per side) on two computers as well. For stars there is no comparison to go by.</p>
+<p><strong>When a second card helps.</strong> It helps with large boxes. A small box (97 points per side) was slower on two computers than on one, because the cable costs more than the second card saves.
+The measured times are on the website’s pages on <a href="https://numericalsolution.com/scalability.html">scalability</a>.</p>
 <h3 id="is-there-enough-memory"><a class="header" href="#is-there-enough-memory">Is there enough memory?</a></h3>
 <p>Initial data can take minutes or hours, so <code>roemer run</code> first works out from the run file what the run needs, on one card, on several or on two computers, and
 compares it with what is free. If the run cannot fit, it stops there, and the error names the bytes needed and the bytes free:</p>
@@ -305,19 +297,7 @@ For one uniform grid evolved through the library:</p>
 </div>
 <p>With <code>[device] kind = "gpu"</code>, <code>roemer check</code> prints the card’s memory that the run needs, for every kind of run but the generalized harmonic system
 and scalar–Gauss–Bonnet gravity. Examples are in <a href="#how-much-memory-a-run-needs">How much memory a run needs</a>.</p>
-<h2 id="checking-kernels-without-a-card"><a class="header" href="#checking-kernels-without-a-card">Checking kernels without a card</a></h2>
-<p>The GPU crate has a feature for its developers, <code>emulate</code>, that runs the GPU code on the processor: the kernels are
-compiled as C++ by the system’s <code>g++</code>, with <code>-ffp-contract=off</code> so that no multiply and add are fused into one
-rounding (what <code>fmad = false</code> does for NVRTC), and the rest of the crate is the code that runs on a card. The GPU
-tests then run on any machine:</p>
-<pre><code class="language-sh">cargo test --release -p roemer-gpu --features emulate
-</code></pre>
-<p>That checks the kernels’ arithmetic and the order of the host’s launches against the processor’s Rust, for computational equivalence.
-It also behaves like a card where the host can get it wrong: copies to and from pinned host memory are
-asynchronous (a download lands in host memory only when the stream is synchronized), and buffers handed out by the
-pool of RAM expansion are filled with NaN rather than zeros. It doesn’t check the device compilers themselves, or races
-that only real parallel threads show, so the tests on a card still decide. As a control, <code>NR_EMULATE_FLAGS="-march=native -ffp-contract=fast"</code> lets the compiler fuse, and
-the tests then fail at the first step.</p>
+<p><a id="checking-kernels-without-a-card"></a>To run the GPU tests on a computer without a card, see <a href="validation.html#the-gpu-tests">the GPU tests</a>.</p>
 <h2 id="initial-data-on-the-gpu"><a class="header" href="#initial-data-on-the-gpu">Initial data on the GPU</a></h2>
 <p>Initial data with electromagnetic fields need a constraint solve (CTT)
 made of a dozen Poisson problems, each taking hundreds of conjugate-gradient iterations over the whole

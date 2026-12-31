@@ -40,13 +40,13 @@
 <main>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">User guide for 0.17.1, chapter 15 of 29</div>
+		<div class="kicker">User guide for 0.17.1, chapter 19 of 35</div>
 		<h1>Black holes and mesh refinement</h1>
 	</div>
 </section>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></details></aside>
+		<aside class="toc"><details><summary>Chapters</summary><ol><li><a href="index.html">Introduction</a></li><li><a href="installation.html">Installation</a></li><li><a href="first-run.html">Your first run</a></li><li><a href="known-limitations.html">Known limitations</a></li><li><a href="commands.html">The commands of the program</a></li><li><a href="run-files.html">Run-file reference</a></li><li><a href="run-file-keys.html">Every key of a run file</a></li><li><a href="numerical-options.html">Numerical options</a></li><li><a href="checkpoints.html">Checkpoints: stopping, resuming, branching</a></li><li><a href="outputs.html">Output reference</a></li><li><a href="library.html">Using the library</a></li><li><a href="python.html">Python</a></li><li><a href="matter.html">Your own matter</a></li><li><a href="extensions.html">Extending the software: extensions</a></li><li><a href="gpu.html">GPU and RAM expansion</a></li><li><a href="cluster.html">Running on several machines</a></li><li><a href="conventions.html">Units, conventions and names</a></li><li><a href="design.html">Design</a></li><li><a href="benchmarks.html">Standard benchmarks</a></li><li><a href="black-holes.html" aria-current="page">Black holes and mesh refinement</a></li><li><a href="generalized-harmonic.html">The generalized harmonic formulation and excision</a></li><li><a href="scalar-gauss-bonnet.html">Scalar–Gauss–Bonnet gravity</a></li><li><a href="initial-data.html">Initial data: the extended conformal thin sandwich</a></li><li><a href="fluids.html">Neutron stars: the perfect fluid</a></li><li><a href="neutrinos.html">Neutrinos: leakage and M1 transport</a></li><li><a href="magnetic-fields.html">Magnetic fields: ideal GRMHD</a></li><li><a href="lorene.html">Binary neutron stars: importing LORENE data</a></li><li><a href="fuka.html">Binary neutron stars: importing FUKA data</a></li><li><a href="boson-stars.html">Boson stars: the complex scalar field</a></li><li><a href="proca-stars.html">Proca stars: the complex massive vector field</a></li><li><a href="superradiance.html">Superradiance round a spinning black hole</a></li><li><a href="cosmology.html">Cosmology: curvature perturbations and their gravitational waves</a></li><li><a href="waveforms.html">Waveforms from the spheres of a run</a></li><li><a href="null-infinity.html">Waveforms at null infinity: Cauchy-characteristic extraction</a></li><li><a href="hyperboloidal.html">Hyperboloidal slices (experimental)</a></li><li><a href="validation.html">Running the tests</a></li></ol></details><details class="toc-sub"><summary>On this page</summary><ol><li><a href="#initial-data-punctures">Initial data: punctures</a></li><li><a href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></li><li><a href="#bssn">BSSN</a></li><li><a href="#mesh-refinement">Mesh refinement</a></li><li><a href="#apparent-horizons">Apparent horizons</a></li><li><a href="#examples">Examples</a></li></ol></details></aside>
 		<div class="content prose guide"><a id="text" tabindex="-1"></a>
 <p>A black-hole simulation has four parts, and this chapter takes them in order: initial data that put the
 black holes on the grid, an evolution with a gauge that copes with them, mesh refinement so the grid is fine
@@ -127,6 +127,70 @@ Holes at rest need no solver.</p>
 <p><code>roemer_core::initial_data::xcts</code> solves the extended conformal thin-sandwich equations for the
 same punctures, or for general free data and matter. It returns the lapse and shift of a quasi-equilibrium
 slice together with the constraint-satisfying data. See <a href="initial-data.html">Initial data</a>.</p>
+<h3 id="a-single-black-hole-from-fuka"><a class="header" href="#a-single-black-hole-from-fuka">A single black hole from FUKA</a></h3>
+<p><code>kind = "fuka_hole"</code> starts a run from one black hole of FUKA 3 (<code>BH_TOTAL_BC</code>): conformally flat, maximally sliced, spinning
+about z, at the origin. It runs on refinement boxes of vacuum spacetime, on the processor and the GPU. It is tested with
+values made from known solutions, on the processor and on an emulated card, and with FUKA’s own data for a hole of spin 0.84 on an AMD card: for 98 times
+the hole’s mass the spin stays within 0.033 % at a finest spacing of 0.016
+(<a href="https://github.com/ncnielsen/roemer/tree/main/verification/fuka-hole">the check</a>). In runs four times as long the errors of the constraints rise again, on two grids; the reason is not known. Spacings near 0.006 are not tested.
+Read the horizon on a <code>level</code> whose box reaches at least <a href="#apparent-horizons">twice the horizon’s radius</a>: the search starts from a sphere larger than the horizon and finds nothing if that does not fit. The horizon of this hole may reach a radius
+of about 0.8 (0.8 of its mass), so the file below reads it on level 7. The boxes of levels 8 and 9 do not reach twice as far, and <code>roemer check</code> warns if the horizon is read there.</p>
+<pre><code class="language-toml">format = 4
+defaults = "0.17"
+system = "vacuum"
+[grid]
+spacing = 6.144
+points = 65
+levels = 9                 # finest spacing 0.024; its box reaches to 0.768
+[initial_data]
+kind = "fuka_hole"
+file = "hole.values"       # what fuka-export writes
+horizon_radius = 0.541624  # the radius of FUKA's excision sphere (a wrong one is refused, and the right one named)
+mass = 1.0                 # optional: refuse a file with another Christodoulou mass ...
+dimensionless_spin = 0.84  # ... or another dimensionless spin (both to 1 part in 10⁴)
+# filling_order = 6        # see "The filling"
+[gauge]
+initial = "from_data"      # the default: FUKA's lapse and shift; "one" or "pre_collapsed": that lapse, zero shift
+eta = 1.0
+[evolution]
+t_end = 100.0
+courant = 0.25
+[evolution.damping]
+kappa1 = 0.02
+[[observe]]
+kind = "horizon"
+every = 1.0
+r0 = 0.45                  # the search starts at 1.3 times this
+level = 7                  # spacing 0.096; its box reaches to 3.072
+</code></pre>
+<pre><code class="language-sh">roemer fuka-points hole.toml                                                  # writes hole.points
+fuka-export -j 4 BH_TOTAL_BC.1.0.84.s0.r13.info hole.points hole.values       # its .dat beside it
+roemer check hole.toml                                                        # describes the hole and the filling
+roemer run hole.toml
+</code></pre>
+<p><strong>What the exporter writes.</strong> The hole comes from FUKA 3.0’s <code>codes/FUKA/BH</code>, files <code>BH_TOTAL_BC.*</code>; <a href="fuka.html#building-fuka">Building FUKA</a> says how to build <code>fuka-export</code>. It recognises a hole and writes the lapse, the shift, the metric and the curvature at the points outside the excision sphere, and for each point
+inside it a flag and no value. The format is described in <code>tools/fuka-export/single_hole.cpp</code>; <code>check_single_hole.py</code> beside it checks an export against Einstein’s equations.</p>
+<p>One unit of length is one of FUKA’s. FUKA solves outside a sphere, the apparent horizon, and has no data inside. Roemer cuts nothing out of its grid, so it
+fills the inside.</p>
+<p><strong>The filling.</strong> What is inside a horizon cannot reach the outside, so a smooth filling serves in place of the true inside
+(<a href="https://arxiv.org/abs/0707.3101">Brown et al. 2007</a>, <a href="https://arxiv.org/abs/0809.3533">Brown et al. 2009</a>). But FUKA’s data end at the horizon itself,
+and the finite differences of points outside reach in by up to four cells, so there the filling must go on as the solution
+would. <code>fuka-points</code> therefore adds 8192 points on 16 spheres between 1.001 and 1.8 horizon radii. On these ln α, β^i, ln χ, K and Ã_ij are expanded in spherical harmonics (to l = 14)
+and fitted in r_h/r (degree 8). Inside, every coefficient continues as its Taylor polynomial in r² about the horizon. The filling is
+a polynomial in x, y and z: regular at the centre, with a positive lapse and χ, and the same for every grid. The values
+outside are the file’s, unchanged.</p>
+<p>At the horizon the value and the first <code>filling_order</code> radial derivatives are the solution’s, as far as the data give them. The
+error a distance d inside falls as d^(N+1) for order N, and what it does to second derivatives next to the horizon as h^(N−1): with the default N = 6
+at fifth order, one above the scheme’s. On a hole whose inside is known, the filling changes the constraints next to the horizon by less than the scheme’s own error there (2.3 · 10⁻⁵ of 4.9 · 10⁻⁵ at a
+spacing of 0.04, 7 · 10⁻⁷ of 3.4 · 10⁻⁶ at 0.02); with N = 3 by far more. <code>roemer check</code> says how far the fit is from the data just outside.</p>
+<p><strong>What may differ outside.</strong> The horizon holds back what travels at the speed of light. The lapse of the 1+log slicing travels faster, so two
+fillings that differ deep inside can give a slightly different <em>slicing</em> outside, and that difference does not vanish with the spacing. On a synthetic hole evolved to t = 1 with orders 3 and 6 the lapse just outside differed by 4 · 10⁻⁴ at a spacing of 0.12 and at 0.06 alike, while
+the constraints farther than the stencils’ reach from the horizon differed by 5 · 10⁻⁴ and 3 · 10⁻⁵. So compare what does not depend on the
+coordinates: the horizon’s mass and spin, waves, and the constraints a few cells outside the horizon as it is then (its coordinate radius changes in the first M). To see the filling’s effect, run twice, with two values of <code>filling_order</code>.</p>
+<p><strong>What is refused:</strong> values of a binary (and those of a hole with <code>kind = "fuka"</code>), another format or FUKA before 3; points of another grid or another <code>horizon_radius</code>;
+a hole that is not at the origin, whose excision surface is not a sphere or whose metric is not conformally flat; a mass or spin other than the run file’s; data that the fit misses by
+more than 10⁻³, or whose filling leaves a sensible range; adaptive boxes, a periodic grid, and a finest box that does not hold the horizon with 4 cells to spare; and a resume after the values file changed.</p>
+<p>The spheres and every box’s points are evaluated once, and the values take 160 bytes a point on disk and, while the run starts, in memory.</p>
 <h2 id="evolution-the-moving-puncture-gauge"><a class="header" href="#evolution-the-moving-puncture-gauge">Evolution: the moving-puncture gauge</a></h2>
 <p>You don’t need to configure anything special to evolve black holes: the default <code>Z4cParams</code> are the
 moving-puncture gauge:</p>
@@ -137,20 +201,18 @@ moving-puncture gauge:</p>
 </ul>
 <p>The conformal factor χ = ψ⁻⁴ vanishes at a puncture, so the right-hand side uses
 max(χ, <code>CHI_FLOOR</code> = 10⁻⁶), which leaves everything above that unchanged.</p>
-<p><strong>Resolution.</strong> Give each hole at least 10 cells of the finest spacing per mass, and more for long runs: a hole with fewer can start to move by itself
-(<a href="#resolution-of-a-black-hole">Resolution of a black hole</a>, and <a href="validation.html#cells-per-mass">the measured drifts</a>). Put a single hole at the middle of the grid: one off the centre <a href="validation.html#off-centre-hole">moves towards it</a>.</p>
 <p><strong>Dissipation.</strong> Every evolved variable gets sixth-order Kreiss–Oliger dissipation of strength σ₀ (<code>[evolution] dissipation</code>, 0.1 by default). As an option, <code>[evolution] dissipation_shift_weight = 2.6666666666666665</code> (8/3) weights it by the
 shift, σᵢ = σ₀ + c_p |βⁱ| along each axis xⁱ (arXiv:2612.25040, Eq. 45, per direction as its Sec. V.5.3 says for
 three dimensions), which adds dissipation where the shift is large, around the horizon, and leaves the far zone,
 where β falls off, as it was. It is off by default; see <a href="run-files.html">Run files</a> for the details, and note there
 that our upwinded advection already carries an equal amount of the same kind of dissipation.</p>
 <h3 id="resolution-of-a-black-hole"><a class="header" href="#resolution-of-a-black-hole">Resolution of a black hole</a></h3>
-<p>Give each hole at least 10 cells of the finest spacing per mass (mass ÷ spacing; for a binary, each hole’s own mass), and look at its <code>track</code>. A hole with fewer can start to move by itself: in our tests with the
-default dissipation, spinning holes at rest with 8 cells drifted by 0.18 in t = 100, and with 5.7 or fewer they ran away. More dissipation makes it worse: with 0.5 a hole with 10 cells drifted by 0.22.
-The dissipation of χ and γ̃ᵢⱼ inside the hole drives this. <code>[evolution] dissipation_weight = "sqrt_chi"</code> takes most of it away there (<a href="run-files.html">Run files</a>): in the same tests the
-hole with 8 cells then moved by 0.004 in t = 100, the one with 10 cells and dissipation 0.5 by 0.014, and one with 6.4 cells and 0.5, which had moved by 1.8 at t = 40, by 0.006. It weakens the
-drive and does not remove the instability: with 4 cells the hole still starts (0.07 at t = 40). So the advice of at least 10 cells stays, with the key too. What the key does to the waves, to the noise at the edges of the boxes and
-to a binary is not measured yet, so it is off by default. <code>roemer check</code>, and the log of a run at its start, warn of a hole with fewer than 10 cells per mass, and of a dissipation above 0.1 without the key.</p>
+<p>Give each hole at least 10 cells of the finest spacing per mass (mass ÷ spacing; for a binary, each hole’s own mass), more for long runs, and look at its <code>track</code>: a hole with fewer can start to move by itself
+(<a href="known-limitations.html#cells-per-mass">the measured drifts</a>). More dissipation makes it worse. <code>roemer check</code>, and the log of a run at its start, warn of a hole with fewer than 10 cells per mass, and of a dissipation above 0.1 without the key below.
+Put a single hole at the middle of the grid: one off the centre <a href="known-limitations.html#off-centre-hole">moves towards it</a>.</p>
+<p>The dissipation of χ and γ̃ᵢⱼ inside the hole drives the movement. <code>[evolution] dissipation_weight = "sqrt_chi"</code> takes most of it away there (<a href="run-files.html">Run files</a>), and holes with few cells then <a href="https://github.com/ncnielsen/roemer/blob/main/verification/dissipation-weight/README.md">move far less</a>.
+It weakens the drive and does not remove the instability, so the advice of at least 10 cells holds with the key too. What the key does to the waves, to the noise at the edges of the boxes and
+to a binary is not measured, so it is off by default.</p>
 <h2 id="bssn"><a class="header" href="#bssn">BSSN</a></h2>
 <p>Our black holes are evolved with Z4c, but much of the published work on binaries used BSSN, and when you compare
 with such a paper it can help to run its own formulation. So BSSN is there as an option: put
@@ -195,9 +257,8 @@ for _ in 0..400 {
 </code></pre>
 <p>How well does it work? A pulse crossing a refinement interface agrees with a uniform fine grid, converging
 at 4th order. Refinement also runs on the GPU (<code>[device] kind = "gpu"</code> in run files, or
-<code>roemer_gpu::GpuRefined</code> in code), computationally equivalent (identical to the last bit) to the processor. For two holes on
-four levels of 65³ points a coarse step took 0.58 s on an RTX 4090, 28.8 s on the eight threads of a laptop’s processor and 24.0 s on 16 threads
-of the card’s own computer (measured in December 2026 with a development version of 0.5).</p>
+<code>roemer_gpu::GpuRefined</code> in code), computationally equivalent (identical to the last bit) to the processor. A card is
+<a href="https://numericalsolution.com/scalability/gpus.html">many times faster</a> than a laptop’s processor.</p>
 <p>For several black holes, you’ll want boxes around each one, and that’s what
 <code>roemer_core::mesh::refinement_tree::RefinedTree</code> does: it holds several boxes per level.
 <code>RefinedTree::puncture_layout</code> builds single boxes down to a chosen level and one chain of boxes per puncture
@@ -296,15 +357,13 @@ the horizon, and the horizon mass and radius.</li>
 individual and common horizons (each on the finest level that holds it), and extracts Ψ₄ and the
 radiated energy.</li>
 </ul>
-<p>Here’s what <code>head_on</code> gives with separation 2, n = 65, 4 levels, to t = 60 (8 cells per mass of each hole, fewer than the 10 we advise; the pair’s centre stays within 3 × 10⁻⁵ to t = 20). The common horizon appears at
-t ≈ 6 and settles to an irreducible mass of 0.9987 by t ≈ 15. Ψ₄₂₀ peaks about 10M after the start at the
-extraction radius 10, and the radiated energy is 9.1 × 10⁻⁴ M at that radius in the stored output, whose Ψ₄ has flat angular vectors (about 6.2 × 10⁻⁴ M
-<a href="validation.html#psi4-finite-radius">with that taken off</a>); but R = 10 is too close to the holes. Extrapolated to infinity from several radii the energy is 5.6–5.9 × 10⁻⁴ M
-(<code>benchmarks/results/black_holes/head_on_waves.md</code>), so 1 − E_rad = 0.9994 against the horizon’s 0.9987. The
-published 5.56 × 10⁻⁴ M (Sperhake et al. 2011) is close, but the runs start differently (a close start carries
-spurious initial radiation and less infall), so that comparison is a plausibility check, not a validation. The run from the published separation of 12.74M gives 1.009 of the published energy, with <a href="validation.html#known-limitations">spheres far from the hole</a>. One thing to be aware of: after
-t ≈ 20 the horizon mass drifts down slowly (0.5% by t = 60), as for a single black hole on this grid; the
-outer boundary is the suspected cause.</p>
+<p>Here’s what <code>head_on</code> gives with separation 2, n = 65, 4 levels, to t = 60 (8 cells per mass of each hole, fewer than the 10 we advise). The common horizon appears at
+t ≈ 6 and settles to an irreducible mass of 0.9987 by t ≈ 15. Ψ₄₂₀ peaks about 10M after the start at the extraction radius 10. Two things to be aware of:</p>
+<ul>
+<li>Do not take the radiated energy from this run: R = 10 is too close to the holes, and Ψ₄ on a sphere at finite radius <a href="known-limitations.html#psi4-finite-radius">is not its value at infinity</a>. Put spheres farther out and extrapolate.</li>
+<li>After t ≈ 20 the horizon mass drifts down slowly (0.5% by t = 60), as for a single black hole on this grid; the outer boundary is the suspected cause.</li>
+</ul>
+<p>The energy radiated in head-on collisions is compared with a paper on <a href="https://numericalsolution.com/verification/black-holes.html">Black holes, horizons and mesh refinement</a>.</p>
 		</div>
 	</div>
 </div>
