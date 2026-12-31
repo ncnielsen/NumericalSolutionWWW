@@ -42,8 +42,9 @@ fi
 [ "${1:-}" = "--dry-run" ] && { echo "dry run: nothing uploaded"; exit 0; }
 # What is online but no longer here is removed. More than 20 files at once is more likely a mistake: then nothing is
 # uploaded until the list has been read (REMOVE=1 ./deploy.sh).
+DELETE=--delete; [ -z "${KEEP:-}" ] || DELETE=      # KEEP=1 ./deploy.sh uploads and removes nothing
 upload() {
-  aws s3 sync . s3://numericalsolution.com --region eu-north-1 --delete "$@" \
+  aws s3 sync . s3://numericalsolution.com --region eu-north-1 $DELETE "$@" \
     --exclude "*" --include "*.html" --include "assets/*" --include "img/*" --include "papers/*" \
     --include "docs/*" --include "studies/*" --include "research/*" --include "verification/*" --include "scalability/*" --include "key/*" --include robots.txt --include sitemap.xml --include favicon.ico
 }

@@ -78,7 +78,7 @@ def area_slug(page):
 
 def way_tab(page):
     """The tab of the Verification section a sub page belongs to."""
-    if not page.startswith("verification/"):
+    if not page.startswith("verification/") or page in (h for h, _ in SUBNAV["verification"][1]):
         return None
     name = page.removeprefix("verification/")
     for start, tab in (("exact-", "exact-solutions"), ("papers-", "published-papers"), ("computational-equivalence", "release-tests"), ("several-cards", "release-tests"), ("checkpoints", "release-tests"), ("releases/", "release-tests")):
