@@ -624,7 +624,9 @@ details.fold > summary { cursor: pointer; font-weight: 700; color: var(--navy-80
 details.fold[open] > summary { margin-bottom: .8rem; }
 .pill.fail { background: #f6dcdc; color: #9b2c2c; }
 table.register td { font-size: .9rem; }
-/* nine menu items, two of them long: below a wide screen the menu takes its own row under the company's name */
+/* nine menu items, two of them long: the bar is wider than the text; below a wide screen the menu takes its own row under the company's name */
+.nav-wrap { max-width: 1200px; }
+.nav-wrap .site-nav a { padding: .45rem .48rem; }
 @media (max-width: 1240px) {
   .nav-wrap { flex-wrap: wrap; gap: .3rem; padding-top: .5rem; padding-bottom: .4rem; }
   .site-nav { margin-left: 0; width: 100%; }

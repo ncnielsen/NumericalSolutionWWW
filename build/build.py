@@ -46,7 +46,7 @@ MATRIX = os.environ.get("SCALING_MATRIX") or os.path.join(CODE, "context_ai_assi
 NAV = {"index.html": "Home", "animations.html": "Home", "software.html": "Software", "get-started.html": "Software", "features.html": "Software", "comparison.html": "Software",
        "releases.html": "Software", "licence.html": "Software", "verification.html": "Verification", "scalability.html": "Scalability",
        "research.html": "Research", "roadmap.html": "Roadmap", "about.html": "About"}
-LABELS = ["Home", "Software", "Docs", "Verification", "Scalability", "Research", "Roadmap", "About"]
+LABELS = ["Home", "Software", "GPUs", "Docs", "Verification", "Scalability", "Research", "Roadmap", "About"]
 
 # the sub-navigation of the Verification and the Scalability and performance sections (like the Software tab's)
 SUBNAV = {
@@ -73,6 +73,8 @@ def section(p):
     """The top menu item a page belongs to."""
     if p in NAV:
         return NAV[p]
+    if p.replace(os.sep, "/") == "scalability/gpus.html":  # it has a menu item of its own
+        return "GPUs"
     for prefix, label in (("verification", "Verification"), ("scalability", "Scalability"), ("research", "Research")):
         if p.startswith(prefix):
             return label
