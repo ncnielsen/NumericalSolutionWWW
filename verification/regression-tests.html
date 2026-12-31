@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Regression tests — Verification — Numerical Solution</title>
+	<meta name="description" content="Does Roemer do today what it did yesterday? Saved runs that must give exactly the same numbers after every change.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/regression-tests.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Regression tests — Verification — Numerical Solution">
+	<meta property="og:description" content="Does Roemer do today what it did yesterday? Saved runs that must give exactly the same numbers after every change.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/regression-tests.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker"><a href="../verification.html">Verification</a></div>
+		<h1>Regression tests</h1>
+		<p class="lead">Does Roemer do today what it did yesterday? Saved runs are repeated after every change and must give exactly the same numbers, to the last bit. Release <!-- gen:fact:golden_version -->0.17.1<!-- /gen:fact:golden_version --> passed <!-- gen:fact:golden_passed -->23<!-- /gen:fact:golden_passed --> of <!-- gen:fact:golden_total -->23<!-- /gen:fact:golden_total --> regression tests on an <!-- gen:fact:golden_card -->RTX 4090<!-- /gen:fact:golden_card -->.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="page-tabs" aria-label="Verification">
+	<div class="wrap">
+		<span class="label">Verification</span>
+		<a href="../verification.html" aria-current="true"><span class="num">1</span>Overview</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html" aria-current="page"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html"><span class="num">6</span>Release tests</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#regression">What they show, and what not</a></li><li><a href="#saved-runs">The saved runs</a></li><li><a href="#whole-runs">Whole simulations</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="regression">What a regression test shows, and what not</h2>
+<p>A regression test repeats a saved run and must give exactly the same numbers. It shows that nothing has changed, not that the result is correct: a wrong number that stays the same passes. Whether the numbers are right is the work of the <a href="exact-solutions.html">exact solutions</a>, the <a href="published-papers.html">published papers</a> and the <a href="other-codes.html">other codes</a>. That is why regression tests are not counted with those checks.</p>
+<h2 id="saved-runs">The saved runs</h2>
+<p>Each run is short and is saved as a digest, a checksum of its whole output. A change of the program that moves a single bit of any of them shows at once. There are fifteen:</p>
+<ul>
+<li><strong>Black holes and vacuum, seven runs:</strong> one hole on three levels of refinement; two holes close enough for a common horizon; a binary whose grid refines itself; a binary with the BSSN equations; two kinds of solved initial data; and two holes with a box each.</li>
+<li><strong>Stars, seven runs:</strong> a collapse to a black hole on one level and on refined boxes; a star with tracer particles; a star whose boxes follow it; two moving stars; a run that branches off from another run&rsquo;s checkpoint; and a collapse that fails on purpose, whose error report must be the same.</li>
+<li><strong>Cosmology, one run:</strong> a universe filled with radiation, with a ripple in its curvature.</li>
+</ul>
+<p>The processor must give all the saved digests again. On the graphics card every run must give the processor&rsquo;s digest, and runs begun on the processor must continue on the card to the same digest. In the program&rsquo;s code these tests are called &ldquo;golden&rdquo;. They cover no magnetic fields, no neutrinos and no boson stars.</p>
+<h2 id="whole-runs">Whole simulations, repeated before every release</h2>
+<p>The same question is asked of whole simulations, which take minutes to hours instead of seconds. Their most important results, such as the mass of the final black hole, are stored and must come out again within a small tolerance. They are part of the <a href="release-tests.html#integration">release integration test</a>.</p>
+<!-- gen:verification_own:regression -->
+<p class="verdicts"><strong>6 tests:</strong> 6 passed, 0 failed.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="5">Black holes, horizons and mesh refinement</td></tr>
+<tr id="blackholes-14"><td><a href="../verification/check-blackholes-14.html"><strong>Whole runs, repeated before every release</strong></a></td><td>The orbiting binary and a head-on collision give the stored final masses, the spin and the time of the common horizon again</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;5</sup> (binary) and 10<sup>&minus;6</sup> (head-on)</small></td><td>0.7</td></tr>
+<tr class="group"><td colspan="5">Perfect fluid and neutron stars</td></tr>
+<tr id="stars-20"><td><a href="../verification/check-stars-20.html"><strong>Collapse of an unstable star, repeated before every release</strong></a></td><td>The whole collapse to a black hole gives the stored central densities, horizon mass and remaining matter again, in 0.17.0 with differences of at most 1.1&nbsp;&times;&nbsp;10<sup>&minus;9</sup> (<a href="../verification/release-tests.html#integration">release integration test</a>)</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;6</sup></small></td><td>0.7</td></tr>
+<tr class="group"><td colspan="5">Scalar&ndash;Gauss&ndash;Bonnet gravity</td></tr>
+<tr id="beyond-gr-5"><td><a href="../verification/check-beyond-gr-5.html"><strong>A whole run, repeated before every release</strong></a></td><td>The run that is compared with the paper gives the stored scalar field and mass again, in 0.17.0 without any difference (<a href="../verification/release-tests.html#integration">release integration test</a>)</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;6</sup></small></td><td>0.13</td></tr>
+<tr class="group"><td colspan="5">Cosmology</td></tr>
+<tr id="cosmology-6"><td><a href="../verification/check-cosmology-6.html"><strong>A whole run, repeated before every release</strong></a></td><td>Gravitational waves from density waves on 256&sup3; points: the stored peak, two values beside it and the expansion come out again, in 0.17.0 without any difference (<a href="../verification/release-tests.html#integration">release integration test</a>)</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;6</sup></small></td><td>0.13</td></tr>
+<tr class="group"><td colspan="5">Waveforms at null infinity (CCE)</td></tr>
+<tr id="waves-12"><td><a href="../verification/check-waves-12.html"><strong>The binary&rsquo;s waves at infinity, repeated before every release</strong></a></td><td>The stored peaks of the news from two spheres come out again, in 0.17.0 with differences of at most 8.6&nbsp;&times;&nbsp;10<sup>&minus;12</sup> (<a href="../verification/release-tests.html#integration">release integration test</a>)</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;5</sup></small></td><td>0.13</td></tr>
+<tr class="group"><td colspan="5">Gravitational-wave memory</td></tr>
+<tr id="waves-14"><td><a href="../verification/check-waves-14.html"><strong>The binary&rsquo;s memory, repeated before every release</strong></a></td><td>The stored growth of the memory from two spheres comes out again, in 0.17.0 with differences of at most 1.4&nbsp;&times;&nbsp;10<sup>&minus;10</sup> (<a href="../verification/release-tests.html#integration">release integration test</a>)</td><td>Our recorded values</td><td><span class="pill done">Passed</span><br><small>relative difference at most 10<sup>&minus;5</sup></small></td><td>0.13</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- /gen:verification_own:regression -->
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="other-codes.html"><small>&larr; Previous</small>Other codes</a>
+	<a class="next" href="release-tests.html"><small>Next &rarr;</small>Release tests</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

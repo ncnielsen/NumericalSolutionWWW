@@ -1,5 +1,5 @@
 {
- "_about": "Verification. 'areas': one table per area of physics, each on its own subpage (verification/*.html, <!-- gen:verification_area:ID -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, in full (a check with a text in data/check_depth.json has none: its full account is there), 'short' the same in one sentence for the tables and lists (without it 'outcome' or the first sentence of 'result'), 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, pass with option (passed with a setting that is off by default; the failed row without it stays beside it), fail, experimental, not judged (in progress: run, but no verdict yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'tests' names the automated tests behind a row as path:function in the code repository (the build stops if one does not exist), 'tests_note' says when a slow one last ran; 'mark' is the pass mark, or how the row was judged. 'criteria' (where filled) lists the criteria one by one for the check's own page: each with our number and met, missed or open; 'source' is the commit that fixed them. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items; plans for later versions stand on the roadmap only. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); the check's own page shows them, and the count of comparisons on About is the number of such items. Regression tests (kind 'self') are not counted. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
+ "_about": "Verification. 'areas': one table per area of physics, with a sub page for its checks against exact solutions (exact-*.html) and one for papers (papers-*.html, <!-- gen:verification_area:ID:KIND -->); 'since' is the version that has the item: when it is newer than the released version (data/facts.json), the page marks it as on the main branch. Each item is a table row: 'result' is what our test or recorded run shows, in full (a check with a text in data/check_depth.json has none: its full account is there), 'short' the same in one sentence for the tables and lists (without it 'outcome' or the first sentence of 'result'), 'expected' the exact solution, reference or published value it is compared with. 'verdict' is one of pass, pass with option (passed with a setting that is off by default; the failed row without it stays beside it), fail, experimental, not judged (in progress: run, but no verdict yet), not tested, plausibility (not a pass/fail test), tested (compared, but no pass mark was fixed beforehand); 'no' gives a row its number when an earlier row was joined with it, 'also' lists the numbers whose old links land on it; 'tests' names the automated tests behind a row as path:function in the code repository (the build stops if one does not exist), 'tests_note' says when a slow one last ran; 'mark' is the pass mark, or how the row was judged. 'criteria' (where filled) lists the criteria one by one for the check's own page: each with our number and met, missed or open; 'source' is the commit that fixed them. Each item has 'piece', the key of the row of 'physics' it belongs to. 'physics': the Overview's table Verification by physics area, each area of physics with the paper(s) that verify it (D47) and its comment (history kept: passed after a fix or a changed criterion, no pass mark fixed beforehand, plausibility); its status and counts are derived from its items; plans for later versions stand on the roadmap only. An item compared with a published paper also has 'paper' (the citation, with its link), 'quantity' (what is compared), 'fixed' (the commit and date that fixed the pass mark, or 'not on record') and 'outcome' (the result in short, the same numbers as 'result'); the check's own page shows them, and the count of comparisons on About is the number of such items. Regression tests (kind 'self') are not counted. Verdict 'under way': a staged comparison whose next stage runs. Keep each entry to what a test, a recorded run or a results file shows, with its source.",
  "areas": [
   {
    "id": "benchmarks",
@@ -162,7 +162,7 @@
      "since": "0.1",
      "title": "On the GPU",
      "piece": "spacetime",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/lib.rs:gpu_z4c_rhs_matches_cpu", "gpu/src/lib.rs:gpu_rk4_matches_cpu", "gpu/src/lib.rs:gpu_bssn_matches_cpu"],
      "result": "The equations of Z4c and whole time steps agree with the processor within rounding error; BSSN is computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -236,7 +236,7 @@
      }
     }
    ],
-   "page": "verification/spacetime-benchmarks.html"
+   "page": "verification/papers-spacetime-benchmarks.html"
   },
   {
    "id": "blackholes",
@@ -334,7 +334,7 @@
      "since": "0.5",
      "title": "On the GPU",
      "piece": "blackholes",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/refine_tree.rs:gpu_tree_matches_cpu", "gpu/src/refine_tree.rs:gpu_follow_moves_boxes_on_the_device", "gpu/src/refine_tree.rs:gpu_follow_with_merges_matches_cpu", "gpu/src/refine.rs:gpu_puncture_run_file_matches_cpu", "gpu/src/refine.rs:gpu_follow_run_file_matches_cpu"],
      "result": "Mesh refinement, boxes that follow the black holes and every observer: computationally equivalent (identical to the last bit).",
      "expected": "The processor&rsquo;s results",
@@ -402,7 +402,7 @@
      "since": "0.6",
      "title": "Initial data on refinement boxes",
      "piece": "blackholes",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["solver/src/run/runner.rs:bowen_york_data_do_not_depend_on_the_box_size"],
      "result": "Bowen&ndash;York data no longer depend on the boxes' sizes: with 0.17.0 two box sizes give the same data. Before the fix in 0.6 they differed by 6&middot;10<sup>&minus;4</sup>, after it by 7&middot;10<sup>&minus;6</sup>.",
      "expected": "No dependence on the boxes",
@@ -424,7 +424,7 @@
      "since": "0.8",
      "title": "Adaptive refinement",
      "piece": "blackholes",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/src/run/runner.rs:adaptive_binary_from_a_run_file", "gpu/src/refine.rs:gpu_adaptive_run_file_matches_cpu"],
      "result": "A run that regrids itself and is stopped and resumed is computationally equivalent to the straight run, on the processor and on the GPU.",
      "expected": "The straight run",
@@ -446,9 +446,9 @@
      "since": "0.7",
      "title": "Whole runs, repeated before every release",
      "piece": "blackholes",
-     "kind": "self",
+     "kind": "self", "place": "regression",
      "tests": ["roemer/tests/release_regression.rs:release_regression"],
-     "result": "The orbiting binary and a head-on collision give the stored final masses, the spin and the time of the common horizon again. In {{record_version}} the binary&rsquo;s come out {{diff_remnant}}, the head-on collision&rsquo;s {{diff_headon}} (<a href=\"verification/release-test.html#integration\">release integration test</a>).",
+     "result": "The orbiting binary and a head-on collision give the stored final masses, the spin and the time of the common horizon again. In {{record_version}} the binary&rsquo;s come out {{diff_remnant}}, the head-on collision&rsquo;s {{diff_headon}} (<a href=\"verification/release-tests.html#integration\">release integration test</a>).",
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;5</sup> (binary) and 10<sup>&minus;6</sup> (head-on)"
@@ -633,7 +633,7 @@
      }
     }
    ],
-   "page": "verification/black-holes.html"
+   "page": "verification/papers-black-holes.html"
   },
   {
    "id": "stars",
@@ -707,7 +707,7 @@
      "since": "0.4",
      "title": "On the GPU",
      "piece": "fluid",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/fluid.rs:gpu_fluid_cowling_matches_cpu", "gpu/src/fluid.rs:gpu_fluid_z4c_matches_cpu"],
      "result": "The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -982,9 +982,9 @@
      "since": "0.7",
      "title": "Collapse of an unstable star, repeated before every release",
      "piece": "fluid",
-     "kind": "self",
+     "kind": "self", "place": "regression",
      "tests": ["roemer/tests/release_regression.rs:release_regression"],
-     "result": "The whole collapse to a black hole gives the stored central densities, horizon mass and remaining matter again, in {{record_version}} {{diff_star}} (<a href=\"verification/release-test.html#integration\">release integration test</a>).",
+     "result": "The whole collapse to a black hole gives the stored central densities, horizon mass and remaining matter again, in {{record_version}} {{diff_star}} (<a href=\"verification/release-tests.html#integration\">release integration test</a>).",
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;6</sup>"
@@ -1036,7 +1036,7 @@
      "since": "0.10",
      "title": "On the GPU",
      "piece": "magnetic",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/fluid_tree/tests.rs:gpu_magnetised_blob_matches_cpu", "gpu/src/fluid_tree/tests.rs:gpu_magnetised_tov_matches_cpu", "gpu/src/fluid_tree/tests.rs:gpu_magnetised_m1_star_matches_cpu"],
      "result": "A magnetised blob, magnetised stars and a hot star with neutrinos: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1071,7 +1071,7 @@
      "piece": "magnetic",
      "kind": "exact",
      "short": "The star&rsquo;s own loss shrinks at order 3.17, but outside it there is up to 1.5&nbsp;% of the magnetic energy, where 0.01&nbsp;% is allowed",
-     "result": "A star of 1.755 solar masses. The loss of magnetic energy less the work on the star shrinks at order 3.17. <strong>But outside the star there is up to 1.5&nbsp;% of the magnetic energy</strong> at a spacing of 0.25, in the outermost cells of the grid, <strong>and the run does not say so</strong>. At 0.20 it is 0.006&nbsp;%, still growing. <strong>The cause is shown:</strong> it is the known fault of the outer boundary. Two runs that differ only in the option <code>[fluid.magnetic] outer_boundary = \"gradient\"</code> keep it below 2&times;10<sup>&minus;16</sup>. The verdict stays, as it was asked without the option. See <a href=\"verification/neutron-stars.html#second-magnetised-star\">the account</a>.",
+     "result": "A star of 1.755 solar masses. The loss of magnetic energy less the work on the star shrinks at order 3.17. <strong>But outside the star there is up to 1.5&nbsp;% of the magnetic energy</strong> at a spacing of 0.25, in the outermost cells of the grid, <strong>and the run does not say so</strong>. At 0.20 it is 0.006&nbsp;%, still growing. <strong>The cause is shown:</strong> it is the known fault of the outer boundary. Two runs that differ only in the option <code>[fluid.magnetic] outer_boundary = \"gradient\"</code> keep it below 2&times;10<sup>&minus;16</sup>. The verdict stays, as it was asked without the option. See <a href=\"verification/exact-neutron-stars.html#second-magnetised-star\">the account</a>.",
      "expected": "A loss, less the work, that shrinks at an order of at least 1.5; no field outside the star",
      "verdict": "fail",
      "mark": "order at least 1.5; outside the star below 10<sup>&minus;4</sup> of the magnetic energy; no intervention. Set before the runs",
@@ -1268,7 +1268,7 @@
      "outcome": "0.05, 1.5 and 0.59&nbsp;% (0.41, 3.0 and 0.77 allowed)"
     }
    ],
-   "page": "verification/neutron-stars.html"
+   "page": "verification/papers-neutron-stars.html"
   },
   {
    "id": "harmonic",
@@ -1325,7 +1325,7 @@
      "since": "0.11",
      "title": "On the GPU: the gauge wave",
      "piece": "harmonic",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/gh.rs:gh1_gauge_wave_channel_bit_for_bit"],
      "result": "The gauge wave in this formulation: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1336,7 +1336,7 @@
      "since": "0.11",
      "title": "On the GPU: holes cut out of the grid",
      "piece": "excision",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/gh.rs:gh2_excised_black_hole_bit_for_bit", "gpu/src/gh.rs:gh3_tree_bit_for_bit"],
      "result": "A spinning, moving hole cut out of the grid, and a hole on three levels of refinement: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>. It does not say that a moving hole is right: that check fails.",
      "expected": "The processor&rsquo;s results",
@@ -1427,7 +1427,7 @@
      }
     }
    ],
-   "page": "verification/harmonic-excision.html"
+   "page": "verification/papers-harmonic-excision.html"
   },
   {
    "id": "fields",
@@ -1513,7 +1513,7 @@
      "since": "0.10",
      "title": "On the GPU",
      "piece": "bosonstars",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/complex_scalar/tests.rs:gpu_complex_scalar_evolution_matches_cpu", "gpu/src/complex_scalar/tests.rs:gpu_boson_star_run_file_matches_cpu", "gpu/src/proca/tests.rs:gpu_proca_evolution_matches_cpu", "gpu/src/proca/tests.rs:gpu_proca_star_run_file_matches_cpu"],
      "result": "Boson and Proca stars, single steps and whole runs on two levels: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1536,7 +1536,7 @@
      "since": "0.14",
      "title": "On the GPU: two stars",
      "piece": "collision",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/complex_scalar/far_metric_tests.rs:gpu_adjusted_binary_far_metric_mass_matches_cpu"],
      "result": "Two boson stars from the corrected start data, a few steps, straight and resumed: the total mass is computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1558,7 +1558,7 @@
      "since": "0.12",
      "title": "On the GPU: superradiance",
      "piece": "superradiance",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/superradiance.rs:sr1_tree_bit_for_bit"],
      "result": "The field round a hole of spin 0.7 cut out of the grid, on three boxes: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1691,7 +1691,7 @@
      "mark": "set before the other code ran (<a href=\"https://github.com/ncnielsen/roemer/commit/05d94da3\"><code>05d94da3</code></a>): at Roemer&rsquo;s frequency every other number within one printed unit of Roemer&rsquo;s, or within 5&nbsp;% of the difference between the paper and Roemer"
     }
    ],
-   "page": "verification/fundamental-fields.html"
+   "page": "verification/papers-fundamental-fields.html"
   },
   {
    "id": "beyond-gr",
@@ -1727,7 +1727,7 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "sgb",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/sgb.rs:sg1_excised_hole_bit_for_bit", "gpu/src/sgb.rs:sg2_tree_bit_for_bit"],
      "result": "A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1749,9 +1749,9 @@
      "since": "0.13",
      "title": "A whole run, repeated before every release",
      "piece": "sgb",
-     "kind": "self",
+     "kind": "self", "place": "regression",
      "tests": ["roemer/tests/release_regression.rs:release_regression"],
-     "result": "The run that is compared with the paper gives the stored scalar field and mass again, in {{record_version}} {{diff_sgb}} (<a href=\"verification/release-test.html#integration\">release integration test</a>).",
+     "result": "The run that is compared with the paper gives the stored scalar field and mass again, in {{record_version}} {{diff_sgb}} (<a href=\"verification/release-tests.html#integration\">release integration test</a>).",
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;6</sup>"
@@ -1792,7 +1792,7 @@
      }
     }
    ],
-   "page": "verification/beyond-gr.html"
+   "page": "verification/papers-beyond-gr.html"
   },
   {
    "id": "cosmology",
@@ -1857,7 +1857,7 @@
      "since": "0.11",
      "title": "On the GPU",
      "piece": "cosmology",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/cosmology.rs:gf32_cosmology_equals_processor", "gpu/src/cosmology.rs:gf33_cosmology_run_file_equals_processor"],
      "result": "A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -1868,7 +1868,7 @@
      "since": "0.12",
      "title": "Pictures of a cosmological run",
      "piece": "cosmology",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/cosmology.rs:gf36_cosmology_fields_equal_processor", "solver/src/spacetime/cosmology/fields.rs:output_changes_nothing_and_resumes"],
      "result": "The observer <code>fields</code> writes the density contrast and the gravitational waves on a plane or in the volume. Processor and GPU write the same files byte for byte, and no other output changes.",
      "expected": "The processor&rsquo;s files; the outputs without the observer",
@@ -1879,9 +1879,9 @@
      "since": "0.13",
      "title": "A whole run, repeated before every release",
      "piece": "cosmology",
-     "kind": "self",
+     "kind": "self", "place": "regression",
      "tests": ["roemer/tests/release_regression.rs:release_regression"],
-     "result": "Gravitational waves from density waves on 256&sup3; points: the stored peak, two values beside it and the expansion come out again, in {{record_version}} {{diff_sigw}} (<a href=\"verification/release-test.html#integration\">release integration test</a>).",
+     "result": "Gravitational waves from density waves on 256&sup3; points: the stored peak, two values beside it and the expansion come out again, in {{record_version}} {{diff_sigw}} (<a href=\"verification/release-tests.html#integration\">release integration test</a>).",
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;6</sup>"
@@ -1898,7 +1898,7 @@
      "mark": "error at most 3.5&times;10<sup>&minus;4</sup>"
     }
    ],
-   "page": "verification/cosmology.html"
+   "page": "verification/papers-cosmology.html"
   },
   {
    "id": "waves",
@@ -2064,7 +2064,7 @@
      "since": "0.1",
      "title": "On the GPU",
      "piece": "psi4",
-     "kind": "self",
+     "kind": "self", "place": "equivalence",
      "tests": ["gpu/src/lib.rs:gpu_weyl_and_sphere_match_cpu", "gpu/src/lib.rs:psi4_of_every_z4c_evolver_equals_the_processors"],
      "result": "The waves read on spheres: computationally equivalent (identical to the last bit). The same holds <a href=\"verification/computational-equivalence.html#amd\">on an AMD card</a>.",
      "expected": "The processor&rsquo;s results",
@@ -2086,9 +2086,9 @@
      "since": "0.13",
      "title": "The binary&rsquo;s waves at infinity, repeated before every release",
      "piece": "cce",
-     "kind": "self",
+     "kind": "self", "place": "regression",
      "tests": ["roemer/tests/release_regression.rs:release_regression"],
-     "result": "The stored peaks of the news from two spheres come out again, in {{record_version}} {{diff_news}} (<a href=\"verification/release-test.html#integration\">release integration test</a>).",
+     "result": "The stored peaks of the news from two spheres come out again, in {{record_version}} {{diff_news}} (<a href=\"verification/release-tests.html#integration\">release integration test</a>).",
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;5</sup>"
@@ -2108,9 +2108,9 @@
      "since": "0.13",
      "title": "The binary&rsquo;s memory, repeated before every release",
      "piece": "memory",
-     "kind": "self",
+     "kind": "self", "place": "regression",
      "tests": ["roemer/tests/release_regression.rs:release_regression"],
-     "result": "The stored growth of the memory from two spheres comes out again, in {{record_version}} {{diff_memory}} (<a href=\"verification/release-test.html#integration\">release integration test</a>).",
+     "result": "The stored growth of the memory from two spheres comes out again, in {{record_version}} {{diff_memory}} (<a href=\"verification/release-tests.html#integration\">release integration test</a>).",
      "expected": "Our recorded values",
      "verdict": "pass",
      "mark": "relative difference at most 10<sup>&minus;5</sup>"
@@ -2227,7 +2227,7 @@
      }
     }
    ],
-   "page": "verification/waves.html"
+   "page": "verification/papers-waves.html"
   },
   {
    "id": "checkpoints",
@@ -2237,7 +2237,7 @@
     {
      "title": "A resumed run equals the straight run",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/src/run/runner.rs:stop_and_resume_equals_a_straight_run", "solver/src/run/runner/refined_fluid/tests.rs:a_refined_star_stops_and_resumes_bit_for_bit", "solver/src/spacetime/cosmology/tests.rs:cosmology_run_file_and_resume", "solver/src/spacetime/gh/tests.rs:a_stopped_run_resumes_bit_for_bit"],
      "result": "A run stopped at a checkpoint and resumed gives output computationally equivalent to the straight run&rsquo;s (identical to the last bit): vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation. Every checkpoint section (state, observers, controllers) is compared.",
      "expected": "The straight run, computationally equivalent",
@@ -2248,7 +2248,7 @@
     {
      "title": "Across devices",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["gpu/tests/run_files_on_both_devices.rs:gh_run_file_with_following_boxes_and_one_sided_excision", "gpu/tests/run_files_on_both_devices.rs:gh_run_file_with_following_boxes_and_excision_from_the_horizon", "gpu/tests/run_files_on_both_devices.rs:sgb_run_file", "gpu/tests/run_files_on_both_devices.rs:xcts_star_run_file", "gpu/tests/run_files_on_both_devices.rs:leakage_with_ram_expansion", "gpu/tests/run_files_on_both_devices.rs:a_branch_that_begins_to_track_a_star"],
      "result": "Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run&rsquo;s. A checkpoint does not record the device, so the same file resumes on either.",
      "expected": "The straight run, computationally equivalent",
@@ -2259,9 +2259,9 @@
     {
      "title": "Checkpoints of the regression tests",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/tests/golden_runs.rs:every_case_has_a_test", "gpu/tests/golden_gpu.rs:vacuum_from_the_processor", "gpu/tests/golden_gpu.rs:a_star_from_the_processor", "gpu/tests/golden_gpu.rs:a_collapse_from_the_processor"],
-     "result": "Every saved checkpoint of the <a href=\"verification.html#regression\">regression tests</a> resumes to the straight run&rsquo;s recorded digest (a checksum of its output); every checkpoint written on the processor resumes on the GPU to the same digest.",
+     "result": "Every saved checkpoint of the <a href=\"verification/regression-tests.html#regression\">regression tests</a> resumes to the straight run&rsquo;s recorded digest (a checksum of its output); every checkpoint written on the processor resumes on the GPU to the same digest.",
      "expected": "The recorded digests",
      "verdict": "pass",
      "mark": "computationally equivalent",
@@ -2270,7 +2270,7 @@
     {
      "title": "A branch from a checkpoint",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/src/run/runner/refined_fluid/tests.rs:a_branch_from_a_checkpoint", "solver/tests/run_loop.rs:a_vacuum_branch", "solver/tests/run_loop.rs:a_one_level_star_branch", "gpu/tests/golden_gpu.rs:a_branch_from_the_processor"],
      "result": "<code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on.",
      "expected": "The straight run&rsquo;s rows from the branch point",
@@ -2281,7 +2281,7 @@
     {
      "title": "A completed run, continued",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/tests/run_loop.rs:a_vacuum_run_keeps_its_last_checkpoint_and_continues", "solver/tests/run_loop.rs:a_one_level_star_keeps_its_last_checkpoint_and_continues", "solver/tests/run_loop.rs:a_refined_star_keeps_its_last_checkpoint_and_continues"],
      "result": "With <code>[checkpoint] keep_last = true</code> a completed run keeps a checkpoint of its last step; continued to a later end time, its output is computationally equivalent (identical to the last bit) to a run straight to that time: black holes, a star on one level and on refined levels, on the processor and with the GPU code. Since 0.17 generalized harmonic and scalar&ndash;Gauss&ndash;Bonnet run files offer it too.",
      "expected": "The run straight to the later end time",
@@ -2292,7 +2292,7 @@
     {
      "title": "Damaged files are refused",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/src/run/checkpoint/tests.rs:every_damaged_byte_and_every_truncation_is_found", "solver/src/run/checkpoint/tests.rs:huge_lengths_are_refused_without_allocating", "solver/src/run/checkpoint/tests.rs:other_files_and_versions_are_refused"],
      "result": "Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason.",
      "expected": "Refused, never resumed",
@@ -2303,7 +2303,7 @@
     {
      "title": "A different configuration is refused",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["solver/src/run/simulation.rs:checkpoint_refuses_a_different_configuration", "solver/src/run/checkpoint/identity/tests.rs:what_a_run_may_go_on_from"],
      "result": "A checkpoint of a run that computes something else is refused, with the difference named, rather than resumed into a different run. How the run file is written does not matter: comments, the order and defaults that are written out change nothing.",
      "expected": "Refused",
@@ -2314,7 +2314,7 @@
     {
      "title": "Moving a run to another machine",
      "piece": "checkpoints",
-     "kind": "self",
+     "kind": "self", "place": "checkpoints",
      "tests": ["roemer/tests/cluster_local_worker.rs:a_job_migrates_and_resumes", "roemer/tests/cluster_migrate_run.rs:a_real_run_migrates_and_equals_the_straight_one"],
      "result": "<code>roemer cluster</code> stops a job, fetches its folder with the checkpoints and resumes it on another worker.",
      "expected": "The run continues where it stopped",
@@ -2330,126 +2330,243 @@
   {
    "key": "spacetime",
    "piece": "Spacetime: Z4c and CCZ4",
-   "page": "verification/spacetime-benchmarks.html",
+   "page": "verification/papers-spacetime-benchmarks.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0305023\">Alcubierre et al. 2004</a>; <a href=\"https://arxiv.org/abs/1810.12346\">Daverio, Dirian &amp; Mitsou 2018</a>; <a href=\"https://arxiv.org/abs/1111.2177\">Cao &amp; Hilditch 2012</a>",
-   "comment": "<span data-check=\"benchmarks-3:fail benchmarks-5:pass benchmarks-8:pass benchmarks-9:pass benchmarks-15:pass\">Z4c and CCZ4 follow the weak gauge waves for 1000 crossing times in harmonic slicing, and the waves converge at 4th order. The collapsing Gowdy universe passes against its exact solution at order 3.98 to 3.99, and four formulations converge at orders 3.94 to 3.99 over short times. Beside the Einstein Toolkit Roemer gives the same lapse of a gauge wave: at most 0.14&nbsp;% apart, where 1&nbsp;% is allowed.</span>",
-   "limits": "<span data-check=\"benchmarks-1:fail benchmarks-3:fail benchmarks-4:fail benchmarks-6:fail benchmarks-7:fail benchmarks-14:pass-with-option benchmarks-16:fail\">The two strong gauge waves pass with Z4c, but with CCZ4 only at &rho; = 2 and 4: at &rho; = 1 its error exceeds 1 at T = 677 and 463. In the puncture gauge three of the four waves fail, also on a finer grid; there the Einstein Toolkit&rsquo;s strong wave collapses at the same time as ours, within the criterion. Noise grows faster than allowed unless an option that is off by default is set. The expanding Gowdy test ends earlier than in the paper. A strong gauge wave along the diagonal has an error of 2.8&nbsp;% where 1&nbsp;% is allowed; a weak one passes.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"benchmarks-2:pass benchmarks-5:pass\">The linear wave meets all its 18 criteria. Z4c and CCZ4 follow the weak gauge waves for 1000 crossing times in harmonic slicing, and the waves converge at 4th order.</span>",
+     "<span data-check=\"benchmarks-1:fail benchmarks-3:fail benchmarks-4:fail benchmarks-6:fail benchmarks-7:fail benchmarks-14:pass-with-option\">The two strong gauge waves pass with Z4c, but with CCZ4 only at &rho; = 2 and 4: at &rho; = 1 its error exceeds 1 at T = 677 and 463. In the puncture gauge three of the four waves fail, also on a finer grid; there the Einstein Toolkit&rsquo;s strong wave collapses at the same time as ours, within the criterion. Noise grows faster than allowed unless an option that is off by default is set. The expanding Gowdy test ends earlier than in the paper.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"benchmarks-8:pass benchmarks-9:pass\">The collapsing Gowdy universe comes out at order 3.98 to 3.99, and four formulations converge at orders 3.94 to 3.99 over short times.</span>",
+     "<span data-check=\"benchmarks-16:fail\">A strong gauge wave along the diagonal has an error of 2.8&nbsp;% where 1&nbsp;% is allowed; a weak one passes.</span>"
+    ]
+   }
   },
   {
    "key": "blackholes",
    "piece": "Black holes, horizons and mesh refinement",
-   "page": "verification/black-holes.html",
+   "page": "verification/papers-black-holes.html",
    "papers": "Br&uuml;gmann et al. 2008 (the R1 binary); the catalogue waveform SXS:BBH:1132; <a href=\"https://arxiv.org/abs/1105.5391\">Sperhake et al. 2011</a> (head-on)",
-   "comment": "<span data-check=\"blackholes-5:pass blackholes-16:pass\">Head-on collisions of two black holes radiate the published energy: 0.9&nbsp;% more for equal holes, where 3&nbsp;% is allowed. A hole that starts in its final shape stays there, with an error that falls at order 4.1. The R1 binary runs through merger and ringdown, and its final mass, spin and angular momentum and, narrowly, its merger time meet their criteria.</span>",
-   "limits": "<span data-check=\"blackholes-8:not-judged\">The R1 binary has no verdict yet: its waveform meets its criterion only at order 1 of the extrapolation, and that criterion was set with the result known. A hole with fewer than 10 cells of the finest spacing per mass <a href=\"verification/open-problems.html#coarse-hole\">can start to drift by itself</a>.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"blackholes-5:pass blackholes-16:pass\">Head-on collisions of two black holes radiate the published energy: 0.9&nbsp;% more for equal holes, where 3&nbsp;% is allowed. A hole that starts in its final shape stays there, with an error that falls at order 4.1. The R1 binary runs through merger and ringdown, and its final mass, spin and angular momentum and, narrowly, its merger time meet their criteria.</span>",
+     "<span data-check=\"blackholes-8:not-judged\">The R1 binary has no verdict yet: its waveform meets its criterion only at order 1 of the extrapolation, and that criterion was set with the result known.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"blackholes/exact:pass\">All these checks pass: initial data, the horizon finder, mesh refinement and a single hole.</span>",
+     "A hole with fewer than 10 cells of the finest spacing per mass <a href=\"verification/open-problems.html#coarse-hole\">can start to drift by itself</a>."
+    ]
+   }
   },
   {
    "key": "fluid",
    "piece": "Perfect fluid and neutron stars",
-   "page": "verification/neutron-stars.html",
+   "page": "verification/papers-neutron-stars.html",
    "papers": "<a href=\"https://arxiv.org/abs/astro-ph/9906333\">Mart&iacute; &amp; M&uuml;ller</a>; <a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>; <a href=\"https://arxiv.org/abs/2311.04989\">Cook et al. 2023</a>; <a href=\"https://arxiv.org/abs/0812.2163\">Read et al. 2009</a>",
-   "comment": "<span data-check=\"stars-1:pass stars-29:pass fluid/exact:pass\">The relativistic shock tube passes, and so do all the tests of the fluid against exact solutions. Stars of four more kinds of nuclear matter have the published masses and radii. An unstable star that is pushed inward collapses to a black hole and meets both criteria of the collapse: the hole has the star&rsquo;s mass within 0.6&nbsp;%.</span>",
-   "limits": "<span data-check=\"stars-2:fail stars-6:fail stars-7:fail stars-32:pass-with-option\">Three comparisons fail, by criteria set on 23 December 2026. A star in equilibrium drifts more than the published one with the default settings; with four options it meets the same criteria. An unstable star that expands bounces too weakly. The binary merger misses its time and frequency and does not converge.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"stars-1:pass stars-29:pass\">The relativistic shock tube passes. Stars of four more kinds of nuclear matter have the published masses and radii. An unstable star that is pushed inward collapses to a black hole and meets both criteria of the collapse: the hole has the star&rsquo;s mass within 0.6&nbsp;%.</span>",
+     "<span data-check=\"stars-2:fail stars-6:fail stars-7:fail stars-32:pass-with-option\">Three comparisons fail, by criteria set on 23 December 2026. A star in equilibrium drifts more than the published one with the default settings; with four options it meets the same criteria. An unstable star that expands bounces too weakly. The binary merger misses its time and frequency and does not converge.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"fluid/exact:pass\">Every test of the fluid passes: the oscillations of a star, the fluid on refined grids and near a black hole, four shock tubes with every option, and tracer particles that follow the flow.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "magnetic",
    "piece": "Magnetic fields, nuclear tables and neutrinos",
-   "page": "verification/neutron-stars.html#frontier",
+   "page": "verification/papers-neutron-stars.html#frontier",
    "papers": "<a href=\"https://arxiv.org/abs/2605.30548\">Wen et al. 2026</a>; <a href=\"https://arxiv.org/abs/1304.5544\">M&ouml;sta et al. 2014</a>",
-   "comment": "<span data-check=\"stars-12:pass stars-13:pass stars-14:pass stars-21:pass stars-30:pass\">Gas with a strong field that falls into a black hole errs less than in the paper it is compared with. The tests against exact solutions pass for magnetised waves, a magnetised shock tube, nuclear tables and neutrinos. In a full magnetised merger with a nuclear table and neutrinos, three of the five criteria are met: the stability, the remnant&rsquo;s frequency and the neutrinos.</span>",
-   "limits": "<span data-check=\"stars-8:fail stars-11:fail\">The magnetised merger, run three times, misses the other two criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion and the number of orbits still misses, narrowly. A single magnetised star at rest fails its criterion for convergence, though the scheme&rsquo;s own part of the loss converges. The outer boundary makes a spurious magnetic field unless an option, there since 0.15, is set.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"stars-30:pass\">Gas with a strong field that falls into a black hole errs less than in the paper it is compared with. In a full magnetised merger with a nuclear table and neutrinos, three of the five criteria are met: the stability, the remnant&rsquo;s frequency and the neutrinos.</span>",
+     "<span data-check=\"stars-8:fail\">The magnetised merger, run three times, misses the other two criteria: the time of the merger and the magnetic energy. On a finer grid the time meets its criterion and the number of orbits still misses, narrowly.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"stars-12:pass stars-13:pass stars-14:pass stars-21:pass\">The tests pass for magnetised waves, a magnetised shock tube, nuclear tables and neutrinos.</span>",
+     "<span data-check=\"stars-11:fail stars-28:fail stars-31:fail\">A single magnetised star at rest fails its criterion for convergence, though the scheme&rsquo;s own part of the loss converges, and a second one, tried blind, fails too. The neutrino losses of a hot star fail as the grid is refined. The outer boundary makes a spurious magnetic field unless an option, there since 0.15, is set.</span>"
+    ]
+   }
   },
   {
    "key": "harmonic",
    "piece": "Generalized harmonic formulation",
-   "page": "verification/harmonic-excision.html",
+   "page": "verification/papers-harmonic-excision.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0504114\">Gundlach et al. 2005</a>; <a href=\"https://arxiv.org/abs/0709.3559\">Babiuc et al. 2008</a>",
-   "comment": "<span data-check=\"harmonic-2:pass harmonic/exact:pass\">The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup>, where 1&nbsp;% is allowed. The exact solutions pass, and a weak gauge wave passes over 1000 crossings.</span>",
-   "limits": "<span data-check=\"harmonic-7:fail\">A strong gauge wave over 1000 crossings fails on coarse grids.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"harmonic-2:pass\">The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup>, where 1&nbsp;% is allowed. A weak gauge wave passes over 1000 crossings.</span>",
+     "<span data-check=\"harmonic-7:fail\">A strong gauge wave over 1000 crossings fails on coarse grids.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"harmonic/exact:pass\">The exact solutions pass.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "excision",
    "piece": "Excision (cutting black holes out of the grid)",
-   "page": "verification/harmonic-excision.html",
+   "page": "verification/papers-harmonic-excision.html",
    "papers": "<a href=\"https://arxiv.org/abs/gr-qc/0512093\">Lindblom et al. 2006</a>",
-   "comment": "<span data-check=\"harmonic-3:pass\">A hole at rest keeps the mass of its horizon to 4&times;10<sup>&minus;5</sup> for 100M, with its inside cut out of the grid, and the error falls at orders 3.6 and 3.9.</span>",
-   "limits": "<span data-check=\"harmonic-4:fail harmonic-8:fail\">A spinning hole at rest over 1000M fails, because its constraint error keeps growing. A moving hole fails too, and is an open research project.</span>"
+   "notes": {
+    "paper": [
+     "",
+     "<span data-check=\"harmonic-8:fail\">a spinning hole at rest over 1000M fails, because its constraint error keeps growing.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"harmonic-3:pass\">A hole at rest keeps the mass of its horizon to 4&times;10<sup>&minus;5</sup> for 100M, with its inside cut out of the grid, and the error falls at orders 3.6 and 3.9.</span>",
+     "<span data-check=\"harmonic-4:fail\">A moving hole fails, and is an open research project.</span>"
+    ]
+   }
   },
   {
    "key": "bosonstars",
    "piece": "Boson and Proca stars",
-   "page": "verification/fundamental-fields.html",
+   "page": "verification/papers-fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>; <a href=\"https://arxiv.org/abs/2212.08023\">Evstafyeva et al. 2023</a>; <a href=\"https://arxiv.org/abs/1702.04532\">Sanchis-Gual et al. 2017</a>; <a href=\"https://arxiv.org/abs/1307.4812\">arXiv:1307.4812</a>; <a href=\"https://arxiv.org/abs/1709.06118\">arXiv:1709.06118</a>; <a href=\"https://arxiv.org/abs/1806.07779\">arXiv:1806.07779</a>",
-   "comment": "<span data-check=\"fields-12:pass fields-14:pass fields-15:pass fields-18:pass\">Twenty boson and Proca stars are the same in Roemer and in another author&rsquo;s public code. Three comparisons with published tables pass: ultra-compact boson stars and, at the second attempt, ultra-compact Proca stars and mini and massive boson stars. The equilibrium stars agree with the published values within 0.2&nbsp;%.</span>",
-   "limits": "<span data-check=\"fields-1:fail fields-13:fail fields-16:fail fields-17:fail\">Two of ten numbers of the equilibrium stars miss their criterion, half a unit of the last printed digit; a second, independent solution agrees with ours. Two of five newer comparisons fail. For solitonic stars with a very thin wall the solver of 0.15 returned stars that are no solutions and did not say so; since the repair in 0.16 it returned none among 17,272 stars. In comparisons with six more papers all three kinds of star that had failed fail again, though 25 of 28 Proca stars of one paper agree to the fifth decimal. The other public code agrees with ours, not with the paper, for all stars of three of those papers; why the papers differ is not known. A star that crosses the grid keeps its size and its boson number but moves 6.1&nbsp;% too slowly in the coordinates of the grid.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"fields-12:pass fields-14:pass fields-15:pass\">Three comparisons with published tables pass: ultra-compact boson stars and, at the second attempt, ultra-compact Proca stars and mini and massive boson stars. The equilibrium stars agree with the published values within 0.2&nbsp;%.</span>",
+     "<span data-check=\"fields-1:fail fields-13:fail fields-16:fail\">Two of ten numbers of the equilibrium stars miss their criterion, half a unit of the last printed digit; a second, independent solution agrees with ours. Two of five newer comparisons fail. For solitonic stars with a very thin wall the solver of 0.15 returned stars that are no solutions and did not say so; since the repair in 0.16 it returned none among 17,272 stars. In comparisons with six more papers all three kinds of star that had failed fail again, though 25 of 28 Proca stars of one paper agree to the fifth decimal. Another public code agrees with ours, not with the paper, for all stars of three of those papers; why the papers differ is not known.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"fields-4:pass fields-5:pass fields-6:pass\">The data of a star satisfy Einstein&rsquo;s equations, the field equations hold on an exact star, and a star at rest stays at rest.</span>",
+     "<span data-check=\"fields-17:fail\">A star that crosses the grid keeps its size and its boson number but moves 6.1&nbsp;% too slowly in the coordinates of the grid.</span>"
+    ]
+   }
   },
   {
    "key": "collision",
    "piece": "Two boson stars colliding",
-   "page": "verification/fundamental-fields.html",
+   "page": "verification/papers-fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/2108.11995\">Helfer et al. 2021</a>",
    "since": "0.12",
-   "comment": "<span data-check=\"fields-2:not-tested\">At half the published resolution two boson stars collide, merge and form a horizon.</span>",
-   "limits": "<span data-check=\"fields-2:not-tested\">The published test itself is not made: its resolution needs about {{quoted_boson_collision}} GB. The radiated energy of the coarse run comes out below the published value; by how much is not safe to say, because two of its three wave readings are too small. It has not been computed again yet.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"fields-2:not-tested\">At half the published resolution two boson stars collide, merge and form a horizon.</span>",
+     "<span data-check=\"fields-2:not-tested\">The published test itself is not made: its resolution needs about {{quoted_boson_collision}} GB. The radiated energy of the coarse run comes out below the published value; by how much is not safe to say, because two of its three wave readings are too small. It has not been computed again yet.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"fields-8:pass\">The total mass of a pair of stars comes out right.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "superradiance",
    "piece": "Superradiance",
-   "page": "verification/fundamental-fields.html",
+   "page": "verification/papers-fundamental-fields.html",
    "papers": "<a href=\"https://arxiv.org/abs/1806.01604\">Dolan 2018</a>",
    "since": "0.13",
-   "comment": "<span data-check=\"fields-3:pass\">The growth of a Proca field round a spinning black hole passes, at one configuration: the growth rate is 4.73&nbsp;% and 4.65&nbsp;% low in two runs, against the 5&nbsp;% fixed before it was first measured, and the frequency agrees.</span>",
-   "limits": "<span data-check=\"fields-3:pass\">The pass is narrow, the difference is not explained, and no finer grid has confirmed it. In 0.12 the check failed (7.3&nbsp;% low, its finest box too small).</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"fields-3:pass\">The growth of a Proca field round a spinning black hole passes, at one configuration: the growth rate is 4.73&nbsp;% and 4.65&nbsp;% low in two runs, against the 5&nbsp;% fixed before it was first measured, and the frequency agrees.</span>",
+     "<span data-check=\"fields-3:pass\">The pass is narrow, the difference is not explained, and no finer grid has confirmed it. In 0.12 the check failed (7.3&nbsp;% low, its finest box too small).</span>"
+    ],
+    "exact": [
+     "<span data-check=\"fields-10:pass\">The vector field without a hole passes, and so does the background of the hole.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "sgb",
    "piece": "Scalar&ndash;Gauss&ndash;Bonnet gravity",
-   "page": "verification/beyond-gr.html",
+   "page": "verification/papers-beyond-gr.html",
    "papers": "<a href=\"https://arxiv.org/abs/2011.03547\">East &amp; Ripley 2021</a>",
-   "comment": "<span data-check=\"beyond-gr-2:pass\">The scalar field on the horizon agrees with the published run within 0.7&nbsp;%, where 2&nbsp;% is allowed.</span>",
-   "limits": "<span data-check=\"beyond-gr-6:fail\">The paper gives no error bar. A field that grows round a hole ends within 0.21&nbsp;% on the finer grid but up to 1.6&nbsp;% too low on the coarser one: failed, because 0.3&nbsp;% was asked of both.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"beyond-gr-2:pass\">The scalar field on the horizon agrees with the published run within 0.7&nbsp;%, where 2&nbsp;% is allowed. The paper gives no error bar.</span>",
+     ""
+    ],
+    "exact": [
+     "<span data-check=\"beyond-gr-1:pass beyond-gr-4:pass\">The equations pass, and so does the scalar field of a hole at weak coupling.</span>",
+     "<span data-check=\"beyond-gr-6:fail\">A field that grows round a hole ends within 0.21&nbsp;% on the finer grid but up to 1.6&nbsp;% too low on the coarser one: failed, because 0.3&nbsp;% was asked of both.</span>"
+    ]
+   }
   },
   {
    "key": "cosmology",
    "piece": "Cosmology",
-   "page": "verification/cosmology.html",
+   "page": "verification/papers-cosmology.html",
    "papers": "<a href=\"https://arxiv.org/abs/2612.13329\">Ning et al. 2026</a>",
-   "comment": "<span data-check=\"cosmology-3:pass cosmology/exact:pass cosmology/self:pass\">The gravitational waves of strong density waves agree with the paper on its own grid of 512&sup3; points: the peak is 4.2&nbsp;% high, where 7.5&nbsp;% is allowed. The exact solutions and the GPU runs pass.</span>",
-   "limits": "<span data-check=\"cosmology-3:pass\">On 256&sup3; points the same comparison had failed, 24&nbsp;% low.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"cosmology-3:pass\">The gravitational waves of strong density waves agree with the paper on its own grid of 512&sup3; points: the peak is 4.2&nbsp;% high, where 7.5&nbsp;% is allowed.</span>",
+     "<span data-check=\"cosmology-3:pass\">On 256&sup3; points the same comparison had failed, 24&nbsp;% low.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"cosmology/exact:pass\">A universe filled with radiation expands as it should, and so does one that grows ten thousandfold.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "psi4",
    "piece": "Gravitational waves (&Psi;<sub>4</sub>)",
-   "page": "verification/waves.html",
+   "page": "verification/papers-waves.html",
    "papers": "Exact waves; Br&uuml;gmann et al. 2008; the catalogue waveform SXS:BBH:1132; <a href=\"https://arxiv.org/abs/0905.2975\">Berti et al. 2009</a>",
-   "comment": "<span data-check=\"waves-1:pass waves-17:pass\">The exact waves pass, at the scheme&rsquo;s 4th order. The ringing after a head-on collision has the published frequency and damping.</span>",
-   "limits": "<span data-check=\"blackholes-8:not-judged waves-2:fail\">The energy and angular momentum extrapolated to infinity from r &le; 50M fail three of four criteria: the analysis is at fault, not the evolution. The binary&rsquo;s &Psi;<sub>4</sub> against the catalogue is in progress and counted under black holes.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"waves-17:pass\">The ringing after a head-on collision has the published frequency and damping.</span>",
+     "<span data-check=\"blackholes-8:not-judged waves-2:fail\">The energy and angular momentum extrapolated to infinity from r &le; 50M fail three of four criteria: the analysis is at fault, not the evolution. The binary&rsquo;s &Psi;<sub>4</sub> against the catalogue is in progress and counted under black holes.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"psi4/exact:pass\">The exact waves pass, at the scheme&rsquo;s 4th order, and so do the energy and spin they carry and their extrapolation to infinity.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "cce",
    "piece": "Waveforms at null infinity (CCE)",
-   "page": "verification/waves.html#cce",
+   "page": "verification/papers-waves.html#cce",
    "papers": "SXS:BBH_ExtCCE:0001; <a href=\"https://arxiv.org/abs/1910.09677\">Barkett et al. 2019</a>",
    "since": "0.12",
-   "comment": "<span data-check=\"waves-5:not-judged\">The waveform of a binary at null infinity meets every criterion against the published one, and the exact weak waves pass. Beside another code, SpECTRE, the same record gives the same waveform from the sphere at r = 50.</span>",
-   "limits": "<span data-check=\"waves-5:not-judged waves-16:fail waves-18:fail\">The comparison with the published waveform still counts as in progress: the measure of the strain was changed after a first miss, with that result known, and three defects in the code were fixed in between. A binary of another mass ratio, against SXS:BBH:2425, will decide, with criteria set before the run. Strong exact waves arrive with errors of 10<sup>&minus;9</sup> to 10<sup>&minus;8</sup>, which for the weaker one do not shrink further on a finer grid, as was asked: failed. From the sphere at r = 30 the waveform differs from SpECTRE&rsquo;s: failed.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"waves-5:not-judged\">The waveform of a binary at null infinity meets every criterion against the published one.</span>",
+     "<span data-check=\"waves-5:not-judged\">The comparison still counts as in progress: the measure of the strain was changed after a first miss, with that result known, and three defects in the code were fixed in between. A binary of another mass ratio, against SXS:BBH:2425, will decide, with criteria set before the run.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"waves-3:pass waves-11:pass\">Weak waves are carried to infinity as they should, and a hole seen from moving coordinates radiates nothing.</span>",
+     "<span data-check=\"waves-18:fail\">Strong exact waves arrive with errors of 10<sup>&minus;9</sup> to 10<sup>&minus;8</sup>, which for the weaker one do not shrink further on a finer grid, as was asked: failed.</span>"
+    ]
+   }
   },
   {
    "key": "memory",
    "piece": "Gravitational-wave memory",
-   "page": "verification/waves.html#memory",
+   "page": "verification/papers-waves.html#memory",
    "papers": "<a href=\"https://arxiv.org/abs/2011.01309\">Mitman et al. 2021</a>",
    "since": "0.13",
-   "comment": "<span data-check=\"waves-6:pass\">The memory that a binary&rsquo;s waves leave behind passes against the catalogue&rsquo;s waveform, at the worldtube r = 30.</span>",
-   "limits": "<span data-check=\"waves-6:pass\">At r = 50 one criterion is missed by 0.0003. This was the second judgement by unchanged criteria, after one change (a finer angular grid): in 0.12 it failed at both worldtubes. The criteria were set before the code, but after a look at earlier output. One binary, one grid. Noise in the modes above l = 4 flatters the balance law; the verdict is unchanged.</span>"
+   "notes": {
+    "paper": [
+     "<span data-check=\"waves-6:pass\">The memory that a binary&rsquo;s waves leave behind passes against the catalogue&rsquo;s waveform, at the worldtube r = 30.</span>",
+     "<span data-check=\"waves-6:pass\">At r = 50 one criterion is missed by 0.0003. This was the second judgement by unchanged criteria, after one change (a finer angular grid): in 0.12 it failed at both worldtubes. The criteria were set before the code, but after a look at earlier output. One binary, one grid. Noise in the modes above l = 4 flatters the balance law; the verdict is unchanged.</span>"
+    ],
+    "exact": [
+     "<span data-check=\"waves-13:pass\">The memory of a known wave comes out right.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "hyperboloidal",
    "piece": "Hyperboloidal slices",
-   "page": "verification/waves.html",
+   "page": "verification/papers-waves.html",
    "papers": "None: an exact wave",
    "since": "0.12",
-   "comment": "Experimental; against the exact wave, no paper. Flat spacetime only, not coupled to Einstein&rsquo;s equations."
+   "notes": {
+    "exact": [
+     "<span data-check=\"waves-7:pass\">The test against an exact wave passes. This part is experimental: flat spacetime only, not coupled to Einstein&rsquo;s equations.</span>",
+     ""
+    ]
+   }
   },
   {
    "key": "checkpoints",
@@ -2461,7 +2578,7 @@
    "piece": "Checkpoints",
    "page": "verification/checkpoints.html",
    "papers": "None: automated tests",
-   "comment": "<span data-check=\"checkpoints/self:pass\">Every check is an automated test run before each release: a resumed run is computationally equivalent to the straight run, and a damaged or mismatched checkpoint is refused.</span>"
+   "notes": {}
   }
  ]
 }

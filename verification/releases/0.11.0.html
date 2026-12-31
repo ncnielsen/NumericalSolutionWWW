@@ -61,14 +61,14 @@
 </section>
 <nav class="page-tabs" aria-label="Back to the releases">
 	<div class="wrap">
-		<a class="back" href="../release-test.html#releases">&larr; All releases</a>
+		<a class="back" href="../release-tests.html#releases">&larr; All releases</a>
 	</div>
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#suites">The suites</a></li><li><a href="#integration">The release integration test</a></li><li><a href="#runs">The runs and their times</a></li><li><a href="#how">How each suite was run</a></li></ol></aside>
 		<div class="content prose">
-<p>Roemer 0.11.0 was released on 20 December 2026 (<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#0110--2026-12-20">what changed: its changelog entry</a>). 3 of 6 suites are recorded; the others are listed as not recorded. Another page explains <a href="../release-test.html#integration">how a release is tested</a>.</p>
+<p>Roemer 0.11.0 was released on 20 December 2026 (<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#0110--2026-12-20">what changed: its changelog entry</a>). 3 of 6 suites are recorded; the others are listed as not recorded. Another page explains <a href="../release-tests.html#integration">how a release is tested</a>.</p>
 
 <h2 id="suites">The suites</h2>
 <div class="table-responsive">
@@ -84,7 +84,7 @@
 </tbody>
 </table>
 </div>
-<p class="small">Numbers of tests. The Verification page explains <a href="../../verification.html#regression">what a regression test shows, and what not</a>. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+<p class="small">Numbers of tests. The Verification page explains <a href="../regression-tests.html#regression">what a regression test shows, and what not</a>. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
 
 <h2 id="integration">The release integration test</h2>
 <p>3 complete simulations, 17 measured quantities, 17 within tolerance. The reference is the value recorded earlier with the same run; none of these is a comparison with a paper. A relative difference is a fraction of the reference; a difference of 0 means the same number to the last bit. Units are the code&rsquo;s own (G = c = 1). &ldquo;Unchanged&rdquo;: the value agrees with the one we recorded earlier; that does not say that it is right.</p>
@@ -97,8 +97,8 @@
 <tr><td>Final black hole, mass<br><small><code>r1.M_H</code></small><br><small>The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. The mass compared with the catalogue, 0.95128, is another run&rsquo;s (M/48), already divided</small></td><td class="r">0.9600769549741964</td><td class="r">0.960076954877245</td><td class="r">&minus;1&nbsp;&times;&nbsp;10<sup>&minus;10</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
 <tr><td>Final black hole, angular momentum<br><small><code>r1.J_akv</code></small></td><td class="r">0.6336226303194444</td><td class="r">0.6336226303238665</td><td class="r">7&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
 <tr><td>Time of the peak of &Psi;<sub>4</sub> (l = m = 2) at r = 40<br><small><code>r1.psi4_22_peak_r40</code></small></td><td class="r">213.606560435966</td><td class="r">213.60656043462117</td><td class="r">&minus;6.3&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
-<tr><td>Radiated energy<br><small><code>r1.E_rad</code></small><br><small><strong><a href="../waves.html#infinity">Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper</a></strong></small></td><td class="r">0.034142124654481264</td><td class="r">0.03414212465806323</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;10</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
-<tr><td>Radiated angular momentum<br><small><code>r1.J_z_rad</code></small><br><small><strong><a href="../waves.html#infinity">Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper</a></strong></small></td><td class="r">0.24592936249516212</td><td class="r">0.24592936251674385</td><td class="r">8.8&nbsp;&times;&nbsp;10<sup>&minus;11</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Radiated energy<br><small><code>r1.E_rad</code></small><br><small><strong><a href="../papers-waves.html#infinity">Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper</a></strong></small></td><td class="r">0.034142124654481264</td><td class="r">0.03414212465806323</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;10</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Radiated angular momentum<br><small><code>r1.J_z_rad</code></small><br><small><strong><a href="../papers-waves.html#infinity">Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper</a></strong></small></td><td class="r">0.24592936249516212</td><td class="r">0.24592936251674385</td><td class="r">8.8&nbsp;&times;&nbsp;10<sup>&minus;11</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
 <tr><td>Common horizon found from time<br><small><code>r1.common_horizon_from</code></small></td><td class="r">162</td><td class="r">162</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
 <tr class="group"><td colspan="6">Collapse of the unstable neutron star <span style="font-weight:400">&mdash; 2&nbsp;min&nbsp;58&nbsp;s</span></td></tr>
 <tr><td>Horizon found from time<br><small><code>star.horizon_from</code></small></td><td class="r">55</td><td class="r">55</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>

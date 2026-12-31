@@ -54,7 +54,7 @@
 <main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Verification</div>
+		<div class="kicker"><a href="../verification.html">Verification</a> &rsaquo; <a href="release-tests.html">Release tests</a></div>
 		<h1>Checkpoints</h1>
 		<p class="lead">A checkpoint lets a run stop and continue later, on the same machine, on another device or on another machine. The tests require that a continued run is computationally equivalent to the straight run, identical to the last bit, and that a checkpoint that cannot be trusted is refused rather than resumed.</p>
 	</div>
@@ -64,18 +64,11 @@
 	<div class="wrap">
 		<span class="label">Verification</span>
 		<a href="../verification.html"><span class="num">1</span>Overview</a>
-		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
-		<a href="../verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
-		<a href="../verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
-		<a href="../verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
-		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
-		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
-		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
-		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
-		<a href="../verification/computational-equivalence.html"><span class="num">10</span>Computational equivalence</a>
-		<a href="../verification/checkpoints.html" aria-current="page"><span class="num">11</span>Checkpoints</a>
-		<a href="../verification/release-test.html"><span class="num">12</span>Releases</a>
-		<a href="../verification/open-problems.html"><span class="num">13</span>Open problems</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html" aria-current="true"><span class="num">6</span>Release tests</a>
 	</div>
 </nav>
 <!-- /gen:subnav:verification -->
@@ -84,18 +77,17 @@
 		<aside class="toc"><strong>On this page</strong><ol><li><a href="#tests">Tests and results</a></li><li><a href="#how">How a checkpoint is checked</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="tests">Tests and results</h2>
-<!-- gen:verification_area:checkpoints -->
-<p class="verdicts"><strong>8 regression tests:</strong> 8 passed, 0 failed.</p>
-<p><strong>Checkpoints:</strong> <span data-check="checkpoints/self:pass">Every check is an automated test run before each release: a resumed run is computationally equivalent to the straight run, and a damaged or mismatched checkpoint is refused.</span></p>
-<p id="comparisons">The name of each check leads to its own page, with the full account.</p>
-<h3 id="checkpoints-self">Roemer&rsquo;s own results (regression tests)</h3>
+<p>A resumed run is computationally equivalent to the straight run, and a damaged or mismatched checkpoint is refused.</p>
+<!-- gen:verification_own:checkpoints -->
+<p class="verdicts"><strong>9 tests:</strong> 9 passed, 0 failed.</p>
 <div class="table-responsive">
 <table class="data verify">
-<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected or published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
 <tbody>
+<tr id="blackholes-11"><td><a href="../verification/check-blackholes-11.html"><strong>Adaptive refinement</strong></a></td><td>A run that regrids itself and is stopped and resumed is computationally equivalent to the straight run, on the processor and on the GPU</td><td>The straight run</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.8</td></tr>
 <tr id="checkpoints-1"><td><a href="../verification/check-checkpoints-1.html"><strong>A resumed run equals the straight run</strong></a></td><td>A run stopped at a checkpoint and resumed gives output computationally equivalent to the straight run&rsquo;s (identical to the last bit): vacuum spacetimes, stars on one level and on refinement boxes, neutrino leakage, cosmology, the generalized harmonic formulation</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.2</td></tr>
 <tr id="checkpoints-2"><td><a href="../verification/check-checkpoints-2.html"><strong>Across devices</strong></a></td><td>Started on the GPU and resumed on the processor, and the other way round: results computationally equivalent to the straight run&rsquo;s</td><td>The straight run, computationally equivalent</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>
-<tr id="checkpoints-3"><td><a href="../verification/check-checkpoints-3.html"><strong>Checkpoints of the regression tests</strong></a></td><td>Every saved checkpoint of the <a href="../verification.html#regression">regression tests</a> resumes to the straight run&rsquo;s recorded digest (a checksum of its output); every checkpoint written on the processor resumes on the GPU to the same digest</td><td>The recorded digests</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
+<tr id="checkpoints-3"><td><a href="../verification/check-checkpoints-3.html"><strong>Checkpoints of the regression tests</strong></a></td><td>Every saved checkpoint of the <a href="../verification/regression-tests.html#regression">regression tests</a> resumes to the straight run&rsquo;s recorded digest (a checksum of its output); every checkpoint written on the processor resumes on the GPU to the same digest</td><td>The recorded digests</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
 <tr id="checkpoints-4"><td><a href="../verification/check-checkpoints-4.html"><strong>A branch from a checkpoint</strong></a></td><td><code>roemer run --from</code> starts a new run from another run&rsquo;s checkpoint with changed numerics or a later end time, on the processor and on the GPU; with the same step it writes the straight run&rsquo;s rows from the checkpoint&rsquo;s time on</td><td>The straight run&rsquo;s rows from the branch point</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.9</td></tr>
 <tr id="checkpoints-5"><td><a href="../verification/check-checkpoints-5.html"><strong>A completed run, continued</strong></a></td><td>With <code>[checkpoint] keep_last = true</code> a completed run keeps a checkpoint of its last step; continued to a later end time, its output is computationally equivalent (identical to the last bit) to a run straight to that time: black holes, a star on one level and on refined levels, on the processor and with the GPU code</td><td>The run straight to the later end time</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.13</td></tr>
 <tr id="checkpoints-6"><td><a href="../verification/check-checkpoints-6.html"><strong>Damaged files are refused</strong></a></td><td>Every damaged byte and every truncation of a checkpoint is found (CRC-32 per section); absurd section lengths are refused without allocating memory; other files and other format versions are refused with a reason</td><td>Refused, never resumed</td><td><span class="pill done">Passed</span><br><small>every byte, every truncation</small></td><td>0.10</td></tr>
@@ -105,7 +97,7 @@
 </table>
 </div>
 
-<!-- /gen:verification_area:checkpoints -->
+<!-- /gen:verification_own:checkpoints -->
 
 <h2 id="how">How a checkpoint is checked</h2>
 <p>A checkpoint holds the whole state of a run: the fields, the refinement boxes, the observers&rsquo; records and the controllers. Each section carries a CRC-32 checksum, and the file names the run it belongs to, so a damaged file or one from a different run is refused with a reason. The device is not recorded: a checkpoint written on the GPU resumes on the processor and the other way round. These tests run before every release; none of them compares with a paper, because the answer is the run itself.</p>
@@ -115,8 +107,8 @@
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="../verification/computational-equivalence.html"><small>&larr; Previous</small>Computational equivalence</a>
-	<a class="next" href="../verification/release-test.html"><small>Next &rarr;</small>Releases</a>
+	<a class="prev" href="several-cards.html"><small>&larr; Previous</small>Several cards and computers</a>
+	<a class="next" href="open-problems.html"><small>Next &rarr;</small>Open problems</a>
 </nav>
 </main>
 

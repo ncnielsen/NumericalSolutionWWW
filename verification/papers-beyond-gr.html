@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Beyond general relativity: published papers — Verification — Numerical Solution</title>
+	<meta name="description" content="Beyond general relativity: what Roemer gives beside published papers, with the criteria, the results and the verdicts.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/papers-beyond-gr.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Beyond general relativity: published papers — Verification — Numerical Solution">
+	<meta property="og:description" content="Beyond general relativity: what Roemer gives beside published papers, with the criteria, the results and the verdicts.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/papers-beyond-gr.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker"><a href="../verification.html">Verification</a> &rsaquo; <a href="published-papers.html">Published papers</a></div>
+		<h1>Beyond general relativity</h1>
+		<p class="lead" data-check="beyond-gr-2:pass">Scalar&ndash;Gauss&ndash;Bonnet gravity, a theory in which a scalar field couples to the curvature, in the modified harmonic formulation. The scalar field on a black hole&rsquo;s horizon agrees with a published run within 0.7&nbsp;%, with and without spin.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="page-tabs" aria-label="Verification">
+	<div class="wrap">
+		<span class="label">Verification</span>
+		<a href="../verification.html"><span class="num">1</span>Overview</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html" aria-current="true"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html"><span class="num">6</span>Release tests</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#papers">Papers used</a></li><li><a href="#tests">Checks and results</a></li><li><a href="#visualisation">The visualisation</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="papers">Papers used</h2>
+<div class="callout"><strong>Papers used for this area of physics.</strong><ul><li><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a>, Fig. 2: the scalar field averaged over the horizon of a black hole with and without spin. The paper gives no error bar; the 2&nbsp;% tolerance was agreed before the runs (<a href="https://github.com/ncnielsen/roemer/commit/eeb8ddd">eeb8ddd</a>).</li></ul></div>
+
+<h2 id="tests">Checks and results</h2>
+<h3 id="beyond-gr-paper">The comparisons</h3>
+<!-- gen:verification_area:beyond-gr:paper -->
+<p class="verdicts"><strong>1 check:</strong> 1 passed, 0 failed.</p>
+<p><strong>Scalar&ndash;Gauss&ndash;Bonnet gravity:</strong> <span data-check="beyond-gr-2:pass">The scalar field on the horizon agrees with the published run within 0.7&nbsp;%, where 2&nbsp;% is allowed. The paper gives no error bar.</span></p>
+<p id="comparisons">The name of each check leads to its own page, with the full account and the commit that set its criteria.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Published</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="5" id="area-sgb">Scalar&ndash;Gauss&ndash;Bonnet gravity</td></tr>
+<tr id="beyond-gr-2"><td><a href="../verification/check-beyond-gr-2.html"><strong>A black hole with a scalar field, against a paper</strong></a></td><td>Largest difference 0.7&nbsp;%; no error bar</td><td><a href="https://arxiv.org/abs/2011.03547">East &amp; Ripley 2021</a>, Fig. 2: 0.1308 without spin, 0.1166 with spin</td><td><span class="pill done">Passed</span><br><small>within 2&nbsp;%, fixed before the runs</small></td><td>0.11</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>A page of its own tells <a href="../scalability/measurements/beyond-gr.html">on what hardware these runs ran, how long they took and what they cost</a>.</p>
+<!-- /gen:verification_area:beyond-gr:paper -->
+<a id="beyond-gr-exact"></a><a id="beyond-gr-code"></a><a id="beyond-gr-self"></a><a id="beyond-gr-1"></a><a id="beyond-gr-3"></a><a id="beyond-gr-4"></a><a id="beyond-gr-5"></a><a id="beyond-gr-6"></a><p class="same-area">The <a href="exact-beyond-gr.html">checks against exact solutions</a> in this area of physics have a page of their own.</p>
+
+<h2 id="visualisation">The visualisation</h2>
+<figure class="film" id="film-scalar-hair"><video controls autoplay muted loop playsinline preload="metadata" width="1560" height="500" style="aspect-ratio:1560/500" poster="../img/films/sgb_hair_poster.webp" aria-label="Scalar hair grows around a spinning black hole and settles"><source src="../img/films/sgb_hair.mp4" type="video/mp4"><source src="../img/films/sgb_hair.webm" type="video/webm"></video>
+<figcaption data-check="beyond-gr-2:pass"><strong>Scalar hair grows on a spinning black hole</strong> (spin a = 0.7M, coupling 0.07M&sup2;, t = 0&ndash;100M, the plane through the spin axis). The scalar field starts at zero; the curvature of the hole makes it grow, and from about t = 50M it keeps a static profile, strongest near the equator. <em>Left:</em> the field within 4M of the hole; <em>middle:</em> the same field out to 13M; <em>right:</em> the lapse, how fast time runs compared with far away. Grey is the region cut out of the grid inside the horizon. The faint arc just outside it is where the coupling is switched off (1.25&ndash;1.65M), a numerical device, not physics.<br>The run is <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/films/sgb_spinning_hair.toml"><code>benchmarks/runs/films/sgb_spinning_hair.toml</code></a>, on the RTX 4090 (own card), 758&nbsp;s of wall time. <strong>A picture, not a measurement:</strong> it uses the coarse spacing h = 0.1M at the hole; the validated row above (<a href="#beyond-gr-2">against East &amp; Ripley</a>) with spin is at h = 0.05M. Rendered with <code>benchmarks/tools/render_film.py</code> from the run&rsquo;s own output.</figcaption></figure>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="papers-fundamental-fields.html"><small>&larr; Previous</small>Fundamental fields</a>
+	<a class="next" href="papers-cosmology.html"><small>Next &rarr;</small>Cosmology</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

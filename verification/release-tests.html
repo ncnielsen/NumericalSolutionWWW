@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Release tests — Verification — Numerical Solution</title>
+	<meta name="description" content="Does all the machinery still work? Processor, graphics cards, several computers, checkpoints and whole simulations, tested for hours before every release.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/release-tests.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Release tests — Verification — Numerical Solution">
+	<meta property="og:description" content="Does all the machinery still work? Processor, graphics cards, several computers, checkpoints and whole simulations, tested for hours before every release.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/release-tests.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../index.html"><img src="../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../index.html">Home</a>
+			<a href="../software.html">Software</a>
+			<a href="../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../docs/index.html">Docs</a>
+			<a href="../verification.html" aria-current="page">Verification</a>
+			<a href="../scalability.html">Scalability and performance</a>
+			<a href="../research.html">Research</a>
+			<a href="../roadmap.html">Roadmap</a>
+			<a href="../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker"><a href="../verification.html">Verification</a></div>
+		<h1>Release tests</h1>
+		<p class="lead">Does all the machinery still work? Before every release the whole program is tested for many hours: on the processor, on graphics cards, on several cards at once, through interruptions, and in complete simulations. <!-- gen:release_latest_tests --><strong>Release <a href="../verification/releases/0.17.1.html">0.17.1</a> passed 2,565 tests</strong> in 10 hours of computing; one part failed (cost of matter, a measurement on the card)<!-- /gen:release_latest_tests -->.</p>
+	</div>
+</section>
+<!-- gen:subnav:verification -->
+<nav class="page-tabs" aria-label="Verification">
+	<div class="wrap">
+		<span class="label">Verification</span>
+		<a href="../verification.html" aria-current="true"><span class="num">1</span>Overview</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html" aria-current="page"><span class="num">6</span>Release tests</a>
+	</div>
+</nav>
+<!-- /gen:subnav:verification -->
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#machinery">What is tested</a></li><li><a href="#integration">Complete simulations</a></li><li><a href="#speed">Speed</a></li><li><a href="#automated">Automated tests</a></li><li><a href="#releases">The releases and their records</a></li><li><a href="#from-comparison">From comparison to automated test</a></li><li><a href="#reviews">Reviews</a></li></ol></aside>
+		<div class="content prose">
+<h2 id="machinery">What is tested</h2>
+<ul>
+<li><strong><a href="computational-equivalence.html">Processor and graphics card</a>:</strong> a run must give the same numbers on both, to the last bit.</li>
+<li><strong><a href="several-cards.html">Several cards and computers</a>:</strong> a run cut into blocks (domain decomposition), a run larger than the card&rsquo;s memory (RAM expansion) and a run moved by the cluster must give the numbers of one card.</li>
+<li><strong><a href="checkpoints.html">Checkpoints</a>:</strong> a run that is stopped and resumed, also on another device or machine, must end as if it had never stopped.</li>
+<li><strong><a href="#integration">Complete simulations</a>:</strong> five whole runs, from two orbiting black holes to an expanding universe.</li>
+<li><strong><a href="#speed">Speed</a>:</strong> the time of a step, measured on an idle card.</li>
+<li><strong>Everything else:</strong> the <a href="#automated">automated tests</a> of every part, and the <a href="regression-tests.html">regression tests</a>.</li>
+</ul>
+<h2 id="integration">Complete simulations: the release integration test</h2>
+<p>Before a version is published, a <strong>release integration test</strong> runs complete simulations on the RTX 4090 and compares measured quantities with references. Since 0.13 it is five simulations and 37 quantities (before: three and 17). A small release that only repairs one part of the program repeats the simulations which the repair could touch, and its test record says which were left out and why. The five are:</p>
+<ul>
+<li data-check="waves-5:not-judged"><strong>The R1 binary</strong> through merger: the final black hole&rsquo;s mass and spin, the radiated energy and angular momentum, the time of the waveform&rsquo;s peak; and its waveform at null infinity from two worldtubes, against the published simulation SXS:BBH_ExtCCE:0001. That comparison is <a href="papers-waves.html#cce">in progress</a>; here the test only shows that the numbers have not moved.</li>
+<li><strong>The unstable star&rsquo;s collapse</strong> to a black hole: central densities, the horizon&rsquo;s mass, the matter left outside.</li>
+<li><strong>The head-on collision</strong> of two black holes.</li>
+<li><strong>A black hole in scalar&ndash;Gauss&ndash;Bonnet gravity:</strong> the scalar field on its horizon, against East &amp; Ripley 2021.</li>
+<li data-check="cosmology-3:pass"><strong>An expanding universe filled with radiation:</strong> the peak of its gravitational-wave spectrum, against Ning et al. 2026. That comparison <a href="papers-cosmology.html#sigw">passes</a> on a finer grid; here the test only shows that the numbers have not moved.</li>
+</ul>
+<p>The regression tests are another suite, which asks for exactly the same numbers (<a href="regression-tests.html#regression">what they show, and what not</a>). In the integration test saved quantities are held within a tolerance, and some are compared with papers.</p>
+<p>Seven of the 37 quantities are the comparisons with papers themselves, each with the paper&rsquo;s number and the criterion agreed before the comparison was first made (for the cosmology peak and the strain at null infinity: changed after a first miss). The others pin our own recorded values, so that any change shows; their verdict is &ldquo;Unchanged&rdquo;, which does not say that the value is right, and a pinned value known to be wrong says so. Each pinned value must lie within 10<sup>&minus;6</sup> of the recorded one, those of the binary within 10<sup>&minus;5</sup>. In <!-- gen:fact:record_version -->0.17.0<!-- /gen:fact:record_version --> the largest difference was <!-- gen:fact:diff_r1_number -->6.8&nbsp;&times;&nbsp;10<sup>&minus;10</sup><!-- /gen:fact:diff_r1_number --> for the binary and <!-- gen:fact:diff_others_number -->2.3&nbsp;&times;&nbsp;10<sup>&minus;8</sup><!-- /gen:fact:diff_others_number --> for the other simulations. A larger one stops the release until it is explained. The table of each release&rsquo;s test is on the release&rsquo;s page, and its log in the repository (<code>benchmarks/regression/logs/</code>). It covers no magnetic fields, no neutrinos, no superradiance and no boson stars.</p>
+<p>Cases are added from comparisons with papers that pass (<a href="#from-comparison">which comparisons have a test</a>). The references and the tolerances are in <code>benchmarks/regression/reference.toml</code> in the <a href="https://github.com/ncnielsen/roemer">repository</a>.</p>
+<h2 id="speed">Speed</h2>
+<p>A change can leave every number right and still make the program slower. So before a release the time of a step is measured on an idle graphics card, for black holes and for matter, and compared with a limit. A miss does not make a result wrong, and it does not stop a release, but it stands in the record: in 0.17.0 and 0.17.1 the cost of matter missed its limit. The <a href="../scalability/measurements.html">measured times of whole runs</a> are under Scalability.</p>
+<h2 id="automated">Automated tests</h2>
+<p><!-- gen:fact:tests_total -->1445<!-- /gen:fact:tests_total --> tests, <!-- gen:fact:tests_ignored -->127<!-- /gen:fact:tests_ignored --> of them slow and left out of the regular suite, are in the released version: in the solver, the part for graphics cards, the program and one research project. The command that runs them stands in the release&rsquo;s test record. The GPU tests run where a CUDA or HIP device is found. They are of three kinds:</p>
+<ul>
+<li><strong>Exact solutions and convergence.</strong> Exact waves, black holes and stars, each at the scheme&rsquo;s order; the pages of each area of physics list them.</li>
+<li><strong>Computational equivalence.</strong> A run stopped at a checkpoint and resumed equals the straight run; the GPU equals the processor; a one-point-wide benchmark channel equals the line of a full cube.</li>
+<li><strong>Robustness.</strong> Damaged or mismatched checkpoints are refused, and so are run files of older formats, each with a message that names the reason.</li>
+</ul>
+<p>How to run them is in the guide, <a href="../docs/validation.html">Running the tests</a>; what each release&rsquo;s tests gave is in its <a href="#releases">test record</a>.</p>
+<h2 id="releases">The releases and their test records</h2>
+<p>Each release with a test record has a page with the results, the run time and the hardware of each of its test suites. The records of the earlier releases are being completed; releases 0.8.2 and 0.9.1 changed no code.</p>
+<!-- gen:releases_overview -->
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th scope="col">Release</th><th scope="col">Released</th><th scope="col">What was recorded</th><th scope="col" class="r">Total run time</th><th scope="col">Verdict of what was recorded</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../verification/releases/0.17.1.html">0.17.1</a></th><td>29&nbsp;December&nbsp;2026</td><td>All 10 suites: 2,565 passed, 1 failed, 229 ignored. Quantities within tolerance: 15 of 15</td><td class="r">10&nbsp;h&nbsp;15&nbsp;min&nbsp;29&nbsp;s</td><td><span class="pill fail">Failed</span><br><small>Cost of matter, a measurement on the card</small></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.17.0.html">0.17.0</a></th><td>28&nbsp;December&nbsp;2026</td><td>All 10 suites: 2,560 passed, 1 failed, 231 ignored. Quantities within tolerance: 37 of 37</td><td class="r">13&nbsp;h&nbsp;12&nbsp;min&nbsp;32&nbsp;s</td><td><span class="pill fail">Failed</span><br><small>Cost of matter, a measurement on the card</small></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.16.1.html">0.16.1</a></th><td>27&nbsp;December&nbsp;2026</td><td>All 8 suites: 2,034 passed, 0 failed, 154 ignored. Quantities within tolerance: 37 of 37</td><td class="r">26&nbsp;h&nbsp;22&nbsp;min&nbsp;29&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.16.0.html">0.16.0</a></th><td>26&nbsp;December&nbsp;2026</td><td>All 10 suites: 2,847 passed, 0 failed, 198 ignored. Quantities within tolerance: 37 of 37</td><td class="r">26&nbsp;h&nbsp;12&nbsp;min&nbsp;36&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.15.0.html">0.15.0</a></th><td>25&nbsp;December&nbsp;2026</td><td>All 9 suites: 2,197 passed, 0 failed, 169 ignored. Quantities within tolerance: 37 of 37</td><td class="r">25&nbsp;h&nbsp;02&nbsp;min&nbsp;06&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.14.0.html">0.14.0</a></th><td>23&nbsp;December&nbsp;2026</td><td>All 8 suites: 1,296 passed, 0 failed, 73 ignored. Quantities within tolerance: 37 of 37</td><td class="r">14&nbsp;h&nbsp;09&nbsp;min&nbsp;03&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.13.0.html">0.13.0</a></th><td>22&nbsp;December&nbsp;2026</td><td>All 6 suites: 1,050 passed, 0 failed, 66 ignored. Quantities within tolerance: 37 of 37</td><td class="r">5&nbsp;h&nbsp;57&nbsp;min&nbsp;27&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.12.0.html">0.12.0</a></th><td>21&nbsp;December&nbsp;2026</td><td>All 6 suites: 1,025 passed, 0 failed, 65 ignored. Quantities within tolerance: 17 of 17</td><td class="r">6&nbsp;h&nbsp;05&nbsp;min&nbsp;17&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.11.0.html">0.11.0</a></th><td>20&nbsp;December&nbsp;2026</td><td>3 of 6 suites: 837 passed, 0 failed, 56 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;27&nbsp;min&nbsp;43&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.10.0.html">0.10.0</a></th><td>20&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;04&nbsp;min&nbsp;28&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.9.3.html">0.9.3</a></th><td>17&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;08&nbsp;min&nbsp;59&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.9.2.html">0.9.2</a></th><td>17&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;01&nbsp;min&nbsp;31&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">0.9.1</th><td>16&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.9.0.html">0.9.0</a></th><td>16&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;07&nbsp;min&nbsp;14&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">0.8.2</th><td>15&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.8.1.html">0.8.1</a></th><td>15&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;01&nbsp;min&nbsp;01&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.8.0.html">0.8.0</a></th><td>14&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;00&nbsp;min&nbsp;55&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row"><a href="../verification/releases/0.7.0.html">0.7.0</a></th><td>14&nbsp;December&nbsp;2026</td><td>1 of 6 suites (the release integration test): 1 passed, 0 failed, 0 ignored. Quantities within tolerance: 17 of 17</td><td class="r">1&nbsp;h&nbsp;04&nbsp;min&nbsp;59&nbsp;s</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">0.6.0</th><td>13&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.5.0</th><td>13&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.4.0</th><td>12&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.3.0</th><td>12&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.2.2</th><td>12&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.2.1</th><td>12&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.2.0</th><td>12&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+<tr><th scope="row">0.1.0</th><td>11&nbsp;December&nbsp;2026</td><td colspan="3">No record yet</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">26 releases, 16 with a record; the release&rsquo;s number leads to its page, which also has the time of each run of the integration test. The run time is the sum over the recorded suites, without compilation. A suite counts as recorded only if its log was kept.</p>
+<!-- /gen:releases_overview -->
+<h2 id="from-comparison">From comparison to automated test</h2>
+<p>Every comparison with a paper that passes is to leave an automated test behind; so far <!-- gen:fact:papers_passed_with_test -->10<!-- /gen:fact:papers_passed_with_test --> of <!-- gen:fact:papers_passed -->19<!-- /gen:fact:papers_passed --> have one. It is either a case in the <a href="#integration">release integration test</a>, which reruns whole simulations before every release, or a short test with a known answer that keeps the comparison&rsquo;s essence. Such a test tells us when a later change spoils what had passed. The page of each check names its test.</p>
+<ul>
+<li data-check="beyond-gr-2:pass cosmology-3:pass"><strong>In the release integration test</strong> (<code>benchmarks/regression/reference.toml</code>), with the papers&rsquo; own numbers and criteria since 0.13: scalar&ndash;Gauss&ndash;Bonnet gravity (East &amp; Ripley), cosmology (Ning et al.; there the test uses a coarser grid than the comparison that passes, and only shows that the numbers have not moved), and waveforms at null infinity with the memory&rsquo;s growth (SXS:BBH_ExtCCE:0001). With our own recorded values: the R1 black-hole binary, the unstable star&rsquo;s collapse and the head-on collision of two black holes.</li>
+<li><strong>As short tests with a known answer:</strong> the characteristic evolution (a bouncing black hole must radiate no news, an off-centre one must settle, a deformed worldtube round a hole at rest must radiate none), the rule that superradiance&rsquo;s finest box must hold the ergoregion, the relativistic shock tube with its four criteria, the rates at which constraint errors are damped, and short runs of the linear wave, the shifted gauge wave and noise on flat space.</li>
+<li><strong>Not repeated before a release:</strong> superradiance&rsquo;s growth rate, and two of the memory&rsquo;s criteria (the balance law and the energy-flux memory). </li>
+<li data-check="waves-17:pass stars-29:pass stars-30:pass blackholes-15:pass blackholes-16:pass fields-14:pass"><strong>Without a test so far:</strong> the ringing after a head-on collision, four kinds of neutron-star matter, the magnetised infall, the two comparisons of a single hole&rsquo;s final shape, and the ultra-compact boson stars. The programs that solve for boson stars are tested against other papers&rsquo; stars.</li>
+<li><strong>A failure leaves no such test.</strong> It stays on its page and on <a href="open-problems.html">Open problems</a> until it is repaired and judged again by the same criteria.</li>
+</ul>
+<h2 id="reviews">Reviews</h2>
+<p>The author, with the assistance of an AI, reviewed the whole project on 10 December 2026, separately from the work under review. Among the findings: a sign error in the spin-weighted harmonics (fixed and tested), a constraint monitor that was missing (added), and checkpoints that could resume under a different configuration (now refused). Later reviews, made in the same way, are in the <a href="https://github.com/ncnielsen/roemer">repository</a>, in the files whose names begin with <code>REVIEW_</code>: one of the whole project on 23 December 2026, and three on 24 December, of the code, the science and the website. A review by human experts is welcome; see <a href="../about.html#contact">contact</a>.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Reading order">
+	<a class="prev" href="regression-tests.html"><small>&larr; Previous</small>Regression tests</a>
+	<a class="next" href="computational-equivalence.html"><small>Next &rarr;</small>Processor and graphics card</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../licence.html#cite">How to cite</a></li>
+					<li><a href="../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../privacy.html">Privacy Policy</a></li>
+					<li><a href="../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

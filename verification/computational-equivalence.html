@@ -54,7 +54,7 @@
 <main><a id="text" tabindex="-1"></a>
 <section class="page-head">
 	<div class="wrap">
-		<div class="kicker">Verification</div>
+		<div class="kicker"><a href="../verification.html">Verification</a> &rsaquo; <a href="release-tests.html">Release tests</a></div>
 		<h1>Computational equivalence</h1>
 		<p class="lead">Some results must be computationally equivalent: not approximately equal but identical to the last bit. Nearly all the tests require exactly that, so that a difference between two runs is physics, not hardware, restarts or chance.</p>
 		<p id="rtx-50">On NVIDIA&rsquo;s RTX 50 cards some stars got wrong values with Roemer 0.17.1 or earlier, which <a href="open-problems.html#rtx-50">release 0.18 repairs</a>.</p>
@@ -65,24 +65,17 @@
 	<div class="wrap">
 		<span class="label">Verification</span>
 		<a href="../verification.html"><span class="num">1</span>Overview</a>
-		<a href="../verification/spacetime-benchmarks.html"><span class="num">2</span>Spacetime benchmarks</a>
-		<a href="../verification/black-holes.html"><span class="num">3</span>Black holes and mesh refinement</a>
-		<a href="../verification/neutron-stars.html"><span class="num">4</span>Neutron stars and matter</a>
-		<a href="../verification/harmonic-excision.html"><span class="num">5</span>Generalized harmonic and excision</a>
-		<a href="../verification/fundamental-fields.html"><span class="num">6</span>Fundamental fields</a>
-		<a href="../verification/beyond-gr.html"><span class="num">7</span>Beyond general relativity</a>
-		<a href="../verification/cosmology.html"><span class="num">8</span>Cosmology</a>
-		<a href="../verification/waves.html"><span class="num">9</span>Waves and null infinity</a>
-		<a href="../verification/computational-equivalence.html" aria-current="page"><span class="num">10</span>Computational equivalence</a>
-		<a href="../verification/checkpoints.html"><span class="num">11</span>Checkpoints</a>
-		<a href="../verification/release-test.html"><span class="num">12</span>Releases</a>
-		<a href="../verification/open-problems.html"><span class="num">13</span>Open problems</a>
+		<a href="../verification/exact-solutions.html"><span class="num">2</span>Exact solutions</a>
+		<a href="../verification/published-papers.html"><span class="num">3</span>Published papers</a>
+		<a href="../verification/other-codes.html"><span class="num">4</span>Other codes</a>
+		<a href="../verification/regression-tests.html"><span class="num">5</span>Regression tests</a>
+		<a href="../verification/release-tests.html" aria-current="true"><span class="num">6</span>Release tests</a>
 	</div>
 </nav>
 <!-- /gen:subnav:verification -->
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#golden">The regression tests</a></li><li><a href="#limits">The limits</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#gpu">The GPU equals the processor</a></li><li><a href="#restart">A resumed run equals the straight run</a></li><li><a href="#results">The tests by area of physics</a></li><li><a href="#limits">The limits</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="gpu">The GPU equals the processor</h2>
 <p>The GPU kernels are compiled at run time without fused multiply&ndash;add, so the graphics card performs the same operations in the same order as the processor. Nearly every test compares all values and requires that none differs. This covers Z4c and CCZ4, mesh refinement and moving boxes, the perfect fluid, Maxwell, the linear code, user-defined matter, the Weyl fields and the samples on extraction spheres: on the card alone, with the low-storage integrator, and with <a href="../scalability.html#level-ram">RAM expansion</a> beyond the card's memory. Since 0.11 it also covers the generalized harmonic formulation, scalar&ndash;Gauss&ndash;Bonnet gravity and cosmology, on an NVIDIA card. Since 0.12 it also covers the fields written for cosmology visualisations and the superradiance field, likewise on an NVIDIA card. A test for each runs on the GPU machine. Nine older tests still accept a difference of at most 10<sup>&minus;13</sup> to 10<sup>&minus;10</sup> of the values: among them those of the wave equation, the right-hand side and whole steps of Z4c, Einstein&ndash;Maxwell, user-defined matter and the linear code.</p>
@@ -101,9 +94,44 @@
 <h2 id="restart">A resumed run equals the straight run</h2>
 <p>A run stopped at a checkpoint and resumed, on either device, gives results computationally equivalent to the straight run&rsquo;s. <a href="../verification/checkpoints.html">The tests of checkpoints</a> have their own page.</p>
 
-<h2 id="golden">The regression tests</h2>
-<p>Short runs of every system are saved as a digest, a checksum of each run&rsquo;s output (<a href="../verification.html#regression">what a regression test shows, and what not</a>). The processor must reproduce the recorded digests, and on the GPU every case must give the processor&rsquo;s digests, and every checkpoint written on the processor must resume on the GPU to the straight run&rsquo;s digest. A change of code that moves any bit of these runs shows at once. Comparisons with papers are not among these tests. The areas of physics have <a href="list-self.html">regression tests of their own</a>, each on its area&rsquo;s page. In the code they are called &ldquo;golden&rdquo;. Release <!-- gen:fact:golden_version -->0.17.1<!-- /gen:fact:golden_version --> passed <!-- gen:fact:golden_passed -->23<!-- /gen:fact:golden_passed --> of <!-- gen:fact:golden_total -->23<!-- /gen:fact:golden_total --> regression tests on an <!-- gen:fact:golden_card -->RTX 4090<!-- /gen:fact:golden_card -->.</p>
+<h2 id="results">The tests by area of physics</h2>
+<!-- gen:verification_own:equivalence -->
+<p class="verdicts"><strong>14 tests:</strong> 14 passed, 0 failed.</p>
+<div class="table-responsive">
+<table class="data verify">
+<thead><tr><th style="width:150px">Test</th><th>Our result</th><th style="width:200px">Expected</th><th style="width:170px">Verdict and criteria</th><th style="width:70px">Since</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="5">Spacetime: Z4c and CCZ4</td></tr>
+<tr id="benchmarks-13"><td><a href="../verification/check-benchmarks-13.html"><strong>On the GPU</strong></a></td><td>The equations of Z4c and whole time steps agree with the processor within rounding error; BSSN is computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>10<sup>&minus;13</sup> of the value for the equations, 10<sup>&minus;12</sup> for the time steps; BSSN identical</small></td><td>0.1</td></tr>
+<tr class="group"><td colspan="5">Black holes, horizons and mesh refinement</td></tr>
+<tr id="blackholes-6"><td><a href="../verification/check-blackholes-6.html"><strong>On the GPU</strong></a></td><td>Mesh refinement, boxes that follow the black holes and every observer: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.5</td></tr>
+<tr id="blackholes-9"><td><a href="../verification/check-blackholes-9.html"><strong>Initial data on refinement boxes</strong></a></td><td>Bowen&ndash;York data no longer depend on the boxes' sizes: with 0.17.0 two box sizes give the same data</td><td>No dependence on the boxes</td><td><span class="pill done">Passed</span><br><small>asserted in the test: a difference of at most 2&times;10<sup>&minus;4</sup> between two box sizes</small></td><td>0.6</td></tr>
+<tr class="group"><td colspan="5">Perfect fluid and neutron stars</td></tr>
+<tr id="stars-4"><td><a href="../verification/check-stars-4.html"><strong>On the GPU</strong></a></td><td>The fluid, alone or coupled to Z4c: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.4</td></tr>
+<tr class="group"><td colspan="5">Magnetic fields, nuclear tables and neutrinos</td></tr>
+<tr id="stars-25"><td><a href="../verification/check-stars-25.html"><strong>On the GPU</strong></a></td><td>A magnetised blob, magnetised stars and a hot star with neutrinos: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
+<tr class="group"><td colspan="5">Generalized harmonic formulation</td></tr>
+<tr id="harmonic-5"><td><a href="../verification/check-harmonic-5.html"><strong>On the GPU: the gauge wave</strong></a></td><td>The gauge wave in this formulation: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
+<tr class="group"><td colspan="5">Excision (cutting black holes out of the grid)</td></tr>
+<tr id="harmonic-6"><td><a href="../verification/check-harmonic-6.html"><strong>On the GPU: holes cut out of the grid</strong></a></td><td>A spinning, moving hole cut out of the grid, and a hole on three levels of refinement: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
+<tr class="group"><td colspan="5">Boson and Proca stars</td></tr>
+<tr id="fields-7"><td><a href="../verification/check-fields-7.html"><strong>On the GPU</strong></a></td><td>Boson and Proca stars, single steps and whole runs on two levels: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.10</td></tr>
+<tr class="group"><td colspan="5">Two boson stars colliding</td></tr>
+<tr id="fields-9"><td><a href="../verification/check-fields-9.html"><strong>On the GPU: two stars</strong></a></td><td>Two boson stars from the corrected start data, a few steps, straight and resumed: the total mass is computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.14</td></tr>
+<tr class="group"><td colspan="5">Superradiance</td></tr>
+<tr id="fields-11"><td><a href="../verification/check-fields-11.html"><strong>On the GPU: superradiance</strong></a></td><td>The field round a hole of spin 0.7 cut out of the grid, on three boxes: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.12</td></tr>
+<tr class="group"><td colspan="5">Scalar&ndash;Gauss&ndash;Bonnet gravity</td></tr>
+<tr id="beyond-gr-3"><td><a href="../verification/check-beyond-gr-3.html"><strong>On the GPU</strong></a></td><td>A spinning hole cut out of the grid, also on three levels of refinement: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
+<tr class="group"><td colspan="5">Cosmology</td></tr>
+<tr id="cosmology-4"><td><a href="../verification/check-cosmology-4.html"><strong>On the GPU</strong></a></td><td>A cosmological run, also one stopped on the GPU and resumed on the processor: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.11</td></tr>
+<tr id="cosmology-5"><td><a href="../verification/check-cosmology-5.html"><strong>Pictures of a cosmological run</strong></a></td><td>The observer <code>fields</code> writes the density contrast and the gravitational waves on a plane or in the volume</td><td>The processor&rsquo;s files; the outputs without the observer</td><td><span class="pill done">Passed</span><br><small>byte for byte</small></td><td>0.12</td></tr>
+<tr class="group"><td colspan="5">Gravitational waves (&Psi;<sub>4</sub>)</td></tr>
+<tr id="waves-10"><td><a href="../verification/check-waves-10.html"><strong>On the GPU</strong></a></td><td>The waves read on spheres: computationally equivalent (identical to the last bit)</td><td>The processor&rsquo;s results</td><td><span class="pill done">Passed</span><br><small>computationally equivalent</small></td><td>0.1</td></tr>
+</tbody>
+</table>
+</div>
 
+<!-- /gen:verification_own:equivalence -->
 <h2 id="limits">The limits</h2>
 <ul>
 <li>On different operating systems results agree to round-off but are not computationally equivalent: the system&rsquo;s maths library (sin, exp, &hellip; in the initial data) can round the last bit differently, so Linux and Windows can differ in the 16th&ndash;17th significant digit. On one platform, and between CPU and GPU, results are computationally equivalent.</li>
@@ -113,8 +141,8 @@
 	</div>
 </div>
 <nav class="pager wrap" aria-label="Reading order">
-	<a class="prev" href="../verification/waves.html"><small>&larr; Previous</small>Waves and null infinity</a>
-	<a class="next" href="../verification/checkpoints.html"><small>Next &rarr;</small>Checkpoints</a>
+	<a class="prev" href="release-tests.html"><small>&larr; Previous</small>Release tests</a>
+	<a class="next" href="several-cards.html"><small>Next &rarr;</small>Several cards and computers</a>
 </nav>
 </main>
 

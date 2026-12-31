@@ -16,7 +16,7 @@
   {
    "version": "0.18",
    "what": "A fast-spinning black hole with the CCZ4 equations",
-   "result": "With the new setting <code>kappa3 = 0.5</code> the hole keeps its mass and spin, <a href=\"verification/black-holes.html\">as in the Einstein Toolkit</a>: mass within 0.035&nbsp;% and spin within 0.005&nbsp;% after 98M. With the default value it loses 3.4&nbsp;% of its mass.",
+   "result": "With the new setting <code>kappa3 = 0.5</code> the hole keeps its mass and spin, <a href=\"verification/papers-black-holes.html\">as in the Einstein Toolkit</a>: mass within 0.035&nbsp;% and spin within 0.005&nbsp;% after 98M. With the default value it loses 3.4&nbsp;% of its mass.",
    "state": "Passed"
   },
   {
@@ -29,13 +29,13 @@
   {
    "version": "0.18",
    "what": "A star in equilibrium, with four options",
-   "result": "The central density of a star at rest now stays within the published limits: it changes by at most 1.5&nbsp;% in 4.9&nbsp;ms, where 3.0&nbsp;% is allowed, and by 0.59&nbsp;% on average late in the run, where 0.77&nbsp;% is. The options are the settings of another code, GR-Athena++. With the default settings <a href=\"verification/neutron-stars.html#star-at-rest-other-code\">the same check fails</a>.",
+   "result": "The central density of a star at rest now stays within the published limits: it changes by at most 1.5&nbsp;% in 4.9&nbsp;ms, where 3.0&nbsp;% is allowed, and by 0.59&nbsp;% on average late in the run, where 0.77&nbsp;% is. The options are the settings of another code, GR-Athena++. With the default settings <a href=\"verification/other-codes.html#star-at-rest-other-code\">the same check fails</a>.",
    "state": "Passed"
   },
   {
    "version": "0.18",
    "what": "A magnetised star at rest, with more accurate gravity in its gas",
-   "result": "With the new option <code>coupling = \"fourth_order\"</code> the central density of a star falls by 0.62&nbsp;% in the time in which it falls by 5.4&nbsp;% without it, and the change of the magnetic energy is a quarter smaller. The option is off unless a run asks for it, because it has a price: gas close to the centre of a black hole is treated worse, and a step takes 1.38 times as long on an RTX 4090. The <a href=\"verification/neutron-stars.html#star-at-rest\">failed check of a star in equilibrium</a> has not been repeated with it.",
+   "result": "With the new option <code>coupling = \"fourth_order\"</code> the central density of a star falls by 0.62&nbsp;% in the time in which it falls by 5.4&nbsp;% without it, and the change of the magnetic energy is a quarter smaller. The option is off unless a run asks for it, because it has a price: gas close to the centre of a black hole is treated worse, and a step takes 1.38 times as long on an RTX 4090. The <a href=\"verification/papers-neutron-stars.html#star-at-rest\">failed check of a star in equilibrium</a> has not been repeated with it.",
    "state": "Tested"
   },
   {
@@ -53,7 +53,7 @@
   {
    "version": "0.19",
    "what": "Two neutron stars merging, a new consistent series",
-   "result": "The <a href=\"verification/neutron-stars.html#merger\">failed comparison of a merger</a> is run again on grids that differ in their spacing and in nothing else. The published codes come close to 7.83&nbsp;ms on fine grids. At a spacing of 738&nbsp;m our stars merge after 8.19&nbsp;ms, and at 554&nbsp;m after 8.00&nbsp;ms, so the difference halves. With the more accurate gravity inside the stars they merge after 7.52 and 7.71&nbsp;ms, and the difference falls to less than half. The second result meets all our criteria for approaching the published time. The first misses one of them, because its merger time on the coarse grid depends a little too much on where the record ends. A still finer grid, 369&nbsp;m, has been computing on a rented card since 31 December, and it has to decide.",
+   "result": "The <a href=\"verification/papers-neutron-stars.html#merger\">failed comparison of a merger</a> is run again on grids that differ in their spacing and in nothing else. The published codes come close to 7.83&nbsp;ms on fine grids. At a spacing of 738&nbsp;m our stars merge after 8.19&nbsp;ms, and at 554&nbsp;m after 8.00&nbsp;ms, so the difference halves. With the more accurate gravity inside the stars they merge after 7.52 and 7.71&nbsp;ms, and the difference falls to less than half. The second result meets all our criteria for approaching the published time. The first misses one of them, because its merger time on the coarse grid depends a little too much on where the record ends. A still finer grid, 369&nbsp;m, has been computing on a rented card since 31 December, and it has to decide.",
    "state": "In progress"
   }
  ],
