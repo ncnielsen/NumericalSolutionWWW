@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Release 0.18.0: test record — Verification — Numerical Solution</title>
+	<meta name="description" content="The tests of Roemer 0.18.0, released 1 January 2027: results, run times and hardware of each suite, and the quantities of the release integration test.">
+	<meta name="robots" content="index, follow">
+	<!-- gen:head -->
+	<link rel="icon" href="../../img/ns/ns-mark.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="../../img/ns/ns-mark-32.png">
+	<link rel="apple-touch-icon" href="../../img/ns/ns-mark-180.png">
+	<link rel="stylesheet" href="../../assets/site.css?v=c41ccbdaa8">
+	<link rel="canonical" href="https://numericalsolution.com/verification/releases/0.18.0.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Numerical Solution">
+	<meta property="og:title" content="Release 0.18.0: test record — Verification — Numerical Solution">
+	<meta property="og:description" content="The tests of Roemer 0.18.0, released 1 January 2027: results, run times and hardware of each suite, and the quantities of the release integration test.">
+	<meta property="og:url" content="https://numericalsolution.com/verification/releases/0.18.0.html">
+	<meta property="og:image" content="https://numericalsolution.com/img/roemer/roemer-social.png">
+<!-- /gen:head -->
+</head>
+<body>
+<header class="site-header">
+	<a class="skip" href="#text">Skip to the text</a>
+	<div class="wrap nav-wrap">
+		<a class="brand" href="../../index.html"><img src="../../img/ns/ns-mark.svg" alt="" width="40" height="40"><span>Numerical Solution</span></a>
+		<button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="bars" aria-hidden="true"></span>Menu</button>
+		<nav class="site-nav" id="menu" aria-label="Main">
+			<a href="../../index.html">Home</a>
+			<a href="../../software.html">Software</a>
+			<a href="../../scalability/gpus.html#devices">Supported GPUs</a>
+			<a href="../../docs/index.html">Docs</a>
+			<a href="../../verification.html" aria-current="page">Verification</a>
+			<a href="../../scalability.html">Scalability</a>
+			<a href="../../performance.html">Performance</a>
+			<a href="../../research.html">Research</a>
+			<a href="../../roadmap.html">Roadmap</a>
+			<a href="../../about.html">About</a>
+		</nav>
+	</div>
+	<script>
+	/* on a narrow screen the menu opens with a button; without scripts it stands open */
+	(function () {
+		var b = document.querySelector('.menu-button'), n = document.getElementById('menu');
+		function set(open) { b.setAttribute('aria-expanded', open); n.classList.toggle('open', open); }
+		b.hidden = false; n.classList.add('folds');
+		b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+		n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.site-header')) set(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+	})();
+	</script>
+</header>
+<main><a id="text" tabindex="-1"></a>
+<section class="page-head">
+	<div class="wrap">
+		<div class="kicker">Verification, releases</div>
+		<h1>Test record of release 0.18.0</h1>
+		<p class="lead">What was tested for this release, on what hardware, how long it took and what came out.</p>
+	</div>
+</section>
+<nav class="page-tabs" aria-label="Back to the releases">
+	<div class="wrap">
+		<a class="back" href="../release-tests.html#releases">&larr; All releases</a>
+	</div>
+</nav>
+<div class="wrap page-body">
+	<div class="layout">
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#suites">The suites</a></li><li><a href="#integration">The release integration test</a></li><li><a href="#runs">The runs and their times</a></li><li><a href="#how">How each suite was run</a></li></ol></aside>
+		<div class="content prose">
+<p>Roemer 0.18.0 was released on 1 January 2027 (<a href="https://github.com/ncnielsen/roemer/blob/main/CHANGELOG.md#0180--2027-01-01">what changed: its changelog entry</a>). 8 of 9 suites are recorded; the others are listed as not recorded. Another page explains <a href="../release-tests.html#integration">how a release is tested</a>.</p>
+
+<h2 id="suites">The suites</h2>
+<div class="table-responsive">
+<table class="data">
+<thead><tr><th scope="col">Suite</th><th scope="col" class="r">Passed</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Ignored</th><th scope="col" class="r">Run time</th><th scope="col">Hardware</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row">Processor suite</th><td class="r">1414</td><td class="r">0</td><td class="r">138</td><td class="r">2&nbsp;h&nbsp;46&nbsp;min&nbsp;12&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 12 threads</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">GPU suite, emulated</th><td class="r">487</td><td class="r">0</td><td class="r">62</td><td class="r">1&nbsp;h&nbsp;47&nbsp;min&nbsp;52&nbsp;s</td><td>AMD Ryzen 9 7950X3D, 12 threads</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">GPU suite on the card</th><td class="r">337</td><td class="r">0</td><td class="r">0</td><td class="r">21&nbsp;h&nbsp;52&nbsp;min&nbsp;25&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Regression tests on the card</th><td class="r">23</td><td class="r">0</td><td class="r">0</td><td class="r">30&nbsp;min&nbsp;26&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Release integration test</th><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">4&nbsp;h&nbsp;54&nbsp;min&nbsp;37&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Python packages</th><td colspan="5"></td><td><span class="pill todo">Not recorded</span></td></tr>
+<tr><th scope="row">Run files on both devices</th><td class="r">7</td><td class="r">0</td><td class="r">0</td><td class="r">6&nbsp;min&nbsp;01&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Options on the card</th><td class="r">56</td><td class="r">0</td><td class="r">0</td><td class="r">1&nbsp;h&nbsp;02&nbsp;min&nbsp;43&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill done">Passed</span></td></tr>
+<tr><th scope="row">Cost of matter, a measurement on the card</th><td class="r">0</td><td class="r">1</td><td class="r">0</td><td class="r">7&nbsp;min&nbsp;30&nbsp;s</td><td>NVIDIA GeForce RTX 4090</td><td><span class="pill fail">Failed</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Numbers of tests. The Verification page explains <a href="../regression-tests.html#regression">what a regression test shows, and what not</a>. The integration test is one test with many quantities, held within a tolerance or compared with a paper. Ignored tests are not run by their suite. Run time: the tests&rsquo; own, without compilation.</p>
+
+<h2 id="integration">The release integration test</h2>
+<p>8 complete simulations, 48 measured quantities, 48 within tolerance. The reference is the value recorded earlier with the same run, or a paper&rsquo;s number where the row says so. A relative difference is a fraction of the reference; a difference of 0 means the same number to the last bit. Units are the code&rsquo;s own (G = c = 1). &ldquo;Unchanged&rdquo;: the value agrees with the one we recorded earlier; that does not say that it is right. &ldquo;Passed&rdquo; and &ldquo;Failed&rdquo; stand only at the comparisons with papers.</p>
+<div class="table-responsive">
+<table class="data compact quantities">
+<thead><tr><th scope="col">Quantity</th><th scope="col" class="r">Reference</th><th scope="col" class="r">Value</th><th scope="col" class="r">Difference</th><th scope="col" class="r">Tolerance</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="6">Black-hole binary R1 through merger <span style="font-weight:400">&mdash; 1&nbsp;h&nbsp;15&nbsp;min&nbsp;32&nbsp;s</span></td></tr>
+<tr><td>Final black hole, dimensionless spin<br><small><code>r1.chi</code></small></td><td class="r">0.68754709853684</td><td class="r">0.6875470980664365</td><td class="r">&minus;6.8&nbsp;&times;&nbsp;10<sup>&minus;10</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Final black hole, mass<br><small><code>r1.M_H</code></small><br><small>The coarse run (finest spacing M/32), in the code&rsquo;s units, where the two holes have M = 1.01 together: divided by it 0.9506. The mass compared with the catalogue, 0.95128, is another run&rsquo;s (M/48), already divided</small></td><td class="r">0.9599478284419735</td><td class="r">0.9599478287651847</td><td class="r">3.4&nbsp;&times;&nbsp;10<sup>&minus;10</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Final black hole, angular momentum<br><small><code>r1.J_akv</code></small></td><td class="r">0.6335755183847167</td><td class="r">0.6335755183779301</td><td class="r">&minus;1.1&nbsp;&times;&nbsp;10<sup>&minus;11</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Time of the peak of &Psi;<sub>4</sub> (l = m = 2) at r = 40<br><small><code>r1.psi4_22_peak_r40</code></small></td><td class="r">212.81498939234365</td><td class="r">212.81498939151115</td><td class="r">&minus;3.9&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Radiated energy<br><small><code>r1.E_rad</code></small><br><small><strong><a href="../papers-waves.html#infinity">Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper</a></strong></small></td><td class="r">0.03371252200364889</td><td class="r">0.0337125220035546</td><td class="r">&minus;2.8&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Radiated angular momentum<br><small><code>r1.J_z_rad</code></small><br><small><strong><a href="../papers-waves.html#infinity">Known to be inaccurate: values extrapolated to infinity from spheres this close fail their comparison with the paper</a></strong></small></td><td class="r">0.24156999043211833</td><td class="r">0.24156999043130475</td><td class="r">&minus;3.4&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Common horizon found from time<br><small><code>r1.common_horizon_from</code></small></td><td class="r">162</td><td class="r">162</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>News at null infinity: mismatch with the catalogue, worldtube r = 30<br><small><code>r1.cce_r30_news_vs_extcce0001</code></small><br><small>Compared with a paper: SXS:BBH_ExtCCE:0001 (Lev5, R0292)</small><br><small>Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification.</small></td><td class="r">0</td><td class="r">4.7438975270708283e-05</td><td class="r">4.7&nbsp;&times;&nbsp;10<sup>&minus;5</sup></td><td class="r">0.01 absolute</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Memory&rsquo;s growth, ours &divide; the catalogue&rsquo;s, worldtube r = 30<br><small><code>r1.cce_r30_memory_vs_extcce0001</code></small><br><small>Compared with a paper: SXS:BBH_ExtCCE:0001 (Lev5, R0292)</small><br><small>Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification.</small></td><td class="r">1</td><td class="r">1.0114771643019855</td><td class="r">0.011</td><td class="r">0.2 absolute</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>News at null infinity: mismatch with the catalogue, worldtube r = 50<br><small><code>r1.cce_r50_news_vs_extcce0001</code></small><br><small>Compared with a paper: SXS:BBH_ExtCCE:0001 (Lev5, R0292)</small><br><small>Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification.</small></td><td class="r">0</td><td class="r">9.663965349926418e-05</td><td class="r">9.7&nbsp;&times;&nbsp;10<sup>&minus;5</sup></td><td class="r">0.01 absolute</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Memory&rsquo;s growth, ours &divide; the catalogue&rsquo;s, worldtube r = 50<br><small><code>r1.cce_r50_memory_vs_extcce0001</code></small><br><small>Compared with a paper: SXS:BBH_ExtCCE:0001 (Lev5, R0292)</small><br><small>Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification.</small></td><td class="r">1</td><td class="r">0.9862699620360607</td><td class="r">&minus;0.014</td><td class="r">0.2 absolute</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Peak of the news (l = m = 2), worldtube r = 30<br><small><code>r1.cce_r30_news22_peak</code></small></td><td class="r">0.1595806441628595</td><td class="r">0.15958064416236162</td><td class="r">&minus;3.1&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Time of the news&rsquo; peak, worldtube r = 30<br><small><code>r1.cce_r30_news22_peak_time</code></small></td><td class="r">200.14278349033663</td><td class="r">200.1427834886174</td><td class="r">&minus;8.6&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Growth of the memory mode h<sub>20</sub>, worldtube r = 30<br><small><code>r1.cce_r30_dh20</code></small></td><td class="r">0.06145421309892339</td><td class="r">0.061454213103712116</td><td class="r">7.8&nbsp;&times;&nbsp;10<sup>&minus;11</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Peak of the news (l = m = 2), worldtube r = 50<br><small><code>r1.cce_r50_news22_peak</code></small></td><td class="r">0.15701823645056825</td><td class="r">0.15701823645030216</td><td class="r">&minus;1.7&nbsp;&times;&nbsp;10<sup>&minus;12</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Growth of the memory mode h<sub>20</sub>, worldtube r = 50<br><small><code>r1.cce_r50_dh20</code></small></td><td class="r">0.05782603559478451</td><td class="r">0.057826035586621506</td><td class="r">&minus;1.4&nbsp;&times;&nbsp;10<sup>&minus;10</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;5</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr class="group"><td colspan="6">Collapse of the unstable neutron star <span style="font-weight:400">&mdash; 4&nbsp;min&nbsp;47&nbsp;s</span></td></tr>
+<tr><td>Horizon found from time<br><small><code>star.horizon_from</code></small></td><td class="r">55</td><td class="r">55</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Horizon&rsquo;s irreducible mass at t = 61<br><small><code>star.M_irr_t61</code></small></td><td class="r">1.4560538965574876</td><td class="r">1.456053894957933</td><td class="r">&minus;1.1&nbsp;&times;&nbsp;10<sup>&minus;9</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Rest mass outside the horizon at t = 61<br><small><code>star.rest_mass_outside_t61</code></small></td><td class="r">0.001333944804500443</td><td class="r">0.001333944804500503</td><td class="r">4.5&nbsp;&times;&nbsp;10<sup>&minus;14</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Central density at t = 20<br><small><code>star.rho_c_t20</code></small></td><td class="r">0.008638785961983465</td><td class="r">0.008638785961983461</td><td class="r">&minus;4&nbsp;&times;&nbsp;10<sup>&minus;16</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Central density at t = 40<br><small><code>star.rho_c_t40</code></small></td><td class="r">0.011507236764566706</td><td class="r">0.011507236764566726</td><td class="r">1.8&nbsp;&times;&nbsp;10<sup>&minus;15</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Central density at t = 50<br><small><code>star.rho_c_t50</code></small></td><td class="r">0.013923649247600124</td><td class="r">0.01392364924760014</td><td class="r">1.1&nbsp;&times;&nbsp;10<sup>&minus;15</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Time at which the run ends<br><small><code>star.run_ends_at</code></small></td><td class="r">80</td><td class="r">80</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr class="group"><td colspan="6">Head-on collision of two black holes <span style="font-weight:400">&mdash; 6&nbsp;min&nbsp;59&nbsp;s</span></td></tr>
+<tr><td>Common horizon found from time<br><small><code>headon.common_horizon_from</code></small></td><td class="r">6</td><td class="r">6</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Final black hole, irreducible mass<br><small><code>headon.M_irr_final</code></small></td><td class="r">0.9986623999035723</td><td class="r">0.9986623770082095</td><td class="r">&minus;2.3&nbsp;&times;&nbsp;10<sup>&minus;8</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Radiated energy at r = 10<br><small><code>headon.E_rad_r10</code></small><br><small><strong><a href="../open-problems.html#finite-radius">In records before 0.15 known to be wrong: &Psi;<sub>4</sub> on a sphere at r = 10 was too large, so this energy is 41&nbsp;% larger than the one 0.15 gives</a></strong></small></td><td class="r">0.00011328406949732538</td><td class="r">0.00011328406949732484</td><td class="r">&minus;4.8&nbsp;&times;&nbsp;10<sup>&minus;15</sup></td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr class="group"><td colspan="6">A black hole in scalar&ndash;Gauss&ndash;Bonnet gravity <span style="font-weight:400">&mdash; 14&nbsp;min&nbsp;27&nbsp;s</span></td></tr>
+<tr><td>Scalar field on the horizon at t = 100, against the paper<br><small><code>sgb.phi_vs_er2021</code></small><br><small>Compared with a paper: East &amp; Ripley 2021, Fig. 2: &lt;phi&gt;_AH at 100M, spin 0</small></td><td class="r">0.1308</td><td class="r">0.12985582062121093</td><td class="r">&minus;0.0072</td><td class="r">0.02 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Scalar field on the horizon at t = 100, our recorded value<br><small><code>sgb.phi_t100</code></small></td><td class="r">0.12985582062121093</td><td class="r">0.12985582062121093</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Largest scalar field on the horizon<br><small><code>sgb.phi_peak</code></small></td><td class="r">0.13729885437335038</td><td class="r">0.13729885437335038</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Horizon&rsquo;s mass at t = 100<br><small><code>sgb.mass_t100</code></small></td><td class="r">0.9927230098163222</td><td class="r">0.9927230098163222</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Last horizon measurement at time<br><small><code>sgb.run_ends_at</code></small></td><td class="r">99.2</td><td class="r">99.2</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr class="group"><td colspan="6">Scalar-induced gravitational waves in an expanding universe <span style="font-weight:400">&mdash; 1&nbsp;h&nbsp;48&nbsp;min&nbsp;51&nbsp;s</span></td></tr>
+<tr><td>Where the spectrum peaks (k/k<sub>&#8902;</sub>), against the paper<br><small><code>sigw.peak_shell_vs_ning2026</code></small><br><small>Compared with a paper: Ning et al. 2026, Fig. S2: the peak shell</small><br><small>Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification.</small></td><td class="r">1.15</td><td class="r">1.15</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> absolute</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Peak of the spectrum, against the paper<br><small><code>sigw.peak_vs_ning2026</code></small><br><small>Compared with a paper: Ning et al. 2026, Fig. S2: peak of the N = 1024 curve, A_zeta = 1e-3</small><br><small>Here the test only shows that the number has not moved: the comparison itself is judged in its own row of Verification.</small></td><td class="r">2.316</td><td class="r">2.209122630515648</td><td class="r">&minus;0.046</td><td class="r">0.075 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Peak of the spectrum, our recorded value<br><small><code>sigw.peak</code></small></td><td class="r">2.209122630515648</td><td class="r">2.209122630515648</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Spectrum at long waves (shell 10)<br><small><code>sigw.omega_k10</code></small></td><td class="r">2.8474301410797555e-07</td><td class="r">2.8474301410797555e-07</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Spectrum at short waves (shell 40)<br><small><code>sigw.omega_k40</code></small></td><td class="r">1.2157759855697677e-09</td><td class="r">1.2157759855697677e-09</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr><td>Scale factor at the end<br><small><code>sigw.a_V_end</code></small></td><td class="r">633.8227953435239</td><td class="r">633.8227953435239</td><td class="r">0</td><td class="r">1&nbsp;&times;&nbsp;10<sup>&minus;6</sup> relative</td><td><span class="pill tested">Unchanged</span></td></tr>
+<tr class="group"><td colspan="6">headon_ringing <span style="font-weight:400">&mdash; 9&nbsp;min&nbsp;31&nbsp;s</span></td></tr>
+<tr><td>Frequency of the ringing at r = 20, against theory<br><small><code>headon_ringing.frequency_r20_vs_leaver</code></small><br><small>Compared with a paper: Leaver 1985; Berti, Cardoso &amp; Starinets 2009: the slowest l = 2 mode without spin</small></td><td class="r">0.3737</td><td class="r">0.37519561473309293</td><td class="r">0.004</td><td class="r">0.02 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Damping of the ringing at r = 20, against theory<br><small><code>headon_ringing.damping_r20_vs_leaver</code></small><br><small>Compared with a paper: Leaver 1985; Berti, Cardoso &amp; Starinets 2009: the slowest l = 2 mode without spin</small></td><td class="r">0.089</td><td class="r">0.08860918078340546</td><td class="r">&minus;0.0044</td><td class="r">0.07 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Frequency of the ringing at r = 25, against theory<br><small><code>headon_ringing.frequency_r25_vs_leaver</code></small><br><small>Compared with a paper: Leaver 1985; Berti, Cardoso &amp; Starinets 2009: the slowest l = 2 mode without spin</small></td><td class="r">0.3737</td><td class="r">0.37459901847410937</td><td class="r">0.0024</td><td class="r">0.02 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Damping of the ringing at r = 25, against theory<br><small><code>headon_ringing.damping_r25_vs_leaver</code></small><br><small>Compared with a paper: Leaver 1985; Berti, Cardoso &amp; Starinets 2009: the slowest l = 2 mode without spin</small></td><td class="r">0.089</td><td class="r">0.08848077578586527</td><td class="r">&minus;0.0058</td><td class="r">0.07 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Frequency of the ringing at r = 30, against theory<br><small><code>headon_ringing.frequency_r30_vs_leaver</code></small><br><small>Compared with a paper: Leaver 1985; Berti, Cardoso &amp; Starinets 2009: the slowest l = 2 mode without spin</small></td><td class="r">0.3737</td><td class="r">0.37450617887079707</td><td class="r">0.0022</td><td class="r">0.02 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Damping of the ringing at r = 30, against theory<br><small><code>headon_ringing.damping_r30_vs_leaver</code></small><br><small>Compared with a paper: Leaver 1985; Berti, Cardoso &amp; Starinets 2009: the slowest l = 2 mode without spin</small></td><td class="r">0.089</td><td class="r">0.08860926293069496</td><td class="r">&minus;0.0044</td><td class="r">0.07 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr class="group"><td colspan="6">headon_12m <span style="font-weight:400">&mdash; 36&nbsp;min&nbsp;06&nbsp;s</span></td></tr>
+<tr><td>Radiated energy, against the paper<br><small><code>headon_12m.energy_vs_sperhake2011</code></small><br><small>Compared with a paper: Sperhake et al. 2011, Table I: q = 1, d = 12.74 M</small></td><td class="r">0.000539</td><td class="r">0.0005457364825708507</td><td class="r">0.012</td><td class="r">0.03 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Final black hole, mass, against the paper<br><small><code>headon_12m.final_mass_vs_sperhake2011</code></small><br><small>Compared with a paper: Sperhake et al. 2011, Table I: 1 minus the energy radiated</small></td><td class="r">0.999461</td><td class="r">0.9985421767517768</td><td class="r">&minus;9.2&nbsp;&times;&nbsp;10<sup>&minus;4</sup></td><td class="r">0.003 absolute</td><td><span class="pill done">Passed</span></td></tr>
+<tr class="group"><td colspan="6">hole_shape <span style="font-weight:400">&mdash; 5&nbsp;min&nbsp;36&nbsp;s</span></td></tr>
+<tr><td>Radius of the throat, against the paper<br><small><code>hole_shape.throat_vs_hannam2008</code></small><br><small>Compared with a paper: Hannam et al. 2008: the stationary 1+log slice</small></td><td class="r">1.31241</td><td class="r">1.3097775542365908</td><td class="r">&minus;0.002</td><td class="r">0.01 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Lapse on the horizon, against the paper<br><small><code>hole_shape.lapse_vs_hannam2008</code></small><br><small>Compared with a paper: Hannam et al. 2008: the stationary 1+log slice</small></td><td class="r">0.376179</td><td class="r">0.3762026380594994</td><td class="r">6.3&nbsp;&times;&nbsp;10<sup>&minus;5</sup></td><td class="r">0.002 relative</td><td><span class="pill done">Passed</span></td></tr>
+<tr><td>Curvature K on the horizon, against the paper<br><small><code>hole_shape.curvature_vs_hannam2008</code></small><br><small>Compared with a paper: Hannam et al. 2008: the stationary 1+log slice</small></td><td class="r">0.066811</td><td class="r">0.06682367203601505</td><td class="r">1.9&nbsp;&times;&nbsp;10<sup>&minus;4</sup></td><td class="r">0.01 relative</td><td><span class="pill done">Passed</span></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="runs">The runs and their times</h3>
+<table class="data compact lines runs">
+<thead><tr><th scope="col">Run</th><th scope="col">Hardware</th><th scope="col">Grid</th><th scope="col" class="r">Wall time</th><th scope="col" class="r">Cost</th></tr></thead>
+<tbody>
+<tr><td><details><summary>R1 binary with two worldtubes, binary_r1_cce_long.toml (M/32)<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 320&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>14.2&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>7 levels, finest M/32; 2.67 M points</td><td class="r">1&nbsp;h&nbsp;15&nbsp;min&nbsp;32&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>unstable star, collapse_vm001_h025_box12.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 80&nbsp;M&#8857;</dd><dt>Per unit of simulated time</dt><dd>3.59&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>97&sup3;, spacing 0.25</td><td class="r">4&nbsp;min&nbsp;47&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>head-on, head_on_gpu.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 20&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>20.9&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>4 levels of 65&sup3;</td><td class="r">6&nbsp;min&nbsp;59&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>scalar&ndash;Gauss&ndash;Bonnet hole, er2021_fig2_a0_h010.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>8.67&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>spacing 0.1M near the hole</td><td class="r">14&nbsp;min&nbsp;27&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>scalar-induced waves, sigw_n256_a1e-3_seed2.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>to t = 2&pi;</dd><dt>Per unit of simulated time</dt><dd>1.04e+03&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>256&sup3;, periodic</td><td class="r">1&nbsp;h&nbsp;48&nbsp;min&nbsp;51&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>head-on, the ringing afterwards, head_on_waves_far.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>5.71&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>6 levels of 73&sup3;, finest 0.0625M</td><td class="r">9&nbsp;min&nbsp;31&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>head-on from 12.74M apart, equal_coarse.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 200&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>10.8&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>8 levels of 109&sup3; and 45&sup3; points</td><td class="r">36&nbsp;min&nbsp;06&nbsp;s</td><td class="r">none (own card)</td></tr>
+<tr><td><details><summary>one hole at rest, trumpet_low.toml<br><small>with the measurements on its output</small></summary><dl><dt>Scaling level</dt><dd>Hardware acceleration</dd><dt>Simulated time</dt><dd>t = 100&nbsp;M</dd><dt>Per unit of simulated time</dt><dd>3.36&nbsp;s</dd><dt>Date</dt><dd>release of 1 Jan 2027</dd><dt>Source</dt><dd><a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json">test record 0.18.0</a></dd></dl></details></td><td><strong>GPU:</strong> RTX 4090 (own)</td><td>8 levels of 65&sup3;, finest M/21.3</td><td class="r">5&nbsp;min&nbsp;36&nbsp;s</td><td class="r">none (own card)</td></tr>
+</tbody>
+</table>
+<p class="small">A run&rsquo;s name opens its other numbers. Every number is copied from the record named there (in the code repository on GitHub); nothing is estimated, and a figure no record gives is marked &ldquo;not recorded&rdquo;. The time per unit of simulated time is the wall time divided by the simulated time. Units of simulated time: M, the total mass of the black holes; M&#8857;, the solar mass in geometric units (1&nbsp;M&#8857; = 4.93&nbsp;&micro;s); no unit, the code&rsquo;s own. Scaling level: one of the <a href="../../scalability.html#levels">five levels of scaling</a>.</p>
+<p><a href="../../performance/measurements.html">The other runs on record</a> are on a page of their own.</p>
+
+<h2 id="how">How each suite was run</h2>
+<ul>
+<li><strong>Processor suite:</strong> <code>cargo test --release --workspace --exclude roemer-python</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/03d0b162eb3f09054bc3c3a00e968149c665d538"><code>03d0b16</code></a>.</li>
+<li><strong>GPU suite, emulated:</strong> <code>cargo test --release -p roemer-gpu --features emulate</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/03d0b162eb3f09054bc3c3a00e968149c665d538"><code>03d0b16</code></a>.</li>
+<li><strong>GPU suite on the card:</strong> <code>cargo test --release -p roemer-gpu --lib -- --include-ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/15706b1243cedb97e4b3cd3b471b1dbb71e27e59"><code>15706b1</code></a>. Each test in its own process: most of them four at a time, those that measure a time by themselves; the time is the sum over the tests.</li>
+<li><strong>Regression tests on the card:</strong> <code>cargo test --release -p roemer-gpu --test golden_gpu -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/15706b1243cedb97e4b3cd3b471b1dbb71e27e59"><code>15706b1</code></a>.</li>
+<li><strong>Release integration test:</strong> <code>benchmarks/regression/run.sh</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/15706b1243cedb97e4b3cd3b471b1dbb71e27e59"><code>15706b1</code></a>, driver 580.196.07.</li>
+<li><strong>Run files on both devices:</strong> <code>cargo test --release -p roemer-gpu --test run_files_on_both_devices -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/15706b1243cedb97e4b3cd3b471b1dbb71e27e59"><code>15706b1</code></a>.</li>
+<li><strong>Options on the card:</strong> <code>cargo test --release -p roemer-gpu --test '*_on_the_card' -- --test-threads 1; cargo test --release -p roemer --test scalar_field_extension -- --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/15706b1243cedb97e4b3cd3b471b1dbb71e27e59"><code>15706b1</code></a>.</li>
+<li><strong>Cost of matter, a measurement on the card:</strong> <code>cargo test --release -p roemer-gpu --lib cost_of_matter -- --ignored --test-threads 1</code>; commit <a href="https://github.com/ncnielsen/roemer/commit/15706b1243cedb97e4b3cd3b471b1dbb71e27e59"><code>15706b1</code></a>. For stars with M1 neutrinos the predicted time of a step is 15.2 % too low, where 15 % is allowed; 15.3 % in the repeat, and 15.2 % in 0.17.0 and 0.17.1. The other four kinds of star met the criterion. No run uses this number and no result depends on it; the limit is not changed, and the release goes out with this miss on record.</li>
+</ul>
+<p>The record as data: <a href="https://github.com/ncnielsen/roemer/blob/main/benchmarks/release_records/0.18.0.json"><code>benchmarks/release_records/0.18.0.json</code></a> in the repository.</p>
+		</div>
+	</div>
+</div>
+<nav class="pager wrap" aria-label="Test records of other releases">
+	<a class="prev" href="0.17.1.html"><small>&larr; Earlier release</small>0.17.1</a>
+</nav>
+</main>
+
+<footer class="site-footer">
+	<div class="wrap">
+		<div class="footer-grid">
+			<div>
+				<h2>Numerical Solution</h2>
+				<p>The company that publishes <a href="../../software.html">Roemer</a>: open-source numerical relativity in Rust, on hardware anyone can buy, computationally equivalent on processors and graphics cards, and research on concrete questions about spacetime. Solving as opposed to selling.</p>
+			</div>
+			<div>
+				<h2>Software</h2>
+				<ul>
+					<li><a href="https://crates.io/crates/roemer">crates.io</a> &middot; <a href="https://pypi.org/project/roemer/">PyPI</a> &middot; <a href="https://docs.rs/roemer">docs.rs</a></li>
+					<li><a href="https://github.com/ncnielsen/roemer">Source code on GitHub</a></li>
+					<li><a href="../../licence.html#cite">How to cite</a></li>
+					<li><a href="../../licence.html#licence">Licences: MIT OR Apache-2.0</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>Contact &amp; legal</h2>
+				<ul>
+					<li><a href="mailto:ncn@numericalsolution.com">ncn@numericalsolution.com</a></li>
+					<li><a href="../../key/ns.public.txt">Public GPG key</a></li>
+					<li><a href="../../privacy.html">Privacy Policy</a></li>
+					<li><a href="../../terms.html">Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">&copy; Numerical Solution ApS, Copenhagen, Denmark &middot; CVR 42108642 &middot; Software and site source: MIT OR Apache-2.0</div>
+	</div>
+</footer>
+
+</body>
+</html>

@@ -58,7 +58,7 @@
 		<img class="product-logo" src="img/roemer/roemer-lockup.svg" alt="" width="300" height="97">
 		<div class="kicker">The software</div>
 		<h1>Roemer</h1>
-		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Version <!-- gen:fact:version -->0.17.1<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
+		<p class="lead">Roemer is open numerical-relativity software in Rust. It evolves black holes, neutron stars and other matter, with mesh refinement, horizon finding and gravitational waves, on the processor or on NVIDIA and AMD graphics cards. Version <!-- gen:fact:version -->0.18.0<!-- /gen:fact:version --> is on <a href="https://crates.io/crates/roemer">crates.io</a>.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="The software">
@@ -100,23 +100,23 @@
 <h2 id="latest">Latest release</h2>
 <!-- gen:releases_latest -->
 <ul>
-<li><strong>0.17.1, 2026-12-29:</strong> <strong>Named worldtubes, and clearer warnings.</strong> <code>roemer cce</code>, which carries a run's gravitational waves out to infinity, finds every worldtube of a run, also those with names of their own. <code>roemer check</code> and the log warn when boxes cannot follow Proca stars, and say that a universe's kept checkpoint cannot be continued. No run computes anything different.</li>
+<li><strong>0.18.0, 2027-01-01:</strong> <strong>Neutron stars and cosmology on two computers.</strong> A run with stars or of an expanding universe can spread over the graphics cards of two computers, with the values of one card. RTX 50 cards compute stars correctly again. Three new options make spinning black holes with CCZ4, the outer edge and the gravity inside stars more accurate. Run files and checkpoints of 0.17 still work, and no default changes.</li>
 </ul>
 <!-- /gen:releases_latest -->
 <p><strong>Release 0.17: every equation written once, and a new run-file format.</strong> The program is rebuilt inside, and its results are the same to the last bit, but for repairs and two new defaults. It is faster and needs less memory. It reads run files of format 4 only and does not continue checkpoints of older versions (<a href="docs/run-files.html">Run files</a>).</p>
 
 <h2 id="numbers">By the numbers</h2>
 <!-- gen:software_stats -->
-<p>Release 0.17.1: 1,342 test cases in the crates below, and for every 100 lines of program code there are 58 lines of test code.</p>
+<p>Release 0.18.0: 1,440 test cases in the crates below, and for every 100 lines of program code there are 59 lines of test code.</p>
 <div class="table-responsive">
 <table class="data">
 <thead><tr><th>Crate</th><th class="r">Test cases</th><th class="r">Lines of program code</th><th class="r">Lines of test code</th><th class="r">Lines of documentation</th></tr></thead>
 <tbody>
-<tr><td>roemer-core</td><td class="r">881</td><td class="r">57,292</td><td class="r">32,894</td><td class="r">11,844</td></tr>
-<tr><td>roemer-gpu</td><td class="r">413</td><td class="r">28,749</td><td class="r">15,128</td><td class="r">4,119</td></tr>
-<tr><td>roemer</td><td class="r">48</td><td class="r">1,956</td><td class="r">2,671</td><td class="r">356</td></tr>
-<tr><td>The guide</td><td></td><td></td><td></td><td class="r">6,506</td></tr>
-<tr><th>Total</th><th class="r">1,342</th><th class="r">87,997</th><th class="r">50,693</th><th class="r">22,825</th></tr>
+<tr><td>roemer-core</td><td class="r">912</td><td class="r">58,420</td><td class="r">33,542</td><td class="r">12,022</td></tr>
+<tr><td>roemer-gpu</td><td class="r">476</td><td class="r">30,130</td><td class="r">16,510</td><td class="r">4,382</td></tr>
+<tr><td>roemer</td><td class="r">52</td><td class="r">1,959</td><td class="r">2,911</td><td class="r">357</td></tr>
+<tr><td>The guide</td><td></td><td></td><td></td><td class="r">6,531</td></tr>
+<tr><th>Total</th><th class="r">1,440</th><th class="r">90,509</th><th class="r">52,963</th><th class="r">23,292</th></tr>
 </tbody>
 </table>
 </div>

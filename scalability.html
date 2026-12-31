@@ -111,8 +111,6 @@
 <table class="data">
 <thead><tr><th style="width:190px">What</th><th>Result</th><th style="width:120px">State</th><th style="width:110px">Waits for</th></tr></thead>
 <tbody>
-<tr><td><strong>Neutron stars and cosmology on two computers</strong></td><td>Five runs on an RTX 4090 and an RX 9070 XT in two computers, joined by a network cable (30 December 2026). <strong>Every field has the values of the RTX 4090 alone, to the last bit.</strong> At these small sizes <a href="performance/domain-decomposition.html#measured-0.18">two computers do not save time</a>: the black hole and the universe run about as fast as on one card, the stars take about one and a half times as long. What is gained is room for larger runs.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
-<tr><td><strong>Every GPU test on two data-centre cards</strong></td><td>286 of 286 GPU tests passed on a rented A100 and on a rented V100, a card from 2017, with the program of 0.18.0. Of the 23 regression tests 18 give the stored values on both. The other five differ on every rented computer, because its mathematics library is older. On the A100 we checked that they give the values of the rented computer&rsquo;s own processor.</td><td><span class="pill done">Passed</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
 <tr><td><strong>Boson stars, Proca stars and matter of your own on two computers</strong></td><td>A boson star that moves, a Proca star whose grid is laid anew, and <a href="docs/extensions.html">matter that a user writes</a> ran on an RTX 4090 and an RX 9070 XT in two computers, joined by a network cable (31 December 2026). <strong>Every value written is that of the RTX 4090 alone, to the last bit,</strong> also when the run was stopped in the middle and resumed. These runs are small and test the values; two computers are slower than one at this size.</td><td><span class="pill done">Passed</span></td><td><a href="roadmap.html#v0.19">Release 0.19</a></td></tr>
 </tbody>
 </table>
@@ -296,13 +294,6 @@
 <h2 id="missing">What is still missing</h2>
 <p>The work that brings each kind of run to more of the <a href="#levels">five levels of scaling</a>. The versions are preliminary, and the <a href="roadmap.html">roadmap</a> tells what else each version brings.</p>
 <!-- gen:scaling_missing -->
-<h3>0.18</h3>
-<ul>
-<li id="scale-f1-f3"><strong>Domain decomposition: neutron stars on real cards.</strong> Stars on refined grids over several GPUs, with mass conserved exactly as on one card. It runs on up to four real cards in one computer, 3.10 times as fast as on one, and with <a href="roadmap.html#v0.18">0.18, not released yet,</a> on two computers. Small runs are slower there than on one card; still to do: measure large ones.</li>
-<li id="scale-f4"><strong>Domain decomposition: magnetic fields.</strong> Carry the magnetic field across the blocks without creating magnetic charge. It runs on up to four real cards in one computer, and with <a href="roadmap.html#v0.18">0.18, not released yet,</a> on two computers.</li>
-<li id="scale-f5"><strong>Domain decomposition: neutrinos.</strong> Carry neutrino cooling and transport across the blocks. It runs on up to four real cards in one computer, and with <a href="roadmap.html#v0.18">0.18, not released yet,</a> on two computers.</li>
-<li id="scale-c1"><strong>Domain decomposition: cosmology.</strong> Spread a periodic universe over many GPUs, so that the papers' 512³ grid fits ordinary ones. It runs on four real cards in one computer, and with <a href="roadmap.html#v0.18">0.18, not released yet,</a> on two computers. Time and memory are estimated beforehand. A small universe takes as long there as on one card; still to do: measure a large one.</li>
-</ul>
 <h3>1.0</h3>
 <ul>
 <li id="scale-o1"><strong>RAM expansion for every refined grid.</strong> Measure whether moving blocks between RAM and the card costs at most twice the time; if so, offer it for every refined grid.</li>

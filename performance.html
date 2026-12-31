@@ -88,7 +88,7 @@
 <p class="more"><a href="performance/processor.html">CPU compute, measured &rarr;</a></p></li>
 <li id="level-gpu"><h3>Hardware acceleration</h3>
 <p>The same time step of two black holes: 0.58&nbsp;s on an RTX 4090, about 50 times faster than the laptop. The processor beside that card took 24.0&nbsp;s with 16 threads (12 December 2026, the code of release 0.5; processors and cards are both faster since).</p>
-<p class="small">110&nbsp;runs on record.</p>
+<p class="small">118&nbsp;runs on record.</p>
 <p class="more"><a href="performance/graphics-card.html">Hardware acceleration, measured &rarr;</a></p></li>
 <li id="level-ram"><h3>Hardware acceleration with RAM expansion</h3>
 <p>A time step takes about 2.7 times as long as it would if the grid fitted on the card (RTX 4090, PCIe Gen&nbsp;3; December 2026, release 0.1, not measured since).</p>
@@ -112,7 +112,7 @@
 <li><a href="performance/measurements/neutron-stars.html#run-bns">A binary neutron-star merger</a>: <strong>about 7&nbsp;h&nbsp;06&nbsp;min</strong> on one RTX 4090 (own); 7 levels, finest 0.375 (554 m); 4.43 M points.</li>
 <li><a href="performance/measurements/cosmology.html#run-sigw">Gravitational waves from density waves (cosmology)</a>: <strong>1&nbsp;h&nbsp;50&nbsp;min&nbsp;28&nbsp;s</strong> on 4 &times; A100, 80 GB (rented); 512&sup3;, periodic.</li>
 </ul>
-<p>There is a page with <a href="performance/measurements.html">all 13 problems and their 163 runs</a>, with hardware, grid, wall time and cost.</p>
+<p>There is a page with <a href="performance/measurements.html">all 13 problems and their 171 runs</a>, with hardware, grid, wall time and cost.</p>
 <!-- /gen:measurements_overview_problems -->
 <ul>
 <li><strong>What a release gains:</strong> with 0.17 the black-hole binary of the release test took 24&nbsp;% less time than with 0.16.1. The page on all runs tells <a href="performance/measurements.html#faster">what became faster and smaller</a>.</li>
@@ -127,8 +127,6 @@
 <table class="data">
 <thead><tr><th style="width:190px">What</th><th>Result</th><th style="width:120px">State</th><th style="width:110px">Waits for</th></tr></thead>
 <tbody>
-<tr><td><strong>Less memory on the card for stars</strong></td><td>Runs of stars on refined grids take 28 to 29&nbsp;% less of an RTX 4090&rsquo;s memory. Our largest planned run of a star should need 12.4&nbsp;GB in place of 18.7 (calculated). With the change a step takes between 0.63 and 1.03 times as long as before; one of seven cases missed its limit narrowly, with 3.1&nbsp;% more time where 3&nbsp;% was allowed. No value changes.</td><td><span class="pill done">Measured</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
-<tr><td><strong>The price of the more accurate gravity inside stars</strong></td><td>With <code>coupling = "fourth_order"</code> a time step takes 1.38 times as long on an RTX 4090. We had allowed 1.25, so this criterion is missed, and the option is off unless a run asks for it.</td><td><span class="pill fail">Failed</span></td><td><a href="roadmap.html#v0.18">Release 0.18</a></td></tr>
 <tr><td><strong>One hole, two programs</strong></td><td>Roemer took 3&nbsp;hours 43&nbsp;minutes on one RTX 4090 for a fast-spinning black hole to t = 399M. The Einstein Toolkit has the same hole under way with the same spacing, on 12 cores of a Ryzen 9 7950X3D, and we expected about 43&nbsp;hours from its first part. It computes half of the grid, using the mirror symmetry, and Roemer all of it. <strong>This does not say which program is faster:</strong> the hardware, the equations and what is written to disk all differ. The time is given again when the run has ended.</td><td><span class="pill wip">In progress</span></td><td>The Toolkit&rsquo;s run, about 1 January</td></tr>
 </tbody>
 </table>

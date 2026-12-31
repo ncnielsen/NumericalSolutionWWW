@@ -1135,7 +1135,10 @@ CASE_RUNS = {"r1": ("R1 binary with two worldtubes, binary_r1_cce_long.toml (M/3
              "star": ("unstable star, collapse_vm001_h025_box12.toml", "97&sup3;, spacing 0.25", 80, "M&#8857;"),
              "headon": ("head-on, head_on_gpu.toml", "4 levels of 65&sup3;", 20, "M"),
              "sgb": ("scalar&ndash;Gauss&ndash;Bonnet hole, er2021_fig2_a0_h010.toml", "spacing 0.1M near the hole", 100, "M"),
-             "sigw": ("scalar-induced waves, sigw_n256_a1e-3_seed2.toml", "256&sup3;, periodic", 6.283185307179586, "")}
+             "sigw": ("scalar-induced waves, sigw_n256_a1e-3_seed2.toml", "256&sup3;, periodic", 6.283185307179586, ""),
+             "headon_ringing": ("head-on, the ringing afterwards, head_on_waves_far.toml", "6 levels of 73&sup3;, finest 0.0625M", 100, "M"),
+             "headon_12m": ("head-on from 12.74M apart, equal_coarse.toml", "8 levels of 109&sup3; and 45&sup3; points", 200, "M"),
+             "hole_shape": ("one hole at rest, trumpet_low.toml", "8 levels of 65&sup3;, finest M/21.3", 100, "M")}
 QUANTITIES = {
     "r1.chi": "Final black hole, dimensionless spin", "r1.M_H": "Final black hole, mass", "r1.J_akv": "Final black hole, angular momentum",
     "r1.psi4_22_peak_r40": "Time of the peak of &Psi;<sub>4</sub> (l = m = 2) at r = 40", "r1.E_rad": "Radiated energy",
@@ -1152,7 +1155,11 @@ QUANTITIES = {
     "sgb.phi_peak": "Largest scalar field on the horizon", "sgb.mass_t100": "Horizon&rsquo;s mass at t = 100", "sgb.run_ends_at": "Last horizon measurement at time",
     "sigw.peak_shell_vs_ning2026": "Where the spectrum peaks (k/k<sub>&#8902;</sub>), against the paper", "sigw.peak_vs_ning2026": "Peak of the spectrum, against the paper",
     "sigw.peak": "Peak of the spectrum, our recorded value", "sigw.omega_k10": "Spectrum at long waves (shell 10)", "sigw.omega_k40": "Spectrum at short waves (shell 40)",
-    "sigw.a_V_end": "Scale factor at the end"}
+    "sigw.a_V_end": "Scale factor at the end",
+    **{f"headon_ringing.{k}_r{r}_vs_leaver": f"{t} of the ringing at r = {r}, against theory" for r in (20, 25, 30) for k, t in (("frequency", "Frequency"), ("damping", "Damping"))},
+    "headon_12m.energy_vs_sperhake2011": "Radiated energy, against the paper", "headon_12m.final_mass_vs_sperhake2011": "Final black hole, mass, against the paper",
+    "hole_shape.throat_vs_hannam2008": "Radius of the throat, against the paper", "hole_shape.lapse_vs_hannam2008": "Lapse on the horizon, against the paper",
+    "hole_shape.curvature_vs_hannam2008": "Curvature K on the horizon, against the paper"}
 
 
 def released_versions():
