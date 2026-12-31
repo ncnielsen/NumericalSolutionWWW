@@ -258,7 +258,7 @@ def devices():
     cats = [("consumer", "Consumer cards"), ("workstation", "Workstation cards"), ("datacentre", "Data-centre cards"), ("unsupported", "Not supported")]
     current = [c for c in cards.values() if c["x"]["tested"].get("current")]
     survey = [c for c in cards.values() if c["x"]["tested"].get("survey")]
-    out = ['<div class="callout">\n<p><strong>What the labels mean.</strong> Every card listed as tested gave results computationally equivalent to the processor&rsquo;s in every test it ran. '
+    labels = ['<div class="callout" id="labels">\n<p><strong>What the labels mean.</strong> Every card listed as tested gave results computationally equivalent to the processor&rsquo;s in every test it ran. '
            'The note below the label says whether that was the full suite or the basic tests:</p>\n<ul>\n'
            + "".join(f'<li><strong>{c["devices"]}:</strong> the full suite of {c["x"]["tested"]["code"]}, {c["x"]["tested"]["tests"]} tests{f", and {c['x']['tested']['golden']} <a href=\"verification.html#regression\">regression tests</a>" if "golden" in c["x"]["tested"] else ""} ({c["x"]["tested"]["date"]}).'
                      + (' The only card that has run a current suite.' if len(current) == 1 else '') + '</li>\n' for c in current)
@@ -269,7 +269,7 @@ def devices():
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
            '<li><strong>Basic tests of an earlier version (AMD Instinct MI300X):</strong> last run on 12 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
            'so run the tests on your card first.</li>\n</ul>\n</div>']
-    body, jumps = "", []
+    out, body, jumps = [], "", []
     for key, title in cats:
         rs = sorted((d for d in rows if d.get("category") == key), key=lambda d: d.get("z4c_ns", 1e9))  # the tested ones first, fastest first
         if rs:
@@ -304,8 +304,11 @@ def devices():
                 else:
                     more.append(("Note", d["note"]))
             body += line(f'<strong>{d["vendor"]} {d["devices"]}</strong>', more, status, version, speed, memory)
+    # the cards first, what the labels mean after them (the Author, 31 December 2026)
+    out.append(f'<p>{len(cards)} card models are tested. Each gave results computationally equivalent to the processor&rsquo;s in every test it ran. <a href="#labels">What the labels mean</a> is explained below the table.</p>')
     out.append(f'<p class="jumps">{"".join(jumps)}</p>')
     out.append(lines_table(("Card", "Status", "Tested with", "Z4c, ns per point", "Memory"), body, "gpu-list"))
+    out += labels
     out.append(f'<p class="small">{len(cards)} models tested: {len(current)} with a full suite, {len(survey)} with the basic tests of release 0.17.1 and {len(cards) - len(current) - len(survey)} with those of December 2026; within each category the fastest first. A card&rsquo;s name opens its other numbers and their record. '
                '&ldquo;Z4c, ns per point&rdquo; is the Einstein right-hand side on a 149&sup3; grid (test GP4), in nanoseconds per grid point and right-hand side: lower is faster. The RTX 4090 and the cards labelled with 0.17.1 were measured on 29 December 2026 with that release, the others from 11 to 13 December with versions 0.2 to 0.6, so compare only cards measured with the same version. &ldquo;Before&rdquo; is the same card in the measurements of 11 to 13 December. '
                f'&ldquo;0.17&rdquo;, for the RX 9070 XT, is the same with the kernels of release 0.17, on 129&sup3; and 193&sup3; points, <a href="{GH}context_ai_assisted_development/08_documentation/rebuild_equations_card.md">measured on 27 December 2026</a>. '
