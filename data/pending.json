@@ -28,6 +28,12 @@
   },
   {
    "version": "0.18",
+   "what": "A star in equilibrium, with four options",
+   "result": "The central density of a star at rest now stays within the published limits: it changes by at most 1.5&nbsp;% in 4.9&nbsp;ms, where 3.0&nbsp;% is allowed, and by 0.59&nbsp;% on average late in the run, where 0.77&nbsp;% is. The options are the settings of another code, GR-Athena++. With the default settings <a href=\"verification/neutron-stars.html#star-at-rest-other-code\">the same check fails</a>.",
+   "state": "Passed"
+  },
+  {
+   "version": "0.18",
    "what": "A magnetised star at rest, with more accurate gravity in its gas",
    "result": "With the new option <code>coupling = \"fourth_order\"</code> the central density of a star falls by 0.62&nbsp;% in the time in which it falls by 5.4&nbsp;% without it, and the change of the magnetic energy is a quarter smaller. The option is off unless a run asks for it, because it has a price: gas close to the centre of a black hole is treated worse, and a step takes 1.38 times as long on an RTX 4090. The <a href=\"verification/neutron-stars.html#star-at-rest\">failed check of a star in equilibrium</a> has not been repeated with it.",
    "state": "Tested"
