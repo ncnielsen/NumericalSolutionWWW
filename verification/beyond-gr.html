@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/verification/beyond-gr.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -56,7 +56,8 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Beyond general relativity</h1>
-		<p class="lead" data-check="beyond-gr-2:pass beyond-gr-6:fail">Scalar&ndash;Gauss&ndash;Bonnet gravity, a theory in which a scalar field couples to the curvature, in the modified harmonic formulation. The comparison with a published run passes; a field that grows round a hole and settles fails on the coarser grid. <!-- gen:area_counts:beyond-gr -->Comparisons with papers: 1 passed, 0 failed; tests against exact solutions: 2 passed, 1 failed.<!-- /gen:area_counts:beyond-gr --></p>
+		<p class="lead" data-check="beyond-gr-2:pass">Scalar&ndash;Gauss&ndash;Bonnet gravity, a theory in which a scalar field couples to the curvature, in the modified harmonic formulation. The scalar field on a black hole&rsquo;s horizon agrees with a published run within 0.7&nbsp;%, with and without spin.</p>
+		<p class="limits" data-check="beyond-gr-6:fail"><strong>Not there yet:</strong> a field that grows round a hole and settles comes out right on the finer grid but too low on the coarser one, so that check fails. <!-- gen:area_counts:beyond-gr -->Comparisons with papers: 1 passed, 0 failed; tests against exact solutions: 2 passed, 1 failed.<!-- /gen:area_counts:beyond-gr --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -96,7 +97,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>Scalar&ndash;Gauss&ndash;Bonnet gravity:</strong> <span data-check="beyond-gr-2:pass beyond-gr-6:fail">Within 0.7&nbsp;% (2&nbsp;% allowed), but without an error bar. A field that grows round a hole ends up to 1.6&nbsp;% too low on the coarser grid and within 0.21&nbsp;% on the finer one: failed, 0.3&nbsp;% was asked of both.</span></p>
+<p><strong>Scalar&ndash;Gauss&ndash;Bonnet gravity:</strong> <span data-check="beyond-gr-2:pass">The scalar field on the horizon agrees with the published run within 0.7&nbsp;%, where 2&nbsp;% is allowed.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="beyond-gr-6:fail">The paper gives no error bar. A field that grows round a hole ends within 0.21&nbsp;% on the finer grid but up to 1.6&nbsp;% too low on the coarser one: failed, because 0.3&nbsp;% was asked of both.</span></p>
 <p id="comparisons">The name of each check leads to its own page, with the full account and, for a comparison with a paper, the commit that set its criteria.</p>
 <h3 id="beyond-gr-paper">Published results</h3>
 <div class="table-responsive">

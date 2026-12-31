@@ -229,10 +229,15 @@ def animations():
     return "\n".join(out)
 
 
+def limits(c):
+    """What an area cannot do yet: after what it can, in smaller print (decision D168)."""
+    return f'<p class="limits">{c["limits"]}</p>' if c.get("limits") else ""
+
+
 def capabilities():
     """From data/capabilities.json: what the software does, by area, since which version, and what is next."""
     caps = load("capabilities.json")
-    rows = "".join(f'<tr><td><strong>{c["area"]}</strong></td><td>{c["now"]}</td><td>{c["since"]}</td><td>{c["next"]}</td></tr>\n' for c in caps)
+    rows = "".join(f'<tr><td><strong>{c["area"]}</strong></td><td>{c["now"]}{limits(c)}</td><td>{c["since"]}</td><td>{c["next"]}</td></tr>\n' for c in caps)
     return ('<div class="table-responsive">\n<table class="data caps">\n<thead><tr><th style="width:120px">Area</th><th>What it does</th>'
             '<th style="width:110px">Since</th><th style="width:220px">Next (<a href="roadmap.html">roadmap</a>)</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table>\n</div>")
 
@@ -839,13 +844,20 @@ def kind_counts():
 
 
 def verification_tally():
-    """The counts, kept apart: Home and About; a kind without a judged or listed check yet is left out here."""
-    out = ""
+    """The counts, kept apart, on Home: what passed first, then in a note what did not (decision D168)."""
+    passed, rest = "", []
+    of = {"paper": "comparisons with papers", "exact": "checks against exact solutions", "code": "comparisons with other codes"}
     for k, n in kind_counts().items():
         if not n["rows"]:
             continue
-        out += f'<li><strong>{KIND[k]}:</strong> {n["rows"]} {"comparison" if k in ("paper", "code") else "check"}{"" if n["rows"] == 1 else "s"}: {count_words(n)}.</li>\n'
-    return (f'<ul class="tally">\n{out}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>. {NOT_COUNTED}</p>')
+        passed += f'<li><strong>{KIND[k]}:</strong> {n["pass"]} of {n["rows"]} passed.</li>\n'
+        left = [f'{n[x]} {word}' for x, word in (("fail", "failed"), ("progress", "in progress"), ("untested", "not tested")) if n[x]]
+        if left:
+            rest.append(f'of the {of[k]} {" and ".join([", ".join(left[:-1]), left[-1]] if len(left) > 1 else left)}')
+    note = ("; ".join(rest) + ".") if rest else ""
+    return (f'<ul class="tally">\n{passed}</ul>\n<p class="small"><a href="verification.html#how">How we verify</a>, and <a href="verification.html#verification">every check by area</a>.</p>\n'
+            f'<p class="limits"><strong>Not there yet:</strong> Roemer is in development, before version 1.0. {note[:1].upper() + note[1:]} A comparison counts as failed when it misses one criterion, even narrowly, and stays on the list until a new run passes. '
+            f'What fails, and what to look out for before you use a result, stands on <a href="verification/open-problems.html">Open problems</a>. {NOT_COUNTED}</p>')
 
 
 def verification_status(facts):
@@ -926,7 +938,8 @@ def area_matrix(rows_data, facts, total=False):
 def area_notes(rows_data):
     """What came out, in words, for the areas of one details page: the comment of each (data/verification.json "physics"). Plans for later versions stand on the roadmap only."""
     up = "../" * CURRENT["page"].count("/")
-    text = "".join(f'<p><strong>{r["piece"]}:</strong> {r["comment"]}</p>\n' for r in rows_data)
+    text = "".join(f'<p><strong>{r["piece"]}:</strong> {r["comment"]}</p>\n'
+                   + (f'<p class="limits"><strong>Not there yet:</strong> {r["limits"]}</p>\n' if r.get("limits") else "") for r in rows_data)
     return re.sub(r'href="(?!https?:|#|\.\./)', f'href="{up}', text)
 
 

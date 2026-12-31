@@ -10,7 +10,7 @@
 	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
 	<link rel="icon" type="image/png" sizes="32x32" href="../img/ns/ns-mark-32.png">
 	<link rel="apple-touch-icon" href="../img/ns/ns-mark-180.png">
-	<link rel="stylesheet" href="../assets/site.css?v=e72c88ad38">
+	<link rel="stylesheet" href="../assets/site.css?v=c41ccbdaa8">
 	<link rel="canonical" href="https://numericalsolution.com/verification/harmonic-excision.html">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Numerical Solution">
@@ -56,7 +56,8 @@
 	<div class="wrap">
 		<div class="kicker">Verification</div>
 		<h1>Generalized harmonic formulation and excision</h1>
-		<p class="lead" data-check="harmonic-3:pass harmonic-8:fail harmonic-4:fail">A second formulation of Einstein&rsquo;s equations, and black holes whose inside is cut out of the grid. Excision works for holes at rest over short times. Over 1000M a spinning hole at rest fails, because its constraint error keeps growing. For moving holes it fails too, and finding a way is an open research project. <!-- gen:area_counts:harmonic -->Comparisons with papers: 1 passed, 2 failed; tests against exact solutions: 2 passed, 1 failed.<!-- /gen:area_counts:harmonic --></p>
+		<p class="lead" data-check="harmonic-2:pass harmonic-3:pass">A second formulation of Einstein&rsquo;s equations, and black holes whose inside is cut out of the grid. A hole at rest keeps the mass of its horizon to 4&times;10<sup>&minus;5</sup> for 100M, and the constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup>.</p>
+		<p class="limits" data-check="harmonic-8:fail harmonic-4:fail"><strong>Not there yet:</strong> over 1000M a spinning hole at rest fails, because its constraint error keeps growing. Moving holes fail too, and finding a way is an <a href="../research/moving-excision/index.html">open research project</a>. <!-- gen:area_counts:harmonic -->Comparisons with papers: 1 passed, 2 failed; tests against exact solutions: 2 passed, 1 failed.<!-- /gen:area_counts:harmonic --></p>
 	</div>
 </section>
 <!-- gen:subnav:verification -->
@@ -101,8 +102,10 @@
 </tbody>
 </table>
 </div>
-<p><strong>Generalized harmonic formulation:</strong> <span data-check="harmonic-2:pass harmonic-7:fail harmonic/exact:pass">The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup> (1&nbsp;% allowed); the exact solutions pass. Over 1000 crossings a weak gauge wave passes and a strong one fails on coarse grids.</span></p>
-<p><strong>Excision (cutting black holes out of the grid):</strong> <span data-check="harmonic-3:pass harmonic-4:fail harmonic-8:fail">Holes at rest pass over short times. A spinning hole at rest over 1000M fails: its constraint error keeps growing. A moving hole fails too (an open research project).</span></p>
+<p><strong>Generalized harmonic formulation:</strong> <span data-check="harmonic-2:pass harmonic/exact:pass">The constraint-damping rates agree with the paper to 1.3&times;10<sup>&minus;4</sup>, where 1&nbsp;% is allowed. The exact solutions pass, and a weak gauge wave passes over 1000 crossings.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="harmonic-7:fail">A strong gauge wave over 1000 crossings fails on coarse grids.</span></p>
+<p><strong>Excision (cutting black holes out of the grid):</strong> <span data-check="harmonic-3:pass">A hole at rest keeps the mass of its horizon to 4&times;10<sup>&minus;5</sup> for 100M, with its inside cut out of the grid, and the error falls at orders 3.6 and 3.9.</span></p>
+<p class="limits"><strong>Not there yet:</strong> <span data-check="harmonic-4:fail harmonic-8:fail">A spinning hole at rest over 1000M fails, because its constraint error keeps growing. A moving hole fails too, and is an open research project.</span></p>
 <p id="comparisons">The name of each check leads to its own page, with the full account and, for a comparison with a paper, the commit that set its criteria.</p>
 <h3 id="harmonic-paper">Published results</h3>
 <div class="table-responsive">
