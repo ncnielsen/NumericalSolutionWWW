@@ -54,7 +54,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#plan">The plan</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#visualisation">Visualised</a></li><li><a href="#results">Compared</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#question">The question</a></li><li><a href="#binary">The binary</a></li><li><a href="#results">Compared</a></li><li><a href="#visualisation">Visualised</a></li><li><a href="#learned">What we learned, and how the software changed</a></li><li><a href="#reproduce">Reproducing it</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="question">The question</h2>
 <p>Two neutron stars of equal mass orbit each other about three times, merge, and form a hot, massive remnant that
@@ -72,53 +72,11 @@ remnant collapses at about 19&nbsp;ms. We compare with Cook et al. 2023 (GR-Athe
 Bernuzzi et al. 2014 (BAM, arXiv:1311.4443), Doulis et al. 2022 (BAM, arXiv:2202.08839) and the CoRe database
 entry BAM:0027.</p>
 
-<h2 id="plan">The plan</h2>
-<ol>
-<li><strong>Three resolutions</strong>, finest spacing 554, 369 and 277&nbsp;m, the same as Cook et al.&rsquo;s
-N&nbsp;=&nbsp;64, 96 and 128, evolved to t&nbsp;=&nbsp;5000 (24.6&nbsp;ms) through the collapse. The coarse run on the RTX 4090 at home, the medium run on a rented A100 and the fine run (about 55&nbsp;GB after the merger) on a rented H100;
-the software&rsquo;s results are computationally equivalent on either card (identical to the last bit). Since 16 December (decision D23) a release waits only for the coarse
-run. The checkpoints of the medium and fine runs can only be continued with a version up to 0.16; 0.17 does not read them.</li>
-<li><strong>Comparison</strong> with the published runs: the merger time, the gravitational-wave frequency at the
-merger, the collapse time, the black hole&rsquo;s mass, the conservation of rest mass, the binding energy against
-angular momentum; and the convergence across the three resolutions.</li>
-<li><strong>Visualisations</strong> of the merger in the orbital plane: the density and the lapse, from the inspiral to the
-black hole.</li>
-</ol>
-
-<h2 id="learned">What we learned, and how the software changed</h2>
-<p>The first coarse run (15 December) used Roemer&rsquo;s default strength of numerical dissipation, which damps
-noise at the scale of the grid. After the merger the lapse at the centre of the remnant began to jitter, and the
-jitter doubled about every 300 time units; at t&nbsp;=&nbsp;3540, before the remnant had collapsed, the run broke off.
-A rerun was computationally equivalent, so it was the method, not chance. The codes we compare with use a
-dissipation five times stronger (Cook et al. 2023, introduction to section 4; Daszuta et al. 2021), with the same definition as
-ours. To test that quickly Roemer gained a new ability (in 0.9): a run can now <strong>branch from a
-checkpoint</strong> with changed numerical settings. Branched from just after the merger with the published
-strength, the jitter stayed flat and the constraint violation ended at a fifth of the original&rsquo;s. The run files now
-set this strength, and every resolution is run from the start with it.</p>
-<p><strong>Where the runs stand (16 December).</strong> All three resolutions went through the inspiral, the merger and the
-post-merger phase. The remnant collapsed to a black hole in two of them: the horizon was found at t&nbsp;=&nbsp;4806 (coarse) and
-3424 (medium). The fine run was stopped at t&nbsp;=&nbsp;3534, before any collapse. These collapse times <strong>do not
-converge</strong> (the order is medium, fine, coarse; Cook et al. report about 3860 at the coarse resolution; ours lie
-6.8&nbsp;ms apart), so they do not yet give a collapse time.
-A few hundred time units after the black hole formed, the runs stopped next to it. The cause was found and fixed for 0.9:
-the young black hole drifts slowly, while the horizon search and the removal of matter inside it stayed at the centre of the
-grid; and three faults in the fluid next to the hole let non-finite values reach the spacetime. With the fix the coarse run
-reaches t&nbsp;=&nbsp;5000. But its horizon&rsquo;s mass rises from 2.17 to 2.50 and then falls to 2.05: a horizon cannot shrink,
-so this is numerical error, most likely because the hole is only 2&ndash;5 grid cells across at this resolution. No black-hole
-mass is quoted from it, nor from the other two runs, whose collapse times do not converge either. The rest mass lost by t&nbsp;&asymp;&nbsp;3400 does not shrink with
-resolution (1.0, 1.0 and 1.4&nbsp;&times;&nbsp;10<sup>&minus;3</sup>); it is removed by the fluid&rsquo;s resets at the stars&rsquo; surfaces (see below). The comparison with the published runs is <a href="#results">below</a>.</p>
-
-<h2 id="visualisation">The merger, visualised from the simulation</h2>
-<figure class="film" id="film-merger"><video controls autoplay muted loop playsinline preload="metadata" poster="img/merger_film_poster.webp" aria-label="Two neutron stars orbit, merge and collapse to a black hole"><source src="img/merger_film.mp4" type="video/mp4"><source src="img/merger_film.webm" type="video/webm"></video>
-<figcaption><strong>Two neutron stars merge and collapse to a black hole</strong> (t = 0&ndash;3960, or 0&ndash;19.5&nbsp;ms; the orbital plane, 52 units or about 77&nbsp;km across; one unit of time is about 5 microseconds). The LORENE binary G2_I14vs14_D4R33_45km: two stars of 1.5 solar masses each, 45&nbsp;km apart. Roemer evolves the fluid together with Einstein&rsquo;s equations, at the medium resolution of the benchmark: finest spacing 0.25, about 370&nbsp;m. A frame is shown every 24 units (0.12&nbsp;ms), so the motion jumps a little near the merger.
-<em>Left:</em> the density of the stars&rsquo; matter, on a logarithmic scale; black is the near-vacuum around them. <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all).
-The stars orbit about three times, stretch towards each other, and touch at about 8&nbsp;ms. They merge into a single remnant that spins and throws out spiral arms of thinner matter. Its centre grows denser and its lapse falls as it slowly contracts.
-At t = 3424 (16.9&nbsp;ms) the software finds an apparent horizon, drawn as a white circle: the remnant has collapsed to a black hole. Inside it the software no longer evolves the matter (it cannot influence the outside), so the centre turns black on the left. Outside, a thin disc of matter remains: 0.055 of the rest mass by the end, against 3.25 at the start.
-This is one resolution only. The collapse time does not yet converge: 16.9&nbsp;ms here, 23.7&nbsp;ms in the coarse run, no collapse by 17.4&nbsp;ms in the fine run, and about 19&nbsp;ms in the published runs (Cook et al. 2023). The visualisation ends at t = 3960 (19.5&nbsp;ms), where this run stopped because the fluid solver failed next to the horizon, a fault found and fixed for release 0.9 (see above). Rendered with <code>tools/render_merger_film.py</code> from <code>runs/bns_g2_45km_n96.toml</code>.</figcaption></figure>
+<p id="plan">It is run at three resolutions, finest spacing 554, 369 and 277&nbsp;m, the same as Cook et al.&rsquo;s N&nbsp;=&nbsp;64, 96 and 128, and evolved to t&nbsp;=&nbsp;5000 (24.6&nbsp;ms) if it lasts that long. The coarse run was made on an RTX 4090 at home, the medium run on a rented A100 and the fine run (about 55&nbsp;GB after the merger) on a rented H100; the software&rsquo;s results are computationally equivalent on either card (identical to the last bit).</p>
 
 <h2 id="results">The inspiral and the merger, compared</h2>
 <div class="callout" id="judgement" data-check="stars-7:fail"><strong>Judged on 23 December 2026, with criteria fixed first (<a href="https://github.com/ncnielsen/roemer/commit/5449c4de"><code>5449c4de</code></a>) and the results known: failed.</strong> Three of four criteria from Cook et al. 2023 are missed: the merger time at N = 128 (7.92&nbsp;ms, 7.80 &plusmn; 0.09 allowed), the frequency at N = 64 (1309&nbsp;Hz, 1340 &plusmn; 20 allowed), and the convergence of the times. The amplitude is inside. The cause is not known. How the time is measured moves it by 0.03&nbsp;ms only, and neither the dissipation, nor the moment the boxes merge, nor the lost mass explains it; the spacing of the outer levels is a likely cause. <a href="https://github.com/ncnielsen/roemer/blob/main/verification/neutron-star-merger/plan_series.md">A consistent series of three runs</a> is planned; we expect it to miss the frequency at N = 64 again. The repository has <a href="https://github.com/ncnielsen/roemer/blob/main/verification/soft-checks/README.md">all criteria and numbers</a>.</div>
-<p>From the three runs&rsquo; gravitational waves, extracted at r&nbsp;=&nbsp;400 (16 December 2026). At that radius the versions before 0.15 make the amplitude <a href="../waves.html#finite-radius">about 1.5&nbsp;% too large</a>; corrected it stays inside its range:</p>
+<p>From the three runs&rsquo; gravitational waves, extracted at r&nbsp;=&nbsp;400 (16 December 2026). At that radius the versions before 0.15 make the amplitude <a href="../open-problems.html#finite-radius">about 1.5&nbsp;% too large</a>; corrected it stays inside its range:</p>
 <div class="table-responsive"><table class="data">
 <thead><tr><th></th><th>N&nbsp;=&nbsp;64</th><th>N&nbsp;=&nbsp;96</th><th>N&nbsp;=&nbsp;128</th><th>Published</th></tr></thead>
 <tbody>
@@ -131,7 +89,41 @@ This is one resolution only. The collapse time does not yet converge: 16.9&nbsp;
 <p>Published values from Cook et al. 2023 (section 6.1, Figs. 17 and 19) and Bernuzzi et al. 2014 (appendix C).</p>
 <figure><img src="img/strain_comparison.webp" alt="The gravitational-wave strain of the three runs near the merger, with the published amplitudes and merger times" width="1200" height="840" loading="lazy" style="width:100%;height:auto">
 <figcaption>The strain of the (2,2) mode near the merger at three resolutions (coloured), with the published amplitudes and merger times (grey and black, read from Cook et al. 2023, Fig. 19). Vertical lines: the merger, the peak of the amplitude.</figcaption></figure>
-<p><strong>What it shows.</strong> The inspiral and the merger lie within a few per cent of the published runs, outside the criteria fixed later: the merger time within 0.1&ndash;0.2&nbsp;ms, the frequency within 0.1&ndash;2&nbsp;%, the amplitude inside the published range. But the three resolutions <strong>do not converge</strong>: the medium run is the outlier in the merger time and the phase. A likely reason is our own set-up: the three run files differ in more than the finest spacing, and they were run by different builds. A consistent series is planned. About 10<sup>&minus;3</sup> of the stars&rsquo; matter is lost by the merger: about 10<sup>4</sup> times more than in GR-Athena++, whose mesh refinement conserves mass exactly, and of the order of BAM&rsquo;s. Since release 0.9.2 every intervention of the fluid is counted, and the budget closes: 99&nbsp;% of the loss by the merger is cells at the stars&rsquo; surfaces whose conversion fails and which are reset to near-vacuum; the mesh refinement and the moving boxes lose nothing. Release 0.9.3 keeps the matter of such cells instead (<code>keep_density</code>), and the coarse run with it loses 2.9&middot;10<sup>&minus;6</sup> of the matter by the merger instead of 7.9&middot;10<sup>&minus;4</sup>: <strong>275 times less</strong>. The black hole forms at the same time. What remains is the atmosphere floor; <code>keep_density</code> is the default since 0.10 (for fluids without magnetic fields). The full comparison, its method and its caveats are in the reproduction&rsquo;s <code>results/</code> in the repository.</p>
+<p><strong>What it shows.</strong> The inspiral and the merger lie within a few per cent of the published runs, outside the criteria fixed later: the merger time within 0.1&ndash;0.2&nbsp;ms, the frequency within 0.1&ndash;2&nbsp;%, the amplitude inside the published range. But the three resolutions <strong>do not converge</strong>: the medium run is the outlier in the merger time and the phase. A likely reason is our own set-up: the three run files differ in more than the finest spacing (levels, coarsest spacing, boundary), and they were run by different builds. A consistent series is planned. About 10<sup>&minus;3</sup> of the stars&rsquo; matter is lost by the merger: about 10<sup>4</sup> times more than in GR-Athena++, whose mesh refinement conserves mass exactly, and of the order of BAM&rsquo;s. Since release 0.9.2 every intervention of the fluid is counted, and the budget closes: 99&nbsp;% of the loss by the merger is cells at the stars&rsquo; surfaces whose conversion fails and which are reset to near-vacuum; the mesh refinement and the moving boxes lose nothing. Release 0.9.3 keeps the matter of such cells instead (<code>keep_density</code>), and the coarse run with it loses 2.9&middot;10<sup>&minus;6</sup> of the matter by the merger instead of 7.9&middot;10<sup>&minus;4</sup>: <strong>275 times less</strong>. The black hole forms at the same time. What remains is the atmosphere floor; <code>keep_density</code> is the default since 0.10 (for fluids without magnetic fields). The full comparison, its method and its caveats are in the reproduction&rsquo;s <code>results/</code> in the repository.</p>
+
+<h2 id="visualisation">The merger, visualised from the simulation</h2>
+<figure class="film" id="film-merger"><video controls autoplay muted loop playsinline preload="metadata" poster="img/merger_film_poster.webp" aria-label="Two neutron stars orbit, merge and collapse to a black hole"><source src="img/merger_film.mp4" type="video/mp4"><source src="img/merger_film.webm" type="video/webm"></video>
+<figcaption><strong>Two neutron stars merge and collapse to a black hole</strong> (t = 0&ndash;3960, or 0&ndash;19.5&nbsp;ms; the orbital plane, 52 units or about 77&nbsp;km across; one unit of time is about 5 microseconds). The LORENE binary G2_I14vs14_D4R33_45km: two stars of 1.5 solar masses each, 45&nbsp;km apart. Roemer evolves the fluid together with Einstein&rsquo;s equations, at the medium resolution of the benchmark: finest spacing 0.25, about 370&nbsp;m. A frame is shown every 24 units (0.12&nbsp;ms), so the motion jumps a little near the merger.
+<em>Left:</em> the density of the stars&rsquo; matter, on a logarithmic scale; black is the near-vacuum around them. <em>Right:</em> the lapse, how fast time runs at each point compared with far away (1: at the same rate; 0: not at all).
+The stars orbit about three times, stretch towards each other, and touch at about 8&nbsp;ms. They merge into a single remnant that spins and throws out spiral arms of thinner matter. Its centre grows denser and its lapse falls as it slowly contracts.
+At t = 3424 (16.9&nbsp;ms) the software finds an apparent horizon, drawn as a white circle: the remnant has collapsed to a black hole. Inside it the software no longer evolves the matter (it cannot influence the outside), so the centre turns black on the left. Outside, a thin disc of matter remains: 0.055 of the rest mass by the end, against 3.25 at the start.
+This is one resolution only. The collapse time does not yet converge: 16.9&nbsp;ms here, 23.7&nbsp;ms in the coarse run, no collapse by 17.4&nbsp;ms in the fine run, and about 19&nbsp;ms in the published runs (Cook et al. 2023). The visualisation ends at t = 3960 (19.5&nbsp;ms), where this run stopped because the fluid solver failed next to the horizon, <a href="#learned">a fault found and fixed</a> for release 0.9. Rendered with <code>tools/render_merger_film.py</code> from <code>runs/bns_g2_45km_n96.toml</code>.</figcaption></figure>
+
+<h2 id="learned">What we learned, and how the software changed</h2>
+<p>The first coarse run (15 December) used Roemer&rsquo;s default strength of numerical dissipation, which damps
+noise at the scale of the grid. After the merger the lapse at the centre of the remnant began to jitter, and the
+jitter doubled about every 300 time units; at t&nbsp;=&nbsp;3540, before the remnant had collapsed, the run broke off.
+A rerun was computationally equivalent, so it was the method, not chance. The codes we compare with use a
+dissipation five times stronger (Cook et al. 2023, introduction to section 4; Daszuta et al. 2021), with the same definition as
+ours. To test that quickly Roemer gained a new ability (in 0.9): a run can now <strong>branch from a
+checkpoint</strong> with changed numerical settings. Branched from just after the merger with the published
+strength, the jitter stayed flat and the constraint violation ended at a fifth of the original&rsquo;s. The run files now
+set this strength, and every resolution is run from the start with it.</p>
+<details class="fold">
+<summary>How the three runs ended, as of 16 December 2026</summary>
+<p>All three resolutions went through the inspiral, the merger and the
+post-merger phase. The remnant collapsed to a black hole in two of them: the horizon was found at t&nbsp;=&nbsp;4806 (coarse) and
+3424 (medium). The fine run was stopped at t&nbsp;=&nbsp;3534, before any collapse. These collapse times <strong>do not
+converge</strong> (the order is medium, fine, coarse; Cook et al. report about 3860 at the coarse resolution; ours lie
+6.8&nbsp;ms apart), so they do not yet give a collapse time.
+A few hundred time units after the black hole formed, the runs stopped next to it. The cause was found and fixed for 0.9:
+the young black hole drifts slowly, while the horizon search and the removal of matter inside it stayed at the centre of the
+grid; and three faults in the fluid next to the hole let non-finite values reach the spacetime. With the fix the coarse run
+reaches t&nbsp;=&nbsp;5000. But its horizon&rsquo;s mass rises from 2.17 to 2.50 and then falls to 2.05: a horizon cannot shrink,
+so this is numerical error, most likely because the hole is only 2&ndash;5 grid cells across at this resolution. No black-hole
+mass is quoted from it, nor from the other two runs, whose collapse times do not converge either. The rest mass lost by t&nbsp;&asymp;&nbsp;3400 does not shrink with
+resolution (1.0, 1.0 and 1.4&nbsp;&times;&nbsp;10<sup>&minus;3</sup>); it is removed by the fluid&rsquo;s resets at the stars&rsquo; surfaces.</p>
+</details>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p><a href="https://github.com/ncnielsen/roemer/tree/main/verification/neutron-star-merger/runs">The run files</a> are in the repository, for version 0.17 or later; the first line of each names the commit that holds it as older versions read it. The reproduction&rsquo;s
@@ -140,7 +132,7 @@ LORENE through Roemer&rsquo;s exporter, <code>lorene-export</code> (guide, &ldqu
 <pre><code>roemer lorene-points verification/neutron-star-merger/runs/bns_g2_45km_n64.toml
 lorene-export -j 6 resu.d verification/neutron-star-merger/data/bns_g2_45km_n64.points verification/neutron-star-merger/data/bns_g2_45km_n64.values
 roemer run verification/neutron-star-merger/runs/bns_g2_45km_n64.toml</code></pre>
-<p>The coarse run takes about 8 hours on one RTX 4090.</p>
+<p>The coarse run takes about 8 hours on one RTX 4090. The checkpoints of the medium and fine runs can only be continued with a version up to 0.16; 0.17 does not read them.</p>
 
 		</div>
 	</div>

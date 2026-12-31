@@ -1,5 +1,5 @@
 {
- "_about": "More about the comparisons with papers, by the checks' ids: 'equations' (formula, meaning), 'setup' (parameter, value, meaning), 'how' (how the numbers are made), 'story' (paragraphs), 'limits' (what it does not show), 'sources' (title, path in the Roemer repository). Plain text; x^(y) raises, ω_I lowers.",
+ "_about": "More about the comparisons with papers, by the checks' ids: 'equations' (formula, meaning), 'setup' (parameter, value, meaning), 'how' (how the numbers are made), 'story' (paragraphs), 'more' (paragraphs of HTML after the story, for links; addresses as seen from verification/), 'limits' (what it does not show), 'sources' (title, path in the Roemer repository). All but 'more' is plain text; x^(y) raises, ω_I lowers.",
  "benchmarks-15": {
   "equations": [
    [
@@ -45,6 +45,9 @@
    "On coarser grids they differ more: by 15 % for the strong wave at t = 60 on 50 points, by 1.9 % on 100. The difference shrinks at about the fourth order, as it should when both solve the same problem. That was not a criterion.",
    "So two codes, and our separate program for the lapse alone, agree that the lapse’s wave does not fade in this gauge. The paper shows the metric in its figure and says of the lapse, in words, that it is pushed to a constant. Why its figure looks as it does we do not know. The failed check of the weak gauge wave stays failed.",
    "Later both codes followed the strong wave to t = 200, with a criterion of its own set first: the moment when the lapse is below 0.5 everywhere may differ by 1.75. On 200 points it comes at t = 141.00 there and at 142.50 in Roemer, both with BSSN. So the collapse is not a fault of our program alone. It does not show that the exact wave collapses, or that either code is right. Both use differences of fourth order. And in the toolkit the constraints are violated more on the finer grid than on the coarser one from t = 100 on, 0.18 against 0.11, so by then neither grid follows the exact wave. That was seen, not judged. It is the same problem, so it is not counted as another check."
+  ],
+  "more": [
+   "The criterion for the collapse was <a href=\"https://github.com/ncnielsen/roemer/commit/ced926c2\">committed before its runs</a>. The comparison was not a blind test."
   ],
   "limits": "Only the lapse is compared, not the metric, the shift or the constraints. The judged runs of the strong wave end at t = 60; its later collapse was compared apart. Both codes use centred differences of fourth order and the same dissipation: part of their error is shared, and they can agree better with each other than with the exact answer.",
   "sources": [
@@ -111,6 +114,9 @@
    "The new runs were made with the code of 0.15, by the old criteria. From T = 1 to 10, on the coarsest grid, the three samples grow 1.33, 1.20 and 1.41 times. Late in the run theory allows a doubling; the runs give 0.77 to 2.39 times.",
    "The option does not help the other checks that failed: the gauge waves in the puncture gauge and the Gowdy universes fail with it as they do without it."
   ],
+  "more": [
+   "With CCZ4 the noise at T = 10 is at most 11.7, 3.2 and 0.80×10<sup>−10</sup> on the three grids. With the puncture gauge (Z4c) the constraint falls to 0.7 % of its value or less. Two of the three samples of the noise were new; the results of the first were known before. Without the option <a href=\"check-benchmarks-1.html\">the same check fails</a>."
+  ],
   "limits": "Tiny noise on flat space, on the processor. The check does not show that the option helps, or is harmless, in a run with black holes.",
   "sources": [
    [
@@ -155,7 +161,10 @@
    "At the first attempt, with 0.15, the paper’s numbers were met. What was missed was our own demand that the result must not depend on the solver’s step.",
    "The radius here is the one that holds 99 % of the mass. With half the step it moved by about 4 and 6×10⁻⁵, as much as the paper’s last digit. With the repaired solver of 0.17 it moves by less than 10⁻⁷. Those runs were judged by the same criteria: passed.",
    "After the solver was repaired, six more stars from two papers were compared for the first time, with criteria set before the runs: failed. In arXiv:2506.06442 none of three stars agrees; a radius is 0.3 to 2.1 % off, one mass 20 %, and that star’s printed row contradicts itself. arXiv:2303.17296 prints two sets of equations that differ by a factor of 2, and with neither do we get its table, so it says nothing about our solver.",
-   "The three stars of arXiv:2506.06442 were then computed with another author’s public code, on two resolutions. It agrees with us, not with the paper: at the same frequency mass, charge and radii are ours to 10⁻⁷. Why the paper differs is not known. The check stays failed."
+   "The three stars of arXiv:2506.06442 were then computed with another author’s public code, on two resolutions. It agrees with us, not with the paper: at the same frequency mass, charge and radii are ours to 10⁻⁷. Why the paper differs is not known. That comparison stays failed."
+  ],
+  "more": [
+   "The solver was repaired in 0.16 and 0.17. The new runs of 29 December 2026 were judged by the same criteria, with the published numbers and our first result known. One radius in the table was left out beforehand, because the paper contradicts itself there."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -203,6 +212,9 @@
    "The solver has been repaired since and no longer returns stars that are no solutions: none of 17,272 stars in the new comparisons was one. Those comparisons, with three papers and criteria set before the runs, still failed. In arXiv:2602.16916 none of 16 stars agrees; the frequency is 0.4 to 2.5 % off. In arXiv:2201.06113 two of five agree.",
    "The stars were then computed with another author’s public code, on two resolutions. For all 16 stars of arXiv:2602.16916 it agrees with us, not with the paper: at the same frequency every other number is ours within half a unit of the last printed digit. For arXiv:2201.06113 it agrees with us on one star. On another it agrees with the paper: there our solver had returned a different star. On the third it does not agree with the paper, and our solver had again returned a different star. Why the papers differ is not known. The check stays failed.",
    "They also showed a new fault: near the smallest or largest central height that a family of stars can have, the solver could leave out a star without saying so. That was repaired in 0.17."
+  ],
+  "more": [
+   "At the first attempt, on 24 December 2026, seven of eight numbers were missed. The new runs, with the solver of 0.17, were made on 29 December and judged by the same criteria, with the published numbers known."
   ],
   "limits": "Solitonic stars with a thicker wall are found; one is compared in another check. Check your own star by halving the step.",
   "sources": [
@@ -270,10 +282,10 @@
   ],
   "how": "These stars form families: each central height of the field gives one star. A paper prints rounded numbers. So of each family the star is taken whose largest difference from the printed numbers is smallest.",
   "story": [
-   "PS1 agrees in all three numbers. For PS2 and PS3 the search returned the same star, at the upper end of the range for the central height that the plan allowed. Its frequency is 0.8896, where 0.8911 and 0.8914 are printed.",
-   "A wider search would be a new check, made with these numbers known, and would have to say so.",
+   "At the first attempt, on 24 December 2026, PS1 agreed in all three numbers. For PS2 and PS3 the search returned the same star, at the upper end of the range for the central height that the plan allowed. Its frequency is 0.8896, where 0.8911 and 0.8914 are printed.",
+   "On 30 December the search went on to stars with a much stronger field at the centre and found both. The new runs were judged by the same criteria, with the published numbers known. A second solver, written from papers alone, finds the same three stars.",
    "After the repair, two more papers were compared, with criteria set before the runs: failed. Of 28 stars in arXiv:2006.11083, 25 agree to the fifth decimal in frequency, mass and radius; one is 4.6 units off, and two lay outside the range that the plan searched. The one star in arXiv:2109.12345, compact enough for light to circle it, is not met: frequency 0.900 where 0.890 is printed.",
-   "Another author’s public code gives our numbers for the star of arXiv:2109.12345, not the printed ones. Why the paper differs is not known. The check stays failed."
+   "Another author’s public code gives our numbers for the star of arXiv:2109.12345, not the printed ones. Why the paper differs is not known. That comparison stays failed."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -313,6 +325,9 @@
   "story": [
    "PS00: mass 0.5798 (printed 0.580), charge 0.5836 (0.584), central potential 0.00480 (0.0046). PS0: mass 0.6928 (0.693), charge 0.6994 (0.702), central potential 0.00916 (0.0087).",
    "The same table repeats a star of the first check of these stars, PS1, whose charge differs there too."
+  ],
+  "more": [
+   "<a href=\"https://github.com/ncnielsen/roemer/blob/da5f5482/verification/star-numbers-0.19/README.md\">A second solver</a>, written from papers alone, gives the same numbers as Roemer. The printed central potentials fit if they are read without a division by the lapse, but the other stars of the same table fit only with it. For the charge that differs we have no explanation."
   ],
   "limits": "The check does not show which side is off. Stars at rest only. How they behave when they move or collide is another matter.",
   "sources": [
@@ -365,6 +380,9 @@
    "Without damping, theory allows a slow growth in step with time: twice the time, twice the error. A limit of 3 leaves room for that but not for exponential growth. We found 10.6 to 11.9.",
    "The cause: Z4c and CCZ4 split the metric into a volume and a shape. The shape must keep the determinant 1, and another quantity must keep the trace 0. On paper this holds by itself; on a computer the noise breaks it, and nothing pulled it back. The equations are then only weakly well-behaved, and on the coarsest grid the error grew roughly like the fourth power of time.",
    "The remedy is an option, impose_algebraic_constraints, that restores both conditions after every step. With it everything was run and judged once more by the unchanged criteria. From T = 500 to 1000 the noise then grows 2.0, 1.95 and 0.78 times with Z4c, and the check passes. The option is off by default, so for the program as it comes the check stays failed."
+  ],
+  "more": [
+   "In numbers: the noise of CCZ4 at T = 10 is 13.6, 3.7 and 0.85×10<sup>−10</sup> on the three grids, within twice the paper’s, and it grows alike on every grid. From T = 500 to 1000 it grows 10.7, 11.5 and 10.6 times with Z4c, and 10.9, 11.9 and 10.8 times with CCZ4. With the puncture gauge (Z4c) the constraint falls to 0.3 % of its value or less: that part passes. Without the option the code of 0.15 misses the same criteria; <a href=\"check-benchmarks-14.html\">with the option the check passes</a>."
   ],
   "limits": "The growth is the same on all three grids, so it is not an instability that gets worse with resolution; the oldest rule for this test, which asks only for that, is met. Real simulations have damping and dissipation switched on.",
   "sources": [
@@ -429,6 +447,10 @@
    "For so weak a wave the error of the method can be worked out on paper. The slip comes from the way derivatives are formed, the loss of height from the dissipation. Theory gives 87.6, 5.47 and 0.34×10⁻⁴ rad on the three grids: 16 times less with each refinement, which is order 4.",
    "Ours is 87.4, 5.41 and 0.58×10⁻⁴ rad. On the finest grid the error of the method is so small that rounding errors, added up over 800,000 steps, are larger. The allowance of 5×10⁻⁵ is an estimate of just that."
   ],
+  "more": [
+   "In numbers, on the three grids: the phase error at T = 1000 is −87.42, −5.41 and −0.58×10<sup>−4</sup> rad with Z4c, and −87.42, −5.42 and −0.62×10<sup>−4</sup> rad with CCZ4. The loss of height is 244.9, 8.1 and 2.9×10<sup>−5</sup> with Z4c, and 245.0, 8.2 and 2.8×10<sup>−5</sup> with CCZ4.",
+   "<a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, with half the artificial smoothing, a shorter time step and a grid of ρ = 3, met the same limits: the phase error is −87.14 and −1.01×10<sup>−4</sup> rad at ρ = 1 and 3, where theory gives −87.26 and −1.08×10<sup>−4</sup>."
+  ],
   "limits": "This tests the linear part of the equations only. Strong fields are the matter of the other waves.",
   "sources": [
    [
@@ -485,6 +507,10 @@
    "In the puncture gauge the criterion turned out to be wrong for these equations. The cause was looked for afterwards, with a separate program of a few lines that solves only the equations of the lapse in flat space. It shows that the lapse wave cannot fade in this gauge: it keeps running, and a strong one steepens like a wave on a beach. A wave of height 0.1 most likely becomes infinitely steep at T ≈ 105 to 110. Our solver follows the separate program, the longer the finer the grid: to T ≈ 60, 80 and 100 on 100, 200 and 400 points. Then no grid can follow, errors grow, and the lapse collapses. That the steep wave causes the collapse is likely, not proven.",
    "For this weak wave the separate program gives a lapse wave of 1.39 times its first size at T = 1000, and our solver 1.37 on the finest grid. So our run is right, and the criterion asked for something the equations do not do. In the published run the wave of the metric does die out. Even with that paper’s settings copied we do not get its curve, and we do not know why. The Einstein Toolkit, a code of another group, keeps the lapse’s wave as Roemer does; that is a check of its own. In it, too, the lapse of a strong wave, of height 0.1, collapses in the end.",
    "A new check compares a wave of height 0.02 with the separate program, its criteria fixed first. At T = 1000 the difference at ρ = 4 was 33 % of the wave where 5 % was allowed: failed as well. On a grid twice as fine it is 2.1 %, so that failure is one of resolution."
+  ],
+  "more": [
+   "In the puncture gauge the wave of the lapse is 1.34, 1.17 and 1.37 times its first size at T = 1000 on the three grids. The paper’s figure (Fig. 8) shows the metric, whose wave is flat by t = 14, not the lapse. Of the lapse its conclusions say, in words only, that this gauge “rapidly pushes the lapse to a constant”. Our metric differs too: with A = 0.1 its wave still reaches 0.056 at t = 14. In these equations it cannot become flat while the wave in the lapse lives.",
+   "New checks against the separate program, for <a href=\"check-benchmarks-4.html\">stronger waves</a>, failed as well, and on a finer grid at one of two waves. The comparison with <a href=\"check-benchmarks-15.html\">the Einstein Toolkit</a> says nothing about the collapse of this weak wave, whose row stays failed."
   ],
   "limits": "The criterion for the puncture gauge was at fault, not the run. That does not turn the failed check into a passed one.",
   "sources": [
@@ -548,6 +574,11 @@
    "The same wave was then given to the Einstein Toolkit, with the criterion set first: the moment when the lapse is below 0.5 everywhere may differ by 1.75. On 200 points it comes at t = 141.00 there and at 142.50 in Roemer, both with BSSN. So the collapse is not a fault of our program alone. It does not show that the exact wave collapses, or that either code is right. Both use differences of fourth order. And in the toolkit the constraints are violated more on the finer grid than on the coarser one from t = 100 on, 0.18 against 0.11, so by then neither grid follows the exact wave. That was seen, not judged.",
    "New checks compare weaker waves with the separate program, before they become too steep, with 2 % of the wave allowed. For heights of 0.08 and 0.07 the difference is 1.2 and 1.6 %. For 0.06, followed longer, to T = 166, it is 3.2 %. So the new check as a whole failed too. On a grid of 400 points, again with the criteria fixed first, waves of 0.03 and 0.04 were 3.4 and 1.1 % away: the first misses, so this check failed as well."
   ],
+  "more": [
+   "In numbers, for harmonic slicing: CCZ4 is within 5 % of the paper at ρ = 2 and 4, and its order is 4.00. Until 26 December 2026 this site said that CCZ4 passes; that left out the coarsest grid. The error of Z4c at T = 50 is 1.14×10<sup>−5</sup> at ρ = 4. Z4c also lasts longer: at ρ = 1 its error passes 1 at T = 947, at ρ = 2 and 4 it never does. No published result confirms that.",
+   "In the puncture gauge the lapse falls to zero everywhere at T ≈ 157, 140 and 138 on the three grids. The metric differs from the paper’s figure as well: its wave still reaches 0.056 at t = 14. Our criterion for the lapse has no published number behind it. That the lapse collapses in the Einstein Toolkit as well is told in <a href=\"check-benchmarks-15.html\">the comparison with that code</a>.",
+   "In <a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/new-checks-0.15/README.md\">the new check with three waves</a>, for A = 0.06, 0.07 and 0.08, the order is 3.47, 3.75 and 3.71, where 3.5 to 4.5 is asked; the limit of 2 % is our own number. <a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/blind-checks-0.15/results/README.md\">On the finer grid</a> (ρ = 8) the wave comes close to the separate program’s solution, at orders 3.6 and 4.0."
+  ],
   "limits": "A run that lasts is not a run that is right: at ρ = 1 the error at T = 1000 is many times the wave itself.",
   "sources": [
    [
@@ -601,6 +632,10 @@
   "story": [
    "Nobody has published this weak wave, so the limits were scaled from the strong one, as for the gauge wave without a shift. Prediction: 0.062 rad at ρ = 2 and 0.0039 at ρ = 4. Found: 0.0784 and 0.0049, a ratio of 16 between the grids, exactly order 4."
   ],
+  "more": [
+   "With the puncture gauge the wave of the lapse is 1.3, 1.2 and 1.4 times its first size at T = 1000. In <a href=\"check-benchmarks-3.html\">the check of the wave without a shift</a> that counts as failed; here only a run without a crash was asked.",
+   "<a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, CCZ4 on grids of ρ = 3 and 5, met limits scaled from the paper in the same way: 0.0155 and 0.0020 rad, where 0.0247 and 0.0032 are allowed."
+  ],
   "limits": "The scaled numbers are our own estimate, not the paper’s. For Z4c’s 1000 crossing times there is nothing published to compare with.",
   "sources": [
    [
@@ -647,6 +682,10 @@
    "In harmonic slicing CCZ4 lasts and converges at order 4.01. On the finer grid the slip is 0.512 rad against the paper’s 0.134. In the paper two errors of opposite sign nearly cancel there, so the limit was taken from the coarser grid, 0.77 rad.",
    "The cause was looked for afterwards, with a separate program of a few lines that solves only the equations of the lapse in flat space. It shows that the lapse wave cannot fade in this gauge: it keeps running, and a strong one steepens like a wave on a beach. Without a shift, a wave of A = 0.1 most likely becomes infinitely steep at T ≈ 105 to 110. After that no grid can follow, errors grow, and the lapse collapses. For the shifted wave of this height the separate program has not been run, but its lapse obeys the same equations. In the Einstein Toolkit the wave without a shift collapses as well, at t = 141.00 against 142.50 in Roemer; the shifted one has not been run there. That the steep wave causes the collapse is likely, not proven.",
    "New checks compare weaker shifted waves with the separate program, with 2 % of the wave allowed. For heights of 0.08, 0.07 and 0.06 the difference is 1.8, 2.4 and 4.3 %: failed. A wave of 0.02 followed to T = 1000, with 5 % allowed, failed at ρ = 4 with 33 % and passed on a grid twice as fine with 2.2 %, at order 3.9. So the solver goes to the right answer, but a long run needs a fine grid. On the finer grid of 400 points, again with the criteria fixed first, waves of 0.03 and 0.04 were 3.7 and 1.2 % away: the first misses, so this check failed as well."
+  ],
+  "more": [
+   "In harmonic slicing Z4c converges at order 3.99; no published value exists to judge how long it lasts. Until 26 December 2026 this site did not count the coarsest run of CCZ4 as a crash. In the puncture gauge the lapse falls to zero everywhere at T = 126, 131 and 135 on the three grids. As for <a href=\"check-benchmarks-3.html\">the first gauge wave</a>, our criterion for the lapse has no published number behind it.",
+   "In <a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/new-checks-0.15/README.md\">the new check with three waves</a>, for A = 0.06, 0.07 and 0.08, the order is 3.57, 3.84 and 3.83, where 3.5 to 4.5 is asked; the limit of 2 % is our own number. <a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/blind-checks-0.15/results/README.md\">On the finer grid</a> (ρ = 8) the orders are 3.6 and 4.0. At ρ = 1 the error at T = 1000 is 13 (CCZ4) and 25 (Z4c), for a wave of 0.1."
   ],
   "limits": "Surviving is not being accurate: at ρ = 1 the error at T = 1000 is more than a hundred times the wave.",
   "sources": [
@@ -717,6 +756,9 @@
    "The cause has been shown. The damping acts at a rate of 2κ times the lapse. The method that steps forward in time stays stable only while this rate times the step is below 2.79. As the lapse grows, that limit is crossed, and the run ends within 0.5 of the predicted time. With half the step, or with less damping, the end moves by just the amount this predicts.",
    "The remedy is to divide the damping by the lapse. The option divide_by_lapse, off by default, does that. A new check used it, with the same demands on the end times, when much of the answer was known. Z4c then runs to t = 37 to 38, longer than the paper’s, and meets all its criteria. CCZ4 runs to 33 where 36 was asked on the coarsest grid; on the finer grids it lasts long enough. So the new check as a whole failed too."
   ],
+  "more": [
+   "Until t = 10 the order is 3.98 with Z4c and 3.97 with CCZ4. With the exact lapse prescribed, as <code>roemer testbed</code> runs the test, the runs end earlier still, at t = 12 to 14. In <a href=\"https://github.com/ncnielsen/roemer/blob/main/verification/new-checks-0.15/README.md\">the new check with the option</a>, on 24 December 2026, Z4c ends at t = 37, 37 and 38 on the three grids and CCZ4 at 33, 30 and 35. The paper’s own Z4c, put into our program with its damping as printed, ends at 16 at ρ = 1, where 18 is asked."
+  ],
   "limits": "The test shows how the damping must be written, not how accurate a black-hole run is. There the lapse is at most 1, and this limit is not reached.",
   "sources": [
    [
@@ -776,6 +818,9 @@
    "Until 0.15 this check held both formulations to twice the paper’s error, on grids of 50, 100 and 200 points. CCZ4 met that. Z4c converged at order 3.98, but its late error was 2.2 to 2.4 times the paper’s: failed.",
    "The cause was found afterwards. What the paper calls Z4c is another system than ours. It has no damping in the equation for one of the variables, and two terms are written differently. With the paper’s system put into our code, the error is 1.2 to 1.35 times the paper’s. So the two numbers were never comparable.",
    "The new check asks what the old one could not: does our Z4c solve its equations correctly? Its measure is the exact solution. The largest error over the whole run is 2.94×10⁻³, 1.86×10⁻⁴ and 5.89×10⁻⁵ on the three grids, 0.71 to 0.83 of what was allowed. The errors on the older grids were known, so a pass was expected; the new runs could have shown otherwise."
+  ],
+  "more": [
+   "For CCZ4 the largest error over the whole run is 1.97×10<sup>−3</sup>, 1.25×10<sup>−4</sup> and 3.96×10<sup>−5</sup> on the three grids. The earlier check was judged on 23 December 2026 and, with new runs, on 24 December. It did not show whether our Z4c is solved correctly, because the paper’s Z4c is another system of equations."
   ],
   "limits": "This is a comparison with the exact solution, no longer with a paper. That CCZ4’s error is about 1.3 times the paper’s is inside its limit and has not been explained.",
   "sources": [
@@ -849,6 +894,9 @@
    "Then the same collision was computed with another code, GR-Athena++, on a coarse grid. It gave 1.006 of the published energy, ours 1.037. Looking for the difference we found that our spheres had only 12 rings of points, so short ripples in the fields were counted as waves. With 48 rings, and spheres farther out, the excess is gone.",
    "The third judgement, 26 December: we knew coarse numbers of the equal holes, so a pair of unequal holes was run blind beside them. Both passed. The comparison with the other code has no verdict here yet."
   ],
+  "more": [
+   "For holes of mass ratio 1/2 the share of the wave’s third multipole is 1.33 %, against 1.28 % in the paper. The runs of the first judgement were made with 0.13.0. That the waves were read at too few points was <a href=\"open-problems.html#wave-spheres\">a fault, repaired in 0.16</a>."
+  ],
   "limits": "One distance out of three in the paper, and mass ratios 1 and 1/2. Only the energy, its share in the third multipole and the final mass are compared, not the shape of the wave. The way to infinity is the weakest part: with a parabola instead of a line the energy is 2.5 % lower.",
   "sources": [
    [
@@ -919,6 +967,9 @@
    "The waveform matches the catalogue to 8.5×10⁻⁴ if it is extrapolated by order 1, and to 9.5×10⁻³ by order 2. With so few samples in each swing, order 2 magnifies errors of reading between them. Order 1 may well be the better choice, but it was chosen when the result was known, and that is why the row is open.",
    "A binary with a mass ratio of 2 will decide. Its method and criteria are committed, and Roemer has not computed it yet."
   ],
+  "more": [
+   "Two more caveats. The criterion for the mismatch was made for waves weighted by a detector’s noise, and ours is unweighted. The time lies outside the paper’s smaller error bar (± 0.2M) for its extrapolated time. The reproduction has a page with <a href=\"orbiting-binary/results.html\">all results of this binary</a>."
+  ],
   "limits": "The three grids agree on the time without a trend (200.72, 200.33, 200.71 M), so we cannot say to what value it converges.",
   "sources": [
    [
@@ -972,6 +1023,10 @@
   "story": [
    "Shells this thin are where simple schemes fail: they smear the density away. The review lists what published schemes reach on 400 zones, and our limits are taken from that list. Ours loses nothing of the shell’s height and has an edge of 7 zones where the review lists 12 to 14 for schemes of this kind.",
    "The website once quoted a velocity of 0.719. That was a small overshoot at the front, not the speed of the shell, and it was corrected."
+  ],
+  "more": [
+   "The velocity behind the shock is 0.71394. A flat shock tube in three dimensions equals the one-dimensional one to 1.5×10<sup>−15</sup>.",
+   "<a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, with other densities and pressures on both sides, met the same limits: velocity −0.001 %, pressure +0.011 %, density +0.41 %, and an edge 6 zones wide."
   ],
   "limits": "One dimension, without gravity, and the milder of the two problems in the review.",
   "sources": [
@@ -1028,6 +1083,9 @@
    "The same rule had been missed for the density at an earlier time, 2 ms: only 34 % of its fall was gone, when it had fallen by just 0.6 %. The later time was chosen after that, as on the coarser grid.",
    "Neither correction is in the software. The trial put the heat right by using a law that holds only for a star without shocks. A better boundary and a better scheme are planned.",
    "The paper says that its stars’ density sinks as well when the heat is computed, and rises when it is held fixed. By its words the published curve is most likely the second kind; the figure does not say. Ours computes the heat. The criteria and the verdict stay."
+  ],
+  "more": [
+   "With the spacetime held fixed the rest mass is kept to 3×10<sup>−5</sup>. The area’s page has <a href=\"neutron-stars.html#star-at-rest\">the numbers of both causes</a>."
   ],
   "limits": "With gravity held fixed one test gives a change of only 0.22 %. That does not clear the scheme for the fluid: on a coarser grid, at a spacing of 0.5, the false heat arises there too. How the drift falls on finer grids has not been measured.",
   "sources": [
@@ -1089,6 +1147,9 @@
    "A second judgement was made on nested grids, with the wall four times farther out and a spacing of 0.2. The three times between peaks are now right: 0.828, 0.746 and 0.732 ms. The heights are better but still too low: 0.36, 0.23, 0.20 and 0.18. And between the spacings 0.25 and 0.2 they still move by more than the tolerance. By the rule fixed beforehand that is “not resolved”, which is not a pass.",
    "So the short times came from the first run’s set-up. The heights rise as the grid is refined; whether a still finer grid would raise them far enough is not known. In the second run the star also lost 7.7 % of its matter where very thin gas is reset to the background density. Only 0.3 % is gone at the first peak, so that does not explain its height."
   ],
+  "more": [
+   "The star has 1.448 solar masses. The reproduction has pages of its own with <a href=\"unstable-star-collapse/results.html\">all results</a>."
+  ],
   "limits": "The limit on the collapsed hole’s mass is loose: it is the error of the coarser of the two published runs. Loss of matter through the wall, 11 % in the first run, is no sign of a fault in itself: published codes lose 1 to 10 %.",
   "sources": [
    [
@@ -1145,6 +1206,9 @@
    "A search on the existing data has ruled out several causes: the way the time is read moves it by 0.03 ms at most, and neither the dissipation, nor the moment the stars’ boxes meet, nor the lost matter explains the miss. The three runs follow the same orbit until t = 200 (1 ms) and then part slowly, because they lose the orbit’s angular momentum at different rates. The waves account for only a tenth of that: most of it is an error of the grid.",
    "The likely culprit is the spacing of the outer grids, which was coarsest in the middle run. Then the three runs are no proper series, and their times need not be in order. A series that differs in nothing but the spacing is planned, with predictions written down: it should settle at 7.80 to 7.86 ms.",
    "The frequency is a weak measure. At the merger it rises so fast that 0.05 ms change it by 75 Hz, and it depends on where the waves are read by 13 to 28 Hz. We expect the next coarse run to miss that criterion again."
+  ],
+  "more": [
+   "The height of the wave is read at r = 400 in runs made before 0.15, which makes it <a href=\"open-problems.html#finite-radius\">about 1.5 % too large</a>; corrected it stays inside its range. The reproduction’s page has <a href=\"neutron-star-merger/index.html\">the whole comparison</a>."
   ],
   "limits": "No time is claimed for the collapse to a black hole. The two coarser runs collapsed at 23.7 and 16.9 ms, the finest had not by 17.4 ms.",
   "sources": [
@@ -1206,6 +1270,9 @@
    "The magnetic energy is the open wound. While the stars circle, the paper’s field stays nearly constant; ours lost 6.6 times its energy. After the merger it grew 2.8 times instead of at least 4. With the field cut off lower, so that its peak is the paper’s, the energy at 4 ms is 4.7 times larger than before, but still 20 % below the range.",
    "Growth of this kind comes from fine whirls between the stars, which a coarse grid cannot hold, so part of the miss is to be expected at 369 m. That is a guess, not a finding. No error was found in the code; that is no proof that there is none."
   ],
+  "more": [
+   "The rerun was made with release 0.10.0, the first run with a development build. The time of the merger is uncertain by about 0.25 ms: read on another sphere it is 17.77 ms at 295 m. All three runs are older than 0.16, which repaired a loss of cold, bound matter with nuclear tables on refined grids; whether that changes these results has not been tested. The reproduction’s page has <a href=\"frontier-bns/index.html\">the whole account</a>, and the guide <a href=\"../docs/validation.html#known-limitations-of-release-010\">the known limitations</a>."
+  ],
   "limits": "Do not rely on the magnetic energy of a merger computed with this software. The paper’s other results, such as the outflow and the matter thrown out, are not compared.",
   "sources": [
    [
@@ -1252,6 +1319,9 @@
    "For this star the idea does not hold. The field pushes on the matter, the star was not built to resist that push, and so the field moves the star and pays for it with its own energy. No finer grid removes that part. It even grows on a finer grid, because the field stays stronger there.",
    "Two tests support this. With a field 100 times weaker, where the push hardly matters, the loss falls from 11.3 % to 1.7 %. And measured directly on the coarser grid, the work done on the star is 11.7 % of the energy, about nine tenths of what the full strength adds. On the finer grid the work has not been measured, so there this explanation is likely, not shown.",
    "A new check takes the work off. Its criteria were committed first, and it passed on 24 December: order 4.3 for the weak field and 2.9 for the strong one. It was made with a development version from before 0.14. With 0.15 the half with the strong field is met, with the same numbers; the half with the weak field has not been computed again, so this row stays failed. A second star, of 1.755 solar masses, was tried blind and failed for another reason: a field grew at the edge of the grid."
+  ],
+  "more": [
+   "With 0.15 the half with the strong field is met at order 2.93, where at least 1.5 is asked. The area’s page has <a href=\"neutron-stars.html#magnetised-star\">both stars and their numbers</a>."
   ],
   "limits": "This clears the scheme for a star at rest. It does not explain the merger’s missing magnetic energy, and neither check was run with the current version.",
   "sources": [
@@ -1303,6 +1373,10 @@
    "The formula gives two rates for each kind of violation. At κ = 20 they are 2.22 and 17.78: one part fades slowly, the other fast. At κ = 2 both parts fade at rate 1 while swinging at frequency 6.2. The time component has its own pair: 1.01 and 38.99 at κ = 20, and rate 2 with frequency 5.96 at κ = 2. All of these come out, to 0.013 % at worst.",
    "Too strong a damping is not better: the slow rate becomes slower as κ grows. That is the practical use of the formula."
   ],
+  "more": [
+   "In numbers: with κ = 20 the constraints decay at the rates 2.220438 and 17.779562, their time component at 1.012542 and 38.987168. With κ = 2 the rate is 1.000000 and the frequency 6.203097, for the time component 2.000059 and 5.956388.",
+   "<a href=\"https://github.com/ncnielsen/roemer/blob/d0c2eccb/verification/new-cases-0.19/README.md\">A new case</a> on 30 December 2026, with damping κ = 10 and 40, met the same limit: the largest relative error of a rate is 2.5×10<sup>−5</sup>."
+  ],
   "limits": "Small violations on flat space only. One rate is zero, for a violation that is the same everywhere; the equations do not allow such a one to be set up, so it could not be tested.",
   "sources": [
    [
@@ -1338,6 +1412,9 @@
   "story": [
    "Inside a hole at rest every signal runs inward, so the edge of the cut needs no information from inside: nothing can go wrong there. Roemer copies the rate of change of the points at the edge from their neighbours. For a moving hole that is slightly wrong, the more so the faster the hole moves, and on finer grids the run breaks down.",
    "That finer grids fail sooner tells what kind of fault it is. An error that only came from the coarseness of the grid would shrink. One that gets worse on a finer grid points to the method at the edge itself. Changes to that edge are being studied as a research project."
+  ],
+  "more": [
+   "At a fiftieth of the speed of light the run stops at 49M on a spacing of 0.1M. So excision is for holes at rest only, and <code>roemer check</code> warns of a moving one. The search for a way is told under <a href=\"../research/moving-excision/index.html\">Moving excision</a>."
   ],
   "limits": "Orbiting black holes in Roemer do not need this: they are computed with moving punctures and no cut. The check on run files warns against a moving cut.",
   "sources": [
@@ -1385,6 +1462,10 @@
    "Two of ten printed digits do not agree. S-170: we find 0.713056, one paper prints 0.7134 and another 0.713. PS1’s charge: we find 0.862250, the paper prints 0.864.",
    "To find out which side is off, the papers’ equations were solved a second time in a separate program that shares no code with the solver, in part even with another choice of radius. It agrees with ours to one or two parts in a million for all stars. It also gives the Proca stars’ central values exactly as printed in the paper.",
    "One of the papers prints an equation with a factor missing. Solved as printed it gives a mass of 1.05, not the paper’s own 0.713, so it is most likely a misprint in the text and not an error in its results."
+  ],
+  "more": [
+   "The numbers that agree are a mini boson star’s mass 0.395020 and frequency 0.970734, S-170’s frequency 0.439161, PS1’s mass 0.849225, and PS3’s mass 1.038579 and charge 1.065213. Undecided are PS2’s mass 1.035375 and charge 1.062473. The stars agree with the published values within 0.2 %. On 30 December 2026 we had found no erratum to these papers.",
+   "The public star solver of the group behind the paper agrees with us: <a href=\"https://github.com/ncnielsen/roemer/blob/65f60c2b/verification/side-by-side/star-s170/PLAN.md\">run by us</a>, it gives S-170 a mass of 0.713052. It also prints a mass by a second formula, read at the edge of its grid: 0.71341 with its example settings, which approaches ours when the grid is made longer. We do not know whether the printed number was made this way."
   ],
   "limits": "Stars at rest only. How they behave when they move or collide is another row.",
   "sources": [
@@ -1437,6 +1518,11 @@
    "The run on the paper’s grid needs more memory than one graphics card has. The boxes around each star must be the same size on every level, and once they merge they grow large: about {{quoted_boson_collision}} GB is our estimate.",
    "The run at half that resolution did what a first step should: the stars merge, a horizon forms at t = 112 with 0.982 of the mass (0.99 in the paper), and no star loses its field on the way. An earlier, coarser run had failed just there: at a spacing of 0.35 a single star alone lost 3 % of its field.",
    "Two of the three energies, on the spheres at 60 and 120, are too small, because those spheres lay too near the edge of a grid box. That fault has been found and repaired. The run has to be computed again."
+  ],
+  "more": [
+   "The run at half the resolution (M/11.5) needed the dissipation raised from 0.1 to 0.5. With the default dissipation it stopped at t = 194: a grid-scale mode of the field grew inside the horizon. The boson number stays within 0.12 % until t = 110. The radiated energy is 5.97, 5.97 and 5.66×10<sup>−4</sup> M as recorded on spheres at r = 60, 90 and 120. Only the sphere at 90 is free of <a href=\"open-problems.html#near-a-face\">the fault near a box’s face</a>, repaired in 0.15.",
+   "By how much the energy is below the published value is not safe to say. This run, made with 0.14, reads waves <a href=\"open-problems.html#finite-radius\">at one radius with an error</a>, and here, where the metric far away is not the usual one, it can act the other way. The repository has <a href=\"https://github.com/ncnielsen/roemer/blob/main/benchmarks/runs/boson_stars/results_m11_0.14/README.md\">the record of the run and its limits</a>.",
+   "The earlier, coarser head-on collision failed on 20 December 2026, each star losing its boson number on its own. The cause is the grid, which was too coarse: at a spacing of 0.233 a single star loses 0.12 % of its boson number by t = 42, against about 3 % at 0.35."
   ],
   "limits": "One run, one grid: it says nothing about its own error, and the check is not judged by it.",
   "sources": [
@@ -1494,6 +1580,9 @@
    "The first attempt was 7.3 % low. The region outside the horizon where rotation can be tapped, the ergoregion, stuck out of the finest box. With larger boxes the rate came to 4.73 % and 4.65 % low in two runs of different layout; both were asked to pass, and that was fixed before the second.",
    "The 5 % comes from an earlier paper that uses our method: it gives that as its own largest error on a finer grid."
   ],
+  "more": [
+   "The growth rate Mω<sub>I</sub> is 2.257×10<sup>−4</sup> and 2.259×10<sup>−4</sup> in the two runs. Over single stretches of 50M it is up to 6.2 % low. No finer grid with a large enough box has been run, so no order of convergence is known. The programs now refuse a finest box that is too small to hold the ergoregion."
+  ],
   "limits": "One spin, one mass, one spacing. The remaining 4.7 % is not explained; a finer grid would show whether it shrinks. The hole does not lose spin here, as it would in nature.",
   "sources": [
    [
@@ -1540,6 +1629,9 @@
    "For very weak coupling the answer is known on paper: 0.1283 at the horizon of a hole without spin. The full theory gives 0.1308 in the paper, 2 % more, and ours 0.1299 and 0.1304. So the run does see the part beyond the simple formula, but the tolerance is as large as that part.",
    "With spin we find 0.1162 against 0.1166. Three grids give values that do not approach one limit in order, so no error bar can be given.",
    "The formulation needs two extra auxiliary metrics; without them these equations are not well-behaved. The method is due to Kovács and Reall (2020); Roemer follows the paper’s form of the equations."
+  ],
+  "more": [
+   "Without spin the two values belong to spacings of 0.1M and 0.067M; with spin 0.7M the spacing is 0.05M."
   ],
   "limits": "Single holes only. Two holes, for which the paper also has results, need moving holes in this formulation, which do not work yet.",
   "sources": [
@@ -1588,6 +1680,9 @@
    "The likely reason: the earlier agreement was largely a shared error. The paper’s 256-point curves seem to carry the same grid error that we had removed. Its 1024-point curves carry less. The first two runs lie 0.7 and 3.3 % below them. Two new runs with another random field, made to be judged by the new criterion, lie 2.0 and 4.6 % below.",
    "That is a good reason to change the reference, but it was found by looking at the answer. By the first criterion one number missed: 10.1 % low where 7.5 % was allowed. The new runs would have missed it with both numbers. So a run at other strengths, with its criteria fixed first, had to decide. On 256³ points it failed on 25 December 2026.",
    "On 192³ points the numbers were lower still, so the grid could be the cause. The same waves were then run on 512³ points, on four rented graphics cards, with the same criteria. That run passed on the evening of the same day. The peak at A = 0.01 is 0.262, 0.411, 0.542 and 0.563 on 192³, 256³, 384³ and 512³ points; the total 0.415, 0.669, 0.818 and 0.848."
+  ],
+  "more": [
+   "Two earlier runs with weaker waves met a criterion that was changed after a miss; they do not count. The run was made with a development build. The reproduction’s page tells of <a href=\"scalar-induced-gw/index.html#blind\">the runs on every grid</a>."
   ],
   "limits": "From 384 to 512 points the peak still moves by 3.9 % and the total by 3.6 % of the paper’s value, which is less than the allowed difference, so by a rule set before the runs the values have settled. The error falls at order 4.1 for the peak and 3.5 for the total. Carried on to an infinitely fine grid, an estimate, they would be 6.0 and 3.1 % high. One random field, not the paper’s. At A = 0.004 only the coarser grid was run.",
   "sources": [
@@ -1643,6 +1738,10 @@
    "A cross-check needs no waves at all. What the binary had at the start, less what the final hole has, must have been carried off: an energy of 0.0352 and an angular momentum of 0.231. That agrees with the paper, so the simulation is right and the reading of the waves is wrong.",
    "Three faults add up. At 30 to 50 M the wave is not yet a pure wave: Ψ₄ is 13 to 25 % too strong in energy, and a straight line removes only part of that. The curve removes more, but it magnifies the small errors of reading between samples. And the false burst from the start data adds about 2 %.",
    "Since version 0.15 there is another way: a published formula that corrects a single sphere for its distance from the hole. At r = 50 it gives 0.0349 and 0.0345 for the energy, and 0.2366 and 0.2318 for the angular momentum: all inside. On the coarser grid the energy is still outside. The numbers were known beforehand, so this row stays failed."
+  ],
+  "more": [
+   "Another public tool misses too: from the same spheres <a href=\"https://github.com/ncnielsen/roemer/blob/825419e2/verification/side-by-side/waves-extrapolated/PLAN.md\">kuibit 1.6.1 finds</a> an energy of 0.0367 and 0.0451 and an angular momentum of 0.261 and 0.312. At order 1 it agrees with ours, at order 2 it lies further from the published values. We compare the two mode by mode next.",
+   "The more exact way is the characteristic extraction, of the run at M/32. Values read at one radius with a version before 0.15 have <a href=\"open-problems.html#finite-radius\">a further error</a>."
   ],
   "limits": "For your own runs: read the waves farther out, beyond 100 M, or use characteristic extraction. From spheres within 50 M expect about 5 % error in the energy and 10 % in the angular momentum.",
   "sources": [
@@ -1704,6 +1803,9 @@
    "Several defects were found, each with a test that fails without the repair. Besides, the strain at infinity depends on a free choice, an offset that differs from code to code. So the comparison was changed: both strains are now rebuilt from the news in the same way. With that the mismatch is 6.5×10⁻⁴ and 2.0×10⁻⁴.",
    "The change is sensible, but it was made after a miss. The new binary, of mass ratio 2 and against the catalogue’s SXS:BBH:2425, has its criteria and judging program committed already, and stricter ones: 10⁻³ instead of 10⁻²."
   ],
+  "more": [
+   "The memory’s growth is 0.93 and 0.97 of the reference’s. With the finer angular grid of 0.13 every criterion is met again, on the same record: the news to 8.9×10<sup>−5</sup> and 1.4×10<sup>−4</sup>, the memory’s growth 0.99 and 0.98. The waves’ page tells <a href=\"waves.html#cce\">the four steps of this comparison</a>."
+  ],
   "limits": "One binary at one spacing. On the coarser run at hand both the news and the strain would miss the stricter criteria for the new binary; they were not eased for that.",
   "sources": [
    [
@@ -1758,6 +1860,9 @@
    "The strain (2,2) has a slow part that does not belong to the wave. From the same start both codes give the same slow part at r = 50, so it does not come from our program.",
    "We had expected a pass at both spheres, and said so before the runs. That was wrong.",
    "On 27 December 2026 both codes read the record of another run of a known binary, from r = 50 and 70 in a larger box. In the main pattern they agree: both miss the published wave by 2.8×10⁻³ (news) where 10⁻³ is allowed, so that miss does not come from our way to infinity. In weaker patterns they differ by up to a third of the main one. On finer settings ours moves by at most 0.1 and SpECTRE’s by up to 1. Two equal holes have no patterns with odd m: from r = 70 the (3,3) reaches 0.007 in ours and 1.1 in theirs. Why is not known, and we use only the main pattern of that record."
+  ],
+  "more": [
+   "On finer settings the news at r = 30 differs by 8.5×10<sup>−2</sup>, on the default settings by 3.8×10<sup>−2</sup>."
   ],
   "limits": "Our extraction was written from the papers that describe SpECTRE’s method. The check shows that our program does what the method says, not that the method is right. It was not a blind test: a trial on the first 40 time units at r = 50 had agreed before the criteria were written. One binary, patterns up to l = 4.",
   "sources": [
@@ -1816,6 +1921,9 @@
    "The second judgement was announced with a prediction for each sphere before it was made: r = 30 would pass and r = 50 would miss. Both came true.",
    "The balance law flatters us. The finer patterns, above l = 4, are mostly noise that happens to help. Without them the miss is 6.2 % at r = 30, over the limit of 5 %. That was found after the judgement, and we tell it because a reader should know."
   ],
+  "more": [
+   "The criteria are the same in both judgements. They were set before the code was written, but after a look at earlier output of this binary: from it the memory at r = 50 was expected to pass and r = 30 to miss two criteria. By the plan one worldtube that meets every criterion carries the claim. The waves’ page says <a href=\"waves.html#modes\">which modes to trust</a> and has <a href=\"waves.html#memory\">the numbers over the lower modes</a>."
+  ],
   "limits": "Shown is the growth of the memory over the merger, on one binary. Its full size since the beginning of time is not claimed, nor are the finer kinds, ordinary and spin memory.",
   "sources": [
    [
@@ -1862,6 +1970,9 @@
    "The run was made for the radiated energy. Nobody had read its ringing, so the criteria could still be set without knowing the answer. The published value was worked out a second time by a separate program, which gives 0.373672 − 0.088962i.",
    "A related check of an orbiting pair is of another kind: that hole spins, and the wave has another shape."
   ],
+  "more": [
+   "The run is of 13 December 2026, made with an older version; its ringing was read for this check, on 24 December. On the spheres at r = 20, 25 and 30M the frequency is 0.42, 0.31 and 0.39 % low, and the damping is off by −4.9, +3.2 and −5.3 %."
+  ],
   "limits": "The run is from an older development version, so the check speaks for the code of that day. It says nothing about the radiated energy. That is compared in another check, which passes since 26 December 2026.",
   "sources": [
    [
@@ -1900,6 +2011,9 @@
   "how": "Stars are computed one after another with rising density at the centre. The heaviest is searched for, and then the one of 1.4 solar masses.",
   "story": [
    "Two other laws, SLy and AP4, were known to agree. For these four no mass or radius had been computed with Roemer before the criteria were set."
+  ],
+  "more": [
+   "Greatest mass and radius, as we find them: MPA1 2.4564 solar masses and 12.434 km; H4 2.0139 and 13.951; ENG 2.2380 and 11.969; MS1 2.7528 and 14.925."
   ],
   "limits": "These are stars at rest, one at a time. The check says nothing about how such matter moves in a merger.",
   "sources": [
@@ -1945,6 +2059,9 @@
   "story": [
    "For the weak wave all parts of the metric agree, and the error falls 16-fold for half the spacing. So the parts of the equations that only a diagonal wave uses are right.",
    "For the strong wave the error is 141 % of the wave on 50 points, 14 % on 100 and 2.8 % on 150. Along an axis it is 8.4, 0.62 and 0.13 %. The diagonal wave is 1.4 times shorter, and a false growing solution may then grow faster. That is a likely explanation, not a proven one."
+  ],
+  "more": [
+   "The weak wave (A = 0.01) has an error of at most 0.02 % of the wave after 100 crossings on the finest grid."
   ],
   "limits": "The finest grid was 150 points; the paper asks for 200, which would have taken more than twice as long. At order 4 the error there would be about 0.9 %, but that was not computed.",
   "sources": [
@@ -1993,6 +2110,9 @@
    "Three things differ from the paper and could help us: our box is smaller, so the exact flow at its edge is nearer; the gas is held at a thin remnant inside 1.5M instead of 1M; and our reconstruction smears less.",
    "Without a field our error is 0.29 %, and the paper has 0.0097 %. Why is not known. This run was reported and not judged, because the flow without a field is a check of its own."
   ],
+  "more": [
+   "After 100M the density differs from the exact flow by at most 3.7 % and 1.7 % with the strong field on the two grids, and by 1.3 % with the weaker one. The error of 0.29 % without a field is 30 times the published one."
+  ],
   "limits": "The hole and the flow stand still, and the field is smooth. The check does not cover discs, jets or a star’s field.",
   "sources": [
    [
@@ -2033,6 +2153,10 @@
   "story": [
    "Before this check only two crossings had been computed. The paper says that programs which do not write the equations in a special form (conservative) excite a false solution that grows with time. Ours does not use that form.",
    "For the weak wave nothing of the kind is seen in 1000 crossings. A strong wave that is only out of step errs by 0.2 at most. Ours errs by 3.25 on the coarsest grid, so something grows. That it is the paper’s false solution is likely, not shown."
+  ],
+  "more": [
+   "For the strong wave the error on the two finer grids is below the published one, 88 and 18 % of it, but on the middle grid the wave is too far off for the order to be read.",
+   "Another code does better on this problem. SpECTRE solves the same equations by a different method. On the coarsest grid <a href=\"https://github.com/ncnielsen/roemer/blob/verify/waves-other-code-0.19/verification/side-by-side/harmonic-gauge-wave/PLAN.md\">its error for the strong wave</a> is 0.003 with 4 points in each element and 0.000015 with 6, so the published accuracy can be reached with these equations. Why Roemer’s error is larger is not known yet."
   ],
   "limits": "One dimension only, and no black hole. The check does not tell whether the growth matters in a run with holes.",
   "sources": [
@@ -2084,6 +2208,9 @@
    "At spin 0.7 we knew our value to be 0.8 to 0.9 % low, so that spin was not used, and a failure was thought more likely than a pass. For spin 0.5 and 0 no value had been computed.",
    "It failed in another way than expected. At spin 0.7 two spacings had given nearly the same deficit. Here the finer grid removes it."
   ],
+  "more": [
+   "On the finer grid (0.067M) the field at spin 0.5 is 0.21 % too high: met."
+  ],
   "limits": "Two spacings with opposite signs show no order. A third one at spin 0.5 and a second one without spin are planned. The check is for a weak coupling only.",
   "sources": [
    [
@@ -2123,6 +2250,9 @@
   "story": [
    "While preparing this check we found a misprint in a paper: an equation for this solution lacks a factor of 1/12. With the printed form Einstein’s equations are not met; with the factor they are. The check uses the right form.",
    "We expected an error that stops falling somewhere, and exempted everything below 10⁻⁹. It stops a little higher, between 1 and 6×10⁻⁹. So the check failed by a small margin, and the verdict stays."
+  ],
+  "more": [
+   "The fault is ours: on the same wave <a href=\"https://github.com/ncnielsen/roemer/blob/825419e2/verification/side-by-side/robinson-trautman/PLAN.md\">SpECTRE meets all the criteria</a>, with errors of 0.4 to 6×10<sup>−10</sup> for the weak wave. We look for the place where the two part."
   ],
   "limits": "What sets that floor is not known. One part of the metric, called J, is zero in this solution, though it carries the waves of a real merger near the sphere; the check says nothing about it.",
   "sources": [
@@ -2170,6 +2300,9 @@
    "The speed rises through the whole run: 0.075 over the first 24, 0.087 from 48 to 96, 0.092 from 144 to 192, and 0.095 over the last 48. The coordinates were expected to be quiet in the second half.",
    "The place is read in the coordinates of the grid, and these can move by themselves. A speed that creeps towards the right value, with an undisturbed star, would fit that. It is not shown. A mistake in how the field is carried along is not excluded either.",
    "One more thing was seen, and not judged: the error in one of Einstein’s equations grows in the second half, by a factor of about 100 on the finest grid. The cause is not known."
+  ],
+  "more": [
+   "The star keeps its boson number within 0.003 % and its largest field within 0.17 %. It moves obliquely to the grid."
   ],
   "limits": "One light star at one speed, for less than four of its radii. The verdict on the velocity depends on the coordinates; the other criteria hardly do.",
   "sources": [
@@ -2221,6 +2354,9 @@
    "The known values were worked out a second time by a separate program, with the same result.",
    "The finest run had to be made twice. The first ended just before its last output, because of a mistake in the run file, and so gave no verdict. Nobody looked at its numbers. The second was judged by the same criteria."
   ],
+  "more": [
+   "The coordinates are those of all our binaries. In them a hole without spin settles to one definite shape, a “trumpet”. The throat has an areal radius of 1.3107M on the finest of the three grids."
+  ],
   "limits": "A hole without spin and at rest only. The throat hardly changes from the middle to the finest grid; the way we read it is itself good to about 0.1 %, so a smaller error there would not be seen. The check says nothing about gravitational waves.",
   "sources": [
    [
@@ -2268,6 +2404,9 @@
    "The first runs, on 25 December with a development version after 0.15, failed: the error fell at order 1.2. We gave the same hole to another code, the Einstein Toolkit, and compared the first step. Roemer left one of its variables at zero on the two outermost layers of points of every box when the run started. That sent small waves through the grid.",
    "0.16 repaired it. On 27 December the three runs were repeated with 0.16.1, with the same run files and criteria."
   ],
+  "more": [
+   "After 50M the metric is off by at most 0.00014 % on the finest grid."
+  ],
   "limits": "One hole without spin, at rest. The check says nothing about gravitational waves. The limit of 0.12 % was found in other coordinates than ours.",
   "sources": [
    [
@@ -2314,6 +2453,9 @@
    "The plan of the second reading first named the wrong cause and counted the boxes wrongly. Both were corrected, in the open, before the finer run began.",
    "The criteria are the same in both readings.",
    "Afterwards both runs went on to 399M, as a look and not judged. On the finer grid the mass falls by 0.008 % from its largest value and the angular momentum ends 0.02 % above its start; on the coarser grid they lose 0.22 % and 0.59 %. The constraint error near the hole rises after 250M to 300M on both grids. The cause is not known."
+  ],
+  "more": [
+   "The hole takes up 0.6 % of mass in the first 20M, about as much as FUKA’s data hold outside it."
   ],
   "limits": "One hole, at rest, for 98M. A run on a much finer grid is a check of its own. This one says nothing about much longer runs, moving holes or gravitational waves far away.",
   "sources": [
@@ -2412,6 +2554,9 @@
   "story": [
    "The plan predicted this failure: at spin 0.7M the error had grown by about 30 % in 200M, and nothing had been changed since."
   ],
+  "more": [
+   "At the end the error is 2.5, 4.6 and 3.6 times its early value on the three grids. On the finest grid the hole’s mass is then 0.16 % too large."
+  ],
   "limits": "The paper’s method converges exponentially and ours at fourth order, so only the behaviour of the errors is compared, not their size. The paper’s outer boundary is another one too.",
   "sources": [
    [
@@ -2442,6 +2587,10 @@
   "story": [
    "The rule here is to ask another code before looking for a cause. None of the papers’ authors has published a solver, so public ones by another author were used.",
    "For the solitonic stars of largest mass the other code finds the printed mass to 5×10⁻⁴ or better without using any printed number, but a frequency 0.6 to 3.3 % lower than printed."
+  ],
+  "more": [
+   "Taken at Roemer’s frequency, the 16 solitonic stars of arXiv:2602.16916 have the same mass, charge, radius and central field within 0.4 units of the paper’s last printed digit, and the three mini and massive stars of arXiv:2506.06442 the same mass, charge and radii to 10<sup>−7</sup>. The Proca star of arXiv:2109.12345 has the same central potential and the same light ring. The printed numbers of these papers are met by neither code, and the comparisons with them, told in the checks of <a href=\"check-fields-12.html\">mini and massive stars</a>, <a href=\"check-fields-13.html\">solitonic stars</a> and <a href=\"check-fields-15.html\">ultra-compact Proca stars</a>, stay failed.",
+   "Both solvers used are by one author, and Roemer’s numbers were known before the other code ran. The finer interpolation between its stars was chosen after its first results; it changed the outcome of one star, which then agreed with either interpolation when computed with twice as many stars. Three more stars, of arXiv:2201.06113, are not counted here: on two of them Roemer’s solver had returned another star than the one asked for."
   ],
   "limits": "Two codes that agree can still share a misreading of the papers’ conventions. Stars at rest only.",
   "sources": [
@@ -2491,6 +2640,9 @@
    "The authors of CCZ4 had written in 2012 that black holes need a value below 1.",
    "Roemer then got the setting, with the criteria written down before its first run. Why Roemer loses three times as much as the Toolkit with kappa3 = 1 is still open."
   ],
+  "more": [
+   "With kappa3 = 1 the Toolkit’s loss is 1.1 % of the mass, against 3.4 % in Roemer. Why ours loses more is among <a href=\"open-problems.html#ccz4-spin\">the open problems</a>. A finer grid and a run four times as long confirm that the hole keeps its mass and spin with 0.5."
+  ],
   "limits": "One hole at rest, with one spin. Moving holes, pairs and other spins have not been tried with this setting.",
   "sources": [
    [
@@ -2522,6 +2674,9 @@
    "A second solver of the same equations went on where Roemer’s runs became too large. It agrees with Roemer to 0.2 %.",
    "The light leaves from a layer only about 0.15 thick. That is why usual grids, with a spacing of 0.15 or more, give so little of it.",
    "The transport scheme, M1, does not depend on this estimate; use it where the light matters."
+  ],
+  "more": [
+   "Roemer itself ran at spacings from 0.6 to 0.075, the second solver went on to 0.019. One eighth of the star agrees with the whole star to 4×10<sup>−7</sup>, where 10<sup>−8</sup> was asked. Lengths are in units of the Sun’s mass, 1.48 km."
   ],
   "limits": "This tests how the scheme behaves on a grid. It does not say that the simple scheme itself is right: that is only an estimate of real transport.",
   "sources": [

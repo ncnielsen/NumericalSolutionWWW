@@ -221,7 +221,7 @@
     "charge"
    ],
    "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
-   "why": "Failed: one star agrees within 0.34 units, two are 10 to 28 units away. For those two the best star found lies at the end of the range that was searched, so the published ones probably lie beyond it. A wider search has not been made."
+   "why": "Passed at the second attempt: all three stars agree within 0.35 units of the last printed digit, and halving the solver’s step moves no number by as much as 0.001 units. At the first attempt one star agreed and two were 10 to 28 units away, because the search ended before it reached them. A search that goes on to stronger fields at the centre finds both. The published numbers were known when the runs were repeated."
   },
   "fields-16": {
    "problem": "Two light Proca stars, chosen by their frequencies 0.98 and 0.97. A paper prints their mass, their charge and the potential at their centre.",
@@ -231,7 +231,7 @@
     "charge"
    ],
    "criteria": "A unit is one step of a number’s last printed digit. Every printed number must agree within half a unit; up to one and a half counts as undecided. Halving the solver’s own step may move a number by at most a quarter of a unit. The criteria were fixed before the runs.",
-   "why": "Failed: both masses and one charge agree. The central potentials are 2.0 and 4.6 units off, the other charge 2.6 units. Whether the paper or our solver is off is not known; that needs the authors’ method or another code."
+   "why": "Failed: both masses and one charge agree. The central potentials are 2.0 and 4.6 units off, the other charge 2.6 units. A second solver, written from papers alone, gives our numbers. Why the paper’s differ is not known; that needs the authors’ method."
   },
   "stars-26": {
    "problem": "A star with a ring of twisted magnetic field can be built so that the field’s push is balanced from the start. If it is not, the star begins to move for no physical reason.",
@@ -415,7 +415,7 @@
     "constraints"
    ],
    "criteria": "Both ways must give the same to at most 10⁻⁶. A tolerance is needed because derivatives on a grid are not exact.",
-   "why": "Passed: the terms agree. The runs of a binary with BSSN are told for information and are not judged: two resolutions are too few to show convergence."
+   "why": "Passed: the terms agree."
   },
   "benchmarks-11": {
    "problem": "Numerical errors violate the constraints. CCZ4 and Z4cc contain terms that make such violations die out. Theory says exactly how fast a small violation should fade on flat space.",
@@ -950,7 +950,7 @@
    "why": "Passed: the largest difference is 0.7 %. One weakness is told: with spin, the values on three grids do not settle in order, so our own error is not known."
   },
   "beyond-gr-1": {
-   "problem": "The equations of this theory are much longer than Einstein’s. There is no exact solution for the full system, so it is tested in two ways: three grids against each other, and with the extra field switched off.",
+   "problem": "The equations of this theory are much longer than Einstein’s. There is no exact solution for the full system, so it is tested in two ways: three grids against each other, and with the extra field switched off. There the exact limit is known: general relativity.",
    "terms": [
     "coupling",
     "order",
