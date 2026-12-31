@@ -20,7 +20,7 @@ import build as site  # noqa: E402  (its functions that read the data)
 
 KINDS = {"paper": "Published papers", "exact": "Exact solutions", "code": "Other codes", "self": "Regression and release tests"}
 PAGES = {"code": ("other-codes", "Other codes"), "exact": ("exact-solutions", "Exact solutions"), "paper": ("published-papers", "Published papers"),
-         "regression": ("regression-tests", "Regression tests"), "equivalence": ("computational-equivalence", "Processor and graphics card"), "checkpoints": ("checkpoints", "Checkpoints")}      # the ways, and the pages of the kind "self"
+         "regression": ("regression-tests", "Regression tests"), "equivalence": ("computational-equivalence", "Computational equivalence"), "checkpoints": ("checkpoints", "Checkpoints")}      # the ways, and the pages of the kind "self"
 # sections, of an area's page or of a reproduction's own page, that belong to one check: their tables go on the check's page
 STUDY = {"blackholes-8": ("orbiting-binary/results", "summary"), "blackholes-5": ("papers-black-holes", "head-on"), "stars-2": ("papers-neutron-stars", "star-at-rest"),
          "stars-6": ("unstable-star-collapse/results", "summary"), "stars-7": ("neutron-star-merger/index", "results"), "stars-8": ("frontier-bns/index", "rerun"),
