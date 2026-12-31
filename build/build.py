@@ -269,6 +269,8 @@ def devices():
            'from 15 tests also a star on one grid; from 19 also refined grids for black holes. The RTX 4090 runs today&rsquo;s whole suite through the same compiler, so the newer parts are expected to work on them too.</li>\n'
            '<li><strong>Basic tests of an earlier version (AMD Instinct MI300X):</strong> last run on 12 December 2026. The Radeon RX 9070 XT runs today&rsquo;s whole suite through the same compiler, but for another architecture, '
            'so run the tests on your card first.</li>\n</ul>\n</div>']
+    # the cards that the warning below the table is about say so in their row, as long as that warning stands on the page
+    warned = 'id="rtx-50"' in open(os.path.join(ROOT, "scalability", "gpus.html"), encoding="utf-8").read()
     out, body, jumps = [], "", []
     for key, title in cats:
         rs = sorted((d for d in rows if d.get("category") == key), key=lambda d: d.get("z4c_ns", 1e9))  # the tested ones first, fastest first
@@ -285,6 +287,8 @@ def devices():
                 code = t["code"].replace("Roemer ", "")
                 status = (f'<span class="pill done">Tested {"" if code.startswith("between") else "with "}{code}</span>'
                           f'<br><small>{"Full suite" if t.get("current") else "Basic tests"}</small>')
+                if warned and "sm_120" in d["arch"]:
+                    status += '<br><small><a href="#rtx-50">Not for neutron stars</a></small>'
                 version = (f'Roemer {t["code"]}, {t["tests"]}&nbsp;tests{f" and {t['golden']}&nbsp;regression tests" if "golden" in t else ""}, {t.get("date", c["date"]).replace(" ", "&nbsp;")}')
                 note = c["rest"][:1].upper() + c["rest"][1:] + "." if c["rest"] else ""
                 if t.get("current") and "Windows" in d["os"]:
