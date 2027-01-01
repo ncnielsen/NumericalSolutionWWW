@@ -2160,11 +2160,12 @@
   "how": "Every ten crossings the largest error of the metric along the box is compared with the paper’s curve at that time. The curves were read from the drawing files of the paper.",
   "story": [
    "Before this check only two crossings had been computed. The paper says that programs which do not write the equations in a special form (conservative) excite a false solution that grows with time. Ours does not use that form.",
-   "For the weak wave nothing of the kind is seen in 1000 crossings. A strong wave that is only out of step errs by 0.2 at most. Ours errs by 3.25 on the coarsest grid, so something grows. That it is the paper’s false solution is likely, not shown."
+   "Ours has it too. The computed wave is the exact wave times one factor that grows with time, and for the strong wave on the coarsest grid this factor has reached 3.95 after 1000 crossings. In the weak wave the same growth is a hundred times slower, and that wave stays within the published error."
   ],
   "more": [
-   "For the strong wave the error on the two finer grids is below the published one, 88 and 18 % of it, but on the middle grid the wave is too far off for the order to be read.",
-   "Another code does better on this problem. SpECTRE solves the same equations by a different method. On the coarsest grid <a href=\"https://github.com/ncnielsen/roemer/blob/505f385b/verification/side-by-side/harmonic-gauge-wave/PLAN.md\">its error for the strong wave</a> is 0.003 with 4 points in each element and 0.000015 with 6, so the published accuracy can be reached with these equations. Why Roemer’s error is larger is not known yet."
+   "For the strong wave the error on the two finer grids is below the published one, 88 and 18 % of it. On the middle grid the error at the end is too large for the order to be read by the criterion. The growth itself becomes 16 times slower with each halving of the spacing, which is fourth order, so it goes away on finer grids.",
+   "Another code does better on this problem. SpECTRE solves the same equations by a different method. On the coarsest grid <a href=\"https://github.com/ncnielsen/roemer/blob/505f385b/verification/side-by-side/harmonic-gauge-wave/PLAN.md\">its error for the strong wave</a> is 0.003 with 4 points in each element and 0.000015 with 6, so the published accuracy can be reached with these equations. Its error also becomes a common factor in the end, about a thousand times weaker with 4 points.",
+   "Ten short runs on 1 January 2027 showed <a href=\"https://github.com/ncnielsen/roemer/blob/f9fd111c/verification/side-by-side/harmonic-gauge-wave/PLAN.md\">what feeds the growth</a>. Half the time step, no dissipation and no constraint damping all leave it as it is, so it comes from the way Roemer computes differences in space. Another form of these differences could weaken it; that would change every run with these equations and is not decided."
   ],
   "limits": "One dimension only, and no black hole. The check does not tell whether the growth matters in a run with holes.",
   "sources": [
