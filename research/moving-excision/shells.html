@@ -57,7 +57,7 @@
 	<div class="wrap">
 		<div class="kicker">Research project: moving excision</div>
 		<h1>Shells that move with the hole</h1>
-		<p class="lead">A black hole can carry its own round grid. <strong>For one hole at rest, with Einstein&rsquo;s full equations, this now works</strong>: stable on four grids, with an error that falls as it should. A moving hole is tested only in a simpler problem so far. In progress; last updated 25 December 2026.</p>
+		<p class="lead">A black hole can carry its own round grid. <strong>With Einstein&rsquo;s full equations a hole now moves through the grid at half the speed of light</strong>, and its error stays level for 100&nbsp;M on two grids. For a hole at rest the method is stable on four grids, with an error that falls as it should. Whether it also falls so for a moving hole is being computed on a third grid. In progress; last updated 1 January 2027.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Moving excision research project">
@@ -97,11 +97,16 @@
 <tr><td>Einstein&rsquo;s equations, the shell alone, no spin</td><td>at rest</td><td>stable to 100&nbsp;M, order 4.6</td><td>met</td></tr>
 <tr><td>Einstein&rsquo;s equations, the shell alone, spin 0.7</td><td>at rest</td><td>stable to 100&nbsp;M; order 2.7 on the four planned grids, 3.3 with two finer ones added after the miss</td><td><strong>missed</strong> on four grids, met on six</td></tr>
 <tr><td><strong>Einstein&rsquo;s equations, shell and fixed grid together, spin 0.7</strong></td><td>at rest</td><td><strong>stable to 100&nbsp;M on four grids, order 3.5</strong></td><td><strong>met</strong></td></tr>
-<tr><td>The same with a moving hole</td><td>moving</td><td colspan="2">not tested yet</td></tr>
+<tr><td><strong>The same with a moving hole, spin 0.7</strong></td><td>moving at 0.1, 0.3 and 0.5 of the speed of light</td><td><strong>stable to 100&nbsp;M on the two grids finished so far</strong>, with 12 and 16 points per M. The constraints grow by at most 12&nbsp;% from 50 to 100&nbsp;M, and a factor of 2 is allowed.</td><td>met so far; the order needs the third grid</td></tr>
+<tr><td>The case that <a href="../../verification/check-harmonic-4.html">failed with a cut in the cubic grid</a></td><td>moving at 0.1 of the speed of light, to 50&nbsp;M</td><td>On both grids the mass stays right to 0.045&nbsp;% and the place to 0.00015&nbsp;M.</td><td>four of five met on both grids; the fifth needs the third grid</td></tr>
 </tbody></table></div>
 <p>The orders for Einstein&rsquo;s equations are those of the metric, between the coarsest and the finest grid.</p>
 
-<h2 id="result">The newest result</h2>
+<h2 id="result">The newest result: the hole moves</h2>
+<figure class="film" id="film-moving-hole"><video autoplay muted loop controls playsinline preload="metadata" width="1280" height="800" style="aspect-ratio:1280/800;max-width:100%" poster="img/moving_hole_poster.webp" aria-label="A black hole with its shell crosses a fixed grid at half the speed of light; the error of the metric beside it stays level"><source src="img/moving_hole.mp4" type="video/mp4"><source src="img/moving_hole.webm" type="video/webm"></video>
+<figcaption><strong>A computed black hole crosses the grid at half the speed of light, for 100&nbsp;M.</strong> Left: how fast clocks run, with the shell in white. Right: the error of the metric against the exact solution. The view moves with the hole, and the white lines on the left are at rest. The film shows one grid, with 12 points per M, and Einstein&rsquo;s full equations.</figcaption></figure>
+<p>On 1 January 2027 a hole with spin 0.7 moved at 0.1, 0.3 and 0.5 of the speed of light, on two grids each. All six runs stay level to 100&nbsp;M. The grid stands still; the region that is computed follows the hole cell by cell. The criteria stand in <a href="https://github.com/ncnielsen/roemer/blob/03bdcc80/research/moving-excision/docs/plan_shells_s3_motion.md">the plan</a>, which was written before the runs.</p>
+<h3 id="at-rest">The hole at rest</h3>
 <p>On 25 December 2026 the last of four grids was finished: one hole with spin 0.7, Einstein&rsquo;s full equations, and the shell and the fixed grid passing values to each other for 100&nbsp;M.</p>
 <figure class="diagram"><img src="img/shell_and_box.svg" alt="Error of the metric against time, logarithmic: four grids from 12 to 24 points per M stay between 7 times 10 to the minus 5 and 6 times 10 to the minus 6; the control rises to 10 to the minus 2" loading="lazy" style="width:100%;height:auto">
 <figcaption><strong>The error stays small, and the control fails.</strong> Blue: shell and fixed grid together, darker on finer grids. Orange, dashed: a control on purpose built wrongly (the shell alone, 16 points per M), with its inner edge where signals can enter the grid. Its error is hundreds of times larger.</figcaption></figure>
@@ -121,13 +126,14 @@
 
 <h2 id="limits">What this does not show</h2>
 <ul>
-<li>With Einstein&rsquo;s equations the hole has not moved yet. Only the simple wave was tested around a moving hole.</li>
-<li>Not tested at all: a hole contracted by its speed, other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
+<li>For a moving hole it is not shown yet that the error falls as it should on finer grids.</li>
+<li>The region that is computed is small, follows the hole, and has exact values at its outer edge. A run in a long box that stands still has to confirm the result.</li>
+<li>Not tested at all: other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
 <li>The price is the time step. On a round grid the points near the hole lie close together, and that forces short steps.</li>
 </ul>
 
 <h2 id="next">What comes next</h2>
-<p>First the longer run, then the real tests: one moving hole, a head-on collision, and an orbiting pair through its merger. No release has excision for moving holes yet. No version is set for it.</p>
+<p>First the third grid and the long fixed box for the moving hole, then a head-on collision, and an orbiting pair through its merger. No release has excision for moving holes yet. No version is set for it.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The <a href="https://github.com/ncnielsen/roemer/blob/e5c425369fc9bf0c0ad092ea35599843914902fe/research/moving-excision/docs/plan_shells_s3_rest.md">plan with its criteria and predictions</a>, the <a href="https://github.com/ncnielsen/roemer/blob/e5c425369fc9bf0c0ad092ea35599843914902fe/research/moving-excision/src/gh_shell.rs">code</a> and <a href="https://github.com/ncnielsen/roemer/blob/e5c425369fc9bf0c0ad092ea35599843914902fe/research/moving-excision/results/shells_s3/README.md">every result</a> are in the repository. The runs use an ordinary processor; the finest one took about 9 hours on 24 threads.</p>
