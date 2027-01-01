@@ -2246,9 +2246,10 @@
    "We expected an error that stops falling somewhere, and exempted everything below 10⁻⁹. It stops a little higher, between 1 and 6×10⁻⁹. So the check failed by a small margin, and the verdict stays."
   ],
   "more": [
-   "The fault is ours: on the same wave <a href=\"https://github.com/ncnielsen/roemer/blob/825419e2/verification/side-by-side/robinson-trautman/PLAN.md\">SpECTRE meets all the criteria</a>, with errors of 0.4 to 6×10<sup>−10</sup> for the weak wave. We look for the place where the two part."
+   "The fault is ours: on the same wave <a href=\"https://github.com/ncnielsen/roemer/blob/825419e2/verification/side-by-side/robinson-trautman/PLAN.md\">SpECTRE meets all the criteria</a>, with errors of 0.4 to 6×10<sup>−10</sup> for the weak wave.",
+   "On 1 January 2027 <a href=\"https://github.com/ncnielsen/roemer/blob/79cc1710/verification/cce-rounding-0.20/PLAN.md\">the cause was found</a>: rounding. After every step a filter writes all the angular modes anew, and the rounding of those that should stay as they are adds up. A new option removes only the highest modes and leaves the others alone. With it the largest error of the weak wave is 2.3&times;10<sup>&minus;10</sup> on the finest angular grid instead of 6.4&times;10<sup>&minus;9</sup>, and this check passes by its old criteria. The strong wave keeps its errors. The option comes with version 0.20, so this check stays failed until then."
   ],
-  "limits": "What sets that floor is not known. One part of the metric, called J, is zero in this solution, though it carries the waves of a real merger near the sphere; the check says nothing about it.",
+  "limits": "One part of the metric, called J, is zero in this solution, though it carries the waves of a real merger near the sphere; the check says nothing about it.",
   "sources": [
    [
     "The criteria, committed before the runs",

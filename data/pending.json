@@ -54,6 +54,12 @@
    "what": "A gauge wave over 1000 crossings, with differences of sixth order",
    "result": "With the generalized harmonic equations <a href=\"verification/check-harmonic-7.html\">the strong wave fails today</a>: after 1000 crossings of the coarsest grid its error is 3.25, which is 23 times the published one. With sixth-order differences in space it is 0.0054, and all six runs stay within the published error. A step takes 1.29 times as long. This will be an option, and it works on one periodic grid so far; whether a black hole gains from it is not tested yet. All numbers are in <a href=\"https://github.com/ncnielsen/roemer/blob/2d5bdc6d/verification/sixth-order-0.20/PLAN.md\">the record of this test</a>.",
    "state": "Passed"
+  },
+  {
+   "version": "0.20",
+   "what": "Exact waves at infinity, without the rounding that adds up",
+   "result": "The <a href=\"verification/check-waves-18.html\">failed check with Robinson&ndash;Trautman waves</a> meets all its criteria with the new option <code>roemer cce --filter remove</code>. The largest error of the weak wave is 2.3&times;10<sup>&minus;10</sup> on the finest angular grid, 27 times smaller than today. The option changes no other result unless a run asks for it. All numbers are in <a href=\"https://github.com/ncnielsen/roemer/blob/79cc1710/verification/cce-rounding-0.20/PLAN.md\">the record of this repair</a>.",
+   "state": "Passed"
   }
  ],
  "scalability": [
