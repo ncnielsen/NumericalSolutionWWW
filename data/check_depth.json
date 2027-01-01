@@ -2031,8 +2031,8 @@
    ],
    [
     "Equations",
-    "Z4c, harmonic slicing, no shift",
-    "The coordinates for which the wave is an exact solution."
+    "CCZ4, harmonic slicing, no shift",
+    "The coordinates for which the wave is an exact solution. The first runs used Z4c, the default."
    ],
    [
     "Dissipation, damping",
@@ -2042,21 +2042,26 @@
   ],
   "how": "At T = 100 the metric is compared with the exact one at every point. The root mean square of the difference is divided by the height of the wave.",
   "story": [
-   "For the weak wave all parts of the metric agree, and the error falls 16-fold for half the spacing. So the parts of the equations that only a diagonal wave uses are right.",
-   "For the strong wave the error is 141 % of the wave on 50 points, 14 % on 100 and 2.8 % on 150. Along an axis it is 8.4, 0.62 and 0.13 %. The diagonal wave is 1.4 times shorter, and a false growing solution may then grow faster. That is a likely explanation, not a proven one."
+   "With CCZ4 the error of the strong wave is 90 % of the wave on 50 points, 4.9 % on 100 and 0.98 % on 150. That is inside the limit of 1 %, and only just. For the weak wave it is at most 0.02 %, and it falls 16-fold for half the spacing.",
+   "In December the same check had failed with Z4c, the default equations: 141, 14 and 2.8 %. Then the Einstein Toolkit ran the strong wave with CCZ4 on the two coarser grids, and came out 1.8 and 3.3 times better than Roemer with Z4c. So Roemer took the same equations. The criteria stayed as they were. The results on the two coarser grids were known before the new check; the one on the finest grid, which decides, was not.",
+   "Along an axis Z4c is the better of the two: 0.13 % on the finest grid, where CCZ4 has 1.0 %. Why Z4c loses so much along the diagonal is not known. A false growing solution exists besides the wave, and it may grow faster on the shorter diagonal wave."
   ],
   "more": [
    "The weak wave (A = 0.01) has an error of at most 0.02 % of the wave after 100 crossings on the finest grid.",
-   "<a href=\"https://github.com/ncnielsen/roemer/blob/953e6cb0/verification/side-by-side/standard-waves/PLAN.md\">The Einstein Toolkit ran the strong wave</a> with CCZ4 on the two coarser grids. Its error at T = 100 is 79 and 4.2 % of the wave, Roemer’s with Z4c 141 and 14 %. The Toolkit has not run the finest grid, for which the limit of 1 % is set."
+   "The Toolkit’s own errors with CCZ4 are 79 and 4.2 % of the wave on the two coarser grids. It has not run the finest grid, as <a href=\"https://github.com/ncnielsen/roemer/blob/07fa7e46/verification/side-by-side/standard-waves/PLAN.md\">the record of these runs</a> tells."
   ],
-  "limits": "The finest grid was 150 points; the paper asks for 200, which would have taken more than twice as long. At order 4 the error there would be about 0.9 %, but that was not computed.",
+  "limits": "The finest grid was 150 points; the paper asks for 200, which would have taken more than twice as long. The limit of 1 % is our own.",
   "sources": [
    [
     "The criteria, committed before the runs",
     "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md"
    ],
    [
-    "The result",
+    "The plan and the result with CCZ4",
+    "https://github.com/ncnielsen/roemer/blob/07fa7e46/verification/side-by-side/standard-waves/PLAN.md"
+   ],
+   [
+    "The result with Z4c",
     "https://github.com/ncnielsen/roemer/blob/c5dfb2ce/verification/new-checks-0.16b/results/check3/verdict.txt"
    ]
   ]

@@ -188,40 +188,41 @@
     },
     {
      "since": "0.16",
-     "title": "A gauge wave along the diagonal: failed",
+     "title": "A gauge wave along the diagonal",
      "piece": "spacetime",
      "kind": "exact",
-     "short": "The weak wave passes at order 4.01; the strong one has an error of 2.8&nbsp;%, where 1&nbsp;% is allowed",
+     "short": "With CCZ4 the strong wave has an error of 0.98&nbsp;%, where 1&nbsp;% is allowed, and the weak one 0.02&nbsp;%. With Z4c, the default, the strong one has 2.8&nbsp;%, missed",
      "expected": "The exact solution, turned by 45 degrees as in <a href=\"https://arxiv.org/abs/0709.3559\">Babiuc et al. 2008</a>",
-     "verdict": "fail",
-     "mark": "runs to T = 100; order 3.5 to 4.5; error at &rho; = 3 at most 1&nbsp;% of the wave (a tolerance of our own)",
+     "verdict": "pass with option",
+     "mark": "runs to T = 100; order 3.5 to 4.5; error at &rho; = 3 at most 1&nbsp;% of the wave (a tolerance of our own). Unchanged since the first judgement, which failed with the default equations",
      "criteria": {
+      "note": "The first number is with CCZ4 (1 January 2027), the second with Z4c, the default.",
       "source": "https://github.com/ncnielsen/roemer/blob/f0196c9c/verification/new-checks-0.16b/PLAN.md",
       "list": [
        {
         "criterion": "All six runs reach T = 100",
-        "ours": "all six",
+        "ours": "all six (Z4c: all six)",
         "verdict": "met"
        },
        {
         "criterion": "Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.01",
-        "ours": "4.01",
+        "ours": "4.01 (Z4c: 4.01)",
         "verdict": "met"
        },
        {
         "criterion": "Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.01",
-        "ours": "at most 0.019&nbsp;%",
+        "ours": "at most 0.020&nbsp;% (Z4c: 0.019&nbsp;%)",
         "verdict": "met"
        },
        {
         "criterion": "Order 3.5 to 4.5 from &rho; = 2 to 3, at A = 0.1",
-        "ours": "3.97",
+        "ours": "4.03 (Z4c: 3.97)",
         "verdict": "met"
        },
        {
         "criterion": "Error at most 1&nbsp;% of the wave at &rho; = 3, at A = 0.1",
-        "ours": "2.8&nbsp;%",
-        "verdict": "missed"
+        "ours": "0.98&nbsp;% (Z4c: 2.8&nbsp;%, missed)",
+        "verdict": "met"
        }
       ]
      }
@@ -2357,7 +2358,7 @@
     ],
     "exact": [
      "<span data-check=\"benchmarks-8:pass benchmarks-9:pass\">The collapsing Gowdy universe comes out at order 3.98 to 3.99, and four formulations converge at orders 3.94 to 3.99 over short times.</span>",
-     "<span data-check=\"benchmarks-16:fail\">A strong gauge wave along the diagonal has an error of 2.8&nbsp;% where 1&nbsp;% is allowed; a weak one passes.</span>"
+     "<span data-check=\"benchmarks-16:pass-with-option\">A strong gauge wave along the diagonal passes with CCZ4, narrowly: its error is 0.98&nbsp;% where 1&nbsp;% is allowed. With Z4c, the default, it is 2.8&nbsp;%.</span>"
     ]
    }
   },
