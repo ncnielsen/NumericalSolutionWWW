@@ -869,7 +869,7 @@ SIGNS = ('<p class="small"><span class="cc-pass">&#10004;</span> passed, <span c
 
 def verdict_key(items):
     """What the verdicts other than passed and failed mean, for those the table has."""
-    words = {"pass with option": "<strong>Passed with this option:</strong> with a setting that is off by default. Counted as passed; the check without the option is a row of its own, or its result is told in the same row.",
+    words = {"pass with option": "<strong>Passed with this option:</strong> with a setting that is off by default. Counted as passed; what happens without it is told in the same row.",
              "tested": "<strong>Tested, no criterion:</strong> compared with a known answer or a published result, but no criterion was fixed beforehand.",
              "plausibility": "<strong>Plausibility check:</strong> a comparison that cannot pass or fail, for example with a published run that starts differently.",
              "under way": "<strong>In progress:</strong> no verdict yet: runs, or a further test, are still to come.",

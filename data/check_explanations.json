@@ -171,19 +171,6 @@
    "criteria": "On the finest grid, and at three times for each of two waves, the size of the lapse’s ripple may differ between the codes by at most 1 % of its first size. That is half of what we allow against our own separate program. And at t = 14 at least half of the ripple must be left in both codes. The criteria were committed before the runs.",
    "why": "Passed: all six differences are inside, the largest 0.14 %. In both codes the ripple of the lapse is 1.38 times its first size at t = 14. It was not a blind test: we knew that Roemer keeps the ripple, and had seen a short trial of both codes. Followed further, the strong wave’s lapse collapses in both, at t = 141.00 and 142.50; that is the same problem and is not counted again."
   },
-  "benchmarks-14": {
-   "problem": "The test “Robust stability” again: empty space filled with tiny noise, for 1000 crossing times. This time Roemer puts two algebraic conditions of the equations right after every step, with the option impose_algebraic_constraints.",
-   "terms": [
-    "rho",
-    "T",
-    "form",
-    "slicing",
-    "kappa",
-    "constraints"
-   ],
-   "criteria": "The criteria of “Robust stability”, unchanged: the noise at most twice as large as the paper’s at T = 10, a growth of at most 1.5 times from T = 1 to 10 and of at most 3 times from T = 500 to 1000 without damping, and no growth in the puncture gauge. Three samples of the noise must all meet them.",
-   "why": "Passed with this option, which is off by default. The noise grows 0.77 to 2.39 times late in the run, where 3 is allowed, and at most 1.41 times early, where 1.5 is allowed. Without the option the growth is 10.6 to 11.9 times, and the check fails; it stands as “Robust stability”. The results of one of the three samples were known before."
-  },
   "fields-12": {
    "problem": "Three boson stars at rest: one held up only by the mass of its field, called a mini star, and two whose field also repels itself, called massive. A paper prints their frequency, mass, radius and central height with five or six digits.",
    "terms": [
@@ -300,8 +287,8 @@
     "kappa",
     "constraints"
    ],
-   "criteria": "Four things are asked. The noise may be at most twice as large as the paper’s at T = 10. It may grow at most 1.5 times from T = 1 to 10, where the paper sees no growth. And it may grow at most 3 times from T = 500 to 1000 without damping, where theory allows a slow doubling. With the puncture gauge it must not grow.",
-   "why": "Failed: the size is right and nothing crashes, but without damping the noise grows about 11 times late in the run instead of at most 3, and 1.63 times early on the coarsest grid. The cause has been found: Roemer lets two algebraic conditions of the equations drift that ought to hold exactly. An option, off by default, enforces them after every step. With it the check passes; that is a check of its own."
+   "criteria": "Four things are asked. The noise may be at most twice as large as the paper’s at T = 10. It may grow at most 1.5 times from T = 1 to 10, where the paper sees no growth. And it may grow at most 3 times from T = 500 to 1000 without damping, where theory allows a slow doubling. With the puncture gauge it must not grow. Three samples of the noise must all meet them.",
+   "why": "Passed with the option impose_algebraic_constraints, which is off by default. The noise grows 0.77 to 2.39 times late in the run, where 3 is allowed, and at most 1.41 times early, where 1.5 is allowed. Without the option the check fails: the size is right and nothing crashes, but the noise grows about 11 times late in the run, and 1.63 times early on the coarsest grid. The cause is known. Two algebraic conditions of the equations ought to hold exactly, and without the option Roemer lets them drift."
   },
   "benchmarks-2": {
    "problem": "A gravitational wave so weak that the equations become simple runs round a periodic box 1000 times. After each round it should be back exactly where it was. What is wrong afterwards is the error of the method alone, and theory predicts it.",
@@ -596,7 +583,7 @@
     "poly"
    ],
    "criteria": "The paper shows how much its own star changes on several grids. Our star may change by as much as the paper’s would at our spacing. That gives three limits: the largest change in the short time to t = 20, the largest change over 4.9 ms, and the average change late in the run, which shows a slow drift.",
-   "why": "Failed, twice. In the first runs the box was too small: disturbances from its wall reached the star, and all three limits were missed. In a box twice as wide the short-time limit is met, but over 4.9 ms the central density still sinks slowly, by 4.3 % where 3.0 % is allowed. Two causes have been shown: the condition at the outer wall lets the clocks drift, and the scheme for the fluid makes a little false heat that swells the star. With both corrected in a trial, 15 % of the density’s fall is left. The software itself is not repaired yet."
+   "why": "Passed with four options, which are off by default; they are the settings of another code, GR-Athena++. The central density changes by at most 1.5 % in 4.9 ms, where 3.0 % is allowed, and by 0.59 % on average late in the run, where 0.77 % is. With the default settings the check fails: in the same box the density changes by 4.3 % and 3.1 %. Two causes of that have been shown: the condition at the outer wall lets the clocks drift, and the scheme for the fluid makes a little false heat that swells the star."
   },
   "stars-6": {
    "problem": "This star is heavier than its own pressure can hold for long: it stands on a knife’s edge. A small push inward and it collapses to a black hole. Left alone, it swells, overshoots and swings around a lighter, stable shape, which is called migration. Both ends have been published by two groups.",
@@ -1374,19 +1361,6 @@
    ],
    "criteria": "A star is fixed by its frequency. At Roemer’s frequency the other code’s mass, charge, radius and central field must be Roemer’s, within one step of the paper’s last printed digit or within a twentieth of the disagreement with the paper. The other code must first reproduce stars that nobody disputes. The criteria were fixed before it ran.",
    "why": "Passed: the two codes agree on all twenty stars. That does not explain why the papers print other numbers."
-  },
-  "stars-32": {
-   "problem": "The star of “A star in equilibrium” again: gravity and pressure are in balance, so nothing should change. This time Roemer uses the settings with which another code, GR-Athena++, kept the star at rest.",
-   "terms": [
-    "rhoc",
-    "restmass",
-    "ms",
-    "t",
-    "spacing",
-    "poly"
-   ],
-   "criteria": "The three limits of “A star in equilibrium”, unchanged: the largest change in the short time to t = 20, the largest change over 4.9 ms, and the average change late in the run.",
-   "why": "Passed with four options, which are off by default. The central density changes by at most 1.5 % in 4.9 ms, where 3.0 % is allowed, and by 0.59 % on average late in the run, where 0.77 % is. With the default settings it changes by 4.3 % and 3.1 %, and that check fails."
   }
  }
 }

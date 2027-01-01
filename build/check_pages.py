@@ -359,6 +359,34 @@ def main():
             h = re.sub(rf'(<meta property="og:{a}" content=")[^"]*', lambda m: m[1] + b, h)
         h = re.sub(r'(<link rel="canonical" href=")[^"]*', rf"\g<1>https://numericalsolution.com/verification/{name}.html", h)
         (LIVE / "verification" / f"{name}.html").write_text(h + f'<main><a id="text" tabindex="-1"></a><div class="cp">{body}</div>' + foot)
+    # a check that was joined with another keeps its old address ("also" in the data): it forwards
+    for a in DATA["areas"]:
+        n = 0
+        for it in a["items"]:
+            n = it.get("no", n + 1)
+            for k in it.get("also", []):
+                to, old = f'check-{a["id"]}-{n}.html', LIVE / "verification" / f'check-{a["id"]}-{k}.html'
+                assert not old.exists(), old
+                old.write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{it["title"]} — Numerical Solution</title>
+	<meta name="robots" content="noindex, follow">
+	<link rel="canonical" href="https://numericalsolution.com/verification/{to}">
+	<meta http-equiv="refresh" content="0; url={to}">
+	<link rel="icon" href="../img/ns/ns-mark.ico" sizes="any">
+	<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="wrap prose" style="padding:3rem 1.5rem">
+	<h1>This page has moved</h1>
+	<p>This check and <a href="{to}">{it["title"]}</a> are now one.</p>
+</main>
+</body>
+</html>
+''')
     print(f"{len(s.pages)} pages of checks and lists")
 
 
