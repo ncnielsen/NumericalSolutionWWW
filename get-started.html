@@ -57,7 +57,7 @@
 	<div class="wrap">
 		<div class="kicker">The software</div>
 		<h1>Get started</h1>
-		<p class="lead">From nothing to a first simulation: what you need, how to install, a first run, and where the user guide goes from there.</p>
+		<p class="lead">From nothing to a first simulation: what you need, how to install, how to start it, and where the user guide goes from there.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="The software">
@@ -73,7 +73,7 @@
 </nav>
 <div class="wrap page-body">
 	<div class="layout">
-		<aside class="toc"><strong>On this page</strong><ol><li><a href="#needs">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#first">A first run</a></li><li><a href="#library">As a library</a></li><li><a href="#python">From Python</a></li><li><a href="#source">From source</a></li><li><a href="#next">Next</a></li></ol></aside>
+		<aside class="toc"><strong>On this page</strong><ol><li><a href="#needs">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#first">A first simulation</a></li><li><a href="#library">As a library</a></li><li><a href="#python">From Python</a></li><li><a href="#source">From source</a></li><li><a href="#next">Next</a></li></ol></aside>
 		<div class="content prose">
 <h2 id="needs">What you need</h2>
 <ul>
@@ -88,7 +88,7 @@
 <pre><code>cargo install roemer</code></pre>
 <p>This installs the program <code>roemer</code>, which runs and checks run files.</p>
 
-<h2 id="first">A first run</h2>
+<h2 id="first">A first simulation</h2>
 <p>A neutron star coupled to Einstein&rsquo;s equations, about two and a half minutes on a laptop. Save as <code>first.toml</code>:</p>
 <pre><code>format = 4
 defaults = "0.18"
@@ -117,7 +117,7 @@ every = 1.0</code></pre>
 <p>Then</p>
 <pre><code>roemer check first.toml
 roemer run --out results first.toml</code></pre>
-<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add a table <code>[device]</code> with <code>kind = "gpu"</code> to run on the graphics card, with computationally equivalent results (identical to the last bit). The guide <a href="docs/first-run.html">walks through this run and its output</a>.</p>
+<p>The result is one HDF5 file, <code>results/first.h5</code>, with the central density, rest mass and central lapse over time, the run file and the code version. Add a table <code>[device]</code> with <code>kind = "gpu"</code> to run on the graphics card, with computationally equivalent results (identical to the last bit). The guide <a href="docs/first-run.html">walks through this simulation and its output</a>.</p>
 
 <h2 id="library">As a library</h2>
 <pre><code>[dependencies]
