@@ -1114,7 +1114,7 @@ def scaling_table(m):
     return (legend + '<table class="data scale-wide">\n<thead><tr><th scope="col">What is computed</th>' + head + "</tr></thead>\n<tbody>\n" + body + "</tbody>\n</table>\n"
             '<p class="scale-wide-only small">The notes on each row:</p>\n<div class="scale-cards">\n' + cards + "</div>\n"
             '<p class="small">Versions are preliminary. &ldquo;Works today&rdquo; under hardware acceleration means on an NVIDIA RTX 4090 and on a Radeon RX 9070 XT. '
-            'Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s.</p>')
+            'On a Radeon RX 9070 XT all 410 GPU tests of Roemer 0.16 passed. Of a version shortly before 0.18.0, 476 tests passed there and 22 did not finish or did not run; none gave a wrong value.</p>')
 
 
 def scaling_missing(m):
@@ -1427,6 +1427,11 @@ def release_pages():
             for i, v in enumerate(vs)}
 
 
+# what has run on an AMD card since the last full test there, by the newest release (its notes; the parts ended on 2 January 2027)
+AMD_SINCE = {"0.18.0": " Of a version shortly before 0.18.0, 476 tests passed on it and 22 did not finish or did not run; none gave a wrong value. "
+                       "One of the 22, which compares the equations for every set of options, has passed since, run in 32 parts."}
+
+
 def record_facts():
     """What the release records say, for sentences on the pages: the integration test's largest differences, the regression tests on the card, the ignored tests,
     and the last full test on an AMD card. From the newest record that has each; empty without a folder of records."""
@@ -1456,7 +1461,7 @@ def record_facts():
     newest = next(iter(records))
     n = s["passed"] + s["failed"]
     out["amd"] = (f'The last full test on an AMD card, an RX 9070 XT test machine, was with release {v}: '
-                  + (f'all {n} GPU tests passed' if not s["failed"] else f'{s["passed"]} of {n} GPU tests passed') + "." + ("" if v == newest else f" It has not been repeated with {newest} yet."))
+                  + (f'all {n} GPU tests passed' if not s["failed"] else f'{s["passed"]} of {n} GPU tests passed') + "." + ("" if v == newest else AMD_SINCE.get(newest, f" It has not been repeated with {newest} yet.")))
     return out
 
 

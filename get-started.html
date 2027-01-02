@@ -79,7 +79,7 @@
 <ul>
 <li><strong>Rust</strong>, stable, 1.89 or newer (<a href="https://rustup.rs">rustup.rs</a>). Everything runs on the processor of any machine.</li>
 <li><strong>For an NVIDIA card:</strong> the NVIDIA driver and the NVRTC library (part of the CUDA toolkit, or the <code>cuda-nvrtc</code> package). No CUDA toolkit is needed to build: the kernels are compiled at run time for the card found.</li>
-<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list. Tested on a Radeon RX 9070 XT with Roemer 0.16: all 410 GPU tests passed, 0 values differ from the processor&rsquo;s. On another card run the tests first (below).</li>
+<li><strong>For an AMD card:</strong> Linux with ROCm (the HIP runtime and hipRTC), and a card on ROCm&rsquo;s support list. On a Radeon RX 9070 XT all 410 GPU tests of Roemer 0.16 passed. Of a version shortly before 0.18.0, 476 tests passed there and 22 did not finish or did not run; none gave a wrong value. On another card run the tests first (below).</li>
 <li><strong>Memory:</strong> 0.7 to 0.85 kB of GPU memory per grid point for a spacetime without matter (about half with the low-storage integrator), more with matter; for a larger grid there is <a href="scalability/ram-expansion.html">RAM expansion</a>: the computer&rsquo;s main memory holds the grid, and parts of it move to the card in turn. <code>roemer check</code> estimates what a run file needs.</li>
 </ul>
 <p>See <a href="scalability/gpus.html">which cards are tested</a>.</p>
