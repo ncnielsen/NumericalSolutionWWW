@@ -66,6 +66,12 @@
    "what": "Exact waves at infinity, without the rounding that adds up",
    "result": "The <a href=\"verification/check-waves-18.html\">failed check with Robinson&ndash;Trautman waves</a> meets all its criteria with the new option <code>roemer cce --filter remove</code>. The largest error of the weak wave is 2.3&times;10<sup>&minus;10</sup> on the finest angular grid, 27 times smaller than today. The option changes no other result unless a run asks for it. All numbers are in <a href=\"https://github.com/ncnielsen/roemer/blob/79cc1710/verification/cce-rounding-0.20/PLAN.md\">the record of this repair</a>.",
    "state": "Passed"
+  },
+  {
+   "version": "0.20",
+   "what": "The constraints near a fast-spinning hole in a long run",
+   "result": "With one change at the edges of the nested boxes the <a href=\"verification/check-blackholes-20.html\">failed check of a fast-spinning hole</a> meets its criterion on both grids: the violation of the constraints stays level to t = 399M, where it grew 2.0 and 3.0 times. The change was found by comparing Roemer with the Einstein Toolkit step by step, on this same hole, so another problem has to confirm it. It will be an option, and it needs more tests before it can become the default. All numbers are in <a href=\"https://github.com/ncnielsen/roemer/blob/25c1fee9/verification/side-by-side/fuka-hole/PLAN.md\">the record of this repair</a>.",
+   "state": "Passed"
   }
  ],
  "scalability": [
