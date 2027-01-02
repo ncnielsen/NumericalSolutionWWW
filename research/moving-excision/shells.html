@@ -57,7 +57,7 @@
 	<div class="wrap">
 		<div class="kicker">Research project: moving excision</div>
 		<h1>Shells that move with the hole</h1>
-		<p class="lead">A black hole can carry its own round grid. <strong>With Einstein&rsquo;s full equations a hole now moves through the grid at half the speed of light</strong>, and its error stays level for 100&nbsp;M on two grids. For a hole at rest the method is stable on four grids, with an error that falls as it should. Whether it also falls so for a moving hole is being computed on a third grid. In progress; last updated 1 January 2027.</p>
+		<p class="lead">A black hole can carry its own round grid. <strong>With Einstein&rsquo;s full equations a hole now moves through the grid at half the speed of light</strong>, and its error stays level for 100&nbsp;M on two grids. <strong>At a tenth of the speed of light it now passes, on three grids, every test that a cut in the cubic grid failed:</strong> from the coarsest grid to the finest the error falls ten times. At half the speed of light the third grid is being computed. In progress; last updated 2 January 2027.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Moving excision research project">
@@ -98,7 +98,7 @@
 <tr><td>Einstein&rsquo;s equations, the shell alone, spin 0.7</td><td>at rest</td><td>stable to 100&nbsp;M; order 2.7 on the four planned grids, 3.3 with two finer ones added after the miss</td><td><strong>missed</strong> on four grids, met on six</td></tr>
 <tr><td><strong>Einstein&rsquo;s equations, shell and fixed grid together, spin 0.7</strong></td><td>at rest</td><td><strong>stable to 100&nbsp;M on four grids, order 3.5</strong></td><td><strong>met</strong></td></tr>
 <tr><td><strong>The same with a moving hole, spin 0.7</strong></td><td>moving at 0.1, 0.3 and 0.5 of the speed of light</td><td><strong>stable to 100&nbsp;M on the two grids finished so far</strong>, with 12 and 16 points per M. The constraints grow by at most 12&nbsp;% from 50 to 100&nbsp;M, and a factor of 2 is allowed.</td><td>met so far; the order needs the third grid</td></tr>
-<tr><td>The case that <a href="../../verification/check-harmonic-4.html">failed with a cut in the cubic grid</a></td><td>moving at 0.1 of the speed of light, to 50&nbsp;M</td><td>On both grids the mass stays right to 0.045&nbsp;% and the place to 0.00015&nbsp;M.</td><td>four of five met on both grids; the fifth needs the third grid</td></tr>
+<tr><td>The case that <a href="../../verification/check-harmonic-4.html">failed with a cut in the cubic grid</a></td><td>moving at 0.1 of the speed of light, to 50&nbsp;M</td><td><strong>The mass stays right to 0.045&nbsp;% and the place to 0.00015&nbsp;M</strong> on all three grids, with 12, 16 and 24 points per M. With twice the points the error of the metric falls 10.1 times, where at least 4 is asked. It falls unevenly: 1.3 times to 16 points and 7.5 times from there to 24.</td><td><strong>all five met</strong></td></tr>
 </tbody></table></div>
 <p>The orders for Einstein&rsquo;s equations are those of the metric, between the coarsest and the finest grid.</p>
 
@@ -133,7 +133,7 @@
 </ul>
 
 <h2 id="next">What comes next</h2>
-<p>First the third grid and the long fixed box for the moving hole, then a head-on collision, and an orbiting pair through its merger. No release has excision for moving holes yet. No version is set for it.</p>
+<p>First the third grid at half the speed of light and the long fixed box for the moving hole, then a head-on collision, and an orbiting pair through its merger. No release has excision for moving holes yet. No version is set for it.</p>
 
 <h2 id="reproduce">Reproducing it</h2>
 <p>The <a href="https://github.com/ncnielsen/roemer/blob/e5c425369fc9bf0c0ad092ea35599843914902fe/research/moving-excision/docs/plan_shells_s3_rest.md">plan with its criteria and predictions</a>, the <a href="https://github.com/ncnielsen/roemer/blob/e5c425369fc9bf0c0ad092ea35599843914902fe/research/moving-excision/src/gh_shell.rs">code</a> and <a href="https://github.com/ncnielsen/roemer/blob/e5c425369fc9bf0c0ad092ea35599843914902fe/research/moving-excision/results/shells_s3/README.md">every result</a> are in the repository. The runs use an ordinary processor; the finest one took about 9 hours on 24 threads.</p>
