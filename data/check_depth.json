@@ -1108,7 +1108,7 @@
    ],
    [
     "Spacing",
-    "0.16 to pass; 0.25 and 0.2 before",
+    "0.16; 0.2 is enough with the more accurate coupling",
     "236 m in the finest of four nested boxes; the star’s own radius is 5.8."
    ],
    [
@@ -1136,7 +1136,8 @@
    "On 1 January 2027 Roemer took over the settings that GR-Athena++ normally uses for stars, as far as it has them, by the same criteria. The peaks rise to 0.386, 0.260, 0.221 and 0.201 at a spacing of 0.2, and the times between them stay right. So three of the four peaks are within 3 % of the allowed range and the second is 8 % below it. Between the spacings 0.25 and 0.2 they still move by more than the tolerance, so the check stayed failed.",
    "<strong>GR-Athena++ with its own settings passes.</strong> On the same grids it meets all seven numbers of the migration: peaks of 0.43, 0.32, 0.26 and 0.24 at a spacing of 0.2, and the times between them. So the published numbers can be reached at this spacing. With the same settings the two programs come from opposite sides as the grid is refined, GR-Athena++ from above and Roemer from below.",
    "<strong>On 2 January 2027 Roemer passes with these settings, at a spacing of 0.16.</strong> The peaks reach 0.411, 0.283, 0.239 and 0.216, and the times between them are 0.826, 0.752 and 0.732 ms. Each differs from the run at 0.2 by less than its tolerance. The second peak is inside by only 0.0007. The criteria are those of 23 December, and it was written down before the run that no finer spacing would be tried after it.",
-   "Roemer still needs a finer grid than GR-Athena++ for the same star. The two programs were compared formula by formula, and one difference explains the gap: how the gas and gravity are passed between each other’s grid points. With Roemer’s more accurate option for it, <code>coupling = \"fourth_order\"</code>, the first peak at a spacing of 0.25 rises from 0.346 to 0.445, where GR-Athena++ has 0.439. Two long runs test it further."
+   "With these settings Roemer still needed a finer grid than GR-Athena++ for the same star. The two programs were compared formula by formula, and one difference explains the gap: how the gas and gravity are passed between each other’s grid points. With Roemer’s more accurate option for it, <code>coupling = \"fourth_order\"</code>, the first peak at a spacing of 0.25 rises from 0.346 to 0.445, where GR-Athena++ has 0.439.",
+   "<strong>With that option all seven numbers are met on the coarser grids too.</strong> At a spacing of 0.2 the peaks reach 0.437, 0.321, 0.267 and 0.241, and the times between them are 0.843, 0.758 and 0.737 ms. At 0.25 they are nearly the same. None is close to its limit. <a href=\"https://github.com/ncnielsen/roemer/blob/5538391a/verification/side-by-side/unstable-star-3d/PLAN.md\">The rules for these two runs</a> were written down before they began."
   ],
   "more": [
    "The star has 1.448 solar masses. The reproduction has pages of its own with <a href=\"unstable-star-collapse/results.html\">all results</a>.",
