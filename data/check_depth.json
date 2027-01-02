@@ -1108,13 +1108,18 @@
    ],
    [
     "Spacing",
-    "0.25",
-    "369 m, on one single grid; the star’s own radius is 5.8."
+    "0.16 to pass; 0.25 and 0.2 before",
+    "236 m in the finest of four nested boxes; the star’s own radius is 5.8."
    ],
    [
     "Box",
-    "24 to each side",
-    "In a box of 12 the swelling star lost 27 % of its matter."
+    "97 to each side",
+    "Of the outermost box. In a box of 12 the swelling star lost 27 % of its matter."
+   ],
+   [
+    "Options",
+    "WENO-Z, atmosphere 10⁻¹³, κ₁ = 0.02, η = 2",
+    "The settings of GR-Athena++, as far as Roemer has them. They are not the defaults."
    ],
    [
     "Push",
@@ -1128,12 +1133,15 @@
    "A second judgement was made on nested grids, with the wall four times farther out and a spacing of 0.2. The three times between peaks are now right: 0.828, 0.746 and 0.732 ms. The heights are better but still too low: 0.36, 0.23, 0.20 and 0.18. And between the spacings 0.25 and 0.2 they still move by more than the tolerance. By the rule fixed beforehand that is “not resolved”, which is not a pass.",
    "So the short times came from the first run’s set-up. The heights rise as the grid is refined; whether a still finer grid would raise them far enough is not known. In the second run the star also lost 7.7 % of its matter where very thin gas is reset to the background density. Only 0.3 % is gone at the first peak, so that does not explain its height.",
    "Two codes of other groups were then given the same star. GR-Athena++ on our grid and with our settings misses the same four heights, each within 0.03 of ours: 0.39, 0.25, 0.21 and 0.19 at a spacing of 0.2. NRPy, which assumes that the star is a perfect sphere and can so afford a far finer grid, finds 0.43, 0.31, 0.26 and 0.23, as in the papers. So the heights of the papers are confirmed, and a spacing of 0.2 with these settings is not enough to reach them, in either code. NRPy’s first time between peaks, 0.80 ms, lies just below the papers’ range; GR-Athena++ and Roemer meet it.",
-   "On 1 January 2027 Roemer took over the settings that GR-Athena++ normally uses for stars, as far as it has them, by the same criteria. The peaks rise to 0.386, 0.260, 0.221 and 0.201 at a spacing of 0.2, and the times between them stay right. So three of the four peaks are within 3 % of the allowed range and the second is 8 % below it. Between the spacings 0.25 and 0.2 they still move by more than the tolerance, so the check stays failed. A run at a spacing of 0.16 is under way.",
-   "<strong>GR-Athena++ with its own settings passes.</strong> On the same grids it meets all seven numbers of the migration: peaks of 0.43, 0.32, 0.26 and 0.24 at a spacing of 0.2, and the times between them. So the published numbers can be reached at this spacing, and the fault is in Roemer. With the same settings the two programs come from opposite sides as the grid is refined, GR-Athena++ from above and Roemer from below. What they still do differently is now compared formula by formula."
+   "On 1 January 2027 Roemer took over the settings that GR-Athena++ normally uses for stars, as far as it has them, by the same criteria. The peaks rise to 0.386, 0.260, 0.221 and 0.201 at a spacing of 0.2, and the times between them stay right. So three of the four peaks are within 3 % of the allowed range and the second is 8 % below it. Between the spacings 0.25 and 0.2 they still move by more than the tolerance, so the check stayed failed.",
+   "<strong>GR-Athena++ with its own settings passes.</strong> On the same grids it meets all seven numbers of the migration: peaks of 0.43, 0.32, 0.26 and 0.24 at a spacing of 0.2, and the times between them. So the published numbers can be reached at this spacing. With the same settings the two programs come from opposite sides as the grid is refined, GR-Athena++ from above and Roemer from below.",
+   "<strong>On 2 January 2027 Roemer passes with these settings, at a spacing of 0.16.</strong> The peaks reach 0.411, 0.283, 0.239 and 0.216, and the times between them are 0.826, 0.752 and 0.732 ms. Each differs from the run at 0.2 by less than its tolerance. The second peak is inside by only 0.0007. The criteria are those of 23 December, and it was written down before the run that no finer spacing would be tried after it.",
+   "Roemer still needs a finer grid than GR-Athena++ for the same star. The two programs were compared formula by formula, and one difference explains the gap: how the gas and gravity are passed between each other’s grid points. With Roemer’s more accurate option for it, <code>coupling = \"fourth_order\"</code>, the first peak at a spacing of 0.25 rises from 0.346 to 0.445, where GR-Athena++ has 0.439. Two long runs test it further."
   ],
   "more": [
    "The star has 1.448 solar masses. The reproduction has pages of its own with <a href=\"unstable-star-collapse/results.html\">all results</a>.",
-   "All numbers of the two other codes, with the criteria set before their runs: <a href=\"https://github.com/ncnielsen/roemer/blob/1780a88b/verification/side-by-side/unstable-star-3d/PLAN.md\">GR-Athena++ on our grid</a> and <a href=\"https://github.com/ncnielsen/roemer/blob/1780a88b/verification/side-by-side/unstable-star/PLAN.md\">NRPy on a finer one</a>."
+   "All numbers of the two other codes, with the criteria set before their runs: <a href=\"https://github.com/ncnielsen/roemer/blob/1780a88b/verification/side-by-side/unstable-star-3d/PLAN.md\">GR-Athena++ on our grid</a> and <a href=\"https://github.com/ncnielsen/roemer/blob/1780a88b/verification/side-by-side/unstable-star/PLAN.md\">NRPy on a finer one</a>.",
+   "The run that passes is in <a href=\"https://github.com/ncnielsen/roemer/blob/e99014ad/verification/side-by-side/unstable-star-3d/PLAN.md\">the record of this comparison</a>, and <a href=\"unstable-star-collapse/index.html#film-bounce\">a film shows the star swinging</a>."
   ],
   "limits": "The limit on the collapsed hole’s mass is loose: it is the error of the coarser of the two published runs. Loss of matter through the wall, 11 % in the first run, is no sign of a fault in itself: published codes lose 1 to 10 %.",
   "sources": [

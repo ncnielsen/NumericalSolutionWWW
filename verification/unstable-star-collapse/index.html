@@ -57,8 +57,8 @@
 	<div class="wrap">
 		<div class="kicker">Unstable neutron star reproduction, part 1 of 3</div>
 		<h1>Collapse and migration of an unstable neutron star</h1>
-		<p class="lead" data-check="stars-6:fail">A neutron star past the maximum mass either settles on a stable configuration or collapses to a black hole. Roemer computes both, and the collapse meets its criteria: the black hole has the star&rsquo;s mass within 0.6&nbsp;%. The question, the stars, a visualisation of the collapse and the plan.</p>
-		<p class="limits" data-check="stars-6:fail"><strong>Judged on 23 December 2026: failed</strong>, because the star that expands bounces too weakly.</p>
+		<p class="lead" data-check="stars-6:pass-with-option">A neutron star past the maximum mass either settles on a stable configuration or collapses to a black hole. Roemer computes both, and the collapse meets its criteria: the black hole has the star&rsquo;s mass within 0.6&nbsp;%. The question, the stars, a visualisation of the collapse and the plan.</p>
+		<p class="limits" data-check="stars-6:pass-with-option"><strong>Passed on 2 January 2027 with options that are off by default.</strong> With the default settings the star that expands bounces too weakly.</p>
 	</div>
 </section>
 <nav class="page-tabs" aria-label="Unstable neutron star reproduction">
@@ -122,6 +122,9 @@ At t = 55 the software finds an apparent horizon, drawn as a white circle: a bla
 <figure class="film" id="film-migration"><video controls autoplay muted loop playsinline preload="metadata" poster="img/migration_film_poster.webp" aria-label="An unstable neutron star migrating to a stable one"><source src="img/migration_film.mp4" type="video/mp4"><source src="img/migration_film.webm" type="video/webm"></video>
 <figcaption><strong>The migration on its own</strong> (t = 0&ndash;400, 28 units across): the density (left, logarithmic) and the lapse (right). The central density falls from 8&middot;10<sup>&minus;3</sup> to 3&middot;10<sup>&minus;4</sup> by t = 120, rises again to 2.4&middot;10<sup>&minus;3</sup> at t = 240, and keeps oscillating about the stable star&rsquo;s 1.3&middot;10<sup>&minus;3</sup>. The run is <code>runs/migration_h025_box24_movie.toml</code>.</figcaption></figure>
 
+<figure class="film" id="film-bounce"><video controls autoplay muted loop playsinline preload="metadata" poster="img/bounce_film_poster.webp" aria-label="An unstable star swells and swings back; beside it the density at its centre and the published heights"><source src="img/bounce_film.mp4" type="video/mp4"><source src="img/bounce_film.webm" type="video/webm"></video>
+<figcaption data-check="stars-6:pass-with-option"><strong>The star swings back as published</strong> (0 to 4.4&nbsp;ms, about 89&nbsp;km across), in the run that passes. Left: the density in a plane through the centre, on a logarithmic scale. Right: the density at the centre, compared with the start. The blue boxes show the heights that two published calculations allow for the first four bounces; they are placed at the times of our bounces. When the star falls back, a shock runs outwards through its outer layers, seen on the left as a sharp ring. The <a href="https://github.com/ncnielsen/roemer/blob/e99014ad/verification/side-by-side/unstable-star-3d/roemer/h016.toml">run file with all settings</a> is in the repository.</figcaption></figure>
+
 <h2 id="plan">The plan</h2>
 <ol>
 <li><strong>Equilibrium sequence</strong> &mdash; done: the maximum mass 1.637 agrees with the literature.</li>
@@ -130,7 +133,7 @@ the expanded star: the central density against time and the oscillation about th
 resolution on a single grid, and on 24 December 2026 on refined grids.</li>
 <li><strong>Collapse</strong> &mdash; the star pushed inward: the collapse of the lapse, the apparent horizon's appearance
 and mass, the matter left outside. First results done, including the threshold between collapse and migration.</li>
-<li data-check="stars-6:fail"><strong>Comparison and convergence</strong> with the published results &mdash; <a href="results.html#judgement">compared on 23 December 2026</a>: the collapse passes, the migration fails. In a second judgement of the migration, on refined grids, the times agree, the heights do not yet, and they still change with the grid.</li>
+<li data-check="stars-6:pass-with-option"><strong>Comparison and convergence</strong> with the published results &mdash; <a href="results.html#judgement">compared on 23 December 2026</a>: the collapse passes, the migration fails with the default settings. On 2 January 2027 the migration passes too, with the settings of another code and a finer grid.</li>
 </ol>
 <p>The <a href="results.html">results</a> page has what the runs show; <a href="progress.html">progress</a> has the
 dated log, including the problems found and fixed on the way.</p>

@@ -759,50 +759,50 @@
     },
     {
      "since": "0.8",
-     "title": "An unstable star: the collapse passes, the migration fails",
+     "title": "An unstable star: collapse and migration",
      "piece": "fluid",
      "kind": "paper",
      "expected": "Font et al. 2002, Fig. 9, and <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>, Fig. 5: intervals 0.84, 0.76, 0.75 &plusmn; 0.035&nbsp;ms, heights 0.42, 0.31, 0.26, 0.23 &plusmn; 0.03; the horizon&rsquo;s mass within 1.7&nbsp;% of the star&rsquo;s, the rest mass within 0.05&nbsp;%",
-     "verdict": "fail",
-     "mark": "nine criteria, fixed before this judgement; the older results were known",
+     "verdict": "pass with option",
+     "mark": "nine criteria, fixed before the first judgement and unchanged since (all met with the settings of GR-Athena++ and a finer grid; four missed without them)",
      "criteria": {
       "source": "https://github.com/ncnielsen/roemer/blob/5449c4de/verification/soft-checks/plan_marks.md",
-      "note": "The migration&rsquo;s numbers are those of the second judgement, on refined grids. In the first, six of its seven criteria were missed. The collapse was judged once.",
+      "note": "The migration&rsquo;s numbers are those of the run on nested grids at a spacing of 0.16, with options that are off by default. In brackets stands the second judgement, with the default settings at 0.2. In the first judgement six of the seven were missed. The collapse was judged once.",
       "list": [
        {
         "criterion": "Migration, first time between two maxima of the density: 0.84&nbsp;&plusmn;&nbsp;0.035&nbsp;ms",
-        "ours": "0.83&nbsp;ms",
+        "ours": "0.826&nbsp;ms (default 0.83)",
         "verdict": "met"
        },
        {
         "criterion": "Migration, second time: 0.76&nbsp;&plusmn;&nbsp;0.035&nbsp;ms",
-        "ours": "0.75&nbsp;ms",
+        "ours": "0.752&nbsp;ms (default 0.75)",
         "verdict": "met"
        },
        {
         "criterion": "Migration, third time: 0.75&nbsp;&plusmn;&nbsp;0.035&nbsp;ms",
-        "ours": "0.73&nbsp;ms",
+        "ours": "0.732&nbsp;ms (default 0.73)",
         "verdict": "met"
        },
        {
         "criterion": "Migration, first maximum: 0.42&nbsp;&plusmn;&nbsp;0.03 of the initial density",
-        "ours": "0.36",
-        "verdict": "missed"
+        "ours": "0.411 (default 0.36, missed)",
+        "verdict": "met"
        },
        {
         "criterion": "Migration, second maximum: 0.31&nbsp;&plusmn;&nbsp;0.03",
-        "ours": "0.23",
-        "verdict": "missed"
+        "ours": "0.283 (default 0.23, missed)",
+        "verdict": "met"
        },
        {
         "criterion": "Migration, third maximum: 0.26&nbsp;&plusmn;&nbsp;0.03",
-        "ours": "0.20",
-        "verdict": "missed"
+        "ours": "0.239 (default 0.20, missed)",
+        "verdict": "met"
        },
        {
         "criterion": "Migration, fourth maximum: 0.23&nbsp;&plusmn;&nbsp;0.03",
-        "ours": "0.18",
-        "verdict": "missed"
+        "ours": "0.216 (default 0.18, missed)",
+        "verdict": "met"
        },
        {
         "criterion": "Collapse: the horizon&rsquo;s mass within 1.7&nbsp;% of the star&rsquo;s",
@@ -818,9 +818,10 @@
      },
      "paper": "<a href=\"https://arxiv.org/abs/gr-qc/0110047\">Font et al. 2002</a>; <a href=\"https://arxiv.org/abs/1104.4751\">Thierfelder et al. 2011</a>",
      "quantity": "An unstable star: collapse or migration",
-     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5449c4de\"><code>5449c4de</code></a>, 23 Dec 2026",
-     "judged": "criteria set after an earlier result was known",
-     "outcome": "Collapse: both criteria met. Migration: first six of seven missed; second, on refined grids, the three times met and the four maxima missed (0.36, 0.23, 0.20, 0.18)"
+     "fixed": "<a href=\"https://github.com/ncnielsen/roemer/commit/5449c4de\"><code>5449c4de</code></a>, 23 Dec 2026; the settings and the finer grid <a href=\"https://github.com/ncnielsen/roemer/blob/e99014ad/verification/side-by-side/unstable-star-3d/PLAN.md\">on 1 Jan 2027, before the run</a>",
+     "judged": "judged again after a failed first test, by the same criteria",
+     "judged_note": "a new run, with options that are off by default and a finer grid; with the default settings the migration had failed twice",
+     "outcome": "Migration, with the settings of GR-Athena++ at a spacing of 0.16: times 0.826, 0.752 and 0.732&nbsp;ms, heights 0.411, 0.283, 0.239 and 0.216, all seven met, the second height barely. With the default settings at 0.2: the four heights missed (0.36, 0.23, 0.20, 0.18). Collapse: both criteria met"
     },
     {
      "since": "0.9",
@@ -2386,7 +2387,7 @@
    "notes": {
     "paper": [
      "<span data-check=\"stars-1:pass stars-29:pass\">The relativistic shock tube passes. Stars of four more kinds of nuclear matter have the published masses and radii. An unstable star that is pushed inward collapses to a black hole and meets both criteria of the collapse: the hole has the star&rsquo;s mass within 0.6&nbsp;%.</span>",
-     "<span data-check=\"stars-2:pass-with-option stars-6:fail stars-7:fail\">A star in equilibrium stays as steady as the published one with four options; with the default settings it drifts more. Two comparisons fail, by criteria set on 23 December 2026. An unstable star that expands bounces too weakly. The binary merger misses its time and frequency and does not converge.</span>"
+     "<span data-check=\"stars-2:pass-with-option stars-6:pass-with-option stars-7:fail\">A star in equilibrium stays as steady as the published one with four options; with the default settings it drifts more. With the same settings and a fine grid an unstable star swings back as published; with the defaults it bounces too weakly. The binary merger misses its time and frequency and does not converge.</span>"
     ],
     "exact": [
      "<span data-check=\"fluid/exact:pass\">Every test of the fluid passes: the oscillations of a star, the fluid on refined grids and near a black hole, four shock tubes with every option, and tracer particles that follow the flow.</span>",
