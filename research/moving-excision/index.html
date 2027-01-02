@@ -74,7 +74,7 @@
 		<div class="content prose">
 <h2 id="short">In short</h2>
 <!-- gen:research_summary:moving-excision -->
-<dl class="four"><dt>Question</dt><dd>Can the inside of a moving black hole be left out of a simulation on a grid made of cubes, stably and accurately?</dd><dt>Answer today</dt><dd>Not with a cut in the cubic grid itself: no method was stable on three grids with an error that falls at order 3. A spherical shell round the hole works at rest, and for a hole that moves at a tenth of the speed of light.</dd><dt>How sure</dt><dd>The shell is tested with Einstein&rsquo;s full equations on four grids, for one spinning hole at rest, and on three grids for a hole moving at a tenth of the speed of light. At half the speed of light it is stable on two grids.</dd><dt>Next</dt><dd>The third grid at half the speed of light, then a head-on collision and an orbiting pair.</dd></dl>
+<dl class="four"><dt>Question</dt><dd>Can the inside of a moving black hole be left out of a simulation on a grid made of cubes, stably and accurately?</dd><dt>Answer today</dt><dd>Not with a cut in the cubic grid itself: no method was stable on three grids with an error that falls at order 3. A spherical shell round the hole works at rest, and for a hole that moves at a tenth of the speed of light.</dd><dt>How sure</dt><dd>The shell is tested with Einstein&rsquo;s full equations on four grids, for one spinning hole at rest, and on three grids for a hole moving at a tenth of the speed of light. At half the speed of light the error falls at order 3.8 on three grids, but on the finest one the constraints grow, and that test is missed.</dd><dt>Next</dt><dd>To find what grows at half the speed of light. A head-on collision and an orbiting pair come after that.</dd></dl>
 <!-- /gen:research_summary:moving-excision -->
 
 <h2 id="question">Why it is hard</h2>
@@ -120,7 +120,7 @@ speed of light. The exact solution is known, so the error can be measured at eve
 <p>Each hole gets its own spherical grid, a shell from inside the horizon to a little outside it, that moves with the hole. Its inner edge is a smooth sphere on which every signal runs inwards. The shell overlaps the Cartesian grid, and the two pass values to each other. A point that the hole uncovers already has a value from the shell.</p>
 <ul>
 <li><strong>In the model problem</strong> the shells are stable and accurate while the hole moves, with one criterion missed at rest.</li>
-<li><strong>With Einstein&rsquo;s full equations</strong> shell and fixed grid work together for one hole at rest: stable on four grids, with an error that falls at order 3.5. A moving hole passes all five tests on three grids at a tenth of the speed of light, and is stable on two grids at up to half of it.</li>
+<li><strong>With Einstein&rsquo;s full equations</strong> shell and fixed grid work together for one hole at rest: stable on four grids, with an error that falls at order 3.5. A moving hole passes all five tests on three grids at a tenth of the speed of light. At half of it the error falls at order 3.8, but on the finest of three grids the constraints grow, so <a href="shells.html#half">that test is missed</a>.</li>
 </ul>
 <p>The tests, the animation and what is still unexplained are on the page <a href="shells.html">Shells that move with the hole</a>.</p>
 
@@ -140,7 +140,7 @@ statement about two holes whose fields are simply added holds only for one choic
 <h2 id="limits">What this does not show</h2>
 <ul>
 <li>The tests on the Cartesian grid use a wave field on a fixed spacetime, not Einstein&rsquo;s equations.</li>
-<li>With Einstein&rsquo;s equations a moving hole has been tested on two grids so far, not enough to show that the error falls. Not tested at all: other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
+<li>At half the speed of light a hole with a shell does not pass yet: on the finest grid the constraints grow. Not tested at all: other spins, higher speeds, waves far away, two holes, or a graphics card.</li>
 <li>They don&rsquo;t show that excision on a Cartesian grid is impossible. A published merger was computed that way and ended in a spinning hole (<a href="https://arxiv.org/abs/gr-qc/0507014">Pretorius 2005</a>). Our rule asks for something else: stability on three grids with a measured order of 3.</li>
 <li>On the finest grid the cubic fill ran only to 30&nbsp;M, because of the cost.</li>
 <li>In the last round the remaining runs were stopped once every method had blown up with the moving hole on at least one grid. So no orders were measured there, and for two of the copy variants the finest grid is undecided.</li>
