@@ -922,7 +922,7 @@ def verification_tally():
             rest.append(f'of the {of[k]} {" and ".join([", ".join(left[:-1]), left[-1]] if len(left) > 1 else left)}')
     note = ("; ".join(rest) + ".") if rest else ""
     return (f'<ul class="tally">\n{passed}</ul>\n<p class="small">The Verification page tells <a href="verification.html">how Roemer is verified</a> and has <a href="verification.html#verification">every check by area</a>.</p>\n'
-            f'<p class="limits"><strong>Not there yet:</strong> Roemer is in development, before version 1.0. {note[:1].upper() + note[1:]} A comparison counts as failed when it misses one criterion, even narrowly, and stays on the list until a new run passes. '
+            f'<p class="limits"><strong>Not there yet:</strong> Roemer is in development, before version 1.0. {note[:1].upper() + note[1:]} A comparison counts as failed when it misses one criterion, even narrowly, and stays on the list until a new simulation passes. '
             f'What fails, and what to look out for before you use a result, stands on <a href="verification/open-problems.html">Open problems</a>. {NOT_COUNTED}</p>')
 
 
